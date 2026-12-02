@@ -2,6 +2,8 @@
 
 从 DezirClip 提取的 React WebView 和 MyGo Native 组件。两套库提供独立的导出，可在同一个仓库里查看源码、主题和渲染对照。
 
+通用化与多主题演进方案见 [DUI-ARCH-001：通用多主题组件库 Spec](docs/specs/general-purpose-multitheme-library.md)。该文档是待实施的目标与迁移计划；下方使用说明仍描述当前发布版本。
+
 | 导出 | 用途 | 许可证 |
 | --- | --- | --- |
 | [`@deziro/ui-react`](packages/ui-react) | React 组件、CSS 和 Web 主题 | [GPL‑3.0](packages/ui-react/LICENSE) |

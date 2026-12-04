@@ -75,10 +75,48 @@ func main() {
 		panic("independent project form did not submit its edited value")
 	}
 	verifyScopes()
+	verifySlider()
 	verifyModalBusy()
 	verifySections()
 	verifyVirtualList()
 	verifyRecipe()
+}
+
+func verifySlider() {
+	level, locked := 25.0, 40.0
+	kit := controls.NewKit(theme.Select("light"), false)
+	view := ui.NewTester(func(c *ui.Context) {
+		ui.Column(c).Direction(ui.RightToLeft).Children(func() {
+			slider := kit.Slider(c.Key("level"), &level, controls.SliderOptions{
+				Label: "Signal level", Min: 0, Max: 100, Step: 5,
+			}).FillWidth()
+			slider.Changed()
+			slider.Value(fmt.Sprintf("%.0f%%", level))
+			kit.Slider(c.Key("locked"), &locked, controls.SliderOptions{
+				Label: "Locked level", Min: 0, Max: 100, Step: 5, Disabled: true,
+			}).FillWidth()
+		})
+	}, 320, 80)
+	view.Key(0, ui.KeyTab)
+	if !view.Focused("Signal level") {
+		panic("the Native slider is not keyboard focusable")
+	}
+	view.Key(0, ui.KeyLeft)
+	info, ok := view.AccessByRole(ui.RoleSlider, "Signal level")
+	if !ok || level != 30 || info.Now != 30 || info.Min != 0 || info.Max != 100 || info.Step != 5 || info.Value != "30%" {
+		panic(fmt.Sprintf("the Native slider did not report its RTL step and value: %+v", info))
+	}
+	view.Key(0, ui.KeyEnd)
+	if level != 100 {
+		panic("the Native slider did not reach its maximum")
+	}
+	view.Key(0, ui.KeyHome)
+	if level != 0 {
+		panic("the Native slider did not reach its minimum")
+	}
+	if info, ok := view.AccessByRole(ui.RoleSlider, "Locked level"); !ok || !info.Disabled {
+		panic(fmt.Sprintf("the disabled Native slider does not expose its state: %+v", info))
+	}
 }
 
 func verifyVirtualList() {

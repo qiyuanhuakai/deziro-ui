@@ -16,6 +16,8 @@ export function Button({ busy = false, tone = "default", disabled, type = "butto
 
 export { Field } from "./field.js";
 export type { FieldProps } from "./field.js";
+export { Slider } from "./slider.js";
+export type { SliderProps } from "./slider.js";
 
 export { Dialog } from "./dialog.js";
 export type { DialogProps } from "./dialog.js";

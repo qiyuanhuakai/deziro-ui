@@ -230,7 +230,7 @@
   height: 8px;
   border-radius: 999px;
   background:
-    linear-gradient(var(--accent-color), var(--accent-color)) 0/ var(--range-progress, 0%) 100% no-repeat,
+    linear-gradient(var(--accent-color), var(--accent-color)) var(--settings-range-start, left) center / var(--range-progress, 0%) 100% no-repeat,
     var(--surface-range-track-bg);
   border: 1px solid var(--surface-range-track-border);
   box-shadow: var(--surface-range-track-shadow);

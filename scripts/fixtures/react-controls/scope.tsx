@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Button, ContextMenu, Dialog, Disclosure, Field, Menu, Select, Tabs, type ContextMenuProps } from "@deziro/ui-react/controls";
+import { Button, ContextMenu, Dialog, Disclosure, Field, Menu, Select, Slider, Tabs, type ContextMenuProps } from "@deziro/ui-react/controls";
 import { Card, VirtualList, type VirtualListHandle, type VirtualListPage } from "@deziro/ui-react/patterns";
 import { ThemeRoot, type ResolvedTheme } from "@deziro/ui-react/theme";
 import ThemedSelect from "@deziro/ui-react/components/ThemedSelect";
@@ -52,6 +52,7 @@ function Editor() {
   const [picked, setPicked] = useState("");
   const [context, setContext] = useState<Pick<ContextMenuProps, "anchor" | "point"> | null>(null);
   const [fileAction, setFileAction] = useState("");
+  const [signal, setSignal] = useState(25);
 
   return <div onKeyDown={event => {
     if (event.key !== "F2") return;
@@ -67,6 +68,9 @@ function Editor() {
           onChange={event => setNote(event.currentTarget.value)} />
         <Field label="Project location" defaultValue={"folder/".repeat(70)} readOnly />
         <Field label="Archived project name" defaultValue="Original" disabled />
+        <Slider min={0} max={100} step={5} aria-label="Signal level" aria-valuetext={`${signal}%`}
+          value={signal} onChange={event => setSignal(event.currentTarget.valueAsNumber)} />
+        <Slider min={0} max={100} step={5} aria-label="Locked level" value={40} disabled />
         <ThemeRoot theme={dusk} density="compact">
           <section aria-label="Nested inspector">
             <Button tone="primary">Inspector action</Button>

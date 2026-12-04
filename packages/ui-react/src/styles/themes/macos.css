@@ -453,7 +453,7 @@ body.dark-mode.theme-macos .compact-popover-portal .rich-text-preview {
   height: 8px;
   border-radius: 999px;
   background:
-    linear-gradient(var(--accent-color), var(--accent-color)) 0/ var(--range-progress, 0%) 100% no-repeat,
+    linear-gradient(var(--accent-color), var(--accent-color)) var(--settings-range-start, left) center / var(--range-progress, 0%) 100% no-repeat,
     var(--macos-range-track-bg);
   border: 1px solid var(--macos-range-track-border);
   box-shadow: var(--macos-range-track-shadow);

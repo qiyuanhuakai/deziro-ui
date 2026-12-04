@@ -35,6 +35,16 @@ export async function verifyReactScopes(page, baseURL) {
   await location.press("Backspace");
   assert.equal(await location.inputValue(), original);
   assert.ok(await page.getByRole("textbox", { name: "Archived project name" }).isDisabled());
+  const signal = page.getByRole("slider", { name: "Signal level" });
+  await signal.press("ArrowLeft");
+  assert.equal(await signal.inputValue(), "30");
+  assert.equal(await signal.getAttribute("aria-valuetext"), "30%");
+  assert.equal(await signal.evaluate(input => getComputedStyle(input).accentColor), "rgb(172, 33, 66)");
+  await signal.press("End");
+  assert.equal(await signal.inputValue(), "100");
+  await signal.press("Home");
+  assert.equal(await signal.inputValue(), "0");
+  assert.ok(await page.getByRole("slider", { name: "Locked level" }).isDisabled());
 
   await field.fill("Keep my draft");
   assert.equal(await field.getAttribute("aria-invalid"), null);

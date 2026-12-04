@@ -239,7 +239,7 @@ The compatibility list adapters keep the existing clipboard appearance.
 
 The independent file-shelf fixtures use 2,000 and 100,000 items. A fixed
 Web viewport retained 13 mounted rows and invoked 13 row renderers for a
-56-to-280-DIP overscan-crossing scroll at both sizes. The Native scroll
+280 CSS pixel scroll at both sizes. The Native scroll of 56 DIPs
 built 28 rows and visited 36 keys at both sizes. Caller data initialization
 is timed separately by each fixture. The tests verify that changing logical
 selection does not move the viewport, a failed page can be retried, and an

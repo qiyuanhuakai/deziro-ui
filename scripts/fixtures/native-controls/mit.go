@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"slices"
 	"strconv"
 	"time"
 
@@ -14,19 +15,59 @@ import (
 func main() {
 	kit := controls.NewKit(theme.Select("light"), false)
 	name, saved := "Orchard", ""
+	path, archived := "/projects/orchard", "Original"
 	view := ui.NewTester(func(c *ui.Context) {
 		ui.Column(c).Gap(8).Children(func() {
-			patterns.LabeledField(c, kit, &name, controls.FieldOptions{Label: "Project name"})
+			message := ""
+			if len(name) < 2 {
+				message = "Use at least two characters."
+			}
+			patterns.LabeledField(c.Key("name"), kit, &name, controls.FieldOptions{
+				Label: "Project name", Description: "Shown in the project list.", Error: message,
+			})
+			kit.Field(c.Key("path"), &path, controls.FieldOptions{Label: "Project location", ReadOnly: true})
+			kit.Field(c.Key("archived"), &archived, controls.FieldOptions{Label: "Archived project name", Disabled: true})
 			if kit.Button(c, controls.ButtonOptions{Label: "Save project", Primary: true}).Clicked() {
 				saved = name
 			}
 		})
-	}, 320, 180)
+	}, 320, 245)
+	fieldInfo := func() ui.AccessInfo {
+		info, ok := view.AccessByRole(ui.RoleTextField, "Project name")
+		if !ok {
+			panic("no project name field in the Native accessibility tree")
+		}
+		return info
+	}
+	if info := fieldInfo(); info.Invalid || !slices.Equal(info.DescribedBy, []string{"Shown in the project list."}) {
+		panic(fmt.Sprintf("Native field does not describe its hint: %+v", info))
+	}
+	if info, ok := view.AccessByRole(ui.RoleTextField, "Project location"); !ok || !info.ReadOnly || !info.Focusable {
+		panic(fmt.Sprintf("Native read-only field is not selectable: %+v", info))
+	}
+	if info, ok := view.AccessByRole(ui.RoleTextField, "Archived project name"); !ok || !info.Disabled {
+		panic(fmt.Sprintf("Native disabled field is not reported: %+v", info))
+	}
+	if err := view.Click("Project location"); err != nil {
+		panic(err)
+	}
+	view.Type("changed")
+	if path != "/projects/orchard" {
+		panic("read-only path was edited")
+	}
 	if err := view.Click("Project name"); err != nil {
 		panic(err)
 	}
-	view.Key(0, ui.KeyEnd)
-	view.Type(" map")
+	view.Key(ui.Cmd, ui.KeyA)
+	view.Type("a")
+	if info := fieldInfo(); !info.Invalid || !slices.Equal(info.ErrorMessage, []string{"Use at least two characters."}) {
+		panic(fmt.Sprintf("Native field error is not associated: %+v", info))
+	}
+	view.Key(ui.Cmd, ui.KeyA)
+	view.Type("Orchard map")
+	if info := fieldInfo(); info.Invalid || len(info.ErrorMessage) != 0 {
+		panic(fmt.Sprintf("Native field retained a corrected error: %+v", info))
+	}
 	if err := view.Click("Save project"); err != nil {
 		panic(err)
 	}

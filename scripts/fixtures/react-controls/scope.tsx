@@ -61,7 +61,12 @@ function Editor() {
     <ThemeRoot theme={paper} overrides={{ accent }} motion="reduce" dir="rtl">
       <section aria-label="Paper workspace" className="deziro-desktop-shell">
         <Button tone="primary">Paper action</Button>
-        <Field label="Workspace notes" value={note} onChange={event => setNote(event.currentTarget.value)} />
+        <p id="project-guideline">Notes are internal.</p>
+        <Field id="project-notes" label="Workspace notes" value={note} aria-describedby="project-guideline"
+          description="Shown in the workspace." error={note.length < 4 ? "Use at least four characters." : undefined}
+          onChange={event => setNote(event.currentTarget.value)} />
+        <Field label="Project location" defaultValue={"folder/".repeat(70)} readOnly />
+        <Field label="Archived project name" defaultValue="Original" disabled />
         <ThemeRoot theme={dusk} density="compact">
           <section aria-label="Nested inspector">
             <Button tone="primary">Inspector action</Button>

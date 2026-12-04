@@ -118,6 +118,10 @@
   color: var(--deziro-muted, #525661);
 }
 
+.deziro-field-error {
+  color: var(--deziro-danger, #a72736);
+}
+
 .deziro-field-group {
   min-inline-size: 0;
   display: grid;

@@ -32,11 +32,13 @@ func (k Kit) backupField(c *ui.Context, label string, content func()) {
 	})
 }
 
-func (k Kit) backupCaption(c *ui.Context, value, widget string) {
+func (k Kit) backupCaption(c *ui.Context, value, widget string) ui.Element {
 	style := k.style(widget)
+	var caption ui.Element
 	paint(ui.Row(c).AlignSelf(ui.Start).MaxWidthPercent(100), style).Children(func() {
-		text(c, value, style).Wrap()
+		caption = text(c, value, style).Wrap()
 	})
+	return caption
 }
 
 func (k Kit) BackupChoices(c *ui.Context, label string, selected *string, options []SelectOption, disabled bool) bool {
@@ -112,19 +114,21 @@ type BackupFieldOptions struct {
 
 func (k Kit) BackupField(c *ui.Context, options BackupFieldOptions) {
 	k.backupField(c, options.Label, func() {
+		var input ui.Element
 		field := func() ui.Element {
 			edit := ui.TextInputBase(c, options.Value).Label(options.Label).Placeholder(options.Placeholder).
 				ReadOnly(options.ReadOnly || options.Disabled).Disabled(options.Disabled)
+			edit.Invalid(options.Error != "")
 			if options.Password {
 				edit.Password()
 			}
 			return k.styleField(c, edit, "backupInput").MinWidth(0)
 		}
 		if options.BrowseLabel == "" {
-			field().FillWidth()
+			input = field().FillWidth()
 		} else {
 			ui.Row(c).FillWidth().AlignItems(ui.Center).Gap(k.style("backupPathRow").ColumnGap).Children(func() {
-				input := field().Grow(1)
+				input = field().Grow(1)
 				if *options.Value != "" {
 					input.Tooltip(*options.Value)
 				}
@@ -134,7 +138,7 @@ func (k Kit) BackupField(c *ui.Context, options BackupFieldOptions) {
 			})
 		}
 		if options.Error != "" {
-			k.BackupError(c, options.Error)
+			input.ErrorMessage(k.backupCaption(c, options.Error, "backupError"))
 		}
 	})
 }

@@ -1,4 +1,4 @@
-import { useId, type ComponentPropsWithRef, type ReactNode } from "react";
+import type { ComponentPropsWithRef } from "react";
 import { useRecipeStyle } from "./recipe.js";
 import { DisclosureView, TabsView, type DisclosureProps, type TabsProps } from "./sections.js";
 
@@ -14,23 +14,8 @@ export function Button({ busy = false, tone = "default", disabled, type = "butto
     className={["deziro-button", className].filter(Boolean).join(" ")} />;
 }
 
-export type FieldProps = ComponentPropsWithRef<"input"> & { label: ReactNode; description?: ReactNode };
-
-export function Field({ label, description, id, className, style, "aria-describedby": describedBy, ...props }: FieldProps) {
-  const paint = useRecipeStyle("field");
-  const generatedId = useId();
-  const inputId = id ?? generatedId;
-  const descriptionId = description != null ? `${generatedId}-description` : undefined;
-  return (
-    <div className="deziro-field">
-      <label htmlFor={inputId}>{label}</label>
-      <input {...props} id={inputId} style={paint ? { ...paint, ...style } : style}
-        className={["deziro-field-input", className].filter(Boolean).join(" ")}
-        aria-describedby={[describedBy, descriptionId].filter(Boolean).join(" ") || undefined} />
-      {descriptionId && <div className="deziro-field-description" id={descriptionId}>{description}</div>}
-    </div>
-  );
-}
+export { Field } from "./field.js";
+export type { FieldProps } from "./field.js";
 
 export { Dialog } from "./dialog.js";
 export type { DialogProps } from "./dialog.js";

@@ -88,6 +88,7 @@ export function ThemeRoot({
     "--deziro-popup": tokens.popup,
     "--deziro-text": tokens.text,
     "--deziro-muted": tokens.muted,
+    "--deziro-danger": tokens.danger ?? (theme.mode === "dark" ? "#ff9aa2" : "#a72736"),
     "--deziro-accent": tokens.accent,
     "--deziro-on-accent": tokens.onAccent,
     "--deziro-border": tokens.border,

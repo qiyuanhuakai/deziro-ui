@@ -120,19 +120,24 @@ func (k Kit) styleButton(c *ui.Context, button ui.Element, options ButtonOptions
 type FieldOptions struct {
 	Label       string
 	Placeholder string
+	Description string
+	Error       string
 	Disabled    bool
+	ReadOnly    bool
 	Invalid     bool
 }
 
 func (k Kit) Field(c *ui.Context, value *string, options FieldOptions) ui.Element {
 	palette := k.Theme(c)
 	height, padding := k.controlDimensions()
+	invalid := options.Invalid || options.Error != ""
 	field := ui.TextInputBase(c, value).Label(options.Label).Placeholder(options.Placeholder).Disabled(options.Disabled).
+		ReadOnly(options.ReadOnly).Description(options.Description).Error(options.Error).Invalid(invalid).
 		Height(height).PaddingX(padding).Radius(k.componentRadius("field", palette.Radius)).FocusRing(true)
 	style, width := paint{fill: palette.Surface, text: palette.Text, border: palette.Border}, float32(1)
 	if k.recipes != nil {
 		style = k.recipes.paint("field", style, controlState{
-			hovered: field.Hovered(), pressed: field.Pressed(), invalid: options.Invalid, disabled: options.Disabled,
+			hovered: field.Hovered(), pressed: field.Pressed(), invalid: invalid, disabled: options.Disabled,
 		})
 		width = k.recipes.borderWidth
 	}

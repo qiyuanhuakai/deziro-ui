@@ -16,7 +16,29 @@ export async function verifyReactScopes(page, baseURL) {
   assert.equal(await button("Inspector action").evaluate(element => getComputedStyle(element).minHeight), "30px");
 
   const field = page.getByRole("textbox", { name: "Workspace notes" });
+  await page.locator('label[for="project-notes"]').click();
+  assert.equal(await field.evaluate(input => document.activeElement === input), true);
+  assert.equal(await field.evaluate(input => input.getAttribute("aria-describedby").split(" ")
+    .map(id => document.getElementById(id)?.textContent).join(" ")), "Notes are internal. Shown in the workspace.");
+  await field.fill("a");
+  assert.equal(await field.getAttribute("aria-invalid"), "true");
+  assert.equal(await field.evaluate(input => document.getElementById(input.getAttribute("aria-errormessage"))?.textContent),
+    "Use at least four characters.");
+  assert.ok((await field.getAttribute("aria-describedby")).split(" ").includes(await field.getAttribute("aria-errormessage")));
+
+  const location = page.getByRole("textbox", { name: "Project location" });
+  await location.focus();
+  await location.press("ControlOrMeta+a");
+  const original = "folder/".repeat(70);
+  assert.deepEqual(await location.evaluate(input => [input.readOnly, input.selectionStart, input.selectionEnd]),
+    [true, 0, original.length]);
+  await location.press("Backspace");
+  assert.equal(await location.inputValue(), original);
+  assert.ok(await page.getByRole("textbox", { name: "Archived project name" }).isDisabled());
+
   await field.fill("Keep my draft");
+  assert.equal(await field.getAttribute("aria-invalid"), null);
+  assert.equal(await field.getAttribute("aria-errormessage"), null);
   await field.evaluate(input => input.setSelectionRange(2, 8));
   await field.press("F2");
   assert.equal(await background(button("Paper action")), "rgb(7, 116, 72)");

@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, Field } from "@deziro/ui-react/controls";
-import { FieldGroup, Header } from "@deziro/ui-react/patterns";
+import { FieldGroup, FilterGroup, Header, SearchField } from "@deziro/ui-react/patterns";
 import { TextField } from "@deziro/ui-react/components/TextField";
 import { BackupActions, BackupDialog } from "@deziro/ui-react/components/BackupDialog";
 import ConfirmDialog from "@deziro/ui-react/components/ConfirmDialog";
@@ -37,6 +37,25 @@ function ProjectHeader() {
   </Header>;
 }
 
+function DocumentSearch() {
+  const [query, setQuery] = useState("");
+  const [open, setOpen] = useState(false);
+  const [format, setFormat] = useState<string | null>(null);
+  return <section aria-label="Documents">
+    <SearchField label="Find a document" query={query} onQueryChange={setQuery}
+      suggestions={{ open: open && query.toLowerCase().startsWith("or"), onOpenChange: setOpen,
+        render: ({ id, close }) => <div id={id} role="listbox" aria-label="Matching documents">
+          <button type="button" role="option" aria-selected={false} onClick={() => {
+            setQuery("Orchard map");
+            close();
+          }}>Orchard map</button>
+        </div>,
+      }} />
+    <FilterGroup label="Document format" selected={format} onSelectionChange={setFormat}
+      options={[{ id: "pdf", label: "PDF" }, { id: "svg", label: "Drawing" }]} />
+  </section>;
+}
+
 function CompatibilityDialogs() {
   const [panel, setPanel] = useState<"backup" | "tags" | "confirm" | null>(null);
   const [busy, setBusy] = useState(false);
@@ -61,4 +80,4 @@ function CompatibilityDialogs() {
   </section>;
 }
 
-createRoot(document.getElementById("root")!).render(<><ProjectHeader /><ProjectEditor /><CompatibilityDialogs /></>);
+createRoot(document.getElementById("root")!).render(<><ProjectHeader /><DocumentSearch /><ProjectEditor /><CompatibilityDialogs /></>);

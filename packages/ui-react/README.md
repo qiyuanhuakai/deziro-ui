@@ -42,4 +42,10 @@ from your application. Set `rowAttributes` for host-specific data attributes on
 the top row. Existing `AppHeader` consumers can migrate by moving navigation and
 action state to their application and rendering those controls in the slots.
 
+`SearchField` takes a query and emits query changes. Supply an optional inline
+suggestion list through `suggestions.render`. Use the supplied ID for the listbox,
+and forward its keyboard handler through the slot ref. The caller owns matching
+and what selecting a result does. `FilterGroup` accepts labeled options and emits
+the active option ID or `null` when that option is toggled off.
+
 The gallery under showcase uses synthetic data. Run the development server and open the gallery path with theme, mode, fixture and state query parameters to see one component state.

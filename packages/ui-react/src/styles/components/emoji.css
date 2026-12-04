@@ -12,6 +12,14 @@
   gap: 6px;
 }
 
+.emoji-tab-panel:not([hidden]){
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  gap: 8px;
+}
+
 .emoji-search {
   position: relative;
   flex: none;

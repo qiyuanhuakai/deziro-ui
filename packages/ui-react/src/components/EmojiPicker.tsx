@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Search } from "lucide-react";
+import { TabsView, type TabsProps } from "../sections.js";
 
 export type EmojiTab = "emoji" | "symbols" | "favorites";
 
@@ -36,6 +37,13 @@ export function EmojiTabs({ active, labels, onChange }: {
       {labels[tab]}
     </button>)}
   </div>;
+}
+
+export function CharacterTabs(props: Omit<TabsProps<EmojiTab>, "orientation" | "focusPanel">) {
+  return <TabsView {...props} listClassName="emoji-tabs" panelClassName="emoji-tab-panel" focusPanel={false}
+    renderTab={({ key, ...button }, selected) =>
+      <button key={key} {...button} className={`btn-icon emoji-tab${selected ? " active" : ""}`} />}
+  />;
 }
 
 export function EmojiGrid({ groups, empty, onSelect, footer, onLoadMore, getPreview }: {

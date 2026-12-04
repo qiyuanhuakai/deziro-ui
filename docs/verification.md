@@ -158,7 +158,7 @@ still point at v0.4.1. [Scoped PR](https://github.com/qiyuanhuakai/deziro-ui/pul
 | G0 | The inventory maps legacy owners. The legacy profile builds both renderers and checks 12 FlatWhite gallery scenarios. |
 | G1 | React exposes controls, patterns, scoped styles and an optional shell. The Native MIT controls fixture compiles without product or preset dependencies. The compatibility profile exercises the old exports. |
 | G2 | Independent browser and Native fixtures exercise sibling and nested themes, popup scope and cleanup. System accessibility, live IME and scroll restoration across geometry changes still need validation. |
-| G3 | The scoped Button, Field, Dialog, Card, Select and nested menus are exercised. Tabs, disclosure, virtual lists and the remaining control contracts still need implementation or validation. |
+| G3 | The scoped Button, Field, Dialog, Card, Select, nested menus, tabs and disclosure are exercised. Virtual lists, the remaining controls and live accessibility still need validation. |
 | G4 | Six packaged light/dark recipes and separate author examples work in both renderers. The legacy CSS review preserves the source and reports unsupported rules. Full typography, component and shell migration remains open. |
 | G5 | DezirClip owns Native clipboard attachment parsing. Real X11 product builds compare the candidate library with v0.4.1 for clear-history confirmation and two backup dialogs. A full scoped product window still needs parity checks. [Product verification record](https://github.com/qiyuanhuakai/dezirclip/blob/bd907a8b7608eefc6e162b6a7dbadfa21bf2d421/docs/architecture-remaining-work.md#g5-产品弹窗对照) |
 | G6 | Both OS jobs build and verify package consumers. Publishing the new packages and validating downloads from the release remain open. |
@@ -200,3 +200,24 @@ had SHA-256 `8f569b70c862b8707d7d655acf44f6ca8f05963fb7807316bb0eb00e58e92e69`.
 The Native consumer runs MyGo's input tester and also uses right-click and
 Shift+F10. System assistive technology and deployment of the scoped
 menus in DezirClip are separate remaining checks.
+
+## Tabs and disclosure
+
+React exports `Tabs` and `Disclosure` from `@deziro/ui-react/controls`.
+Native exposes the corresponding methods on `controls.Kit`. The caller owns
+the selected tab ID and whether the disclosure is open. Use unique,
+nonempty tab IDs. Arrow keys, Home and End move tab focus, and Enter or Space
+activates the focused tab. React can opt into automatic arrow activation
+and a vertical tab list. Native callbacks run on the render thread once per
+activation, so callers schedule any I/O outside the draw.
+
+The React control keeps supplied panel contents mounted. A caller can supply
+content only for its active panel when the content is expensive. The Native
+control draws the active panel, so persist any editable application data in
+the caller. Both consumers verify selected and expanded states, disabled tab
+handling, controls-to-panel relationships, and focus restoration when the
+caller hides focused content. The packed browser fixture also checks RTL,
+vertical navigation, distinct IDs and a long Chinese label. The Native
+fixture reads MyGo's accessibility tree. System screen readers remain a
+separate check. [Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) ·
+[Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/)

@@ -31,7 +31,76 @@ func main() {
 	}
 	verifyScopes()
 	verifyModalBusy()
+	verifySections()
 	verifyRecipe()
+}
+
+func verifySections() {
+	kit := controls.NewKit(theme.Select("light"), false)
+	selection, memo, changes, open := "outline", "Draft", 0, false
+	view := ui.NewTester(func(c *ui.Context) {
+		ui.Column(c).Gap(8).Children(func() {
+			kit.Button(c, controls.ButtonOptions{Label: "Before sections"})
+			kit.Tabs(c, controls.TabsOptions{Label: "Project views", Value: selection, OnChange: func(id string) {
+				selection = id
+				changes++
+			}, Tabs: []controls.TabOption{
+				{ID: "outline", Label: "Outline", Content: func() {
+					kit.Button(c, controls.ButtonOptions{Label: "Outline action"})
+				}},
+				{ID: "archive", Label: "Archive", Disabled: true},
+				{ID: "notes", Label: "项目记录", Content: func() {
+					kit.Field(c, &memo, controls.FieldOptions{Label: "Project memo"})
+				}},
+			}})
+			kit.Disclosure(c, "Project details", &open, func() {
+				kit.Button(c, controls.ButtonOptions{Label: "Detail action"})
+			})
+		})
+	}, 380, 300)
+	if err := view.Click("Before sections"); err != nil {
+		panic(err)
+	}
+	view.Key(0, ui.KeyTab)
+	if !view.Focused("Outline") {
+		panic("Tab did not enter at the active tab")
+	}
+	view.Key(0, ui.KeyRight)
+	if !view.Focused("项目记录") || selection != "outline" || changes != 0 {
+		panic("arrows did not move focus past the disabled tab without selecting")
+	}
+	view.Key(0, ui.KeyEnter)
+	view.Frame()
+	notes, ok := view.AccessByRole(ui.RoleTab, "项目记录")
+	if !ok || !notes.Selected || len(notes.Controls) != 1 || notes.Controls[0] != "项目记录" ||
+		selection != "notes" || changes != 1 || view.HasText("Outline action") {
+		panic("activating a tab did not expose just its associated panel")
+	}
+	view.Key(0, ui.KeyTab)
+	if !view.Focused("Project memo") {
+		panic("Tab did not leave the strip into the selected panel")
+	}
+	selection = "outline"
+	view.Frame()
+	if !view.Focused("Outline") || view.HasText("Project memo") {
+		panic("replacing a focused panel did not restore focus to the active tab")
+	}
+	if err := view.Click("Project details"); err != nil {
+		panic(err)
+	}
+	details, ok := view.AccessByRole(ui.RoleDisclosure, "Project details")
+	if !ok || !details.Expanded || len(details.Controls) != 1 {
+		panic("the open disclosure did not identify its content")
+	}
+	view.Key(0, ui.KeyTab)
+	if !view.Focused("Detail action") {
+		panic("the expanded content did not take keyboard focus")
+	}
+	open = false
+	view.Frame()
+	if !view.Focused("Project details") || view.HasText("Detail action") {
+		panic("collapsing focused content did not restore trigger focus")
+	}
 }
 
 func verifyModalBusy() {

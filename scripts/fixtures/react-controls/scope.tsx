@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Button, ContextMenu, Dialog, Field, Menu, Select, type ContextMenuProps } from "@deziro/ui-react/controls";
+import { Button, ContextMenu, Dialog, Disclosure, Field, Menu, Select, Tabs, type ContextMenuProps } from "@deziro/ui-react/controls";
 import { Card } from "@deziro/ui-react/patterns";
 import { ThemeRoot, type ResolvedTheme } from "@deziro/ui-react/theme";
 import switchyard from "./switchyard.json";
@@ -163,3 +163,29 @@ createRoot(document.getElementById("scope-root")!).render(<Editor />);
 createRoot(document.getElementById("edge-root")!).render(<EdgeTools />);
 createRoot(document.getElementById("scroll-root")!).render(<ScrollTools />);
 createRoot(document.getElementById("recipe-root")!).render(<RecipeTools />);
+
+function SectionTools() {
+  const [view, setView] = useState<"outline" | "archive" | "notes">("outline");
+  const [open, setOpen] = useState(false);
+  return <ThemeRoot theme={dusk} dir="rtl">
+    <Button>Before sections</Button>
+    <Tabs label="Project views" value={view} onChange={setView} tabs={[
+      { id: "outline", label: "Outline", panel: <Button>Outline action</Button> },
+      { id: "archive", label: "Archive", disabled: true, panel: <Button>Archive action</Button> },
+      { id: "notes", label: "记录项目当前状态和下一步", panel: <Field label="Project memo" defaultValue="Draft" /> },
+    ]} />
+    <Disclosure label="Project details" open={open} onOpenChange={setOpen}>
+      <Field label="Detail value" />
+    </Disclosure>
+    <Button onClick={() => setOpen(false)}>Collapse details externally</Button>
+    <Button onClick={() => setView("outline")}>Select outline externally</Button>
+    <ThemeRoot theme={paper} dir="ltr">
+      <Tabs label="Issue views" value="open" onChange={() => {}} orientation="vertical" tabs={[
+        { id: "open", label: "Open issues", panel: <>No open issues</> },
+        { id: "closed", label: "Closed issues", panel: <>No closed issues</> },
+      ]} />
+    </ThemeRoot>
+  </ThemeRoot>;
+}
+
+createRoot(document.getElementById("sections-root")!).render(<SectionTools />);

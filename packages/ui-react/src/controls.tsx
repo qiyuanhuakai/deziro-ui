@@ -1,5 +1,6 @@
 import { useId, type ComponentPropsWithRef, type ReactNode } from "react";
 import { useRecipeStyle } from "./recipe.js";
+import { DisclosureView, TabsView, type DisclosureProps, type TabsProps } from "./sections.js";
 
 export type ButtonProps = ComponentPropsWithRef<"button"> & {
   busy?: boolean;
@@ -35,3 +36,17 @@ export { Dialog } from "./dialog.js";
 export type { DialogProps } from "./dialog.js";
 export { ContextMenu, Menu, Select } from "./choices.js";
 export type { Choice, ContextMenuProps, MenuOption, MenuProps, SelectProps } from "./choices.js";
+
+export type { DisclosureProps, TabOption, TabsProps } from "./sections.js";
+
+export function Tabs<ID extends string>(props: TabsProps<ID>) {
+  return <TabsView {...props} listClassName="deziro-tabs" panelClassName="deziro-tab-panel"
+    renderTab={({ key, ...button }, selected) => <Button key={key} {...button} tone={selected ? "primary" : "default"} />} />;
+}
+
+export function Disclosure(props: DisclosureProps) {
+  return <DisclosureView {...props} className={["deziro-disclosure", props.className].filter(Boolean).join(" ")}
+    renderTrigger={({ children, ...button }) => <Button {...button}>
+      <span className="deziro-disclosure-indicator" aria-hidden="true">{props.open ? "−" : "+"}</span>{children}
+    </Button>} />;
+}

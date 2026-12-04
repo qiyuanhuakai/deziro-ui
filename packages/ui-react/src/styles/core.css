@@ -264,6 +264,37 @@
   transition: box-shadow var(--deziro-transition, 0ms);
 }
 
+.deziro-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--deziro-control-gap, 0.35rem);
+}
+
+.deziro-tabs[aria-orientation="vertical"] {
+  flex-direction: column;
+  align-items: start;
+}
+
+.deziro-tabs > .deziro-button {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.deziro-tabs > .deziro-button[aria-selected="true"] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.deziro-disclosure-indicator {
+  margin-inline-end: 0.5em;
+}
+
+.deziro-tab-panel:focus-visible {
+  outline: 2px solid var(--deziro-focus, #1757c2);
+  outline-offset: 2px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .deziro-theme .deziro-button {
     transition: none;

@@ -172,5 +172,53 @@ export async function verifyReactScopes(page, baseURL) {
   await button("Remove scrolling tools").evaluate(element => element.click());
   await scrollingPopup.waitFor({ state: "detached" });
   assert.equal(await page.locator("[popover]").count(), 0);
+  await verifySections(page, button, focusIsOn);
   console.log("Verified packed scoped themes, modal overlays, focus restoration, clipping, scrolling and teardown");
+}
+
+async function verifySections(page, button, focusIsOn) {
+  const list = page.getByRole("tablist", { name: "Project views" });
+  const outline = list.getByRole("tab", { name: "Outline" });
+  const notes = list.getByRole("tab", { name: "记录项目当前状态和下一步" });
+  const memo = page.getByRole("textbox", { name: "Project memo" });
+  await button("Before sections").focus();
+  await page.keyboard.press("Tab");
+  assert.equal(await focusIsOn(outline), true);
+  await page.keyboard.press("ArrowLeft");
+  assert.equal(await focusIsOn(notes), true);
+  assert.equal(await outline.getAttribute("aria-selected"), "true");
+  assert.equal(await memo.count(), 0);
+  await page.keyboard.press("Enter");
+  const panel = page.getByRole("tabpanel", { name: "记录项目当前状态和下一步" });
+  assert.equal(await notes.getAttribute("aria-controls"), await panel.getAttribute("id"));
+  assert.equal(await button("Outline action").count(), 0);
+  await page.keyboard.press("Tab");
+  assert.equal(await focusIsOn(panel), true);
+  await memo.fill("Kept draft");
+  await button("Select outline externally").evaluate(element => element.click());
+  assert.equal(await focusIsOn(outline), true);
+  await page.keyboard.press("End");
+  await page.keyboard.press("Space");
+  assert.equal(await memo.inputValue(), "Kept draft");
+
+  const issues = page.getByRole("tablist", { name: "Issue views" });
+  const openIssues = issues.getByRole("tab", { name: "Open issues" });
+  const closedIssues = issues.getByRole("tab", { name: "Closed issues" });
+  assert.notEqual(await notes.getAttribute("aria-controls"), await openIssues.getAttribute("aria-controls"));
+  await openIssues.focus();
+  await page.keyboard.press("ArrowDown");
+  assert.equal(await focusIsOn(closedIssues), true);
+  assert.equal(await openIssues.getAttribute("aria-selected"), "true");
+
+  const details = button("Project details");
+  assert.equal(await details.getAttribute("aria-expanded"), "false");
+  await details.press("Space");
+  const detail = page.getByRole("textbox", { name: "Detail value" });
+  assert.equal(await details.getAttribute("aria-expanded"), "true");
+  await detail.focus();
+  await button("Collapse details externally").evaluate(element => element.click());
+  assert.equal(await details.getAttribute("aria-expanded"), "false");
+  assert.equal(await detail.count(), 0);
+  assert.equal(await focusIsOn(details), true);
+  console.log("Verified packed tabs and disclosure with RTL, disabled options, hidden panels and focus restoration");
 }

@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/modal"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
@@ -243,13 +244,12 @@ func (k Kit) SearchHistory(c *ui.Context, entries []string, emptyLabel string, o
 
 func (k Kit) SettingsDisclosure(c *ui.Context, title string, open *bool, content func()) {
 	style := k.style("disclosure")
-	ui.Column(c).Children(func() {
+	controls.DisclosureWithStyle(c, title, open, content, func(row ui.Element) {
 		arrow := chevronRight
 		if *open {
 			arrow = chevronDown
 		}
-		row := ui.ButtonBase(c).Label(title).FillWidth().Height(style.Height).Justify(ui.Start).Gap(8).FocusRing(true).Cursor(ui.CursorPointer)
-		paint(row, style)
+		paint(row.FillWidth().Height(style.Height).Justify(ui.Start).Gap(8), style)
 		row.Children(func() {
 			chevron := k.style("disclosureChevron")
 			paint(ui.Row(c).Size(chevron.Width, chevron.Height).Center(), chevron).Children(func() {
@@ -257,12 +257,6 @@ func (k Kit) SettingsDisclosure(c *ui.Context, title string, open *bool, content
 			})
 			text(c, title, style)
 		})
-		if row.Clicked() {
-			*open = !*open
-		}
-		if *open {
-			content()
-		}
 	})
 }
 

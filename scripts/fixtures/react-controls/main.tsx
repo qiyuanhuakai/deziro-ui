@@ -1,9 +1,15 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, Field } from "@deziro/ui-react/controls";
 import { FieldGroup } from "@deziro/ui-react/patterns";
 import { TextField } from "@deziro/ui-react/components/TextField";
+import { BackupActions, BackupDialog } from "@deziro/ui-react/components/BackupDialog";
+import ConfirmDialog from "@deziro/ui-react/components/ConfirmDialog";
+import { TagDialog } from "@deziro/ui-react/components/TagDialog";
 import "@deziro/ui-react/styles/core.css";
+import "@deziro/ui-react/styles/components/modal.css";
+import "@deziro/ui-react/styles/components/data-settings.css";
+import "@deziro/ui-react/styles/components/tags.css";
 
 function ProjectEditor() {
   const [name, setName] = useState("Orchard");
@@ -21,4 +27,28 @@ function ProjectEditor() {
   </form>;
 }
 
-createRoot(document.getElementById("root")!).render(<ProjectEditor />);
+function CompatibilityDialogs() {
+  const [panel, setPanel] = useState<"backup" | "tags" | "confirm" | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [tag, setTag] = useState("Original");
+  const [confirmed, setConfirmed] = useState(0);
+  const first = useRef<HTMLInputElement>(null);
+  const close = () => setPanel(null);
+  return <section aria-label="Compatibility dialogs">
+    <button type="button" onClick={() => setPanel("backup")}>Open backup</button>
+    <button type="button" onClick={() => setPanel("tags")}>Open tag editor</button>
+    <button type="button" onClick={() => setPanel("confirm")}>Open confirmation</button>
+    <output aria-label="Confirmations">{confirmed}</output>
+    {panel === "backup" && <BackupDialog title="Export workspace" busy={busy} onClose={close}
+      footer={<BackupActions cancel="Cancel export" submit="Export" busy={busy} onCancel={close} onSubmit={close} />}>
+      <button type="button" onClick={() => setBusy(value => !value)}>{busy ? "Finish export" : "Start export"}</button>
+    </BackupDialog>}
+    {panel === "tags" && <TagDialog title="Edit tag" closeLabel="Close tag editor" busy={false} onClose={close} initialFocus={first}>
+      <input aria-label="Tag name" ref={first} value={tag} onChange={event => setTag(event.currentTarget.value)} />
+    </TagDialog>}
+    <ConfirmDialog open={panel === "confirm"} title="Clear workspace" message="Remove all drafts?" cancelLabel="Cancel clear"
+      confirmLabel="Clear" onClose={close} onConfirm={() => { setConfirmed(value => value + 1); close(); }} />
+  </section>;
+}
+
+createRoot(document.getElementById("root")!).render(<><ProjectEditor /><CompatibilityDialogs /></>);

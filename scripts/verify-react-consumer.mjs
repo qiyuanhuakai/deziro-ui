@@ -46,6 +46,65 @@ const config = {
   esbuild: { jsx: "automatic" },
   resolve: { dedupe: ["react", "react-dom"] },
 };
+
+async function verifyCompatibilityDialogs(page) {
+  const scope = page.getByRole("region", { name: "Compatibility dialogs" });
+  const launch = name => scope.getByRole("button", { name, exact: true });
+  const focusIsOn = element => element.evaluate(node => node === node.ownerDocument.activeElement);
+  const backup = page.getByRole("dialog", { name: "Export workspace" });
+  const backupTrigger = launch("Open backup");
+  await backupTrigger.click();
+  await backup.waitFor();
+  assert.equal(await focusIsOn(backup.getByRole("heading")), true);
+  await backupTrigger.evaluate(element => element.focus());
+  assert.equal(await focusIsOn(backup.getByRole("heading")), true);
+  await backup.getByRole("button", { name: "Start export" }).click();
+  assert.equal(await backup.getAttribute("aria-busy"), "true");
+  assert.equal(await backup.getByRole("button", { name: "Cancel export" }).isDisabled(), true);
+  await page.keyboard.press("Escape");
+  await backup.click({ position: { x: 3, y: 3 } });
+  assert.equal(await backup.isVisible(), true);
+  await backup.getByRole("button", { name: "Finish export" }).click();
+  await backup.click({ position: { x: 3, y: 3 } });
+  await backup.waitFor({ state: "hidden" });
+  assert.equal(await focusIsOn(backupTrigger), true);
+
+  const tagTrigger = launch("Open tag editor");
+  await tagTrigger.click();
+  const tags = page.getByRole("dialog", { name: "Edit tag" });
+  const field = tags.getByRole("textbox", { name: "Tag name" });
+  await field.waitFor();
+  assert.equal(await focusIsOn(field), true);
+  await field.press("End");
+  await field.press("!");
+  assert.equal(await field.inputValue(), "Original!");
+  await page.keyboard.press("Escape");
+  await tags.waitFor({ state: "hidden" });
+  assert.equal(await focusIsOn(tagTrigger), true);
+
+  const confirmTrigger = launch("Open confirmation");
+  await confirmTrigger.click();
+  const confirm = page.getByRole("dialog", { name: "Clear workspace" });
+  const cancel = confirm.getByRole("button", { name: "Cancel clear" });
+  await confirm.waitFor();
+  assert.equal(await focusIsOn(cancel), true);
+  const description = await confirm.getAttribute("aria-describedby");
+  assert.ok(description);
+  assert.equal(await page.locator("[id=" + JSON.stringify(description) + "]").textContent(), "Remove all drafts?");
+  await page.keyboard.press("Escape");
+  assert.equal(await focusIsOn(confirmTrigger), true);
+  await confirmTrigger.click();
+  await confirm.click({ position: { x: 3, y: 3 } });
+  await confirm.waitFor({ state: "hidden" });
+  assert.equal(await focusIsOn(confirmTrigger), true);
+  const count = scope.getByRole("status", { name: "Confirmations" });
+  assert.equal(await count.textContent(), "0");
+  await confirmTrigger.click();
+  await confirm.getByRole("button", { name: "Clear", exact: true }).click();
+  await confirm.waitFor({ state: "hidden" });
+  assert.equal(await count.textContent(), "1");
+}
+
 await build({ ...config, build: { minify: false, rollupOptions: { input: [join(config.root, "index.html"), join(config.root, "scope.html")] } } });
 const server = await preview({ ...config, preview: { host: "127.0.0.1", port: 0 } });
 let browser;
@@ -77,10 +136,11 @@ try {
   assert.ok(await page.getByRole("button", { name: "Uploading project" }).isDisabled());
   assert.equal(await page.getByRole("textbox", { name: "Legacy field" }).inputValue(), "Compatibility sample");
   assert.equal(await page.locator("body").evaluate(body => getComputedStyle(body).margin), "8px");
+  await verifyCompatibilityDialogs(page);
   await verifyReactScopes(page, server.resolvedUrls.local[0]);
   await verifyReactRecipe(page);
   assert.deepEqual(errors, []);
-  console.log("Verified the packed React controls, stylesheet and legacy field in an independent project");
+  console.log("Verified packed React controls, stylesheet, legacy fields and dialogs in an independent project");
 } finally {
   await browser?.close();
   await server.close();

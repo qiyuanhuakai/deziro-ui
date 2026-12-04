@@ -163,3 +163,16 @@ still point at v0.4.1. [Scoped PR](https://github.com/qiyuanhuakai/deziro-ui/pul
 | G5 | DezirClip now owns Native clipboard attachment parsing. Product pages still consume v0.4.1, and a full product window using the scoped package has yet to pass parity checks. [Product CI](https://github.com/qiyuanhuakai/dezirclip/actions/runs/47310597869) |
 | G6 | Both OS jobs build and verify package consumers. Publishing the new packages and validating downloads from the release remain open. |
 | G7 | Compatibility retirement, verification across the supported live platforms and release acceptance remain open. |
+
+## Shared modal lifecycle
+
+The scoped React Dialog and the compatibility Confirm, Tag and Backup
+components share the same modal lifecycle. The initial focus still belongs to
+each layout. Escape and backdrop cancellation respect the busy state and
+the surface's dismissal policy. Closing uses native focus restoration with a
+fallback for an opener that is still mounted. The confirmation names its
+title and message and starts with focus on Cancel.
+
+The scoped and compatibility Native dialogs use the same MyGo modal entry.
+The independent consumers exercise busy cancellation, dialog dismissal,
+action delivery, and returning focus to the original trigger.

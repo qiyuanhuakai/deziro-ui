@@ -30,7 +30,39 @@ func main() {
 		panic("independent project form did not submit its edited value")
 	}
 	verifyScopes()
+	verifyModalBusy()
 	verifyRecipe()
+}
+
+func verifyModalBusy() {
+	kit := controls.NewKit(theme.Select("light"), false)
+	open, busy := false, true
+	view := ui.NewTester(func(c *ui.Context) {
+		if kit.Button(c, controls.ButtonOptions{Label: "Open properties"}).Clicked() {
+			open = true
+		}
+		kit.DialogWithOptions(c, &open, controls.DialogOptions{Title: "Properties", Busy: busy}, func() {
+			ui.Text(c, "Current values")
+		})
+	}, 300, 220)
+	if err := view.Click("Open properties"); err != nil {
+		panic(err)
+	}
+	clickBackdrop := func() {
+		view.Press(1, 195)
+		view.Release(1, 195)
+	}
+	view.Key(0, ui.KeyEscape)
+	clickBackdrop()
+	if _, visible := view.Find("Properties"); !open || !visible {
+		panic("a native busy modal dismissed while handling cancel")
+	}
+	busy = false
+	view.Frame()
+	clickBackdrop()
+	if open || !view.Focused("Open properties") {
+		panic("closing on the backdrop did not restore the native trigger focus")
+	}
 }
 
 func verifyScopes() {

@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/modal"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
@@ -376,13 +377,10 @@ func (k Kit) TagNameField(c *ui.Context, value *string, label string, readOnly b
 
 func (k Kit) dialog(c *ui.Context, open *bool, title, closeLabel string, busy bool, widget string, body func()) {
 	style := k.style(widget)
-	ui.DialogBase(c, open, func(backdrop, panel ui.Element) {
+	modal.Open(c, open, title, busy, func(backdrop, panel ui.Element) {
 		backdrop.Background(styleColor(k.style(widget + "Backdrop").Fill))
 		width, _ := c.Size()
-		paint(panel.Label(title).Width(min(width-24, style.Width)).MinHeight(style.Height), style)
-		if busy && panel.Dismissed() {
-			*open = true
-		}
+		paint(panel.Width(min(width-24, style.Width)).MinHeight(style.Height), style)
 		ui.Column(c).Gap(12).Children(func() {
 			if closeLabel == "" {
 				ui.Row(c).AlignItems(ui.Center).Children(func() {

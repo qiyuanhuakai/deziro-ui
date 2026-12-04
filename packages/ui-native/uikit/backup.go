@@ -1,16 +1,16 @@
 package uikit
 
-import "github.com/egoist/mygo/ui"
+import (
+	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/modal"
+)
 
 func (k Kit) BackupDialog(c *ui.Context, open *bool, title string, busy bool, body, footer func()) {
 	style := k.style("backupDialog")
-	ui.DialogBase(c, open, func(backdrop, panel ui.Element) {
+	modal.Open(c, open, title, busy, func(backdrop, panel ui.Element) {
 		backdrop.Background(styleColor(k.style("backupBackdrop").Fill))
 		width, height := c.Size()
-		paint(panel.Label(title).Width(min(style.Width, max(0, width-40))), style)
-		if busy && panel.Dismissed() {
-			*open = true
-		}
+		paint(panel.Width(min(style.Width, max(0, width-40))), style)
 		maxHeight := max(40, height-40-style.Padding[0]-style.Padding[2]-style.BorderWidth*2)
 		ui.Column(c).FillWidth().MaxHeight(maxHeight).Children(func() {
 			titleStyle := k.style("backupTitle")

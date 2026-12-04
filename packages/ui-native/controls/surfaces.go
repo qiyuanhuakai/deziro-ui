@@ -3,6 +3,7 @@ package controls
 import (
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/material"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/modal"
 )
 
 // WithOpaqueOverlays selects the fallback for hosts that disable backdrop effects.
@@ -18,12 +19,22 @@ func (k Kit) Card(c *ui.Context) ui.Element {
 
 // Dialog builds a modal with the supplied accessible title and body.
 func (k Kit) Dialog(c *ui.Context, open *bool, title string, body func()) ui.Element {
-	return ui.DialogBase(c, open, func(backdrop, panel ui.Element) {
+	return k.DialogWithOptions(c, open, DialogOptions{Title: title}, body)
+}
+
+type DialogOptions struct {
+	Title string
+	// Busy prevents dismissal via Escape and the backdrop.
+	Busy bool
+}
+
+func (k Kit) DialogWithOptions(c *ui.Context, open *bool, options DialogOptions, body func()) ui.Element {
+	return modal.Open(c, open, options.Title, options.Busy, func(backdrop, panel ui.Element) {
 		backdrop.Background(ui.RGBA(0, 0, 0, 0.24))
 		width, _ := c.Size()
-		k.surface(c, panel.Label(title).Width(min(448, max(0, width-24))), "dialog", true)
+		k.surface(c, panel.Width(min(448, max(0, width-24))), "dialog", true)
 		ui.Column(c).Padding(16).Gap(8).Children(func() {
-			ui.Text(c, title)
+			ui.Text(c, options.Title)
 			body()
 		})
 	})

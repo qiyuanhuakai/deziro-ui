@@ -1,3 +1,6 @@
+import { useId, useRef } from "react";
+import { ModalSurface } from "../modal-surface.js";
+
 export interface ConfirmDialogProps {
   open: boolean;
   title: string;
@@ -9,8 +12,7 @@ export interface ConfirmDialogProps {
   onClose: () => void;
 }
 
-const ConfirmDialog = ({
-  open,
+function Confirmation({
   title,
   message,
   themeClass,
@@ -18,25 +20,30 @@ const ConfirmDialog = ({
   cancelLabel,
   onConfirm,
   onClose
-}: ConfirmDialogProps) => {
-  if (!open) return null;
+}: Omit<ConfirmDialogProps, "open">) {
+  const titleId = useId();
+  const messageId = useId();
+  const cancel = useRef<HTMLButtonElement>(null);
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className={["confirm-dialog", themeClass].filter(Boolean).join(" ")} onClick={(e) => e.stopPropagation()}>
-        <div className="confirm-dialog-title">{title}</div>
-        <div className="confirm-dialog-message">{message}</div>
+    <ModalSurface className="modal-overlay confirm-dialog-overlay" onDismiss={onClose} dismissOnBackdrop
+      aria-labelledby={titleId} aria-describedby={messageId} initialFocus={cancel}>
+      <div className={["confirm-dialog", themeClass].filter(Boolean).join(" ")}>
+        <div className="confirm-dialog-title" id={titleId}>{title}</div>
+        <div className="confirm-dialog-message" id={messageId}>{message}</div>
         <div className="confirm-dialog-buttons">
-          <button className="confirm-dialog-button" onClick={onClose}>
+          <button type="button" ref={cancel} className="confirm-dialog-button" onClick={onClose}>
             {cancelLabel}
           </button>
-          <button className="confirm-dialog-button primary" onClick={onConfirm}>
+          <button type="button" className="confirm-dialog-button primary" onClick={onConfirm}>
             {confirmLabel}
           </button>
         </div>
       </div>
-    </div>
+    </ModalSurface>
   );
-};
+}
 
-export default ConfirmDialog;
+export default function ConfirmDialog({ open, ...props }: ConfirmDialogProps) {
+  return open ? <Confirmation {...props} /> : null;
+}

@@ -7,8 +7,8 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const nativeModule = "github.com/qiyuanhuakai/deziro-ui/packages/ui-native";
-const versionPattern = /^v(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
-const revisionPattern = /^[0-9a-f]{40}$/;
+export const versionPattern = /^v(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
+export const revisionPattern = /^[0-9a-f]{40}$/;
 const use = "Usage: pnpm run verify:release-identity <vVERSION> <40-character SHA> <verified package dir> [--require-tags]";
 
 export function releaseTags(version, source, refs, requireTags = false) {
@@ -34,7 +34,7 @@ function run(command, args, cwd = root) {
   return execFileSync(command, args, { cwd, encoding: "utf8" }).trim();
 }
 
-function verify(version, source, dir, requireTags) {
+export function verifyReleaseIdentity(version, source, dir, requireTags = false) {
   assert.match(version, versionPattern, use);
   assert.match(source, revisionPattern, use);
   assert.equal(run("git", ["rev-parse", "HEAD"]), source, "Check out the exact candidate source");
@@ -71,5 +71,5 @@ function verify(version, source, dir, requireTags) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const [version, source, dir, flag, ...extra] = process.argv.slice(2);
   if (!version || !source || !dir || (flag && flag !== "--require-tags") || extra.length) throw Error(use);
-  console.log(JSON.stringify(verify(version, source, resolve(dir), flag === "--require-tags"), null, 2));
+  console.log(JSON.stringify(verifyReleaseIdentity(version, source, resolve(dir), flag === "--require-tags"), null, 2));
 }

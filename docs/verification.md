@@ -95,8 +95,37 @@ pnpm run verify:native-consumers --published "$version"
 The second command resolves the declared module versions without replacements
 or a Go workspace. It runs separate MIT controls and GPL presets consumers and
 verifies their module graphs. The local candidate profile resolves both
-modules to the candidate checkout. Publishing, asset readback and validation
-against new public tags remain separate release steps.
+modules to the candidate checkout.
+
+### Release workflow
+
+Prepare the React package version and the presets module's matching Native
+requirement in one commit. When this source enters the default branch, wait for
+the **Verify** push run. Select an attempt where both jobs and the required
+steps passed. A PR's synthetic merge checkout produces development evidence
+with its own identity.
+
+Dispatch **Release library** on the default branch with the version (including
+`v`), source SHA, Verify run ID and attempt number. The workflow checks
+ancestry and confirms the candidate uses the triggering branch's workflow files.
+It reads both jobs' immutable archives by artifact ID and verifies their
+GitHub digests. The Ubuntu tgz is the upload input. The version, source,
+Verify attempt, package file list and checksums are frozen in
+`release-candidate.json`.
+
+The workflow pushes missing tags atomically and rechecks all three peeled
+commits. It downloads both Go versions into a clean module cache, then runs
+the independent consumers. Publishing uses a draft and authenticated byte
+readback of its tgz and receipt. Finally it reads both assets from the public
+URLs and installs the public tgz into the React consumer. The release
+verification artifact records the Release and asset IDs and public result.
+
+For interrupted publication, reuse the same source, version and Verify
+attempt while the original artifacts are retained. Matching tags and
+validated assets are reused. Conflicting identities, expired verification
+artifacts or altered contents cause a failure before publication. A failure
+after the Release becomes public can be rerun with the same verified inputs to
+repeat public readback and the consumer test.
 
 ## Scoped theme trial
 
@@ -196,7 +225,7 @@ still point at v0.4.1. [Scoped PR](https://github.com/qiyuanhuakai/deziro-ui/pul
 | G3 | The scoped Button, Field, Slider, Dialog, Card, Select, nested menus, tabs, disclosure and virtual lists are exercised. The remaining controls and live accessibility still need validation. |
 | G4 | Six packaged light/dark recipes and separate author examples work in both renderers. The legacy CSS review preserves the source and reports unsupported rules. Full typography, component and shell migration remains open. |
 | G5 | DezirClip owns Native clipboard attachment parsing. Real X11 product builds compare the candidate library with v0.4.1 for clear-history confirmation and two backup dialogs. A full scoped product window still needs parity checks. [Product verification record](https://github.com/qiyuanhuakai/dezirclip/blob/bd907a8b7608eefc6e162b6a7dbadfa21bf2d421/docs/architecture-remaining-work.md#g5-产品弹窗对照) |
-| G6 | Both OS jobs build and verify package consumers. Publishing the new packages and validating downloads from the release remain open. |
+| G6 | Both OS jobs verify and retain package consumers. The release workflow uses the selected default-branch Verify attempt, validates the three tags and rechecks the public package. A new public release is still pending. |
 | G7 | Compatibility retirement, verification across the supported live platforms and release acceptance remain open. |
 
 ## Field semantics

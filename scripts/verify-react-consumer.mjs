@@ -226,6 +226,11 @@ assert.equal(sha256(readFileSync(archivePath)), digest, "The package changed dur
 const receipt = {
   source,
   input: mode === "--archive" ? "supplied-archive" : "packed-checkout",
+  verification: process.env.GITHUB_ACTIONS === "true" ? {
+    run: process.env.GITHUB_RUN_ID,
+    attempt: process.env.GITHUB_RUN_ATTEMPT,
+    os: process.env.RUNNER_OS,
+  } : null,
   package: installed.name,
   version: installed.version,
   archive: mode === "--archive" ? basename(value) : archive,

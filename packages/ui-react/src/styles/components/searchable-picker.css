@@ -1,0 +1,57 @@
+:where([data-deziro-theme]) .deziro-picker {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-block-size: 0;
+  gap: var(--deziro-field-gap, .5rem);
+}
+
+:where([data-deziro-theme]) .deziro-picker-query {
+  min-block-size: var(--deziro-control-height, 2.25rem);
+  padding-inline: var(--deziro-control-padding, .75rem);
+  border: var(--deziro-border-width, 1px) solid var(--deziro-border, #85868a);
+  border-radius: var(--deziro-radius, .5rem);
+  background: var(--deziro-surface, #fff);
+  color: var(--deziro-text, #191b20);
+  font: inherit;
+}
+
+:where([data-deziro-theme]) :is(.deziro-picker-query, .deziro-picker-row):focus-visible {
+  outline: 2px solid var(--deziro-focus, #1757c2);
+  outline-offset: -2px;
+}
+
+:where([data-deziro-theme]) .deziro-picker-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+:where([data-deziro-theme]) .deziro-picker-row {
+  cursor: pointer;
+  border-radius: var(--deziro-radius, .5rem);
+  padding: .375rem var(--deziro-control-padding, .75rem);
+  color: var(--deziro-text, #191b20);
+  transition: background-color var(--deziro-transition, 120ms);
+}
+
+:where([data-deziro-theme]) .deziro-picker-row:is(:hover, [data-active]) {
+  background: var(--deziro-selected, #e9edf3);
+}
+
+:where([data-deziro-theme]) .deziro-picker-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:where([data-deziro-theme]) :is(.deziro-picker-detail, .deziro-picker-empty) {
+  color: var(--deziro-muted, #525661);
+}
+
+:where([data-deziro-theme]) .deziro-picker-detail {
+  font-size: .85em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([data-deziro-theme]) .deziro-picker-row { transition: none; }
+}

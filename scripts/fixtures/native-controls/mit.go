@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"slices"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/egoist/mygo/ui"
@@ -80,6 +81,7 @@ func main() {
 	verifySections()
 	verifyVirtualList()
 	verifyRadialMenu()
+	verifySearchablePicker()
 	verifyRecipe()
 }
 
@@ -125,6 +127,84 @@ func verifyRadialMenu() {
 		}
 	}
 	fmt.Println("Verified clipped file actions in four Native radial placements")
+}
+
+func verifySearchablePicker() {
+	all := []patterns.PickerItem{
+		{Label: "Orchard map", Detail: "Drawing"},
+		{Label: "Orchard budget", Detail: "Spreadsheet"},
+		{Label: "Archive", Detail: "Folder"},
+	}
+	var query, previous string
+	var opened []string
+	selected := 0
+	state := &ui.ListState{}
+	style := patterns.PickerStyle{Radius: 6, Selection: ui.Hex("#cbdcf3")}
+	view := ui.NewTester(func(c *ui.Context) {
+		ui.Column(c).Children(func() {
+			field := patterns.PickerQuery(c.Key("filter"), &query, "Filter files", style).AutoFocus()
+			items := slices.DeleteFunc(slices.Clone(all), func(item patterns.PickerItem) bool {
+				return !strings.Contains(strings.ToLower(item.Label), strings.ToLower(query))
+			})
+			if query != previous {
+				selected, previous = 0, query
+			}
+			activate := func(i int) {
+				if i >= 0 && i < len(items) {
+					opened = append(opened, items[i].Label)
+				}
+			}
+			field.OnTextKey(func(key ui.TextKey) bool {
+				switch key.Key {
+				case ui.KeyDown:
+					if len(items) > 0 {
+						selected = min(selected+1, len(items)-1)
+					}
+				case ui.KeyEnter:
+					activate(selected)
+				default:
+					return false
+				}
+				return true
+			})
+			patterns.PickerResults(c.Key("results"), state, patterns.PickerResultsOptions{
+				Style: style, Count: len(items), Selected: &selected, Label: "Matching files",
+				Item:       func(i int) (patterns.PickerItem, bool) { return items[i], true },
+				Key:        func(i int) any { return items[i].Label },
+				OnActivate: activate,
+				Empty:      func() { ui.Text(c, "No matching files") },
+			})
+		})
+	}, 320, 192)
+	view.Type("orchard")
+	if _, found := view.Find("Archive"); found {
+		panic("a nonmatching file stayed visible")
+	}
+	view.Key(0, ui.KeyDown)
+	view.Key(0, ui.KeyEnter)
+	if !view.Focused("Filter files") || !slices.Equal(opened, []string{"Orchard budget"}) {
+		panic(fmt.Sprintf("keyboard activation left the query field or selected the wrong file: %v", opened))
+	}
+	marker, found := view.AccessByRole(ui.RoleButton, "Orchard budget")
+	if !found || marker.Description != "Spreadsheet" {
+		panic(fmt.Sprintf("picker result lost its accessible description: %+v", marker))
+	}
+	if err := view.Click("Orchard map"); err != nil {
+		panic(err)
+	}
+	if !slices.Equal(opened, []string{"Orchard budget", "Orchard map"}) {
+		panic(fmt.Sprintf("picker click did not activate exactly one file: %v", opened))
+	}
+	if err := view.Click("Filter files"); err != nil {
+		panic(err)
+	}
+	view.Key(ui.Cmd, ui.KeyA)
+	view.Type("missing")
+	view.Key(0, ui.KeyEnter)
+	if _, found := view.Find("No matching files"); !found || len(opened) != 2 {
+		panic("an empty results viewport accepted an action or hid the caller's message")
+	}
+	fmt.Println("Verified searchable Native file picker with independent input and result actions")
 }
 
 func verifySlider() {

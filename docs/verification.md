@@ -355,3 +355,23 @@ both renderers in all four placements. The packed Web fixture verifies
 physical pointer hits, motion and keyboard activation. The Native tester
 verifies the public button state, hit regions, motion and click modifiers.
 The legacy Quick Paste exports call the same geometry implementation.
+
+## Searchable picker
+
+Use `SearchablePicker` from `@deziro/ui-react/patterns` with controlled query,
+visible items and an active index. The picker manages keyboard routing
+within its field and results, scrolls the active item into view, and emits
+highlight and activation callbacks. Enter during IME composition stays
+with the input. The caller supplies filtering, selection policy, empty
+text and action delivery.
+
+Native uses `patterns.PickerQuery` with `patterns.PickerResults`. The latter
+uses a virtualized MyGo List and sends the activation after the visible
+rows finish drawing. Caller-provided keys keep the viewport stable and the
+caller owns query input events, the selection and rendering theme. The
+legacy Quick Paste row and field forward to the same implementations.
+
+The independent file fixtures verify filtering, keyboard navigation,
+query focus, pointer activation and an empty result. The React fixture
+also sends a composing Enter and verifies that scrolling keeps the
+active file visible. Native verifies the accessible result description.

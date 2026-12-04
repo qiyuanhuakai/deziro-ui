@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, ContextMenu, Dialog, Disclosure, Field, Menu, Select, Slider, Tabs, type ContextMenuProps } from "@deziro/ui-react/controls";
-import { Card, RadialMenu, SearchField, VirtualList, type RadialDock, type VirtualListHandle, type VirtualListPage } from "@deziro/ui-react/patterns";
+import { Card, RadialMenu, SearchablePicker, SearchField, VirtualList, type RadialDock, type VirtualListHandle, type VirtualListPage } from "@deziro/ui-react/patterns";
 import { ThemeRoot, type ResolvedTheme } from "@deziro/ui-react/theme";
 import ThemedSelect from "@deziro/ui-react/components/ThemedSelect";
 import switchyard from "./switchyard.json";
@@ -275,6 +275,28 @@ function FileActions() {
   </section>;
 }
 
+const documents = Array.from({ length: 18 }, (_, id) => ({
+  id, label: "File " + String(id).padStart(2, "0"), detail: "Project documents",
+}));
+
+function FilePicker() {
+  const [query, setQuery] = useState("");
+  const [active, setActive] = useState(0);
+  const [opened, setOpened] = useState<string[]>([]);
+  const items = documents.filter(item => item.label.toLowerCase().includes(query.toLowerCase()));
+
+  return <section aria-label="Open a file">
+    <div style={{ display: "flex", height: 170 }}>
+      <SearchablePicker label="Filter files" query={query} items={items} activeIndex={active}
+        empty="No matching files" onQueryChange={next => { setQuery(next); setActive(0); }}
+        onMove={delta => setActive(index => Math.max(0, Math.min(index + delta, items.length - 1)))}
+        onHighlight={item => setActive(items.indexOf(item))}
+        onActivate={item => setOpened(files => [...files, item.label])} />
+    </div>
+    <output aria-label="Opened files">{opened.join(", ")}</output>
+  </section>;
+}
+
 createRoot(document.getElementById("list-root")!).render(
-  <ThemeRoot theme={paper}><FileShelf /><FilePages /><FileActions /></ThemeRoot>,
+  <ThemeRoot theme={paper}><FileShelf /><FilePages /><FileActions /><FilePicker /></ThemeRoot>,
 );

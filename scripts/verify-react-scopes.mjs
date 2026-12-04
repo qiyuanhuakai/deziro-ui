@@ -373,4 +373,29 @@ async function verifyVirtualLists(page, button) {
   await mark.press("Enter");
   assert.equal(await output.textContent(), "5");
   console.log("Verified file actions through the packed radial menu in full, left, right and top placements");
+
+  const picker = page.getByRole("region", { name: "Open a file" });
+  const query = picker.getByRole("textbox", { name: "Filter files", exact: true });
+  const opened = picker.getByRole("status", { name: "Opened files", exact: true });
+  await query.fill("File 1");
+  assert.equal(await picker.getByRole("button").count(), 8);
+  for (let step = 0; step < 6; step++) await query.press("ArrowDown");
+  const current = picker.getByRole("button", { name: "File 16", exact: true });
+  assert.equal(await current.getAttribute("aria-current"), "true");
+  assert.equal(await query.evaluate(node => node === node.ownerDocument.activeElement), true);
+  await page.waitForFunction(() => document.querySelector(".deziro-picker-list")?.scrollTop > 0);
+  await query.dispatchEvent("keydown", { key: "Enter", isComposing: true });
+  assert.equal(await opened.textContent(), "");
+  await query.press("Enter");
+  assert.equal(await opened.textContent(), "File 16");
+  const other = picker.getByRole("button", { name: "File 17", exact: true });
+  await other.focus();
+  await other.press("Space");
+  await picker.getByRole("button", { name: "File 13", exact: true }).click();
+  assert.equal(await opened.textContent(), "File 16, File 17, File 13");
+  await query.fill("missing");
+  await picker.getByText("No matching files", { exact: true }).waitFor();
+  await query.press("Enter");
+  assert.equal(await opened.textContent(), "File 16, File 17, File 13");
+  console.log("Verified packed searchable picker filtering, retained input focus and keyboard and pointer actions");
 }

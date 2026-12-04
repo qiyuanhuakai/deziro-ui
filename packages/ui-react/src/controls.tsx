@@ -33,5 +33,5 @@ export function Field({ label, description, id, className, style, "aria-describe
 
 export { Dialog } from "./dialog.js";
 export type { DialogProps } from "./dialog.js";
-export { Menu, Select } from "./choices.js";
-export type { Choice, MenuProps, SelectProps } from "./choices.js";
+export { ContextMenu, Menu, Select } from "./choices.js";
+export type { Choice, ContextMenuProps, MenuOption, MenuProps, SelectProps } from "./choices.js";

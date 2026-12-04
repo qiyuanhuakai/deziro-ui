@@ -158,7 +158,7 @@ still point at v0.4.1. [Scoped PR](https://github.com/qiyuanhuakai/deziro-ui/pul
 | G0 | The inventory maps legacy owners. The legacy profile builds both renderers and checks 12 FlatWhite gallery scenarios. |
 | G1 | React exposes controls, patterns, scoped styles and an optional shell. The Native MIT controls fixture compiles without product or preset dependencies. The compatibility profile exercises the old exports. |
 | G2 | Independent browser and Native fixtures exercise sibling and nested themes, popup scope and cleanup. System accessibility, live IME and scroll restoration across geometry changes still need validation. |
-| G3 | The scoped Button, Field, Dialog, Card and choice controls are exercised. Multi-level menus, tabs, disclosure, virtual lists and the remaining control contracts still need implementation or validation. |
+| G3 | The scoped Button, Field, Dialog, Card, Select and nested menus are exercised. Tabs, disclosure, virtual lists and the remaining control contracts still need implementation or validation. |
 | G4 | Six packaged light/dark recipes and separate author examples work in both renderers. The legacy CSS review preserves the source and reports unsupported rules. Full typography, component and shell migration remains open. |
 | G5 | DezirClip owns Native clipboard attachment parsing. Real X11 product builds compare the candidate library with v0.4.1 for clear-history confirmation and two backup dialogs. A full scoped product window still needs parity checks. [Product verification record](https://github.com/qiyuanhuakai/dezirclip/blob/bd907a8b7608eefc6e162b6a7dbadfa21bf2d421/docs/architecture-remaining-work.md#g5-产品弹窗对照) |
 | G6 | Both OS jobs build and verify package consumers. Publishing the new packages and validating downloads from the release remain open. |
@@ -183,3 +183,20 @@ candidate. In Liquid Glass light on X11, the real Escape key dismissed all
 three candidate dialogs and restored trigger focus. The sampled confirmation
 was two pixels wider with the candidate, and its other recorded appearance
 properties and both backup measurements matched. [Packed verification](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47314063593)
+
+## Scoped menu and context menu
+
+Each renderer uses the same themed menu implementation for button and
+context-menu entry points. The independent consumers exercise three menu
+levels, disabled items, action delivery, keyboard return to the parent
+item, final focus restoration, and a menu inside a modal.
+
+The packed React fixture also exercises a narrow RTL viewport with the
+parent and child visible side by side, pointer selection and outside
+dismissal. WebKitGTK 2.52.6 was checked in a private X11 window with
+actual X11 input, covering a three-level RTL menu in a modal and a
+right-click action in a submenu. The package used for that local check
+had SHA-256 `8f569b70c862b8707d7d655acf44f6ca8f05963fb7807316bb0eb00e58e92e69`.
+The Native consumer runs MyGo's input tester and also uses right-click and
+Shift+F10. System assistive technology and deployment of the scoped
+menus in DezirClip are separate remaining checks.

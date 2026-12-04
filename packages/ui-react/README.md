@@ -29,4 +29,11 @@ import liquidGlass from "@deziro/ui-react/recipes/liquid-glass.json";
 The recipe export IDs are `retro`, `mica`, `acrylic`, `macos` (FlatWhite),
 `liquid-glass` and `scifi`.
 
+Pass nested choices through `MenuOption.children`. The same options work in
+`Menu` and `ContextMenu`, and `onPick` receives the selected leaf ID.
+Mount `ContextMenu` under the theme of its `anchor`. Pass a viewport
+`point` from the context-menu event and unmount on `onDismiss`. Omit the
+point for keyboard invocation. Choosing an action or dismissing with Escape
+returns focus to the trigger. Escape in a submenu returns to its parent item.
+
 The gallery under showcase uses synthetic data. Run the development server and open the gallery path with theme, mode, fixture and state query parameters to see one component state.

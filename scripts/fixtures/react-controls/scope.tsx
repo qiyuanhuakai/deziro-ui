@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Button, Dialog, Field, Menu, Select } from "@deziro/ui-react/controls";
+import { Button, ContextMenu, Dialog, Field, Menu, Select, type ContextMenuProps } from "@deziro/ui-react/controls";
 import { Card } from "@deziro/ui-react/patterns";
 import { ThemeRoot, type ResolvedTheme } from "@deziro/ui-react/theme";
 import switchyard from "./switchyard.json";
@@ -27,6 +27,19 @@ const dusk: ResolvedTheme = { id: "dusk", mode: "dark", tokens: {
 } };
 const states = [{ id: "todo", label: "To do" }, { id: "blocked", label: "Blocked", disabled: true },
   { id: "doing", label: "In progress" }, { id: "done", label: "Done" }];
+const projectActions = [
+  { id: "copy", label: "Copy project" },
+  { id: "locked", label: "Publish locked project", disabled: true },
+  { id: "organize", label: "Organize project", children: [
+    { id: "blocked-archive", label: "Archive as admin", disabled: true },
+    { id: "archive", label: "Archive project" },
+    { id: "destination", label: "Move to folder", children: [
+      { id: "design", label: "Design folder" },
+      { id: "research", label: "Research folder" },
+    ] },
+  ] },
+  { id: "rename", label: "Rename project" },
+];
 
 function Editor() {
   const [open, setOpen] = useState(false);
@@ -34,6 +47,8 @@ function Editor() {
   const [state, setState] = useState("todo");
   const [note, setNote] = useState("Draft title");
   const [picked, setPicked] = useState("");
+  const [context, setContext] = useState<Pick<ContextMenuProps, "anchor" | "point"> | null>(null);
+  const [fileAction, setFileAction] = useState("");
 
   return <div onKeyDown={event => {
     if (event.key !== "F2") return;
@@ -50,8 +65,7 @@ function Editor() {
             <Button onClick={() => setOpen(true)}>Edit project</Button>
             <Dialog open={open} title="Edit project status" onDismiss={() => setOpen(false)}>
               <Select label="Status" options={states} value={state} onChange={setState} />
-              <Menu label="Project actions" options={[{ id: "copy", label: "Copy project" },
-                { id: "archive", label: "Archive project" }]} onPick={setPicked} />
+              <Menu label="Project actions" options={projectActions} onPick={setPicked} />
               <output aria-label="Chosen action">{picked}</output>
               <Button onClick={() => setOpen(false)}>Close editor</Button>
             </Dialog>
@@ -60,7 +74,20 @@ function Editor() {
       </section>
     </ThemeRoot>
     <ThemeRoot theme={paper} overrides={{ accent: "#422075" }}>
-      <section aria-label="Sibling workspace"><Button tone="primary">Sibling action</Button></section>
+      <section aria-label="Sibling workspace">
+        <Button tone="primary">Sibling action</Button>
+        <Button onContextMenu={event => {
+          event.preventDefault();
+          setContext({ anchor: event.currentTarget, point: { x: event.clientX, y: event.clientY } });
+        }} onKeyDown={event => {
+          if (event.key !== "F10" || !event.shiftKey) return;
+          event.preventDefault();
+          setContext({ anchor: event.currentTarget });
+        }}>Project file</Button>
+        <output aria-label="File action">{fileAction}</output>
+        {context && <ContextMenu {...context} label="File actions" options={projectActions}
+          onDismiss={() => setContext(null)} onPick={setFileAction} />}
+      </section>
     </ThemeRoot>
   </div>;
 }

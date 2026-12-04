@@ -2,6 +2,12 @@
 
 Import the uikit package from this MIT Go module. Set the Kit's Mode to light or dark, call Apply at the start of the view, and use its components with application-owned state and callbacks. NewKit accepts a caller-supplied palette and widget styles.
 
+The scoped `controls.Kit` applies the same menu paint and interaction to
+`Menu` and `ContextMenu`. Set `MenuChoice.Children` on a branch and use
+the callback for the selected leaf ID. Call `ContextMenu` with an existing
+element inside its theme scope. It supports secondary click, the menu key
+and Shift+F10 on the focused element.
+
 The separate GPL ui-presets module contains six palettes and widget measurements generated from the corresponding Web styles. From the repository root, use the following commands to verify the generated styles and the native control behavior.
 
     node scripts/generate-native-ui-themes.mjs --check

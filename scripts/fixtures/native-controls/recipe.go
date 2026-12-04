@@ -414,22 +414,34 @@ func verifyPlainRecipe() {
 }
 
 func verifyRecipeSurfaces(kit controls.Kit) {
-	var dialogOpen, menuOpen bool
-	var chosen string
+	var dialogOpen, menuOpen, contextOpen bool
+	var chosen []string
+	choices := []controls.MenuChoice{
+		{ID: "reserved", Label: "Reserved track", Disabled: true},
+		{ID: "north", Label: "North track"},
+		{ID: "west", Label: "West track", Selected: true},
+		{ID: "reports", Label: "Track reports", Children: []controls.MenuChoice{
+			{ID: "restricted", Label: "Restricted report", Disabled: true},
+			{ID: "summary", Label: "Track summary"},
+			{ID: "period", Label: "Choose period", Children: []controls.MenuChoice{
+				{ID: "daily", Label: "Daily period"},
+				{ID: "weekly", Label: "Weekly period"},
+			}},
+		}},
+	}
+	pick := func(id string) { chosen = append(chosen, id) }
 	view := ui.NewTester(func(c *ui.Context) {
 		kit.Scope(c).Children(func() {
 			kit.Card(c).Label("Signal card").Width(180).Height(42).Children(func() {
 				ui.Text(c, "Signal report")
 			})
-			if kit.Button(c, controls.ButtonOptions{Label: "Open signal editor"}).Clicked() {
+			editor := kit.Button(c, controls.ButtonOptions{Label: "Open signal editor"})
+			if editor.Clicked() {
 				dialogOpen = true
 			}
+			kit.ContextMenu(c, editor, &contextOpen, choices, pick)
 			kit.Dialog(c, &dialogOpen, "Signal editor", func() {
-				kit.Menu(c, &menuOpen, "Track actions", []controls.MenuChoice{
-					{ID: "reserved", Label: "Reserved track", Disabled: true},
-					{ID: "north", Label: "North track"},
-					{ID: "west", Label: "West track", Selected: true},
-				}, func(id string) { chosen = id })
+				kit.Menu(c, &menuOpen, "Track actions", choices, pick)
 			})
 		})
 	}, 420, 260)
@@ -467,12 +479,56 @@ func verifyRecipeSurfaces(kit controls.Kit) {
 	}
 	click("Track actions")
 	click("North track")
-	if chosen != "north" || menuOpen {
+	if len(chosen) != 1 || chosen[0] != "north" || menuOpen {
 		panic("the Native recipe menu did not complete the selected action")
+	}
+	click("Track actions")
+	view.Key(0, ui.KeyEnd)
+	view.Key(0, ui.KeyRight)
+	if !view.Focused("Track summary") {
+		panic("the Native submenu did not skip its disabled first action")
+	}
+	view.Key(0, ui.KeyEnd)
+	view.Key(0, ui.KeyRight)
+	if !view.Focused("Daily period") {
+		panic("the Native menu did not open the third level")
+	}
+	view.Key(0, ui.KeyEscape)
+	if !view.Focused("Choose period") || view.HasText("Daily period") {
+		panic("Escape did not return to the Native parent menu item")
+	}
+	view.Key(0, ui.KeyLeft)
+	if !view.Focused("Track reports") || view.HasText("Choose period") || len(chosen) != 1 {
+		panic("Left did not return to the root Native menu")
+	}
+	view.Key(0, ui.KeyRight)
+	view.Key(0, ui.KeyEnd)
+	view.Key(0, ui.KeyEnter)
+	view.Key(0, ui.KeyEnd)
+	view.Key(0, ui.KeyEnter)
+	if len(chosen) != 2 || chosen[1] != "weekly" || menuOpen || !view.Focused("Track actions") {
+		panic("the third-level action did not fire once and restore Native trigger focus")
 	}
 	view.Key(0, ui.KeyEscape)
 	if dialogOpen || !view.Focused("Open signal editor") {
 		panic("dismissing the Native recipe dialog did not return focus")
 	}
-	fmt.Println("Verified generated card, dialog material fallback, menu actions and focus in the Native consumer")
+	if err := view.RightClick("Open signal editor"); err != nil || !contextOpen {
+		panic(fmt.Sprintf("the scoped Native context menu did not open on right-click: %v", err))
+	}
+	reports := read("Track reports")
+	view.Move(reports.X+reports.W/2, reports.Y+reports.H/2)
+	click("Track summary")
+	if contextOpen || len(chosen) != 3 || chosen[2] != "summary" {
+		panic("the scoped context menu did not select its submenu action")
+	}
+	view.Key(ui.Shift, ui.KeyF10)
+	if !contextOpen {
+		panic("Shift+F10 did not open the scoped Native context menu")
+	}
+	view.Key(0, ui.KeyEscape)
+	if contextOpen || !view.Focused("Open signal editor") {
+		panic("the Native context menu did not restore focus after Escape")
+	}
+	fmt.Println("Verified card, dialog fallback, nested menu actions and focus in the Native consumer")
 }

@@ -215,6 +215,18 @@
   font: inherit;
   text-align: start;
   cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.deziro-choice-item[aria-haspopup="menu"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.deziro-submenu-arrow:dir(rtl) {
+  transform: rotate(180deg);
 }
 
 .deziro-choice-item[aria-selected="true"] {
@@ -223,7 +235,7 @@
   --deziro-paint-selected-border: var(--deziro-recipe-selected-border);
 }
 
-.deziro-choice-item:not(:disabled):is(:hover, :focus-visible) {
+.deziro-choice-item:not(:disabled):is(:hover, :focus-visible, [aria-expanded="true"]) {
   --deziro-paint-hover-fill: var(--deziro-recipe-hover-fill, var(--deziro-paint-selected-fill, var(--deziro-selected, #dce8fb)));
   --deziro-paint-hover-text: var(--deziro-recipe-hover-text);
   --deziro-paint-hover-border: var(--deziro-recipe-hover-border);

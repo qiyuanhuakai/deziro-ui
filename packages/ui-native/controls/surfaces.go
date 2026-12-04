@@ -1,6 +1,8 @@
 package controls
 
 import (
+	"slices"
+
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/material"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/modal"
@@ -43,32 +45,67 @@ func (k Kit) DialogWithOptions(c *ui.Context, open *bool, options DialogOptions,
 type MenuChoice struct {
 	ID, Label          string
 	Selected, Disabled bool
+	// Children makes this row a submenu. An empty, non-nil submenu is disabled.
+	Children []MenuChoice
 }
 
-// Menu draws a trigger and a keyboard-navigable popup of actions.
+func (choice MenuChoice) unavailable() bool {
+	return choice.Disabled || choice.Children != nil && len(choice.Children) == 0
+}
+
+// Menu draws a trigger and themed, keyboard-navigable levels of actions.
 func (k Kit) Menu(c *ui.Context, open *bool, label string, choices []MenuChoice, onPick func(string)) ui.Element {
+	unavailable := !slices.ContainsFunc(choices, func(choice MenuChoice) bool { return !choice.unavailable() })
+	if unavailable && open != nil {
+		*open = false
+	}
 	m := ui.MenuBase(c, open)
-	trigger := k.styleButton(c, m.Trigger, ButtonOptions{Label: label}, len(choices) == 0)
+	trigger := k.styleButton(c, m.Trigger, ButtonOptions{Label: label}, unavailable)
 	m.Popup(func(panel ui.Element) {
-		k.surface(c, panel.Padding(4).Margin(4, 0, 0, 0), "menu", true)
-		ui.Column(c).Children(func() {
-			for _, choice := range choices {
-				var row ui.Element
-				if choice.Selected {
-					row = m.RadioItem(true)
-				} else {
-					row = m.Item()
-				}
-				row.Label(choice.Label).Disabled(choice.Disabled).MinHeight(30).Padding(4, 10)
-				k.menuItem(c, row, choice)
-				row.Children(func() { ui.Text(c, choice.Label).PassThrough() })
-				if row.Clicked() && onPick != nil {
-					onPick(choice.ID)
-				}
-			}
-		})
+		k.menuLevel(c, m, panel.Margin(4, 0, 0, 0), choices, onPick)
 	})
 	return trigger
+}
+
+// ContextMenu attaches the same themed menu levels to an existing element.
+func (k Kit) ContextMenu(c *ui.Context, target ui.Element, open *bool, choices []MenuChoice, onPick func(string)) {
+	m := ui.ContextMenuBase(c, target, open)
+	m.Popup(func(panel ui.Element) { k.menuLevel(c, m, panel, choices, onPick) })
+}
+
+func (k Kit) menuLevel(c *ui.Context, menu ui.MenuParts, panel ui.Element, choices []MenuChoice, onPick func(string)) {
+	k.surface(c, panel.Padding(4), "menu", true)
+	ui.Column(c).Children(func() {
+		for _, choice := range choices {
+			var row ui.Element
+			switch {
+			case choice.Children != nil:
+				row = menu.SubmenuItem()
+			case choice.Selected:
+				row = menu.RadioItem(true)
+			default:
+				row = menu.Item()
+			}
+			row.Label(choice.Label).Disabled(choice.unavailable()).MinHeight(30).Padding(4, 10)
+			k.menuItem(c, row, choice)
+			row.Gap(6).Children(func() {
+				label := ui.Text(c, choice.Label).PassThrough()
+				if choice.Children != nil {
+					label.Grow(1).MinWidth(0)
+					arrow := "›"
+					if c.Direction() == ui.RightToLeft {
+						arrow = "‹"
+					}
+					ui.Text(c, arrow).Shrink(0).PassThrough()
+				}
+			})
+			if choice.Children != nil {
+				menu.Submenu(row, func(child ui.Element) { k.menuLevel(c, menu, child, choice.Children, onPick) })
+			} else if row.Clicked() && onPick != nil {
+				onPick(choice.ID)
+			}
+		}
+	})
 }
 
 func (k Kit) surface(c *ui.Context, view ui.Element, component string, popup bool) ui.Element {
@@ -103,7 +140,7 @@ func (k Kit) menuItem(c *ui.Context, row ui.Element, choice MenuChoice) {
 	palette := k.Theme(c)
 	style := paint{text: palette.Text}
 	state := controlState{
-		selected: choice.Selected, hovered: row.Highlighted(), pressed: row.Pressed(), disabled: choice.Disabled,
+		selected: choice.Selected, hovered: row.Highlighted(), pressed: row.Pressed(), disabled: choice.unavailable(),
 	}
 	if choice.Selected || state.hovered {
 		style.fill = palette.Selection

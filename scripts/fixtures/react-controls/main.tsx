@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, Field } from "@deziro/ui-react/controls";
-import { FieldGroup } from "@deziro/ui-react/patterns";
+import { FieldGroup, Header } from "@deziro/ui-react/patterns";
 import { TextField } from "@deziro/ui-react/components/TextField";
 import { BackupActions, BackupDialog } from "@deziro/ui-react/components/BackupDialog";
 import ConfirmDialog from "@deziro/ui-react/components/ConfirmDialog";
@@ -25,6 +25,16 @@ function ProjectEditor() {
     <TextField aria-label="Legacy field" defaultValue="Compatibility sample" />
     <output aria-label="Saved project">{saved}</output>
   </form>;
+}
+
+function ProjectHeader() {
+  const [archived, setArchived] = useState(false);
+  return <Header aria-label="Workspace" heading={<strong>Orchard</strong>}
+    leading={<Button onClick={() => setArchived(false)}>Back to projects</Button>}
+    actions={<Button aria-pressed={archived} onClick={() => setArchived(value => !value)}>Archive project</Button>}
+    rowAttributes={{ "data-workspace-header": "toolbar" }}>
+    <output aria-label="Project state">{archived ? "Archived" : "Active"}</output>
+  </Header>;
 }
 
 function CompatibilityDialogs() {
@@ -51,4 +61,4 @@ function CompatibilityDialogs() {
   </section>;
 }
 
-createRoot(document.getElementById("root")!).render(<><ProjectEditor /><CompatibilityDialogs /></>);
+createRoot(document.getElementById("root")!).render(<><ProjectHeader /><ProjectEditor /><CompatibilityDialogs /></>);

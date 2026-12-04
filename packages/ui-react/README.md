@@ -36,4 +36,10 @@ Mount `ContextMenu` under the theme of its `anchor`. Pass a viewport
 point for keyboard invocation. Choosing an action or dismissing with Escape
 returns focus to the trigger. Escape in a submenu returns to its parent item.
 
+`Header` from `@deziro/ui-react/patterns` lays out a heading, an optional leading
+control, actions, and content below the top row. Supply the controls and handlers
+from your application. Set `rowAttributes` for host-specific data attributes on
+the top row. Existing `AppHeader` consumers can migrate by moving navigation and
+action state to their application and rendering those controls in the slots.
+
 The gallery under showcase uses synthetic data. Run the development server and open the gallery path with theme, mode, fixture and state query parameters to see one component state.

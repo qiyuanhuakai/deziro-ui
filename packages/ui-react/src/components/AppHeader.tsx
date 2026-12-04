@@ -1,4 +1,5 @@
 import { startTransition, useEffect, useRef } from "react";
+import { Header } from "./Header";
 import { ClipboardSearch, type ClipboardSearchProps } from "./ClipboardSearch";
 
 export type { HeaderTagFilter, TagFilterHandle } from "./ClipboardSearch";
@@ -35,6 +36,7 @@ export interface AppHeaderProps extends ClipboardSearchProps {
   showSearchBox: boolean;
 }
 
+/** @deprecated Use Header from the patterns entry point with application-owned navigation. */
 const AppHeader = ({
   desktopInteractions, pending, failed, onPinChange, onHide, onActivate,
   dragAttributes, renderTagFilter, contentTypes,
@@ -85,102 +87,92 @@ const AppHeader = ({
   const revealSearchBox = searchBoxVisible && !visibleBeforePanel.current;
 
   return (
-  <header {...dragAttributes}>
-    <div className="header-top" {...dragAttributes}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-        {(showSettings || showTagManager || showEmojiPanel) && (
-          <button className="btn-icon" aria-label={t("common_close")} onClick={() => {
-            if (showEmojiPanel) setShowEmojiPanel(false);
-            else if (showTagManager) setShowTagManager(false);
-            else setShowSettings(false);
-          }}>
-            <ChevronLeft size={18} />
-          </button>
-        )}
-        <span className="header-title">
-          {showEmojiPanel
-            ? (t('emoji_panel') || '表情包')
-            : showTagManager && tagManagerEnabled
-              ? (t('tag_manager') || '标签管理')
-              : showSettings
-                ? t('settings')
-                : t('app_name')}
-        </span>
-      </div>
-      <div style={{ display: 'flex', gap: '4px' }}>
-        {/* Pin Button - Always visible but single instance */}
-        <button
-          className={`btn-icon btn-icon-scalable btn-icon-size-header ${isWindowPinned ? 'active' : ''}`}
-          disabled={!desktopInteractions}
-          title={t(desktopInteractions ? 'pin' : pending ? 'platform_capabilities_checking' : failed ? 'platform_capabilities_unavailable' : 'wayland_interaction_unavailable')}
-          onClick={() => onPinChange(!isWindowPinned)}
-        >
-          {isWindowPinned ? <PinOff size={16} /> : <Pin size={16} />}
+    <Header {...dragAttributes} rowAttributes={dragAttributes}
+      heading={showEmojiPanel
+        ? (t('emoji_panel') || '表情包')
+        : showTagManager && tagManagerEnabled
+          ? (t('tag_manager') || '标签管理')
+          : showSettings ? t('settings') : t('app_name')}
+      leading={panelOnTop && (
+        <button className="btn-icon" aria-label={t("common_close")} onClick={() => {
+          if (showEmojiPanel) setShowEmojiPanel(false);
+          else if (showTagManager) setShowTagManager(false);
+          else setShowSettings(false);
+        }}>
+          <ChevronLeft size={18} />
         </button>
+      )}
+      actions={<>
+      <button
+        className={`btn-icon btn-icon-scalable btn-icon-size-header ${isWindowPinned ? 'active' : ''}`}
+        disabled={!desktopInteractions}
+        title={t(desktopInteractions ? 'pin' : pending ? 'platform_capabilities_checking' : failed ? 'platform_capabilities_unavailable' : 'wayland_interaction_unavailable')}
+        onClick={() => onPinChange(!isWindowPinned)}
+      >
+        {isWindowPinned ? <PinOff size={16} /> : <Pin size={16} />}
+      </button>
 
-        {!showSettings && !showTagManager && !showEmojiPanel && (
-          <>
-            <button className="btn-icon btn-icon-scalable btn-icon-size-header" title={t('clear_history')} onClick={clearHistory}>
-              <Trash2 size={16} />
-            </button>
-            {tagManagerEnabled && (
-              <button className="btn-icon btn-icon-scalable btn-icon-size-header" title={t('tag_manager') || '标签管理'} onClick={() => startTransition(() => {
-                setShowTagManager(true);
-                setShowSettings(false);
-                setShowEmojiPanel(false);
-              })}>
-                <Tag size={16} />
-              </button>
-            )}
-            {emojiPanelEnabled && (
-              <button className="btn-icon btn-icon-scalable btn-icon-size-header" title={t('emoji_panel') || '表情包'} onClick={() => startTransition(() => {
-                setShowEmojiPanel(true);
-                setShowSettings(false);
-                setShowTagManager(false);
-              })}>
-                <Smile size={16} />
-              </button>
-            )}
-            <button className="btn-icon btn-icon-scalable btn-icon-size-header" title={t('settings')} onClick={() => startTransition(() => {
-              setShowSettings(true);
-              setShowTagManager(false);
+      {!showSettings && !showTagManager && !showEmojiPanel && (
+        <>
+          <button className="btn-icon btn-icon-scalable btn-icon-size-header" title={t('clear_history')} onClick={clearHistory}>
+            <Trash2 size={16} />
+          </button>
+          {tagManagerEnabled && (
+            <button className="btn-icon btn-icon-scalable btn-icon-size-header" title={t('tag_manager') || '标签管理'} onClick={() => startTransition(() => {
+              setShowTagManager(true);
+              setShowSettings(false);
               setShowEmojiPanel(false);
             })}>
-              <SettingsIcon size={16} />
+              <Tag size={16} />
             </button>
-          </>
-        )}
-        <button className="btn-icon btn-icon-scalable btn-icon-size-header" title={t('hide')} onClick={onHide}>
-          <X size={16} />
-        </button>
-      </div>
-    </div>
-
-    {!showSettings && !showTagManager && !showEmojiPanel && (
-      <AnimatePresence>
-        {(showSearchBox || search.trim().length > 0) && (
-          <motion.div
-            initial={revealSearchBox ? { height: 0, opacity: 0, overflow: 'hidden' } : false}
-            animate={{
-              height: "auto",
-              opacity: 1,
-              transitionEnd: { overflow: "visible" }
-            }}
-            exit={{ height: 0, opacity: 0, overflow: 'hidden' }}
-            transition={{ duration: 0.2, ease: "circOut" }}
-            style={{ flexShrink: 0 }}
-          >
-            <ClipboardSearch t={t} onActivate={onActivate} renderTagFilter={renderTagFilter} contentTypes={contentTypes}
-              search={search} setSearch={setSearch} isComposing={isComposing} setIsComposing={setIsComposing}
-              searchInputRef={searchInputRef} showTagFilter={showTagFilter} setShowTagFilter={setShowTagFilter}
-              searchIsFocused={searchIsFocused} setSearchIsFocused={setSearchIsFocused} setEditingTagsId={setEditingTagsId}
-              typeFilter={typeFilter} setTypeFilter={setTypeFilter} />
-          </motion.div>
-        )}
-      </AnimatePresence>
-    )}
-  </header>
-);
+          )}
+          {emojiPanelEnabled && (
+            <button className="btn-icon btn-icon-scalable btn-icon-size-header" title={t('emoji_panel') || '表情包'} onClick={() => startTransition(() => {
+              setShowEmojiPanel(true);
+              setShowSettings(false);
+              setShowTagManager(false);
+            })}>
+              <Smile size={16} />
+            </button>
+          )}
+          <button className="btn-icon btn-icon-scalable btn-icon-size-header" title={t('settings')} onClick={() => startTransition(() => {
+            setShowSettings(true);
+            setShowTagManager(false);
+            setShowEmojiPanel(false);
+          })}>
+            <SettingsIcon size={16} />
+          </button>
+        </>
+      )}
+      <button className="btn-icon btn-icon-scalable btn-icon-size-header" title={t('hide')} onClick={onHide}>
+        <X size={16} />
+      </button>
+      </>}>
+      {!showSettings && !showTagManager && !showEmojiPanel && (
+        <AnimatePresence>
+          {(showSearchBox || search.trim().length > 0) && (
+            <motion.div
+              initial={revealSearchBox ? { height: 0, opacity: 0, overflow: 'hidden' } : false}
+              animate={{
+                height: "auto",
+                opacity: 1,
+                transitionEnd: { overflow: "visible" }
+              }}
+              exit={{ height: 0, opacity: 0, overflow: 'hidden' }}
+              transition={{ duration: 0.2, ease: "circOut" }}
+              style={{ flexShrink: 0 }}
+            >
+              <ClipboardSearch t={t} onActivate={onActivate} renderTagFilter={renderTagFilter} contentTypes={contentTypes}
+                search={search} setSearch={setSearch} isComposing={isComposing} setIsComposing={setIsComposing}
+                searchInputRef={searchInputRef} showTagFilter={showTagFilter} setShowTagFilter={setShowTagFilter}
+                searchIsFocused={searchIsFocused} setSearchIsFocused={setSearchIsFocused} setEditingTagsId={setEditingTagsId}
+                typeFilter={typeFilter} setTypeFilter={setTypeFilter} />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      )}
+    </Header>
+  );
 };
 
 export default AppHeader;

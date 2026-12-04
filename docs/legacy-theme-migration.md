@@ -69,6 +69,15 @@ omit the optional `blurStrength` use full-strength blur. The derived descriptor
 retains GPL-3.0-or-later. Legacy gradient, shadow and window layout rules
 remain part of the existing CSS while their scoped equivalents are developed.
 
+The [Sci-Fi author descriptor](../design/theme-recipes/scifi.json) uses
+the existing mint and cyan modes, rounded console surfaces, and diagonal
+control gradients. Button and menu-item states can declare a two-stop
+`gradient` with named `from` and `to` colors and an `angle` in degrees
+clockwise from up. A state can supply either a gradient or a solid fill.
+States that only change text or border keep the preceding fill. The scoped
+recipe uses a higher-contrast focus color in light mode. Window-level
+lighting, shadows and typography still use the legacy styles.
+
 Run `node scripts/compile-builtin-themes.mjs` after editing an author
 descriptor. It refreshes the checked-in outputs in the React and Native
 preset packages. CI verifies that both outputs match the author sources.

@@ -128,6 +128,38 @@ export async function verifyReactRecipe(page) {
   assert.equal(await style(dialog, "backdrop-filter"), "blur(0px)");
   await page.keyboard.press("Escape");
 
+  await form.getByRole("button", { name: "Use Sci-Fi" }).click();
+  const darkGradient = "linear-gradient(135deg, rgb(62, 213, 255), rgb(58, 187, 255))";
+  const lightGradient = "linear-gradient(135deg, rgb(62, 213, 197), rgb(58, 187, 211))";
+  assert.equal(await style(trigger, "background-image"), darkGradient);
+  await trigger.hover();
+  assert.equal(await style(trigger, "background-image"), darkGradient);
+  assert.equal(await style(trigger, "border-top-color"), "rgb(103, 239, 255)");
+  await disabled.hover();
+  assert.equal(await style(disabled, "background-image"), "none");
+  assert.equal(await style(disabled, "background-color"), "rgb(24, 39, 80)");
+  await editor.hover();
+  assert.equal(await style(editor, "background-image"), "none");
+  await page.mouse.down();
+  assert.equal(await style(editor, "background-image"), darkGradient);
+  await page.mouse.move(0, 0);
+  await page.mouse.up();
+  assert.equal(await style(editor, "background-image"), "none");
+  await form.getByRole("button", { name: "Switch mode" }).click();
+  assert.equal(await style(trigger, "background-image"), lightGradient);
+  assert.equal(await style(field, "border-top-color"), "rgb(176, 37, 54)");
+  await editor.click();
+  assert.equal(await style(dialog, "border-radius"), "14px");
+  await direction.click();
+  const selectedOption = list.getByRole("option", { name: "West" });
+  await list.getByRole("option", { name: "North" }).hover();
+  assert.match(await style(selectedOption, "background-image"), /^linear-gradient\(135deg,/);
+  await selectedOption.hover();
+  assert.equal(await style(selectedOption, "background-image"), "none");
+  assert.equal(await style(selectedOption, "color"), "rgb(10, 39, 70)");
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Escape");
+
   assert.equal(await page.locator("body").evaluate(body => getComputedStyle(body).margin), "8px");
-  console.log("Verified the packed React consumer's flat, framed and translucent recipes");
+  console.log("Verified flat, framed, gradient and translucent recipes in the packed React consumer");
 }

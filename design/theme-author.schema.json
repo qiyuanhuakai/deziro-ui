@@ -44,6 +44,16 @@
       "additionalProperties": false,
       "properties": { "ref": { "$ref": "#/definitions/tokenName" } }
     },
+    "linearGradient": {
+      "type": "object",
+      "required": ["from", "to", "angle"],
+      "additionalProperties": false,
+      "properties": {
+        "from": { "$ref": "#/definitions/tokenName" },
+        "to": { "$ref": "#/definitions/tokenName" },
+        "angle": { "type": "number", "minimum": 0, "maximum": 360 }
+      }
+    },
     "tokens": {
       "type": "object",
       "additionalProperties": false,
@@ -87,6 +97,7 @@
       "additionalProperties": false,
       "properties": {
         "fill": { "$ref": "#/definitions/tokenName" },
+        "gradient": { "$ref": "#/definitions/linearGradient" },
         "text": { "$ref": "#/definitions/tokenName" },
         "border": { "$ref": "#/definitions/tokenName" }
       }
@@ -96,6 +107,7 @@
       "additionalProperties": false,
       "properties": {
         "fill": { "$ref": "#/definitions/tokenName" },
+        "gradient": { "$ref": "#/definitions/linearGradient" },
         "text": { "$ref": "#/definitions/tokenName" },
         "border": { "$ref": "#/definitions/tokenName" },
         "radius": { "$ref": "#/definitions/tokenName" }

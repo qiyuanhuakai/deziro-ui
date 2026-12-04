@@ -33,6 +33,10 @@ test("schema errors reject the whole document", () => {
     [source => { source.tokens.colors.accent = "url(file:///external.png)"; }, /tokens\/colors\/accent/],
     [source => { source.recipes.productAction = {}; }, /recipes/],
     [source => { source.recipes.primaryButton.hover.radius = "radius"; }, /recipes\/primaryButton\/hover/],
+    [source => { source.recipes.primaryButton.default.gradient = { from: "accent", to: "focus", angle: 361 }; }, /gradient\/angle/],
+    [source => { source.recipes.primaryButton.default.gradient = { from: "accent", to: "focus", angle: 135 }; }, /cannot combine gradient/],
+    [source => { source.recipes.card.default = { gradient: { from: "accent", to: "focus", angle: 135 } }; }, /card.default does not support gradients/],
+    [source => { source.recipes.primaryButton.default = { gradient: { from: "missing", to: "focus", angle: 135 } }; }, /gradient uses unknown color/],
     [source => { source.tokens.colors.popupFallback = "#abcdef44"; }, /popupFallback must be opaque/],
   ];
   for (const [edit, error] of invalid) {

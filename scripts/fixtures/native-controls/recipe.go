@@ -76,6 +76,88 @@ func verifyRecipe() {
 		color.RGBA{51, 149, 255, 255}, color.RGBA{48, 48, 54, 255})
 	verifyBuiltinRecipe("liquid-glass", "Liquid Glass", color.RGBA{0, 113, 227, 255},
 		color.RGBA{0, 100, 196, 255}, color.RGBA{39, 51, 75, 255})
+	verifySciFiGradient()
+}
+
+func verifySciFiGradient() {
+	data, err := os.ReadFile("scifi.json")
+	if err != nil {
+		panic(err)
+	}
+	theme, err := controls.ReadCompiledTheme(bytes.NewReader(data))
+	if err != nil {
+		panic(err)
+	}
+	kit, err := theme.Kit("light")
+	if err != nil {
+		panic(err)
+	}
+	menuOpen := false
+	view := ui.NewTester(func(c *ui.Context) {
+		kit.Scope(c).Children(func() {
+			kit.Button(c, controls.ButtonOptions{Label: "Transmit signal", Primary: true})
+			kit.Button(c, controls.ButtonOptions{Label: "Offline signal", Primary: true, Disabled: true})
+			kit.Button(c, controls.ButtonOptions{Label: "Check antenna"})
+			kit.Menu(c, &menuOpen, "Change band", []controls.MenuChoice{
+				{ID: "unselected", Label: "Monitor band"},
+				{ID: "selected", Label: "Selected band", Selected: true},
+			}, nil)
+		})
+	}, 280, 240)
+	read := func(label string) ui.Rect {
+		bounds, visible := view.Find(label)
+		if !visible {
+			panic("could not find Sci-Fi control " + label)
+		}
+		return bounds
+	}
+	sample := func(bounds ui.Rect) (color.RGBA, color.RGBA) {
+		image := view.Image()
+		return image.RGBAAt(int(bounds.X+8), int(bounds.Y+5)), image.RGBAAt(int(bounds.X+bounds.W-8), int(bounds.Y+bounds.H-5))
+	}
+	checkGradient := func(label string, bounds ui.Rect, dark bool) {
+		start, end := sample(bounds)
+		if start.G <= end.G+10 || start.A != 255 || end.A != 255 ||
+			(dark && (start.B != 255 || end.B != 255)) ||
+			(!dark && (start.B >= end.B || end.B > 220)) {
+			panic(fmt.Sprintf("Native %s gradient painted %v to %v (dark=%t)", label, start, end, dark))
+		}
+	}
+	primary, disabled, regular := read("Transmit signal"), read("Offline signal"), read("Check antenna")
+	checkGradient("primary", primary, false)
+	view.Move(primary.X+primary.W/2, primary.Y+primary.H/2)
+	checkGradient("hovered primary", primary, false)
+	view.Move(disabled.X+disabled.W/2, disabled.Y+disabled.H/2)
+	// MyGo blends disabled controls with the white tester surface.
+	if start, end := sample(disabled); start != end || start != (color.RGBA{238, 247, 255, 255}) {
+		panic(fmt.Sprintf("disabled Sci-Fi button drew %v to %v", start, end))
+	}
+	x, y := regular.X+regular.W/2, regular.Y+regular.H/2
+	view.Move(x, y)
+	idle, _ := sample(regular)
+	view.Press(x, y)
+	checkGradient("pressed regular", regular, false)
+	view.Release(x, y)
+	if start, _ := sample(regular); start != idle {
+		panic("released Sci-Fi button kept its pressed gradient")
+	}
+	if err := view.Click("Change band"); err != nil {
+		panic(err)
+	}
+	selected := read("Selected band")
+	other := read("Monitor band")
+	view.Move(other.X+other.W/2, other.Y+other.H/2)
+	if start, end := sample(selected); start.R >= end.R || end.R >= 150 {
+		panic(fmt.Sprintf("the selected Sci-Fi menu item lost its gradient: %v to %v", start, end))
+	}
+	view.Key(0, ui.KeyEscape)
+	kit, err = theme.Kit("dark")
+	if err != nil {
+		panic(err)
+	}
+	view.Frame()
+	checkGradient("dark primary", primary, true)
+	fmt.Println("Verified Sci-Fi gradient direction, mode, hover, pressed and disabled paint in the Native consumer")
 }
 
 func verifyBuiltinRecipe(id, name string, lightPrimary, hovered, darkFallback color.RGBA) {

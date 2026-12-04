@@ -105,14 +105,15 @@ func (k Kit) styleButton(c *ui.Context, button ui.Element, options ButtonOptions
 		}
 	}
 	border, width := palette.Border, float32(1)
+	style := paint{fill: fill, text: text, border: border}
 	if k.recipes != nil {
-		style := k.recipes.paint(component, paint{fill, text, border}, controlState{
+		style = k.recipes.paint(component, style, controlState{
 			hovered: button.Hovered(), pressed: button.Pressed(), invalid: options.Invalid, disabled: disabled,
 		})
-		fill, text, border, width = style.fill, style.text, style.border, k.recipes.borderWidth
+		width = k.recipes.borderWidth
 	}
-	button.Background(fill).Border(width, border).Center()
-	button.Children(func() { ui.Text(c, options.Label).TextColor(text).PassThrough() })
+	style.applyFill(button, k.recipes).Border(width, style.border).Center()
+	button.Children(func() { ui.Text(c, options.Label).TextColor(style.text).PassThrough() })
 	return button
 }
 
@@ -128,7 +129,7 @@ func (k Kit) Field(c *ui.Context, value *string, options FieldOptions) ui.Elemen
 	height, padding := k.controlDimensions()
 	field := ui.TextInputBase(c, value).Label(options.Label).Placeholder(options.Placeholder).Disabled(options.Disabled).
 		Height(height).PaddingX(padding).Radius(k.componentRadius("field", palette.Radius)).FocusRing(true)
-	style, width := paint{palette.Surface, palette.Text, palette.Border}, float32(1)
+	style, width := paint{fill: palette.Surface, text: palette.Text, border: palette.Border}, float32(1)
 	if k.recipes != nil {
 		style = k.recipes.paint("field", style, controlState{
 			hovered: field.Hovered(), pressed: field.Pressed(), invalid: options.Invalid, disabled: options.Disabled,

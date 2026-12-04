@@ -62,7 +62,7 @@ func (k Kit) Menu(c *ui.Context, open *bool, label string, choices []MenuChoice,
 
 func (k Kit) surface(c *ui.Context, view ui.Element, component string, popup bool) ui.Element {
 	palette := k.Theme(c)
-	style := paint{palette.Surface, palette.Text, palette.Border}
+	style := paint{fill: palette.Surface, text: palette.Text, border: palette.Border}
 	width := float32(1)
 	if k.recipes != nil {
 		book := k.recipes
@@ -82,7 +82,7 @@ func (k Kit) surface(c *ui.Context, view ui.Element, component string, popup boo
 
 func (k Kit) menuItem(c *ui.Context, row ui.Element, choice MenuChoice) {
 	palette := k.Theme(c)
-	style := paint{ui.Transparent, palette.Text, ui.Transparent}
+	style := paint{text: palette.Text}
 	state := controlState{
 		selected: choice.Selected, hovered: row.Highlighted(), pressed: row.Pressed(), disabled: choice.Disabled,
 	}
@@ -94,5 +94,5 @@ func (k Kit) menuItem(c *ui.Context, row ui.Element, choice MenuChoice) {
 		style = k.recipes.paint("menuItem", style, state)
 		width = k.recipes.borderWidth
 	}
-	row.Radius(k.componentRadius("menuItem", palette.Radius)).Background(style.fill).Border(width, style.border).TextColor(style.text)
+	style.applyFill(row, k.recipes).Radius(k.componentRadius("menuItem", palette.Radius)).Border(width, style.border).TextColor(style.text)
 }

@@ -13,6 +13,7 @@ const layoutRanges = { controlHeight: [24, 64], controlPadding: [0, 32], fontSiz
 const paintParts = ["fill", "text", "border"];
 const states = ["default", "selected", "hover", "pressed", "invalid", "disabled"];
 const components = ["button", "primaryButton", "field", "dialog", "menu", "menuItem", "card"];
+const gradientComponents = new Set(["button", "primaryButton", "menuItem"]);
 
 function resolveTokens(entries, required, mode, type, readValue) {
   const tokens = new Map(Object.entries(entries));
@@ -61,14 +62,24 @@ export function compileTheme(source) {
       const recipe = {};
       for (const state of states) {
         if (!Object.hasOwn(recipes[component], state)) continue;
+        const authored = recipes[component][state];
         const paint = {};
         for (const part of paintParts) {
-          const role = recipes[component][state][part];
+          const role = authored[part];
           if (role === undefined) continue;
           if (!Object.hasOwn(colors, role)) throw new Error(`${mode} ${component}.${state}.${part} uses unknown color "${role}"`);
           paint[part] = role;
         }
-        const radius = recipes[component][state].radius;
+        if (authored.gradient !== undefined) {
+          const { from, to, angle } = authored.gradient;
+          if (!gradientComponents.has(component)) throw new Error(`${mode} ${component}.${state} does not support gradients`);
+          if (paint.fill !== undefined) throw new Error(`${mode} ${component}.${state} cannot combine gradient and solid fill`);
+          for (const role of [from, to]) {
+            if (!Object.hasOwn(colors, role)) throw new Error(`${mode} ${component}.${state}.gradient uses unknown color "${role}"`);
+          }
+          paint.gradient = { from, to, angle };
+        }
+        const radius = authored.radius;
         if (radius !== undefined) {
           if (!Object.hasOwn(lengths, radius)) throw new Error(`${mode} ${component} uses unknown radius "${radius}"`);
           paint.radius = lengths[radius];

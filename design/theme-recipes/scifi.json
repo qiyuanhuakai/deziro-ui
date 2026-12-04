@@ -1,0 +1,122 @@
+{
+  "format": "deziro-theme",
+  "schemaVersion": 1,
+  "id": "scifi",
+  "revision": "scoped-1",
+  "name": "Sci-Fi",
+  "author": "qiyuanhuakai",
+  "license": "GPL-3.0-or-later",
+  "tokens": {
+    "colors": {
+      "background": "#f5faff",
+      "surface": "#ffffffda",
+      "popup": "#fafdfffa",
+      "popupFallback": "#fafdff",
+      "text": "#0a2746",
+      "muted": "#3f6d95",
+      "accent": "#2de9b8",
+      "onAccent": "#03101f",
+      "border": "#2de9b857",
+      "focus": "#147560",
+      "selected": "#2de9b824",
+      "success": "#21c55d",
+      "warning": "#976300",
+      "danger": "#b02536",
+      "buttonFill": "#deefffd5",
+      "buttonBorder": "#2de9b849",
+      "hoverFill": "#ffffffd5",
+      "hoverBorder": "#80ffdb48",
+      "primaryFrom": "#3ed5c5",
+      "primaryTo": "#3abbd3",
+      "primaryBorder": "#96ffe3",
+      "disabledFill": "#deefff",
+      "dialogFill": "#eef8ffce",
+      "dialogBorder": "#80ffdb42",
+      "menuBorder": "#54e6c06b",
+      "optionFrom": "#2de9b8db",
+      "optionTo": "#56f8d3d1",
+      "cardFill": "#eef8ffbd",
+      "empty": "#00000000"
+    },
+    "lengths": {
+      "radius": { "value": 10, "unit": "dip" },
+      "panelCorner": { "value": 14, "unit": "dip" },
+      "optionCorner": { "value": 6, "unit": "dip" },
+      "blur": { "value": 0, "unit": "dip" },
+      "borderWidth": { "value": 1, "unit": "dip" },
+      "controlHeight": { "value": 28, "unit": "dip" },
+      "controlPadding": { "value": 10, "unit": "dip" },
+      "fontSize": { "value": 13, "unit": "dip" }
+    }
+  },
+  "modes": {
+    "light": {},
+    "dark": {
+      "colors": {
+        "background": "#080e1e",
+        "surface": "#091023ce",
+        "popup": "#0e1832dc",
+        "popupFallback": "#0e1832",
+        "text": "#dcfbff",
+        "muted": "#7fc5df",
+        "accent": "#2de9ff",
+        "border": "#2de9ff52",
+        "focus": "#67efff",
+        "selected": "#163b56e5",
+        "warning": "#f4c96b",
+        "danger": "#ff8796",
+        "buttonFill": "#182750c1",
+        "buttonBorder": "#2de9ff46",
+        "hoverFill": "#091023ca",
+        "hoverBorder": "#76fff632",
+        "primaryFrom": "#3ed5ff",
+        "primaryTo": "#3abbff",
+        "primaryBorder": "#98f7ff",
+        "disabledFill": "#182750",
+        "dialogFill": "#0e1832d8",
+        "dialogBorder": "#76fff62e",
+        "menuBorder": "#76fff62e",
+        "optionFrom": "#48a7ff",
+        "optionTo": "#48a7ff",
+        "cardFill": "#0e1832c5"
+      }
+    }
+  },
+  "recipes": {
+    "button": {
+      "default": { "fill": "buttonFill", "border": "buttonBorder" },
+      "hover": { "fill": "hoverFill", "border": "hoverBorder" },
+      "pressed": {
+        "gradient": { "from": "primaryFrom", "to": "primaryTo", "angle": 135 },
+        "border": "primaryBorder", "text": "onAccent"
+      },
+      "disabled": { "fill": "disabledFill", "text": "muted" }
+    },
+    "primaryButton": {
+      "default": {
+        "gradient": { "from": "primaryFrom", "to": "primaryTo", "angle": 135 },
+        "border": "primaryBorder", "text": "onAccent"
+      },
+      "hover": { "border": "focus" },
+      "disabled": { "fill": "disabledFill", "border": "buttonBorder", "text": "muted" }
+    },
+    "field": {
+      "default": { "fill": "surface" },
+      "invalid": { "border": "danger" }
+    },
+    "dialog": {
+      "default": { "fill": "dialogFill", "border": "dialogBorder", "radius": "panelCorner" }
+    },
+    "menu": {
+      "default": { "fill": "popup", "border": "menuBorder" }
+    },
+    "menuItem": {
+      "default": { "fill": "empty", "border": "empty", "radius": "optionCorner" },
+      "hover": { "fill": "selected", "text": "text" },
+      "selected": { "gradient": { "from": "optionFrom", "to": "optionTo", "angle": 135 }, "text": "onAccent" }
+    },
+    "card": {
+      "default": { "fill": "cardFill", "border": "buttonBorder", "radius": "panelCorner" }
+    }
+  }
+}

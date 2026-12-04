@@ -10,16 +10,30 @@ import (
 )
 
 type paintRoles struct {
-	Fill   string
-	Text   string
-	Border string
-	Radius *float32
+	Fill     string
+	Text     string
+	Border   string
+	Radius   *float32
+	Gradient *gradientRoles
+}
+
+type gradientRoles struct {
+	From, To string
+	Angle    *float32
 }
 
 type paint struct {
-	fill   ui.Color
-	text   ui.Color
-	border ui.Color
+	fill     ui.Color
+	text     ui.Color
+	border   ui.Color
+	gradient *gradientRoles
+}
+
+func (p paint) applyFill(element ui.Element, book *recipeBook) ui.Element {
+	if p.gradient != nil {
+		return element.Gradient(book.colors[p.gradient.From], book.colors[p.gradient.To], *p.gradient.Angle)
+	}
+	return element.Background(p.fill)
 }
 
 type recipeBook struct {
@@ -145,6 +159,18 @@ func (m compiledMode) kit() (Kit, error) {
 					return Kit{}, fmt.Errorf("unknown color %q in %s.%s", role, component, state)
 				}
 			}
+			if gradient := roles.Gradient; gradient != nil {
+				switch component {
+				case "button", "primaryButton", "menuItem":
+				default:
+					return Kit{}, fmt.Errorf("unsupported gradient in %s.%s", component, state)
+				}
+				_, hasFrom := colors[gradient.From]
+				_, hasTo := colors[gradient.To]
+				if roles.Fill != "" || !hasFrom || !hasTo || gradient.Angle == nil || *gradient.Angle < 0 || *gradient.Angle > 360 {
+					return Kit{}, fmt.Errorf("invalid gradient in %s.%s", component, state)
+				}
+			}
 		}
 	}
 	appearance := ui.LightTheme()
@@ -212,6 +238,10 @@ func (book *recipeBook) paint(component string, value paint, state controlState)
 	apply := func(roles paintRoles) {
 		if color, ok := book.colors[roles.Fill]; ok {
 			value.fill = color
+			value.gradient = nil
+		}
+		if roles.Gradient != nil {
+			value.gradient = roles.Gradient
 		}
 		if color, ok := book.colors[roles.Text]; ok {
 			value.text = color

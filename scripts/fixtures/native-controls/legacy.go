@@ -27,7 +27,7 @@ func main() {
 	if value != "original value remains editable" {
 		panic("legacy preset and existing field stopped working")
 	}
-	for _, id := range []string{"macos", "liquid-glass"} {
+	for _, id := range []string{"macos", "liquid-glass", "scifi"} {
 		verifyPackagedRecipe(id)
 	}
 	if _, err := presets.ReadRecipe("retro"); !errors.Is(err, fs.ErrNotExist) {

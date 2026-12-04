@@ -147,11 +147,11 @@ preserve the original export, authored base and prior review.
 
 ## Implementation status
 
-The scoped source used here is `1eeb655`. Windows and Ubuntu passed both
+The scoped source used here is `acef3c3`. Windows and Ubuntu passed both
 verification profiles, including the independent React consumer of the packed
 archive and the MIT-only Go controls fixture. The published package consumers
 still point at v0.4.1. [Scoped PR](https://github.com/qiyuanhuakai/deziro-ui/pull/1) ·
-[Verification run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47309433790)
+[Verification run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47380717427)
 
 | Stage | Evidence and remaining scope |
 | --- | --- |
@@ -163,6 +163,21 @@ still point at v0.4.1. [Scoped PR](https://github.com/qiyuanhuakai/deziro-ui/pul
 | G5 | DezirClip owns Native clipboard attachment parsing. Real X11 product builds compare the candidate library with v0.4.1 for clear-history confirmation and two backup dialogs. A full scoped product window still needs parity checks. [Product verification record](https://github.com/qiyuanhuakai/dezirclip/blob/bd907a8b7608eefc6e162b6a7dbadfa21bf2d421/docs/architecture-remaining-work.md#g5-产品弹窗对照) |
 | G6 | Both OS jobs build and verify package consumers. Publishing the new packages and validating downloads from the release remain open. |
 | G7 | Compatibility retirement, verification across the supported live platforms and release acceptance remain open. |
+
+## Field semantics
+
+The public React Field and the compatibility backup input share label, help
+and error associations. The packed consumer exercises native label focus,
+read-only selection, disabled input, clearing errors and retaining IME
+composition across a theme update.
+
+The Native labeled field and backup input use MyGo's description and error
+relations. A real DezirClip MyGo window on X11 reported the password role,
+invalid state and the exact error target over AT-SPI after an encrypted backup
+was selected and submitted with an empty password. The product browser smoke
+also exercises the read-only export path and masked password validation.
+Windows UIA and native IME acceptance are pending.
+[Product verification](https://github.com/qiyuanhuakai/dezirclip/blob/29cc9883/docs/architecture-remaining-work.md#g3-表单字段)
 
 ## Shared modal lifecycle
 

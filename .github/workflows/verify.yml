@@ -32,4 +32,12 @@ jobs:
       - if: runner.os == 'Windows'
         run: pnpm exec playwright install chromium
       - run: pnpm run verify:legacy
-      - run: pnpm run verify:consumers
+      - name: Verify independent consumers
+        run: pnpm run verify:consumers --retain "${{ runner.temp }}/tested-react"
+      - name: Preserve the tested React package
+        uses: actions/upload-artifact@v4
+        with:
+          name: tested-react-${{ runner.os }}
+          path: ${{ runner.temp }}/tested-react/
+          if-no-files-found: error
+          retention-days: 14

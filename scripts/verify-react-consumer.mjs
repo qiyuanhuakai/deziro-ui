@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { constants, copyFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { build, preview } from "vite";
@@ -18,23 +19,56 @@ function packageCommand(cwd, ...args) {
   execFileSync(node ? process.execPath : pnpm, node ? [pnpm, ...args] : args, { cwd, stdio: "inherit" });
 }
 const { packageManager, devDependencies: tools } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+const [mode, value, ...extra] = process.argv.slice(2);
+if (mode && (!["--retain", "--archive"].includes(mode) || !value || extra.length)) {
+  throw Error("Usage: pnpm run verify:react-consumer [--retain DIRECTORY | --archive TGZ]");
+}
+const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
+const source = git("rev-parse", "HEAD");
+if (mode === "--retain") {
+  assert.equal(git("status", "--porcelain", "--untracked-files=no"), "",
+    "Retaining a verified archive requires committed candidate files");
+}
+const expected = JSON.parse(readFileSync(join(root, "packages/ui-react/package.json"), "utf8"));
 const output = mkdtempSync(join(tmpdir(), "deziro-react-consumer-"));
 const consumer = join(output, "app");
 mkdirSync(consumer);
 cpSync(new URL("fixtures/react-controls/", import.meta.url), consumer, { recursive: true });
 writeCompiledThemes(consumer);
-packageCommand(root, "-C", "packages/ui-react", "build");
-packageCommand(root, "-C", "packages/ui-react", "pack", "--pack-destination", output);
+if (mode === "--archive") {
+  assert.ok(basename(value).endsWith(".tgz"), "Expected a React .tgz archive");
+  copyFileSync(resolve(value), join(output, "consumer.tgz"), constants.COPYFILE_EXCL);
+} else {
+  packageCommand(root, "-C", "packages/ui-react", "build");
+  packageCommand(root, "-C", "packages/ui-react", "pack", "--pack-destination", output);
+}
 const archives = readdirSync(output).filter(path => path.endsWith(".tgz"));
 assert.equal(archives.length, 1);
+const [archive] = archives;
+const archivePath = join(output, archive);
+const archiveBytes = readFileSync(archivePath);
+const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
 writeFileSync(join(consumer, "package.json"), JSON.stringify({
   name: "deziro-project-consumer", private: true, type: "module", packageManager,
   dependencies: {
-    "@deziro/ui-react": "file:../" + archives[0], "react": tools.react, "react-dom": tools["react-dom"],
+    "@deziro/ui-react": "file:../" + archive, "react": tools.react, "react-dom": tools["react-dom"],
   },
   devDependencies: { "@types/react": tools["@types/react"], "@types/react-dom": tools["@types/react-dom"] },
 }, null, 2));
 packageCommand(consumer, "install", "--ignore-scripts");
+const installedPath = realpathSync(join(consumer, "node_modules/@deziro/ui-react"));
+const installedRelative = relative(realpathSync(consumer), installedPath);
+assert.ok(installedRelative && !isAbsolute(installedRelative) && !installedRelative.startsWith(".."),
+  "The consumer resolved the package outside its isolated install");
+const installed = JSON.parse(readFileSync(join(installedPath, "package.json"), "utf8"));
+assert.deepEqual(
+  [installed.name, installed.version, installed.license, installed.exports],
+  [expected.name, expected.version, expected.license, expected.exports],
+  "The installed package does not match the candidate's public package metadata",
+);
+for (const name of ["LICENSE", "NOTICE"]) {
+  assert.ok(readFileSync(join(installedPath, name)).length > 0, `The package is missing ${name}`);
+}
 execFileSync(process.execPath, [join(root, "node_modules/typescript/bin/tsc"), "--noEmit", "--jsx", "react-jsx",
   "--target", "es2022", "--module", "esnext", "--moduleResolution", "bundler", "--resolveJsonModule",
   "--strict", "--skipLibCheck", "main.tsx", "scope.tsx",
@@ -186,3 +220,28 @@ try {
   await browser?.close();
   await server.close();
 }
+
+const digest = sha256(archiveBytes);
+assert.equal(sha256(readFileSync(archivePath)), digest, "The package changed during verification");
+const receipt = {
+  source,
+  input: mode === "--archive" ? "supplied-archive" : "packed-checkout",
+  package: installed.name,
+  version: installed.version,
+  archive: mode === "--archive" ? basename(value) : archive,
+  bytes: archiveBytes.length,
+  sha256: digest,
+  passed: ["installed-archive", "public-types", "production-build", "browser-interactions"],
+};
+if (mode === "--retain") {
+  assert.equal(git("rev-parse", "HEAD"), source, "The candidate changed during verification");
+  assert.equal(git("status", "--porcelain", "--untracked-files=no"), "",
+    "Tracked candidate files changed during verification");
+  const destination = resolve(value);
+  mkdirSync(destination, { recursive: true });
+  assert.deepEqual(readdirSync(destination), [], "The retention directory must be empty");
+  copyFileSync(archivePath, join(destination, archive), constants.COPYFILE_EXCL);
+  assert.equal(sha256(readFileSync(join(destination, archive))), digest);
+  writeFileSync(join(destination, "react-consumer.json"), JSON.stringify(receipt, null, 2) + "\n", { flag: "wx" });
+}
+console.log(JSON.stringify(receipt));

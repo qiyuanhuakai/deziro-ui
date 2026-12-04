@@ -63,6 +63,41 @@ body margins alone.
 The initial Go fixtures, packed React form and legacy profile passed in the
 [Windows and Linux workflow](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47275116005).
 
+## Release package verification
+
+The read-only CI jobs retain the React archive installed by each isolated
+consumer and a receipt with the checkout SHA, byte count and SHA-256. Use a
+clean candidate checkout to produce a retained archive. The version below is
+read from the candidate's package manifest.
+
+```sh
+pnpm run verify:consumers --retain /path/to/verified-react
+version="v$(node -p "require('./packages/ui-react/package.json').version")"
+source="$(git rev-parse HEAD)"
+pnpm run verify:release-identity "$version" "$source" /path/to/verified-react
+```
+
+The identity check verifies the source, the React version, the preset module's
+Native dependency, the retained archive and its file list. Existing matching
+tags are reported alongside missing tags. A same-name tag at another
+commit fails, including annotated tags. After all three tags are available,
+repeat the command with `--require-tags`.
+
+Run the same React fixture against the downloaded asset and the Native fixtures
+from fresh modules after the tags have propagated. Verify the downloaded
+archive's SHA-256 against the retained receipt before running its fixture.
+
+```sh
+pnpm run verify:react-consumer --archive "/path/to/downloaded-react.tgz"
+pnpm run verify:native-consumers --published "$version"
+```
+
+The second command resolves the declared module versions without replacements
+or a Go workspace. It runs separate MIT controls and GPL presets consumers and
+verifies their module graphs. The local candidate profile resolves both
+modules to the candidate checkout. Publishing, asset readback and validation
+against new public tags remain separate release steps.
+
 ## Scoped theme trial
 
 The packed React fixture uses the `/theme` and `/controls` entries with the

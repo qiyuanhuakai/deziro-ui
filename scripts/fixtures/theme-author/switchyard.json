@@ -25,7 +25,13 @@
       "signal": "#245343",
       "hoverSignal": "#346d55",
       "pressedSignal": "#11382a",
-      "disabledSignal": "#cddbd3"
+      "disabledSignal": "#cddbd3",
+      "cardTint": "#e6f0a2",
+      "dialogTint": "#fff2dc",
+      "menuTint": "#e9e4fa",
+      "menuSelected": "#b3c2ee",
+      "menuHover": "#c6dfb6",
+      "popupFallback": "#f3eae2"
     },
     "lengths": {
       "corner": { "value": 3, "unit": "dip" },
@@ -51,7 +57,13 @@
         "signal": "#edbd78",
         "hoverSignal": "#fad19c",
         "pressedSignal": "#c89556",
-        "disabledSignal": "#354139"
+        "disabledSignal": "#354139",
+        "cardTint": "#374231",
+        "dialogTint": "#4e3627e6",
+        "menuTint": "#302342e6",
+        "menuSelected": "#50667a",
+        "menuHover": "#315e40",
+        "popupFallback": "#342b22"
       },
       "lengths": {
         "corner": { "value": 10, "unit": "dip" },
@@ -74,6 +86,14 @@
       "default": { "fill": "surface", "border": "border" },
       "invalid": { "border": "danger" },
       "disabled": { "fill": "disabledSignal", "text": "muted" }
-    }
+    },
+    "dialog": { "default": { "fill": "dialogTint", "border": "rail" } },
+    "menu": { "default": { "fill": "menuTint", "border": "rail" } },
+    "menuItem": {
+      "hover": { "fill": "menuHover" },
+      "selected": { "fill": "menuSelected" },
+      "disabled": { "text": "muted" }
+    },
+    "card": { "default": { "fill": "cardTint", "border": "rail" } }
   }
 }

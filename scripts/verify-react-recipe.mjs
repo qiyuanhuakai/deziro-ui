@@ -5,8 +5,16 @@ export async function verifyReactRecipe(page) {
   const trigger = form.getByRole("button", { name: "Apply signal" });
   const disabled = form.getByRole("button", { name: "Signal offline" });
   const field = form.getByRole("textbox", { name: "Track number" });
+  const card = form.getByRole("article", { name: "Signal card" });
   const style = (target, property) => target.evaluate((element, name) => getComputedStyle(element).getPropertyValue(name), property);
+  const translucent = async (target, expected) => {
+    const actual = (await style(target, "background-color")).match(/^rgba\((\d+), (\d+), (\d+), ([\d.]+)\)$/);
+    assert.ok(actual, "expected a translucent CSS color");
+    assert.deepEqual(actual.slice(1, 4).map(Number), expected);
+    assert.ok(Math.abs(Number(actual[4]) - 230 / 255) < 0.004);
+  };
   assert.equal(await style(trigger, "background-color"), "rgb(36, 83, 67)");
+  assert.equal(await style(card, "background-color"), "rgb(230, 240, 162)");
   assert.equal(await style(trigger, "border-width"), "2px");
   assert.equal(await style(trigger, "border-radius"), "3px");
   await trigger.hover();
@@ -23,5 +31,31 @@ export async function verifyReactRecipe(page) {
   assert.equal(await style(trigger, "background-color"), "rgb(237, 189, 120)");
   assert.equal(await style(trigger, "border-radius"), "10px");
   assert.equal(await style(field, "border-top-color"), "rgb(255, 160, 174)");
-  console.log("Verified a generated theme's controls in both modes in the packed React consumer");
+  assert.equal(await style(card, "background-color"), "rgb(55, 66, 49)");
+
+  const editor = page.getByRole("button", { name: "Open signal editor" });
+  await editor.click();
+  const dialog = page.getByRole("dialog", { name: "Signal editor" });
+  await dialog.waitFor();
+  await translucent(dialog, [78, 54, 39]);
+  assert.equal(await style(dialog, "backdrop-filter"), "blur(8px)");
+  const direction = dialog.getByRole("button", { name: "Track direction" });
+  assert.equal(await style(direction, "background-color"), "rgb(30, 44, 38)");
+  await direction.click();
+  const list = dialog.getByRole("listbox", { name: "Track direction" });
+  await translucent(list, [48, 35, 66]);
+  const north = list.getByRole("option", { name: "North" });
+  const west = list.getByRole("option", { name: "West" });
+  await west.hover();
+  assert.equal(await style(west, "background-color"), "rgb(49, 94, 64)");
+  await list.evaluate(element => element.focus());
+  assert.equal(await style(north, "background-color"), "rgb(80, 102, 122)");
+  await west.click();
+  assert.equal(await direction.textContent(), "West");
+  await dialog.getByRole("button", { name: "Switch popup material" }).click();
+  assert.equal(await style(dialog, "background-color"), "rgb(52, 43, 34)");
+  assert.equal(await style(dialog, "backdrop-filter"), "blur(0px)");
+  await page.keyboard.press("Escape");
+  assert.equal(await editor.evaluate(element => element === document.activeElement), true);
+  console.log("Verified generated cards, controls, modal and popup materials in the packed React consumer");
 }

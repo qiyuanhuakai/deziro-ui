@@ -69,4 +69,69 @@ func verifyRecipe() {
 		panic(fmt.Sprintf("Native field border painted %v, expected %v", actual, expected))
 	}
 	fmt.Println("Verified generated light, dark, hover, pressed and invalid paint in the Native consumer")
+	verifyRecipeSurfaces(kit)
+}
+
+func verifyRecipeSurfaces(kit controls.Kit) {
+	var dialogOpen, menuOpen bool
+	var chosen string
+	view := ui.NewTester(func(c *ui.Context) {
+		kit.Scope(c).Children(func() {
+			kit.Card(c).Label("Signal card").Width(180).Height(42).Children(func() {
+				ui.Text(c, "Signal report")
+			})
+			if kit.Button(c, controls.ButtonOptions{Label: "Open signal editor"}).Clicked() {
+				dialogOpen = true
+			}
+			kit.Dialog(c, &dialogOpen, "Signal editor", func() {
+				kit.Menu(c, &menuOpen, "Track actions", []controls.MenuChoice{
+					{ID: "reserved", Label: "Reserved track", Disabled: true},
+					{ID: "north", Label: "North track"},
+					{ID: "west", Label: "West track", Selected: true},
+				}, func(id string) { chosen = id })
+			})
+		})
+	}, 420, 260)
+	read := func(label string) ui.Rect {
+		bounds, visible := view.Find(label)
+		if !visible {
+			panic("could not find Native recipe component " + label)
+		}
+		return bounds
+	}
+	click := func(label string) {
+		if err := view.Click(label); err != nil {
+			panic(err)
+		}
+	}
+	card := read("Signal card")
+	if actual := view.Image().RGBAAt(int(card.X+card.W-14), int(card.Y+20)); actual != (color.RGBA{55, 66, 49, 255}) {
+		panic(fmt.Sprintf("Native card ignored its generated paint: %v", actual))
+	}
+	click("Open signal editor")
+	dialog := read("Signal editor")
+	x, y := int(dialog.X+12), int(dialog.Y+dialog.H-6)
+	glass := view.Image().RGBAAt(x, y)
+	kit = kit.WithOpaqueOverlays()
+	view.Frame()
+	fallback := view.Image().RGBAAt(x, y)
+	if fallback != (color.RGBA{52, 43, 34, 255}) || fallback == glass {
+		panic(fmt.Sprintf("Native dialog did not switch from glass to opaque paint: %v -> %v", glass, fallback))
+	}
+	click("Track actions")
+	read("North track")
+	view.Key(0, ui.KeyEscape)
+	if menuOpen || !dialogOpen || !view.Focused("Track actions") {
+		panic("dismissing the Native recipe menu did not return focus inside the dialog")
+	}
+	click("Track actions")
+	click("North track")
+	if chosen != "north" || menuOpen {
+		panic("the Native recipe menu did not complete the selected action")
+	}
+	view.Key(0, ui.KeyEscape)
+	if dialogOpen || !view.Focused("Open signal editor") {
+		panic("dismissing the Native recipe dialog did not return focus")
+	}
+	fmt.Println("Verified generated card, dialog material fallback, menu actions and focus in the Native consumer")
 }

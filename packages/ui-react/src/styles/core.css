@@ -1,4 +1,31 @@
 .deziro-button,
+.deziro-field-input,
+.deziro-dialog,
+.deziro-choice-popup,
+.deziro-choice-item,
+.deziro-card {
+  /* Component paint stays on its own surface, including inside dialogs. */
+  --deziro-recipe-default-fill: initial;
+  --deziro-recipe-default-text: initial;
+  --deziro-recipe-default-border: initial;
+  --deziro-recipe-selected-fill: initial;
+  --deziro-recipe-selected-text: initial;
+  --deziro-recipe-selected-border: initial;
+  --deziro-recipe-hover-fill: initial;
+  --deziro-recipe-hover-text: initial;
+  --deziro-recipe-hover-border: initial;
+  --deziro-recipe-pressed-fill: initial;
+  --deziro-recipe-pressed-text: initial;
+  --deziro-recipe-pressed-border: initial;
+  --deziro-recipe-invalid-fill: initial;
+  --deziro-recipe-invalid-text: initial;
+  --deziro-recipe-invalid-border: initial;
+  --deziro-recipe-disabled-fill: initial;
+  --deziro-recipe-disabled-text: initial;
+  --deziro-recipe-disabled-border: initial;
+}
+
+.deziro-button,
 .deziro-field-input {
   min-height: var(--deziro-control-height, 2.25rem);
   border: var(--deziro-border-width, 1px) solid;
@@ -95,13 +122,38 @@
 }
 
 .deziro-dialog,
-.deziro-choice-popup {
+.deziro-choice-popup,
+.deziro-card {
   box-sizing: border-box;
-  border: 1px solid var(--deziro-border, #85868a);
+  border: var(--deziro-border-width, 1px) solid var(--deziro-recipe-default-border, var(--deziro-border, #85868a));
   border-radius: var(--deziro-radius, 0.5rem);
-  color: var(--deziro-text, #191b20);
-  background: var(--deziro-popup, #fff);
+  color: var(--deziro-recipe-default-text, var(--deziro-text, #191b20));
+}
+
+.deziro-card {
+  padding: 0.75rem;
+  background: var(--deziro-recipe-default-fill, var(--deziro-surface, #fff));
+}
+
+.deziro-dialog,
+.deziro-choice-popup {
+  background: var(--deziro-material-fallback, var(--deziro-recipe-default-fill, var(--deziro-popup, #fff)));
   backdrop-filter: blur(var(--deziro-blur, 0px));
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .deziro-dialog,
+  .deziro-choice-popup {
+    background: var(--deziro-popup-fallback, #fff);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .deziro-dialog,
+  .deziro-choice-popup {
+    background: var(--deziro-popup-fallback, #fff);
+    backdrop-filter: none;
+  }
 }
 
 .deziro-dialog {
@@ -142,19 +194,39 @@
   padding: 0.25rem var(--deziro-control-padding, 0.75rem);
   border: 0;
   border-radius: var(--deziro-radius, 0.5rem);
-  color: inherit;
-  background: transparent;
+  color: var(--deziro-paint-disabled-text, var(--deziro-paint-pressed-text,
+    var(--deziro-paint-hover-text, var(--deziro-paint-selected-text, var(--deziro-recipe-default-text, inherit)))));
+  background: var(--deziro-paint-disabled-fill, var(--deziro-paint-pressed-fill,
+    var(--deziro-paint-hover-fill, var(--deziro-paint-selected-fill, var(--deziro-recipe-default-fill, transparent)))));
+  box-shadow: inset 0 0 0 var(--deziro-border-width, 1px) var(--deziro-paint-disabled-border, var(--deziro-paint-pressed-border,
+    var(--deziro-paint-hover-border, var(--deziro-paint-selected-border, var(--deziro-recipe-default-border, transparent)))));
   font: inherit;
   text-align: start;
   cursor: pointer;
 }
 
-.deziro-choice-item:not(:disabled):hover,
 .deziro-choice-item[aria-selected="true"] {
-  background: var(--deziro-selected, #dce8fb);
+  --deziro-paint-selected-fill: var(--deziro-recipe-selected-fill, var(--deziro-selected, #dce8fb));
+  --deziro-paint-selected-text: var(--deziro-recipe-selected-text);
+  --deziro-paint-selected-border: var(--deziro-recipe-selected-border);
+}
+
+.deziro-choice-item:not(:disabled):is(:hover, :focus-visible) {
+  --deziro-paint-hover-fill: var(--deziro-recipe-hover-fill, var(--deziro-paint-selected-fill, var(--deziro-selected, #dce8fb)));
+  --deziro-paint-hover-text: var(--deziro-recipe-hover-text);
+  --deziro-paint-hover-border: var(--deziro-recipe-hover-border);
+}
+
+.deziro-choice-item:not(:disabled):active {
+  --deziro-paint-pressed-fill: var(--deziro-recipe-pressed-fill);
+  --deziro-paint-pressed-text: var(--deziro-recipe-pressed-text);
+  --deziro-paint-pressed-border: var(--deziro-recipe-pressed-border);
 }
 
 .deziro-choice-item:disabled {
+  --deziro-paint-disabled-fill: var(--deziro-recipe-disabled-fill);
+  --deziro-paint-disabled-text: var(--deziro-recipe-disabled-text);
+  --deziro-paint-disabled-border: var(--deziro-recipe-disabled-border);
   opacity: 0.6;
   cursor: default;
 }

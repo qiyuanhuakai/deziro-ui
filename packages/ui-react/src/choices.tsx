@@ -59,6 +59,8 @@ interface PopupProps {
 }
 
 function ChoicePopup({ id, labelledBy, anchor, role, options, selected, initial, close, onPick }: PopupProps) {
+  const panelPaint = useRecipeStyle("menu");
+  const itemPaint = useRecipeStyle("menuItem");
   const ref = useRef<HTMLDivElement>(null);
   const initialFocus = useRef({ initial, selected });
   useLayoutEffect(() => {
@@ -119,11 +121,11 @@ function ChoicePopup({ id, labelledBy, anchor, role, options, selected, initial,
 
   return (
     <div id={id} ref={ref} popover="manual" role={role} tabIndex={-1} aria-labelledby={labelledBy}
-      className="deziro-choice-popup" onKeyDown={onKeyDown}>
+      className="deziro-choice-popup" style={panelPaint} onKeyDown={onKeyDown}>
       {options.map(({ id: value, label, disabled }) => (
         <button key={value} data-choice={value} type="button" role={role === "menu" ? "menuitem" : "option"}
           disabled={disabled} aria-selected={role === "listbox" ? selected === value : undefined}
-          tabIndex={-1} className="deziro-choice-item"
+          tabIndex={-1} className="deziro-choice-item" style={itemPaint}
           onClick={() => { close(true); onPick(value); }}>{label}</button>
       ))}
     </div>

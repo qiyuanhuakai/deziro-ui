@@ -16,6 +16,7 @@ export interface ThemeTokens {
   radius: number;
   blur: number;
   borderWidth?: number;
+  popupFallback?: string;
   success?: string;
   warning?: string;
   danger?: string;
@@ -54,11 +55,12 @@ export interface ThemeRootProps {
   motion?: "system" | "reduce";
   dir?: "ltr" | "rtl";
   className?: string;
+  material?: "auto" | "opaque";
   children: ReactNode;
 }
 
 export function ThemeRoot({
-  theme, overrides, density = "comfortable", motion, dir, className, children,
+  theme, overrides, density = "comfortable", motion, dir, className, material = "auto", children,
 }: ThemeRootProps) {
   const inheritedMotion = useContext(MotionContext);
   const resolvedMotion = motion ?? inheritedMotion;
@@ -77,7 +79,9 @@ export function ThemeRoot({
     "--deziro-focus": tokens.focus,
     "--deziro-selected": tokens.selected,
     "--deziro-radius": `${tokens.radius}px`,
-    "--deziro-blur": `${tokens.blur}px`,
+    "--deziro-blur": `${material === "opaque" ? 0 : tokens.blur}px`,
+    "--deziro-popup-fallback": tokens.popupFallback ?? tokens.surface,
+    "--deziro-material-fallback": material === "opaque" ? tokens.popupFallback ?? tokens.surface : "initial",
     "--deziro-border-width": `${tokens.borderWidth ?? 1}px`,
     "--deziro-control-height": density === "compact" ? "1.875rem" : "2.25rem",
     "--deziro-control-padding": density === "compact" ? "0.5rem" : "0.75rem",

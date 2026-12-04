@@ -1,10 +1,10 @@
 import { createContext, useContext, type CSSProperties } from "react";
 
-const states = ["default", "hover", "pressed", "invalid", "disabled"] as const;
+const states = ["default", "selected", "hover", "pressed", "invalid", "disabled"] as const;
 const parts = ["fill", "text", "border"] as const;
 type Paint = Partial<Record<typeof parts[number], string>>;
 type ComponentRecipe = Partial<Record<typeof states[number], Paint>>;
-type RecipeComponent = "button" | "primaryButton" | "field";
+type RecipeComponent = "button" | "primaryButton" | "field" | "dialog" | "menu" | "menuItem" | "card";
 
 export type Recipes = Readonly<Partial<Record<RecipeComponent, ComponentRecipe>>>;
 export const RecipeContext = createContext<{

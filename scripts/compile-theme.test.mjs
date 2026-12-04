@@ -16,6 +16,7 @@ test("each mode resolves late aliases from its own token overrides", () => {
   assert.equal(modes.light.tokens.radius, 3);
   assert.equal(modes.dark.tokens.radius, 10);
   assert.equal(modes.dark.tokens.popup, "#1e2c26ed");
+  assert.equal(modes.dark.tokens.popupFallback, "#342b22");
   assert.equal(modes.dark.recipes.primaryButton.default.fill, "accent");
   const reordered = structuredClone(fixture);
   reordered.tokens.colors = Object.fromEntries(Object.entries(reordered.tokens.colors).reverse());
@@ -29,6 +30,7 @@ test("schema errors reject the whole document", () => {
     [source => { source.tokens.lengths.borderWidth.value = -1; }, /borderWidth/],
     [source => { source.tokens.colors.accent = "url(file:///external.png)"; }, /tokens\/colors\/accent/],
     [source => { source.recipes.productAction = {}; }, /recipes/],
+    [source => { source.tokens.colors.popupFallback = "#abcdef44"; }, /popupFallback must be opaque/],
   ];
   for (const [edit, error] of invalid) {
     const source = structuredClone(fixture);

@@ -7,8 +7,9 @@ import (
 )
 
 type Kit struct {
-	appearance *ui.Theme
-	recipes    *recipeBook
+	appearance     *ui.Theme
+	recipes        *recipeBook
+	opaqueOverlays bool
 }
 
 // NewKit resolves an explicit palette. A zero Kit uses the current context's theme.
@@ -39,7 +40,8 @@ func (k Kit) Scope(c *ui.Context) ui.Element {
 // Capture copies the nearest resolved palette for an overlay drawn later.
 func (k Kit) Capture(c *ui.Context) Kit {
 	appearance := *k.Theme(c)
-	return Kit{appearance: &appearance, recipes: k.recipes}
+	k.appearance = &appearance
+	return k
 }
 
 type ButtonOptions struct {
@@ -51,9 +53,13 @@ type ButtonOptions struct {
 }
 
 func (k Kit) Button(c *ui.Context, options ButtonOptions) ui.Element {
-	palette := k.Theme(c)
 	disabled := options.Disabled || options.Busy
-	button := ui.ButtonBase(c).Label(options.Label).Disabled(disabled).
+	return k.styleButton(c, ui.ButtonBase(c), options, disabled)
+}
+
+func (k Kit) styleButton(c *ui.Context, button ui.Element, options ButtonOptions, disabled bool) ui.Element {
+	palette := k.Theme(c)
+	button.Label(options.Label).Disabled(disabled).
 		Height(34).PaddingX(12).Radius(palette.Radius).FocusRing(true)
 	fill, text := palette.Surface, palette.Text
 	if options.Primary {
@@ -81,7 +87,9 @@ func (k Kit) Button(c *ui.Context, options ButtonOptions) ui.Element {
 		if options.Primary {
 			component = "primaryButton"
 		}
-		style := k.recipes.paint(component, paint{fill, text, border}, button.Hovered(), button.Pressed(), options.Invalid, disabled)
+		style := k.recipes.paint(component, paint{fill, text, border}, controlState{
+			hovered: button.Hovered(), pressed: button.Pressed(), invalid: options.Invalid, disabled: disabled,
+		})
 		fill, text, border, width = style.fill, style.text, style.border, k.recipes.borderWidth
 	}
 	button.Background(fill).Border(width, border).Center()
@@ -102,7 +110,9 @@ func (k Kit) Field(c *ui.Context, value *string, options FieldOptions) ui.Elemen
 		Height(34).PaddingX(12).Radius(palette.Radius).FocusRing(true)
 	style, width := paint{palette.Surface, palette.Text, palette.Border}, float32(1)
 	if k.recipes != nil {
-		style = k.recipes.paint("field", style, field.Hovered(), field.Pressed(), options.Invalid, options.Disabled)
+		style = k.recipes.paint("field", style, controlState{
+			hovered: field.Hovered(), pressed: field.Pressed(), invalid: options.Invalid, disabled: options.Disabled,
+		})
 		width = k.recipes.borderWidth
 	}
 	return field.Background(style.fill).Border(width, style.border).TextColor(style.text)

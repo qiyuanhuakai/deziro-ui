@@ -22,9 +22,15 @@ type paint struct {
 }
 
 type recipeBook struct {
-	colors      map[string]ui.Color
-	components  map[string]map[string]paintRoles
-	borderWidth float32
+	colors        map[string]ui.Color
+	components    map[string]map[string]paintRoles
+	borderWidth   float32
+	blur          float32
+	popupFallback ui.Color
+}
+
+type controlState struct {
+	selected, hovered, pressed, invalid, disabled bool
 }
 
 // CompiledTheme holds the validated palettes and paint rules from a recipe.
@@ -40,6 +46,7 @@ type compiledMode struct {
 		Background, Surface, Popup, Text, Muted   string
 		Accent, OnAccent, Border, Focus, Selected string
 		Success, Warning, Danger                  string
+		PopupFallback                             string
 		Radius, Blur, BorderWidth                 *float32
 	}
 	Recipes map[string]map[string]paintRoles
@@ -115,13 +122,13 @@ func (m compiledMode) kit() (Kit, error) {
 	}
 	for component, states := range m.Recipes {
 		switch component {
-		case "button", "primaryButton", "field":
+		case "button", "primaryButton", "field", "dialog", "menu", "menuItem", "card":
 		default:
 			return Kit{}, fmt.Errorf("unknown component %q", component)
 		}
 		for state, roles := range states {
 			switch state {
-			case "default", "hover", "pressed", "invalid", "disabled":
+			case "default", "hover", "pressed", "invalid", "disabled", "selected":
 			default:
 				return Kit{}, fmt.Errorf("unknown state %q", state)
 			}
@@ -142,12 +149,22 @@ func (m compiledMode) kit() (Kit, error) {
 	appearance.Selection, appearance.Border, appearance.Focus = colors["selected"], colors["border"], colors["focus"]
 	appearance.Success, appearance.Warning, appearance.Danger = colors["success"], colors["warning"], colors["danger"]
 	appearance.Radius = *t.Radius
+	fallback := appearance.Surface
+	if t.PopupFallback != "" {
+		if !recipeColor.MatchString(t.PopupFallback) {
+			return Kit{}, fmt.Errorf("invalid popup fallback color")
+		}
+		fallback = ui.Hex(t.PopupFallback)
+	}
+	if fallback.A != 255 {
+		return Kit{}, fmt.Errorf("popup fallback color must be opaque")
+	}
 	return Kit{appearance: appearance, recipes: &recipeBook{
-		colors: colors, components: m.Recipes, borderWidth: *t.BorderWidth,
+		colors: colors, components: m.Recipes, borderWidth: *t.BorderWidth, blur: *t.Blur, popupFallback: fallback,
 	}}, nil
 }
 
-func (book *recipeBook) paint(component string, value paint, hovered, pressed, invalid, disabled bool) paint {
+func (book *recipeBook) paint(component string, value paint, state controlState) paint {
 	recipe := book.components[component]
 	apply := func(roles paintRoles) {
 		if color, ok := book.colors[roles.Fill]; ok {
@@ -161,16 +178,19 @@ func (book *recipeBook) paint(component string, value paint, hovered, pressed, i
 		}
 	}
 	apply(recipe["default"])
-	if hovered && !disabled {
+	if state.selected {
+		apply(recipe["selected"])
+	}
+	if state.hovered && !state.disabled {
 		apply(recipe["hover"])
 	}
-	if pressed && !disabled {
+	if state.pressed && !state.disabled {
 		apply(recipe["pressed"])
 	}
-	if invalid {
+	if state.invalid {
 		apply(recipe["invalid"])
 	}
-	if disabled {
+	if state.disabled {
 		apply(recipe["disabled"])
 	}
 	return value

@@ -10,8 +10,8 @@ const coreColors = ["background", "surface", "popup", "text", "muted", "accent",
   "border", "focus", "selected", "success", "warning", "danger"];
 const coreLengths = ["radius", "blur", "borderWidth"];
 const paintParts = ["fill", "text", "border"];
-const states = ["default", "hover", "pressed", "invalid", "disabled"];
-const components = ["button", "primaryButton", "field"];
+const states = ["default", "selected", "hover", "pressed", "invalid", "disabled"];
+const components = ["button", "primaryButton", "field", "dialog", "menu", "menuItem", "card"];
 
 function resolveTokens(entries, required, mode, type, readValue) {
   const tokens = new Map(Object.entries(entries));
@@ -40,6 +40,11 @@ export function compileTheme(source) {
   for (const mode of ["light", "dark"]) {
     const overrides = modes[mode];
     const colors = resolveTokens({ ...tokens.colors, ...overrides.colors }, coreColors, mode, "color", color => color.toLowerCase());
+    const popupFallback = colors.popupFallback ?? colors.surface;
+    if (popupFallback.length === 9 && !popupFallback.endsWith("ff")) {
+      throw new Error(`${mode} popupFallback must be opaque when the surface is transparent`);
+    }
+    colors.popupFallback = popupFallback;
     const lengths = resolveTokens({ ...tokens.lengths, ...overrides.lengths }, coreLengths, mode, "length", length => length.value);
     const resolvedRecipes = {};
     for (const component of components) {
@@ -61,6 +66,7 @@ export function compileTheme(source) {
     const resolvedTokens = Object.fromEntries([
       ...coreColors.map(role => [role, colors[role]]),
       ...coreLengths.map(role => [role, lengths[role]]),
+      ["popupFallback", popupFallback],
     ]);
     compiled.modes[mode] = { id, mode, tokens: resolvedTokens, colors, recipes: resolvedRecipes };
   }

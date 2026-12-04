@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, Dialog, Field, Menu, Select } from "@deziro/ui-react/controls";
+import { Card } from "@deziro/ui-react/patterns";
 import { ThemeRoot, type ResolvedTheme } from "@deziro/ui-react/theme";
 import switchyard from "./switchyard.json";
 import "@deziro/ui-react/styles/core.css";
@@ -80,13 +81,24 @@ function ScrollTools() {
 
 function RecipeTools() {
   const [mode, setMode] = useState<"light" | "dark">("light");
+  const [material, setMaterial] = useState<"auto" | "opaque">("auto");
+  const [open, setOpen] = useState(false);
+  const [track, setTrack] = useState("north");
   const theme = { ...switchyard.modes[mode], mode };
-  return <ThemeRoot theme={theme} motion="reduce">
+  return <ThemeRoot theme={theme} motion="reduce" material={material}>
     <section aria-label="Switchyard project form">
-      <Button tone="primary">Apply signal</Button>
-      <Button tone="primary" disabled>Signal offline</Button>
-      <Field label="Track number" aria-invalid="true" />
+      <Card aria-label="Signal card">
+        <Button tone="primary">Apply signal</Button>
+        <Button tone="primary" disabled>Signal offline</Button>
+        <Field label="Track number" aria-invalid="true" />
+      </Card>
       <Button onClick={() => setMode(current => current === "light" ? "dark" : "light")}>Switch mode</Button>
+      <Button onClick={() => setOpen(true)}>Open signal editor</Button>
+      <Dialog open={open} title="Signal editor" onDismiss={() => setOpen(false)}>
+        <Select label="Track direction" options={[{ id: "north", label: "North" }, { id: "west", label: "West" }]}
+          value={track} onChange={setTrack} />
+        <Button onClick={() => setMaterial(current => current === "auto" ? "opaque" : "auto")}>Switch popup material</Button>
+      </Dialog>
     </section>
   </ThemeRoot>;
 }

@@ -1,4 +1,5 @@
 import type { ComponentPropsWithRef, ReactNode } from "react";
+import { useRecipeStyle } from "./recipe.js";
 
 export type FieldGroupProps = ComponentPropsWithRef<"fieldset"> & { label: ReactNode };
 
@@ -7,4 +8,12 @@ export function FieldGroup({ label, children, className, ...props }: FieldGroupP
     <legend>{label}</legend>
     {children}
   </fieldset>;
+}
+
+export type CardProps = ComponentPropsWithRef<"article">;
+
+export function Card({ className, style, ...props }: CardProps) {
+  const paint = useRecipeStyle("card");
+  return <article {...props} className={["deziro-card", className].filter(Boolean).join(" ")}
+    style={paint ? { ...paint, ...style } : style} />;
 }

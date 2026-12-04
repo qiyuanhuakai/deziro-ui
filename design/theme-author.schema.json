@@ -28,7 +28,11 @@
       "properties": {
         "button": { "$ref": "#/definitions/states" },
         "primaryButton": { "$ref": "#/definitions/states" },
-        "field": { "$ref": "#/definitions/states" }
+        "field": { "$ref": "#/definitions/states" },
+        "dialog": { "$ref": "#/definitions/surface" },
+        "menu": { "$ref": "#/definitions/surface" },
+        "menuItem": { "$ref": "#/definitions/states" },
+        "card": { "$ref": "#/definitions/surface" }
       }
     }
   },
@@ -86,15 +90,23 @@
       }
     },
     "states": {
-      "description": "Apply default, then hover, then pressed, then invalid. Disabled and busy ignore hover and pressed. Focus is a separate ring.",
+      "description": "Apply default, selected, hover, pressed, invalid and disabled in order. Disabled and busy ignore hover and pressed. Focus is a separate ring.",
       "type": "object",
       "additionalProperties": false,
       "properties": {
         "default": { "$ref": "#/definitions/paint" },
+        "selected": { "$ref": "#/definitions/paint" },
         "hover": { "$ref": "#/definitions/paint" },
         "pressed": { "$ref": "#/definitions/paint" },
         "invalid": { "$ref": "#/definitions/paint" },
         "disabled": { "$ref": "#/definitions/paint" }
+      }
+    },
+    "surface": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "default": { "$ref": "#/definitions/paint" }
       }
     }
   }

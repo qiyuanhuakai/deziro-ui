@@ -112,11 +112,20 @@ React and Go consumers use the generated data without invoking it.
 
 The browser fixture checks the default, hovered, pressed and disabled button,
 the invalid focused field, and light/dark differences in geometry and color.
-The Native fixture reads the JSON independently and samples the actual
-rendered button and field. Compiler checks cover incompatible versions,
+It also opens a themed modal and its choice popup, checks card and choice
+colors, and switches a translucent modal to its opaque fallback. The Native
+fixture reads the JSON independently and samples the rendered button, field,
+card and dialog. It uses the authored menu inside that dialog and checks
+dismissal, action delivery and focus restoration. Compiler checks cover incompatible versions,
 invalid types and units, unknown and cyclic references, deterministic output,
 and preservation of the preceding artifact after a rejected edit.
 
-Dialog, Menu and Card recipes, renderer-specific materials and the migration
-of the six bundled themes remain under F2 and G4. The trial keeps the existing
-CSS-derived preset generation path available.
+The dark recipe exercises localized backdrop blur in both renderers. A caller
+can opt into the author-supplied opaque popup color with React's
+`material="opaque"` or Native's `Kit.WithOpaqueOverlays()`. The Web stylesheet
+also applies that color when backdrop filtering is unavailable or when the
+browser reports reduced transparency.
+
+The trial covers the five F2 component families. The third flat material
+example, the expanded author contract, live accessibility and the six bundled
+theme migrations remain under the architecture specification.

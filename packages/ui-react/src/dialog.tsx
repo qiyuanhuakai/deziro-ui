@@ -1,5 +1,6 @@
 import { useId, useLayoutEffect, useRef, type ReactNode, type RefObject } from "react";
 import { OverlayHost, OverlayPortal } from "./theme.js";
+import { useRecipeStyle } from "./recipe.js";
 
 export interface DialogProps {
   open: boolean;
@@ -13,6 +14,7 @@ function Modal({ title, children, onDismiss, initialFocus }: Omit<DialogProps, "
   const titleId = useId();
   const ref = useRef<HTMLDialogElement>(null);
   const requestedFocus = useRef(initialFocus);
+  const paint = useRecipeStyle("dialog");
   useLayoutEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
@@ -26,7 +28,7 @@ function Modal({ title, children, onDismiss, initialFocus }: Omit<DialogProps, "
   }, []);
 
   return (
-    <dialog ref={ref} className="deziro-dialog" aria-labelledby={titleId}
+    <dialog ref={ref} className="deziro-dialog" style={paint} aria-labelledby={titleId}
       onCancel={event => { event.preventDefault(); onDismiss(); }}>
       <div className="deziro-dialog-content">
         <h2 id={titleId}>{title}</h2>

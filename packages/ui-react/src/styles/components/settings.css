@@ -251,8 +251,8 @@
 
 /* Long paths and composite editors need a full row. Label-over-control is
    independent of width: ordinary selects, ranges and button groups share columns. */
-.settings-pane--cols-2 .group-content > .setting-item:has(.data-panel, .capture-engine-badge, .tools-path-text, .setting-btn-group, .theme-manager, .data-path-header, textarea),
-.settings-pane--cols-3 .group-content > .setting-item:has(.data-panel, .capture-engine-badge, .tools-path-text, .setting-btn-group, .theme-manager, .data-path-header, textarea),
+.settings-pane--cols-2 .group-content > .setting-item:has(.data-panel, .capture-engine-badge, .deziro-status-badge, .tools-path-text, .setting-btn-group, .theme-manager, .data-path-header, textarea),
+.settings-pane--cols-3 .group-content > .setting-item:has(.data-panel, .capture-engine-badge, .deziro-status-badge, .tools-path-text, .setting-btn-group, .theme-manager, .data-path-header, textarea),
 .settings-pane .group-content > :is(.settings-background, .tools-note-item) {
   grid-column: 1 / -1;
 }
@@ -692,7 +692,7 @@
 
 .settings-pane .native-feature-boundary > .hotkey-list-editor,
 .settings-pane .native-feature-boundary > .settings-section-title,
-.settings-pane .native-feature-boundary > .setting-item:has(.setting-btn-group, .data-panel, .capture-engine-badge, .tools-path-text, .theme-manager, .data-path-header, textarea),
+.settings-pane .native-feature-boundary > .setting-item:has(.setting-btn-group, .data-panel, .capture-engine-badge, .deziro-status-badge, .tools-path-text, .theme-manager, .data-path-header, textarea),
 .settings-row--wide,
 .privacy-session-section .hotkey-list-editor { grid-column: 1 / -1; }
 
@@ -1206,7 +1206,7 @@
 .settings-view .about-build-details .settings-value { flex: none; }
 .settings-view .tools-path-status-actions,
 .settings-view .tools-engine-status-actions { min-width: 0; max-width: 100%; flex: 0 1 auto; }
-.settings-view .capture-engine-badge { max-width: 100%; line-height: 1.4; overflow-wrap: anywhere; }
+.settings-view :is(.capture-engine-badge, .deziro-status-badge) { max-width: 100%; line-height: 1.4; overflow-wrap: anywhere; }
 .settings-view .settings-section-title { width: 100%; }
 .settings-view .settings-section-title h3 { margin: 0; }
 .settings-view .settings-range-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; width: 100%; }

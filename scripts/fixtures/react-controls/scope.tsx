@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, ContextMenu, Dialog, Disclosure, Field, Menu, Select, Slider, Tabs, type ContextMenuProps } from "@deziro/ui-react/controls";
-import { Card, RadialMenu, SearchablePicker, SearchField, VirtualList, type RadialDock, type VirtualListHandle, type VirtualListPage } from "@deziro/ui-react/patterns";
+import { Card, RadialMenu, SearchablePicker, SearchField, StatusActions, VirtualList, type RadialDock, type VirtualListHandle, type VirtualListPage } from "@deziro/ui-react/patterns";
 import { ThemeRoot, type ResolvedTheme } from "@deziro/ui-react/theme";
 import ThemedSelect from "@deziro/ui-react/components/ThemedSelect";
 import switchyard from "./switchyard.json";
@@ -298,5 +298,14 @@ function FilePicker() {
 }
 
 createRoot(document.getElementById("list-root")!).render(
-  <ThemeRoot theme={paper}><FileShelf /><FilePages /><FileActions /><FilePicker /></ThemeRoot>,
+  <ThemeRoot theme={paper}><FileShelf /><FilePages /><FileActions /><FilePicker /><FileIndexStatus /></ThemeRoot>,
 );
+
+function FileIndexStatus() {
+  const [ready, setReady] = useState(false);
+  return <section aria-label="File index" style={{ maxWidth: 240 }}>
+    <StatusActions status={ready ? "Index is ready" : "The file index is out of date"} positive={ready}>
+      <Button disabled={ready} onClick={() => setReady(true)}>Refresh index</Button>
+    </StatusActions>
+  </section>;
+}

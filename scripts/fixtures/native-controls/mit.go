@@ -82,7 +82,38 @@ func main() {
 	verifyVirtualList()
 	verifyRadialMenu()
 	verifySearchablePicker()
+	verifyStatusActions()
 	verifyRecipe()
+}
+
+func verifyStatusActions() {
+	kit := controls.NewKit(theme.Select("light"), false)
+	ready := false
+	view := ui.NewTester(func(c *ui.Context) {
+		label := "The file index is out of date"
+		if ready {
+			label = "Index is ready"
+		}
+		patterns.StatusActions(c, label, ready, func() {
+			if kit.Button(c, controls.ButtonOptions{Label: "Refresh index", Disabled: ready}).Clicked() {
+				ready = true
+			}
+		})
+	}, 240, 120)
+	if _, ok := view.AccessByRole(ui.RoleStatus, "The file index is out of date"); !ok {
+		panic("file index status is missing from the Native accessibility tree")
+	}
+	if err := view.Click("Refresh index"); err != nil {
+		panic(err)
+	}
+	view.Frame()
+	if _, ok := view.AccessByRole(ui.RoleStatus, "Index is ready"); !ok {
+		panic("file index status did not update after the action")
+	}
+	if action, ok := view.AccessByRole(ui.RoleButton, "Refresh index"); !ok || !action.Disabled {
+		panic("completed file index action stayed enabled")
+	}
+	fmt.Println("Verified the Native file index status and action")
 }
 
 func verifyRadialMenu() {

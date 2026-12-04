@@ -228,6 +228,15 @@ still point at v0.4.1. [Scoped PR](https://github.com/qiyuanhuakai/deziro-ui/pul
 | G6 | Both OS jobs verify and retain package consumers. The release workflow uses the selected default-branch Verify attempt, validates the three tags and rechecks the public package. A new public release is still pending. |
 | G7 | Compatibility retirement, verification across the supported live platforms and release acceptance remain open. |
 
+## Status actions
+
+React and Native expose `StatusActions` in their public patterns. The caller
+supplies the status text, its positive state and any actions. The independent
+file-index fixtures verify that the action updates the status and becomes
+disabled when it completes. The React fixture also checks wrapping and
+keyboard activation. Existing CLI settings exports remain available during
+the migration period.
+
 ## Field semantics
 
 The public React Field and the compatibility backup input share label, help

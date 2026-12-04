@@ -91,6 +91,18 @@ func (k Kit) appearanceAction(c *ui.Context, label string, disabled, compact boo
 	return k.settingsAction(c, label, disabled, 36, nil, nil)
 }
 
+// CompactSettingsAction draws a compact action with the current settings style.
+func (k Kit) CompactSettingsAction(c *ui.Context, label string, disabled bool) ui.Element {
+	return k.settingsAction(c, label, disabled, 28, &[4]float32{5, 10, 5, 10}, nil)
+}
+
+var settingsFolderIcon = icon("FolderOpen")
+
+func (k Kit) SettingsFolderAction(c *ui.Context, label, tooltip string, disabled bool) ui.Element {
+	return k.settingsAction(c, "", disabled, 28, &[4]float32{5, 10, 5, 10}, settingsFolderIcon).
+		Label(label).Tooltip(tooltip)
+}
+
 func (k Kit) settingsAction(c *ui.Context, label string, disabled bool, height float32, padding *[4]float32, glyph *ui.SVG) ui.Element {
 	button := ui.ButtonBase(c).Label(label).Disabled(disabled).FocusRing(true).Center().Cursor(actionCursor(disabled))
 	widget := "updateAction"

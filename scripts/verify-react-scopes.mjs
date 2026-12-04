@@ -398,4 +398,18 @@ async function verifyVirtualLists(page, button) {
   await query.press("Enter");
   assert.equal(await opened.textContent(), "File 16, File 17, File 13");
   console.log("Verified packed searchable picker filtering, retained input focus and keyboard and pointer actions");
+
+  const index = page.getByRole("region", { name: "File index", exact: true });
+  const status = index.getByRole("status");
+  const refresh = index.getByRole("button", { name: "Refresh index", exact: true });
+  assert.equal(await status.textContent(), "The file index is out of date");
+  const bounds = await index.boundingBox();
+  const action = await refresh.boundingBox();
+  assert.ok(bounds && action && action.x + action.width <= bounds.x + bounds.width + 1,
+    "a wrapped status action must fit in the narrow file index");
+  await refresh.focus();
+  await refresh.press("Enter");
+  assert.equal(await status.textContent(), "Index is ready");
+  assert.equal(await refresh.isDisabled(), true);
+  console.log("Verified the packed file index status and keyboard action");
 }

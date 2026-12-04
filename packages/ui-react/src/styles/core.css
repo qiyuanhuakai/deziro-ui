@@ -8,21 +8,26 @@
   --deziro-recipe-default-fill: initial;
   --deziro-recipe-default-text: initial;
   --deziro-recipe-default-border: initial;
+  --deziro-recipe-default-shadow: initial;
   --deziro-recipe-selected-fill: initial;
   --deziro-recipe-selected-text: initial;
   --deziro-recipe-selected-border: initial;
   --deziro-recipe-hover-fill: initial;
   --deziro-recipe-hover-text: initial;
   --deziro-recipe-hover-border: initial;
+  --deziro-recipe-hover-shadow: initial;
   --deziro-recipe-pressed-fill: initial;
   --deziro-recipe-pressed-text: initial;
   --deziro-recipe-pressed-border: initial;
+  --deziro-recipe-pressed-shadow: initial;
   --deziro-recipe-invalid-fill: initial;
   --deziro-recipe-invalid-text: initial;
   --deziro-recipe-invalid-border: initial;
+  --deziro-recipe-invalid-shadow: initial;
   --deziro-recipe-disabled-fill: initial;
   --deziro-recipe-disabled-text: initial;
   --deziro-recipe-disabled-border: initial;
+  --deziro-recipe-disabled-shadow: initial;
 }
 
 .deziro-button,
@@ -40,6 +45,8 @@
     var(--deziro-paint-hover-text, var(--deziro-recipe-default-text, var(--deziro-rest-text))))));
   border-color: var(--deziro-paint-disabled-border, var(--deziro-paint-invalid-border, var(--deziro-paint-pressed-border,
     var(--deziro-paint-hover-border, var(--deziro-recipe-default-border, var(--deziro-rest-border))))));
+  box-shadow: var(--deziro-paint-disabled-shadow, var(--deziro-paint-invalid-shadow, var(--deziro-paint-pressed-shadow,
+    var(--deziro-paint-hover-shadow, var(--deziro-recipe-default-shadow, var(--deziro-rest-shadow, none))))));
   font: inherit;
 }
 
@@ -54,7 +61,7 @@
 }
 
 .deziro-button:not(:disabled):hover {
-  box-shadow: inset 0 0 0 1px currentColor;
+  --deziro-rest-shadow: inset 0 0 0 1px currentColor;
 }
 
 .deziro-button:disabled,
@@ -68,6 +75,7 @@
   --deziro-paint-hover-fill: var(--deziro-recipe-hover-fill);
   --deziro-paint-hover-text: var(--deziro-recipe-hover-text);
   --deziro-paint-hover-border: var(--deziro-recipe-hover-border);
+  --deziro-paint-hover-shadow: var(--deziro-recipe-hover-shadow);
 }
 
 .deziro-button:not(:disabled):active,
@@ -75,6 +83,7 @@
   --deziro-paint-pressed-fill: var(--deziro-recipe-pressed-fill);
   --deziro-paint-pressed-text: var(--deziro-recipe-pressed-text);
   --deziro-paint-pressed-border: var(--deziro-recipe-pressed-border);
+  --deziro-paint-pressed-shadow: var(--deziro-recipe-pressed-shadow);
 }
 
 .deziro-button[aria-invalid='true'],
@@ -82,6 +91,7 @@
   --deziro-paint-invalid-fill: var(--deziro-recipe-invalid-fill);
   --deziro-paint-invalid-text: var(--deziro-recipe-invalid-text);
   --deziro-paint-invalid-border: var(--deziro-recipe-invalid-border);
+  --deziro-paint-invalid-shadow: var(--deziro-recipe-invalid-shadow);
 }
 
 .deziro-button:disabled,
@@ -89,6 +99,7 @@
   --deziro-paint-disabled-fill: var(--deziro-recipe-disabled-fill);
   --deziro-paint-disabled-text: var(--deziro-recipe-disabled-text);
   --deziro-paint-disabled-border: var(--deziro-recipe-disabled-border);
+  --deziro-paint-disabled-shadow: var(--deziro-recipe-disabled-shadow);
 }
 
 .deziro-button:focus-visible,
@@ -128,6 +139,7 @@
   border: var(--deziro-border-width, 1px) solid var(--deziro-recipe-default-border, var(--deziro-border, #85868a));
   border-radius: var(--deziro-radius, 0.5rem);
   color: var(--deziro-recipe-default-text, var(--deziro-text, #191b20));
+  box-shadow: var(--deziro-recipe-default-shadow, none);
 }
 
 .deziro-card {

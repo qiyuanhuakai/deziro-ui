@@ -35,7 +35,12 @@ test("schema errors reject the whole document", () => {
     [source => { source.recipes.primaryButton.hover.radius = "radius"; }, /recipes\/primaryButton\/hover/],
     [source => { source.recipes.primaryButton.default.gradient = { from: "accent", to: "focus", angle: 361 }; }, /gradient\/angle/],
     [source => { source.recipes.primaryButton.default.gradient = { from: "accent", to: "focus", angle: 135 }; }, /cannot combine gradient/],
-    [source => { source.recipes.card.default = { gradient: { from: "accent", to: "focus", angle: 135 } }; }, /card.default does not support gradients/],
+    [source => { source.recipes.field.default = { gradient: { from: "accent", to: "focus", angle: 135 } }; }, /field.default does not support gradients/],
+    [source => { source.tokens.backdropSaturation = 3.1; }, /backdropSaturation/],
+    [source => { source.recipes.dialog.default.backdropBlur = "missing"; }, /unknown backdrop blur/],
+    [source => { source.recipes.card.default.backdropBlur = "blur"; }, /card does not support backdrop blur/],
+    [source => { source.recipes.button = { default: { shadow: {x: 3, y: 3, blur: -1, color: "text"} } }; }, /shadow\/blur/],
+    [source => { source.recipes.card.default.shadow = {x: 3, y: 3, blur: 0, color: "missing"}; }, /shadow uses unknown color/],
     [source => { source.recipes.primaryButton.default = { gradient: { from: "missing", to: "focus", angle: 135 } }; }, /gradient uses unknown color/],
     [source => { source.tokens.colors.popupFallback = "#abcdef44"; }, /popupFallback must be opaque/],
   ];

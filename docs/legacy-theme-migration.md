@@ -71,12 +71,29 @@ remain part of the existing CSS while their scoped equivalents are developed.
 
 The [Sci-Fi author descriptor](../design/theme-recipes/scifi.json) uses
 the existing mint and cyan modes, rounded console surfaces, and diagonal
-control gradients. Button and menu-item states can declare a two-stop
+control gradients. Buttons, menu items and cards can declare a two-stop
 `gradient` with named `from` and `to` colors and an `angle` in degrees
 clockwise from up. A state can supply either a gradient or a solid fill.
 States that only change text or border keep the preceding fill. The scoped
 recipe uses a higher-contrast focus color in light mode. Window-level
 lighting, shadows and typography still use the legacy styles.
+
+The [Retro descriptor](../design/theme-recipes/retro.json) carries the square
+button outline, thick border, and hard shadow that changes between rest,
+hover and press. [Mica](../design/theme-recipes/mica.json) and
+[Acrylic](../design/theme-recipes/acrylic.json) keep their separate card tints
+and dark gradients. Their scoped dialog uses a 20-DIP blur in light mode.
+In dark mode Mica uses 22 DIP with 1.5 saturation, and Acrylic uses 26 DIP
+with 1.6 saturation. Their menus use the select-menu tint without blur.
+Retro, Mica and Acrylic carry the existing GPL-3.0 licensing and retain the
+upstream attribution in the package notice.
+
+Button, field, card and popup recipes accept a `shadow` with horizontal and
+vertical offsets, blur in DIP, and a named color role. A transparent shadow
+clears the previous state's shadow. A dialog or menu can override the theme's
+blur via a `backdropBlur` length role. The optional `backdropSaturation` token
+sets the saturation multiplier for blurred backdrops. Both effects are
+disabled for opaque popup fallbacks.
 
 Run `node scripts/compile-builtin-themes.mjs` after editing an author
 descriptor. It refreshes the checked-in outputs in the React and Native
@@ -84,8 +101,9 @@ preset packages. CI verifies that both outputs match the author sources.
 Independent consumers load the React JSON export or the Go preset's embedded
 bytes, alongside fixtures that supply their own recipes to the MIT controls.
 
-Full theme migration includes typography, detailed layout, material behavior
-and the rest of the supported controls. DezirClip loads its existing CSS and
-preset catalog through the legacy product paths today. See the
+All six recipes cover the scoped Button, Field, Card, Dialog and Menu.
+Full theme migration still includes typography, detailed layout, window
+materials and the rest of the supported controls. DezirClip loads its
+existing CSS and preset catalog through the legacy product paths today. See the
 [architecture specification](specs/general-purpose-multitheme-library.md)
 for the six-theme migration and parity requirements.

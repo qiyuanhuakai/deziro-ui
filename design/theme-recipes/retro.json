@@ -1,0 +1,227 @@
+{
+  "format": "deziro-theme",
+  "schemaVersion": 1,
+  "id": "retro",
+  "revision": "scoped-1",
+  "name": "Retro",
+  "author": "DezirClip contributors, derived from tiez-clipboard",
+  "license": "GPL-3.0-only",
+  "tokens": {
+    "colors": {
+      "background": "#e8e8e8",
+      "surface": "#ffffff",
+      "popup": "#ffffff",
+      "popupFallback": "#ffffff",
+      "text": "#373737",
+      "muted": "#707070",
+      "accent": "#356ac8",
+      "onAccent": "#ffffff",
+      "border": "#373737",
+      "focus": "#356ac8",
+      "selected": "#356ac8",
+      "success": "#21c55d",
+      "warning": "#976300",
+      "danger": "#c9363e",
+      "button": "#e0e0e0",
+      "buttonHover": "#ffffff",
+      "buttonPressed": "#dddddd",
+      "primaryHover": "#3d69bc",
+      "card": "#f3f3f3",
+      "dialog": "#ffffffd9",
+      "dialogBorder": "#383838",
+      "menuBorder": "#373737",
+      "optionHover": "#373737",
+      "optionText": "#ffffff",
+      "empty": "#00000000",
+      "shadow": "#373737",
+      "dialogShadow": "#0000001f"
+    },
+    "lengths": {
+      "radius": { "value": 0, "unit": "dip" },
+      "fieldCorner": { "value": 4, "unit": "dip" },
+      "panelCorner": { "value": 4, "unit": "dip" },
+      "dialogCorner": { "value": 8, "unit": "dip" },
+      "menuCorner": { "value": 10, "unit": "dip" },
+      "blur": { "value": 0, "unit": "dip" },
+      "borderWidth": { "value": 2, "unit": "dip" },
+      "controlHeight": { "value": 34, "unit": "dip" },
+      "controlPadding": { "value": 12, "unit": "dip" },
+      "fontSize": { "value": 14, "unit": "dip" }
+    }
+  },
+  "modes": {
+    "light": {},
+    "dark": {
+      "colors": {
+        "background": "#1f1f1f",
+        "surface": "#202020",
+        "popup": "#1f1f1f",
+        "popupFallback": "#1f1f1f",
+        "text": "#ededed",
+        "muted": "#c2c2c2",
+        "accent": "#759eff",
+        "onAccent": "#111827",
+        "border": "#000000",
+        "focus": "#9ebaff",
+        "selected": "#759eff",
+        "warning": "#f4c96b",
+        "danger": "#ff858d",
+        "button": "#383838",
+        "buttonHover": "#454545",
+        "buttonPressed": "#262626",
+        "primaryHover": "#9ebaff",
+        "card": "#2c2c2c",
+        "dialog": "#171717",
+        "dialogBorder": "#3d3d3d",
+        "menuBorder": "#111111",
+        "shadow": "#000000",
+        "dialogShadow": "#00000094"
+      }
+    }
+  },
+  "recipes": {
+    "button": {
+      "default": {
+        "fill": "button",
+        "shadow": {
+          "x": 3,
+          "y": 3,
+          "blur": 0,
+          "color": "shadow"
+        }
+      },
+      "hover": {
+        "fill": "buttonHover",
+        "shadow": {
+          "x": 4,
+          "y": 4,
+          "blur": 0,
+          "color": "shadow"
+        }
+      },
+      "pressed": {
+        "fill": "buttonPressed",
+        "shadow": {
+          "x": 1,
+          "y": 1,
+          "blur": 0,
+          "color": "shadow"
+        }
+      },
+      "disabled": {
+        "text": "muted",
+        "shadow": {
+          "x": 0,
+          "y": 0,
+          "blur": 0,
+          "color": "empty"
+        }
+      }
+    },
+    "primaryButton": {
+      "default": {
+        "fill": "accent",
+        "text": "onAccent",
+        "border": "border",
+        "shadow": {
+          "x": 3,
+          "y": 3,
+          "blur": 0,
+          "color": "shadow"
+        }
+      },
+      "hover": {
+        "fill": "primaryHover",
+        "shadow": {
+          "x": 4,
+          "y": 4,
+          "blur": 0,
+          "color": "shadow"
+        }
+      },
+      "pressed": {
+        "shadow": {
+          "x": 1,
+          "y": 1,
+          "blur": 0,
+          "color": "shadow"
+        }
+      },
+      "disabled": {
+        "fill": "button",
+        "text": "muted",
+        "shadow": {
+          "x": 0,
+          "y": 0,
+          "blur": 0,
+          "color": "empty"
+        }
+      }
+    },
+    "field": {
+      "default": {
+        "radius": "fieldCorner"
+      },
+      "invalid": {
+        "border": "danger"
+      },
+      "disabled": {
+        "text": "muted"
+      }
+    },
+    "dialog": {
+      "default": {
+        "fill": "dialog",
+        "border": "dialogBorder",
+        "radius": "dialogCorner",
+        "shadow": {
+          "x": 0,
+          "y": 8,
+          "blur": 32,
+          "color": "dialogShadow"
+        }
+      }
+    },
+    "menu": {
+      "default": {
+        "border": "menuBorder",
+        "radius": "menuCorner",
+        "shadow": {
+          "x": 4,
+          "y": 4,
+          "blur": 0,
+          "color": "shadow"
+        }
+      }
+    },
+    "menuItem": {
+      "default": {
+        "fill": "empty",
+        "border": "empty"
+      },
+      "hover": {
+        "fill": "optionHover",
+        "text": "optionText"
+      },
+      "selected": {
+        "fill": "selected",
+        "text": "onAccent"
+      },
+      "disabled": {
+        "text": "muted"
+      }
+    },
+    "card": {
+      "default": {
+        "fill": "card",
+        "radius": "panelCorner",
+        "shadow": {
+          "x": 2,
+          "y": 2,
+          "blur": 0,
+          "color": "shadow"
+        }
+      }
+    }
+  }
+}

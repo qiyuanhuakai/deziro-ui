@@ -9,6 +9,9 @@ import migrated from "./legacy-rail-sample.json";
 import flatWhite from "@deziro/ui-react/recipes/macos.json";
 import liquidGlass from "@deziro/ui-react/recipes/liquid-glass.json";
 import scifi from "@deziro/ui-react/recipes/scifi.json";
+import retro from "@deziro/ui-react/recipes/retro.json";
+import mica from "@deziro/ui-react/recipes/mica.json";
+import acrylic from "@deziro/ui-react/recipes/acrylic.json";
 import "@deziro/ui-react/styles/core.css";
 import "@deziro/ui-react/styles/desktop-shell.css";
 
@@ -84,13 +87,18 @@ function ScrollTools() {
   </>;
 }
 
+const builtinRecipes = [
+  ["FlatWhite", flatWhite], ["Liquid Glass", liquidGlass], ["Sci-Fi", scifi],
+  ["Retro", retro], ["Mica", mica], ["Acrylic", acrylic],
+] as const;
+
 function RecipeTools() {
   const [mode, setMode] = useState<"light" | "dark">("light");
   const [material, setMaterial] = useState<"auto" | "opaque">("auto");
   const [open, setOpen] = useState(false);
   const [track, setTrack] = useState("north");
   const [authorTheme, setAuthorTheme] = useState<
-    typeof switchyard | typeof plain | typeof migrated | typeof flatWhite | typeof liquidGlass | typeof scifi
+    typeof switchyard | typeof plain | typeof migrated | typeof builtinRecipes[number][1]
   >(switchyard);
   const [compact, setCompact] = useState(false);
   const theme = { ...authorTheme.modes[mode], mode };
@@ -109,9 +117,11 @@ function RecipeTools() {
         setMaterial("auto");
         setCompact(false);
       }}>Use migrated palette</Button>
-      <Button onClick={() => { setAuthorTheme(flatWhite); setMaterial("auto"); setCompact(false); }}>Use FlatWhite</Button>
-      <Button onClick={() => { setAuthorTheme(liquidGlass); setMaterial("auto"); setCompact(false); }}>Use Liquid Glass</Button>
-      <Button onClick={() => { setAuthorTheme(scifi); setMaterial("auto"); setCompact(false); }}>Use Sci-Fi</Button>
+      {builtinRecipes.map(([name, descriptor]) => (
+        <Button key={name} onClick={() => { setAuthorTheme(descriptor); setMaterial("auto"); setCompact(false); }}>
+          Use {name}
+        </Button>
+      ))}
       <Button onClick={() => setOpen(true)}>Open signal editor</Button>
       <Dialog open={open} title="Signal editor" onDismiss={() => setOpen(false)}>
         <Select label="Track direction" options={[{ id: "north", label: "North" }, { id: "west", label: "West" }]}

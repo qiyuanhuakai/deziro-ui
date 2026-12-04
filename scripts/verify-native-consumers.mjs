@@ -19,7 +19,8 @@ function verify(profile, legacy) {
   copyFileSync(new URL(`fixtures/native-controls/${profile}.go`, import.meta.url), join(workspace, "main.go"));
   if (!legacy) {
     writeCompiledThemes(workspace);
-    for (const name of ["macos.json", "liquid-glass.json", "scifi.json"]) {
+    for (const id of ["retro", "mica", "acrylic", "macos", "liquid-glass", "scifi"]) {
+      const name = `${id}.json`;
       copyFileSync(new URL("recipes/" + name, presets), join(workspace, name));
     }
     copyFileSync(new URL("fixtures/native-controls/recipe.go", import.meta.url), join(workspace, "recipe.go"));

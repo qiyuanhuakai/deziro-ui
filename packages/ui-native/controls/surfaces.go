@@ -19,7 +19,7 @@ func (k Kit) Card(c *ui.Context) ui.Element {
 // Dialog builds a modal with the supplied accessible title and body.
 func (k Kit) Dialog(c *ui.Context, open *bool, title string, body func()) ui.Element {
 	return ui.DialogBase(c, open, func(backdrop, panel ui.Element) {
-		backdrop.Background(ui.RGBA(0, 0, 0, 61))
+		backdrop.Background(ui.RGBA(0, 0, 0, 0.24))
 		width, _ := c.Size()
 		k.surface(c, panel.Label(title).Width(min(448, max(0, width-24))), "dialog", true)
 		ui.Column(c).Padding(16).Gap(8).Children(func() {
@@ -71,13 +71,21 @@ func (k Kit) surface(c *ui.Context, view ui.Element, component string, popup boo
 		}
 		style = book.paint(component, style, controlState{})
 		width = book.borderWidth
-		if popup && k.opaqueOverlays {
-			style.fill = book.popupFallback
-		} else if popup && book.blur > 0 && book.blurStrength > 0 && style.fill.A < 255 {
-			view.Material(material.Frosted{Blur: book.blur, Strength: book.blurStrength, Tint: style.fill})
+		if popup {
+			blur := book.blur
+			if authored := book.components[component]["default"].BackdropBlur; authored != nil {
+				blur = *authored
+			}
+			if k.opaqueOverlays {
+				style.fill = book.popupFallback
+			} else if blur > 0 && book.blurStrength > 0 && style.fill.A < 255 {
+				view.Material(material.Frosted{
+					Blur: blur, Strength: book.blurStrength, Saturation: book.backdropSaturation, Tint: style.fill,
+				})
+			}
 		}
 	}
-	return view.Radius(k.componentRadius(component, palette.Radius)).Background(style.fill).Border(width, style.border).TextColor(style.text)
+	return style.applyDecoration(view, k.recipes).Radius(k.componentRadius(component, palette.Radius)).Border(width, style.border).TextColor(style.text)
 }
 
 func (k Kit) menuItem(c *ui.Context, row ui.Element, choice MenuChoice) {
@@ -94,5 +102,5 @@ func (k Kit) menuItem(c *ui.Context, row ui.Element, choice MenuChoice) {
 		style = k.recipes.paint("menuItem", style, state)
 		width = k.recipes.borderWidth
 	}
-	style.applyFill(row, k.recipes).Radius(k.componentRadius("menuItem", palette.Radius)).Border(width, style.border).TextColor(style.text)
+	style.applyDecoration(row, k.recipes).Radius(k.componentRadius("menuItem", palette.Radius)).Border(width, style.border).TextColor(style.text)
 }

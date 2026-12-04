@@ -27,11 +27,11 @@ func main() {
 	if value != "original value remains editable" {
 		panic("legacy preset and existing field stopped working")
 	}
-	for _, id := range []string{"macos", "liquid-glass", "scifi"} {
+	for _, id := range []string{"retro", "mica", "acrylic", "macos", "liquid-glass", "scifi"} {
 		verifyPackagedRecipe(id)
 	}
-	if _, err := presets.ReadRecipe("retro"); !errors.Is(err, fs.ErrNotExist) {
-		panic("a legacy-only theme unexpectedly provided a scoped recipe")
+	if _, err := presets.ReadRecipe("not-a-theme"); !errors.Is(err, fs.ErrNotExist) {
+		panic("an unknown theme unexpectedly provided a scoped recipe")
 	}
 }
 

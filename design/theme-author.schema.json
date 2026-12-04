@@ -54,11 +54,23 @@
         "angle": { "type": "number", "minimum": 0, "maximum": 360 }
       }
     },
+    "shadow": {
+      "type": "object",
+      "required": ["x", "y", "blur", "color"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "type": "number", "minimum": -64, "maximum": 64 },
+        "y": { "type": "number", "minimum": -64, "maximum": 64 },
+        "blur": { "type": "number", "minimum": 0, "maximum": 64 },
+        "color": { "$ref": "#/definitions/tokenName" }
+      }
+    },
     "tokens": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
         "blurStrength": { "type": "number", "minimum": 0, "maximum": 1 },
+        "backdropSaturation": { "type": "number", "minimum": 0, "maximum": 3 },
         "colors": {
           "type": "object",
           "propertyNames": { "$ref": "#/definitions/tokenName" },
@@ -98,6 +110,7 @@
       "properties": {
         "fill": { "$ref": "#/definitions/tokenName" },
         "gradient": { "$ref": "#/definitions/linearGradient" },
+        "shadow": { "$ref": "#/definitions/shadow" },
         "text": { "$ref": "#/definitions/tokenName" },
         "border": { "$ref": "#/definitions/tokenName" }
       }
@@ -108,9 +121,11 @@
       "properties": {
         "fill": { "$ref": "#/definitions/tokenName" },
         "gradient": { "$ref": "#/definitions/linearGradient" },
+        "shadow": { "$ref": "#/definitions/shadow" },
         "text": { "$ref": "#/definitions/tokenName" },
         "border": { "$ref": "#/definitions/tokenName" },
-        "radius": { "$ref": "#/definitions/tokenName" }
+        "radius": { "$ref": "#/definitions/tokenName" },
+        "backdropBlur": { "$ref": "#/definitions/tokenName" }
       }
     },
     "states": {

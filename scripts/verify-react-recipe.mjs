@@ -160,6 +160,54 @@ export async function verifyReactRecipe(page) {
   await page.keyboard.press("Escape");
   await page.keyboard.press("Escape");
 
+  await form.getByRole("button", { name: "Use Retro" }).click();
+  await page.mouse.move(0, 0);
+  assert.equal(await style(trigger, "border-width"), "2px");
+  assert.equal(await style(trigger, "border-radius"), "0px");
+  assert.equal(await style(trigger, "box-shadow"), "rgb(55, 55, 55) 3px 3px 0px 0px");
+  await trigger.hover();
+  assert.equal(await style(trigger, "box-shadow"), "rgb(55, 55, 55) 4px 4px 0px 0px");
+  await page.mouse.down();
+  assert.equal(await style(trigger, "box-shadow"), "rgb(55, 55, 55) 1px 1px 0px 0px");
+  await page.mouse.up();
+  await form.getByRole("button", { name: "Switch mode" }).click();
+  assert.equal(await style(trigger, "box-shadow"), "rgb(0, 0, 0) 3px 3px 0px 0px");
+  assert.equal(await style(trigger, "background-color"), "rgb(117, 158, 255)");
+  await editor.click();
+  assert.equal(await style(dialog, "background-color"), "rgb(23, 23, 23)");
+  await page.keyboard.press("Escape");
+  await form.getByRole("button", { name: "Switch mode" }).click();
+
+  for (const [name, lightCardAlpha, darkFilter, darkCard] of [
+    ["Mica", 0.25, "blur(22px) saturate(1.5)", ["rgb(36, 36, 36)", "rgb(30, 30, 30)"]],
+    ["Acrylic", 0.18, "blur(26px) saturate(1.6)", ["rgb(42, 42, 42)", "rgb(34, 34, 34)"]],
+  ]) {
+    await form.getByRole("button", { name: `Use ${name}` }).click();
+    const lightCard = await style(card, "background-image");
+    const alphas = [...lightCard.matchAll(/rgba\(255, 255, 255, ([\d.]+)\)/g)].map(match => Number(match[1]));
+    assert.equal(alphas.length, 2);
+    assert.ok(alphas.every(alpha => Math.abs(alpha - lightCardAlpha) < 0.005), lightCard);
+    assert.equal(await style(card, "border-radius"), "12px");
+    assert.equal(await style(field, "border-radius"), "8px");
+    await editor.click();
+    await translucent(dialog, [255, 255, 255], 217 / 255);
+    assert.equal(await style(dialog, "backdrop-filter"), "blur(20px)");
+    await direction.click();
+    assert.equal(await style(list, "backdrop-filter"), "blur(0px)");
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Escape");
+    await form.getByRole("button", { name: "Switch mode" }).click();
+    assert.equal(await style(card, "background-image"), `linear-gradient(145deg, ${darkCard.join(", ")})`);
+    await editor.click();
+    await translucent(dialog, [30, 30, 30], 217 / 255);
+    assert.equal(await style(dialog, "backdrop-filter"), darkFilter);
+    await dialog.getByRole("button", { name: "Switch popup material" }).click();
+    assert.equal(await style(dialog, "background-color"), "rgb(25, 25, 25)");
+    assert.equal(await style(dialog, "backdrop-filter"), "blur(0px)");
+    await page.keyboard.press("Escape");
+    await form.getByRole("button", { name: "Switch mode" }).click();
+  }
+
   assert.equal(await page.locator("body").evaluate(body => getComputedStyle(body).margin), "8px");
   console.log("Verified flat, framed, gradient and translucent recipes in the packed React consumer");
 }

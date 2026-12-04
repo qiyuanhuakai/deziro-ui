@@ -77,6 +77,107 @@ func verifyRecipe() {
 	verifyBuiltinRecipe("liquid-glass", "Liquid Glass", color.RGBA{0, 113, 227, 255},
 		color.RGBA{0, 100, 196, 255}, color.RGBA{39, 51, 75, 255})
 	verifySciFiGradient()
+	verifyRetroShadow()
+	verifyModernBackdrop("mica", 1.5)
+	verifyModernBackdrop("acrylic", 1.6)
+}
+
+func builtinKit(data []byte, mode string) controls.Kit {
+	theme, err := controls.ReadCompiledTheme(bytes.NewReader(data))
+	if err != nil {
+		panic(err)
+	}
+	kit, err := theme.Kit(mode)
+	if err != nil {
+		panic(err)
+	}
+	return kit
+}
+
+func verifyRetroShadow() {
+	data, err := os.ReadFile("retro.json")
+	if err != nil {
+		panic(err)
+	}
+	kit := builtinKit(data, "light")
+	view := ui.NewTester(func(c *ui.Context) {
+		kit.Scope(c).Background(ui.Hex("#ffffff")).Padding(16).Children(func() {
+			kit.Button(c, controls.ButtonOptions{Label: "Save document", Primary: true})
+		})
+	}, 280, 140)
+	button, visible := view.Find("Save document")
+	if !visible {
+		panic("Retro button was not visible")
+	}
+	shadow := color.RGBA{55, 55, 55, 255}
+	white := color.RGBA{255, 255, 255, 255}
+	x, bottom := int(button.X+button.W/2), int(button.Y+button.H)
+	check := func(offset int, expected color.RGBA) {
+		if actual := view.Image().RGBAAt(x, bottom+offset); actual != expected {
+			panic(fmt.Sprintf("Retro shadow at offset %d is %v, expected %v", offset, actual, expected))
+		}
+	}
+	check(2, shadow)
+	check(3, white)
+	y := button.Y + button.H/2
+	view.Move(float32(x), y)
+	check(3, shadow)
+	view.Press(float32(x), y)
+	check(2, white)
+	view.Release(float32(x), y)
+	view.Move(0, 0)
+	kit = builtinKit(data, "dark")
+	view.Frame()
+	check(2, color.RGBA{0, 0, 0, 255})
+	fmt.Println("Verified Retro's hard shadow and its hover and pressed offsets in the Native consumer")
+}
+
+func verifyModernBackdrop(id string, saturation float64) {
+	data, err := os.ReadFile(id + ".json")
+	if err != nil {
+		panic(err)
+	}
+	kit := builtinKit(data, "dark")
+	open := false
+	view := ui.NewTester(func(c *ui.Context) {
+		kit.Scope(c).Fill().Children(func() {
+			ui.Row(c).Size(360, 220).Children(func() {
+				ui.Box(c).Width(180).FillHeight().Background(ui.Hex("#da4343"))
+				ui.Box(c).Width(180).FillHeight().Background(ui.Hex("#4155db"))
+			})
+			kit.Dialog(c, &open, "Inspect backdrop", func() { ui.Text(c, "Color sample") })
+		})
+	}, 360, 220)
+	base := view.Image()
+	if red, blue := base.RGBAAt(108, 140), base.RGBAAt(250, 140); red.R <= red.B || blue.B <= blue.R {
+		panic(fmt.Sprintf("backdrop fixture failed to lay out red/blue surfaces: %v and %v", red, blue))
+	}
+	open = true
+	view.Frame()
+	panel, found := view.Find("Inspect backdrop")
+	if !found {
+		panic("modern Native dialog was not visible")
+	}
+	y := int(panel.Y + panel.H - 7)
+	sample := func(x int) color.RGBA { return view.Image().RGBAAt(x, y) }
+	saturated := sample(108)
+	target := []byte(fmt.Sprintf(`"backdropSaturation": %g`, saturation))
+	neutral := bytes.Replace(data, target, []byte(`"backdropSaturation": 1`), 1)
+	if bytes.Equal(data, neutral) {
+		panic("the builtin fixture did not declare its dark backdrop saturation")
+	}
+	kit = builtinKit(neutral, "dark")
+	view.Frame()
+	untinted, boundary := sample(108), sample(179)
+	if int(saturated.R)-int(saturated.G) <= int(untinted.R)-int(untinted.G) || boundary.B <= untinted.B {
+		panic(fmt.Sprintf("%s backdrop did not saturate and blur the red/blue backdrop: saturated %v, neutral %v, edge %v, outside %v, panel %v", id, saturated, untinted, boundary, sample(3), panel))
+	}
+	kit = kit.WithOpaqueOverlays()
+	view.Frame()
+	if fallback := sample(108); fallback != (color.RGBA{25, 25, 25, 255}) || fallback == saturated {
+		panic(fmt.Sprintf("%s opaque fallback painted %v", id, fallback))
+	}
+	fmt.Printf("Verified %s's sampled blur, color saturation and opaque fallback in the Native consumer\n", id)
 }
 
 func verifySciFiGradient() {

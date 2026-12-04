@@ -13,7 +13,7 @@ const layoutRanges = { controlHeight: [24, 64], controlPadding: [0, 32], fontSiz
 const paintParts = ["fill", "text", "border"];
 const states = ["default", "selected", "hover", "pressed", "invalid", "disabled"];
 const components = ["button", "primaryButton", "field", "dialog", "menu", "menuItem", "card"];
-const gradientComponents = new Set(["button", "primaryButton", "menuItem"]);
+const gradientComponents = new Set(["button", "primaryButton", "menuItem", "card"]);
 
 function resolveTokens(entries, required, mode, type, readValue) {
   const tokens = new Map(Object.entries(entries));
@@ -84,6 +84,21 @@ export function compileTheme(source) {
           if (!Object.hasOwn(lengths, radius)) throw new Error(`${mode} ${component} uses unknown radius "${radius}"`);
           paint.radius = lengths[radius];
         }
+        if (authored.shadow !== undefined) {
+          const { x, y, blur, color } = authored.shadow;
+          if (component === "menuItem") throw new Error(`${mode} menuItem does not support shadows`);
+          if (!Object.hasOwn(colors, color)) throw new Error(`${mode} ${component}.${state}.shadow uses unknown color "${color}"`);
+          paint.shadow = { x, y, blur, color };
+        }
+        if (authored.backdropBlur !== undefined) {
+          if (component !== "dialog" && component !== "menu") {
+            throw new Error(`${mode} ${component} does not support backdrop blur`);
+          }
+          if (!Object.hasOwn(lengths, authored.backdropBlur)) {
+            throw new Error(`${mode} ${component} uses unknown backdrop blur "${authored.backdropBlur}"`);
+          }
+          paint.backdropBlur = lengths[authored.backdropBlur];
+        }
         recipe[state] = paint;
       }
       resolvedRecipes[component] = recipe;
@@ -96,6 +111,8 @@ export function compileTheme(source) {
     ]);
     const blurStrength = overrides.blurStrength ?? tokens.blurStrength;
     if (blurStrength !== undefined) resolvedTokens.blurStrength = blurStrength;
+    const saturation = overrides.backdropSaturation ?? tokens.backdropSaturation;
+    if (saturation !== undefined) resolvedTokens.backdropSaturation = saturation;
     compiled.modes[mode] = { id, mode, tokens: resolvedTokens, colors, recipes: resolvedRecipes };
   }
   return compiled;

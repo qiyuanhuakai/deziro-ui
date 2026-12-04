@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { RecipeContext, type Recipes } from "./recipe.js";
+import { backdropFilter, RecipeContext, type Recipes } from "./recipe.js";
 
 export interface ThemeTokens {
   background: string;
@@ -16,6 +16,7 @@ export interface ThemeTokens {
   radius: number;
   blur: number;
   blurStrength?: number;
+  backdropSaturation?: number;
   borderWidth?: number;
   popupFallback?: string;
   controlHeight?: number;
@@ -70,9 +71,11 @@ export function ThemeRoot({
   const resolvedMotion = motion ?? inheritedMotion;
   const tokens = { ...theme.tokens, ...overrides };
   const compact = density === "compact";
-  const recipeTheme = theme.recipes ? { colors: { ...theme.colors, ...tokens }, recipes: theme.recipes } : null;
-  const blur = material === "opaque" || tokens.blurStrength === 0 ? 0 : tokens.blur;
-  const opacity = blur > 0 && tokens.blurStrength !== undefined ? ` opacity(${tokens.blurStrength})` : "";
+  const opaque = material === "opaque";
+  const recipeTheme = theme.recipes ? {
+    colors: { ...theme.colors, ...tokens }, recipes: theme.recipes,
+    opaque, strength: tokens.blurStrength, saturation: tokens.backdropSaturation,
+  } : null;
   const style = {
     colorScheme: theme.mode,
     fontSize: tokens.fontSize === undefined ? undefined : `${tokens.fontSize}px`,
@@ -87,8 +90,7 @@ export function ThemeRoot({
     "--deziro-focus": tokens.focus,
     "--deziro-selected": tokens.selected,
     "--deziro-radius": `${tokens.radius}px`,
-    "--deziro-blur": `${blur}px`,
-    "--deziro-backdrop-filter": `blur(var(--deziro-blur))${opacity}`,
+    "--deziro-backdrop-filter": backdropFilter(tokens.blur, opaque, tokens.blurStrength, tokens.backdropSaturation),
     "--deziro-popup-fallback": tokens.popupFallback ?? tokens.surface,
     "--deziro-material-fallback": material === "opaque" ? tokens.popupFallback ?? tokens.surface : "initial",
     "--deziro-border-width": `${tokens.borderWidth ?? 1}px`,

@@ -5,6 +5,8 @@ const parts = ["fill", "text", "border"] as const;
 type Paint = Partial<Record<typeof parts[number], string>> & {
   radius?: number;
   gradient?: { from: string; to: string; angle: number };
+  shadow?: { x: number; y: number; blur: number; color: string };
+  backdropBlur?: number;
 };
 type ComponentRecipe = Partial<Record<typeof states[number], Paint>>;
 type RecipeComponent = "button" | "primaryButton" | "field" | "dialog" | "menu" | "menuItem" | "card";
@@ -13,7 +15,17 @@ export type Recipes = Readonly<Partial<Record<RecipeComponent, ComponentRecipe>>
 export const RecipeContext = createContext<{
   colors: Readonly<Record<string, unknown>>;
   recipes: Recipes;
+  opaque: boolean;
+  strength?: number;
+  saturation?: number;
 } | null>(null);
+
+export function backdropFilter(blur: number, opaque: boolean, strength?: number, saturation?: number) {
+  if (opaque || blur <= 0 || strength === 0) return "blur(0px)";
+  const saturate = saturation === undefined || saturation === 1 ? "" : ` saturate(${saturation})`;
+  const opacity = strength === undefined || strength === 1 ? "" : ` opacity(${strength})`;
+  return `blur(${blur}px)${saturate}${opacity}`;
+}
 
 export function useRecipeStyle(component: RecipeComponent): CSSProperties | undefined {
   const theme = useContext(RecipeContext);
@@ -23,6 +35,10 @@ export function useRecipeStyle(component: RecipeComponent): CSSProperties | unde
   const radius = recipe.default?.radius;
   if (typeof radius === "number" && radius >= 0 && radius <= 64) {
     style.borderRadius = `${radius}px`;
+  }
+  const blur = recipe.default?.backdropBlur;
+  if (blur !== undefined) {
+    style["--deziro-backdrop-filter"] = backdropFilter(blur, theme.opaque, theme.strength, theme.saturation);
   }
   for (const state of states) {
     for (const part of parts) {
@@ -37,6 +53,11 @@ export function useRecipeStyle(component: RecipeComponent): CSSProperties | unde
       if (typeof from === "string" && typeof to === "string") {
         style[`--deziro-recipe-${state}-fill`] = `linear-gradient(${gradient.angle}deg, ${from}, ${to})`;
       }
+    }
+    const shadow = recipe[state]?.shadow;
+    const shadowColor = shadow && theme.colors[shadow.color];
+    if (shadow && typeof shadowColor === "string") {
+      style[`--deziro-recipe-${state}-shadow`] = `${shadow.x}px ${shadow.y}px ${shadow.blur}px ${shadowColor}`;
     }
   }
   return style as CSSProperties;

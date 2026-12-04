@@ -1,0 +1,227 @@
+{
+  "format": "deziro-theme",
+  "schemaVersion": 1,
+  "id": "mica",
+  "revision": "scoped-1",
+  "name": "Mica",
+  "author": "DezirClip contributors, derived from tiez-clipboard",
+  "license": "GPL-3.0-only",
+  "tokens": {
+    "colors": {
+      "background": "#fcfcfc",
+      "surface": "#ffffffbf",
+      "popup": "#fffffff2",
+      "popupFallback": "#ffffff",
+      "text": "#373737",
+      "muted": "#646464",
+      "accent": "#356ac8",
+      "onAccent": "#ffffff",
+      "border": "#d6dae2",
+      "focus": "#356ac8",
+      "selected": "#e6edfb",
+      "success": "#21c55d",
+      "warning": "#976300",
+      "danger": "#c9363e",
+      "accentHover": "#2a58ad",
+      "button": "#ffffff80",
+      "buttonHover": "#ffffffcc",
+      "buttonPressed": "#ffffffb3",
+      "controlBorder": "#80808033",
+      "buttonShadow": "#0000000d",
+      "buttonHoverShadow": "#0000001a",
+      "cardTop": "#ffffff40",
+      "cardBottom": "#ffffff40",
+      "cardBorder": "#00000000",
+      "cardShadow": "#00000008",
+      "dialog": "#ffffffd9",
+      "dialogBorder": "#ffffff80",
+      "dialogShadow": "#0000001f",
+      "menuBorder": "#80808033",
+      "menuShadow": "#00000026",
+      "empty": "#00000000"
+    },
+    "lengths": {
+      "radius": { "value": 6, "unit": "dip" },
+      "fieldCorner": { "value": 8, "unit": "dip" },
+      "panelCorner": { "value": 12, "unit": "dip" },
+      "menuCorner": { "value": 10, "unit": "dip" },
+      "optionCorner": { "value": 6, "unit": "dip" },
+      "blur": { "value": 20, "unit": "dip" },
+      "noBlur": { "value": 0, "unit": "dip" },
+      "borderWidth": { "value": 1, "unit": "dip" },
+      "controlHeight": { "value": 32, "unit": "dip" },
+      "controlPadding": { "value": 12, "unit": "dip" },
+      "fontSize": { "value": 14, "unit": "dip" }
+    }
+  },
+  "modes": {
+    "light": {},
+    "dark": {
+      "backdropSaturation": 1.5,
+      "colors": {
+        "background": "#181a20",
+        "surface": "#ffffff2e",
+        "popup": "#191919f2",
+        "popupFallback": "#191919",
+        "text": "#e8e8e8",
+        "muted": "#b9bec8",
+        "accent": "#5c91ef",
+        "onAccent": "#101624",
+        "border": "#424b5c",
+        "focus": "#7eabff",
+        "selected": "#253a60",
+        "warning": "#f4c96b",
+        "danger": "#ff858d",
+        "accentHover": "#7eabff",
+        "button": "#ffffff1a",
+        "buttonHover": "#ffffff26",
+        "buttonPressed": "#ffffff12",
+        "controlBorder": "#ffffff1a",
+        "buttonShadow": "#00000000",
+        "buttonHoverShadow": "#00000000",
+        "cardTop": "#242424",
+        "cardBottom": "#1e1e1e",
+        "cardBorder": "#ffffff14",
+        "cardShadow": "#00000066",
+        "dialog": "#1e1e1ed9",
+        "dialogBorder": "#ffffff1a",
+        "dialogShadow": "#00000066",
+        "menuBorder": "#ffffff1f",
+        "menuShadow": "#00000073"
+      },
+      "lengths": {
+        "blur": { "value": 22, "unit": "dip" }
+      }
+    }
+  },
+  "recipes": {
+    "button": {
+      "default": {
+        "fill": "button",
+        "border": "controlBorder",
+        "shadow": {
+          "x": 0,
+          "y": 2,
+          "blur": 4,
+          "color": "buttonShadow"
+        }
+      },
+      "hover": {
+        "fill": "buttonHover",
+        "shadow": {
+          "x": 0,
+          "y": 4,
+          "blur": 8,
+          "color": "buttonHoverShadow"
+        }
+      },
+      "pressed": {
+        "fill": "buttonPressed",
+        "shadow": {
+          "x": 0,
+          "y": 0,
+          "blur": 0,
+          "color": "empty"
+        }
+      },
+      "disabled": {
+        "text": "muted",
+        "shadow": {
+          "x": 0,
+          "y": 0,
+          "blur": 0,
+          "color": "empty"
+        }
+      }
+    },
+    "primaryButton": {
+      "default": {
+        "fill": "accent",
+        "text": "onAccent",
+        "border": "empty"
+      },
+      "hover": {
+        "fill": "accentHover"
+      },
+      "pressed": {
+        "fill": "accent"
+      },
+      "disabled": {
+        "fill": "button",
+        "text": "muted"
+      }
+    },
+    "field": {
+      "default": {
+        "border": "controlBorder",
+        "radius": "fieldCorner"
+      },
+      "invalid": {
+        "border": "danger"
+      },
+      "disabled": {
+        "text": "muted"
+      }
+    },
+    "dialog": {
+      "default": {
+        "fill": "dialog",
+        "border": "dialogBorder",
+        "radius": "panelCorner",
+        "shadow": {
+          "x": 0,
+          "y": 8,
+          "blur": 32,
+          "color": "dialogShadow"
+        }
+      }
+    },
+    "menu": {
+      "default": {
+        "border": "menuBorder",
+        "radius": "menuCorner",
+        "backdropBlur": "noBlur",
+        "shadow": {
+          "x": 0,
+          "y": 8,
+          "blur": 32,
+          "color": "menuShadow"
+        }
+      }
+    },
+    "menuItem": {
+      "default": {
+        "fill": "empty",
+        "border": "empty",
+        "radius": "optionCorner"
+      },
+      "hover": {
+        "fill": "selected",
+        "text": "text"
+      },
+      "selected": {
+        "fill": "selected"
+      },
+      "disabled": {
+        "text": "muted"
+      }
+    },
+    "card": {
+      "default": {
+        "gradient": {
+          "from": "cardTop",
+          "to": "cardBottom",
+          "angle": 145
+        },
+        "border": "cardBorder",
+        "radius": "panelCorner",
+        "shadow": {
+          "x": 0,
+          "y": 4,
+          "blur": 12,
+          "color": "cardShadow"
+        }
+      }
+    }
+  }
+}

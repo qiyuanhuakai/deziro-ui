@@ -10,11 +10,13 @@ import (
 )
 
 type paintRoles struct {
-	Fill     string
-	Text     string
-	Border   string
-	Radius   *float32
-	Gradient *gradientRoles
+	Fill         string
+	Text         string
+	Border       string
+	Radius       *float32
+	Gradient     *gradientRoles
+	Shadow       *shadowRoles
+	BackdropBlur *float32
 }
 
 type gradientRoles struct {
@@ -22,18 +24,29 @@ type gradientRoles struct {
 	Angle    *float32
 }
 
+type shadowRoles struct {
+	X, Y, Blur *float32
+	Color      string
+}
+
 type paint struct {
 	fill     ui.Color
 	text     ui.Color
 	border   ui.Color
 	gradient *gradientRoles
+	shadow   *shadowRoles
 }
 
-func (p paint) applyFill(element ui.Element, book *recipeBook) ui.Element {
+func (p paint) applyDecoration(element ui.Element, book *recipeBook) ui.Element {
 	if p.gradient != nil {
-		return element.Gradient(book.colors[p.gradient.From], book.colors[p.gradient.To], *p.gradient.Angle)
+		element.Gradient(book.colors[p.gradient.From], book.colors[p.gradient.To], *p.gradient.Angle)
+	} else {
+		element.Background(p.fill)
 	}
-	return element.Background(p.fill)
+	if p.shadow != nil {
+		element.Shadow(*p.shadow.X, *p.shadow.Y, *p.shadow.Blur, 0, book.colors[p.shadow.Color])
+	}
+	return element
 }
 
 type recipeBook struct {
@@ -42,6 +55,7 @@ type recipeBook struct {
 	borderWidth                   float32
 	blur                          float32
 	blurStrength                  float32
+	backdropSaturation            float32
 	popupFallback                 ui.Color
 	controlHeight, controlPadding float32
 }
@@ -66,6 +80,7 @@ type compiledMode struct {
 		PopupFallback                             string
 		Radius, Blur, BorderWidth                 *float32
 		BlurStrength                              *float32
+		BackdropSaturation                        *float32
 		ControlHeight, ControlPadding, FontSize   *float32
 	}
 	Recipes map[string]map[string]paintRoles
@@ -161,7 +176,7 @@ func (m compiledMode) kit() (Kit, error) {
 			}
 			if gradient := roles.Gradient; gradient != nil {
 				switch component {
-				case "button", "primaryButton", "menuItem":
+				case "button", "primaryButton", "menuItem", "card":
 				default:
 					return Kit{}, fmt.Errorf("unsupported gradient in %s.%s", component, state)
 				}
@@ -170,6 +185,17 @@ func (m compiledMode) kit() (Kit, error) {
 				if roles.Fill != "" || !hasFrom || !hasTo || gradient.Angle == nil || *gradient.Angle < 0 || *gradient.Angle > 360 {
 					return Kit{}, fmt.Errorf("invalid gradient in %s.%s", component, state)
 				}
+			}
+			if shadow := roles.Shadow; shadow != nil {
+				_, hasColor := colors[shadow.Color]
+				if component == "menuItem" || !hasColor || shadow.X == nil || shadow.Y == nil || shadow.Blur == nil ||
+					*shadow.X < -64 || *shadow.X > 64 || *shadow.Y < -64 || *shadow.Y > 64 ||
+					*shadow.Blur < 0 || *shadow.Blur > 64 {
+					return Kit{}, fmt.Errorf("invalid shadow in %s.%s", component, state)
+				}
+			}
+			if blur := roles.BackdropBlur; blur != nil && (state != "default" || (component != "dialog" && component != "menu") || *blur < 0 || *blur > 64) {
+				return Kit{}, fmt.Errorf("invalid backdrop blur in %s.%s", component, state)
 			}
 		}
 	}
@@ -185,13 +211,19 @@ func (m compiledMode) kit() (Kit, error) {
 	appearance.Radius = *t.Radius
 	book := recipeBook{
 		colors: colors, components: m.Recipes, borderWidth: *t.BorderWidth, blur: *t.Blur,
-		blurStrength: 1, controlHeight: 34, controlPadding: 12,
+		blurStrength: 1, backdropSaturation: 1, controlHeight: 34, controlPadding: 12,
 	}
 	if t.BlurStrength != nil {
 		if *t.BlurStrength < 0 || *t.BlurStrength > 1 {
 			return Kit{}, fmt.Errorf("invalid blur strength")
 		}
 		book.blurStrength = *t.BlurStrength
+	}
+	if t.BackdropSaturation != nil {
+		if *t.BackdropSaturation < 0 || *t.BackdropSaturation > 3 {
+			return Kit{}, fmt.Errorf("invalid backdrop saturation")
+		}
+		book.backdropSaturation = *t.BackdropSaturation
 	}
 	for _, role := range []struct {
 		name             string
@@ -242,6 +274,9 @@ func (book *recipeBook) paint(component string, value paint, state controlState)
 		}
 		if roles.Gradient != nil {
 			value.gradient = roles.Gradient
+		}
+		if roles.Shadow != nil {
+			value.shadow = roles.Shadow
 		}
 		if color, ok := book.colors[roles.Text]; ok {
 			value.text = color

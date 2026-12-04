@@ -112,7 +112,7 @@ func (k Kit) styleButton(c *ui.Context, button ui.Element, options ButtonOptions
 		})
 		width = k.recipes.borderWidth
 	}
-	style.applyFill(button, k.recipes).Border(width, style.border).Center()
+	style.applyDecoration(button, k.recipes).Border(width, style.border).Center()
 	button.Children(func() { ui.Text(c, options.Label).TextColor(style.text).PassThrough() })
 	return button
 }
@@ -136,5 +136,5 @@ func (k Kit) Field(c *ui.Context, value *string, options FieldOptions) ui.Elemen
 		})
 		width = k.recipes.borderWidth
 	}
-	return field.Background(style.fill).Border(width, style.border).TextColor(style.text)
+	return style.applyDecoration(field, k.recipes).Border(width, style.border).TextColor(style.text)
 }

@@ -5,6 +5,7 @@ export async function verifyReactRecipe(page) {
   const trigger = form.getByRole("button", { name: "Apply signal" });
   const disabled = form.getByRole("button", { name: "Signal offline" });
   const field = form.getByRole("textbox", { name: "Track number" });
+  const search = form.getByRole("textbox", { name: "Find a signal" });
   const card = form.getByRole("article", { name: "Signal card" });
   const style = (target, property) => target.evaluate((element, name) => getComputedStyle(element).getPropertyValue(name), property);
   const translucent = async (target, expected, alpha = 230 / 255) => {
@@ -25,12 +26,14 @@ export async function verifyReactRecipe(page) {
   await disabled.hover();
   assert.equal(await style(disabled, "background-color"), "rgb(205, 219, 211)");
   assert.equal(await style(field, "border-top-color"), "rgb(173, 36, 73)");
+  assert.equal(await style(search, "border-radius"), await style(field, "border-radius"));
   await field.focus();
   assert.equal(await style(field, "outline-color"), "rgb(38, 62, 188)");
   await form.getByRole("button", { name: "Switch mode" }).click();
   assert.equal(await style(trigger, "background-color"), "rgb(237, 189, 120)");
   assert.equal(await style(trigger, "border-radius"), "10px");
   assert.equal(await style(field, "border-top-color"), "rgb(255, 160, 174)");
+  assert.equal(await style(search, "border-radius"), await style(field, "border-radius"));
   assert.equal(await style(card, "background-color"), "rgb(55, 66, 49)");
 
   const editor = page.getByRole("button", { name: "Open signal editor" });
@@ -95,6 +98,7 @@ export async function verifyReactRecipe(page) {
   await translucent(card, [48, 50, 58], 153 / 255);
   assert.equal(await style(trigger, "border-radius"), "8px");
   assert.equal(await style(field, "border-radius"), "8px");
+  assert.equal(await style(search, "border-radius"), "8px");
   assert.equal(await style(card, "border-radius"), "14px");
   await editor.click();
   await translucent(dialog, [30, 30, 30], 204 / 255);

@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useId, useRef, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import { Search } from "lucide-react";
 import { Button } from "./controls.js";
+import { useRecipeStyle } from "./recipe.js";
 
 export interface SearchSuggestionHandle {
   handleInputKeyDown: (event: KeyboardEvent<HTMLInputElement>) => void;
@@ -38,6 +39,7 @@ export function SearchField({ label, placeholder = label, query, onQueryChange, 
   onInteract, onCompositionChange, suggestions, className = "deziro-search-field",
   inputClassName = "deziro-field-input deziro-search-input", iconClassName = "deziro-search-icon",
 }: SearchFieldProps) {
+  const paint = useRecipeStyle("field");
   const localInput = useRef<HTMLInputElement>(null);
   const field = useRef<HTMLDivElement>(null);
   const input = inputRef ?? localInput;
@@ -54,7 +56,7 @@ export function SearchField({ label, placeholder = label, query, onQueryChange, 
   };
   return <div className={className} ref={field}>
     <Search size={14} className={iconClassName} aria-hidden="true" />
-    <input ref={input} type="text" className={`${inputClassName}${open ? " dropdown-open" : ""}`}
+    <input ref={input} type="text" className={`${inputClassName}${open ? " dropdown-open" : ""}`} style={paint}
       placeholder={placeholder} aria-label={label} value={query}
       role={hasPopup ? "combobox" : undefined} aria-autocomplete={hasPopup ? "list" : undefined}
       aria-expanded={hasPopup ? open : undefined} aria-controls={open ? id : undefined}

@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, ContextMenu, Dialog, Disclosure, Field, Menu, Select, Slider, Tabs, type ContextMenuProps } from "@deziro/ui-react/controls";
-import { Card, VirtualList, type VirtualListHandle, type VirtualListPage } from "@deziro/ui-react/patterns";
+import { Card, SearchField, VirtualList, type VirtualListHandle, type VirtualListPage } from "@deziro/ui-react/patterns";
 import { ThemeRoot, type ResolvedTheme } from "@deziro/ui-react/theme";
 import ThemedSelect from "@deziro/ui-react/components/ThemedSelect";
 import switchyard from "./switchyard.json";
@@ -145,6 +145,7 @@ function RecipeTools() {
     typeof switchyard | typeof plain | typeof migrated | typeof builtinRecipes[number][1]
   >(switchyard);
   const [compact, setCompact] = useState(false);
+  const [query, setQuery] = useState("");
   const theme = { ...authorTheme.modes[mode], mode };
   return <ThemeRoot theme={theme} motion="reduce" material={material} density={compact ? "compact" : "comfortable"}>
     <section aria-label="Switchyard project form">
@@ -152,6 +153,7 @@ function RecipeTools() {
         <Button tone="primary">Apply signal</Button>
         <Button tone="primary" disabled>Signal offline</Button>
         <Field label="Track number" aria-invalid="true" />
+        <SearchField label="Find a signal" query={query} onQueryChange={setQuery} />
       </Card>
       <Button onClick={() => setMode(current => current === "light" ? "dark" : "light")}>Switch mode</Button>
       <Button onClick={() => { setAuthorTheme(plain); setMaterial("auto"); }}>Use plain theme</Button>

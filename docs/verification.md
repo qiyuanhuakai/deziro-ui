@@ -160,7 +160,7 @@ still point at v0.4.1. [Scoped PR](https://github.com/qiyuanhuakai/deziro-ui/pul
 | G2 | Independent browser and Native fixtures exercise sibling and nested themes, popup scope and cleanup. System accessibility, live IME and scroll restoration across geometry changes still need validation. |
 | G3 | The scoped Button, Field, Dialog, Card and choice controls are exercised. Multi-level menus, tabs, disclosure, virtual lists and the remaining control contracts still need implementation or validation. |
 | G4 | Six packaged light/dark recipes and separate author examples work in both renderers. The legacy CSS review preserves the source and reports unsupported rules. Full typography, component and shell migration remains open. |
-| G5 | DezirClip now owns Native clipboard attachment parsing. Product pages still consume v0.4.1, and a full product window using the scoped package has yet to pass parity checks. [Product CI](https://github.com/qiyuanhuakai/dezirclip/actions/runs/47310597869) |
+| G5 | DezirClip owns Native clipboard attachment parsing. Real X11 product builds compare the candidate library with v0.4.1 for clear-history confirmation and two backup dialogs. A full scoped product window still needs parity checks. [Product verification record](https://github.com/qiyuanhuakai/dezirclip/blob/bd907a8b7608eefc6e162b6a7dbadfa21bf2d421/docs/architecture-remaining-work.md#g5-产品弹窗对照) |
 | G6 | Both OS jobs build and verify package consumers. Publishing the new packages and validating downloads from the release remain open. |
 | G7 | Compatibility retirement, verification across the supported live platforms and release acceptance remain open. |
 
@@ -176,3 +176,10 @@ title and message and starts with focus on Cancel.
 The scoped and compatibility Native dialogs use the same MyGo modal entry.
 The independent consumers exercise busy cancellation, dialog dismissal,
 action delivery, and returning focus to the original trigger.
+
+The Windows and Ubuntu verification used library source `1644fe3`.
+DezirClip built the same Tauri source with v0.4.1 and the packed React
+candidate. In Liquid Glass light on X11, the real Escape key dismissed all
+three candidate dialogs and restored trigger focus. The sampled confirmation
+was two pixels wider with the candidate, and its other recorded appearance
+properties and both backup measurements matched. [Packed verification](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47314063593)

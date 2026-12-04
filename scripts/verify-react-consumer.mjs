@@ -7,6 +7,8 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { build, preview } from "vite";
 import { verifyReactScopes } from "./verify-react-scopes.mjs";
+import { compileTheme } from "./compile-theme.mjs";
+import { verifyReactRecipe } from "./verify-react-recipe.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const pnpm = process.env.npm_execpath;
@@ -20,6 +22,8 @@ const output = mkdtempSync(join(tmpdir(), "deziro-react-consumer-"));
 const consumer = join(output, "app");
 mkdirSync(consumer);
 cpSync(new URL("fixtures/react-controls/", import.meta.url), consumer, { recursive: true });
+const author = JSON.parse(readFileSync(new URL("fixtures/theme-author/switchyard.json", import.meta.url), "utf8"));
+writeFileSync(join(consumer, "switchyard.json"), JSON.stringify(compileTheme(author)));
 packageCommand(root, "-C", "packages/ui-react", "pack", "--pack-destination", output);
 const archives = readdirSync(output).filter(path => path.endsWith(".tgz"));
 assert.equal(archives.length, 1);
@@ -32,7 +36,8 @@ writeFileSync(join(consumer, "package.json"), JSON.stringify({
 }, null, 2));
 packageCommand(consumer, "install", "--ignore-scripts");
 execFileSync(process.execPath, [join(root, "node_modules/typescript/bin/tsc"), "--noEmit", "--jsx", "react-jsx",
-  "--target", "es2022", "--module", "esnext", "--moduleResolution", "bundler", "--strict", "--skipLibCheck", "main.tsx", "scope.tsx",
+  "--target", "es2022", "--module", "esnext", "--moduleResolution", "bundler", "--resolveJsonModule",
+  "--strict", "--skipLibCheck", "main.tsx", "scope.tsx",
 ], { cwd: consumer, stdio: "inherit" });
 
 const config = {
@@ -73,6 +78,7 @@ try {
   assert.equal(await page.getByRole("textbox", { name: "Legacy field" }).inputValue(), "Compatibility sample");
   assert.equal(await page.locator("body").evaluate(body => getComputedStyle(body).margin), "8px");
   await verifyReactScopes(page, server.resolvedUrls.local[0]);
+  await verifyReactRecipe(page);
   assert.deepEqual(errors, []);
   console.log("Verified the packed React controls, stylesheet and legacy field in an independent project");
 } finally {

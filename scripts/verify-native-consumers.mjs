@@ -3,6 +3,7 @@ import { copyFileSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs"
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { compileTheme } from "./compile-theme.mjs";
 
 const go = process.env.DEZIRO_GO ?? "go";
 const env = { ...process.env, CGO_ENABLED: "0", GOWORK: "off" };
@@ -16,6 +17,11 @@ function verify(profile, legacy) {
   const localPath = url => JSON.stringify(fileURLToPath(url).replaceAll("\\", "/"));
   const prefix = "github.com/qiyuanhuakai/deziro-ui/packages";
   copyFileSync(new URL(`fixtures/native-controls/${profile}.go`, import.meta.url), join(workspace, "main.go"));
+  if (!legacy) {
+    const author = JSON.parse(readFileSync(new URL("fixtures/theme-author/switchyard.json", import.meta.url), "utf8"));
+    writeFileSync(join(workspace, "switchyard.json"), JSON.stringify(compileTheme(author)));
+    copyFileSync(new URL("fixtures/native-controls/recipe.go", import.meta.url), join(workspace, "recipe.go"));
+  }
   writeFileSync(join(workspace, "go.mod"), [
     `module deziro-${profile}-fixture`, "", toolchain, "",
     `require ${prefix}/ui-native v0.4.1`,

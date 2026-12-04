@@ -30,6 +30,7 @@ func main() {
 		panic("independent project form did not submit its edited value")
 	}
 	verifyScopes()
+	verifyRecipe()
 }
 
 func verifyScopes() {

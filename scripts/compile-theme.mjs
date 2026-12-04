@@ -1,0 +1,87 @@
+// SPDX-License-Identifier: MIT
+import { readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { randomUUID } from "node:crypto";
+import { pathToFileURL } from "node:url";
+import Ajv from "ajv";
+
+const schema = JSON.parse(readFileSync(new URL("../design/theme-author.schema.json", import.meta.url), "utf8"));
+const validate = new Ajv({ strict: true, allErrors: true, ownProperties: true }).compile(schema);
+const coreColors = ["background", "surface", "popup", "text", "muted", "accent", "onAccent",
+  "border", "focus", "selected", "success", "warning", "danger"];
+const coreLengths = ["radius", "blur", "borderWidth"];
+const paintParts = ["fill", "text", "border"];
+const states = ["default", "hover", "pressed", "invalid", "disabled"];
+const components = ["button", "primaryButton", "field"];
+
+function resolveTokens(entries, required, mode, type, readValue) {
+  const tokens = new Map(Object.entries(entries));
+  const resolved = new Map();
+  function visit(name, ancestors = []) {
+    if (resolved.has(name)) return resolved.get(name);
+    if (!tokens.has(name)) throw new Error(`${mode} has no ${type} token "${name}"`);
+    if (ancestors.includes(name)) {
+      throw new Error(`${mode} ${type} token cycle: ${[...ancestors, name].join(" -> ")}`);
+    }
+    const token = tokens.get(name);
+    const value = token.ref === undefined ? readValue(token) : visit(token.ref, [...ancestors, name]);
+    resolved.set(name, value);
+    return value;
+  }
+  for (const name of [...required, ...tokens.keys()]) visit(name);
+  return Object.fromEntries([...resolved.keys()].sort().map(name => [name, resolved.get(name)]));
+}
+
+export function compileTheme(source) {
+  if (!validate(source)) {
+    throw new Error(validate.errors.map(error => `${error.instancePath || "/"} ${error.message}`).join("\n"));
+  }
+  const { id, revision, name, author, license, tokens, modes, recipes } = source;
+  const compiled = { format: "deziro-compiled-theme", schemaVersion: 1, id, revision, name, author, license, modes: {} };
+  for (const mode of ["light", "dark"]) {
+    const overrides = modes[mode];
+    const colors = resolveTokens({ ...tokens.colors, ...overrides.colors }, coreColors, mode, "color", color => color.toLowerCase());
+    const lengths = resolveTokens({ ...tokens.lengths, ...overrides.lengths }, coreLengths, mode, "length", length => length.value);
+    const resolvedRecipes = {};
+    for (const component of components) {
+      if (!Object.hasOwn(recipes, component)) continue;
+      const recipe = {};
+      for (const state of states) {
+        if (!Object.hasOwn(recipes[component], state)) continue;
+        const paint = {};
+        for (const part of paintParts) {
+          const role = recipes[component][state][part];
+          if (role === undefined) continue;
+          if (!Object.hasOwn(colors, role)) throw new Error(`${mode} ${component}.${state}.${part} uses unknown color "${role}"`);
+          paint[part] = role;
+        }
+        recipe[state] = paint;
+      }
+      resolvedRecipes[component] = recipe;
+    }
+    const resolvedTokens = Object.fromEntries([
+      ...coreColors.map(role => [role, colors[role]]),
+      ...coreLengths.map(role => [role, lengths[role]]),
+    ]);
+    compiled.modes[mode] = { id, mode, tokens: resolvedTokens, colors, recipes: resolvedRecipes };
+  }
+  return compiled;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [source, output, check, ...extra] = process.argv.slice(2);
+  if (!source || !output || extra.length || (check && check !== "--check")) {
+    throw new Error("Usage: node scripts/compile-theme.mjs AUTHOR.json OUTPUT.json [--check]");
+  }
+  const serialized = JSON.stringify(compileTheme(JSON.parse(readFileSync(source, "utf8"))), null, 2) + "\n";
+  if (check) {
+    if (readFileSync(output, "utf8") !== serialized) throw new Error(`Compiled theme has drifted: ${output}`);
+  } else {
+    const temp = output + "." + randomUUID() + ".tmp";
+    try {
+      writeFileSync(temp, serialized, { flag: "wx" });
+      renameSync(temp, output);
+    } finally {
+      rmSync(temp, { force: true });
+    }
+  }
+}

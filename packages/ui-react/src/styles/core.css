@@ -1,11 +1,18 @@
 .deziro-button,
 .deziro-field-input {
   min-height: var(--deziro-control-height, 2.25rem);
-  border: 1px solid var(--deziro-border, #85868a);
+  border: var(--deziro-border-width, 1px) solid;
   border-radius: var(--deziro-radius, 0.5rem);
   padding-inline: var(--deziro-control-padding, 0.75rem);
-  background: var(--deziro-surface, #fff);
-  color: var(--deziro-text, #191b20);
+  --deziro-rest-fill: var(--deziro-surface, #fff);
+  --deziro-rest-text: var(--deziro-text, #191b20);
+  --deziro-rest-border: var(--deziro-border, #85868a);
+  background: var(--deziro-paint-disabled-fill, var(--deziro-paint-invalid-fill, var(--deziro-paint-pressed-fill,
+    var(--deziro-paint-hover-fill, var(--deziro-recipe-default-fill, var(--deziro-rest-fill))))));
+  color: var(--deziro-paint-disabled-text, var(--deziro-paint-invalid-text, var(--deziro-paint-pressed-text,
+    var(--deziro-paint-hover-text, var(--deziro-recipe-default-text, var(--deziro-rest-text))))));
+  border-color: var(--deziro-paint-disabled-border, var(--deziro-paint-invalid-border, var(--deziro-paint-pressed-border,
+    var(--deziro-paint-hover-border, var(--deziro-recipe-default-border, var(--deziro-rest-border))))));
   font: inherit;
 }
 
@@ -14,9 +21,9 @@
 }
 
 .deziro-button[data-tone="primary"] {
-  border-color: transparent;
-  background: var(--deziro-accent, #1757c2);
-  color: var(--deziro-on-accent, #fff);
+  --deziro-rest-fill: var(--deziro-accent, #1757c2);
+  --deziro-rest-text: var(--deziro-on-accent, #fff);
+  --deziro-rest-border: transparent;
 }
 
 .deziro-button:not(:disabled):hover {
@@ -26,7 +33,35 @@
 .deziro-button:disabled,
 .deziro-field-input:disabled {
   cursor: default;
-  opacity: 0.6;
+  opacity: var(--deziro-disabled-opacity, 0.6);
+}
+
+.deziro-button:not(:disabled):hover,
+.deziro-field-input:not(:disabled):hover {
+  --deziro-paint-hover-fill: var(--deziro-recipe-hover-fill);
+  --deziro-paint-hover-text: var(--deziro-recipe-hover-text);
+  --deziro-paint-hover-border: var(--deziro-recipe-hover-border);
+}
+
+.deziro-button:not(:disabled):active,
+.deziro-field-input:not(:disabled):active {
+  --deziro-paint-pressed-fill: var(--deziro-recipe-pressed-fill);
+  --deziro-paint-pressed-text: var(--deziro-recipe-pressed-text);
+  --deziro-paint-pressed-border: var(--deziro-recipe-pressed-border);
+}
+
+.deziro-button[aria-invalid='true'],
+.deziro-field-input[aria-invalid='true'] {
+  --deziro-paint-invalid-fill: var(--deziro-recipe-invalid-fill);
+  --deziro-paint-invalid-text: var(--deziro-recipe-invalid-text);
+  --deziro-paint-invalid-border: var(--deziro-recipe-invalid-border);
+}
+
+.deziro-button:disabled,
+.deziro-field-input:disabled {
+  --deziro-paint-disabled-fill: var(--deziro-recipe-disabled-fill);
+  --deziro-paint-disabled-text: var(--deziro-recipe-disabled-text);
+  --deziro-paint-disabled-border: var(--deziro-recipe-disabled-border);
 }
 
 .deziro-button:focus-visible,

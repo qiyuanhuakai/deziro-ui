@@ -1,0 +1,79 @@
+{
+  "format": "deziro-theme",
+  "schemaVersion": 1,
+  "id": "switchyard",
+  "revision": "trial-1",
+  "name": "Switchyard",
+  "author": "Deziro UI independent consumer fixture",
+  "license": "MIT",
+  "tokens": {
+    "colors": {
+      "background": "#eaf0ed",
+      "surface": "#f7fbf8",
+      "popup": "#f7fbf8",
+      "text": "#172e26",
+      "muted": "#476557",
+      "accent": { "ref": "signal" },
+      "onAccent": "#ffffff",
+      "border": { "ref": "rail" },
+      "focus": "#263ebc",
+      "selected": "#c6e5d6",
+      "success": "#168350",
+      "warning": "#875413",
+      "danger": "#ad2449",
+      "rail": "#436157",
+      "signal": "#245343",
+      "hoverSignal": "#346d55",
+      "pressedSignal": "#11382a",
+      "disabledSignal": "#cddbd3"
+    },
+    "lengths": {
+      "corner": { "value": 3, "unit": "dip" },
+      "radius": { "ref": "corner" },
+      "blur": { "value": 0, "unit": "dip" },
+      "borderWidth": { "value": 2, "unit": "dip" }
+    }
+  },
+  "modes": {
+    "light": {},
+    "dark": {
+      "colors": {
+        "background": "#101a16",
+        "surface": "#1e2c26",
+        "popup": "#1e2c26ed",
+        "text": "#ecf8ef",
+        "muted": "#b9cfc2",
+        "onAccent": "#291e11",
+        "focus": "#b6baff",
+        "selected": "#395b4d",
+        "danger": "#ffa0ae",
+        "rail": "#8da69a",
+        "signal": "#edbd78",
+        "hoverSignal": "#fad19c",
+        "pressedSignal": "#c89556",
+        "disabledSignal": "#354139"
+      },
+      "lengths": {
+        "corner": { "value": 10, "unit": "dip" },
+        "blur": { "value": 8, "unit": "dip" }
+      }
+    }
+  },
+  "recipes": {
+    "button": {
+      "default": { "border": "border" },
+      "disabled": { "fill": "disabledSignal", "text": "muted" }
+    },
+    "primaryButton": {
+      "default": { "fill": "accent", "border": "border" },
+      "hover": { "fill": "hoverSignal" },
+      "pressed": { "fill": "pressedSignal" },
+      "disabled": { "fill": "disabledSignal", "text": "text" }
+    },
+    "field": {
+      "default": { "fill": "surface", "border": "border" },
+      "invalid": { "border": "danger" },
+      "disabled": { "fill": "disabledSignal", "text": "muted" }
+    }
+  }
+}

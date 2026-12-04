@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, Dialog, Field, Menu, Select } from "@deziro/ui-react/controls";
 import { ThemeRoot, type ResolvedTheme } from "@deziro/ui-react/theme";
+import switchyard from "./switchyard.json";
 import "@deziro/ui-react/styles/core.css";
 import "@deziro/ui-react/styles/desktop-shell.css";
 
@@ -77,6 +78,20 @@ function ScrollTools() {
   </>;
 }
 
+function RecipeTools() {
+  const [mode, setMode] = useState<"light" | "dark">("light");
+  const theme = { ...switchyard.modes[mode], mode };
+  return <ThemeRoot theme={theme} motion="reduce">
+    <section aria-label="Switchyard project form">
+      <Button tone="primary">Apply signal</Button>
+      <Button tone="primary" disabled>Signal offline</Button>
+      <Field label="Track number" aria-invalid="true" />
+      <Button onClick={() => setMode(current => current === "light" ? "dark" : "light")}>Switch mode</Button>
+    </section>
+  </ThemeRoot>;
+}
+
 createRoot(document.getElementById("scope-root")!).render(<Editor />);
 createRoot(document.getElementById("edge-root")!).render(<EdgeTools />);
 createRoot(document.getElementById("scroll-root")!).render(<ScrollTools />);
+createRoot(document.getElementById("recipe-root")!).render(<RecipeTools />);

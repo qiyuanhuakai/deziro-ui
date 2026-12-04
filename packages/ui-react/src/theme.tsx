@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { RecipeContext, type Recipes } from "./recipe.js";
 
 export interface ThemeTokens {
   background: string;
@@ -14,12 +15,18 @@ export interface ThemeTokens {
   selected: string;
   radius: number;
   blur: number;
+  borderWidth?: number;
+  success?: string;
+  warning?: string;
+  danger?: string;
 }
 
 export interface ResolvedTheme {
   id: string;
   mode: "light" | "dark";
   tokens: Readonly<ThemeTokens>;
+  colors?: Readonly<Record<string, string>>;
+  recipes?: Recipes;
 }
 
 const OverlayContext = createContext<HTMLElement | null>(null);
@@ -56,6 +63,7 @@ export function ThemeRoot({
   const inheritedMotion = useContext(MotionContext);
   const resolvedMotion = motion ?? inheritedMotion;
   const tokens = { ...theme.tokens, ...overrides };
+  const recipeTheme = theme.recipes ? { colors: { ...theme.colors, ...tokens }, recipes: theme.recipes } : null;
   const style = {
     colorScheme: theme.mode,
     "--deziro-background": tokens.background,
@@ -70,6 +78,7 @@ export function ThemeRoot({
     "--deziro-selected": tokens.selected,
     "--deziro-radius": `${tokens.radius}px`,
     "--deziro-blur": `${tokens.blur}px`,
+    "--deziro-border-width": `${tokens.borderWidth ?? 1}px`,
     "--deziro-control-height": density === "compact" ? "1.875rem" : "2.25rem",
     "--deziro-control-padding": density === "compact" ? "0.5rem" : "0.75rem",
     "--deziro-field-gap": density === "compact" ? "0.25rem" : "0.35rem",
@@ -81,7 +90,9 @@ export function ThemeRoot({
       data-deziro-theme={theme.id} data-mode={theme.mode} data-density={density} data-motion={resolvedMotion}
       dir={dir} style={style}>
       <MotionContext.Provider value={resolvedMotion}>
-        <OverlayHost>{children}</OverlayHost>
+        <RecipeContext.Provider value={recipeTheme}>
+          <OverlayHost>{children}</OverlayHost>
+        </RecipeContext.Provider>
       </MotionContext.Provider>
     </div>
   );

@@ -3,6 +3,7 @@ import {
   type KeyboardEvent, type RefObject,
 } from "react";
 import { OverlayPortal } from "./theme.js";
+import { useRecipeStyle } from "./recipe.js";
 
 export interface Choice {
   id: string;
@@ -135,6 +136,7 @@ function ChoiceControl({
   const id = useId();
   const [placement, setPlacement] = useState<Placement | null>(null);
   const anchor = useRef<HTMLButtonElement>(null);
+  const paint = useRecipeStyle("button");
   const unavailable = disabled || !options.some(option => !option.disabled);
   const open = placement !== null && !unavailable;
   if (unavailable && placement !== null) setPlacement(null);
@@ -145,7 +147,7 @@ function ChoiceControl({
   const labelShown = role === "listbox" ? options.find(option => option.id === selected)?.label ?? label : label;
   return (
     <>
-      <button type="button" ref={anchor} id={id} className="deziro-button" disabled={unavailable}
+      <button type="button" ref={anchor} id={id} className="deziro-button" style={paint} disabled={unavailable}
         aria-label={label} aria-haspopup={role} aria-expanded={open}
         aria-controls={open ? id + "-popup" : undefined}
         onClick={() => open ? close(true) : setPlacement("selected")}

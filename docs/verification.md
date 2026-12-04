@@ -85,3 +85,38 @@ change and commits the text at the previous caret.
 Expanded primitive coverage, scroll restoration after geometry changes, and
 live desktop accessibility remain under the
 [architecture specification](specs/general-purpose-multitheme-library.md).
+
+## Author recipe trial
+
+The [author schema](../design/theme-author.schema.json) and
+[Switchyard fixture](../scripts/fixtures/theme-author/switchyard.json) exercise
+a shared recipe in separate React and Native consumers.
+
+```sh
+node scripts/compile-theme.mjs scripts/fixtures/theme-author/switchyard.json switchyard.compiled.json
+node scripts/compile-theme.mjs scripts/fixtures/theme-author/switchyard.json switchyard.compiled.json --check
+```
+
+The compiler resolves typed token references after applying the light or dark
+overrides. Lengths use `dip` in the author file. Paint recipes name color roles.
+Focus uses a separate role so an invalid field can retain both the error
+border and the focus ring. Invalid source produces an error before replacing
+the previous compiled file.
+
+Both consumers use the same normalized data. The React core stylesheet renders
+local control styles from the mode passed to `ThemeRoot`.
+Native calls `controls.ReadCompiledTheme` and selects the mode with `Kit`.
+The host can replace its current theme after successful compilation or
+validation. Ajv is a development dependency of the compiler. The packaged
+React and Go consumers use the generated data without invoking it.
+
+The browser fixture checks the default, hovered, pressed and disabled button,
+the invalid focused field, and light/dark differences in geometry and color.
+The Native fixture reads the JSON independently and samples the actual
+rendered button and field. Compiler checks cover incompatible versions,
+invalid types and units, unknown and cyclic references, deterministic output,
+and preservation of the preceding artifact after a rejected edit.
+
+Dialog, Menu and Card recipes, renderer-specific materials and the migration
+of the six bundled themes remain under F2 and G4. The trial keeps the existing
+CSS-derived preset generation path available.

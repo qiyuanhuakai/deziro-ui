@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Deziro author theme, version 1 trial",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "schemaVersion", "id", "revision", "name", "author", "license", "tokens", "modes", "recipes"],
+  "properties": {
+    "format": { "const": "deziro-theme" },
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$", "maxLength": 48 },
+    "revision": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,47}$" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+    "author": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "license": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "tokens": { "$ref": "#/definitions/tokens" },
+    "modes": {
+      "type": "object",
+      "required": ["light", "dark"],
+      "additionalProperties": false,
+      "properties": {
+        "light": { "$ref": "#/definitions/tokens" },
+        "dark": { "$ref": "#/definitions/tokens" }
+      }
+    },
+    "recipes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "button": { "$ref": "#/definitions/states" },
+        "primaryButton": { "$ref": "#/definitions/states" },
+        "field": { "$ref": "#/definitions/states" }
+      }
+    }
+  },
+  "definitions": {
+    "tokenName": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9]{0,47}$" },
+    "alias": {
+      "type": "object",
+      "required": ["ref"],
+      "additionalProperties": false,
+      "properties": { "ref": { "$ref": "#/definitions/tokenName" } }
+    },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "colors": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/definitions/tokenName" },
+          "maxProperties": 64,
+          "additionalProperties": {
+            "oneOf": [
+              { "type": "string", "pattern": "^#(?:[A-Fa-f0-9]{6}|[A-Fa-f0-9]{8})$" },
+              { "$ref": "#/definitions/alias" }
+            ]
+          }
+        },
+        "lengths": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/definitions/tokenName" },
+          "maxProperties": 32,
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": ["value", "unit"],
+                "additionalProperties": false,
+                "properties": {
+                  "value": { "type": "number", "minimum": 0, "maximum": 64 },
+                  "unit": { "const": "dip" }
+                }
+              },
+              { "$ref": "#/definitions/alias" }
+            ]
+          }
+        }
+      }
+    },
+    "paint": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fill": { "$ref": "#/definitions/tokenName" },
+        "text": { "$ref": "#/definitions/tokenName" },
+        "border": { "$ref": "#/definitions/tokenName" }
+      }
+    },
+    "states": {
+      "description": "Apply default, then hover, then pressed, then invalid. Disabled and busy ignore hover and pressed. Focus is a separate ring.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "default": { "$ref": "#/definitions/paint" },
+        "hover": { "$ref": "#/definitions/paint" },
+        "pressed": { "$ref": "#/definitions/paint" },
+        "invalid": { "$ref": "#/definitions/paint" },
+        "disabled": { "$ref": "#/definitions/paint" }
+      }
+    }
+  }
+}

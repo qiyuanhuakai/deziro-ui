@@ -1,0 +1,74 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+import { compileTheme } from "./compile-theme.mjs";
+
+const fixture = JSON.parse(readFileSync(new URL("fixtures/theme-author/switchyard.json", import.meta.url), "utf8"));
+
+test("each mode resolves late aliases from its own token overrides", () => {
+  const { modes } = compileTheme(fixture);
+  assert.equal(modes.light.tokens.accent, "#245343");
+  assert.equal(modes.dark.tokens.accent, "#edbd78");
+  assert.equal(modes.light.tokens.radius, 3);
+  assert.equal(modes.dark.tokens.radius, 10);
+  assert.equal(modes.dark.tokens.popup, "#1e2c26ed");
+  assert.equal(modes.dark.recipes.primaryButton.default.fill, "accent");
+  const reordered = structuredClone(fixture);
+  reordered.tokens.colors = Object.fromEntries(Object.entries(reordered.tokens.colors).reverse());
+  assert.equal(JSON.stringify(compileTheme(reordered)), JSON.stringify(compileTheme(fixture)));
+});
+
+test("schema errors reject the whole document", () => {
+  const invalid = [
+    [source => { source.schemaVersion = 2; }, /schemaVersion/],
+    [source => { source.tokens.lengths.corner.unit = "px"; }, /tokens\/lengths\/corner/],
+    [source => { source.tokens.lengths.borderWidth.value = -1; }, /borderWidth/],
+    [source => { source.tokens.colors.accent = "url(file:///external.png)"; }, /tokens\/colors\/accent/],
+    [source => { source.recipes.productAction = {}; }, /recipes/],
+  ];
+  for (const [edit, error] of invalid) {
+    const source = structuredClone(fixture);
+    edit(source);
+    assert.throws(() => compileTheme(source), error);
+  }
+});
+
+test("unknown, cross-type and circular references are rejected", () => {
+  const invalid = [
+    [source => { delete source.tokens.colors.focus; }, /light has no color token "focus"/],
+    [source => { source.tokens.lengths.radius.ref = "signal"; }, /light has no length token "signal"/],
+    [source => { source.modes.dark.colors.signal = { ref: "accent" }; }, /dark color token cycle/],
+    [source => { source.recipes.field.invalid.border = "missing"; }, /field.invalid.border uses unknown color "missing"/],
+  ];
+  for (const [edit, error] of invalid) {
+    const source = structuredClone(fixture);
+    edit(source);
+    assert.throws(() => compileTheme(source), error);
+  }
+});
+
+test("a rejected author edit preserves the last published compiler output", () => {
+  const work = mkdtempSync(join(tmpdir(), "deziro-theme-compiler-"));
+  const compiler = fileURLToPath(new URL("compile-theme.mjs", import.meta.url));
+  const input = join(work, "author.json");
+  const output = join(work, "compiled.json");
+  try {
+    writeFileSync(input, JSON.stringify(fixture));
+    assert.equal(spawnSync(process.execPath, [compiler, input, output]).status, 0);
+    const last = readFileSync(output, "utf8");
+    assert.equal(spawnSync(process.execPath, [compiler, input, output, "--check"]).status, 0);
+    writeFileSync(input, JSON.stringify({ ...fixture, schemaVersion: 2 }));
+    const bad = spawnSync(process.execPath, [compiler, input, output], { encoding: "utf8" });
+    assert.notEqual(bad.status, 0, bad.stderr);
+    assert.match(bad.stderr, /schemaVersion/);
+    assert.equal(readFileSync(output, "utf8"), last);
+  } finally {
+    rmSync(input, { force: true });
+    rmSync(output, { force: true });
+    rmdirSync(work);
+  }
+});

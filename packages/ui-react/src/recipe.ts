@@ -1,0 +1,28 @@
+import { createContext, useContext, type CSSProperties } from "react";
+
+const states = ["default", "hover", "pressed", "invalid", "disabled"] as const;
+const parts = ["fill", "text", "border"] as const;
+type Paint = Partial<Record<typeof parts[number], string>>;
+type ComponentRecipe = Partial<Record<typeof states[number], Paint>>;
+type RecipeComponent = "button" | "primaryButton" | "field";
+
+export type Recipes = Readonly<Partial<Record<RecipeComponent, ComponentRecipe>>>;
+export const RecipeContext = createContext<{
+  colors: Readonly<Record<string, unknown>>;
+  recipes: Recipes;
+} | null>(null);
+
+export function useRecipeStyle(component: RecipeComponent): CSSProperties | undefined {
+  const theme = useContext(RecipeContext);
+  const recipe = theme?.recipes[component];
+  if (!recipe) return undefined;
+  const style: Record<string, string> = {};
+  for (const state of states) {
+    for (const part of parts) {
+      const role = recipe[state]?.[part];
+      const value = role === undefined ? undefined : theme.colors[role];
+      if (typeof value === "string") style[`--deziro-recipe-${state}-${part}`] = value;
+    }
+  }
+  return style as CSSProperties;
+}

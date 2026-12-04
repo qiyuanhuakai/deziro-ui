@@ -8,6 +8,7 @@ import (
 
 type Kit struct {
 	appearance *ui.Theme
+	recipes    *recipeBook
 }
 
 // NewKit resolves an explicit palette. A zero Kit uses the current context's theme.
@@ -38,7 +39,7 @@ func (k Kit) Scope(c *ui.Context) ui.Element {
 // Capture copies the nearest resolved palette for an overlay drawn later.
 func (k Kit) Capture(c *ui.Context) Kit {
 	appearance := *k.Theme(c)
-	return Kit{appearance: &appearance}
+	return Kit{appearance: &appearance, recipes: k.recipes}
 }
 
 type ButtonOptions struct {
@@ -46,6 +47,7 @@ type ButtonOptions struct {
 	Primary  bool
 	Busy     bool
 	Disabled bool
+	Invalid  bool
 }
 
 func (k Kit) Button(c *ui.Context, options ButtonOptions) ui.Element {
@@ -73,7 +75,16 @@ func (k Kit) Button(c *ui.Context, options ButtonOptions) ui.Element {
 			}
 		}
 	}
-	button.Background(fill).Border(1, palette.Border).Center()
+	border, width := palette.Border, float32(1)
+	if k.recipes != nil {
+		component := "button"
+		if options.Primary {
+			component = "primaryButton"
+		}
+		style := k.recipes.paint(component, paint{fill, text, border}, button.Hovered(), button.Pressed(), options.Invalid, disabled)
+		fill, text, border, width = style.fill, style.text, style.border, k.recipes.borderWidth
+	}
+	button.Background(fill).Border(width, border).Center()
 	button.Children(func() { ui.Text(c, options.Label).TextColor(text).PassThrough() })
 	return button
 }
@@ -82,11 +93,17 @@ type FieldOptions struct {
 	Label       string
 	Placeholder string
 	Disabled    bool
+	Invalid     bool
 }
 
 func (k Kit) Field(c *ui.Context, value *string, options FieldOptions) ui.Element {
 	palette := k.Theme(c)
-	return ui.TextInputBase(c, value).Label(options.Label).Placeholder(options.Placeholder).Disabled(options.Disabled).
-		Height(34).PaddingX(12).Radius(palette.Radius).FocusRing(true).
-		Background(palette.Surface).Border(1, palette.Border).TextColor(palette.Text)
+	field := ui.TextInputBase(c, value).Label(options.Label).Placeholder(options.Placeholder).Disabled(options.Disabled).
+		Height(34).PaddingX(12).Radius(palette.Radius).FocusRing(true)
+	style, width := paint{palette.Surface, palette.Text, palette.Border}, float32(1)
+	if k.recipes != nil {
+		style = k.recipes.paint("field", style, field.Hovered(), field.Pressed(), options.Invalid, options.Disabled)
+		width = k.recipes.borderWidth
+	}
+	return field.Background(style.fill).Border(width, style.border).TextColor(style.text)
 }

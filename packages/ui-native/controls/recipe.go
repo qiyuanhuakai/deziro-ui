@@ -22,11 +22,12 @@ type paint struct {
 }
 
 type recipeBook struct {
-	colors        map[string]ui.Color
-	components    map[string]map[string]paintRoles
-	borderWidth   float32
-	blur          float32
-	popupFallback ui.Color
+	colors                        map[string]ui.Color
+	components                    map[string]map[string]paintRoles
+	borderWidth                   float32
+	blur                          float32
+	popupFallback                 ui.Color
+	controlHeight, controlPadding float32
 }
 
 type controlState struct {
@@ -48,6 +49,7 @@ type compiledMode struct {
 		Success, Warning, Danger                  string
 		PopupFallback                             string
 		Radius, Blur, BorderWidth                 *float32
+		ControlHeight, ControlPadding, FontSize   *float32
 	}
 	Recipes map[string]map[string]paintRoles
 }
@@ -149,6 +151,27 @@ func (m compiledMode) kit() (Kit, error) {
 	appearance.Selection, appearance.Border, appearance.Focus = colors["selected"], colors["border"], colors["focus"]
 	appearance.Success, appearance.Warning, appearance.Danger = colors["success"], colors["warning"], colors["danger"]
 	appearance.Radius = *t.Radius
+	book := recipeBook{
+		colors: colors, components: m.Recipes, borderWidth: *t.BorderWidth, blur: *t.Blur,
+		controlHeight: 34, controlPadding: 12,
+	}
+	for _, role := range []struct {
+		name             string
+		value, target    *float32
+		minimum, maximum float32
+	}{
+		{"controlHeight", t.ControlHeight, &book.controlHeight, 24, 64},
+		{"controlPadding", t.ControlPadding, &book.controlPadding, 0, 32},
+		{"fontSize", t.FontSize, &appearance.FontSize, 8, 32},
+	} {
+		if role.value == nil {
+			continue
+		}
+		if *role.value < role.minimum || *role.value > role.maximum {
+			return Kit{}, fmt.Errorf("invalid logical-pixel length %q", role.name)
+		}
+		*role.target = *role.value
+	}
 	fallback := appearance.Surface
 	if t.PopupFallback != "" {
 		if !recipeColor.MatchString(t.PopupFallback) {
@@ -159,9 +182,8 @@ func (m compiledMode) kit() (Kit, error) {
 	if fallback.A != 255 {
 		return Kit{}, fmt.Errorf("popup fallback color must be opaque")
 	}
-	return Kit{appearance: appearance, recipes: &recipeBook{
-		colors: colors, components: m.Recipes, borderWidth: *t.BorderWidth, blur: *t.Blur, popupFallback: fallback,
-	}}, nil
+	book.popupFallback = fallback
+	return Kit{appearance: appearance, recipes: &book}, nil
 }
 
 func (book *recipeBook) paint(component string, value paint, state controlState) paint {

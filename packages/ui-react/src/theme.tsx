@@ -17,6 +17,9 @@ export interface ThemeTokens {
   blur: number;
   borderWidth?: number;
   popupFallback?: string;
+  controlHeight?: number;
+  controlPadding?: number;
+  fontSize?: number;
   success?: string;
   warning?: string;
   danger?: string;
@@ -65,9 +68,11 @@ export function ThemeRoot({
   const inheritedMotion = useContext(MotionContext);
   const resolvedMotion = motion ?? inheritedMotion;
   const tokens = { ...theme.tokens, ...overrides };
+  const compact = density === "compact";
   const recipeTheme = theme.recipes ? { colors: { ...theme.colors, ...tokens }, recipes: theme.recipes } : null;
   const style = {
     colorScheme: theme.mode,
+    fontSize: tokens.fontSize === undefined ? undefined : `${tokens.fontSize}px`,
     "--deziro-background": tokens.background,
     "--deziro-surface": tokens.surface,
     "--deziro-popup": tokens.popup,
@@ -83,9 +88,11 @@ export function ThemeRoot({
     "--deziro-popup-fallback": tokens.popupFallback ?? tokens.surface,
     "--deziro-material-fallback": material === "opaque" ? tokens.popupFallback ?? tokens.surface : "initial",
     "--deziro-border-width": `${tokens.borderWidth ?? 1}px`,
-    "--deziro-control-height": density === "compact" ? "1.875rem" : "2.25rem",
-    "--deziro-control-padding": density === "compact" ? "0.5rem" : "0.75rem",
-    "--deziro-field-gap": density === "compact" ? "0.25rem" : "0.35rem",
+    "--deziro-control-height": tokens.controlHeight === undefined
+      ? (compact ? "1.875rem" : "2.25rem") : `${tokens.controlHeight * (compact ? 5 / 6 : 1)}px`,
+    "--deziro-control-padding": tokens.controlPadding === undefined
+      ? (compact ? "0.5rem" : "0.75rem") : `${tokens.controlPadding * (compact ? 2 / 3 : 1)}px`,
+    "--deziro-field-gap": compact ? "0.25rem" : "0.35rem",
     "--deziro-transition": resolvedMotion === "reduce" ? "0ms" : "120ms",
   } as CSSProperties;
 

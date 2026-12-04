@@ -70,6 +70,58 @@ func verifyRecipe() {
 	}
 	fmt.Println("Verified generated light, dark, hover, pressed and invalid paint in the Native consumer")
 	verifyRecipeSurfaces(kit)
+	verifyPlainRecipe()
+}
+
+func verifyPlainRecipe() {
+	data, err := os.ReadFile("plain.json")
+	if err != nil {
+		panic(err)
+	}
+	recipe, err := controls.ReadCompiledTheme(bytes.NewReader(data))
+	if err != nil {
+		panic(err)
+	}
+	kit, err := recipe.Kit("dark")
+	if err != nil {
+		panic(err)
+	}
+	open := false
+	view := ui.NewTester(func(c *ui.Context) {
+		kit.Scope(c).Children(func() {
+			if c.Theme().FontSize != 14 || c.Theme().Radius != 0 {
+				panic("the authored plain type size or radius did not reach the Native scope")
+			}
+			kit.Card(c).Label("Plain card").Width(180).Height(55).Children(func() {
+				if kit.Button(c, controls.ButtonOptions{Label: "Show plain modal", Primary: true}).Clicked() {
+					open = true
+				}
+			})
+			kit.Dialog(c, &open, "Plain modal", func() { ui.Text(c, "An opaque surface") })
+		})
+	}, 330, 200)
+	card, found := view.Find("Plain card")
+	if !found || view.Image().RGBAAt(int(card.X+card.W-4), int(card.Y+2)) != (color.RGBA{28, 41, 51, 255}) {
+		panic("the plain card's full rectangular edge did not receive its flat fill")
+	}
+	bounds, found := view.Find("Show plain modal")
+	if !found || bounds.H != 30 {
+		panic(fmt.Sprintf("the plain button did not use its authored height: %v", bounds))
+	}
+	kit = kit.WithCompactControls()
+	view.Frame()
+	bounds, found = view.Find("Show plain modal")
+	if !found || bounds.H != 25 {
+		panic(fmt.Sprintf("the plain button did not use its compact height: %v", bounds))
+	}
+	if err := view.Click("Show plain modal"); err != nil {
+		panic(err)
+	}
+	dialog, found := view.Find("Plain modal")
+	if !found || view.Image().RGBAAt(int(dialog.X+12), int(dialog.Y+dialog.H-6)) != (color.RGBA{36, 53, 66, 255}) {
+		panic("the plain dialog did not draw its opaque color")
+	}
+	fmt.Println("Verified flat authored dimensions, density and opaque popup in the Native consumer")
 }
 
 func verifyRecipeSurfaces(kit controls.Kit) {

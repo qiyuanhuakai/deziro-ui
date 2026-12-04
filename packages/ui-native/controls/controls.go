@@ -10,6 +10,7 @@ type Kit struct {
 	appearance     *ui.Theme
 	recipes        *recipeBook
 	opaqueOverlays bool
+	compact        bool
 }
 
 // NewKit resolves an explicit palette. A zero Kit uses the current context's theme.
@@ -28,6 +29,23 @@ func (k Kit) Theme(c *ui.Context) *ui.Theme {
 		return c.Theme()
 	}
 	return k.appearance
+}
+
+// WithCompactControls applies the compact size to buttons and fields in this Kit.
+func (k Kit) WithCompactControls() Kit {
+	k.compact = true
+	return k
+}
+
+func (k Kit) controlDimensions() (height, padding float32) {
+	height, padding = 34, 12
+	if k.recipes != nil {
+		height, padding = k.recipes.controlHeight, k.recipes.controlPadding
+	}
+	if k.compact {
+		height, padding = height*5/6, padding*2/3
+	}
+	return height, padding
 }
 
 // Scope builds a themed column, including any overlays its children open.
@@ -59,8 +77,9 @@ func (k Kit) Button(c *ui.Context, options ButtonOptions) ui.Element {
 
 func (k Kit) styleButton(c *ui.Context, button ui.Element, options ButtonOptions, disabled bool) ui.Element {
 	palette := k.Theme(c)
+	height, padding := k.controlDimensions()
 	button.Label(options.Label).Disabled(disabled).
-		Height(34).PaddingX(12).Radius(palette.Radius).FocusRing(true)
+		Height(height).PaddingX(padding).Radius(palette.Radius).FocusRing(true)
 	fill, text := palette.Surface, palette.Text
 	if options.Primary {
 		fill, text = palette.Accent, palette.AccentText
@@ -106,8 +125,9 @@ type FieldOptions struct {
 
 func (k Kit) Field(c *ui.Context, value *string, options FieldOptions) ui.Element {
 	palette := k.Theme(c)
+	height, padding := k.controlDimensions()
 	field := ui.TextInputBase(c, value).Label(options.Label).Placeholder(options.Placeholder).Disabled(options.Disabled).
-		Height(34).PaddingX(12).Radius(palette.Radius).FocusRing(true)
+		Height(height).PaddingX(padding).Radius(palette.Radius).FocusRing(true)
 	style, width := paint{palette.Surface, palette.Text, palette.Border}, float32(1)
 	if k.recipes != nil {
 		style = k.recipes.paint("field", style, controlState{

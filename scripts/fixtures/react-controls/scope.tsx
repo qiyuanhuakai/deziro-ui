@@ -4,6 +4,7 @@ import { Button, Dialog, Field, Menu, Select } from "@deziro/ui-react/controls";
 import { Card } from "@deziro/ui-react/patterns";
 import { ThemeRoot, type ResolvedTheme } from "@deziro/ui-react/theme";
 import switchyard from "./switchyard.json";
+import plain from "./plain.json";
 import "@deziro/ui-react/styles/core.css";
 import "@deziro/ui-react/styles/desktop-shell.css";
 
@@ -84,8 +85,10 @@ function RecipeTools() {
   const [material, setMaterial] = useState<"auto" | "opaque">("auto");
   const [open, setOpen] = useState(false);
   const [track, setTrack] = useState("north");
-  const theme = { ...switchyard.modes[mode], mode };
-  return <ThemeRoot theme={theme} motion="reduce" material={material}>
+  const [flat, setFlat] = useState(false);
+  const [compact, setCompact] = useState(false);
+  const theme = { ...(flat ? plain : switchyard).modes[mode], mode };
+  return <ThemeRoot theme={theme} motion="reduce" material={material} density={compact ? "compact" : "comfortable"}>
     <section aria-label="Switchyard project form">
       <Card aria-label="Signal card">
         <Button tone="primary">Apply signal</Button>
@@ -93,6 +96,8 @@ function RecipeTools() {
         <Field label="Track number" aria-invalid="true" />
       </Card>
       <Button onClick={() => setMode(current => current === "light" ? "dark" : "light")}>Switch mode</Button>
+      <Button onClick={() => { setFlat(true); setMaterial("auto"); }}>Use plain theme</Button>
+      <Button onClick={() => setCompact(true)}>Use compact controls</Button>
       <Button onClick={() => setOpen(true)}>Open signal editor</Button>
       <Dialog open={open} title="Signal editor" onDismiss={() => setOpen(false)}>
         <Select label="Track direction" options={[{ id: "north", label: "North" }, { id: "west", label: "West" }]}

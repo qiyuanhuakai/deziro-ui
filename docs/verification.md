@@ -126,6 +126,12 @@ can opt into the author-supplied opaque popup color with React's
 also applies that color when backdrop filtering is unavailable or when the
 browser reports reduced transparency.
 
-The trial covers the five F2 component families. The third flat material
-example, the expanded author contract, live accessibility and the six bundled
+The [Plain fixture](../scripts/fixtures/theme-author/plain.json) adds a flat,
+opaque sample with zero radius and border. Both renderers consume its authored
+control height, inline padding and font size. The packed browser fixture
+checks compact dimensions and the visible focus indicator in forced-colors
+mode. The Native fixture checks the flat card edge and opaque modal.
+
+The trial covers five component families across flat, framed and translucent
+examples. Expanded author features, live accessibility and the six bundled
 theme migrations remain under the architecture specification.

@@ -61,6 +61,7 @@
         },
         "lengths": {
           "type": "object",
+          "description": "Logical-pixel roles. The optional controlHeight, controlPadding and fontSize roles set shared control metrics.",
           "propertyNames": { "$ref": "#/definitions/tokenName" },
           "maxProperties": 32,
           "additionalProperties": {

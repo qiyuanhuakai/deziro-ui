@@ -22,8 +22,10 @@ const output = mkdtempSync(join(tmpdir(), "deziro-react-consumer-"));
 const consumer = join(output, "app");
 mkdirSync(consumer);
 cpSync(new URL("fixtures/react-controls/", import.meta.url), consumer, { recursive: true });
-const author = JSON.parse(readFileSync(new URL("fixtures/theme-author/switchyard.json", import.meta.url), "utf8"));
-writeFileSync(join(consumer, "switchyard.json"), JSON.stringify(compileTheme(author)));
+for (const name of ["switchyard.json", "plain.json"]) {
+  const author = JSON.parse(readFileSync(new URL("fixtures/theme-author/" + name, import.meta.url), "utf8"));
+  writeFileSync(join(consumer, name), JSON.stringify(compileTheme(author)));
+}
 packageCommand(root, "-C", "packages/ui-react", "pack", "--pack-destination", output);
 const archives = readdirSync(output).filter(path => path.endsWith(".tgz"));
 assert.equal(archives.length, 1);

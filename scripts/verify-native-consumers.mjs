@@ -18,8 +18,10 @@ function verify(profile, legacy) {
   const prefix = "github.com/qiyuanhuakai/deziro-ui/packages";
   copyFileSync(new URL(`fixtures/native-controls/${profile}.go`, import.meta.url), join(workspace, "main.go"));
   if (!legacy) {
-    const author = JSON.parse(readFileSync(new URL("fixtures/theme-author/switchyard.json", import.meta.url), "utf8"));
-    writeFileSync(join(workspace, "switchyard.json"), JSON.stringify(compileTheme(author)));
+    for (const name of ["switchyard.json", "plain.json"]) {
+      const author = JSON.parse(readFileSync(new URL("fixtures/theme-author/" + name, import.meta.url), "utf8"));
+      writeFileSync(join(workspace, name), JSON.stringify(compileTheme(author)));
+    }
     copyFileSync(new URL("fixtures/native-controls/recipe.go", import.meta.url), join(workspace, "recipe.go"));
   }
   writeFileSync(join(workspace, "go.mod"), [

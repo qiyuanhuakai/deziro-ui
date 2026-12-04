@@ -28,6 +28,7 @@ test("schema errors reject the whole document", () => {
     [source => { source.schemaVersion = 2; }, /schemaVersion/],
     [source => { source.tokens.lengths.corner.unit = "px"; }, /tokens\/lengths\/corner/],
     [source => { source.tokens.lengths.borderWidth.value = -1; }, /borderWidth/],
+    [source => { source.tokens.lengths.fontSize = { value: 6, unit: "dip" }; }, /fontSize must be between/],
     [source => { source.tokens.colors.accent = "url(file:///external.png)"; }, /tokens\/colors\/accent/],
     [source => { source.recipes.productAction = {}; }, /recipes/],
     [source => { source.tokens.colors.popupFallback = "#abcdef44"; }, /popupFallback must be opaque/],

@@ -57,5 +57,29 @@ export async function verifyReactRecipe(page) {
   assert.equal(await style(dialog, "backdrop-filter"), "blur(0px)");
   await page.keyboard.press("Escape");
   assert.equal(await editor.evaluate(element => element === document.activeElement), true);
-  console.log("Verified generated cards, controls, modal and popup materials in the packed React consumer");
+
+  await form.getByRole("button", { name: "Use plain theme" }).click();
+  assert.equal(await style(card, "background-color"), "rgb(28, 41, 51)");
+  assert.equal(await style(card, "border-width"), "0px");
+  assert.equal(await style(card, "border-radius"), "0px");
+  assert.equal(await style(trigger, "background-color"), "rgb(175, 206, 236)");
+  assert.equal(await style(trigger, "min-height"), "30px");
+  assert.equal(await style(trigger, "padding-inline-start"), "9px");
+  assert.equal(await style(trigger, "font-size"), "14px");
+  await form.getByRole("button", { name: "Use compact controls" }).click();
+  assert.equal(await style(trigger, "min-height"), "25px");
+  assert.equal(await style(trigger, "padding-inline-start"), "6px");
+  await editor.click();
+  assert.equal(await style(dialog, "background-color"), "rgb(36, 53, 66)");
+  assert.equal(await style(dialog, "backdrop-filter"), "blur(0px)");
+  await page.emulateMedia({ forcedColors: "active" });
+  try {
+    await direction.click();
+    assert.equal(await style(list.getByRole("option", { name: "West" }), "outline-style"), "solid");
+    await page.keyboard.press("Escape");
+  } finally {
+    await page.emulateMedia({ forcedColors: null });
+  }
+  await page.keyboard.press("Escape");
+  console.log("Verified the packed React consumer's flat, framed and translucent recipes");
 }

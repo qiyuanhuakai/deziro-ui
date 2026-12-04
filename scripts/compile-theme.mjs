@@ -9,6 +9,7 @@ const validate = new Ajv({ strict: true, allErrors: true, ownProperties: true })
 const coreColors = ["background", "surface", "popup", "text", "muted", "accent", "onAccent",
   "border", "focus", "selected", "success", "warning", "danger"];
 const coreLengths = ["radius", "blur", "borderWidth"];
+const layoutRanges = { controlHeight: [24, 64], controlPadding: [0, 32], fontSize: [8, 32] };
 const paintParts = ["fill", "text", "border"];
 const states = ["default", "selected", "hover", "pressed", "invalid", "disabled"];
 const components = ["button", "primaryButton", "field", "dialog", "menu", "menuItem", "card"];
@@ -46,6 +47,14 @@ export function compileTheme(source) {
     }
     colors.popupFallback = popupFallback;
     const lengths = resolveTokens({ ...tokens.lengths, ...overrides.lengths }, coreLengths, mode, "length", length => length.value);
+    const layout = Object.entries(layoutRanges).flatMap(([role, [minimum, maximum]]) => {
+      if (!Object.hasOwn(lengths, role)) return [];
+      const value = lengths[role];
+      if (value < minimum || value > maximum) {
+        throw new Error(`${mode} ${role} must be between ${minimum} and ${maximum} dip`);
+      }
+      return [[role, value]];
+    });
     const resolvedRecipes = {};
     for (const component of components) {
       if (!Object.hasOwn(recipes, component)) continue;
@@ -66,6 +75,7 @@ export function compileTheme(source) {
     const resolvedTokens = Object.fromEntries([
       ...coreColors.map(role => [role, colors[role]]),
       ...coreLengths.map(role => [role, lengths[role]]),
+      ...layout,
       ["popupFallback", popupFallback],
     ]);
     compiled.modes[mode] = { id, mode, tokens: resolvedTokens, colors, recipes: resolvedRecipes };

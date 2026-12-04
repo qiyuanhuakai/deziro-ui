@@ -207,7 +207,7 @@ try {
   server.httpServer.listen(0, "127.0.0.1");
   await listening;
   const base = "http://127.0.0.1:" + server.httpServer.address().port;
-  browser = await chromium.launch({ headless: true });
+  browser = await chromium.launch({ headless: true, channel: process.env.PLAYWRIGHT_CHROMIUM_CHANNEL });
   const page = await browser.newPage({ viewport: size, locale: "en-US" });
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));

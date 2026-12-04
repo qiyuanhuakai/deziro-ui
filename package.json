@@ -5,6 +5,9 @@
   "packageManager": "pnpm@11.0.9",
   "scripts": {
     "build:react": "pnpm -C packages/ui-react build",
+    "check:types": "tsc --noEmit",
+    "verify:legacy": "node scripts/verify-legacy.mjs",
+    "surface:tokens": "node scripts/generate-surface-tokens.mjs",
     "dev": "vite --host 127.0.0.1 --open /packages/ui-react/showcase/"
   },
   "devDependencies": {

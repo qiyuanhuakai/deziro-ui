@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
-import { createServer } from "vite";
+import { build, preview } from "vite";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const pnpm = process.env.npm_execpath;
@@ -34,10 +34,16 @@ execFileSync(process.execPath, [join(root, "node_modules/typescript/bin/tsc"), "
   "--target", "es2022", "--module", "esnext", "--moduleResolution", "bundler", "--strict", "--skipLibCheck", "main.tsx",
 ], { cwd: consumer, stdio: "inherit" });
 
-const server = await createServer({ root: consumer, configFile: false, esbuild: { jsx: "automatic" }, server: { host: "127.0.0.1", port: 0, hmr: false, watch: null } });
+const config = {
+  root: realpathSync(consumer),
+  configFile: false,
+  esbuild: { jsx: "automatic" },
+  resolve: { dedupe: ["react", "react-dom"] },
+};
+await build({ ...config, build: { minify: false } });
+const server = await preview({ ...config, preview: { host: "127.0.0.1", port: 0 } });
 let browser;
 try {
-  await server.listen();
   browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHROMIUM_CHANNEL });
   const page = await browser.newPage();
   const errors = [];
@@ -65,6 +71,7 @@ try {
   assert.ok(await page.getByRole("button", { name: "Uploading project" }).isDisabled());
   assert.equal(await page.getByRole("textbox", { name: "Legacy field" }).inputValue(), "Compatibility sample");
   assert.equal(await page.locator("body").evaluate(body => getComputedStyle(body).margin), "8px");
+  assert.deepEqual(errors, []);
   console.log("Verified the packed React controls, stylesheet and legacy field in an independent project");
 } finally {
   await browser?.close();

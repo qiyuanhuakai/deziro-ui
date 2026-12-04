@@ -13,6 +13,7 @@ type paintRoles struct {
 	Fill   string
 	Text   string
 	Border string
+	Radius *float32
 }
 
 type paint struct {
@@ -134,6 +135,9 @@ func (m compiledMode) kit() (Kit, error) {
 			default:
 				return Kit{}, fmt.Errorf("unknown state %q", state)
 			}
+			if roles.Radius != nil && (state != "default" || *roles.Radius < 0 || *roles.Radius > 64) {
+				return Kit{}, fmt.Errorf("invalid radius in %s.%s", component, state)
+			}
 			for _, role := range []string{roles.Fill, roles.Text, roles.Border} {
 				if _, ok := colors[role]; role != "" && !ok {
 					return Kit{}, fmt.Errorf("unknown color %q in %s.%s", role, component, state)
@@ -184,6 +188,15 @@ func (m compiledMode) kit() (Kit, error) {
 	}
 	book.popupFallback = fallback
 	return Kit{appearance: appearance, recipes: &book}, nil
+}
+
+func (k Kit) componentRadius(component string, fallback float32) float32 {
+	if k.recipes != nil {
+		if radius := k.recipes.components[component]["default"].Radius; radius != nil {
+			return *radius
+		}
+	}
+	return fallback
 }
 
 func (book *recipeBook) paint(component string, value paint, state controlState) paint {

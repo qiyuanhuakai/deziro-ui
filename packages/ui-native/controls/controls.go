@@ -77,9 +77,13 @@ func (k Kit) Button(c *ui.Context, options ButtonOptions) ui.Element {
 
 func (k Kit) styleButton(c *ui.Context, button ui.Element, options ButtonOptions, disabled bool) ui.Element {
 	palette := k.Theme(c)
+	component := "button"
+	if options.Primary {
+		component = "primaryButton"
+	}
 	height, padding := k.controlDimensions()
 	button.Label(options.Label).Disabled(disabled).
-		Height(height).PaddingX(padding).Radius(palette.Radius).FocusRing(true)
+		Height(height).PaddingX(padding).Radius(k.componentRadius(component, palette.Radius)).FocusRing(true)
 	fill, text := palette.Surface, palette.Text
 	if options.Primary {
 		fill, text = palette.Accent, palette.AccentText
@@ -102,10 +106,6 @@ func (k Kit) styleButton(c *ui.Context, button ui.Element, options ButtonOptions
 	}
 	border, width := palette.Border, float32(1)
 	if k.recipes != nil {
-		component := "button"
-		if options.Primary {
-			component = "primaryButton"
-		}
 		style := k.recipes.paint(component, paint{fill, text, border}, controlState{
 			hovered: button.Hovered(), pressed: button.Pressed(), invalid: options.Invalid, disabled: disabled,
 		})
@@ -127,7 +127,7 @@ func (k Kit) Field(c *ui.Context, value *string, options FieldOptions) ui.Elemen
 	palette := k.Theme(c)
 	height, padding := k.controlDimensions()
 	field := ui.TextInputBase(c, value).Label(options.Label).Placeholder(options.Placeholder).Disabled(options.Disabled).
-		Height(height).PaddingX(padding).Radius(palette.Radius).FocusRing(true)
+		Height(height).PaddingX(padding).Radius(k.componentRadius("field", palette.Radius)).FocusRing(true)
 	style, width := paint{palette.Surface, palette.Text, palette.Border}, float32(1)
 	if k.recipes != nil {
 		style = k.recipes.paint("field", style, controlState{

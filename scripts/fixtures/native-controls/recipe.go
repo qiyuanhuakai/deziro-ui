@@ -72,6 +72,55 @@ func verifyRecipe() {
 	verifyRecipeSurfaces(kit)
 	verifyPlainRecipe()
 	verifyMigratedRecipe()
+	verifyFlatWhiteRecipe()
+}
+
+func verifyFlatWhiteRecipe() {
+	data, err := os.ReadFile("macos.json")
+	if err != nil {
+		panic(err)
+	}
+	theme, err := controls.ReadCompiledTheme(bytes.NewReader(data))
+	if err != nil {
+		panic(err)
+	}
+	for _, mode := range []string{"light", "dark"} {
+		kit, err := theme.Kit(mode)
+		if err != nil {
+			panic(err)
+		}
+		black := ui.Hex("#000000")
+		view := ui.NewTester(func(c *ui.Context) {
+			kit.Scope(c).Background(black).Children(func() {
+				kit.Card(c).Label("FlatWhite card").Width(180).Height(76).Children(func() {
+					kit.Button(c, controls.ButtonOptions{Label: "FlatWhite action", Primary: true})
+				})
+			})
+		}, 260, 140)
+		card, found := view.Find("FlatWhite card")
+		if !found {
+			panic("the FlatWhite card was not visible")
+		}
+		button, found := view.Find("FlatWhite action")
+		if !found || button.H != 28 {
+			panic("the FlatWhite button lost its shared control height")
+		}
+		image := view.Image()
+		corner := image.RGBAAt(int(card.X+2), int(card.Y+3))
+		body := image.RGBAAt(int(card.X+card.W-20), int(card.Y+card.H-12))
+		if corner.R != 0 || corner.G != 0 || corner.B != 0 || body == corner {
+			panic(fmt.Sprintf("Native FlatWhite %s card lost its round corner or fill: %v / %v", mode, corner, body))
+		}
+		x, y := int(button.X+8), int(button.Y+button.H/2)
+		if buttonColor := image.RGBAAt(x, y); mode == "light" && buttonColor != (color.RGBA{10, 132, 255, 255}) {
+			panic(fmt.Sprintf("the Native FlatWhite light button painted %v", buttonColor))
+		}
+		view.Move(float32(x), float32(y))
+		if hoverColor := view.Image().RGBAAt(x, y); hoverColor != (color.RGBA{51, 149, 255, 255}) {
+			panic(fmt.Sprintf("the Native FlatWhite %s button hover painted %v", mode, hoverColor))
+		}
+	}
+	fmt.Println("Verified the FlatWhite recipe in both modes in the Native consumer")
 }
 
 func verifyMigratedRecipe() {

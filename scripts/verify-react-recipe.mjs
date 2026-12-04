@@ -89,6 +89,27 @@ export async function verifyReactRecipe(page) {
   await editor.click();
   await translucent(dialog, [18, 52, 86], 191 / 255);
   await page.keyboard.press("Escape");
+
+  await form.getByRole("button", { name: "Use FlatWhite" }).click();
+  await translucent(trigger, [11, 132, 255], 217 / 255);
+  await translucent(card, [48, 50, 58], 153 / 255);
+  assert.equal(await style(trigger, "border-radius"), "8px");
+  assert.equal(await style(field, "border-radius"), "8px");
+  assert.equal(await style(card, "border-radius"), "14px");
+  await editor.click();
+  await translucent(dialog, [30, 30, 30], 204 / 255);
+  assert.equal(await style(dialog, "border-radius"), "14px");
+  await direction.click();
+  assert.equal(await style(list, "border-radius"), "10px");
+  assert.equal(await style(list.getByRole("option", { name: "West" }), "border-radius"), "5.4px");
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Escape");
+  await form.getByRole("button", { name: "Switch mode" }).click();
+  assert.equal(await style(trigger, "background-color"), "rgb(10, 132, 255)");
+  await translucent(card, [255, 255, 255], 158 / 255);
+  await trigger.hover();
+  assert.equal(await style(trigger, "background-color"), "rgb(51, 149, 255)");
+
   assert.equal(await page.locator("body").evaluate(body => getComputedStyle(body).margin), "8px");
   console.log("Verified the packed React consumer's flat, framed and translucent recipes");
 }

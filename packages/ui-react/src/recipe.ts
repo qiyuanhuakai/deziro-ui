@@ -2,7 +2,7 @@ import { createContext, useContext, type CSSProperties } from "react";
 
 const states = ["default", "selected", "hover", "pressed", "invalid", "disabled"] as const;
 const parts = ["fill", "text", "border"] as const;
-type Paint = Partial<Record<typeof parts[number], string>>;
+type Paint = Partial<Record<typeof parts[number], string>> & { radius?: number };
 type ComponentRecipe = Partial<Record<typeof states[number], Paint>>;
 type RecipeComponent = "button" | "primaryButton" | "field" | "dialog" | "menu" | "menuItem" | "card";
 
@@ -17,6 +17,10 @@ export function useRecipeStyle(component: RecipeComponent): CSSProperties | unde
   const recipe = theme?.recipes[component];
   if (!recipe) return undefined;
   const style: Record<string, string> = {};
+  const radius = recipe.default?.radius;
+  if (typeof radius === "number" && radius >= 0 && radius <= 64) {
+    style.borderRadius = `${radius}px`;
+  }
   for (const state of states) {
     for (const part of parts) {
       const role = recipe[state]?.[part];

@@ -51,5 +51,18 @@ compatibility path.
 
 The packaged React and Native fixtures both consume a palette translated
 from a legacy export. The example maps the Mica base ID to a separate
-authored test palette. The six bundled base themes have their own migration
-and parity checks under [the architecture specification](specs/general-purpose-multitheme-library.md).
+authored test palette.
+
+The [FlatWhite author descriptor](../design/theme-recipes/flatwhite.json)
+keeps the stored theme ID `macos` and targets the scoped Button, Field, Card,
+Dialog and Menu in both modes. Its colors and corner sizes use the existing
+FlatWhite window palette, settings cards, backup controls and tag menu as
+references. The descriptor carries the GPL-3.0-or-later license for the
+derived values. Recipes can set a corner radius on the default state of each
+component. The shared radius supplies the remaining defaults.
+
+Full theme migration includes typography, detailed layout, material behavior
+and the rest of the supported controls. DezirClip loads its existing CSS and
+preset catalog through the legacy product paths today. See the
+[architecture specification](specs/general-purpose-multitheme-library.md)
+for the six-theme migration and parity requirements.

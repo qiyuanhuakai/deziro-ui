@@ -8,6 +8,7 @@ const read = name => readFileSync(new URL(name, import.meta.url), "utf8");
 export function writeCompiledThemes(directory) {
   const plain = JSON.parse(read("plain.json"));
   const switchyard = JSON.parse(read("switchyard.json"));
+  const flatWhite = JSON.parse(read("../../../design/theme-recipes/flatwhite.json"));
   const source = read("legacy-rail-sample.json");
   // Use a fixture palette for the registered base ID. The six real bases
   // need their own authored migration and independent comparisons.
@@ -15,7 +16,7 @@ export function writeCompiledThemes(directory) {
   if (migrated.status !== "partial" || !migrated.recipe) {
     throw Error("The known legacy export must produce a partial migration with diagnostic records");
   }
-  for (const theme of [plain, switchyard, migrated.recipe]) {
+  for (const theme of [plain, switchyard, flatWhite, migrated.recipe]) {
     writeFileSync(join(directory, theme.id + ".json"), JSON.stringify(compileTheme(theme)));
   }
 }

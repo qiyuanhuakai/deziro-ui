@@ -90,12 +90,22 @@
         "border": { "$ref": "#/definitions/tokenName" }
       }
     },
+    "defaultPaint": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fill": { "$ref": "#/definitions/tokenName" },
+        "text": { "$ref": "#/definitions/tokenName" },
+        "border": { "$ref": "#/definitions/tokenName" },
+        "radius": { "$ref": "#/definitions/tokenName" }
+      }
+    },
     "states": {
       "description": "Apply default, selected, hover, pressed, invalid and disabled in order. Disabled and busy ignore hover and pressed. Focus is a separate ring.",
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "default": { "$ref": "#/definitions/paint" },
+        "default": { "$ref": "#/definitions/defaultPaint" },
         "selected": { "$ref": "#/definitions/paint" },
         "hover": { "$ref": "#/definitions/paint" },
         "pressed": { "$ref": "#/definitions/paint" },
@@ -107,7 +117,7 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "default": { "$ref": "#/definitions/paint" }
+        "default": { "$ref": "#/definitions/defaultPaint" }
       }
     }
   }

@@ -68,6 +68,11 @@ export function compileTheme(source) {
           if (!Object.hasOwn(colors, role)) throw new Error(`${mode} ${component}.${state}.${part} uses unknown color "${role}"`);
           paint[part] = role;
         }
+        const radius = recipes[component][state].radius;
+        if (radius !== undefined) {
+          if (!Object.hasOwn(lengths, radius)) throw new Error(`${mode} ${component} uses unknown radius "${radius}"`);
+          paint.radius = lengths[radius];
+        }
         recipe[state] = paint;
       }
       resolvedRecipes[component] = recipe;

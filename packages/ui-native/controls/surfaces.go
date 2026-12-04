@@ -77,7 +77,7 @@ func (k Kit) surface(c *ui.Context, view ui.Element, component string, popup boo
 			view.Material(material.Frosted{Blur: book.blur, Tint: style.fill})
 		}
 	}
-	return view.Radius(palette.Radius).Background(style.fill).Border(width, style.border).TextColor(style.text)
+	return view.Radius(k.componentRadius(component, palette.Radius)).Background(style.fill).Border(width, style.border).TextColor(style.text)
 }
 
 func (k Kit) menuItem(c *ui.Context, row ui.Element, choice MenuChoice) {
@@ -94,5 +94,5 @@ func (k Kit) menuItem(c *ui.Context, row ui.Element, choice MenuChoice) {
 		style = k.recipes.paint("menuItem", style, state)
 		width = k.recipes.borderWidth
 	}
-	row.Radius(palette.Radius).Background(style.fill).Border(width, style.border).TextColor(style.text)
+	row.Radius(k.componentRadius("menuItem", palette.Radius)).Background(style.fill).Border(width, style.border).TextColor(style.text)
 }

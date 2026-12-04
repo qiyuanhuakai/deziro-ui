@@ -31,6 +31,7 @@ test("schema errors reject the whole document", () => {
     [source => { source.tokens.lengths.fontSize = { value: 6, unit: "dip" }; }, /fontSize must be between/],
     [source => { source.tokens.colors.accent = "url(file:///external.png)"; }, /tokens\/colors\/accent/],
     [source => { source.recipes.productAction = {}; }, /recipes/],
+    [source => { source.recipes.primaryButton.hover.radius = "radius"; }, /recipes\/primaryButton\/hover/],
     [source => { source.tokens.colors.popupFallback = "#abcdef44"; }, /popupFallback must be opaque/],
   ];
   for (const [edit, error] of invalid) {
@@ -46,6 +47,7 @@ test("unknown, cross-type and circular references are rejected", () => {
     [source => { source.tokens.lengths.radius.ref = "signal"; }, /light has no length token "signal"/],
     [source => { source.modes.dark.colors.signal = { ref: "accent" }; }, /dark color token cycle/],
     [source => { source.recipes.field.invalid.border = "missing"; }, /field.invalid.border uses unknown color "missing"/],
+    [source => { source.recipes.primaryButton.default.radius = "missing"; }, /primaryButton uses unknown radius "missing"/],
   ];
   for (const [edit, error] of invalid) {
     const source = structuredClone(fixture);

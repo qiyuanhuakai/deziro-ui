@@ -138,7 +138,7 @@
 .deziro-dialog,
 .deziro-choice-popup {
   background: var(--deziro-material-fallback, var(--deziro-recipe-default-fill, var(--deziro-popup, #fff)));
-  backdrop-filter: blur(var(--deziro-blur, 0px));
+  backdrop-filter: var(--deziro-backdrop-filter, blur(var(--deziro-blur, 0px)));
 }
 
 @supports not (backdrop-filter: blur(1px)) {

@@ -29,6 +29,7 @@ test("schema errors reject the whole document", () => {
     [source => { source.tokens.lengths.corner.unit = "px"; }, /tokens\/lengths\/corner/],
     [source => { source.tokens.lengths.borderWidth.value = -1; }, /borderWidth/],
     [source => { source.tokens.lengths.fontSize = { value: 6, unit: "dip" }; }, /fontSize must be between/],
+    [source => { source.tokens.blurStrength = 1.1; }, /blurStrength/],
     [source => { source.tokens.colors.accent = "url(file:///external.png)"; }, /tokens\/colors\/accent/],
     [source => { source.recipes.productAction = {}; }, /recipes/],
     [source => { source.recipes.primaryButton.hover.radius = "radius"; }, /recipes\/primaryButton\/hover/],
@@ -39,6 +40,16 @@ test("schema errors reject the whole document", () => {
     edit(source);
     assert.throws(() => compileTheme(source), error);
   }
+});
+
+test("backdrop strength inherits and can be turned off in one mode", () => {
+  const source = JSON.parse(readFileSync(new URL("../design/theme-recipes/liquid-glass.json", import.meta.url), "utf8"));
+  source.modes.dark.blurStrength = 0;
+  const { modes } = compileTheme(source);
+  assert.equal(modes.light.tokens.blur, 0.8);
+  assert.equal(modes.light.tokens.blurStrength, 0.14);
+  assert.equal(modes.dark.tokens.blur, 0.8);
+  assert.equal(modes.dark.tokens.blurStrength, 0);
 });
 
 test("unknown, cross-type and circular references are rejected", () => {

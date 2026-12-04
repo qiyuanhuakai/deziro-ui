@@ -15,6 +15,7 @@ export interface ThemeTokens {
   selected: string;
   radius: number;
   blur: number;
+  blurStrength?: number;
   borderWidth?: number;
   popupFallback?: string;
   controlHeight?: number;
@@ -70,6 +71,8 @@ export function ThemeRoot({
   const tokens = { ...theme.tokens, ...overrides };
   const compact = density === "compact";
   const recipeTheme = theme.recipes ? { colors: { ...theme.colors, ...tokens }, recipes: theme.recipes } : null;
+  const blur = material === "opaque" || tokens.blurStrength === 0 ? 0 : tokens.blur;
+  const opacity = blur > 0 && tokens.blurStrength !== undefined ? ` opacity(${tokens.blurStrength})` : "";
   const style = {
     colorScheme: theme.mode,
     fontSize: tokens.fontSize === undefined ? undefined : `${tokens.fontSize}px`,
@@ -84,7 +87,8 @@ export function ThemeRoot({
     "--deziro-focus": tokens.focus,
     "--deziro-selected": tokens.selected,
     "--deziro-radius": `${tokens.radius}px`,
-    "--deziro-blur": `${material === "opaque" ? 0 : tokens.blur}px`,
+    "--deziro-blur": `${blur}px`,
+    "--deziro-backdrop-filter": `blur(var(--deziro-blur))${opacity}`,
     "--deziro-popup-fallback": tokens.popupFallback ?? tokens.surface,
     "--deziro-material-fallback": material === "opaque" ? tokens.popupFallback ?? tokens.surface : "initial",
     "--deziro-border-width": `${tokens.borderWidth ?? 1}px`,

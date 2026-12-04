@@ -23,6 +23,7 @@ const consumer = join(output, "app");
 mkdirSync(consumer);
 cpSync(new URL("fixtures/react-controls/", import.meta.url), consumer, { recursive: true });
 writeCompiledThemes(consumer);
+packageCommand(root, "-C", "packages/ui-react", "build");
 packageCommand(root, "-C", "packages/ui-react", "pack", "--pack-destination", output);
 const archives = readdirSync(output).filter(path => path.endsWith(".tgz"));
 assert.equal(archives.length, 1);

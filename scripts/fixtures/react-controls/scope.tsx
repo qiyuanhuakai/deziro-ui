@@ -7,6 +7,7 @@ import switchyard from "./switchyard.json";
 import plain from "./plain.json";
 import migrated from "./legacy-rail-sample.json";
 import flatWhite from "./macos.json";
+import liquidGlass from "./liquid-glass.json";
 import "@deziro/ui-react/styles/core.css";
 import "@deziro/ui-react/styles/desktop-shell.css";
 
@@ -87,7 +88,9 @@ function RecipeTools() {
   const [material, setMaterial] = useState<"auto" | "opaque">("auto");
   const [open, setOpen] = useState(false);
   const [track, setTrack] = useState("north");
-  const [authorTheme, setAuthorTheme] = useState<typeof switchyard | typeof plain | typeof migrated | typeof flatWhite>(switchyard);
+  const [authorTheme, setAuthorTheme] = useState<
+    typeof switchyard | typeof plain | typeof migrated | typeof flatWhite | typeof liquidGlass
+  >(switchyard);
   const [compact, setCompact] = useState(false);
   const theme = { ...authorTheme.modes[mode], mode };
   return <ThemeRoot theme={theme} motion="reduce" material={material} density={compact ? "compact" : "comfortable"}>
@@ -106,6 +109,7 @@ function RecipeTools() {
         setCompact(false);
       }}>Use migrated palette</Button>
       <Button onClick={() => { setAuthorTheme(flatWhite); setMaterial("auto"); setCompact(false); }}>Use FlatWhite</Button>
+      <Button onClick={() => { setAuthorTheme(liquidGlass); setMaterial("auto"); setCompact(false); }}>Use Liquid Glass</Button>
       <Button onClick={() => setOpen(true)}>Open signal editor</Button>
       <Dialog open={open} title="Signal editor" onDismiss={() => setOpen(false)}>
         <Select label="Track direction" options={[{ id: "north", label: "North" }, { id: "west", label: "West" }]}

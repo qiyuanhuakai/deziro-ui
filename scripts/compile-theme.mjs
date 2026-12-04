@@ -83,6 +83,8 @@ export function compileTheme(source) {
       ...layout,
       ["popupFallback", popupFallback],
     ]);
+    const blurStrength = overrides.blurStrength ?? tokens.blurStrength;
+    if (blurStrength !== undefined) resolvedTokens.blurStrength = blurStrength;
     compiled.modes[mode] = { id, mode, tokens: resolvedTokens, colors, recipes: resolvedRecipes };
   }
   return compiled;

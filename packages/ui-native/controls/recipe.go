@@ -27,6 +27,7 @@ type recipeBook struct {
 	components                    map[string]map[string]paintRoles
 	borderWidth                   float32
 	blur                          float32
+	blurStrength                  float32
 	popupFallback                 ui.Color
 	controlHeight, controlPadding float32
 }
@@ -50,6 +51,7 @@ type compiledMode struct {
 		Success, Warning, Danger                  string
 		PopupFallback                             string
 		Radius, Blur, BorderWidth                 *float32
+		BlurStrength                              *float32
 		ControlHeight, ControlPadding, FontSize   *float32
 	}
 	Recipes map[string]map[string]paintRoles
@@ -157,7 +159,13 @@ func (m compiledMode) kit() (Kit, error) {
 	appearance.Radius = *t.Radius
 	book := recipeBook{
 		colors: colors, components: m.Recipes, borderWidth: *t.BorderWidth, blur: *t.Blur,
-		controlHeight: 34, controlPadding: 12,
+		blurStrength: 1, controlHeight: 34, controlPadding: 12,
+	}
+	if t.BlurStrength != nil {
+		if *t.BlurStrength < 0 || *t.BlurStrength > 1 {
+			return Kit{}, fmt.Errorf("invalid blur strength")
+		}
+		book.blurStrength = *t.BlurStrength
 	}
 	for _, role := range []struct {
 		name             string

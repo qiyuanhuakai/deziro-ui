@@ -21,11 +21,11 @@ func PaintBlur(p *ui.Painter, bounds ui.Rect, corner, sigma, strength float32) {
 }
 
 type Frosted struct {
-	Blur float32
-	Tint ui.Color
+	Blur, Strength float32
+	Tint           ui.Color
 }
 
 func (m Frosted) PaintMaterial(p *ui.Painter, bounds ui.Rect, radii [4]float32) {
-	PaintBlur(p, bounds, radii[0], m.Blur, 1)
+	PaintBlur(p, bounds, radii[0], m.Blur, m.Strength)
 	p.Fill(bounds, m.Tint, radii[0])
 }

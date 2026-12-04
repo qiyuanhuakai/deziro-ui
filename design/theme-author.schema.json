@@ -48,6 +48,7 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "blurStrength": { "type": "number", "minimum": 0, "maximum": 1 },
         "colors": {
           "type": "object",
           "propertyNames": { "$ref": "#/definitions/tokenName" },

@@ -73,8 +73,8 @@ func (k Kit) surface(c *ui.Context, view ui.Element, component string, popup boo
 		width = book.borderWidth
 		if popup && k.opaqueOverlays {
 			style.fill = book.popupFallback
-		} else if popup && book.blur > 0 && style.fill.A < 255 {
-			view.Material(material.Frosted{Blur: book.blur, Tint: style.fill})
+		} else if popup && book.blur > 0 && book.blurStrength > 0 && style.fill.A < 255 {
+			view.Material(material.Frosted{Blur: book.blur, Strength: book.blurStrength, Tint: style.fill})
 		}
 	}
 	return view.Radius(k.componentRadius(component, palette.Radius)).Background(style.fill).Border(width, style.border).TextColor(style.text)

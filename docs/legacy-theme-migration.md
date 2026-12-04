@@ -61,6 +61,14 @@ references. The descriptor carries the GPL-3.0-or-later license for the
 derived values. Recipes can set a corner radius on the default state of each
 component. The shared radius supplies the remaining defaults.
 
+The [Liquid Glass author descriptor](../design/theme-recipes/liquid-glass.json)
+uses the existing light and dark settings, backup and tag-menu colors for the
+same scoped controls. Its overlay samples the backdrop with a 0.8-DIP blur
+and a strength of 0.14. The host can choose an opaque fallback. Themes that
+omit the optional `blurStrength` use full-strength blur. The derived descriptor
+retains GPL-3.0-or-later. Legacy gradient, shadow and window layout rules
+remain part of the existing CSS while their scoped equivalents are developed.
+
 Full theme migration includes typography, detailed layout, material behavior
 and the rest of the supported controls. DezirClip loads its existing CSS and
 preset catalog through the legacy product paths today. See the

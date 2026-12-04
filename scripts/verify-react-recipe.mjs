@@ -110,6 +110,24 @@ export async function verifyReactRecipe(page) {
   await trigger.hover();
   assert.equal(await style(trigger, "background-color"), "rgb(51, 149, 255)");
 
+  await form.getByRole("button", { name: "Use Liquid Glass" }).click();
+  assert.equal(await style(field, "border-radius"), "10px");
+  await translucent(card, [255, 255, 255], 128 / 255);
+  await editor.click();
+  await translucent(dialog, [255, 255, 255], 69 / 255);
+  assert.equal(await style(dialog, "border-radius"), "16px");
+  assert.equal(await style(dialog, "backdrop-filter"), "blur(0.8px) opacity(0.14)");
+  await page.keyboard.press("Escape");
+  await form.getByRole("button", { name: "Switch mode" }).click();
+  await translucent(card, [29, 33, 42], 199 / 255);
+  await editor.click();
+  await translucent(dialog, [15, 18, 24], 84 / 255);
+  assert.equal(await style(dialog, "backdrop-filter"), "blur(0.8px) opacity(0.14)");
+  await dialog.getByRole("button", { name: "Switch popup material" }).click();
+  assert.equal(await style(dialog, "background-color"), "rgb(39, 51, 75)");
+  assert.equal(await style(dialog, "backdrop-filter"), "blur(0px)");
+  await page.keyboard.press("Escape");
+
   assert.equal(await page.locator("body").evaluate(body => getComputedStyle(body).margin), "8px");
   console.log("Verified the packed React consumer's flat, framed and translucent recipes");
 }

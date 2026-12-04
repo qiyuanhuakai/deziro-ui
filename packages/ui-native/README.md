@@ -8,6 +8,10 @@ the callback for the selected leaf ID. Call `ContextMenu` with an existing
 element inside its theme scope. It supports secondary click, the menu key
 and Shift+F10 on the focused element.
 
+`uikit.Kit.AttachContextMenu` uses the same menu behavior with a legacy
+Kit's widget styles. Its action callback runs while the menu is open so
+callers can refresh availability without building choices for every row.
+
 The separate GPL ui-presets module contains six palettes and widget measurements generated from the corresponding Web styles. From the repository root, use the following commands to verify the generated styles and the native control behavior.
 
     node scripts/generate-native-ui-themes.mjs --check

@@ -135,3 +135,9 @@ mode. The Native fixture checks the flat card edge and opaque modal.
 The trial covers five component families across flat, framed and translucent
 examples. Expanded author features, live accessibility and the six bundled
 theme migrations remain under the architecture specification.
+
+The [legacy CSS review](legacy-theme-migration.md) has an independent
+React and Go consumer fixture. It verifies depth of inheritance, separate
+light/dark colors, an alpha color, inherited layout metrics and the Card
+fill. The command tests diagnose unsupported selectors and CSS values and
+preserve the original export, authored base and prior review.

@@ -7,11 +7,11 @@ export async function verifyReactRecipe(page) {
   const field = form.getByRole("textbox", { name: "Track number" });
   const card = form.getByRole("article", { name: "Signal card" });
   const style = (target, property) => target.evaluate((element, name) => getComputedStyle(element).getPropertyValue(name), property);
-  const translucent = async (target, expected) => {
+  const translucent = async (target, expected, alpha = 230 / 255) => {
     const actual = (await style(target, "background-color")).match(/^rgba\((\d+), (\d+), (\d+), ([\d.]+)\)$/);
     assert.ok(actual, "expected a translucent CSS color");
     assert.deepEqual(actual.slice(1, 4).map(Number), expected);
-    assert.ok(Math.abs(Number(actual[4]) - 230 / 255) < 0.004);
+    assert.ok(Math.abs(Number(actual[4]) - alpha) < 0.004);
   };
   assert.equal(await style(trigger, "background-color"), "rgb(36, 83, 67)");
   assert.equal(await style(card, "background-color"), "rgb(230, 240, 162)");
@@ -81,5 +81,14 @@ export async function verifyReactRecipe(page) {
     await page.emulateMedia({ forcedColors: null });
   }
   await page.keyboard.press("Escape");
+  await form.getByRole("button", { name: "Use migrated palette" }).click();
+  assert.equal(await style(trigger, "background-color"), "rgb(51, 100, 136)");
+  assert.equal(await style(trigger, "min-height"), "30px");
+  assert.equal(await style(card, "background-color"), "rgb(59, 60, 112)");
+  assert.equal(await style(card, "border-radius"), "12px");
+  await editor.click();
+  await translucent(dialog, [18, 52, 86], 191 / 255);
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator("body").evaluate(body => getComputedStyle(body).margin), "8px");
   console.log("Verified the packed React consumer's flat, framed and translucent recipes");
 }

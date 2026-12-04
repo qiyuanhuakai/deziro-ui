@@ -71,6 +71,39 @@ func verifyRecipe() {
 	fmt.Println("Verified generated light, dark, hover, pressed and invalid paint in the Native consumer")
 	verifyRecipeSurfaces(kit)
 	verifyPlainRecipe()
+	verifyMigratedRecipe()
+}
+
+func verifyMigratedRecipe() {
+	data, err := os.ReadFile("legacy-rail-sample.json")
+	if err != nil {
+		panic(err)
+	}
+	recipe, err := controls.ReadCompiledTheme(bytes.NewReader(data))
+	if err != nil {
+		panic(err)
+	}
+	kit, err := recipe.Kit("dark")
+	if err != nil {
+		panic(err)
+	}
+	view := ui.NewTester(func(c *ui.Context) {
+		kit.Scope(c).Children(func() {
+			kit.Card(c).Label("Migrated card").Width(180).Height(64).Children(func() {
+				kit.Button(c, controls.ButtonOptions{Label: "Migrated action", Primary: true})
+			})
+		})
+	}, 330, 200)
+	card, found := view.Find("Migrated card")
+	if !found || view.Image().RGBAAt(int(card.X+card.W-16), int(card.Y+card.H-8)) != (color.RGBA{59, 60, 112, 255}) {
+		panic("the migrated card did not receive its custom dark palette")
+	}
+	button, found := view.Find("Migrated action")
+	if !found || button.H != 30 ||
+		view.Image().RGBAAt(int(button.X+8), int(button.Y+button.H/2)) != (color.RGBA{51, 100, 136, 255}) {
+		panic("the migrated button lost its inherited height or computed legacy color")
+	}
+	fmt.Println("Verified the migrated legacy palette and base inheritance in the Native consumer")
 }
 
 func verifyPlainRecipe() {

@@ -1,0 +1,55 @@
+# Reviewing a legacy DezirClip CSS theme
+
+The review tool reads a DezirClip v1 CSS theme export and an authored base with
+the same base ID. It writes a separate review to a new file.
+
+```sh
+node scripts/review-legacy-theme.mjs legacy.json base-author.json review.json
+```
+
+The review records the legacy ID and input SHA-256, the base ID, revision and
+license, any diagnostics, and the proposed author descriptor in `recipe`.
+The descriptor keeps the legacy ID. `convertible` means the declared inputs
+fit the supported mapping below. `partial` means the proposed palette is
+available for preview and remaining rules need attention. `blocked` means the
+review could not produce a valid portable descriptor. The command requires
+a new output file, and publishing or selecting a theme is a separate host
+operation.
+
+Keep the original export and the review with the derived recipe. The legacy
+format carries no license field. The proposed descriptor records
+`NOASSERTION` and the review records the declared base license. The source
+terms continue to apply to GPL-derived base data.
+
+## Supported mapping
+
+| Legacy variable | Portable role |
+| --- | --- |
+| `--dc-surface-window`, `--dc-surface-input`, `--dc-surface-raised` | Background, control surface and popup |
+| `--dc-surface-panel` | Default Card fill |
+| `--dc-text-primary`, `--dc-text-secondary`, `--dc-text-on-accent` | Normal, muted and on-accent text |
+| `--dc-border`, `--dc-accent`, `--dc-accent-soft` | Border, accent and selection |
+| `--dc-success`, `--dc-warning`, `--dc-danger` | Status colors |
+| `--dc-radius` | One radius from 0 to 32 logical pixels |
+
+The adapter understands the product's `theme-custom` class on the document
+root and body, including `light-mode` and `dark-mode` qualifiers. It applies
+specificity, declaration order and `!important` within each supported
+element. Root values resolve on the root before being inherited by the body.
+Simple custom-property references use those values, a supported base role
+or an explicit fallback. Cycles and unresolved references produce diagnostics.
+
+Colors use hex or integer RGB channels with an optional alpha from 0 to 1.
+Alpha is stored in the portable eight-digit color representation. The
+authored base provides any omitted roles and the opaque popup fallback.
+
+Element selectors, layouts, keyframes and conditional rules are reported at
+their source locations for manual review. The scoped consumer loads the
+resulting tokens and recipes as data. For themes that still need legacy layout
+or unsupported rules, DezirClip's original legacy window remains the
+compatibility path.
+
+The packaged React and Native fixtures both consume a palette translated
+from a legacy export. The example maps the Mica base ID to a separate
+authored test palette. The six bundled base themes have their own migration
+and parity checks under [the architecture specification](specs/general-purpose-multitheme-library.md).

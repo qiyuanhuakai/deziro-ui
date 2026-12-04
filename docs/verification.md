@@ -57,6 +57,28 @@ TypeScript declarations and edits a project form in a browser. It also checks
 the existing input export and confirms the core stylesheet leaves the host's
 body margins alone.
 
-Both Go fixtures and the packed React consumer passed on Windows. Scoped themes,
-floating components and expanded primitive coverage remain under the
+The initial Go fixtures, packed React form and legacy profile passed in the
+[Windows and Linux workflow](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47275116005).
+
+## Scoped theme trial
+
+The packed React fixture uses the `/theme` and `/controls` entries with the
+core stylesheet. The desktop shell stylesheet is an explicit opt-in for a
+single workspace. The fixture checks host style isolation, independent sibling
+accents, nested theme, direction and motion, and a second React root.
+It sends pointer and keyboard input to a Select and a Menu inside a modal,
+verifies Escape and focus restoration, and moves an open popup with its
+scrolling anchor. It removes a scope while a popup is open and checks that
+its top-layer element is detached. Chromium input events exercise retaining
+the caret, text selection and an active IME composition across palette changes.
+
+The independent MIT Native fixture uses `Kit.Scope` with nested and sibling
+palettes. It changes a palette while editing and opens a deferred dialog
+using `Kit.Capture`. The fixture checks the opening and host palettes,
+dispatches a pointer action inside the dialog, and tests Escape and focus
+restoration. MyGo's tester also keeps a composition active across a palette
+change and commits the text at the previous caret.
+
+Expanded primitive coverage, scroll restoration after geometry changes, and
+live desktop accessibility remain under the
 [architecture specification](specs/general-purpose-multitheme-library.md).

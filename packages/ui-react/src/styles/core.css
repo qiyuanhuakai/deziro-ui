@@ -50,3 +50,98 @@
   display: grid;
   gap: var(--deziro-field-gap, 0.35rem);
 }
+
+.deziro-theme {
+  color: var(--deziro-text);
+}
+
+[data-deziro-overlay-host] {
+  display: contents;
+}
+
+.deziro-dialog,
+.deziro-choice-popup {
+  box-sizing: border-box;
+  border: 1px solid var(--deziro-border, #85868a);
+  border-radius: var(--deziro-radius, 0.5rem);
+  color: var(--deziro-text, #191b20);
+  background: var(--deziro-popup, #fff);
+  backdrop-filter: blur(var(--deziro-blur, 0px));
+}
+
+.deziro-dialog {
+  padding: 0;
+  inline-size: min(28rem, calc(100% - 2rem));
+  max-block-size: calc(100% - 2rem);
+  overflow: visible;
+}
+
+.deziro-dialog::backdrop {
+  background: rgb(0 0 0 / 24%);
+}
+
+.deziro-dialog-content {
+  box-sizing: border-box;
+  max-block-size: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: 1rem;
+}
+
+.deziro-dialog-content h2 {
+  margin-block-start: 0;
+}
+
+.deziro-choice-popup {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0.25rem;
+  overflow: auto;
+}
+
+.deziro-choice-item {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--deziro-control-height, 2.25rem);
+  padding: 0.25rem var(--deziro-control-padding, 0.75rem);
+  border: 0;
+  border-radius: var(--deziro-radius, 0.5rem);
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.deziro-choice-item:not(:disabled):hover,
+.deziro-choice-item[aria-selected="true"] {
+  background: var(--deziro-selected, #dce8fb);
+}
+
+.deziro-choice-item:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.deziro-choice-item:focus-visible {
+  outline: 2px solid var(--deziro-focus, #1757c2);
+  outline-offset: -2px;
+}
+
+.deziro-theme .deziro-button {
+  transition: box-shadow var(--deziro-transition, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deziro-theme .deziro-button {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .deziro-choice-item[aria-selected="true"] {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+}

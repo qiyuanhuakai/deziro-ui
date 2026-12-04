@@ -29,4 +29,104 @@ func main() {
 	if saved != "Orchard map" {
 		panic("independent project form did not submit its edited value")
 	}
+	verifyScopes()
+}
+
+func verifyScopes() {
+	light := theme.Select("light")
+	light.Accent = "#ac2142"
+	first := controls.NewKit(light, false)
+	sibling := controls.NewKit(light, false)
+	dark := theme.Select("dark")
+	dark.Accent = "#adcbff"
+	nested := controls.NewKit(dark, true)
+	var captured controls.Kit
+	var inherited controls.Kit
+	note := "Draft"
+	var dialog, picked, composing bool
+	view := ui.NewTester(func(c *ui.Context) {
+		host := c.Theme()
+		first.Scope(c).Children(func() {
+			active := inherited.Theme(c)
+			if active == host || active.Accent != first.Theme(c).Accent {
+				panic("the first Native scope did not supply its palette")
+			}
+			composing = inherited.Field(c, &note, controls.FieldOptions{Label: "Project notes"}).Composing()
+			nested.Scope(c).Children(func() {
+				if !c.Theme().Dark || c.Theme().Accent != ui.Hex("#adcbff") {
+					panic("the nested Native scope did not override the surrounding palette")
+				}
+				if inherited.Button(c, controls.ButtonOptions{Label: "Edit status"}).Clicked() {
+					captured = inherited.Capture(c)
+					dialog = true
+				}
+			})
+			if c.Theme() != active {
+				panic("the nested Native scope changed its surrounding palette")
+			}
+		})
+		sibling.Scope(c).Children(func() {
+			if c.Theme().Dark || c.Theme().Accent != ui.Hex("#ac2142") {
+				panic("the sibling Native scope changed along with the first")
+			}
+		})
+		if dialog {
+			captured.Scope(c).Children(func() {
+				ui.DialogBase(c, &dialog, func(_, panel ui.Element) {
+					panel.Label("Project status").Width(220)
+					if c.Theme().Accent != ui.Hex("#adcbff") {
+						panic("the deferred Native dialog lost the opening scope's palette")
+					}
+					ui.Column(c).Gap(8).Children(func() {
+						if inherited.Button(c, controls.ButtonOptions{Label: "Save status"}).Clicked() {
+							picked = true
+							dialog = false
+						}
+					})
+				})
+			})
+		}
+		if c.Theme() != host {
+			panic("the Native scopes changed the host palette")
+		}
+	}, 360, 280)
+	click := func(label string) {
+		if err := view.Click(label); err != nil {
+			panic(err)
+		}
+	}
+	click("Project notes")
+	view.Key(0, ui.KeyEnd)
+	view.Type(" title")
+	light.Accent = "#077448"
+	first = controls.NewKit(light, false)
+	view.Frame()
+	if !view.Focused("Project notes") || note != "Draft title" {
+		panic("changing a Native scope's palette lost the current editor state")
+	}
+	view.Type("!")
+	if note != "Draft title!" {
+		panic("editing did not resume at the previous Native caret")
+	}
+	view.Compose("中文", 2)
+	light.Accent = "#1757c2"
+	first = controls.NewKit(light, false)
+	view.Frame()
+	if !composing || note != "Draft title!" {
+		panic("changing the Native palette interrupted the active IME composition")
+	}
+	view.Type("中文")
+	if composing || note != "Draft title!中文" {
+		panic("the Native IME composition did not commit at the previous caret")
+	}
+	click("Edit status")
+	click("Save status")
+	if !picked || dialog {
+		panic("the deferred Native dialog could not dispatch a button press")
+	}
+	click("Edit status")
+	view.Key(0, ui.KeyEscape)
+	if dialog || !view.Focused("Edit status") {
+		panic("dismissing the deferred Native dialog did not return focus")
+	}
 }

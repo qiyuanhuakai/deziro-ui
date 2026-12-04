@@ -28,6 +28,19 @@ func (k Kit) Theme(c *ui.Context) *ui.Theme {
 	return k.appearance
 }
 
+// Scope builds a themed column, including any overlays its children open.
+// Call Children to draw its contents. The surrounding palette resumes after
+// the children finish. The column is transparent unless the caller paints it.
+func (k Kit) Scope(c *ui.Context) ui.Element {
+	return ui.Themed(c, k.appearance).Background(ui.Transparent)
+}
+
+// Capture copies the nearest resolved palette for an overlay drawn later.
+func (k Kit) Capture(c *ui.Context) Kit {
+	appearance := *k.Theme(c)
+	return Kit{appearance: &appearance}
+}
+
 type ButtonOptions struct {
 	Label    string
 	Primary  bool

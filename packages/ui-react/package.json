@@ -67,7 +67,18 @@
       "import": "./dist/patterns.js",
       "default": "./dist/patterns.js"
     },
-    "./styles/core.css": "./dist/styles/core.css"
+    "./styles/core.css": "./dist/styles/core.css",
+    "./theme": {
+      "types": "./dist/theme.d.ts",
+      "import": "./dist/theme.js",
+      "default": "./dist/theme.js"
+    },
+    "./dialog": {
+      "types": "./dist/dialog.d.ts",
+      "import": "./dist/dialog.js",
+      "default": "./dist/dialog.js"
+    },
+    "./styles/desktop-shell.css": "./dist/styles/desktop-shell.css"
   },
   "peerDependencies": {
     "react": "^19.0.0",

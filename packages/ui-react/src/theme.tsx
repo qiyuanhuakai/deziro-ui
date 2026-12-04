@@ -1,0 +1,88 @@
+import { createContext, useContext, useState, type CSSProperties, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+
+export interface ThemeTokens {
+  background: string;
+  surface: string;
+  popup: string;
+  text: string;
+  muted: string;
+  accent: string;
+  onAccent: string;
+  border: string;
+  focus: string;
+  selected: string;
+  radius: number;
+  blur: number;
+}
+
+export interface ResolvedTheme {
+  id: string;
+  mode: "light" | "dark";
+  tokens: Readonly<ThemeTokens>;
+}
+
+const OverlayContext = createContext<HTMLElement | null>(null);
+const MotionContext = createContext<"system" | "reduce">("system");
+
+export function OverlayHost({ children }: { children: ReactNode }) {
+  const [host, setHost] = useState<HTMLDivElement | null>(null);
+  return (
+    <OverlayContext.Provider value={host}>
+      {children}
+      <div ref={setHost} data-deziro-overlay-host="" />
+    </OverlayContext.Provider>
+  );
+}
+
+export function OverlayPortal({ children }: { children: ReactNode }) {
+  const host = useContext(OverlayContext);
+  return host && createPortal(children, host);
+}
+
+export interface ThemeRootProps {
+  theme: ResolvedTheme;
+  overrides?: Readonly<Partial<ThemeTokens>>;
+  density?: "comfortable" | "compact";
+  motion?: "system" | "reduce";
+  dir?: "ltr" | "rtl";
+  className?: string;
+  children: ReactNode;
+}
+
+export function ThemeRoot({
+  theme, overrides, density = "comfortable", motion, dir, className, children,
+}: ThemeRootProps) {
+  const inheritedMotion = useContext(MotionContext);
+  const resolvedMotion = motion ?? inheritedMotion;
+  const tokens = { ...theme.tokens, ...overrides };
+  const style = {
+    colorScheme: theme.mode,
+    "--deziro-background": tokens.background,
+    "--deziro-surface": tokens.surface,
+    "--deziro-popup": tokens.popup,
+    "--deziro-text": tokens.text,
+    "--deziro-muted": tokens.muted,
+    "--deziro-accent": tokens.accent,
+    "--deziro-on-accent": tokens.onAccent,
+    "--deziro-border": tokens.border,
+    "--deziro-focus": tokens.focus,
+    "--deziro-selected": tokens.selected,
+    "--deziro-radius": `${tokens.radius}px`,
+    "--deziro-blur": `${tokens.blur}px`,
+    "--deziro-control-height": density === "compact" ? "1.875rem" : "2.25rem",
+    "--deziro-control-padding": density === "compact" ? "0.5rem" : "0.75rem",
+    "--deziro-field-gap": density === "compact" ? "0.25rem" : "0.35rem",
+    "--deziro-transition": resolvedMotion === "reduce" ? "0ms" : "120ms",
+  } as CSSProperties;
+
+  return (
+    <div className={["deziro-theme", className].filter(Boolean).join(" ")}
+      data-deziro-theme={theme.id} data-mode={theme.mode} data-density={density} data-motion={resolvedMotion}
+      dir={dir} style={style}>
+      <MotionContext.Provider value={resolvedMotion}>
+        <OverlayHost>{children}</OverlayHost>
+      </MotionContext.Provider>
+    </div>
+  );
+}

@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { build, preview } from "vite";
+import { verifyReactScopes } from "./verify-react-scopes.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const pnpm = process.env.npm_execpath;
@@ -31,7 +32,7 @@ writeFileSync(join(consumer, "package.json"), JSON.stringify({
 }, null, 2));
 packageCommand(consumer, "install", "--ignore-scripts");
 execFileSync(process.execPath, [join(root, "node_modules/typescript/bin/tsc"), "--noEmit", "--jsx", "react-jsx",
-  "--target", "es2022", "--module", "esnext", "--moduleResolution", "bundler", "--strict", "--skipLibCheck", "main.tsx",
+  "--target", "es2022", "--module", "esnext", "--moduleResolution", "bundler", "--strict", "--skipLibCheck", "main.tsx", "scope.tsx",
 ], { cwd: consumer, stdio: "inherit" });
 
 const config = {
@@ -40,7 +41,7 @@ const config = {
   esbuild: { jsx: "automatic" },
   resolve: { dedupe: ["react", "react-dom"] },
 };
-await build({ ...config, build: { minify: false } });
+await build({ ...config, build: { minify: false, rollupOptions: { input: [join(config.root, "index.html"), join(config.root, "scope.html")] } } });
 const server = await preview({ ...config, preview: { host: "127.0.0.1", port: 0 } });
 let browser;
 try {
@@ -71,6 +72,7 @@ try {
   assert.ok(await page.getByRole("button", { name: "Uploading project" }).isDisabled());
   assert.equal(await page.getByRole("textbox", { name: "Legacy field" }).inputValue(), "Compatibility sample");
   assert.equal(await page.locator("body").evaluate(body => getComputedStyle(body).margin), "8px");
+  await verifyReactScopes(page, server.resolvedUrls.local[0]);
   assert.deepEqual(errors, []);
   console.log("Verified the packed React controls, stylesheet and legacy field in an independent project");
 } finally {

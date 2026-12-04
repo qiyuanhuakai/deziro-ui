@@ -1,0 +1,82 @@
+import { useState } from "react";
+import { createRoot } from "react-dom/client";
+import { Button, Dialog, Field, Menu, Select } from "@deziro/ui-react/controls";
+import { ThemeRoot, type ResolvedTheme } from "@deziro/ui-react/theme";
+import "@deziro/ui-react/styles/core.css";
+import "@deziro/ui-react/styles/desktop-shell.css";
+
+const paper: ResolvedTheme = { id: "paper", mode: "light", tokens: {
+  background: "#f2f0e9", surface: "#fffdf8", popup: "#fffdf8", text: "#242422",
+  muted: "#55544f", accent: "#1757c2", onAccent: "#ffffff", border: "#73706a",
+  focus: "#1757c2", selected: "#dce8fb", radius: 6, blur: 0,
+} };
+const dusk: ResolvedTheme = { id: "dusk", mode: "dark", tokens: {
+  background: "#141c2a", surface: "#24334c", popup: "rgba(25, 37, 57, 0.94)", text: "#eef3ff",
+  muted: "#b5c5df", accent: "#adcbff", onAccent: "#18233a", border: "#a4b7d6",
+  focus: "#adcbff", selected: "#344e73", radius: 12, blur: 12,
+} };
+const states = [{ id: "todo", label: "To do" }, { id: "blocked", label: "Blocked", disabled: true },
+  { id: "doing", label: "In progress" }, { id: "done", label: "Done" }];
+
+function Editor() {
+  const [open, setOpen] = useState(false);
+  const [accent, setAccent] = useState("#ac2142");
+  const [state, setState] = useState("todo");
+  const [note, setNote] = useState("Draft title");
+  const [picked, setPicked] = useState("");
+
+  return <div onKeyDown={event => {
+    if (event.key !== "F2") return;
+    event.preventDefault();
+    setAccent(value => value === "#ac2142" ? "#077448" : "#ac2142");
+  }}>
+    <ThemeRoot theme={paper} overrides={{ accent }} motion="reduce" dir="rtl">
+      <section aria-label="Paper workspace" className="deziro-desktop-shell">
+        <Button tone="primary">Paper action</Button>
+        <Field label="Workspace notes" value={note} onChange={event => setNote(event.currentTarget.value)} />
+        <ThemeRoot theme={dusk} density="compact">
+          <section aria-label="Nested inspector">
+            <Button tone="primary">Inspector action</Button>
+            <Button onClick={() => setOpen(true)}>Edit project</Button>
+            <Dialog open={open} title="Edit project status" onDismiss={() => setOpen(false)}>
+              <Select label="Status" options={states} value={state} onChange={setState} />
+              <Menu label="Project actions" options={[{ id: "copy", label: "Copy project" },
+                { id: "archive", label: "Archive project" }]} onPick={setPicked} />
+              <output aria-label="Chosen action">{picked}</output>
+              <Button onClick={() => setOpen(false)}>Close editor</Button>
+            </Dialog>
+          </section>
+        </ThemeRoot>
+      </section>
+    </ThemeRoot>
+    <ThemeRoot theme={paper} overrides={{ accent: "#422075" }}>
+      <section aria-label="Sibling workspace"><Button tone="primary">Sibling action</Button></section>
+    </ThemeRoot>
+  </div>;
+}
+
+function EdgeTools() {
+  const [state, setState] = useState("todo");
+  return <ThemeRoot theme={dusk} dir="rtl">
+    <Select label="Edge status" options={states} value={state} onChange={setState} />
+  </ThemeRoot>;
+}
+
+function ScrollTools() {
+  const [mounted, setMounted] = useState(true);
+  const [state, setState] = useState("todo");
+  return <>
+    <button onClick={() => setMounted(false)}>Remove scrolling tools</button>
+    {mounted && <ThemeRoot theme={paper}>
+      <div aria-label="Scrolling tools" style={{ height: 144, overflow: "auto", transform: "translateX(0)" }}>
+        <div style={{ height: 72 }} />
+        <Select label="Scrolling status" options={states} value={state} onChange={setState} />
+        <div style={{ height: 300 }} />
+      </div>
+    </ThemeRoot>}
+  </>;
+}
+
+createRoot(document.getElementById("scope-root")!).render(<Editor />);
+createRoot(document.getElementById("edge-root")!).render(<EdgeTools />);
+createRoot(document.getElementById("scroll-root")!).render(<ScrollTools />);

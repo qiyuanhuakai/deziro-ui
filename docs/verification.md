@@ -339,3 +339,19 @@ selection does not move the viewport, a failed page can be retried, and an
 advanced cursor can request again even if the visible row count stays the
 same. The Native fixture also verifies its first visible item across a row
 height change.
+
+## Radial actions
+
+The React `RadialMenu` from `@deziro/ui-react/patterns` and the Native
+`patterns.RadialMenu` render two bands of labeled sectors. The caller supplies fixed
+slot counts where empty sectors should preserve positions. They support a
+full ring and left, right and top half-rings. The clipped geometry defines
+the interactive areas, including the inactive center. Empty slots have no
+action or accessible button. A scope gives the Web pattern its palette,
+and Native uses the enclosing palette and the supplied fill.
+
+The independent file fixtures deliver their own labels and actions through
+both renderers in all four placements. The packed Web fixture verifies
+physical pointer hits, motion and keyboard activation. The Native tester
+verifies the public button state, hit regions, motion and click modifiers.
+The legacy Quick Paste exports call the same geometry implementation.

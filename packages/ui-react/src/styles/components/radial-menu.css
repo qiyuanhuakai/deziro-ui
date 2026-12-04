@@ -1,0 +1,62 @@
+:where([data-deziro-theme]) .deziro-radial-menu {
+  position: relative;
+  flex: 1;
+  min-block-size: 0;
+  overflow: hidden;
+}
+
+:where([data-deziro-theme]) :is(.deziro-radial-item, .deziro-radial-empty) {
+  position: absolute;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--deziro-text, #191b20);
+  background: var(--deziro-surface, #fff);
+}
+
+:where([data-deziro-theme]) .deziro-radial-item {
+  cursor: pointer;
+  transition: background-color var(--deziro-transition, 140ms), color var(--deziro-transition, 140ms);
+}
+
+:where([data-deziro-theme]) .deziro-radial-item:hover {
+  background: var(--deziro-selected, #e9edf3);
+}
+
+:where([data-deziro-theme]) .deziro-radial-item[aria-pressed="true"] {
+  color: var(--deziro-on-accent, #fff);
+  background: var(--deziro-accent, #1757c2);
+}
+
+:where([data-deziro-theme]) .deziro-radial-item:focus-visible .deziro-radial-label {
+  text-decoration: underline;
+}
+
+:where([data-deziro-theme]) .deziro-radial-empty {
+  opacity: .42;
+  pointer-events: none;
+}
+
+:where([data-deziro-theme]) .deziro-radial-label {
+  position: absolute;
+  display: grid;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+:where([data-deziro-theme]) .deziro-radial-label > :is(span, small) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:where([data-deziro-theme]) .deziro-radial-label small {
+  opacity: .82;
+  font-size: .8em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where([data-deziro-theme]) .deziro-radial-item { transition: none; }
+}

@@ -79,7 +79,52 @@ func main() {
 	verifyModalBusy()
 	verifySections()
 	verifyVirtualList()
+	verifyRadialMenu()
 	verifyRecipe()
+}
+
+func verifyRadialMenu() {
+	for _, placement := range []struct {
+		dock                 patterns.RadialDock
+		width, height        int
+		center, tool, action ui.Point
+	}{
+		{patterns.RadialFull, 320, 320, ui.Point{X: 160, Y: 160}, ui.Point{X: 160, Y: 87}, ui.Point{X: 160, Y: 28}},
+		{patterns.RadialLeft, 180, 320, ui.Point{X: 3, Y: 160}, ui.Point{X: 28, Y: 92}, ui.Point{X: 50, Y: 38}},
+		{patterns.RadialRight, 180, 320, ui.Point{X: 177, Y: 160}, ui.Point{X: 152, Y: 92}, ui.Point{X: 130, Y: 38}},
+		{patterns.RadialTop, 320, 180, ui.Point{X: 160, Y: 3}, ui.Point{X: 92, Y: 28}, ui.Point{X: 38, Y: 50}},
+	} {
+		toolSelected, highlighted, actions := false, false, 0
+		view := ui.NewTester(func(c *ui.Context) {
+			patterns.RadialMenu(c, patterns.RadialMenuOptions{
+				Dock: placement.dock, Label: "File actions", Fill: ui.Hex("#fffdf8"),
+				Inner: patterns.RadialBand{Slots: 4, Items: []patterns.RadialItem{{
+					Key: "tool", Label: "Inspect file", Active: toolSelected, Select: func() { toolSelected = true },
+				}}},
+				Outer: patterns.RadialBand{Slots: 4, Items: []patterns.RadialItem{{
+					Key: "mark", Label: "Mark file", Detail: "Orchard map",
+					Hover: func() { highlighted = true }, Select: func() { actions++ },
+				}}},
+			})
+		}, placement.width, placement.height)
+		view.Move(placement.center.X, placement.center.Y)
+		view.ClickAt(placement.center.X, placement.center.Y)
+		if actions != 0 || toolSelected {
+			panic("the empty ring center accepted an action")
+		}
+		view.ClickAt(placement.tool.X, placement.tool.Y)
+		view.Move(placement.action.X, placement.action.Y)
+		view.ClickAtWith(ui.Shift, placement.action.X, placement.action.Y)
+		if actions != 0 {
+			panic("a modified click accepted a radial action")
+		}
+		view.ClickAt(placement.action.X, placement.action.Y)
+		control, found := view.AccessByRole(ui.RoleButton, "Inspect file")
+		if !toolSelected || !highlighted || actions != 1 || !found || !control.Checked {
+			panic(fmt.Sprintf("radial actions or selected state failed for %q: %+v", placement.dock, control))
+		}
+	}
+	fmt.Println("Verified clipped file actions in four Native radial placements")
 }
 
 func verifySlider() {

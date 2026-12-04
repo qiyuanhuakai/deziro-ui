@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, ContextMenu, Dialog, Disclosure, Field, Menu, Select, Slider, Tabs, type ContextMenuProps } from "@deziro/ui-react/controls";
-import { Card, SearchField, VirtualList, type VirtualListHandle, type VirtualListPage } from "@deziro/ui-react/patterns";
+import { Card, RadialMenu, SearchField, VirtualList, type RadialDock, type VirtualListHandle, type VirtualListPage } from "@deziro/ui-react/patterns";
 import { ThemeRoot, type ResolvedTheme } from "@deziro/ui-react/theme";
 import ThemedSelect from "@deziro/ui-react/components/ThemedSelect";
 import switchyard from "./switchyard.json";
@@ -253,4 +253,28 @@ function FilePages() {
   </section>;
 }
 
-createRoot(document.getElementById("list-root")!).render(<ThemeRoot theme={paper}><FileShelf /><FilePages /></ThemeRoot>);
+function FileActions() {
+  const [dock, setDock] = useState<RadialDock>("");
+  const [active, setActive] = useState("inspect");
+  const [result, setResult] = useState(0);
+  const edges = [["", "Full circle"], ["left", "Left edge"], ["right", "Right edge"], ["top", "Top edge"]] as const;
+  return <section aria-label="File actions">
+    {edges.map(([edge, label]) => <Button key={label} onClick={() => setDock(edge)}>{label}</Button>)}
+    <output aria-label="File marked">{result}</output>
+    <div style={{ display: "flex", width: 320, height: 320 }}>
+      <RadialMenu dock={dock}
+        inner={{ label: "File tools", slots: 4, items: [
+          { id: "inspect", label: "Inspect file", active: active === "inspect", onSelect: () => setActive("inspect") },
+          { id: "organize", label: "Organize file", active: active === "organize",
+            onSelect: () => setActive("organize"), onPointerMove: () => setActive("organize") },
+        ] }}
+        outer={{ label: "File operations", slots: 4, items: [
+          { id: "mark", label: "Mark file", detail: "Orchard map", onSelect: () => setResult(current => current + 1) },
+        ] }} />
+    </div>
+  </section>;
+}
+
+createRoot(document.getElementById("list-root")!).render(
+  <ThemeRoot theme={paper}><FileShelf /><FilePages /><FileActions /></ThemeRoot>,
+);

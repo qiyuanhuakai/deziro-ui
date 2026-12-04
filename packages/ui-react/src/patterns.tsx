@@ -23,3 +23,5 @@ export function Card({ className, style, ...props }: CardProps) {
   return <article {...props} className={["deziro-card", className].filter(Boolean).join(" ")}
     style={paint ? { ...paint, ...style } : style} />;
 }
+
+export { RadialMenu, type RadialBand, type RadialDock, type RadialItem, type RadialMenuProps } from "./radial-menu.js";

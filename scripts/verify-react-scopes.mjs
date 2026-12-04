@@ -335,4 +335,42 @@ async function verifyVirtualLists(page, button) {
   await settle();
   assert.equal(await requests.textContent(), "3", "an advanced cursor can request again with the same row count");
   console.log("Verified packed virtual list bounded rows and page demand", JSON.stringify(measures));
+
+  const actions = page.getByRole("region", { name: "File actions" });
+  const ring = actions.locator("[data-radial-dock]");
+  const tools = actions.getByRole("group", { name: "File tools" });
+  const operations = actions.getByRole("group", { name: "File operations" });
+  const organize = tools.getByRole("button", { name: "Organize file" });
+  const mark = operations.getByRole("button", { name: "Mark file" });
+  const labelPoint = (target) => target.evaluate(element => {
+    const label = element.querySelector(".deziro-radial-label").getBoundingClientRect();
+    return { x: label.x + label.width / 2, y: label.y + label.height / 2 };
+  });
+  await ring.scrollIntoViewIfNeeded();
+  await organize.waitFor();
+  const hover = await labelPoint(organize);
+  await page.mouse.move(hover.x, hover.y);
+  assert.equal(await organize.getAttribute("aria-pressed"), "true");
+  assert.equal(await operations.getByRole("button").count(), 1, "Empty sectors must stay out of the controls");
+  const output = actions.getByRole("status", { name: "File marked" });
+  for (const [name, edge, counter] of [["Full circle", "", 1], ["Left edge", "left", 2],
+    ["Right edge", "right", 3], ["Top edge", "top", 4]]) {
+    await actions.getByRole("button", { name, exact: true }).click();
+    await ring.scrollIntoViewIfNeeded();
+    assert.equal(await ring.getAttribute("data-radial-dock"), edge);
+    const box = await ring.boundingBox();
+    const x = edge === "left" ? box.x + 3 : edge === "right" ? box.x + box.width - 3 : box.x + box.width / 2;
+    const y = edge === "top" ? box.y + 3 : box.y + box.height / 2;
+    await page.mouse.click(x, y);
+    assert.equal(await output.textContent(), String(counter - 1), "The empty center must pass a click through");
+    const point = await labelPoint(mark);
+    const hit = await mark.evaluate((element, { x, y }) => document.elementFromPoint(x, y) === element, point);
+    assert.equal(hit, true, "The clipped sector must contain its accessible label point");
+    await page.mouse.click(point.x, point.y);
+    assert.equal(await output.textContent(), String(counter));
+  }
+  await mark.focus();
+  await mark.press("Enter");
+  assert.equal(await output.textContent(), "5");
+  console.log("Verified file actions through the packed radial menu in full, left, right and top placements");
 }

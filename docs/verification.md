@@ -1,5 +1,8 @@
 # Verification
 
+The [library inventory](library-inventory.md) records compatibility exports,
+migration ownership, current callers and theme sources.
+
 Run the legacy profile with Go 1.27.3, Node and the pinned pnpm version.
 
 ```sh

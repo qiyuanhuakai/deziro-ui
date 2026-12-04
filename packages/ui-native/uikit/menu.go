@@ -54,8 +54,10 @@ func (k Kit) AttachContextMenu(c *ui.Context, target ui.Element, open *bool, act
 				paint(panel.Width(panelWidth).MaxHeight(max(0, limit-12)).AttachEdgeMargin(6), style)
 			},
 			Item: func(row ui.Element, action menutree.Action, submenu bool) {
-				row.Tooltip(action.Label).Cursor(actionCursor(action.Unavailable()))
-				k.paintContextMenuItem(c, row, action.Label, submenu, row.Highlighted(), action.Unavailable(), len(action.Children) != 0)
+				// A focused tooltip becomes the top overlay and receives Escape
+				// ahead of the menu. Wrap long labels inside the scrollable panel.
+				row.Cursor(actionCursor(action.Unavailable()))
+				k.paintContextMenuItem(c, row, action.Label, submenu, row.Highlighted(), action.Unavailable(), len(action.Children) != 0, true)
 			},
 		})
 	})
@@ -245,20 +247,25 @@ func (k Kit) menuItem(c *ui.Context, menu *ContextMenu, action MenuAction, subme
 	if len(action.Children) > 0 {
 		item.Expanded(expanded)
 	}
-	k.paintContextMenuItem(c, item, action.Label, submenu, selected, action.Disabled, len(action.Children) != 0)
+	k.paintContextMenuItem(c, item, action.Label, submenu, selected, action.Disabled, len(action.Children) != 0, false)
 	if len(action.Children) == 0 && item.Clicked() {
 		menu.activate(action)
 	}
 	return item
 }
 
-func (k Kit) paintContextMenuItem(c *ui.Context, item ui.Element, label string, submenu, selected, disabled, branch bool) {
+func (k Kit) paintContextMenuItem(c *ui.Context, item ui.Element, label string, submenu, selected, disabled, branch, wrap bool) {
 	widget := "contextMenuItem"
 	if submenu {
 		widget = "contextSubmenuItem"
 	}
 	style := k.style(widget)
-	item.FillWidth().Height(style.Height)
+	item.FillWidth()
+	if wrap {
+		item.MinHeight(style.Height)
+	} else {
+		item.Height(style.Height)
+	}
 	if selected || item.FocusVisible() {
 		style = k.style(widget + "Active")
 	}
@@ -267,7 +274,10 @@ func (k Kit) paintContextMenuItem(c *ui.Context, item ui.Element, label string, 
 	}
 	paint(item.AlignItems(ui.Center).Gap(4), k.animatePaint(item, style))
 	item.Children(func() {
-		text(c, label, style).Grow(1).MinWidth(0).SingleLine().PassThrough()
+		content := text(c, label, style).Grow(1).MinWidth(0).PassThrough()
+		if !wrap {
+			content.SingleLine()
+		}
 		if branch {
 			ui.Icon(c, chevronRight).Size(14, 14).Shrink(0).TextColor(styleColor(style.Text)).PassThrough()
 		}

@@ -32,3 +32,4 @@ jobs:
       - if: runner.os == 'Windows'
         run: pnpm exec playwright install chromium
       - run: pnpm run verify:legacy
+      - run: pnpm run verify:consumers

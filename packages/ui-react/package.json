@@ -56,7 +56,18 @@
       "types": "./dist/scroll-coalesce.d.ts",
       "import": "./dist/scroll-coalesce.js",
       "default": "./dist/scroll-coalesce.js"
-    }
+    },
+    "./controls": {
+      "types": "./dist/controls.d.ts",
+      "import": "./dist/controls.js",
+      "default": "./dist/controls.js"
+    },
+    "./patterns": {
+      "types": "./dist/patterns.d.ts",
+      "import": "./dist/patterns.js",
+      "default": "./dist/patterns.js"
+    },
+    "./styles/core.css": "./dist/styles/core.css"
   },
   "peerDependencies": {
     "react": "^19.0.0",

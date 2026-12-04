@@ -1,0 +1,72 @@
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium } from "playwright";
+import { createServer } from "vite";
+
+const root = fileURLToPath(new URL("..", import.meta.url));
+const pnpm = process.env.npm_execpath;
+if (!pnpm) throw Error("Run through pnpm run verify:consumers");
+function packageCommand(cwd, ...args) {
+  const node = /\.[cm]?js$/i.test(pnpm);
+  execFileSync(node ? process.execPath : pnpm, node ? [pnpm, ...args] : args, { cwd, stdio: "inherit" });
+}
+const { packageManager, devDependencies: tools } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+const output = mkdtempSync(join(tmpdir(), "deziro-react-consumer-"));
+const consumer = join(output, "app");
+mkdirSync(consumer);
+cpSync(new URL("fixtures/react-controls/", import.meta.url), consumer, { recursive: true });
+packageCommand(root, "-C", "packages/ui-react", "pack", "--pack-destination", output);
+const archives = readdirSync(output).filter(path => path.endsWith(".tgz"));
+assert.equal(archives.length, 1);
+writeFileSync(join(consumer, "package.json"), JSON.stringify({
+  name: "deziro-project-consumer", private: true, type: "module", packageManager,
+  dependencies: {
+    "@deziro/ui-react": "file:../" + archives[0], "react": tools.react, "react-dom": tools["react-dom"],
+  },
+  devDependencies: { "@types/react": tools["@types/react"], "@types/react-dom": tools["@types/react-dom"] },
+}, null, 2));
+packageCommand(consumer, "install", "--ignore-scripts");
+execFileSync(process.execPath, [join(root, "node_modules/typescript/bin/tsc"), "--noEmit", "--jsx", "react-jsx",
+  "--target", "es2022", "--module", "esnext", "--moduleResolution", "bundler", "--strict", "--skipLibCheck", "main.tsx",
+], { cwd: consumer, stdio: "inherit" });
+
+const server = await createServer({ root: consumer, configFile: false, esbuild: { jsx: "automatic" }, server: { host: "127.0.0.1", port: 0, hmr: false, watch: null } });
+let browser;
+try {
+  await server.listen();
+  browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHROMIUM_CHANNEL });
+  const page = await browser.newPage();
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  const loaded = await page.goto(server.resolvedUrls.local[0]);
+  assert.ok(loaded?.ok(), "The independent App did not load");
+  const field = page.getByRole("textbox", { name: "Project name" });
+  try {
+    await field.waitFor({ timeout: 10000 });
+  } catch (error) {
+    if (errors.length) console.error(errors.join("\n"));
+    throw error;
+  }
+  const description = await field.getAttribute("aria-describedby");
+  assert.ok(description);
+  assert.equal(await page.locator("[id=" + JSON.stringify(description) + "]").textContent(), "Shown in the project list.");
+  await field.fill("Orchard map");
+  await page.getByRole("button", { name: "Reset name" }).click();
+  assert.equal(await field.inputValue(), "Orchard");
+  const saved = page.getByRole("status", { name: "Saved project" });
+  assert.equal(await saved.textContent(), "");
+  await field.fill("Orchard map");
+  await page.getByRole("button", { name: "Save project" }).click();
+  assert.equal(await saved.textContent(), "Orchard map");
+  assert.ok(await page.getByRole("button", { name: "Uploading project" }).isDisabled());
+  assert.equal(await page.getByRole("textbox", { name: "Legacy field" }).inputValue(), "Compatibility sample");
+  assert.equal(await page.locator("body").evaluate(body => getComputedStyle(body).margin), "8px");
+  console.log("Verified the packed React controls, stylesheet and legacy field in an independent project");
+} finally {
+  await browser?.close();
+  await server.close();
+}

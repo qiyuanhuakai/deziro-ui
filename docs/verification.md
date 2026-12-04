@@ -47,5 +47,16 @@ idle resources and packaged dependency size are pending. The gallery timings
 measure verification commands. Native window latency and resource use require
 a live desktop session.
 
-G1 independent consumers and G2 scoped themes are pending acceptance in the
+## Independent consumers
+
+Run `pnpm run verify:consumers` after the React build. It compiles and runs
+separate Go modules for the MIT controls and the legacy Kit with presets. The
+MIT dependency graph excludes both the legacy UI and the GPL preset module.
+The React fixture installs a locally packed archive, checks the exported
+TypeScript declarations and edits a project form in a browser. It also checks
+the existing input export and confirms the core stylesheet leaves the host's
+body margins alone.
+
+Both Go fixtures and the packed React consumer passed on Windows. Scoped themes,
+floating components and expanded primitive coverage remain under the
 [architecture specification](specs/general-purpose-multitheme-library.md).

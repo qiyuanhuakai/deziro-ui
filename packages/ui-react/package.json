@@ -27,6 +27,7 @@
     },
     "./styles/base.css": "./dist/base.css",
     "./styles/*": "./dist/styles/*",
+    "./recipes/*.json": "./dist/recipes/*.json",
     "./fuzzy": {
       "types": "./dist/fuzzy.d.ts",
       "import": "./dist/fuzzy.js",

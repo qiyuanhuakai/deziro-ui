@@ -69,6 +69,12 @@ omit the optional `blurStrength` use full-strength blur. The derived descriptor
 retains GPL-3.0-or-later. Legacy gradient, shadow and window layout rules
 remain part of the existing CSS while their scoped equivalents are developed.
 
+Run `node scripts/compile-builtin-themes.mjs` after editing an author
+descriptor. It refreshes the checked-in outputs in the React and Native
+preset packages. CI verifies that both outputs match the author sources.
+Independent consumers load the React JSON export or the Go preset's embedded
+bytes, alongside fixtures that supply their own recipes to the MIT controls.
+
 Full theme migration includes typography, detailed layout, material behavior
 and the rest of the supported controls. DezirClip loads its existing CSS and
 preset catalog through the legacy product paths today. See the

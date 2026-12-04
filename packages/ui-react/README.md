@@ -12,4 +12,20 @@ Import the shared styles and then load a theme before displaying the interface.
 
 Apply the corresponding theme and color-mode classes to the HTML and body elements. The available themes are Retro, Mica, Acrylic, Liquid Glass, macOS, and Sci-Fi.
 
+For scoped controls, the package includes authored light and dark recipes for
+FlatWhite and Liquid Glass.
+
+```tsx
+import "@deziro/ui-react/styles/core.css";
+import { Button } from "@deziro/ui-react/controls";
+import { ThemeRoot } from "@deziro/ui-react/theme";
+import liquidGlass from "@deziro/ui-react/recipes/liquid-glass.json";
+
+<ThemeRoot theme={{ ...liquidGlass.modes.dark, mode: "dark" }}>
+  <Button tone="primary">Save</Button>
+</ThemeRoot>;
+```
+
+FlatWhite uses the existing ID `macos` and the export `recipes/macos.json`.
+
 The gallery under showcase uses synthetic data. Run the development server and open the gallery path with theme, mode, fixture and state query parameters to see one component state.

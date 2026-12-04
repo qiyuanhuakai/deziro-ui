@@ -6,8 +6,8 @@ import { ThemeRoot, type ResolvedTheme } from "@deziro/ui-react/theme";
 import switchyard from "./switchyard.json";
 import plain from "./plain.json";
 import migrated from "./legacy-rail-sample.json";
-import flatWhite from "./macos.json";
-import liquidGlass from "./liquid-glass.json";
+import flatWhite from "@deziro/ui-react/recipes/macos.json";
+import liquidGlass from "@deziro/ui-react/recipes/liquid-glass.json";
 import "@deziro/ui-react/styles/core.css";
 import "@deziro/ui-react/styles/desktop-shell.css";
 

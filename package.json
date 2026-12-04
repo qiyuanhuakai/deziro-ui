@@ -7,7 +7,7 @@
     "build:react": "pnpm -C packages/ui-react build",
     "check:types": "tsc --noEmit",
     "verify:legacy": "node scripts/verify-legacy.mjs",
-    "verify:consumers": "node --test scripts/compile-theme.test.mjs scripts/review-legacy-theme.test.mjs && node scripts/verify-native-consumers.mjs && node scripts/verify-react-consumer.mjs",
+    "verify:consumers": "node scripts/compile-builtin-themes.mjs --check && node --test scripts/compile-theme.test.mjs scripts/review-legacy-theme.test.mjs && node scripts/verify-native-consumers.mjs && node scripts/verify-react-consumer.mjs",
     "surface:tokens": "node scripts/generate-surface-tokens.mjs",
     "dev": "vite --host 127.0.0.1 --open /packages/ui-react/showcase/"
   },

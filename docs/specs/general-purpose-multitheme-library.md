@@ -2,7 +2,7 @@
 
 **编号：DUI-ARCH-001 · 版本：1.0 · 日期：2026-12-02（北京时间）**
 
-**状态：规范与静态可行性审查完成，实施待启动。** 文中的新目录、API、命令和 CI 均为目标设计，不表示当前已存在。实施应按 G0–G7 的退出条件报告，不以文档完成代替运行验收。
+**状态：兼容阶段的实施和验收进行中。** 本规范定义 G0–G7 的目标和退出条件。当前源码、运行证据与待验范围见 [验收进度](../verification.md#implementation-status)。
 
 **固定源码基线：** [deziro-ui 0660fbb111073f65126bd4a498bfaa189dcb6184](https://github.com/qiyuanhuakai/deziro-ui/tree/0660fbb111073f65126bd4a498bfaa189dcb6184)，对应 v0.4.1、packages/ui-native/v0.4.1、packages/ui-presets/v0.4.1 的同一个 peeled commit。
 

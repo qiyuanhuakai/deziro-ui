@@ -133,11 +133,33 @@ checks compact dimensions and the visible focus indicator in forced-colors
 mode. The Native fixture checks the flat card edge and opaque modal.
 
 The trial covers five component families across flat, framed and translucent
-examples. Expanded author features, live accessibility and the six bundled
-theme migrations remain under the architecture specification.
+examples. Both packages carry six built-in recipes in light and dark.
+The browser checks the Retro shadow states and distinct Mica and Acrylic
+filters. Native pixel tests verify Retro's shadow offsets and both dark
+blurred backdrops, including the opaque fallback.
+See the [theme recipes and remaining migration work](legacy-theme-migration.md).
 
 The [legacy CSS review](legacy-theme-migration.md) has an independent
 React and Go consumer fixture. It verifies depth of inheritance, separate
 light/dark colors, an alpha color, inherited layout metrics and the Card
 fill. The command tests diagnose unsupported selectors and CSS values and
 preserve the original export, authored base and prior review.
+
+## Implementation status
+
+The scoped source used here is `1eeb655`. Windows and Ubuntu passed both
+verification profiles, including the independent React consumer of the packed
+archive and the MIT-only Go controls fixture. The published package consumers
+still point at v0.4.1. [Scoped PR](https://github.com/qiyuanhuakai/deziro-ui/pull/1) ·
+[Verification run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47309433790)
+
+| Stage | Evidence and remaining scope |
+| --- | --- |
+| G0 | The inventory maps legacy owners. The legacy profile builds both renderers and checks 12 FlatWhite gallery scenarios. |
+| G1 | React exposes controls, patterns, scoped styles and an optional shell. The Native MIT controls fixture compiles without product or preset dependencies. The compatibility profile exercises the old exports. |
+| G2 | Independent browser and Native fixtures exercise sibling and nested themes, popup scope and cleanup. System accessibility, live IME and scroll restoration across geometry changes still need validation. |
+| G3 | The scoped Button, Field, Dialog, Card and choice controls are exercised. Multi-level menus, tabs, disclosure, virtual lists and the remaining control contracts still need implementation or validation. |
+| G4 | Six packaged light/dark recipes and separate author examples work in both renderers. The legacy CSS review preserves the source and reports unsupported rules. Full typography, component and shell migration remains open. |
+| G5 | DezirClip now owns Native clipboard attachment parsing. Product pages still consume v0.4.1, and a full product window using the scoped package has yet to pass parity checks. [Product CI](https://github.com/qiyuanhuakai/dezirclip/actions/runs/47310597869) |
+| G6 | Both OS jobs build and verify package consumers. Publishing the new packages and validating downloads from the release remain open. |
+| G7 | Compatibility retirement, verification across the supported live platforms and release acceptance remain open. |

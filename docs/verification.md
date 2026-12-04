@@ -147,18 +147,18 @@ preserve the original export, authored base and prior review.
 
 ## Implementation status
 
-The scoped source used here is `acef3c3`. Windows and Ubuntu passed both
+The scoped source used here is `51fd991`. Windows and Ubuntu passed both
 verification profiles, including the independent React consumer of the packed
 archive and the MIT-only Go controls fixture. The published package consumers
 still point at v0.4.1. [Scoped PR](https://github.com/qiyuanhuakai/deziro-ui/pull/1) ·
-[Verification run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47380717427)
+[Verification run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47405376813)
 
 | Stage | Evidence and remaining scope |
 | --- | --- |
 | G0 | The inventory maps legacy owners. The legacy profile builds both renderers and checks 12 FlatWhite gallery scenarios. |
 | G1 | React exposes controls, patterns, scoped styles and an optional shell. The Native MIT controls fixture compiles without product or preset dependencies. The compatibility profile exercises the old exports. |
 | G2 | Independent browser and Native fixtures exercise sibling and nested themes, popup scope and cleanup. System accessibility, live IME and scroll restoration across geometry changes still need validation. |
-| G3 | The scoped Button, Field, Dialog, Card, Select, nested menus, tabs, disclosure and virtual lists are exercised. The remaining controls and live accessibility still need validation. |
+| G3 | The scoped Button, Field, Slider, Dialog, Card, Select, nested menus, tabs, disclosure and virtual lists are exercised. The remaining controls and live accessibility still need validation. |
 | G4 | Six packaged light/dark recipes and separate author examples work in both renderers. The legacy CSS review preserves the source and reports unsupported rules. Full typography, component and shell migration remains open. |
 | G5 | DezirClip owns Native clipboard attachment parsing. Real X11 product builds compare the candidate library with v0.4.1 for clear-history confirmation and two backup dialogs. A full scoped product window still needs parity checks. [Product verification record](https://github.com/qiyuanhuakai/dezirclip/blob/bd907a8b7608eefc6e162b6a7dbadfa21bf2d421/docs/architecture-remaining-work.md#g5-产品弹窗对照) |
 | G6 | Both OS jobs build and verify package consumers. Publishing the new packages and validating downloads from the release remain open. |
@@ -178,6 +178,20 @@ was selected and submitted with an empty password. The product browser smoke
 also exercises the read-only export path and masked password validation.
 Windows UIA and native IME acceptance are pending.
 [Product verification](https://github.com/qiyuanhuakai/dezirclip/blob/29cc9883/docs/architecture-remaining-work.md#g3-表单字段)
+
+## Slider semantics
+
+React exposes `Slider` from `@deziro/ui-react/controls`. It accepts a
+controlled value and native range props. Give it a label and provide
+`aria-valuetext` when a unit or description is needed. Native exposes
+`controls.Kit.Slider` and accepts a bound value with a label, minimum,
+maximum, optional step and disabled state. Its `Value` method supplies
+formatted text to the platform accessibility tree.
+
+Independent consumers check RTL arrow stepping, both range endpoints,
+formatted values and disabled state. The Native settings fixture checks
+the painted fill at each end in both directions. The compatibility
+settings controls use the same input behavior and their existing theme styles.
 
 ## Shared modal lifecycle
 

@@ -1,4 +1,13 @@
 import type { ComponentPropsWithRef } from "react";
+import { createPortal } from "react-dom";
+import { ContextMenuLayer, type ContextMenuProps } from "../choices.js";
+
+/** Use the shared menu interaction in a window still using global theme styles. */
+export function LegacyContextMenu(props: ContextMenuProps) {
+  return createPortal(<ContextMenuLayer {...props} legacy />, props.anchor.ownerDocument.body);
+}
+
+export type { ContextMenuProps, MenuOption } from "../choices.js";
 
 export interface ContextMenuSurfaceProps extends ComponentPropsWithRef<"div"> {
   submenu?: boolean;

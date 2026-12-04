@@ -92,6 +92,13 @@
     "framer-motion": "^12.25.0",
     "react-virtuoso": "^4.18.1"
   },
+  "devDependencies": {
+    "@types/react": "19.2.15",
+    "@types/react-dom": "19.2.3",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "typescript": "~5.8.3"
+  },
   "description": "React WebView components and themes extracted from DezirClip",
   "repository": {
     "type": "git",
@@ -99,6 +106,7 @@
     "directory": "packages/ui-react"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && node scripts/copy-styles.mjs"
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-styles.mjs",
+    "prepare": "pnpm run build"
   }
 }

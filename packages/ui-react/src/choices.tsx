@@ -14,6 +14,8 @@ export interface Choice {
 export interface MenuOption extends Choice {
   /** A branch opens another menu. An empty branch is disabled. */
   children?: readonly MenuOption[];
+  /** Keep the menu visible after invoking this leaf action. */
+  keepOpen?: boolean;
 }
 
 export interface MenuProps {
@@ -34,17 +36,17 @@ function enabledChoices(panel: HTMLElement) {
   return Array.from(panel.querySelectorAll<HTMLButtonElement>(":scope > button:not(:disabled)"));
 }
 
-function positionPopup(panel: HTMLElement, anchor: HTMLElement, submenu: boolean, branches: boolean, point?: Point) {
+function positionPopup(panel: HTMLElement, anchor: HTMLElement, submenu: boolean, branches: boolean, point?: Point, legacy = false) {
   const view = panel.ownerDocument.defaultView;
   if (!view) return;
   const edge = 8;
   const gap = 4;
   const bounds = anchor.getBoundingClientRect();
   const width = Math.max(0, view.innerWidth - 2 * edge);
-  const height = Math.max(0, view.innerHeight - 2 * edge);
+  const height = Math.max(0, Math.min(view.innerHeight - 2 * edge, legacy ? (submenu ? 320 : 480) : Infinity));
   const rtl = view.getComputedStyle(anchor).direction === "rtl";
   const limit = branches || submenu ? Math.max(0, (width - gap) / 2) : width;
-  panel.style.minInlineSize = point ? "0" : `${Math.min(bounds.width, limit)}px`;
+  panel.style.minInlineSize = legacy || point ? "0" : `${Math.min(bounds.width, limit)}px`;
   panel.style.maxInlineSize = `${limit}px`;
 
   if (submenu) {
@@ -57,7 +59,7 @@ function positionPopup(panel: HTMLElement, anchor: HTMLElement, submenu: boolean
     const flips = panel.offsetWidth > preferred && opposite > preferred;
     const opensLeft = rtl !== flips;
     panel.style.maxInlineSize = `${Math.max(0, Math.min(limit, opensLeft ? before : after))}px`;
-    panel.style.minInlineSize = `${Math.max(0, Math.min(bounds.width, limit, opensLeft ? before : after))}px`;
+    panel.style.minInlineSize = legacy ? "0" : `${Math.max(0, Math.min(bounds.width, limit, opensLeft ? before : after))}px`;
     panel.style.left = `${Math.max(edge, opensLeft ? parent.left - gap - panel.offsetWidth : parent.right + gap)}px`;
     panel.style.top = `${Math.max(edge, Math.min(bounds.top, view.innerHeight - edge - panel.offsetHeight))}px`;
     return;
@@ -94,20 +96,24 @@ interface PopupProps {
   closeAll: (restoreFocus: boolean) => void;
   closeLevel?: () => void;
   onPick: (id: string) => void;
+  legacy?: boolean;
 }
 
 function ChoicePopup({
-  id, labelledBy, label, anchor, point, role, options, selected, initial, closeAll, closeLevel, onPick,
+  id, labelledBy, label, anchor, point, role, options, selected, initial, closeAll, closeLevel, onPick, legacy = false,
 }: PopupProps) {
   const panelPaint = useRecipeStyle("menu");
   const itemPaint = useRecipeStyle("menuItem");
   const ref = useRef<HTMLDivElement>(null);
   const initialSelected = useRef(selected);
   const dismiss = useRef(closeAll);
+  const [focused, setFocused] = useState<string | null>(null);
   const [branch, setBranch] = useState<{ id: string; anchor: HTMLButtonElement; initial: Placement } | null>(null);
   const submenu = closeLevel !== undefined;
   const hasBranches = role === "menu" && options.some(option => option.children?.length);
   const children = options.find(option => option.id === branch?.id && !unavailable(option, role))?.children;
+  const legacyPanel = submenu ? "item-context-menu__submenu item-context-menu__submenu--open" : "item-context-menu";
+  const legacyItem = submenu ? "item-context-menu__submenu-item" : "item-context-menu__item";
 
   useLayoutEffect(() => { dismiss.current = closeAll; }, [closeAll]);
 
@@ -115,7 +121,7 @@ function ChoicePopup({
     const panel = ref.current;
     if (!panel) return;
     const doc = panel.ownerDocument;
-    panel.showPopover();
+    panel.showPopover?.();
     const outside = (event: PointerEvent) => {
       const path = event.composedPath();
       if (!path.includes(panel) && (!labelledBy || !path.includes(anchor))) dismiss.current(false);
@@ -123,7 +129,7 @@ function ChoicePopup({
     if (!submenu) doc.addEventListener("pointerdown", outside, true);
     return () => {
       if (!submenu) doc.removeEventListener("pointerdown", outside, true);
-      panel.hidePopover();
+      panel.hidePopover?.();
     };
   }, [anchor, labelledBy, submenu]);
 
@@ -131,19 +137,19 @@ function ChoicePopup({
     const panel = ref.current;
     const view = panel?.ownerDocument.defaultView;
     if (!panel || !view) return;
-    const place = () => positionPopup(panel, anchor, submenu, hasBranches, point);
+    const place = () => positionPopup(panel, anchor, submenu, hasBranches, point, legacy);
     place();
-    const observer = new ResizeObserver(place);
-    observer.observe(panel);
-    observer.observe(anchor);
+    const observer = typeof ResizeObserver === "function" ? new ResizeObserver(place) : null;
+    observer?.observe(panel);
+    observer?.observe(anchor);
     view.addEventListener("resize", place);
     view.addEventListener("scroll", place, { capture: true, passive: true });
     return () => {
-      observer.disconnect();
+      observer?.disconnect();
       view.removeEventListener("resize", place);
       view.removeEventListener("scroll", place, true);
     };
-  }, [anchor, submenu, hasBranches, point]);
+  }, [anchor, submenu, hasBranches, point, legacy]);
 
   useLayoutEffect(() => {
     const panel = ref.current;
@@ -218,18 +224,28 @@ function ChoicePopup({
 
   return (
     <div id={id} ref={ref} popover="manual" role={role} tabIndex={-1} aria-labelledby={labelledBy} aria-label={label}
-      className="deziro-choice-popup" style={panelPaint} onKeyDown={onKeyDown}>
+      className={legacy ? `${legacyPanel} deziro-legacy-menu` : "deziro-choice-popup"}
+      style={legacy ? undefined : panelPaint} onKeyDown={onKeyDown}
+      onClick={legacy ? event => event.stopPropagation() : undefined}
+      onWheel={legacy ? event => event.stopPropagation() : undefined}>
       {options.map((option, index) => {
         const { id: value, label } = option;
         const hasMenu = role === "menu" && !!option.children;
         const expanded = hasMenu && branch?.id === value && !!children?.length;
+        const itemClass = legacy ? [
+          legacyItem, "deziro-legacy-menu-item",
+          (focused === value || expanded) && `${legacyItem}--active`,
+          hasMenu && "item-context-menu__item--has-submenu",
+        ].filter(Boolean).join(" ") : "deziro-choice-item";
         return (
           <button key={value} id={id + "-item-" + index} data-choice={value} type="button"
             role={role === "menu" ? "menuitem" : "option"} disabled={unavailable(option, role)}
             aria-selected={role === "listbox" ? selected === value : undefined}
             aria-haspopup={hasMenu ? "menu" : undefined} aria-expanded={hasMenu ? expanded : undefined}
             aria-controls={expanded ? id + "-submenu" : undefined}
-            tabIndex={-1} className="deziro-choice-item" style={itemPaint}
+            tabIndex={-1} className={itemClass} style={legacy ? undefined : itemPaint}
+            onFocus={legacy ? () => setFocused(value) : undefined}
+            onBlur={legacy ? () => setFocused(null) : undefined}
             onPointerMove={role === "menu" ? event => {
               if (event.pointerType === "touch") return;
               event.currentTarget.focus({ preventScroll: true });
@@ -237,17 +253,19 @@ function ChoicePopup({
             } : undefined}
             onClick={event => {
               if (!expand(event.currentTarget, "selected")) {
-                closeAll(true);
+                if (role !== "menu" || !option.keepOpen) closeAll(true);
                 onPick(value);
               }
             }}>
-            {label}{hasMenu && <span className="deziro-submenu-arrow" aria-hidden="true">›</span>}
+            {legacy ? <span className="item-context-menu__item-label">{label}</span> : label}
+            {hasMenu && <span className={legacy ? "item-context-menu__item-arrow" : "deziro-submenu-arrow"}
+              aria-hidden="true">{legacy ? "▶" : "›"}</span>}
           </button>
         );
       })}
       {branch && children?.length ? (
         <ChoicePopup key={branch.id} id={id + "-submenu"} labelledBy={branch.anchor.id} anchor={branch.anchor}
-          role="menu" options={children} initial={branch.initial} closeAll={closeAll} onPick={onPick}
+          role="menu" options={children} initial={branch.initial} closeAll={closeAll} onPick={onPick} legacy={legacy}
           closeLevel={() => { branch.anchor.focus({ preventScroll: true }); setBranch(null); }} />
       ) : null}
     </div>
@@ -302,17 +320,21 @@ export interface ContextMenuProps extends Omit<MenuProps, "disabled"> {
 }
 
 /** Mount within the invoking theme when the host opens its context menu. */
-export function ContextMenu({ label, options, anchor, point, onDismiss, onPick }: ContextMenuProps) {
-  const id = useId();
+export function ContextMenu(props: ContextMenuProps) {
   return (
     <OverlayPortal>
-      <ChoicePopup id={id} label={label} role="menu" anchor={anchor} point={point} options={options}
-        initial="selected" onPick={onPick} closeAll={restoreFocus => {
-          if (restoreFocus) anchor.focus({ preventScroll: true });
-          onDismiss();
-        }} />
+      <ContextMenuLayer {...props} />
     </OverlayPortal>
   );
+}
+
+export function ContextMenuLayer({ label, options, anchor, point, onDismiss, onPick, legacy }: ContextMenuProps & { legacy?: boolean }) {
+  const id = useId();
+  return <ChoicePopup id={id} label={label} role="menu" anchor={anchor} point={point} options={options}
+    initial="selected" onPick={onPick} legacy={legacy} closeAll={restoreFocus => {
+      if (restoreFocus) anchor.focus({ preventScroll: true });
+      onDismiss();
+    }} />;
 }
 
 export interface SelectProps extends Omit<MenuProps, "onPick" | "options"> {

@@ -48,6 +48,16 @@ function positionPopup(panel: HTMLElement, anchor: HTMLElement, submenu: boolean
   const limit = branches || submenu ? Math.max(0, (width - gap) / 2) : width;
   panel.style.minInlineSize = legacy || point ? "0" : `${Math.min(bounds.width, limit)}px`;
   panel.style.maxInlineSize = `${limit}px`;
+  const placeRootInline = (desired: number) => {
+    const last = view.innerWidth - edge - panel.offsetWidth;
+    const left = Math.max(edge, Math.min(desired, last));
+    if (!branches) return left;
+    const reserve = panel.offsetWidth + gap;
+    const lastWithRoomAfter = last - reserve;
+    const firstWithRoomBefore = edge + reserve;
+    if (left <= lastWithRoomAfter || left >= firstWithRoomBefore) return left;
+    return left - lastWithRoomAfter <= firstWithRoomBefore - left ? lastWithRoomAfter : firstWithRoomBefore;
+  };
 
   if (submenu) {
     panel.style.maxBlockSize = `${height}px`;
@@ -67,7 +77,7 @@ function positionPopup(panel: HTMLElement, anchor: HTMLElement, submenu: boolean
 
   if (point) {
     panel.style.maxBlockSize = `${height}px`;
-    panel.style.left = `${Math.max(edge, Math.min(point.x, view.innerWidth - edge - panel.offsetWidth))}px`;
+    panel.style.left = `${placeRootInline(point.x)}px`;
     panel.style.top = `${Math.max(edge, Math.min(point.y, view.innerHeight - edge - panel.offsetHeight))}px`;
     return;
   }
@@ -78,7 +88,7 @@ function positionPopup(panel: HTMLElement, anchor: HTMLElement, submenu: boolean
   panel.style.maxBlockSize = `${Math.max(0, Math.min(height, opensUp ? above : below))}px`;
 
   const inlineStart = rtl ? bounds.right - panel.offsetWidth : bounds.left;
-  panel.style.left = `${Math.max(edge, Math.min(inlineStart, view.innerWidth - edge - panel.offsetWidth))}px`;
+  panel.style.left = `${placeRootInline(inlineStart)}px`;
   const top = opensUp ? bounds.top - gap - panel.offsetHeight : bounds.bottom + gap;
   panel.style.top = `${Math.max(edge, Math.min(top, view.innerHeight - edge - panel.offsetHeight))}px`;
 }
@@ -226,6 +236,7 @@ function ChoicePopup({
     <div id={id} ref={ref} popover="manual" role={role} tabIndex={-1} aria-labelledby={labelledBy} aria-label={label}
       className={legacy ? `${legacyPanel} deziro-legacy-menu` : "deziro-choice-popup"}
       style={legacy ? undefined : panelPaint} onKeyDown={onKeyDown}
+      onContextMenu={legacy ? event => { event.preventDefault(); event.stopPropagation(); } : undefined}
       onClick={legacy ? event => event.stopPropagation() : undefined}
       onWheel={legacy ? event => event.stopPropagation() : undefined}>
       {options.map((option, index) => {

@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, ContextMenu, Dialog, Disclosure, Field, Menu, Select, Tabs, type ContextMenuProps } from "@deziro/ui-react/controls";
-import { Card } from "@deziro/ui-react/patterns";
+import { Card, VirtualList, type VirtualListHandle, type VirtualListPage } from "@deziro/ui-react/patterns";
 import { ThemeRoot, type ResolvedTheme } from "@deziro/ui-react/theme";
 import switchyard from "./switchyard.json";
 import plain from "./plain.json";
@@ -189,3 +189,49 @@ function SectionTools() {
 }
 
 createRoot(document.getElementById("sections-root")!).render(<SectionTools />);
+
+function FileShelf() {
+  const [total, setTotal] = useState(2_000);
+  const [selected, select] = useState(-1);
+  const viewport = useRef<VirtualListHandle>(null);
+  const calls = useRef<number>(0);
+  const source = useMemo(() => {
+    const start = performance.now();
+    const rows = Array.from({ length: total }, (_, index) => ({ id: index, name: `File ${index}` }));
+    return { rows, indexMs: performance.now() - start };
+  }, [total]);
+  return <section aria-label="File shelf example" data-index-ms={source.indexMs}>
+    <Button onClick={() => { setTotal(100_000); calls.current = 0; }}>Use large shelf</Button>
+    <Button onClick={() => viewport.current?.scrollToIndex({ index: Math.floor(total / 2), align: "start" })}>Read middle files</Button>
+    <Button onClick={() => select(total - 1)}>Select last file without scrolling</Button>
+    <Button onClick={() => { calls.current = 0; }}>Reset row counter</Button>
+    <Button onClick={event => { event.currentTarget.dataset.rowCalls = String(calls.current); }}>Read row counter</Button>
+    <output aria-label="Selected file">{selected}</output>
+    <div style={{ height: 240 }}>
+      <VirtualList ref={viewport} label="Files" items={source.rows} itemKey={row => row.id} overscan={120}
+        renderItem={row => {
+          calls.current++;
+          return <div data-file={row.id} style={{ height: 28 }}>{row.name}</div>;
+        }} />
+    </div>
+  </section>;
+}
+
+const pageRows = Array.from({ length: 20 }, (_, index) => ({ id: index, name: `Result ${index}` }));
+function FilePages() {
+  const [cursor, setCursor] = useState(0);
+  const [phase, setPhase] = useState<VirtualListPage["phase"]>("ready");
+  const [requests, setRequests] = useState(0);
+  return <section aria-label="Paged file search">
+    <Button onClick={() => setPhase("failed")}>Reject page</Button>
+    <Button onClick={() => { setCursor(value => value + 1); setPhase("ready"); }}>Advance file cursor</Button>
+    <output aria-label="Page requests">{requests}</output>
+    <div style={{ height: 190 }}>
+      <VirtualList label="File search results" items={pageRows} itemKey={row => row.id}
+        renderItem={row => <div style={{ height: 30 }}>{row.name}</div>}
+        page={{ key: cursor, phase, onRequest: () => { setRequests(current => current + 1); setPhase("loading"); } }} />
+    </div>
+  </section>;
+}
+
+createRoot(document.getElementById("list-root")!).render(<ThemeRoot theme={paper}><FileShelf /><FilePages /></ThemeRoot>);

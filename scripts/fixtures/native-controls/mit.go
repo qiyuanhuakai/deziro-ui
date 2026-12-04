@@ -1,6 +1,10 @@
 package main
 
 import (
+	"fmt"
+	"strconv"
+	"time"
+
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
@@ -32,7 +36,93 @@ func main() {
 	verifyScopes()
 	verifyModalBusy()
 	verifySections()
+	verifyVirtualList()
 	verifyRecipe()
+}
+
+func verifyVirtualList() {
+	kit := controls.NewKit(theme.Select("light"), false)
+	state := &patterns.VirtualListState{}
+	selected, builds, keys, requests := -1, 0, 0, 0
+	state.List.Selected = &selected
+	var ids []int
+	height := float32(28)
+	page := patterns.VirtualListPage{OnRequest: func() { requests++ }}
+	var view *ui.Tester
+	for _, count := range []int{2_000, 100_000} {
+		start := time.Now()
+		ids = make([]int, count)
+		for i := range ids {
+			ids[i] = i + 1
+		}
+		indexTime := time.Since(start)
+		if view == nil {
+			view = ui.NewTester(func(c *ui.Context) {
+				page.DrawStatus = func(phase patterns.PagePhase, retry func()) {
+					if phase == patterns.PageFailed && kit.Button(c, controls.ButtonOptions{Label: "Retry files"}).Clicked() {
+						retry()
+					}
+				}
+				ui.Column(c).Fill().Children(func() {
+					patterns.VirtualList(c, state, patterns.VirtualListOptions{
+						Count: len(ids), Label: "File shelf", Page: page,
+						ItemKey: func(index int) any { keys++; return ids[index] },
+						Row: func(row ui.ListRow) {
+							builds++
+							ui.Text(row.Context, "File "+strconv.Itoa(ids[row.Index])).Height(height)
+						},
+					})
+				})
+			}, 380, 240)
+		}
+		state.List.ScrollTo(count/2, ui.Start)
+		view.Frame()
+		first, _ := state.List.Visible()
+		selected = count - 1
+		view.Frame()
+		afterSelection, _ := state.List.Visible()
+		if first != afterSelection || first != count/2 {
+			panic(fmt.Sprintf("changing logical selection scrolled the list from %d to %d", first, afterSelection))
+		}
+		height = 32
+		view.Frame()
+		afterResize, _ := state.List.Visible()
+		if afterResize != first {
+			panic(fmt.Sprintf("changing row heights lost the reading anchor %d: got %d", first, afterResize))
+		}
+		height = 28
+		view.Frame()
+		builds, keys = 0, 0
+		view.Scroll(100, 100, 0, 56)
+		afterScroll, _ := state.List.Visible()
+		if afterScroll <= first || builds < 1 || builds > 80 || keys > 200 {
+			panic(fmt.Sprintf("unbounded Native list work for %d entries: %d rows, %d keys, anchor %d", count, builds, keys, afterScroll))
+		}
+		fmt.Printf("Verified Native list %d files, caller index %s, scroll built %d rows and visited %d keys\n",
+			count, indexTime, builds, keys)
+	}
+	page.Phase = patterns.PageReady
+	state.List.ScrollToEnd()
+	view.Frame()
+	view.Frame()
+	if requests != 1 {
+		panic(fmt.Sprintf("at the end requested %d pages, want one", requests))
+	}
+	page.Phase = patterns.PageFailed
+	view.Frame()
+	if err := view.Click("Retry files"); err != nil {
+		panic(err)
+	}
+	if requests != 2 {
+		panic("retry did not request the failed page once")
+	}
+	page.Key.Position++
+	page.Phase = patterns.PageReady
+	state.List.ScrollToEnd()
+	view.Frame()
+	if requests != 3 {
+		panic("advancing the cursor with the same row count did not request the next page")
+	}
 }
 
 func verifySections() {

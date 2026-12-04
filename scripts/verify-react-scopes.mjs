@@ -173,6 +173,7 @@ export async function verifyReactScopes(page, baseURL) {
   await scrollingPopup.waitFor({ state: "detached" });
   assert.equal(await page.locator("[popover]").count(), 0);
   await verifySections(page, button, focusIsOn);
+  await verifyVirtualLists(page, button);
   console.log("Verified packed scoped themes, modal overlays, focus restoration, clipping, scrolling and teardown");
 }
 
@@ -221,4 +222,56 @@ async function verifySections(page, button, focusIsOn) {
   assert.equal(await detail.count(), 0);
   assert.equal(await focusIsOn(details), true);
   console.log("Verified packed tabs and disclosure with RTL, disabled options, hidden panels and focus restoration");
+}
+
+async function verifyVirtualLists(page, button) {
+  const shelf = page.getByRole("region", { name: "File shelf example" });
+  const files = shelf.getByRole("region", { name: "Files", exact: true });
+  const scroller = target => target.getByTestId("virtuoso-scroller");
+  const settle = () => page.evaluate(() => new Promise(resolve =>
+    requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve)))));
+  const measures = [];
+  for (const total of [2_000, 100_000]) {
+    if (total > 2_000) await button("Use large shelf").click();
+    await button("Read middle files").click();
+    await files.getByText(`File ${total / 2}`, { exact: true }).waitFor();
+    await settle();
+    const offset = await scroller(files).evaluate(element => element.scrollTop);
+    await button("Select last file without scrolling").click();
+    await settle();
+    assert.equal(await scroller(files).evaluate(element => element.scrollTop), offset);
+    assert.equal(await shelf.getByRole("status", { name: "Selected file" }).textContent(), String(total - 1));
+    const rendered = files.locator("[data-file]");
+    const first = Number(await rendered.first().getAttribute("data-file"));
+    await button("Reset row counter").evaluate(element => element.click());
+    await scroller(files).evaluate(element => { element.scrollTop += 280; });
+    await page.waitForFunction(before => Number(document.querySelector("[data-file]")?.getAttribute("data-file")) > before,
+      first, { timeout: 5000 });
+    await settle();
+    const mounted = await rendered.count();
+    const counter = button("Read row counter");
+    await counter.evaluate(element => element.click());
+    const calls = Number(await counter.getAttribute("data-row-calls"));
+    assert.ok(mounted > 0 && mounted < 40 && calls > 0 && calls < 100, JSON.stringify({ total, mounted, calls }));
+    measures.push({ total, mounted, calls, indexMs: Number(await shelf.getAttribute("data-index-ms")) });
+  }
+
+  const pages = page.getByRole("region", { name: "File search results" });
+  const requests = page.getByRole("status", { name: "Page requests" });
+  const bottom = () => scroller(pages).evaluate(element => { element.scrollTop = element.scrollHeight; });
+  const top = () => scroller(pages).evaluate(element => { element.scrollTop = 0; });
+  await bottom();
+  await pages.getByText("Loading…", { exact: true }).waitFor();
+  await top();
+  await settle();
+  await bottom();
+  await settle();
+  assert.equal(await requests.textContent(), "1");
+  await button("Reject page").evaluate(element => element.click());
+  await pages.getByRole("button", { name: "Retry" }).click();
+  assert.equal(await requests.textContent(), "2");
+  await button("Advance file cursor").evaluate(element => element.click());
+  await settle();
+  assert.equal(await requests.textContent(), "3", "an advanced cursor can request again with the same row count");
+  console.log("Verified packed virtual list bounded rows and page demand", JSON.stringify(measures));
 }

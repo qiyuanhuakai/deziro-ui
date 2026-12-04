@@ -295,6 +295,15 @@
   outline-offset: 2px;
 }
 
+.deziro-virtual-list-status {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  color: var(--deziro-muted, #525661);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .deziro-theme .deziro-button {
     transition: none;

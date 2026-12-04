@@ -1,8 +1,7 @@
 import React, { useRef, useImperativeHandle, useCallback, useMemo } from 'react';
-import { Virtuoso, VirtuosoHandle } from 'react-virtuoso';
-import type { ListProps, ListRange } from 'react-virtuoso';
+import type { ListProps, ListRange, VirtuosoHandle } from 'react-virtuoso';
 import { Reorder } from "framer-motion";
-import { createScrollCoalescer } from "../scroll-coalesce";
+import { VirtualList, type VirtualListContext, type VirtualListPage } from "../virtual-list.js";
 export interface VirtualClipboardListProps<Row extends { id: number }> {
     pinnedIds: number[];
     onReorder: (ids: number[]) => void;
@@ -12,6 +11,7 @@ export interface VirtualClipboardListProps<Row extends { id: number }> {
     onLoadMore?: () => void;
     hasMore: boolean;
     isLoading: boolean;
+    page?: VirtualListPage;
     selectedIndex: number;
     isKeyboardMode: boolean;
     onScroll?: (offset: number) => void;
@@ -33,19 +33,19 @@ type VirtuosoListContext = {
     isLoading: boolean;
 };
 
-const SortableList = React.forwardRef<HTMLDivElement, ListProps & { context?: VirtuosoListContext }>(
+const SortableList = React.forwardRef<HTMLDivElement, ListProps & { context?: VirtualListContext<VirtuosoListContext> }>(
     ({ context, style, children, ...props }, ref) => (
-        <Reorder.Group as="div" ref={ref} axis="y" values={context?.pinnedIds ?? []}
-            onReorder={ids => context?.onReorder(ids)} style={style} {...props}
-            className={context?.draggingPinned ? "pinned-reorder dragging" : "pinned-reorder"}>
+        <Reorder.Group as="div" ref={ref} axis="y" values={context?.layout?.pinnedIds ?? []}
+            onReorder={ids => context?.layout?.onReorder(ids)} style={style} {...props}
+            className={context?.layout?.draggingPinned ? "pinned-reorder dragging" : "pinned-reorder"}>
             {children}
         </Reorder.Group>
     )
 );
 
-const ListFooter = ({ context }: { context?: VirtuosoListContext }) => {
-    if (!context) return null;
-    const { isLoading, hasMore } = context;
+const ListFooter = ({ context }: { context?: VirtualListContext<VirtuosoListContext> }) => {
+    if (!context?.layout) return null;
+    const { isLoading, hasMore } = context.layout;
     if (!isLoading && !hasMore) return null;
 
     return (
@@ -61,6 +61,9 @@ const ListFooter = ({ context }: { context?: VirtuosoListContext }) => {
     );
 };
 
+const slots = { List: SortableList, Footer: ListFooter };
+const rowKey = (item: { id: number }) => item.id;
+
 export function VirtualClipboardList<Row extends { id: number }>(
     { ref, ...props }: VirtualClipboardListProps<Row> & { ref?: React.Ref<VirtualClipboardListHandle> },
 ) {
@@ -70,6 +73,7 @@ export function VirtualClipboardList<Row extends { id: number }>(
         onLoadMore,
         hasMore,
         isLoading,
+        page,
         selectedIndex,
         isKeyboardMode,
         onScroll,
@@ -78,7 +82,6 @@ export function VirtualClipboardList<Row extends { id: number }>(
     } = props;
 
     const virtuosoRef = useRef<VirtuosoHandle>(null);
-    const wrapperRef = useRef<HTMLDivElement>(null);
     const visibleRangeRef = useRef<ListRange | null>(null);
     useImperativeHandle(ref, () => ({
         scrollToItem: (index: number) => {
@@ -149,32 +152,6 @@ export function VirtualClipboardList<Row extends { id: number }>(
     }, [selectedIndex, isKeyboardMode]);
 
 
-    // Handle scroll events
-    const handleScroll = useCallback((scrollTop: number) => {
-        onScroll?.(scrollTop);
-    }, [onScroll]);
-
-    const handleScrollFrame = useCallback((scrollTop: number) => {
-        onScrollFrame?.(scrollTop);
-    }, [onScrollFrame]);
-
-    // A fling fires scroll events faster than the display refreshes, so the
-    // scroller is observed with a passive native listener instead of a React
-    // onScroll prop: the wheel heuristic still gets every offset as it
-    // happens, while anything that can trigger a re-render is held to one
-    // call per frame. The scroller is looked up through Virtuoso's own
-    // documented test hook rather than by taking over its scrollerRef, which
-    // would make this component responsible for the element Virtuoso owns.
-    React.useEffect(() => {
-        const scroller = wrapperRef.current?.querySelector<HTMLElement>(
-            '[data-testid="virtuoso-scroller"]'
-        );
-        if (!scroller) return;
-        const coalescer = createScrollCoalescer(handleScroll, handleScrollFrame);
-        coalescer.attach(scroller);
-        return () => coalescer.detach();
-    }, [handleScroll, handleScrollFrame]);
-
     // Handle end reached for infinite loading
     const handleEndReached = useCallback(() => {
         if (hasMore && !isLoading && onLoadMore) {
@@ -187,7 +164,7 @@ export function VirtualClipboardList<Row extends { id: number }>(
     }, []);
 
     // Memoized item renderer for Virtuoso
-    const itemContent = useCallback((index: number, item: Row) => {
+    const itemContent = useCallback((item: Row, index: number) => {
         return (
             <div style={{ paddingBottom: compactMode ? 2 : 4 }}>
                 {renderItem(item, index, index === 0)}
@@ -195,36 +172,17 @@ export function VirtualClipboardList<Row extends { id: number }>(
         );
     }, [compactMode, renderItem]);
 
-    const components = useMemo(() => ({
-        List: SortableList,
-        Footer: ListFooter
-    }), []);
-
-    const context = useMemo(() => ({
+    const layout = useMemo(() => ({
         pinnedIds, onReorder, draggingPinned,
         hasMore,
         isLoading
     }), [hasMore, isLoading, pinnedIds, onReorder, draggingPinned]);
 
     return (
-        <div
-            className="virtual-list-wrapper"
-            ref={wrapperRef}
-            style={{ height: '100%', width: '100%' }}
-        >
-            <Virtuoso
-                ref={virtuosoRef}
-                data={items}
-                computeItemKey={(_index, item) => item.id}
-                itemContent={itemContent}
-                components={components}
-                context={context}
-                style={{ height: '100%' }}
-                endReached={handleEndReached}
-                rangeChanged={handleRangeChanged}
-                increaseViewportBy={320}
-                overscan={120}
-            />
-        </div>
+        <VirtualList ref={virtuosoRef} className="virtual-list-wrapper" items={items}
+            itemKey={rowKey} renderItem={itemContent} components={slots} layout={layout}
+            page={page} onEndReached={page ? undefined : handleEndReached}
+            onRangeChange={handleRangeChanged} onScroll={onScroll} onScrollFrame={onScrollFrame}
+            increaseViewportBy={320} overscan={120} />
     );
 }

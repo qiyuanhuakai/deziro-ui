@@ -158,7 +158,7 @@ still point at v0.4.1. [Scoped PR](https://github.com/qiyuanhuakai/deziro-ui/pul
 | G0 | The inventory maps legacy owners. The legacy profile builds both renderers and checks 12 FlatWhite gallery scenarios. |
 | G1 | React exposes controls, patterns, scoped styles and an optional shell. The Native MIT controls fixture compiles without product or preset dependencies. The compatibility profile exercises the old exports. |
 | G2 | Independent browser and Native fixtures exercise sibling and nested themes, popup scope and cleanup. System accessibility, live IME and scroll restoration across geometry changes still need validation. |
-| G3 | The scoped Button, Field, Dialog, Card, Select, nested menus, tabs and disclosure are exercised. Virtual lists, the remaining controls and live accessibility still need validation. |
+| G3 | The scoped Button, Field, Dialog, Card, Select, nested menus, tabs, disclosure and virtual lists are exercised. The remaining controls and live accessibility still need validation. |
 | G4 | Six packaged light/dark recipes and separate author examples work in both renderers. The legacy CSS review preserves the source and reports unsupported rules. Full typography, component and shell migration remains open. |
 | G5 | DezirClip owns Native clipboard attachment parsing. Real X11 product builds compare the candidate library with v0.4.1 for clear-history confirmation and two backup dialogs. A full scoped product window still needs parity checks. [Product verification record](https://github.com/qiyuanhuakai/dezirclip/blob/bd907a8b7608eefc6e162b6a7dbadfa21bf2d421/docs/architecture-remaining-work.md#g5-产品弹窗对照) |
 | G6 | Both OS jobs build and verify package consumers. Publishing the new packages and validating downloads from the release remain open. |
@@ -221,3 +221,28 @@ vertical navigation, distinct IDs and a long Chinese label. The Native
 fixture reads MyGo's accessibility tree. System screen readers remain a
 separate check. [Tabs pattern](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) ·
 [Disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/)
+
+## Virtual lists
+
+Use `VirtualList` from `@deziro/ui-react/patterns` or
+`patterns.VirtualList` on Native. The caller provides unique stable item
+keys and owns the items, selection, and any imperative reveal. React reuses
+Virtuoso and Native reuses MyGo's `ui.List` with its built-in overscan.
+[Virtuoso API](https://virtuoso.dev/react-virtuoso/api-reference/virtuoso/)
+
+Each ready page key can request once as the loaded range reaches its end.
+Use a new key when the collection or cursor changes. The caller runs the
+request, decides whether its result is current, and reports loading or
+failure. Failure enables an explicit retry. The caller loads the initial page.
+Native callers supply the status view and keep I/O outside the draw.
+The compatibility list adapters keep the existing clipboard appearance.
+
+The independent file-shelf fixtures use 2,000 and 100,000 items. A fixed
+Web viewport retained 13 mounted rows and invoked 13 row renderers for a
+56-to-280-DIP overscan-crossing scroll at both sizes. The Native scroll
+built 28 rows and visited 36 keys at both sizes. Caller data initialization
+is timed separately by each fixture. The tests verify that changing logical
+selection does not move the viewport, a failed page can be retried, and an
+advanced cursor can request again even if the visible row count stays the
+same. The Native fixture also verifies its first visible item across a row
+height change.

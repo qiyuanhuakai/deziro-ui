@@ -43,14 +43,18 @@ export function OverlayHost({ children }: { children: ReactNode }) {
   return (
     <OverlayContext.Provider value={host}>
       {children}
-      <div ref={setHost} data-deziro-overlay-host="" />
+      <div ref={setHost} data-deziro-overlay-host="" style={{ display: "contents" }} />
     </OverlayContext.Provider>
   );
 }
 
 export function OverlayPortal({ children }: { children: ReactNode }) {
-  const host = useContext(OverlayContext);
+  const host = useOverlayHost();
   return host && createPortal(children, host);
+}
+
+export function useOverlayHost() {
+  return useContext(OverlayContext);
 }
 
 export interface ThemeRootProps {

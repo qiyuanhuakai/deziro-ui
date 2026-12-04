@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { Button, ContextMenu, Dialog, Disclosure, Field, Menu, Select, Tabs, type ContextMenuProps } from "@deziro/ui-react/controls";
 import { Card, VirtualList, type VirtualListHandle, type VirtualListPage } from "@deziro/ui-react/patterns";
 import { ThemeRoot, type ResolvedTheme } from "@deziro/ui-react/theme";
+import ThemedSelect from "@deziro/ui-react/components/ThemedSelect";
 import switchyard from "./switchyard.json";
 import plain from "./plain.json";
 import migrated from "./legacy-rail-sample.json";
@@ -27,6 +28,7 @@ const dusk: ResolvedTheme = { id: "dusk", mode: "dark", tokens: {
 } };
 const states = [{ id: "todo", label: "To do" }, { id: "blocked", label: "Blocked", disabled: true },
   { id: "doing", label: "In progress" }, { id: "done", label: "Done" }];
+const queueOptions = states.map(({ id, ...state }) => ({ value: id, ...state }));
 const projectActions = [
   { id: "copy", label: "Copy project" },
   { id: "locked", label: "Publish locked project", disabled: true },
@@ -45,6 +47,7 @@ function Editor() {
   const [open, setOpen] = useState(false);
   const [accent, setAccent] = useState("#ac2142");
   const [state, setState] = useState("todo");
+  const [queue, setQueue] = useState("todo");
   const [note, setNote] = useState("Draft title");
   const [picked, setPicked] = useState("");
   const [context, setContext] = useState<Pick<ContextMenuProps, "anchor" | "point"> | null>(null);
@@ -65,6 +68,8 @@ function Editor() {
             <Button onClick={() => setOpen(true)}>Edit project</Button>
             <Dialog open={open} title="Edit project status" onDismiss={() => setOpen(false)}>
               <Select label="Status" options={states} value={state} onChange={setState} />
+              <ThemedSelect ariaLabel="Project queue" searchable options={queueOptions} value={queue} onChange={setQueue} />
+              <output aria-label="Selected queue">{queue}</output>
               <Menu label="Project actions" options={projectActions} onPick={setPicked} />
               <output aria-label="Chosen action">{picked}</output>
               <Button onClick={() => setOpen(false)}>Close editor</Button>
@@ -94,8 +99,11 @@ function Editor() {
 
 function EdgeTools() {
   const [state, setState] = useState("todo");
+  const [queue, setQueue] = useState("todo");
   return <ThemeRoot theme={dusk} dir="rtl">
     <Select label="Edge status" options={states} value={state} onChange={setState} />
+    <ThemedSelect ariaLabel="Edge queue" options={queueOptions} value={queue} onChange={setQueue} />
+    <output aria-label="Selected edge queue">{queue}</output>
   </ThemeRoot>;
 }
 

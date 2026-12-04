@@ -61,6 +61,26 @@ export async function verifyReactScopes(page, baseURL) {
   await button("Status").click();
   await listbox.getByRole("option", { name: "Done" }).click();
   assert.equal(await button("Status").textContent(), "Done");
+  const queue = dialog.getByRole("combobox", { name: "Project queue" });
+  await queue.press("ArrowDown");
+  const queueList = dialog.getByRole("listbox");
+  await queueList.waitFor({ timeout: 5000 });
+  assert.deepEqual(await queueList.evaluate(element => [
+    element.closest("dialog")?.open === true,
+    element.closest("[data-deziro-theme]")?.getAttribute("data-deziro-theme"),
+    getComputedStyle(element).direction,
+    getComputedStyle(element.parentElement).backgroundColor,
+  ]), [true, "dusk", "rtl", "rgba(25, 37, 57, 0.94)"]);
+  assert.equal(await queueList.getByRole("option", { name: "Blocked" }).getAttribute("aria-disabled"), "true");
+  await queue.fill("progress");
+  await queueList.getByRole("option", { name: "In progress" }).click();
+  assert.equal(await dialog.getByRole("status", { name: "Selected queue" }).textContent(), "doing");
+  await queue.press("ArrowDown");
+  await queueList.waitFor();
+  await queue.press("Escape");
+  assert.equal(await queueList.count(), 0);
+  assert.ok(await dialog.isVisible());
+  assert.equal(await queue.evaluate(element => element === element.ownerDocument.activeElement), true);
   await button("Project actions").click();
   const menu = dialog.getByRole("menu", { name: "Project actions" });
   const organized = dialog.getByRole("menu", { name: "Organize project" });
@@ -153,6 +173,15 @@ export async function verifyReactScopes(page, baseURL) {
   }), true);
   await edge.getByRole("option", { name: "In progress" }).click();
   assert.equal(await button("Edge status").textContent(), "In progress");
+  const edgeQueue = page.getByRole("combobox", { name: "Edge queue" });
+  await edgeQueue.press("ArrowDown");
+  const edgeQueueList = page.getByRole("listbox");
+  assert.equal(await edgeQueueList.evaluate(element => {
+    const bounds = element.getBoundingClientRect();
+    return bounds.left >= 0 && bounds.right <= innerWidth && bounds.top >= 0 && bounds.bottom <= innerHeight;
+  }), true);
+  await edgeQueueList.getByRole("option", { name: "Done" }).click();
+  assert.equal(await page.getByRole("status", { name: "Selected edge queue" }).textContent(), "done");
 
   const scrollingAnchor = button("Scrolling status");
   await scrollingAnchor.click();
@@ -171,7 +200,7 @@ export async function verifyReactScopes(page, baseURL) {
   await scrollingPopup.waitFor();
   await button("Remove scrolling tools").evaluate(element => element.click());
   await scrollingPopup.waitFor({ state: "detached" });
-  assert.equal(await page.locator("[popover]").count(), 0);
+  assert.equal(await page.locator("[popover]:popover-open").count(), 0);
   await verifySections(page, button, focusIsOn);
   await verifyVirtualLists(page, button);
   console.log("Verified packed scoped themes, modal overlays, focus restoration, clipping, scrolling and teardown");

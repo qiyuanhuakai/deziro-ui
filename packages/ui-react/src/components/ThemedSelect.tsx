@@ -1,7 +1,9 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Select from "react-select";
 import type { FilterOptionOption, SelectInstance, SingleValue } from "react-select";
 import { FuzzyIndex } from "../fuzzy";
+import { useOverlayHost } from "../theme.js";
 
 export interface ThemedSelectOption {
   value: string;
@@ -40,6 +42,17 @@ const ThemedSelect = ({
   const selected = options.find((option) => option.value === value) ?? null;
   const control = useRef<SelectInstance<ThemedSelectOption, false>>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [anchor, setAnchor] = useState<HTMLDivElement | null>(null);
+  const [portalLayer, setPortalLayer] = useState<HTMLDivElement | null>(null);
+  const overlayHost = useOverlayHost();
+  const dialog = anchor?.closest("dialog");
+  const boundary = overlayHost && (!dialog || dialog.contains(overlayHost)) ? overlayHost : dialog;
+
+  useLayoutEffect(() => {
+    if (!portalLayer || !menuOpen) return;
+    portalLayer.showPopover?.();
+    return () => portalLayer.hidePopover?.();
+  }, [menuOpen, portalLayer]);
 
   useLayoutEffect(() => {
     if (!menuOpen) return;
@@ -89,6 +102,7 @@ const ThemedSelect = ({
 
   return (
     <div
+      ref={setAnchor}
       className="settings-themed-select"
       style={{ width }}
       onMouseDown={onActivate}
@@ -107,7 +121,7 @@ const ThemedSelect = ({
         isDisabled={isDisabled}
         isOptionDisabled={(option) => !!option.disabled}
         noOptionsMessage={() => noOptionsMessage ?? "无匹配项"}
-        menuPortalTarget={document.body}
+        menuPortalTarget={boundary ? portalLayer : anchor?.ownerDocument.body}
         menuPosition="fixed"
         filterOption={filterOption}
         onMenuOpen={() => setMenuOpen(true)}
@@ -127,32 +141,34 @@ const ThemedSelect = ({
             ...base,
             minHeight: "34px",
             width: "100%",
-            borderRadius: "var(--select-control-radius)",
-            border: state.isFocused ? "var(--select-control-focus-border)" : "var(--select-control-border)",
-            background: "var(--select-control-bg)",
-            boxShadow: state.isFocused ? "var(--select-control-focus-shadow)" : "var(--select-control-shadow)",
+            borderRadius: "var(--select-control-radius, var(--deziro-radius, 0.5rem))",
+            border: state.isFocused
+              ? "var(--select-control-focus-border, 1px solid var(--deziro-focus, #1757c2))"
+              : "var(--select-control-border, 1px solid var(--deziro-border, #85868a))",
+            background: "var(--select-control-bg, var(--deziro-surface, #fff))",
+            boxShadow: state.isFocused ? "var(--select-control-focus-shadow, none)" : "var(--select-control-shadow, none)",
             cursor: "pointer",
             fontSize: "12px"
           }),
           input: (base) => ({
             ...base,
-            color: "var(--select-single-value-color)",
-            caretColor: "var(--accent-color)"
+            color: "var(--select-single-value-color, var(--deziro-text, #191b20))",
+            caretColor: "var(--accent-color, var(--deziro-accent, #1757c2))"
           }),
           singleValue: (base, { data }) => ({
             ...base,
             ...(data.fontFamily ? { fontFamily: data.fontFamily } : {}),
-            color: "var(--select-single-value-color)",
+            color: "var(--select-single-value-color, var(--deziro-text, #191b20))",
             fontWeight: 600
           }),
           placeholder: (base) => ({
             ...base,
-            color: "var(--select-placeholder-color)",
+            color: "var(--select-placeholder-color, var(--deziro-muted, #555862))",
             fontWeight: 500
           }),
           dropdownIndicator: (base) => ({
             ...base,
-            color: "var(--select-indicator-color)",
+            color: "var(--select-indicator-color, var(--deziro-muted, #555862))",
             padding: "0 8px"
           }),
           indicatorSeparator: () => ({
@@ -160,16 +176,18 @@ const ThemedSelect = ({
           }),
           menuPortal: (base) => ({
             ...base,
-            zIndex: 99999
+            zIndex: 99999,
+            pointerEvents: "auto"
           }),
           menu: (base) => ({
             ...base,
             marginTop: "4px",
-            borderRadius: "10px",
+            borderRadius: "var(--deziro-radius, 10px)",
             overflow: "hidden",
-            border: "var(--select-menu-border)",
-            background: "var(--select-menu-bg)",
-            boxShadow: "var(--select-menu-shadow)"
+            border: "var(--select-menu-border, 1px solid var(--deziro-border, #85868a))",
+            background: "var(--select-menu-bg, var(--deziro-material-fallback, var(--deziro-popup, #fff)))",
+            backdropFilter: "var(--deziro-backdrop-filter, none)",
+            boxShadow: "var(--select-menu-shadow, none)"
           }),
           option: (base, state) => ({
             ...base,
@@ -178,18 +196,22 @@ const ThemedSelect = ({
             overflowWrap: "anywhere",
             cursor: "pointer",
             background: state.isSelected
-              ? "var(--select-option-selected-bg)"
+              ? "var(--select-option-selected-bg, var(--deziro-selected, #dce8fb))"
               : state.isFocused
-                ? "var(--select-option-focus-bg)"
+                ? "var(--select-option-focus-bg, var(--deziro-selected, #dce8fb))"
                 : "transparent",
             color: state.isSelected
-              ? "var(--select-option-selected-color)"
+              ? "var(--select-option-selected-color, var(--deziro-text, #191b20))"
               : state.isFocused
-                ? "var(--select-option-focus-color)"
-                : "var(--select-option-color)"
+                ? "var(--select-option-focus-color, var(--deziro-text, #191b20))"
+                : "var(--select-option-color, var(--deziro-text, #191b20))"
           })
         }}
       />
+      {boundary && createPortal(<div ref={setPortalLayer} popover="manual"
+        style={{ position: "fixed", inset: 0, width: "100%", height: "100%", maxWidth: "none", maxHeight: "none",
+          margin: 0, padding: 0, border: 0, background: "transparent", overflow: "visible", pointerEvents: "none" }} />,
+      boundary)}
     </div>
   );
 };

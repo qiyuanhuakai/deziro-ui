@@ -36,15 +36,37 @@ export async function verifyReactScopes(page, baseURL) {
   assert.equal(await location.inputValue(), original);
   assert.ok(await page.getByRole("textbox", { name: "Archived project name" }).isDisabled());
   const signal = page.getByRole("slider", { name: "Signal level" });
+  await signal.evaluate(input => {
+    input.dataset.inputEvents = "0";
+    input.dataset.changeEvents = "0";
+    input.addEventListener("input", () => { input.dataset.inputEvents = String(Number(input.dataset.inputEvents) + 1); });
+    input.addEventListener("change", () => { input.dataset.changeEvents = String(Number(input.dataset.changeEvents) + 1); });
+  });
   await signal.press("ArrowLeft");
   assert.equal(await signal.inputValue(), "30");
   assert.equal(await signal.getAttribute("aria-valuetext"), "30%");
+  await signal.press("ArrowRight");
+  assert.equal(await signal.inputValue(), "25");
   assert.equal(await signal.evaluate(input => getComputedStyle(input).accentColor), "rgb(172, 33, 66)");
   await signal.press("End");
   assert.equal(await signal.inputValue(), "100");
+  await signal.press("ArrowLeft");
+  assert.equal(await signal.inputValue(), "100");
   await signal.press("Home");
   assert.equal(await signal.inputValue(), "0");
+  await signal.press("ArrowRight");
+  assert.deepEqual(await signal.evaluate(input =>
+    [input.value, input.dataset.inputEvents, input.dataset.changeEvents, input.dataset.reactChanges]), ["0", "4", "4", "4"]);
+  await signal.evaluate(input => { input.dir = "ltr"; });
+  await signal.press("ArrowRight");
+  assert.equal(await signal.inputValue(), "5");
+  await signal.evaluate(input => input.removeAttribute("dir"));
   assert.ok(await page.getByRole("slider", { name: "Locked level" }).isDisabled());
+  const gain = page.getByRole("slider", { name: "Continuous gain" });
+  await gain.press("ArrowLeft");
+  assert.equal(await gain.inputValue(), "0.2");
+  await gain.press("ArrowRight");
+  assert.equal(await gain.inputValue(), "0.2");
 
   await field.fill("Keep my draft");
   assert.equal(await field.getAttribute("aria-invalid"), null);

@@ -309,6 +309,11 @@ formatted values and disabled state. The Native settings fixture checks
 the painted fill at each end in both directions. The compatibility
 settings controls use the same input behavior and their existing theme styles.
 
+In a horizontal RTL slider, Left increases the value and Right decreases it
+in both WebView2 and WebKitGTK. The shared React control handles these keys
+after the caller's `onKeyDown`. A prevented key leaves the value alone.
+The browser still handles the other keys and pointer gestures.
+
 ## Shared modal lifecycle
 
 The scoped React Dialog and the compatibility Confirm, Tag and Backup

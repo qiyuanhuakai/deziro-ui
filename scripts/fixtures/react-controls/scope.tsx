@@ -53,6 +53,7 @@ function Editor() {
   const [context, setContext] = useState<Pick<ContextMenuProps, "anchor" | "point"> | null>(null);
   const [fileAction, setFileAction] = useState("");
   const [signal, setSignal] = useState(25);
+  const [gain, setGain] = useState(0);
 
   return <div onKeyDown={event => {
     if (event.key !== "F2") return;
@@ -69,8 +70,15 @@ function Editor() {
         <Field label="Project location" defaultValue={"folder/".repeat(70)} readOnly />
         <Field label="Archived project name" defaultValue="Original" disabled />
         <Slider min={0} max={100} step={5} aria-label="Signal level" aria-valuetext={`${signal}%`}
-          value={signal} onChange={event => setSignal(event.currentTarget.valueAsNumber)} />
+          value={signal} onChange={event => {
+            const input = event.currentTarget;
+            input.dataset.reactChanges = String(Number(input.dataset.reactChanges ?? 0) + 1);
+            setSignal(input.valueAsNumber);
+          }} />
         <Slider min={0} max={100} step={5} aria-label="Locked level" value={40} disabled />
+        <Slider min={-10} max={10} step="any" aria-label="Continuous gain" value={gain}
+          onChange={event => setGain(event.currentTarget.valueAsNumber)}
+          onKeyDown={event => { if (event.key === "ArrowRight") event.preventDefault(); }} />
         <ThemeRoot theme={dusk} density="compact">
           <section aria-label="Nested inspector">
             <Button tone="primary">Inspector action</Button>

@@ -3,11 +3,13 @@ import { Check } from "lucide-react";
 import { FieldView } from "../field.js";
 import { DialogActions, DialogView } from "../dialog.js";
 
-export function BackupDialog({ title, busy = false, onClose, children, footer }: {
+export function BackupDialog({ title, busy = false, onClose, children, footer, appearance }: {
   title: string; busy?: boolean; onClose: () => void; children: ReactNode; footer: ReactNode;
+  /** Use paint tokens from the enclosing theme scope. Omit for document themes. */
+  appearance?: "plain" | "sheet" | "glass";
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
-  return <DialogView className="data-modal-overlay"
+  return <DialogView className="data-modal-overlay" data-backup-appearance={appearance}
     initialFocus={heading} busy={busy} dismissOnBackdrop onDismiss={onClose}>
     {titleId => <div className="data-modal-content">
       <h2 ref={heading} className="data-modal-title" id={titleId} tabIndex={-1}>{title}</h2>

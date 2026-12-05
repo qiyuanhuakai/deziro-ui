@@ -29,6 +29,8 @@ export interface VirtualListProps<Row, Context = undefined> {
   layout?: Context;
   /** Change when caller-owned styling changes row geometry. Scoped theme changes are detected automatically. */
   layoutKey?: string | number;
+  /** Set false when an ancestor hides the mounted viewport. */
+  visible?: boolean;
   components?: Components<Row, VirtualListContext<Context>>;
   overscan?: VirtuosoProps<Row, Context>["overscan"];
   increaseViewportBy?: VirtuosoProps<Row, Context>["increaseViewportBy"];
@@ -41,46 +43,63 @@ export interface VirtualListProps<Row, Context = undefined> {
   onEndReached?: (index: number) => void;
 }
 
-interface ReadingPositionProps {
+interface ReadingPositionProps<Row> {
   scroller: RefObject<HTMLElement | null>;
   viewport: RefObject<VirtualListHandle | null>;
   themeLayout: string;
   layoutKey: VirtualListProps<unknown>["layoutKey"];
-  itemCount: number;
+  visible: boolean;
+  items: readonly Row[];
+  itemKey(item: Row): Key;
   children: ReactNode;
 }
 
 interface ReadingPosition {
   row: HTMLElement;
   index: number;
+  key: Key;
   fraction: number;
 }
 
 // Read the old row before React applies the new scope styles. Only rendered
 // rows are visited, and ordinary scrolling does not take snapshots.
-class KeepReadingPosition extends Component<ReadingPositionProps, object, ReadingPosition | null> {
+class KeepReadingPosition<Row> extends Component<ReadingPositionProps<Row>, object, ReadingPosition | null> {
   private cancelRestore?: () => void;
+  private hiddenAnchor: ReadingPosition | null = null;
 
-  getSnapshotBeforeUpdate(previous: ReadingPositionProps): ReadingPosition | null {
-    if (previous.themeLayout === this.props.themeLayout && previous.layoutKey === this.props.layoutKey) return null;
+  getSnapshotBeforeUpdate(previous: ReadingPositionProps<Row>): ReadingPosition | null {
+    if (!previous.visible || (this.props.visible && previous.themeLayout === this.props.themeLayout &&
+      previous.layoutKey === this.props.layoutKey)) return null;
     const scroller = this.props.scroller.current;
     if (!scroller?.scrollTop) return null;
     const top = scroller.getBoundingClientRect().top + scroller.clientTop;
     for (const row of this.rows(scroller)) {
       const bounds = row.getBoundingClientRect();
       if (bounds.bottom > top && bounds.height > 0) {
-        return { row, index: Number(row.dataset.itemIndex),
+        const index = Number(row.dataset.itemIndex);
+        if (index < 0 || index >= previous.items.length) return null;
+        return { row, index, key: previous.itemKey(previous.items[index]),
           fraction: Math.max(0, (top - bounds.top) / bounds.height) };
       }
     }
     return null;
   }
 
-  componentDidUpdate(_previous: ReadingPositionProps, _state: object, anchor: ReadingPosition | null) {
+  componentDidUpdate(previous: ReadingPositionProps<Row>, _state: object, snapshot: ReadingPosition | null) {
+    if (!this.props.visible) {
+      if (previous.visible) this.hiddenAnchor = snapshot;
+      this.cancelRestore?.();
+      return;
+    }
+    const anchor = previous.visible ? snapshot : this.hiddenAnchor;
+    this.hiddenAnchor = null;
     const scroller = this.props.scroller.current;
     if (!anchor || !scroller) return;
     this.cancelRestore?.();
-    const index = Math.min(anchor.index, this.props.itemCount - 1);
+    const { items, itemKey } = this.props;
+    const currentIndex = anchor.index < items.length && itemKey(items[anchor.index]) === anchor.key
+      ? anchor.index : items.findIndex(item => itemKey(item) === anchor.key);
+    const index = currentIndex >= 0 ? currentIndex : Math.min(anchor.index, items.length - 1);
     const view = scroller.ownerDocument.defaultView;
     if (index < 0 || !view) return;
     const inputEvents = ["wheel", "pointerdown", "keydown"] as const;
@@ -147,7 +166,8 @@ function PageStatus<Context>({ context }: { context?: VirtualListContext<Context
  * viewport movement. The caller may use the handle to reveal a chosen row.
  */
 export function VirtualList<Row, Context = undefined>({
-  ref, label, className, items, itemKey, renderItem, layout, layoutKey, components, overscan = 0, increaseViewportBy = 0,
+  ref, label, className, items, itemKey, renderItem, layout, layoutKey, visible = true, components,
+  overscan = 0, increaseViewportBy = 0,
   page, renderStatus, onRangeChange, onScroll, onScrollFrame, onEndReached,
 }: VirtualListProps<Row, Context>) {
   const wrapper = useRef<HTMLDivElement>(null);
@@ -214,7 +234,8 @@ export function VirtualList<Row, Context = undefined>({
 
   return <div ref={wrapper} role={label ? "region" : undefined} aria-label={label} className={className}
     style={{ height: "100%", width: "100%" }}>
-    <KeepReadingPosition scroller={scrollerRef} viewport={viewport} themeLayout={themeLayout} layoutKey={layoutKey} itemCount={items.length}>
+    <KeepReadingPosition scroller={scrollerRef} viewport={viewport} themeLayout={themeLayout} layoutKey={layoutKey}
+      visible={visible} items={items} itemKey={itemKey}>
       <Virtuoso ref={viewport} data={items} computeItemKey={key} itemContent={render} components={slots} context={context}
         style={{ height: "100%" }} endReached={endReached} rangeChanged={rangeChanged} scrollerRef={bindScroller}
         increaseViewportBy={increaseViewportBy} overscan={overscan} />

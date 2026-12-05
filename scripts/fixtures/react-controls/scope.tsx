@@ -215,6 +215,7 @@ function FileShelf() {
   const [compact, setCompact] = useState(false);
   const [alternateColor, setAlternateColor] = useState(false);
   const [mixedHeights, setMixedHeights] = useState(false);
+  const [shelfVisible, setShelfVisible] = useState(true);
   const [removed, setRemoved] = useState(() => new Set<number>());
   const viewport = useRef<VirtualListHandle>(null);
   const calls = useRef<number>(0);
@@ -234,12 +235,13 @@ function FileShelf() {
     <Button onClick={() => setCompact(value => !value)}>Change shelf density</Button>
     <Button onClick={() => setAlternateColor(value => !value)}>Change shelf color</Button>
     <Button onClick={() => setMixedHeights(value => !value)}>Change shelf row heights</Button>
+    <Button onClick={() => setShelfVisible(value => !value)}>{shelfVisible ? "Hide shelf" : "Show shelf"}</Button>
     <output aria-label="Selected file">{selected}</output>
     <ThemeRoot theme={paper} density={compact ? "compact" : "comfortable"}
       overrides={{ controlHeight: 28, accent: alternateColor ? "#006050" : paper.tokens.accent }}>
-      <div style={{ height: 240 }}>
+      <div style={{ height: 240 }} hidden={!shelfVisible}>
         <VirtualList ref={viewport} label="Files" items={rows} itemKey={row => row.id} overscan={120}
-          layoutKey={mixedHeights ? "mixed" : "uniform"}
+          layoutKey={mixedHeights ? "mixed" : "uniform"} visible={shelfVisible}
           renderItem={row => {
             calls.current++;
             const rowHeight = mixedHeights ? `calc(var(--deziro-control-height) + ${row.id % 3 * 18}px)`

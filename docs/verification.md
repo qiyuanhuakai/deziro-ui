@@ -359,6 +359,10 @@ visible fraction after Virtuoso remeasures the list. Wheel, pointer and keyboard
 input can interrupt the restoration. The packed file shelf verifies unchanged
 pixel offsets for color changes, density changes, growing and strongly
 shrinking uneven rows, and the next visible item after removal.
+Pass `visible={false}` when an ancestor takes the mounted list out of layout.
+The list records its reading position before hiding and restores it when shown,
+including when sizing changes while hidden. When the list's contents move,
+it resolves the recorded item by its key before falling back to its old slot.
 
 ## Radial actions
 

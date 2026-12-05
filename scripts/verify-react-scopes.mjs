@@ -378,14 +378,17 @@ async function verifyVirtualLists(page, button) {
   await settle();
   const tall = await readingPosition();
   assert.ok(tall && tall.row % 3 === 2 && tall.fraction > 0.7, JSON.stringify(tall));
-  await button("Change shelf row heights").evaluate(element => element.click());
+  await button("Hide shelf").click();
+  await files.waitFor({ state: "hidden" });
+  await button("Change shelf row heights").click();
+  await button("Show shelf").click();
   await settleLayout();
   await waitForReadingPosition(tall, -1);
   await settle();
   const shortened = await readingPosition();
   assert.equal(shortened?.row, tall.row, JSON.stringify({ tall, shortened }));
   assert.ok(Math.abs(shortened.fraction - tall.fraction) < 0.06, JSON.stringify({ tall, shortened }));
-  console.log("Verified packed shelf reading position across color, density, unequal row heights and removal");
+  console.log("Verified packed shelf reading position across color, density, unequal row heights, removal and hidden layout changes");
 
   const pages = page.getByRole("region", { name: "File search results" });
   const requests = page.getByRole("status", { name: "Page requests" });

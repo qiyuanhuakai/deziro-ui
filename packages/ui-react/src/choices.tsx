@@ -36,20 +36,39 @@ function enabledChoices(panel: HTMLElement) {
   return Array.from(panel.querySelectorAll<HTMLButtonElement>(":scope > button:not(:disabled)"));
 }
 
+function popupZoom(panel: HTMLElement, view: Window) {
+  if (panel.currentCSSZoom) return panel.currentCSSZoom;
+  // Older WebViews expose the computed CSS property without the DOM attribute.
+  let zoom = 1;
+  for (let element: Element | null = panel; element; element = element.parentElement) {
+    const css = view.getComputedStyle(element).getPropertyValue("zoom");
+    const value = parseFloat(css);
+    if (value > 0) zoom *= css.endsWith("%") ? value / 100 : value;
+  }
+  return zoom;
+}
+
 function positionPopup(panel: HTMLElement, anchor: HTMLElement, submenu: boolean, branches: boolean, point?: Point, legacy = false) {
   const view = panel.ownerDocument.defaultView;
   if (!view) return;
   const edge = 8;
   const gap = 4;
-  const bounds = anchor.getBoundingClientRect();
-  const width = Math.max(0, view.innerWidth - 2 * edge);
-  const height = Math.max(0, Math.min(view.innerHeight - 2 * edge, legacy ? (submenu ? 320 : 480) : Infinity));
+  // Browser rectangles and pointer coordinates include CSS zoom. The popup's
+  // style offsets and layout dimensions use its unscaled CSS pixels.
+  const zoom = popupZoom(panel, view);
+  const rect = anchor.getBoundingClientRect();
+  const bounds = { left: rect.left / zoom, right: rect.right / zoom, top: rect.top / zoom,
+    bottom: rect.bottom / zoom, width: rect.width / zoom };
+  const viewportWidth = view.innerWidth / zoom;
+  const viewportHeight = view.innerHeight / zoom;
+  const width = Math.max(0, viewportWidth - 2 * edge);
+  const height = Math.max(0, Math.min(viewportHeight - 2 * edge, legacy ? (submenu ? 320 : 480) : Infinity));
   const rtl = view.getComputedStyle(anchor).direction === "rtl";
   const limit = branches || submenu ? Math.max(0, (width - gap) / 2) : width;
   panel.style.minInlineSize = legacy || point ? "0" : `${Math.min(bounds.width, limit)}px`;
   panel.style.maxInlineSize = `${limit}px`;
   const placeRootInline = (desired: number) => {
-    const last = view.innerWidth - edge - panel.offsetWidth;
+    const last = viewportWidth - edge - panel.offsetWidth;
     const left = Math.max(edge, Math.min(desired, last));
     if (!branches) return left;
     const reserve = panel.offsetWidth + gap;
@@ -61,28 +80,30 @@ function positionPopup(panel: HTMLElement, anchor: HTMLElement, submenu: boolean
 
   if (submenu) {
     panel.style.maxBlockSize = `${height}px`;
-    const parent = anchor.parentElement?.getBoundingClientRect() ?? bounds;
-    const before = parent.left - edge - gap;
-    const after = view.innerWidth - edge - parent.right - gap;
+    const parent = anchor.parentElement?.getBoundingClientRect() ?? rect;
+    const parentLeft = parent.left / zoom;
+    const parentRight = parent.right / zoom;
+    const before = parentLeft - edge - gap;
+    const after = viewportWidth - edge - parentRight - gap;
     const preferred = rtl ? before : after;
     const opposite = rtl ? after : before;
     const flips = panel.offsetWidth > preferred && opposite > preferred;
     const opensLeft = rtl !== flips;
     panel.style.maxInlineSize = `${Math.max(0, Math.min(limit, opensLeft ? before : after))}px`;
     panel.style.minInlineSize = legacy ? "0" : `${Math.max(0, Math.min(bounds.width, limit, opensLeft ? before : after))}px`;
-    panel.style.left = `${Math.max(edge, opensLeft ? parent.left - gap - panel.offsetWidth : parent.right + gap)}px`;
-    panel.style.top = `${Math.max(edge, Math.min(bounds.top, view.innerHeight - edge - panel.offsetHeight))}px`;
+    panel.style.left = `${Math.max(edge, opensLeft ? parentLeft - gap - panel.offsetWidth : parentRight + gap)}px`;
+    panel.style.top = `${Math.max(edge, Math.min(bounds.top, viewportHeight - edge - panel.offsetHeight))}px`;
     return;
   }
 
   if (point) {
     panel.style.maxBlockSize = `${height}px`;
-    panel.style.left = `${placeRootInline(point.x)}px`;
-    panel.style.top = `${Math.max(edge, Math.min(point.y, view.innerHeight - edge - panel.offsetHeight))}px`;
+    panel.style.left = `${placeRootInline(point.x / zoom)}px`;
+    panel.style.top = `${Math.max(edge, Math.min(point.y / zoom, viewportHeight - edge - panel.offsetHeight))}px`;
     return;
   }
 
-  const below = view.innerHeight - edge - bounds.bottom - gap;
+  const below = viewportHeight - edge - bounds.bottom - gap;
   const above = bounds.top - edge - gap;
   const opensUp = panel.scrollHeight > below && above > below;
   panel.style.maxBlockSize = `${Math.max(0, Math.min(height, opensUp ? above : below))}px`;
@@ -90,7 +111,7 @@ function positionPopup(panel: HTMLElement, anchor: HTMLElement, submenu: boolean
   const inlineStart = rtl ? bounds.right - panel.offsetWidth : bounds.left;
   panel.style.left = `${placeRootInline(inlineStart)}px`;
   const top = opensUp ? bounds.top - gap - panel.offsetHeight : bounds.bottom + gap;
-  panel.style.top = `${Math.max(edge, Math.min(top, view.innerHeight - edge - panel.offsetHeight))}px`;
+  panel.style.top = `${Math.max(edge, Math.min(top, viewportHeight - edge - panel.offsetHeight))}px`;
 }
 
 interface PopupProps {

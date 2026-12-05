@@ -223,6 +223,20 @@ for the FlatWhite and Liquid Glass primary buttons in both modes. The
 Chromium samples cover the authored test canvases and do not represent all
 wallpapers or assistive technologies.
 
+### Reflow under document zoom
+
+The packed Project Export example uses a 640-pixel viewport at 200% CSS
+document zoom, an RTL dialog, and long Chinese and English labels. The
+field and its labels reflow within the dialog. The dialog body scrolls
+to the export action, and the choice popup stays inside the viewport.
+The test selects a long option, exports the chosen format and verifies that
+closing the dialog restores focus to its opener.
+
+Popup placement converts measured rectangles and pointer positions to the
+popup's CSS coordinate space. The WebKitGTK replay exercises the same form
+on a browser that exposes the computed CSS zoom property alone.
+[CSSOM View effective zoom](https://drafts.csswg.org/cssom-view/#dom-element-currentcsszoom)
+
 The [legacy CSS review](legacy-theme-migration.md) has an independent
 React and Go consumer fixture. It verifies depth of inheritance, separate
 light/dark colors, an alpha color, inherited layout metrics and the Card

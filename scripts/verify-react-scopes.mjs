@@ -216,9 +216,10 @@ export async function verifyReactScopes(page, baseURL) {
   assert.equal(await page.getByRole("status", { name: "Selected edge queue" }).textContent(), "done");
 
   const scrollingAnchor = button("Scrolling status");
+  const scroller = page.getByLabel("Scrolling tools");
+  await scroller.evaluate(element => element.scrollIntoView({ block: "center" }));
   await scrollingAnchor.click();
   const scrollingPopup = page.getByRole("listbox", { name: "Scrolling status" });
-  const scroller = page.getByLabel("Scrolling tools");
   const previous = await scrollingPopup.evaluate(element => element.getBoundingClientRect().top);
   await scroller.evaluate(element => { element.scrollTop = 30; });
   await page.waitForFunction(top => {
@@ -235,7 +236,57 @@ export async function verifyReactScopes(page, baseURL) {
   assert.equal(await page.locator("[popover]:popover-open").count(), 0);
   await verifySections(page, button, focusIsOn);
   await verifyVirtualLists(page, button);
+  await verifyReflow(page);
   console.log("Verified packed scoped themes, modal overlays, focus restoration, clipping, scrolling and teardown");
+}
+
+async function verifyReflow(page) {
+  const fullViewport = page.viewportSize();
+  await page.setViewportSize({ width: 640, height: 540 });
+  await page.evaluate(() => {
+    document.getElementById("edge-root").hidden = true;
+    document.documentElement.style.zoom = "2";
+  });
+  const exportPanel = page.getByRole("region", { name: "Project export example" });
+  const opener = exportPanel.getByRole("button", { name: "Export project archive", exact: true });
+  const dialog = page.getByRole("dialog", { name: "导出项目归档并保留原始资料和说明" });
+  const field = dialog.getByRole("textbox", { name: "ProjectStorageLocationForArchivalDocumentsAndValidationReports" });
+  const save = dialog.getByRole("button", { name: "ExportAllSelectedProjectVerifications" });
+  const format = dialog.getByRole("button", { name: "Archive format" });
+  const assertInView = locator => locator.evaluate(element => {
+    const bounds = element.getBoundingClientRect();
+    return bounds.left >= -1 && bounds.right <= innerWidth + 1;
+  });
+  try {
+    await opener.click({ timeout: 5000 });
+    await dialog.waitFor();
+    assert.equal(await dialog.evaluate(element => getComputedStyle(element).direction), "rtl");
+    assert.equal(await assertInView(dialog), true, "the zoomed dialog extends horizontally past the viewport");
+    assert.equal(await assertInView(field), true, "the zoomed long field extends horizontally past the viewport");
+    assert.equal(await assertInView(save), true, "the zoomed export action extends horizontally past the viewport");
+    assert.equal(await dialog.locator(".deziro-dialog-content").evaluate(element =>
+      element.scrollWidth <= element.clientWidth), true, "zoomed fields must reflow without horizontal scrolling");
+    await field.fill("Project/archive");
+    await format.click();
+    const list = dialog.getByRole("listbox", { name: "Archive format" });
+    await list.waitFor();
+    assert.equal(await assertInView(list), true, "the zoomed RTL choice popup extends past the viewport");
+    assert.equal(await list.evaluate(element => {
+      const bounds = element.getBoundingClientRect();
+      return bounds.height > 0 && bounds.top >= 0 && bounds.bottom <= innerHeight + 1;
+    }), true, "the zoomed RTL choice popup extends vertically past the viewport");
+    await list.getByRole("option", { name: "VerificationReportsForTheSelectedProjectAndArchive" }).click();
+    await save.click({ timeout: 5000 });
+    assert.equal(await exportPanel.getByRole("status", { name: "Exported format" }).textContent(), "report");
+    assert.equal(await opener.evaluate(element => element === document.activeElement), true);
+    console.log("Verified 200% document zoom and narrow RTL reflow for the packed bilingual export form");
+  } finally {
+    await page.evaluate(() => {
+      document.getElementById("edge-root").hidden = false;
+      document.documentElement.style.removeProperty("zoom");
+    });
+    await page.setViewportSize(fullViewport);
+  }
 }
 
 async function verifySections(page, button, focusIsOn) {

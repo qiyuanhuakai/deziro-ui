@@ -57,6 +57,13 @@
 
 .deziro-button {
   cursor: pointer;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.deziro-field-input {
+  box-sizing: border-box;
+  min-inline-size: 0;
 }
 
 .deziro-button[data-tone="primary"] {
@@ -115,7 +122,9 @@
 
 .deziro-field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--deziro-field-gap, 0.35rem);
+  overflow-wrap: anywhere;
   color: var(--deziro-text, #191b20);
 }
 
@@ -194,19 +203,25 @@
   overflow: visible;
 }
 
+.deziro-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
 .deziro-dialog::backdrop {
   background: rgb(0 0 0 / 24%);
 }
 
 .deziro-dialog-content {
   box-sizing: border-box;
-  max-block-size: calc(100dvh - 2rem);
+  min-block-size: 0;
   overflow: auto;
   padding: 1rem;
 }
 
 .deziro-dialog-content h2 {
   margin-block-start: 0;
+  overflow-wrap: anywhere;
 }
 
 .deziro-choice-popup {

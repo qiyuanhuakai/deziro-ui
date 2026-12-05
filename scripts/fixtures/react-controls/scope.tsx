@@ -322,8 +322,30 @@ function FilePicker() {
   </section>;
 }
 
+function ProjectExport() {
+  const [open, setOpen] = useState(false);
+  const [format, setFormat] = useState("project");
+  const [saved, setSaved] = useState("");
+  return <ThemeRoot theme={paper} dir="rtl">
+    <section aria-label="Project export example" style={{ width: "min(100%, 20rem)" }}>
+      <Button onClick={() => setOpen(true)}>Export project archive</Button>
+      <Dialog open={open} title="导出项目归档并保留原始资料和说明" onDismiss={() => setOpen(false)}>
+        <Field label="ProjectStorageLocationForArchivalDocumentsAndValidationReports"
+          description="此位置用于存放归档文件、校验清单及后续恢复所需的资料。"
+          defaultValue="Orchard/archive" />
+        <Select label="Archive format" value={format} onChange={setFormat} options={[
+          { id: "project", label: "完整项目归档和全部校验清单" },
+          { id: "report", label: "VerificationReportsForTheSelectedProjectAndArchive" },
+        ]} />
+        <Button onClick={() => { setSaved(format); setOpen(false); }}>ExportAllSelectedProjectVerifications</Button>
+      </Dialog>
+      <output aria-label="Exported format">{saved}</output>
+    </section>
+  </ThemeRoot>;
+}
+
 createRoot(document.getElementById("list-root")!).render(
-  <ThemeRoot theme={paper}><FileShelf /><FilePages /><FileActions /><FilePicker /><FileIndexStatus /></ThemeRoot>,
+  <ThemeRoot theme={paper}><FileShelf /><FilePages /><FileActions /><FilePicker /><FileIndexStatus /><ProjectExport /></ThemeRoot>,
 );
 
 function FileIndexStatus() {

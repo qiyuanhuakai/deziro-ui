@@ -118,14 +118,20 @@ func verifyTabRecipes() {
 				return color.RGBA{blend(foreground.R, canvas.R), blend(foreground.G, canvas.G), blend(foreground.B, canvas.B), 255}
 			}
 			selection := "overview"
+			surfaceOpacity := 65
 			view := ui.NewTester(func(c *ui.Context) {
 				kit.Scope(c).Background(canvas).Padding(10).Children(func() {
-					kit.Tabs(c, controls.TabsOptions{Label: "Signal views", Value: selection, OnChange: func(next string) {
+					options := controls.TabsOptions{Label: "Signal views", Value: selection, OnChange: func(next string) {
 						selection = next
 					}, Tabs: []controls.TabOption{
 						{ID: "overview", Label: "Overview"}, {ID: "details", Label: "Details"},
 						{ID: "offline", Label: "Offline", Disabled: true},
-					}})
+					}}
+					if id == "liquid-glass" {
+						kit.WithSurfaceOpacity(surfaceOpacity).TabStrip(c, options, true)
+					} else {
+						kit.Tabs(c, options)
+					}
 				})
 			}, 320, 100)
 			read := func(label string) ui.Rect {
@@ -149,6 +155,21 @@ func verifyTabRecipes() {
 			overview, details, offline := read("Overview"), read("Details"), read("Offline")
 			check("Overview", overview, "selected")
 			check("Details", details, "default")
+			if id == "liquid-glass" {
+				if math.Abs(float64(overview.W-details.W)) > 1 || math.Abs(float64(details.W-offline.W)) > 1 ||
+					offline.X+offline.W < 309 {
+					panic(fmt.Sprintf("%s tab strip did not fill the row equally", mode))
+				}
+				surfaceOpacity = 0
+				view.Frame()
+				if got := sample(details); got != (color.RGBA{canvas.R, canvas.G, canvas.B, 255}) {
+					panic(fmt.Sprintf("%s transparent tab painted %v over %v", mode, got, canvas))
+				}
+				check("Overview", overview, "selected")
+				surfaceOpacity = 65
+				view.Frame()
+				check("Details", details, "default")
+			}
 			disabled := sample(offline)
 			view.Move(offline.X+7, offline.Y+offline.H/2)
 			if after := sample(offline); after != disabled {

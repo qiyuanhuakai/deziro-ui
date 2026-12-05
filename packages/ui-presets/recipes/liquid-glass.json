@@ -33,7 +33,8 @@
         "tabHeight": 31,
         "tabBorderWidth": 2,
         "popupFallback": "#ffffff",
-        "blurStrength": 0.14
+        "blurStrength": 0.14,
+        "tabSurfaceOpacityReference": 65
       },
       "colors": {
         "accent": "#006bd6",
@@ -188,7 +189,8 @@
         "tabHeight": 31,
         "tabBorderWidth": 2,
         "popupFallback": "#27334b",
-        "blurStrength": 0.14
+        "blurStrength": 0.14,
+        "tabSurfaceOpacityReference": 65
       },
       "colors": {
         "accent": "#6aafff",

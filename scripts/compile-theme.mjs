@@ -113,6 +113,11 @@ export function compileTheme(source) {
     if (blurStrength !== undefined) resolvedTokens.blurStrength = blurStrength;
     const saturation = overrides.backdropSaturation ?? tokens.backdropSaturation;
     if (saturation !== undefined) resolvedTokens.backdropSaturation = saturation;
+    const tabOpacity = overrides.tabSurfaceOpacityReference ?? tokens.tabSurfaceOpacityReference;
+    if (tabOpacity !== undefined) {
+      if (!resolvedRecipes.tab?.default?.fill) throw new Error(`${mode} tab opacity requires a solid default tab fill`);
+      resolvedTokens.tabSurfaceOpacityReference = tabOpacity;
+    }
     compiled.modes[mode] = { id, mode, tokens: resolvedTokens, colors, recipes: resolvedRecipes };
   }
   return compiled;

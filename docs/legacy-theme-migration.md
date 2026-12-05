@@ -107,6 +107,10 @@ when selected, hovered or pressed, and when disabled. Set the corner radius
 on the default state and use the optional `tabHeight` and `tabBorderWidth`
 tokens to size the controls. Existing recipes without a tab entry continue
 to inherit the button paint.
+When a theme sets `tabSurfaceOpacityReference`, the host's surface opacity
+scales the default fill's alpha relative to that percentage. Liquid Glass
+uses a reference of 65. The separate selected paint keeps its own alpha.
+React passes the setting to `ThemeRoot` and Native uses `Kit.WithSurfaceOpacity`.
 Full theme migration still includes typography, detailed layout, window
 materials and the rest of the supported controls. DezirClip loads its
 existing CSS and preset catalog through the legacy product paths today. See the

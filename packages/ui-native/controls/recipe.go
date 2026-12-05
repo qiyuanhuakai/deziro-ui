@@ -31,6 +31,7 @@ type shadowRoles struct {
 
 type paint struct {
 	fill     ui.Color
+	fillRole string
 	text     ui.Color
 	border   ui.Color
 	gradient *gradientRoles
@@ -59,6 +60,7 @@ type recipeBook struct {
 	popupFallback                 ui.Color
 	controlHeight, controlPadding float32
 	tabHeight, tabBorderWidth     float32
+	tabSurfaceOpacityReference    int
 }
 
 type controlState struct {
@@ -84,6 +86,7 @@ type compiledMode struct {
 		BackdropSaturation                        *float32
 		ControlHeight, ControlPadding, FontSize   *float32
 		TabHeight, TabBorderWidth                 *float32
+		TabSurfaceOpacityReference                *int
 	}
 	Recipes map[string]map[string]paintRoles
 }
@@ -216,6 +219,13 @@ func (m compiledMode) kit() (Kit, error) {
 		blurStrength: 1, backdropSaturation: 1, controlHeight: 34, controlPadding: 12,
 		tabBorderWidth: *t.BorderWidth,
 	}
+	if t.TabSurfaceOpacityReference != nil {
+		reference := *t.TabSurfaceOpacityReference
+		if reference < 1 || reference > 100 || m.Recipes["tab"]["default"].Fill == "" {
+			return Kit{}, fmt.Errorf("invalid tab surface opacity reference")
+		}
+		book.tabSurfaceOpacityReference = reference
+	}
 	if t.BlurStrength != nil {
 		if *t.BlurStrength < 0 || *t.BlurStrength > 1 {
 			return Kit{}, fmt.Errorf("invalid blur strength")
@@ -275,6 +285,7 @@ func (book *recipeBook) paint(component string, value paint, state controlState)
 	apply := func(roles paintRoles) {
 		if color, ok := book.colors[roles.Fill]; ok {
 			value.fill = color
+			value.fillRole = roles.Fill
 			value.gradient = nil
 		}
 		if roles.Gradient != nil {

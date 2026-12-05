@@ -66,12 +66,27 @@ func TabStrip(c *ui.Context, options TabsOptions, appearance TabAppearance) (Tab
 	return options.Tabs[selected], active
 }
 
+// TabStrip draws styled tabs separately from their panel. Stretch gives each
+// option an equal share of the available width.
+func (k Kit) TabStrip(c *ui.Context, options TabsOptions, stretch bool) (TabOption, ui.Element) {
+	appearance := TabAppearance{
+		Tab: func(button ui.Element, tab TabOption, active bool) {
+			if stretch {
+				button.Basis(0).Grow(1).MinWidth(0)
+			}
+			k.styleButtonPart(c, button, ButtonOptions{Label: tab.Label, Primary: active}, tab.Disabled, true)
+		},
+	}
+	if stretch {
+		appearance.List = func(list ui.Element) { list.FillWidth() }
+	}
+	return TabStrip(c, options, appearance)
+}
+
 // Tabs draws the panel belonging to the application-owned selection.
 func (k Kit) Tabs(c *ui.Context, options TabsOptions) {
 	ui.Column(c).Gap(6).Children(func() {
-		tab, trigger := TabStrip(c, options, TabAppearance{Tab: func(button ui.Element, tab TabOption, active bool) {
-			k.styleButtonPart(c, button, ButtonOptions{Label: tab.Label, Primary: active}, tab.Disabled, true)
-		}})
+		tab, trigger := k.TabStrip(c, options, false)
 		TabPanel(c, tab, trigger)
 	})
 }

@@ -142,13 +142,15 @@ function RecipeTools() {
   const [open, setOpen] = useState(false);
   const [track, setTrack] = useState("north");
   const [tab, setTab] = useState<"overview" | "details" | "offline">("overview");
+  const [surfaceOpacity, setSurfaceOpacity] = useState<number | undefined>();
   const [authorTheme, setAuthorTheme] = useState<
     typeof switchyard | typeof plain | typeof migrated | typeof builtinRecipes[number][1]
   >(switchyard);
   const [compact, setCompact] = useState(false);
   const [query, setQuery] = useState("");
   const theme = { ...authorTheme.modes[mode], mode };
-  return <ThemeRoot theme={theme} motion="reduce" material={material} density={compact ? "compact" : "comfortable"}>
+  return <ThemeRoot theme={theme} motion="reduce" material={material} surfaceOpacity={surfaceOpacity}
+    density={compact ? "compact" : "comfortable"}>
     <section aria-label="Switchyard project form">
       <Card aria-label="Signal card">
         <Button tone="primary">Apply signal</Button>
@@ -161,6 +163,7 @@ function RecipeTools() {
         { id: "details", label: "Details", panel: <>Signal details</> },
         { id: "offline", label: "Offline", panel: null, disabled: true },
       ]} />
+      <Button onClick={() => setSurfaceOpacity(value => value === 0 ? undefined : 0)}>Toggle tab surface opacity</Button>
       <Button onClick={() => setMode(current => current === "light" ? "dark" : "light")}>Switch mode</Button>
       <Button onClick={() => { setAuthorTheme(plain); setMaterial("auto"); }}>Use plain theme</Button>
       <Button onClick={() => setCompact(true)}>Use compact controls</Button>

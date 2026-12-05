@@ -7,10 +7,12 @@ import (
 )
 
 type Kit struct {
-	appearance     *ui.Theme
-	recipes        *recipeBook
-	opaqueOverlays bool
-	compact        bool
+	appearance        *ui.Theme
+	recipes           *recipeBook
+	opaqueOverlays    bool
+	compact           bool
+	surfaceOpacity    int
+	hasSurfaceOpacity bool
 }
 
 // NewKit resolves an explicit palette. A zero Kit uses the current context's theme.
@@ -34,6 +36,13 @@ func (k Kit) Theme(c *ui.Context) *ui.Theme {
 // WithCompactControls applies the compact size to buttons and fields in this Kit.
 func (k Kit) WithCompactControls() Kit {
 	k.compact = true
+	return k
+}
+
+// WithSurfaceOpacity adjusts surfaces whose recipes opt in to host opacity.
+func (k Kit) WithSurfaceOpacity(percent int) Kit {
+	k.surfaceOpacity = min(100, max(0, percent))
+	k.hasSurfaceOpacity = true
 	return k
 }
 
@@ -129,6 +138,13 @@ func (k Kit) styleButtonPart(c *ui.Context, button ui.Element, options ButtonOpt
 		width = k.recipes.borderWidth
 		if tab {
 			width = k.recipes.tabBorderWidth
+		}
+		if component == "tab" && k.hasSurfaceOpacity && k.recipes.tabSurfaceOpacityReference > 0 && style.gradient == nil {
+			role := k.recipes.components["tab"]["default"].Fill
+			if style.fillRole == role {
+				reference := k.recipes.tabSurfaceOpacityReference
+				style.fill.A = uint8(min(255, (int(style.fill.A)*k.surfaceOpacity+reference/2)/reference))
+			}
 		}
 	}
 	style.applyDecoration(button, k.recipes).Border(width, style.border).Center()

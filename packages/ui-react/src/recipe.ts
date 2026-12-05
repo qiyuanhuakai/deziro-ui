@@ -18,6 +18,7 @@ export const RecipeContext = createContext<{
   opaque: boolean;
   strength?: number;
   saturation?: number;
+  tabOpacityFactor?: number;
 } | null>(null);
 
 export function backdropFilter(blur: number, opaque: boolean, strength?: number, saturation?: number) {
@@ -47,7 +48,15 @@ export function useRecipeStyle(component: RecipeComponent, fallback?: RecipeComp
     for (const part of parts) {
       const role = recipe[state]?.[part];
       const value = role === undefined ? undefined : theme.colors[role];
-      if (typeof value === "string") style[`--deziro-recipe-${state}-${part}`] = value;
+      if (typeof value !== "string") continue;
+      const key = `--deziro-recipe-${state}-${part}`;
+      style[key] = value;
+      if (component === "tab" && preferred && part === "fill" && role === preferred.default?.fill &&
+          theme.tabOpacityFactor !== undefined && /^#[\da-f]{6}([\da-f]{2})?$/i.test(value)) {
+        const alpha = value.length === 9 ? Number.parseInt(value.slice(7), 16) : 255;
+        const applied = Math.min(255, Math.round(alpha * theme.tabOpacityFactor));
+        style[key] = value.slice(0, 7) + applied.toString(16).padStart(2, "0");
+      }
     }
     const gradient = recipe[state]?.gradient;
     if (gradient && gradient.angle >= 0 && gradient.angle <= 360) {

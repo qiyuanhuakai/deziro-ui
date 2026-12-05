@@ -44,6 +44,8 @@ test("schema errors reject the whole document", () => {
     [source => { source.recipes.primaryButton.default.gradient = { from: "accent", to: "focus", angle: 135 }; }, /cannot combine gradient/],
     [source => { source.recipes.field.default = { gradient: { from: "accent", to: "focus", angle: 135 } }; }, /field.default does not support gradients/],
     [source => { source.tokens.backdropSaturation = 3.1; }, /backdropSaturation/],
+    [source => { source.tokens.tabSurfaceOpacityReference = 0; }, /tabSurfaceOpacityReference/],
+    [source => { source.tokens.tabSurfaceOpacityReference = 65; delete source.recipes.tab.default.fill; }, /tab opacity requires a solid default tab fill/],
     [source => { source.recipes.dialog.default.backdropBlur = "missing"; }, /unknown backdrop blur/],
     [source => { source.recipes.card.default.backdropBlur = "blur"; }, /card does not support backdrop blur/],
     [source => { source.recipes.button = { default: { shadow: {x: 3, y: 3, blur: -1, color: "text"} } }; }, /shadow\/blur/],
@@ -66,6 +68,8 @@ test("backdrop strength inherits and can be turned off in one mode", () => {
   assert.equal(modes.light.tokens.blurStrength, 0.14);
   assert.equal(modes.dark.tokens.blur, 0.8);
   assert.equal(modes.dark.tokens.blurStrength, 0);
+  assert.equal(modes.light.tokens.tabSurfaceOpacityReference, 65);
+  assert.equal(modes.dark.tokens.tabSurfaceOpacityReference, 65);
 });
 
 test("unknown, cross-type and circular references are rejected", () => {

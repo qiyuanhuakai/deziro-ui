@@ -153,12 +153,24 @@
             "fill": "tabSurface",
             "text": "tabInk",
             "border": "tabBorder",
-            "radius": 0
+            "radius": 0,
+            "shadow": {
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "color": "shadow"
+            }
           },
           "selected": {
             "fill": "tabSelected",
             "text": "tabSelectedInk",
-            "border": "tabSelectedBorder"
+            "border": "tabSelectedBorder",
+            "shadow": {
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "color": "empty"
+            }
           },
           "hover": {
             "border": "focus"
@@ -385,12 +397,24 @@
             "fill": "tabSurface",
             "text": "tabInk",
             "border": "tabBorder",
-            "radius": 0
+            "radius": 0,
+            "shadow": {
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "color": "shadow"
+            }
           },
           "selected": {
             "fill": "tabSelected",
             "text": "tabSelectedInk",
-            "border": "tabSelectedBorder"
+            "border": "tabSelectedBorder",
+            "shadow": {
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "color": "empty"
+            }
           },
           "hover": {
             "border": "focus"

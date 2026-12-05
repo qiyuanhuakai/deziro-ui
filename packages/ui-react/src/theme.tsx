@@ -24,6 +24,7 @@ export interface ThemeTokens {
   fontSize?: number;
   tabHeight?: number;
   tabBorderWidth?: number;
+  tabSurfaceOpacityReference?: number;
   success?: string;
   warning?: string;
   danger?: string;
@@ -72,22 +73,25 @@ export interface ThemeRootProps {
   dir?: "ltr" | "rtl";
   className?: string;
   material?: "auto" | "opaque";
+  surfaceOpacity?: number;
   children: ReactNode;
 }
 
 export function ThemeRoot({
-  theme, overrides, density = "comfortable", motion, dir, className, material = "auto", children,
+  theme, overrides, density = "comfortable", motion, dir, className, material = "auto", surfaceOpacity, children,
 }: ThemeRootProps) {
   const inheritedMotion = useContext(MotionContext);
   const resolvedMotion = motion ?? inheritedMotion;
   const tokens = { ...theme.tokens, ...overrides };
   const compact = density === "compact";
   const opaque = material === "opaque";
+  const tabOpacityFactor = surfaceOpacity !== undefined && Number.isFinite(surfaceOpacity) && tokens.tabSurfaceOpacityReference
+    ? Math.min(100, Math.max(0, surfaceOpacity)) / tokens.tabSurfaceOpacityReference : undefined;
   const layout = JSON.stringify([theme.id, theme.mode, density, dir, tokens.fontSize, tokens.controlHeight,
     tokens.controlPadding, tokens.borderWidth, tokens.tabHeight, tokens.tabBorderWidth]);
   const recipeTheme = theme.recipes ? {
     colors: { ...theme.colors, ...tokens }, recipes: theme.recipes,
-    opaque, strength: tokens.blurStrength, saturation: tokens.backdropSaturation,
+    opaque, strength: tokens.blurStrength, saturation: tokens.backdropSaturation, tabOpacityFactor,
   } : null;
   const style = {
     colorScheme: theme.mode,

@@ -8,6 +8,7 @@
   "license": "GPL-3.0-or-later",
   "tokens": {
     "blurStrength": 0.14,
+    "tabSurfaceOpacityReference": 65,
     "colors": {
       "background": "#f5f8ff",
       "surface": "#ffffffb8",

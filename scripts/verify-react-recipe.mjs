@@ -104,6 +104,17 @@ export async function verifyScopedContrast(page) {
         assert.deepEqual(metrics, tabMetrics[theme], `${theme} ${mode} tab metrics`);
         await textContrast(overview, "selected tab", theme, mode);
         await textContrast(details, "unselected tab", theme, mode);
+        if (theme === "Liquid Glass") {
+          const toggleOpacity = form.getByRole("button", { name: "Toggle tab surface opacity", exact: true });
+          const backgroundColor = locator => locator.evaluate(tab => getComputedStyle(tab).backgroundColor);
+          const selectedPaint = await backgroundColor(overview);
+          const defaultPaint = await backgroundColor(details);
+          await toggleOpacity.click();
+          assert.equal(rgba(await backgroundColor(details))[3], 0, `${mode} transparent tab`);
+          assert.equal(await backgroundColor(overview), selectedPaint, `${mode} selected tab ignores surface opacity`);
+          await toggleOpacity.click();
+          assert.equal(await backgroundColor(details), defaultPaint);
+        }
         await field.focus();
         const focus = await field.evaluate(element => {
           const { outlineColor, outlineStyle, outlineWidth, outlineOffset } = getComputedStyle(element);

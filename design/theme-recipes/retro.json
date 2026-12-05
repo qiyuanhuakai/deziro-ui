@@ -172,8 +172,14 @@
       }
     },
     "tab": {
-      "default": { "fill": "tabSurface", "text": "tabInk", "border": "tabBorder", "radius": "tabCorner" },
-      "selected": { "fill": "tabSelected", "text": "tabSelectedInk", "border": "tabSelectedBorder" },
+      "default": {
+        "fill": "tabSurface", "text": "tabInk", "border": "tabBorder", "radius": "tabCorner",
+        "shadow": { "x": 2, "y": 2, "blur": 0, "color": "shadow" }
+      },
+      "selected": {
+        "fill": "tabSelected", "text": "tabSelectedInk", "border": "tabSelectedBorder",
+        "shadow": { "x": 0, "y": 0, "blur": 0, "color": "empty" }
+      },
       "hover": { "border": "focus" },
       "pressed": { "border": "tabSelectedBorder" },
       "disabled": { "fill": "tabSurface", "text": "muted", "border": "tabBorder" }

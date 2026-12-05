@@ -346,8 +346,12 @@ built 28 rows and visited 36 keys at both sizes. Caller data initialization
 is timed separately by each fixture. The tests verify that changing logical
 selection does not move the viewport, a failed page can be retried, and an
 advanced cursor can request again even if the visible row count stays the
-same. The Native fixture also verifies its first visible item across a row
-height change.
+same. The Native fixture also verifies its first visible item across uneven
+height changes and removal. Removing the first visible item exposes the next
+item in its place. For a geometry change within the same collection, advance
+`VirtualListOptions.LayoutKey` to align the first visible item with the top of
+the viewport. This handles cases where the previous offset would exceed the
+new row height. Calling `Reset` still takes precedence.
 
 ## Radial actions
 

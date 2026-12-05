@@ -282,6 +282,8 @@ func verifyVirtualList() {
 	state.List.Selected = &selected
 	var ids []int
 	height := float32(28)
+	mixedHeights := false
+	var layoutKey uint64
 	page := patterns.VirtualListPage{OnRequest: func() { requests++ }}
 	var view *ui.Tester
 	for _, count := range []int{2_000, 100_000} {
@@ -301,10 +303,16 @@ func verifyVirtualList() {
 				ui.Column(c).Fill().Children(func() {
 					patterns.VirtualList(c, state, patterns.VirtualListOptions{
 						Count: len(ids), Label: "File shelf", Page: page,
-						ItemKey: func(index int) any { keys++; return ids[index] },
+						LayoutKey: layoutKey,
+						ItemKey:   func(index int) any { keys++; return ids[index] },
 						Row: func(row ui.ListRow) {
 							builds++
-							ui.Text(row.Context, "File "+strconv.Itoa(ids[row.Index])).Height(height)
+							id := ids[row.Index]
+							rowHeight := height
+							if mixedHeights {
+								rowHeight += float32(id%3) * 18
+							}
+							ui.Text(row.Context, "File "+strconv.Itoa(id)).Height(rowHeight)
 						},
 					})
 				})
@@ -335,7 +343,39 @@ func verifyVirtualList() {
 		}
 		fmt.Printf("Verified Native list %d files, caller index %s, scroll built %d rows and visited %d keys\n",
 			count, indexTime, builds, keys)
+		mixedHeights = true
+		view.Frame()
+		withMixedHeights, _ := state.List.Visible()
+		if withMixedHeights != afterScroll {
+			panic(fmt.Sprintf("unequal row heights moved the reading anchor from %d to %d", afterScroll, withMixedHeights))
+		}
+		nextID := ids[withMixedHeights+1]
+		ids = slices.Delete(ids, withMixedHeights, withMixedHeights+1)
+		view.Frame()
+		afterRemoval, _ := state.List.Visible()
+		if ids[afterRemoval] != nextID {
+			panic(fmt.Sprintf("removing the reading anchor exposed file %d, want next file %d", ids[afterRemoval], nextID))
+		}
+		tall := afterRemoval
+		for ids[tall]%3 != 2 {
+			tall++
+		}
+		state.List.ScrollTo(tall, ui.Start)
+		view.Frame()
+		view.Scroll(100, 100, 0, 48)
+		partiallyVisible, _ := state.List.Visible()
+		if partiallyVisible != tall {
+			panic(fmt.Sprintf("could not place the tall row at the viewport top: got %d, want %d", partiallyVisible, tall))
+		}
+		mixedHeights = false
+		layoutKey++
+		view.Frame()
+		shortened, _ := state.List.Visible()
+		if shortened != tall {
+			panic(fmt.Sprintf("shortening the reading anchor moved the viewport from %d to %d", tall, shortened))
+		}
 	}
+	fmt.Println("Verified Native reading position across unequal row heights and removal")
 	page.Phase = patterns.PageReady
 	state.List.ScrollToEnd()
 	view.Frame()
@@ -357,6 +397,12 @@ func verifyVirtualList() {
 	view.Frame()
 	if requests != 3 {
 		panic("advancing the cursor with the same row count did not request the next page")
+	}
+	state.Reset()
+	layoutKey++
+	view.Frame()
+	if first, _ := state.List.Visible(); first != 0 {
+		panic(fmt.Sprintf("layout change overrode resetting the list: first row is %d", first))
 	}
 }
 

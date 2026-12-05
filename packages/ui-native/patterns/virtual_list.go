@@ -8,12 +8,15 @@ type VirtualListState struct {
 	List      ui.ListState
 	requested bool
 	page      PageKey
+	layoutKey uint64
+	hasLayout bool
 }
 
 // Reset returns to the beginning of the list and retires its page demand.
 func (s *VirtualListState) Reset() {
 	s.List.ScrollTo(0, ui.Start)
 	s.requested = false
+	s.hasLayout = false
 }
 
 // PageKey combines a collection revision and a position supplied by the caller.
@@ -47,14 +50,24 @@ type VirtualListOptions struct {
 	// ItemKey must return a stable comparable identity. If omitted, the
 	// existing key function on state.List is used.
 	ItemKey func(index int) any
-	Row     func(ui.ListRow)
-	Empty   func()
-	Page    VirtualListPage
+	// LayoutKey changes when the caller changes row geometry within this collection.
+	// It keeps the first visible item and aligns its top with the viewport.
+	LayoutKey uint64
+	Row       func(ui.ListRow)
+	Empty     func()
+	Page      VirtualListPage
 }
 
 // VirtualList draws on the current UI thread. Page requests should schedule
 // I/O asynchronously and publish their phase and results back on that thread.
 func VirtualList(c *ui.Context, state *VirtualListState, options VirtualListOptions) ui.Element {
+	if state.hasLayout && state.layoutKey != options.LayoutKey {
+		if first, _ := state.List.Visible(); first >= 0 && options.Count > 0 {
+			state.List.ScrollTo(min(first, options.Count-1), ui.Start)
+		}
+	}
+	state.layoutKey = options.LayoutKey
+	state.hasLayout = options.Count > 0
 	outer := c.Theme()
 	if options.ListTheme != nil {
 		c.SetTheme(options.ListTheme)

@@ -139,6 +139,29 @@ async function verifyCompatibilityDialogs(page) {
   assert.equal(await count.textContent(), "1");
 }
 
+async function verifyRevisionDialog(page) {
+  const launch = page.getByRole("button", { name: "Add revision" });
+  await launch.click();
+  const dialog = page.getByRole("dialog", { name: "Name the revision" });
+  const input = dialog.getByRole("textbox", { name: "Revision name" });
+  const save = dialog.getByRole("button", { name: "Save revision" });
+  await input.waitFor();
+  assert.equal(await input.evaluate(node => node === node.ownerDocument.activeElement), true);
+  assert.equal(await save.isDisabled(), true);
+  await input.fill("Orchard proof");
+  await input.press("Enter");
+  await dialog.getByRole("button", { name: "Finish saving revision" }).waitFor();
+  assert.equal(await dialog.getAttribute("aria-busy"), "true");
+  assert.equal(await save.isDisabled(), true);
+  assert.equal(await dialog.getByRole("button", { name: "Discard revision" }).isDisabled(), true);
+  await page.keyboard.press("Escape");
+  assert.equal(await dialog.isVisible(), true);
+  await dialog.getByRole("button", { name: "Finish saving revision" }).click();
+  await dialog.waitFor({ state: "hidden" });
+  assert.equal(await launch.evaluate(node => node === node.ownerDocument.activeElement), true);
+  assert.equal(await page.getByRole("status", { name: "Saved revision" }).textContent(), "Orchard proof");
+}
+
 await build({ ...config, build: { minify: false, rollupOptions: { input: [join(config.root, "index.html"), join(config.root, "scope.html")] } } });
 const server = await preview({ ...config, preview: { host: "127.0.0.1", port: 0 } });
 let browser;
@@ -211,6 +234,7 @@ try {
   assert.equal(await drawing.getAttribute("aria-pressed"), "true");
   await drawing.press("Space");
   assert.equal(await drawing.getAttribute("aria-pressed"), "false");
+  await verifyRevisionDialog(page);
   await verifyCompatibilityDialogs(page);
   await verifyReactScopes(page, server.resolvedUrls.local[0]);
   await verifyReactRecipe(page);

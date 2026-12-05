@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Button, Field } from "@deziro/ui-react/controls";
+import { Button, DialogActions, DialogView, Field } from "@deziro/ui-react/controls";
 import { FieldGroup, FilterGroup, Header, SearchField } from "@deziro/ui-react/patterns";
 import { TextField } from "@deziro/ui-react/components/TextField";
 import { BackupActions, BackupDialog } from "@deziro/ui-react/components/BackupDialog";
@@ -80,4 +80,30 @@ function CompatibilityDialogs() {
   </section>;
 }
 
-createRoot(document.getElementById("root")!).render(<><ProjectHeader /><DocumentSearch /><ProjectEditor /><CompatibilityDialogs /></>);
+function RevisionDialog() {
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState("");
+  const field = useRef<HTMLInputElement>(null);
+  const dismiss = () => setOpen(false);
+  return <section aria-label="File revisions">
+    <Button onClick={() => setOpen(true)}>Add revision</Button>
+    <output aria-label="Saved revision">{saved}</output>
+    {open && <DialogView busy={saving} dismissOnBackdrop onDismiss={dismiss} initialFocus={field}>
+      {titleId => <form onSubmit={event => {
+        event.preventDefault();
+        if (name.trim() && !saving) setSaving(true);
+      }}>
+        <h2 id={titleId}>Name the revision</h2>
+        <Field label="Revision name" ref={field} readOnly={saving}
+          value={name} onChange={event => setName(event.currentTarget.value)} />
+        <DialogActions cancelLabel="Discard revision" confirmLabel="Save revision" busy={saving} submit
+          confirmDisabled={!name.trim()} onCancel={dismiss} />
+        {saving && <Button onClick={() => { setSaving(false); setSaved(name); dismiss(); }}>Finish saving revision</Button>}
+      </form>}
+    </DialogView>}
+  </section>;
+}
+
+createRoot(document.getElementById("root")!).render(<><ProjectHeader /><DocumentSearch /><ProjectEditor /><RevisionDialog /><CompatibilityDialogs /></>);

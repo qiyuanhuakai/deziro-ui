@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, type ComponentPropsWithoutRef, type RefObject } from "react";
 
-type ModalSurfaceProps = Omit<ComponentPropsWithoutRef<"dialog">, "open" | "onCancel"> & {
+export type ModalSurfaceProps = Omit<ComponentPropsWithoutRef<"dialog">, "open" | "onCancel"> & {
   onDismiss: () => void;
   busy?: boolean;
   dismissOnBackdrop?: boolean;

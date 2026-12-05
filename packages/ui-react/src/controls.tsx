@@ -19,8 +19,8 @@ export type { FieldProps } from "./field.js";
 export { Slider } from "./slider.js";
 export type { SliderProps } from "./slider.js";
 
-export { Dialog } from "./dialog.js";
-export type { DialogProps } from "./dialog.js";
+export { Dialog, DialogActions, DialogView } from "./dialog.js";
+export type { DialogActionsProps, DialogProps, DialogViewProps } from "./dialog.js";
 export { ContextMenu, Menu, Select } from "./choices.js";
 export type { Choice, ContextMenuProps, MenuOption, MenuProps, SelectProps } from "./choices.js";
 

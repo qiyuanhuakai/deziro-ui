@@ -1,5 +1,5 @@
 import { useId, useRef } from "react";
-import { ModalSurface } from "../modal-surface.js";
+import { DialogActions, DialogView } from "../dialog.js";
 
 export interface ConfirmDialogProps {
   open: boolean;
@@ -21,26 +21,19 @@ function Confirmation({
   onConfirm,
   onClose
 }: Omit<ConfirmDialogProps, "open">) {
-  const titleId = useId();
   const messageId = useId();
   const cancel = useRef<HTMLButtonElement>(null);
 
   return (
-    <ModalSurface className="modal-overlay confirm-dialog-overlay" onDismiss={onClose} dismissOnBackdrop
-      aria-labelledby={titleId} aria-describedby={messageId} initialFocus={cancel}>
-      <div className={["confirm-dialog", themeClass].filter(Boolean).join(" ")}>
+    <DialogView className="modal-overlay confirm-dialog-overlay" onDismiss={onClose} dismissOnBackdrop
+      aria-describedby={messageId} initialFocus={cancel}>
+      {titleId => <div className={["confirm-dialog", themeClass].filter(Boolean).join(" ")}>
         <div className="confirm-dialog-title" id={titleId}>{title}</div>
         <div className="confirm-dialog-message" id={messageId}>{message}</div>
-        <div className="confirm-dialog-buttons">
-          <button type="button" ref={cancel} className="confirm-dialog-button" onClick={onClose}>
-            {cancelLabel}
-          </button>
-          <button type="button" className="confirm-dialog-button primary" onClick={onConfirm}>
-            {confirmLabel}
-          </button>
-        </div>
-      </div>
-    </ModalSurface>
+        <DialogActions cancelLabel={cancelLabel} confirmLabel={confirmLabel} onCancel={onClose} onConfirm={onConfirm}
+          cancelRef={cancel} classes={{ root: "confirm-dialog-buttons", cancel: "confirm-dialog-button", confirm: "confirm-dialog-button primary" }} />
+      </div>}
+    </DialogView>
   );
 }
 

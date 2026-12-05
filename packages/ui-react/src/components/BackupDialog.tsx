@@ -1,21 +1,20 @@
 import { useId, useRef, type ComponentProps, type ReactNode } from "react";
 import { Check } from "lucide-react";
 import { FieldView } from "../field.js";
-import { ModalSurface } from "../modal-surface.js";
+import { DialogActions, DialogView } from "../dialog.js";
 
 export function BackupDialog({ title, busy = false, onClose, children, footer }: {
   title: string; busy?: boolean; onClose: () => void; children: ReactNode; footer: ReactNode;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
-  const titleId = useId();
-  return <ModalSurface className="data-modal-overlay" aria-labelledby={titleId}
+  return <DialogView className="data-modal-overlay"
     initialFocus={heading} busy={busy} dismissOnBackdrop onDismiss={onClose}>
-    <div className="data-modal-content">
+    {titleId => <div className="data-modal-content">
       <h2 ref={heading} className="data-modal-title" id={titleId} tabIndex={-1}>{title}</h2>
       <div className="data-modal-body">{children}</div>
       {footer}
-    </div>
-  </ModalSurface>;
+    </div>}
+  </DialogView>;
 }
 
 export function BackupChoices<T extends string>({ label, value, options, disabled, onChange }: {
@@ -68,8 +67,7 @@ export function BackupActions({ cancel, submit, busy, disabled, onCancel, onSubm
   cancel: string; submit: string; busy?: boolean; disabled?: boolean;
   onCancel: () => void; onSubmit: () => void;
 }) {
-  return <div className="data-modal-actions">
-    <button type="button" className="data-btn data-btn-cancel" onClick={onCancel} disabled={busy}>{cancel}</button>
-    <button type="button" className="data-btn data-btn-primary" onClick={onSubmit} disabled={busy || disabled}>{submit}</button>
-  </div>;
+  return <DialogActions cancelLabel={cancel} confirmLabel={submit} onCancel={onCancel} onConfirm={onSubmit}
+    busy={busy} confirmDisabled={disabled}
+    classes={{ root: "data-modal-actions", cancel: "data-btn data-btn-cancel", confirm: "data-btn data-btn-primary" }} />;
 }

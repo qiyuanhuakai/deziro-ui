@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useMemo, useRef, type Key, type ReactNode, type Ref } from "react";
+import { Component, useCallback, useEffect, useImperativeHandle, useMemo, useRef, type Key, type ReactNode, type Ref, type RefObject } from "react";
 import { Virtuoso, type Components, type ListRange, type VirtuosoHandle, type VirtuosoProps } from "react-virtuoso";
 import { createScrollCoalescer } from "./scroll-coalesce.js";
+import { useThemeLayout } from "./theme.js";
 
 export type VirtualListHandle = VirtuosoHandle;
 
@@ -26,6 +27,8 @@ export interface VirtualListProps<Row, Context = undefined> {
   itemKey(item: Row): Key;
   renderItem(item: Row, index: number): ReactNode;
   layout?: Context;
+  /** Change when caller-owned styling changes row geometry. Scoped theme changes are detected automatically. */
+  layoutKey?: string | number;
   components?: Components<Row, VirtualListContext<Context>>;
   overscan?: VirtuosoProps<Row, Context>["overscan"];
   increaseViewportBy?: VirtuosoProps<Row, Context>["increaseViewportBy"];
@@ -36,6 +39,97 @@ export interface VirtualListProps<Row, Context = undefined> {
   onScrollFrame?: (offset: number) => void;
   /** Unfiltered end notification for compatibility consumers. */
   onEndReached?: (index: number) => void;
+}
+
+interface ReadingPositionProps {
+  scroller: RefObject<HTMLElement | null>;
+  viewport: RefObject<VirtualListHandle | null>;
+  themeLayout: string;
+  layoutKey: VirtualListProps<unknown>["layoutKey"];
+  itemCount: number;
+  children: ReactNode;
+}
+
+interface ReadingPosition {
+  row: HTMLElement;
+  index: number;
+  fraction: number;
+}
+
+// Read the old row before React applies the new scope styles. Only rendered
+// rows are visited, and ordinary scrolling does not take snapshots.
+class KeepReadingPosition extends Component<ReadingPositionProps, object, ReadingPosition | null> {
+  private cancelRestore?: () => void;
+
+  getSnapshotBeforeUpdate(previous: ReadingPositionProps): ReadingPosition | null {
+    if (previous.themeLayout === this.props.themeLayout && previous.layoutKey === this.props.layoutKey) return null;
+    const scroller = this.props.scroller.current;
+    if (!scroller?.scrollTop) return null;
+    const top = scroller.getBoundingClientRect().top + scroller.clientTop;
+    for (const row of this.rows(scroller)) {
+      const bounds = row.getBoundingClientRect();
+      if (bounds.bottom > top && bounds.height > 0) {
+        return { row, index: Number(row.dataset.itemIndex),
+          fraction: Math.max(0, (top - bounds.top) / bounds.height) };
+      }
+    }
+    return null;
+  }
+
+  componentDidUpdate(_previous: ReadingPositionProps, _state: object, anchor: ReadingPosition | null) {
+    const scroller = this.props.scroller.current;
+    if (!anchor || !scroller) return;
+    this.cancelRestore?.();
+    const index = Math.min(anchor.index, this.props.itemCount - 1);
+    const view = scroller.ownerDocument.defaultView;
+    if (index < 0 || !view) return;
+    const inputEvents = ["wheel", "pointerdown", "keydown"] as const;
+    let remaining = 9;
+    let frame: number;
+    const cancel = () => {
+      view.cancelAnimationFrame(frame);
+      for (const event of inputEvents) scroller.removeEventListener(event, cancel);
+      this.cancelRestore = undefined;
+    };
+    // Virtuoso relays ResizeObserver results on a frame and can compensate
+    // again when the visible range changes. Check the rendered row during
+    // those updates instead of guessing its new absolute scroll offset.
+    const restore = () => {
+      if (remaining > 3) {
+        remaining--;
+        frame = view.requestAnimationFrame(restore);
+        return;
+      }
+      const row = scroller.contains(anchor.row) ? anchor.row
+        : this.rows(scroller).find(item => Number(item.dataset.itemIndex) === index);
+      if (row) {
+        const bounds = row.getBoundingClientRect();
+        const top = scroller.getBoundingClientRect().top + scroller.clientTop;
+        const adjustment = bounds.top + bounds.height * anchor.fraction - top;
+        if (Math.abs(adjustment) >= 1) scroller.scrollTop += adjustment;
+      } else if (remaining === 3) {
+        this.props.viewport.current?.scrollToIndex({ index, align: "start" });
+      }
+      if (--remaining > 0) frame = view.requestAnimationFrame(restore);
+      else cancel();
+    };
+    frame = view.requestAnimationFrame(restore);
+    for (const event of inputEvents) scroller.addEventListener(event, cancel, { passive: true });
+    this.cancelRestore = cancel;
+  }
+
+  componentWillUnmount() {
+    this.cancelRestore?.();
+  }
+
+  private rows(scroller: HTMLElement) {
+    return Array.from(scroller.querySelectorAll<HTMLElement>("[data-item-index][data-known-size]"))
+      .filter(row => row.closest("[data-virtuoso-scroller]") === scroller);
+  }
+
+  render() {
+    return this.props.children;
+  }
 }
 
 function PageStatus<Context>({ context }: { context?: VirtualListContext<Context> }) {
@@ -53,10 +147,17 @@ function PageStatus<Context>({ context }: { context?: VirtualListContext<Context
  * viewport movement. The caller may use the handle to reveal a chosen row.
  */
 export function VirtualList<Row, Context = undefined>({
-  ref, label, className, items, itemKey, renderItem, layout, components, overscan = 0, increaseViewportBy = 0,
+  ref, label, className, items, itemKey, renderItem, layout, layoutKey, components, overscan = 0, increaseViewportBy = 0,
   page, renderStatus, onRangeChange, onScroll, onScrollFrame, onEndReached,
 }: VirtualListProps<Row, Context>) {
   const wrapper = useRef<HTMLDivElement>(null);
+  const scrollerRef = useRef<HTMLElement>(null);
+  const viewport = useRef<VirtualListHandle>(null);
+  useImperativeHandle(ref, () => viewport.current!, []);
+  const themeLayout = useThemeLayout();
+  const bindScroller = useCallback((scroller: HTMLElement | Window | null) => {
+    scrollerRef.current = scroller && "scrollTop" in scroller ? scroller : null;
+  }, []);
   const lastRange = useRef<ListRange | null>(null);
   const requested = useRef<VirtualListPage["key"] | null>(null);
   const retrying = useRef<VirtualListPage["key"] | null>(null);
@@ -113,8 +214,10 @@ export function VirtualList<Row, Context = undefined>({
 
   return <div ref={wrapper} role={label ? "region" : undefined} aria-label={label} className={className}
     style={{ height: "100%", width: "100%" }}>
-    <Virtuoso ref={ref} data={items} computeItemKey={key} itemContent={render} components={slots} context={context}
-      style={{ height: "100%" }} endReached={endReached} rangeChanged={rangeChanged}
-      increaseViewportBy={increaseViewportBy} overscan={overscan} />
+    <KeepReadingPosition scroller={scrollerRef} viewport={viewport} themeLayout={themeLayout} layoutKey={layoutKey} itemCount={items.length}>
+      <Virtuoso ref={viewport} data={items} computeItemKey={key} itemContent={render} components={slots} context={context}
+        style={{ height: "100%" }} endReached={endReached} rangeChanged={rangeChanged} scrollerRef={bindScroller}
+        increaseViewportBy={increaseViewportBy} overscan={overscan} />
+    </KeepReadingPosition>
   </div>;
 }

@@ -212,6 +212,10 @@ createRoot(document.getElementById("sections-root")!).render(<SectionTools />);
 function FileShelf() {
   const [total, setTotal] = useState(2_000);
   const [selected, select] = useState(-1);
+  const [compact, setCompact] = useState(false);
+  const [alternateColor, setAlternateColor] = useState(false);
+  const [mixedHeights, setMixedHeights] = useState(false);
+  const [removed, setRemoved] = useState(() => new Set<number>());
   const viewport = useRef<VirtualListHandle>(null);
   const calls = useRef<number>(0);
   const source = useMemo(() => {
@@ -219,20 +223,35 @@ function FileShelf() {
     const rows = Array.from({ length: total }, (_, index) => ({ id: index, name: `File ${index}` }));
     return { rows, indexMs: performance.now() - start };
   }, [total]);
+  const rows = useMemo(() => removed.size === 0 ? source.rows : source.rows.filter(row => !removed.has(row.id)),
+    [source.rows, removed]);
   return <section aria-label="File shelf example" data-index-ms={source.indexMs}>
     <Button onClick={() => { setTotal(100_000); calls.current = 0; }}>Use large shelf</Button>
     <Button onClick={() => viewport.current?.scrollToIndex({ index: Math.floor(total / 2), align: "start" })}>Read middle files</Button>
     <Button onClick={() => select(total - 1)}>Select last file without scrolling</Button>
     <Button onClick={() => { calls.current = 0; }}>Reset row counter</Button>
     <Button onClick={event => { event.currentTarget.dataset.rowCalls = String(calls.current); }}>Read row counter</Button>
+    <Button onClick={() => setCompact(value => !value)}>Change shelf density</Button>
+    <Button onClick={() => setAlternateColor(value => !value)}>Change shelf color</Button>
+    <Button onClick={() => setMixedHeights(value => !value)}>Change shelf row heights</Button>
     <output aria-label="Selected file">{selected}</output>
-    <div style={{ height: 240 }}>
-      <VirtualList ref={viewport} label="Files" items={source.rows} itemKey={row => row.id} overscan={120}
-        renderItem={row => {
-          calls.current++;
-          return <div data-file={row.id} style={{ height: 28 }}>{row.name}</div>;
-        }} />
-    </div>
+    <ThemeRoot theme={paper} density={compact ? "compact" : "comfortable"}
+      overrides={{ controlHeight: 28, accent: alternateColor ? "#006050" : paper.tokens.accent }}>
+      <div style={{ height: 240 }}>
+        <VirtualList ref={viewport} label="Files" items={rows} itemKey={row => row.id} overscan={120}
+          layoutKey={mixedHeights ? "mixed" : "uniform"}
+          renderItem={row => {
+            calls.current++;
+            const rowHeight = mixedHeights ? `calc(var(--deziro-control-height) + ${row.id % 3 * 18}px)`
+              : "var(--deziro-control-height)";
+            return <div data-file={row.id} style={{ height: rowHeight }}>
+              <span>{row.name}</span> <button type="button" onClick={() => setRemoved(ids => new Set(ids).add(row.id))}>
+                Remove {row.name}
+              </button>
+            </div>;
+          }} />
+      </div>
+    </ThemeRoot>
   </section>;
 }
 

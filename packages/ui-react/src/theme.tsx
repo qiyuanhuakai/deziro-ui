@@ -37,6 +37,11 @@ export interface ResolvedTheme {
 
 const OverlayContext = createContext<HTMLElement | null>(null);
 const MotionContext = createContext<"system" | "reduce">("system");
+const ThemeLayoutContext = createContext("");
+
+export function useThemeLayout() {
+  return useContext(ThemeLayoutContext);
+}
 
 export function OverlayHost({ children }: { children: ReactNode }) {
   const [host, setHost] = useState<HTMLDivElement | null>(null);
@@ -76,6 +81,8 @@ export function ThemeRoot({
   const tokens = { ...theme.tokens, ...overrides };
   const compact = density === "compact";
   const opaque = material === "opaque";
+  const layout = JSON.stringify([theme.id, theme.mode, density, dir, tokens.fontSize, tokens.controlHeight,
+    tokens.controlPadding, tokens.borderWidth]);
   const recipeTheme = theme.recipes ? {
     colors: { ...theme.colors, ...tokens }, recipes: theme.recipes,
     opaque, strength: tokens.blurStrength, saturation: tokens.backdropSaturation,
@@ -113,7 +120,9 @@ export function ThemeRoot({
       dir={dir} style={style}>
       <MotionContext.Provider value={resolvedMotion}>
         <RecipeContext.Provider value={recipeTheme}>
-          <OverlayHost>{children}</OverlayHost>
+          <ThemeLayoutContext.Provider value={layout}>
+            <OverlayHost>{children}</OverlayHost>
+          </ThemeLayoutContext.Provider>
         </RecipeContext.Provider>
       </MotionContext.Provider>
     </div>

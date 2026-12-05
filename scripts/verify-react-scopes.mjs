@@ -291,6 +291,11 @@ async function verifyVirtualLists(page, button) {
   const scroller = target => target.getByTestId("virtuoso-scroller");
   const settle = () => page.evaluate(() => new Promise(resolve =>
     requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve)))));
+  const settleLayout = () => page.evaluate(() => new Promise(resolve => {
+    let frames = 8;
+    const frame = () => { if (--frames === 0) resolve(); else requestAnimationFrame(frame); };
+    requestAnimationFrame(frame);
+  }));
   const measures = [];
   for (const total of [2_000, 100_000]) {
     if (total > 2_000) await button("Use large shelf").click();
@@ -316,6 +321,71 @@ async function verifyVirtualLists(page, button) {
     assert.ok(mounted > 0 && mounted < 40 && calls > 0 && calls < 100, JSON.stringify({ total, mounted, calls }));
     measures.push({ total, mounted, calls, indexMs: Number(await shelf.getAttribute("data-index-ms")) });
   }
+
+  const readingPosition = () => scroller(files).evaluate(element => {
+    const top = element.getBoundingClientRect().top;
+    for (const row of element.querySelectorAll("[data-file]")) {
+      const bounds = row.getBoundingClientRect();
+      if (bounds.bottom > top) {
+        return { row: Number(row.getAttribute("data-file")), height: bounds.height,
+          fraction: (top - bounds.top) / bounds.height, scrollTop: element.scrollTop };
+      }
+    }
+    return null;
+  });
+  const waitForReadingPosition = ({ row, fraction, height }, direction) => page.waitForFunction(
+    ({ row, fraction, height, direction }) => {
+      const item = document.querySelector(`[data-file="${row}"]`);
+      const scroller = item?.closest('[data-testid="virtuoso-scroller"]');
+      if (!item || !scroller) return false;
+      const bounds = item.getBoundingClientRect();
+      const clippedFraction = (scroller.getBoundingClientRect().top - bounds.top) / bounds.height;
+      return (direction === 0 || (bounds.height - height) * direction > 0) && Math.abs(clippedFraction - fraction) < 0.06;
+    }, { row, fraction, height, direction }, { timeout: 5000 });
+  await scroller(files).evaluate(element => { element.scrollTop += 7; });
+  await settle();
+  const original = await readingPosition();
+  assert.ok(original && original.fraction > 0.15 && original.fraction < 0.4, JSON.stringify(original));
+  await button("Change shelf color").evaluate(element => element.click());
+  await settle();
+  assert.deepEqual(await readingPosition(), original);
+  await button("Change shelf density").evaluate(element => element.click());
+  await settleLayout();
+  await waitForReadingPosition(original, -1);
+  await settle();
+  const compact = await readingPosition();
+  assert.ok(compact && compact.height < original.height, JSON.stringify(compact));
+  assert.equal(compact.row, original.row, JSON.stringify({ original, compact }));
+  assert.ok(Math.abs(compact.fraction - original.fraction) < 0.06, JSON.stringify({ original, compact }));
+  await button("Change shelf row heights").evaluate(element => element.click());
+  await settleLayout();
+  await waitForReadingPosition(compact, 0);
+  await settle();
+  const mixed = await readingPosition();
+  assert.equal(mixed?.row, compact.row, JSON.stringify({ compact, mixed }));
+  assert.ok(Math.abs(mixed.fraction - compact.fraction) < 0.06, JSON.stringify({ compact, mixed }));
+  await files.getByRole("button", { name: `Remove File ${mixed.row}`, exact: true }).evaluate(element => element.click());
+  await settle();
+  const afterRemoval = await readingPosition();
+  assert.equal(afterRemoval?.row, mixed.row + 1, JSON.stringify({ mixed, afterRemoval }));
+  await scroller(files).evaluate(element => {
+    const tall = [...element.querySelectorAll("[data-file]")].find(row =>
+      Number(row.getAttribute("data-file")) % 3 === 2 && row.getBoundingClientRect().top >= element.getBoundingClientRect().top);
+    if (!tall) throw new Error("No tall row in the viewport");
+    const bounds = tall.getBoundingClientRect();
+    element.scrollTop += bounds.top - element.getBoundingClientRect().top + bounds.height * 0.75;
+  });
+  await settle();
+  const tall = await readingPosition();
+  assert.ok(tall && tall.row % 3 === 2 && tall.fraction > 0.7, JSON.stringify(tall));
+  await button("Change shelf row heights").evaluate(element => element.click());
+  await settleLayout();
+  await waitForReadingPosition(tall, -1);
+  await settle();
+  const shortened = await readingPosition();
+  assert.equal(shortened?.row, tall.row, JSON.stringify({ tall, shortened }));
+  assert.ok(Math.abs(shortened.fraction - tall.fraction) < 0.06, JSON.stringify({ tall, shortened }));
+  console.log("Verified packed shelf reading position across color, density, unequal row heights and removal");
 
   const pages = page.getByRole("region", { name: "File search results" });
   const requests = page.getByRole("status", { name: "Page requests" });

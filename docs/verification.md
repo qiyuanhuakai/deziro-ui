@@ -353,6 +353,13 @@ item in its place. For a geometry change within the same collection, advance
 the viewport. This handles cases where the previous offset would exceed the
 new row height. Calling `Reset` still takes precedence.
 
+React detects changes to a `ThemeRoot`'s layout and accepts `layoutKey` for
+caller-owned row sizing. The viewport restores the first visible row and the
+visible fraction after Virtuoso remeasures the list. Wheel, pointer and keyboard
+input can interrupt the restoration. The packed file shelf verifies unchanged
+pixel offsets for color changes, density changes, growing and strongly
+shrinking uneven rows, and the next visible item after removal.
+
 ## Radial actions
 
 The React `RadialMenu` from `@deziro/ui-react/patterns` and the Native

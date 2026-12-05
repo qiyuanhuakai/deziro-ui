@@ -366,6 +366,23 @@ its consequence, moves focus to Cancel, and returns focus to the trigger
 when the focused confirmation is canceled. Independent saved-filter
 fixtures verify keyboard cancellation while neighboring controls stay active.
 
+## Viewer toolbars
+
+The React `patterns` entry exports `ViewerToolbar`, `ViewerAction`,
+`ViewerPercentage` and `ViewerMagnification` with their public types.
+Import `styles/core.css` for the toolbar's layout and controls. Supply the
+viewer title and its actions. The product owns the current values, writes
+and any native window operations. The optional magnification controls wrap
+to their own row in narrow viewports. The packed Blueprint fixture uses
+the toolbar outside a desktop shell and verifies keyboard actions, slider
+value text, fit, actual size and the narrow layout.
+
+The Native kit exposes `ViewerToolbar` with caller-owned actions, an optional
+percentage and optional magnification. The magnification callback receives
+zero for fit or a numeric scale for actual size and proportional zoom.
+Testing covers arbitrary actions and zoom at two widths. The legacy preview
+toolbar exports compose the same controls.
+
 ## Native switch groups and resizable fields
 
 Use `controls.SwitchGroup` to render independent switches with a shared

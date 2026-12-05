@@ -2,6 +2,32 @@
 .about-settings-group .group-header h3 { margin: 0; width: 100%; }
 .about-group-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 0; border: 0; color: inherit; background: none; font: inherit; cursor: pointer; text-align: start; pointer-events: auto !important; }
 .about-group-toggle:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 4px; }
+.settings-group .group-header--static { cursor: default !important; }
+.settings-group .group-header--toggle { position: relative; }
+.settings-group > .group-content[hidden] { display: none; }
+.group-header--toggle h3 { width: 100%; min-width: 0; }
+.settings-group-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.settings-group-toggle > span { min-width: 0; overflow-wrap: anywhere; }
+.settings-group-toggle svg { flex: none; }
+.settings-group-toggle::after { content: ""; position: absolute; inset: 0; }
+.settings-group-toggle:focus-visible { outline: 2px solid var(--accent-color, currentColor); outline-offset: 4px; }
+@media (forced-colors: active) {
+  .settings-group-toggle:focus-visible { outline-color: Highlight; }
+}
 .about-build {
   grid-column: 1 / -1;
   min-width: 0;

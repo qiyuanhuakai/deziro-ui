@@ -181,6 +181,41 @@ async function verifyInlineConfirmation(page) {
   await filters.getByText("Filter removed").waitFor();
 }
 
+async function verifySettingsCards(page) {
+  const settings = page.getByRole("region", { name: "Document settings" });
+  const sharing = settings.getByRole("button", { name: "Sharing and review preferences" });
+  const indexing = settings.getByRole("button", { name: "文件索引与搜索选项" });
+  const panelId = await sharing.getAttribute("aria-controls");
+  const panel = settings.locator("[id=" + JSON.stringify(panelId) + "]");
+  assert.ok(panelId && panelId !== await indexing.getAttribute("aria-controls"));
+  assert.equal(await sharing.getAttribute("aria-expanded"), "false");
+  assert.equal(await panel.evaluate(element => element.hidden && element.inert), true);
+  assert.equal(await settings.getByRole("heading", { name: "Workspace limits" }).count(), 1);
+  assert.equal(await settings.getByRole("button", { name: "Workspace limits" }).count(), 0);
+  await settings.getByRole("button", { name: "Collapse sharing" }).focus();
+  await page.keyboard.press("Tab");
+  assert.equal(await sharing.evaluate(element => document.activeElement === element), true);
+  assert.equal(await sharing.evaluate(element => getComputedStyle(element).outlineStyle), "solid");
+  assert.equal(await sharing.evaluate(element => [...element.children].every(child =>
+    child.getBoundingClientRect().right <= element.getBoundingClientRect().right + 1)), true);
+  await page.keyboard.press("Space");
+  assert.equal(await sharing.getAttribute("aria-expanded"), "true");
+  await page.keyboard.press("Tab");
+  const reviewer = panel.getByRole("textbox", { name: "Project reviewer" });
+  assert.equal(await reviewer.evaluate(element => document.activeElement === element), true);
+  await settings.getByRole("button", { name: "Collapse sharing" }).evaluate(element => element.click());
+  assert.equal(await sharing.getAttribute("aria-expanded"), "false");
+  assert.equal(await sharing.evaluate(element => document.activeElement === element), true);
+  assert.equal(await reviewer.count(), 0);
+  await page.keyboard.press("Tab");
+  assert.equal(await indexing.evaluate(element => document.activeElement === element), true);
+  await page.keyboard.press("Enter");
+  assert.equal(await indexing.getAttribute("aria-expanded"), "true");
+  await page.keyboard.press("Enter");
+  assert.equal(await indexing.getAttribute("aria-expanded"), "false");
+  console.log("Verified packed settings cards at 200% zoom with keyboard, focus restoration and a fixed heading");
+}
+
 await build({ ...config, build: { minify: false, rollupOptions: { input: [join(config.root, "index.html"), join(config.root, "scope.html")] } } });
 const server = await preview({ ...config, preview: { host: "127.0.0.1", port: 0 } });
 let browser;
@@ -327,6 +362,7 @@ try {
   await verifyRevisionDialog(page);
   await verifyInlineConfirmation(page);
   await verifyCompatibilityDialogs(page);
+  await verifySettingsCards(page);
   await verifyReactScopes(page, server.resolvedUrls.local[0]);
   await verifyReactRecipe(page);
   await verifyScopedContrast(page);

@@ -7,10 +7,12 @@ import { TextField } from "@deziro/ui-react/components/TextField";
 import { BackupActions, BackupDialog } from "@deziro/ui-react/components/BackupDialog";
 import ConfirmDialog from "@deziro/ui-react/components/ConfirmDialog";
 import { TagDialog } from "@deziro/ui-react/components/TagDialog";
+import { SettingsSectionCard } from "@deziro/ui-react/components/SettingsSectionCard";
 import "@deziro/ui-react/styles/core.css";
 import "@deziro/ui-react/styles/components/modal.css";
 import "@deziro/ui-react/styles/components/data-settings.css";
 import "@deziro/ui-react/styles/components/tags.css";
+import "@deziro/ui-react/styles/components/settings.css";
 
 function ProjectEditor() {
   const [name, setName] = useState("Orchard");
@@ -183,4 +185,19 @@ function BlueprintLibrary() {
   </section>;
 }
 
-createRoot(document.getElementById("root")!).render(<OverlayHost><ProjectHeader /><DocumentSearch /><ProjectEditor /><BlueprintViewer /><BlueprintSelection /><BlueprintLibrary /><RevisionDialog /><SavedFilters /><CompatibilityDialogs /></OverlayHost>);
+function DocumentSettings() {
+  const [collapsed, setCollapsed] = useState(true);
+  const [indexClosed, setIndexClosed] = useState(true);
+  return <section aria-label="Document settings" style={{ width: 178, zoom: 2 }}>
+    <button type="button" onClick={() => setCollapsed(true)}>Collapse sharing</button>
+    <SettingsSectionCard title="Sharing and review preferences" collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)}>
+      <Field label="Project reviewer" />
+    </SettingsSectionCard>
+    <SettingsSectionCard title="文件索引与搜索选项" collapsed={indexClosed} onToggle={() => setIndexClosed(!indexClosed)}>
+      <Field label="Index prefix" />
+    </SettingsSectionCard>
+    <SettingsSectionCard title="Workspace limits" collapsed={false}><p>100 folders</p></SettingsSectionCard>
+  </section>;
+}
+
+createRoot(document.getElementById("root")!).render(<OverlayHost><ProjectHeader /><DocumentSearch /><ProjectEditor /><BlueprintViewer /><BlueprintSelection /><BlueprintLibrary /><RevisionDialog /><SavedFilters /><CompatibilityDialogs /><DocumentSettings /></OverlayHost>);

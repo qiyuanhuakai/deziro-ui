@@ -5,12 +5,16 @@ import { ModalSurface, type ModalSurfaceProps } from "./modal-surface.js";
 
 export interface DialogViewProps extends Omit<ModalSurfaceProps, "children" | "aria-labelledby"> {
   children: (titleId: string) => ReactNode;
+  scoped?: boolean;
 }
 
 /** A modal with caller-rendered content and a caller-chosen location and style. */
-export function DialogView({ children, ...surface }: DialogViewProps) {
+export function DialogView({ children, scoped = false, className, style, ...surface }: DialogViewProps) {
   const titleId = useId();
-  return <ModalSurface {...surface} aria-labelledby={titleId}>{children(titleId)}</ModalSurface>;
+  const paint = useRecipeStyle("dialog");
+  return <ModalSurface {...surface} aria-labelledby={titleId}
+    className={scoped ? ["deziro-dialog", className].filter(Boolean).join(" ") : className}
+    style={scoped && paint ? { ...paint, ...style } : style}>{children(titleId)}</ModalSurface>;
 }
 
 export interface DialogActionsProps {
@@ -46,10 +50,8 @@ export interface DialogProps {
 }
 
 function Modal({ title, children, ...modal }: Omit<DialogProps, "open">) {
-  const paint = useRecipeStyle("dialog");
-
   return (
-    <DialogView {...modal} className="deziro-dialog" style={paint}>
+    <DialogView {...modal} scoped>
       {titleId => <div className="deziro-dialog-content">
         <h2 id={titleId}>{title}</h2>
         <OverlayHost>{children}</OverlayHost>

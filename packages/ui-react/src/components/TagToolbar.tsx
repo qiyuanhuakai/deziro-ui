@@ -1,5 +1,7 @@
 import type { ComponentPropsWithRef, ReactNode } from "react";
 import { ChevronDown, Search, Tag, X } from "lucide-react";
+import { Button } from "../controls.js";
+import { useRecipeStyle } from "../recipe.js";
 import { BatchToolbar, SelectableRow, type SelectableRowProps } from "../selection.js";
 
 export function TagToolbar({ children }: { children: ReactNode }) {
@@ -34,26 +36,35 @@ interface TagSearchFieldProps extends ComponentPropsWithRef<"input"> {
   variant: "contents" | "rail" | "picker";
   onClear?: () => void;
   clearLabel?: string;
+  scoped?: boolean;
 }
 
-export function TagSearchField({ variant, className, clearLabel, onClear, ...input }: TagSearchFieldProps) {
+export function TagSearchField({ variant, className, clearLabel, onClear, scoped = false, style, ...input }: TagSearchFieldProps) {
   const scope = variant === "contents" ? "tag-manager-search" : `tag-manager-${variant}-search`;
-  return <div className={`search-container ${scope}`}>
-    <Search className="search-icon" size={variant === "contents" ? 14 : 13} aria-hidden="true" />
-    <input {...input} className={["search-input", className].filter(Boolean).join(" ")} />
-    {Boolean(input.value) && !input.disabled && onClear && <button type="button" className="btn-icon tag-manager-clear"
-      aria-label={clearLabel} onClick={onClear}><X size={13} aria-hidden="true" /></button>}
+  const paint = useRecipeStyle("field");
+  const ClearButton = scoped ? Button : "button";
+  return <div className={`${scoped ? "deziro-search-field" : "search-container"} ${scope}`}>
+    <Search className={scoped ? "deziro-search-icon" : "search-icon"}
+      size={variant === "contents" ? 14 : 13} aria-hidden="true" />
+    <input {...input} style={scoped && paint ? { ...paint, ...style } : style}
+      className={[scoped ? "deziro-field-input deziro-search-input" : "search-input", className].filter(Boolean).join(" ")} />
+    {Boolean(input.value) && !input.disabled && onClear && <ClearButton type="button"
+      className={scoped ? "tag-manager-clear" : "btn-icon tag-manager-clear"}
+      aria-label={clearLabel} onClick={onClear}><X size={13} aria-hidden="true" /></ClearButton>}
   </div>;
 }
 
 interface TagPickerTriggerProps extends ComponentPropsWithRef<"button"> {
   current: string;
+  scoped?: boolean;
 }
 
-export function TagPickerTrigger({ current, className, ...button }: TagPickerTriggerProps) {
+export function TagPickerTrigger({ current, className, scoped = false, ...button }: TagPickerTriggerProps) {
   const expanded = button["aria-expanded"];
-  return <button type="button" aria-haspopup="dialog" {...button}
-    className={["btn-icon tag-manager-current tag-manager-picker-trigger", (expanded === true || expanded === "true") && "active", className].filter(Boolean).join(" ")}>
+  const Trigger = scoped ? Button : "button";
+  return <Trigger type="button" aria-haspopup="dialog" {...button}
+    className={[!scoped && "btn-icon", "tag-manager-current tag-manager-picker-trigger",
+      !scoped && (expanded === true || expanded === "true") && "active", className].filter(Boolean).join(" ")}>
     <Tag size={14} aria-hidden="true" /><span>{current}</span><ChevronDown size={13} aria-hidden="true" />
-  </button>;
+  </Trigger>;
 }

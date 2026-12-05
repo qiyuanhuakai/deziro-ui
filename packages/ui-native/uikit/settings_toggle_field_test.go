@@ -74,6 +74,36 @@ func TestSettingsCardUsesItsContentRowSpacing(t *testing.T) {
 	}
 }
 
+func TestSettingsCardExposesItsDisclosureStateAndContent(t *testing.T) {
+	open, enabled := false, true
+	const title, setting = "Review preferences", "Show review history"
+	tester := ui.NewTester(func(c *ui.Context) {
+		(Kit{}).SettingsSectionCard(c, title, &open, func() {
+			(Kit{}).SettingsToggleField(c, &enabled, setting, "", "", false)
+		})
+	}, 320, 180)
+	closed, found := tester.AccessByRole(ui.RoleDisclosure, title)
+	if !found || !closed.Focusable || closed.Expanded || len(closed.Controls) != 0 {
+		t.Fatalf("closed card accessibility: %+v", closed)
+	}
+	if _, found := tester.Access(setting); found {
+		t.Fatal("collapsed settings content is still accessible")
+	}
+	if err := tester.Click(title); err != nil {
+		t.Fatal(err)
+	}
+	expanded, found := tester.AccessByRole(ui.RoleDisclosure, title)
+	if !found || !expanded.Expanded || len(expanded.Controls) != 1 || expanded.Controls[0] != title {
+		t.Fatalf("open card accessibility: %+v", expanded)
+	}
+	if _, found := tester.AccessByRole(ui.RoleGroup, title); !found {
+		t.Fatal("expanded settings panel has no accessible group")
+	}
+	if _, found := tester.Access(setting); !found {
+		t.Fatal("expanded settings content is missing")
+	}
+}
+
 func TestPrivacyDetectionSwitchesKeepTheirValuesWhenWrapping(t *testing.T) {
 	options := []PrivacyDetectionOption{
 		{Value: "phone", Label: "Phone numbers", Checked: true},

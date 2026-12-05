@@ -38,7 +38,7 @@ export function SettingsSectionCard({ title, collapsed, onToggle, className, chi
   children: ReactNode;
 }) {
   return <DisclosureView className={["settings-group", collapsed && "collapsed", className].filter(Boolean).join(" ")}
-    label={title} open={!collapsed} onOpenChange={() => onToggle?.()} panelClassName="group-content"
+    label={title} open={!collapsed} onOpenChange={() => onToggle?.()} panelClassName="group-content" labelledPanel={Boolean(onToggle)}
     renderTrigger={trigger => <GroupHeader title={title} collapsed={collapsed} trigger={onToggle ? trigger : undefined} />}>
     {!collapsed && children}
   </DisclosureView>;

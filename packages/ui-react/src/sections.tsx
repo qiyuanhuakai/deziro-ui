@@ -111,13 +111,15 @@ export interface DisclosureProps {
 
 export type DisclosureViewProps = DisclosureProps & ComponentPropsWithoutRef<"div"> & {
   panelClassName?: string;
+  labelledPanel?: boolean;
   renderTrigger: (props: TriggerProps) => ReactNode;
 };
 
 export function DisclosureView({
-  label, open, onOpenChange, disabled, children, panelClassName, renderTrigger, ...container
+  label, open, onOpenChange, disabled, children, panelClassName, labelledPanel, renderTrigger, ...container
 }: DisclosureViewProps) {
   const id = useId();
+  const triggerId = labelledPanel ? id + "-trigger" : undefined;
   const trigger = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const focusWithin = useRef(false);
@@ -133,10 +135,11 @@ export function DisclosureView({
 
   return <div {...container}>
     {renderTrigger({
-      ref: trigger, type: "button", disabled, "aria-expanded": open, "aria-controls": id,
+      id: triggerId, ref: trigger, type: "button", disabled, "aria-expanded": open, "aria-controls": id,
       onClick: () => onOpenChange(!open), children: label,
     })}
     <div id={id} ref={panel} className={panelClassName} hidden={!open} inert={!open}
+      role={labelledPanel ? "group" : undefined} aria-labelledby={triggerId}
       onFocus={() => { focusWithin.current = true; }}
       onBlur={event => {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) focusWithin.current = false;

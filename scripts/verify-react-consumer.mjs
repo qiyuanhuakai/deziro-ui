@@ -200,6 +200,7 @@ async function verifySettingsCards(page) {
     child.getBoundingClientRect().right <= element.getBoundingClientRect().right + 1)), true);
   await page.keyboard.press("Space");
   assert.equal(await sharing.getAttribute("aria-expanded"), "true");
+  assert.equal(await settings.getByRole("group", { name: "Sharing and review preferences" }).getAttribute("id"), panelId);
   await page.keyboard.press("Tab");
   const reviewer = panel.getByRole("textbox", { name: "Project reviewer" });
   assert.equal(await reviewer.evaluate(element => document.activeElement === element), true);

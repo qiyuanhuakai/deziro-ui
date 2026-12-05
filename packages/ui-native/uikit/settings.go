@@ -155,7 +155,8 @@ func (k Kit) settingsSectionCard(c *ui.Context, title string, open *bool, column
 		if open == nil {
 			row = ui.Row(c)
 		} else {
-			row = ui.ButtonBase(c).Label(title).Expanded(expanded).FocusRing(true).Cursor(ui.CursorPointer)
+			row = ui.ButtonBase(c).Role(ui.RoleDisclosure).Label(title).
+				Expanded(expanded).FocusRing(true).Cursor(ui.CursorPointer)
 		}
 		paint(row.FillWidth().Height(header.Height).AlignItems(ui.Center).Gap(8), k.animatePaint(row, header)).Children(func() {
 			text(c, title, header).Grow(1).Wrap().Translate(0, header.TranslateY).PassThrough()
@@ -173,6 +174,10 @@ func (k Kit) settingsSectionCard(c *ui.Context, title string, open *bool, column
 		}
 		if expanded {
 			body := ui.Column(c.Key("settings-section-content"))
+			if open != nil {
+				body.Role(ui.RoleGroup).Label(title).LabelledBy(row)
+				row.Controls(body)
+			}
 			if open != nil && duration > 0 {
 				body.Transition(ui.ElementTransition{Size: true, Duration: duration})
 			}

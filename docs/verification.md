@@ -359,6 +359,13 @@ focus, a disabled Confirm cannot run, a busy modal stays open, and closing
 returns focus to the opener. The compatibility Kit uses the same controls to
 render its editor, confirmation and scrollable dialog styles.
 
+For an action that stays in its own row, use `InlineConfirmation` from
+`@deziro/ui-react/patterns` or Native `controls`. The caller owns the open
+state, request and eventual write. The control names the confirmation and
+its consequence, moves focus to Cancel, and returns focus to the trigger
+when the focused confirmation is canceled. Independent saved-filter
+fixtures verify keyboard cancellation while neighboring controls stay active.
+
 ## Tabs and disclosure
 
 React exports `Tabs`, `Disclosure` and the unstyled `DisclosureView` from

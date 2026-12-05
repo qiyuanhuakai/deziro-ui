@@ -79,6 +79,7 @@ func main() {
 	verifySlider()
 	verifyModalBusy()
 	verifyCustomConfirmation()
+	verifyInlineConfirmation()
 	verifySections()
 	verifyControlledDisclosure()
 	verifyVirtualList()
@@ -614,6 +615,38 @@ func verifyCustomConfirmation() {
 		panic(fmt.Sprintf("dismissing the custom confirmation did not return focus (open=%v)", open))
 	}
 	fmt.Println("Verified custom Native file confirmation, guarded actions and focus restoration")
+}
+
+func verifyInlineConfirmation() {
+	var open, busy bool
+	view := ui.NewTester(func(c *ui.Context) {
+		controls.InlineConfirmation(c, controls.InlineConfirmationOptions{
+			Open: open, Label: "Remove file filter", Prompt: "The files will be kept.",
+			TriggerLabel: "Delete filter", OnRequest: func() { open = true },
+			DialogActionsOptions: controls.DialogActionsOptions{
+				CancelLabel: "Keep filter", ConfirmLabel: "Delete filter", Busy: busy,
+				OnCancel: func() { open = false }, OnConfirm: func() { busy = true },
+			},
+		}, controls.InlineConfirmationAppearance{})
+		ui.Button(c, "Add filter")
+	}, 280, 130)
+	if err := view.Click("Delete filter"); err != nil {
+		panic(err)
+	}
+	view.Frame()
+	if group, ok := view.AccessByRole(ui.RoleGroup, "Remove file filter"); !ok || group.Description != "The files will be kept." ||
+		!view.Focused("Keep filter") {
+		panic("inline confirmation did not name its consequence or focus the safe action")
+	}
+	view.Key(0, ui.KeyEscape)
+	view.Frame()
+	if open || !view.Focused("Delete filter") {
+		panic("inline cancellation did not return focus to the trigger")
+	}
+	if control, ok := view.AccessByRole(ui.RoleButton, "Add filter"); !ok || control.Disabled {
+		panic("inline confirmation blocked the surrounding application")
+	}
+	fmt.Println("Verified inline Native file filter confirmation and focus restoration")
 }
 
 func verifyScopes() {

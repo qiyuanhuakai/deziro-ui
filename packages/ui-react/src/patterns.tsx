@@ -28,3 +28,4 @@ export { RadialMenu, type RadialBand, type RadialDock, type RadialItem, type Rad
 
 export { SearchablePicker, type PickerItem, type SearchablePickerProps } from "./searchable-picker.js";
 export { StatusActions, type StatusActionsProps } from "./status-actions.js";
+export { InlineConfirmation, type InlineConfirmationProps } from "./inline-confirmation.js";

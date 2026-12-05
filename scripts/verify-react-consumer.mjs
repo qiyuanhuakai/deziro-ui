@@ -162,6 +162,25 @@ async function verifyRevisionDialog(page) {
   assert.equal(await page.getByRole("status", { name: "Saved revision" }).textContent(), "Orchard proof");
 }
 
+async function verifyInlineConfirmation(page) {
+  const filters = page.getByRole("region", { name: "Saved filters" });
+  const opener = filters.getByRole("button", { name: "Delete filter" });
+  const group = filters.getByRole("group", { name: "Remove filter" });
+  await opener.press("Enter");
+  const cancel = group.getByRole("button", { name: "Keep filter" });
+  await cancel.waitFor();
+  assert.equal(await cancel.evaluate(node => node === node.ownerDocument.activeElement), true);
+  assert.equal(await group.evaluate(node => node.ownerDocument.getElementById(node.getAttribute("aria-describedby")).textContent),
+    "The documents are kept.");
+  assert.equal(await filters.getByRole("button", { name: "Add a filter" }).isEnabled(), true);
+  await cancel.press("Escape");
+  await group.waitFor({ state: "detached" });
+  assert.equal(await opener.evaluate(node => node === node.ownerDocument.activeElement), true);
+  await opener.press("Enter");
+  await group.getByRole("button", { name: "Delete filter" }).click();
+  await filters.getByText("Filter removed").waitFor();
+}
+
 await build({ ...config, build: { minify: false, rollupOptions: { input: [join(config.root, "index.html"), join(config.root, "scope.html")] } } });
 const server = await preview({ ...config, preview: { host: "127.0.0.1", port: 0 } });
 let browser;
@@ -235,6 +254,7 @@ try {
   await drawing.press("Space");
   assert.equal(await drawing.getAttribute("aria-pressed"), "false");
   await verifyRevisionDialog(page);
+  await verifyInlineConfirmation(page);
   await verifyCompatibilityDialogs(page);
   await verifyReactScopes(page, server.resolvedUrls.local[0]);
   await verifyReactRecipe(page);

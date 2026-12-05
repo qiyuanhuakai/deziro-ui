@@ -3,6 +3,7 @@ import { useId, type ComponentPropsWithRef, type ReactNode } from "react";
 import { TextArea } from "./TextField";
 import { SettingsRemoveButton } from "./RemoveButton";
 import { SettingsToggle } from "./SettingsToggle";
+import { InlineConfirmation } from "../inline-confirmation.js";
 
 export function PrivacyRulesHeading({ label, count, id }: { label: string; count?: number; id?: string }) {
   return <div className="setting-item settings-section-title">
@@ -42,13 +43,12 @@ export function PrivacyRuleCard({ title, source, scope, identifier, created, rem
       {identifier}
       {created}
     </div>
-    {confirming ? <div className="privacy-rule-confirm" role="group" aria-label={confirming.label}>
-      <p>{confirming.prompt}</p>
-      <div className="setting-btn-group">
-        <button type="button" className="btn-icon settings-action" disabled={disabled} onClick={confirming.onCancel}>{confirming.cancelLabel}</button>
-        <SettingsRemoveButton label={removeLabel} disabled={disabled} onClick={confirming.onConfirm} />
-      </div>
-    </div> : <button type="button" className="btn-icon settings-action" disabled={disabled} onClick={onRequestRemove}>{removeLabel}</button>}
+    <InlineConfirmation open={!!confirming} disabled={disabled} label={confirming?.label ?? ""}
+      prompt={confirming?.prompt} triggerLabel={removeLabel} cancelLabel={confirming?.cancelLabel}
+      confirmLabel={removeLabel} onRequest={onRequestRemove}
+      onCancel={() => confirming?.onCancel()} onConfirm={() => confirming?.onConfirm()}
+      classes={{ trigger: "btn-icon settings-action", group: "privacy-rule-confirm", actions: "setting-btn-group", cancel: "btn-icon settings-action" }}
+      renderConfirm={(button, label) => <SettingsRemoveButton {...button} label={label} />} />
   </li>;
 }
 

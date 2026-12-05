@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, DialogActions, DialogView, Field } from "@deziro/ui-react/controls";
-import { FieldGroup, FilterGroup, Header, SearchField } from "@deziro/ui-react/patterns";
+import { FieldGroup, FilterGroup, Header, InlineConfirmation, SearchField } from "@deziro/ui-react/patterns";
 import { TextField } from "@deziro/ui-react/components/TextField";
 import { BackupActions, BackupDialog } from "@deziro/ui-react/components/BackupDialog";
 import ConfirmDialog from "@deziro/ui-react/components/ConfirmDialog";
@@ -106,4 +106,16 @@ function RevisionDialog() {
   </section>;
 }
 
-createRoot(document.getElementById("root")!).render(<><ProjectHeader /><DocumentSearch /><ProjectEditor /><RevisionDialog /><CompatibilityDialogs /></>);
+function SavedFilters() {
+  const [asking, setAsking] = useState(false);
+  const [removed, setRemoved] = useState(false);
+  return <section aria-label="Saved filters">
+    <p>{removed ? "Filter removed" : "Reviewed documents"}</p>
+    {!removed && <InlineConfirmation open={asking} label="Remove filter"
+      prompt="The documents are kept." triggerLabel="Delete filter" cancelLabel="Keep filter" confirmLabel="Delete filter"
+      onRequest={() => setAsking(true)} onCancel={() => setAsking(false)} onConfirm={() => setRemoved(true)} />}
+    <button type="button">Add a filter</button>
+  </section>;
+}
+
+createRoot(document.getElementById("root")!).render(<><ProjectHeader /><DocumentSearch /><ProjectEditor /><RevisionDialog /><SavedFilters /><CompatibilityDialogs /></>);

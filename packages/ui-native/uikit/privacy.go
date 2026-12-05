@@ -4,6 +4,7 @@ import (
 	"strconv"
 
 	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 )
 
 type PrivacyRuleCardOptions struct {
@@ -14,6 +15,10 @@ type PrivacyRuleCardOptions struct {
 }
 
 func (k Kit) PrivacyRulesHeading(c *ui.Context, label string, count *int) {
+	k.SettingsListHeading(c, label, count)
+}
+
+func (k Kit) SettingsListHeading(c *ui.Context, label string, count *int) {
 	style := k.style("privacyRulesHeading")
 	paint(ui.Row(c).FillWidth().AlignItems(ui.Center).Gap(8), style).Children(func() {
 		text(c, label, k.style("privacyRulesHeadingLabel")).Grow(1).Wrap()
@@ -24,50 +29,81 @@ func (k Kit) PrivacyRulesHeading(c *ui.Context, label string, count *int) {
 }
 
 func (k Kit) PrivacyRuleGrid(c *ui.Context, columns int, content func()) {
+	k.SettingsCardGrid(c, columns, content)
+}
+
+func (k Kit) SettingsCardGrid(c *ui.Context, columns int, content func()) {
 	ui.Grid(c).FillWidth().Columns(max(1, columns)).GapX(20).GapY(12).AlignItems(ui.Start).
 		Margin(8, 0, 0, 0).Children(content)
 }
 
 func (k Kit) PrivacyRuleCard(c *ui.Context, options PrivacyRuleCardOptions) {
+	k.SettingsInformationCard(c, SettingsInformationCardOptions{
+		Title: options.Title, Detail: options.Source, Description: options.Scope,
+		Metadata: []string{options.Identifier, options.Created},
+		Actions: func() {
+			k.SettingsInlineConfirmation(c, controls.InlineConfirmationOptions{
+				Open: options.Confirming, Label: options.ConfirmLabel, Prompt: options.Prompt,
+				TriggerLabel: options.RemoveLabel, OnRequest: options.OnRequestRemove,
+				DialogActionsOptions: controls.DialogActionsOptions{
+					CancelLabel: options.CancelLabel, ConfirmLabel: options.RemoveLabel,
+					Busy: options.Disabled, OnCancel: options.OnCancel, OnConfirm: options.OnConfirm,
+				},
+			})
+		},
+	})
+}
+
+type SettingsInformationCardOptions struct {
+	Title, Detail, Description string
+	Metadata                   []string
+	Actions                    func()
+}
+
+// SettingsInformationCard displays metadata with caller-supplied actions.
+func (k Kit) SettingsInformationCard(c *ui.Context, options SettingsInformationCardOptions) {
 	style := k.style("privacyRuleCard")
 	paint(ui.Column(c).AlignSelf(ui.Stretch).MinWidth(0).Gap(8), style).Children(func() {
 		ui.Row(c).FillWidth().Wrap().AlignItems(ui.Center).GapX(10).GapY(4).Children(func() {
 			text(c, options.Title, k.style("privacyRuleTitle")).Wrap()
-			text(c, options.Source, k.style("privacyRuleSource")).MinWidth(0).Wrap()
+			text(c, options.Detail, k.style("privacyRuleSource")).MinWidth(0).Wrap()
 		})
 		body := k.style("privacyRuleScope")
-		text(c, options.Scope, body).Wrap()
+		text(c, options.Description, body).Wrap()
 		ui.Column(c).FillWidth().Gap(4).Children(func() {
-			text(c, options.Identifier, body).Wrap()
-			text(c, options.Created, body).Wrap()
-		})
-		if !options.Confirming {
-			if k.privacyRuleAction(c, options.RemoveLabel, "privacyRuleAction", options.Disabled).Clicked() && options.OnRequestRemove != nil {
-				options.OnRequestRemove()
+			for _, line := range options.Metadata {
+				text(c, line, body).Wrap()
 			}
-			return
-		}
-		ui.Column(c).FillWidth().Gap(8).Role(ui.RoleGroup).Label(options.ConfirmLabel).Children(func() {
-			text(c, options.Prompt, body).Wrap()
-			ui.Row(c).Wrap().Gap(6).AlignItems(ui.Center).Children(func() {
-				if k.privacyRuleAction(c, options.CancelLabel, "privacyRuleCancel", options.Disabled).Clicked() && options.OnCancel != nil {
-					options.OnCancel()
-				}
-				if k.SettingsRemoveButton(c, options.RemoveLabel, false, options.Disabled).Clicked() && options.OnConfirm != nil {
-					options.OnConfirm()
-				}
-			})
 		})
+		if options.Actions != nil {
+			options.Actions()
+		}
 	})
 }
 
-func (k Kit) privacyRuleAction(c *ui.Context, label, widget string, disabled bool) ui.Element {
+func (k Kit) SettingsInlineConfirmation(c *ui.Context, options controls.InlineConfirmationOptions) {
+	controls.InlineConfirmation(c, options, controls.InlineConfirmationAppearance{
+		Trigger: func(button ui.Element) {
+			k.paintSettingsInlineAction(c, button, options.TriggerLabel, "privacyRuleAction")
+		},
+		Message: func() { text(c, options.Prompt, k.style("privacyRuleScope")).Wrap() },
+		Actions: controls.DialogActionsAppearance{
+			Row: func(row ui.Element) { row.Wrap().Gap(6).AlignItems(ui.Center).Justify(ui.Start) },
+			Button: func(button ui.Element, label string, confirm, _ bool) {
+				if confirm {
+					k.paintRemoveButton(c, button, label, false)
+				} else {
+					k.paintSettingsInlineAction(c, button, label, "privacyRuleCancel")
+				}
+			},
+		},
+	})
+}
+
+func (k Kit) paintSettingsInlineAction(c *ui.Context, button ui.Element, label, widget string) {
 	style := k.style(widget)
-	button := ui.ButtonBase(c).Label(label).Height(style.Height).AlignSelf(ui.Start).Center().
-		FocusRing(true).Disabled(disabled).Cursor(actionCursor(disabled))
-	paint(button, k.interactive(c, button, style, false)).
+	paint(button.Height(style.Height).AlignSelf(ui.Start).Center(), k.interactive(c, button, style, false)).
 		Children(func() { text(c, label, style).SingleLine().PassThrough() })
-	return button
 }
 
 // SourceExclusionField draws the full-width input used for application exclusions.

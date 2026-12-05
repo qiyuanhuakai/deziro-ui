@@ -93,13 +93,17 @@ func (k Kit) SettingsDataAction(c *ui.Context, label, action string, disabled bo
 var settingsExportIcon, settingsImportIcon = icon("Download"), icon("Upload")
 
 func (k Kit) SettingsRemoveButton(c *ui.Context, label string, iconOnly, disabled bool) ui.Element {
+	button := ui.ButtonBase(c).Label(label).Disabled(disabled).Cursor(actionCursor(disabled))
+	return k.paintRemoveButton(c, button, label, iconOnly)
+}
+
+func (k Kit) paintRemoveButton(c *ui.Context, button ui.Element, label string, iconOnly bool) ui.Element {
 	widget := "settingsRemove"
 	if iconOnly {
 		widget = "settingsRemoveIcon"
 	}
 	style := k.style(widget)
-	button := ui.ButtonBase(c).Label(label).Tooltip(label).Height(style.Height).Disabled(disabled).
-		AlignItems(ui.Center).Gap(5).Cursor(actionCursor(disabled))
+	button.Tooltip(label).Height(style.Height).AlignItems(ui.Center).Gap(5)
 	if iconOnly {
 		button.Width(style.Width).Center()
 	}

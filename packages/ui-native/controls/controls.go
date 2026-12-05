@@ -128,12 +128,16 @@ type FieldOptions struct {
 }
 
 func (k Kit) Field(c *ui.Context, value *string, options FieldOptions) ui.Element {
+	field := ui.TextInputBase(c, value).Label(options.Label).Placeholder(options.Placeholder).Disabled(options.Disabled).
+		ReadOnly(options.ReadOnly).Description(options.Description).Error(options.Error).Invalid(options.Invalid || options.Error != "")
+	return k.paintField(c, field, options)
+}
+
+func (k Kit) paintField(c *ui.Context, field ui.Element, options FieldOptions) ui.Element {
 	palette := k.Theme(c)
 	height, padding := k.controlDimensions()
 	invalid := options.Invalid || options.Error != ""
-	field := ui.TextInputBase(c, value).Label(options.Label).Placeholder(options.Placeholder).Disabled(options.Disabled).
-		ReadOnly(options.ReadOnly).Description(options.Description).Error(options.Error).Invalid(invalid).
-		Height(height).PaddingX(padding).Radius(k.componentRadius("field", palette.Radius)).FocusRing(true)
+	field.Height(height).PaddingX(padding).Radius(k.componentRadius("field", palette.Radius)).FocusRing(true)
 	style, width := paint{fill: palette.Surface, text: palette.Text, border: palette.Border}, float32(1)
 	if k.recipes != nil {
 		style = k.recipes.paint("field", style, controlState{

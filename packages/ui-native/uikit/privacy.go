@@ -108,7 +108,7 @@ func (k Kit) paintSettingsInlineAction(c *ui.Context, button ui.Element, label, 
 
 // SourceExclusionField draws the full-width input used for application exclusions.
 func (k Kit) SourceExclusionField(c *ui.Context, value *string, label, placeholder string) ui.Element {
-	return k.resizablePrivacyTextArea(c, value, label, placeholder, "privacySourceExclusion", 88)
+	return k.SettingsResizableTextArea(c, value, controls.FieldOptions{Label: label, Placeholder: placeholder}, FullWidthTextArea)
 }
 
 type PrivacyDetectionOption struct {
@@ -118,87 +118,64 @@ type PrivacyDetectionOption struct {
 
 // PrivacyDetectionOptions lays out labeled switches that wrap as a group.
 func (k Kit) PrivacyDetectionOptions(c *ui.Context, options []PrivacyDetectionOption, disabled bool, change func(string, bool)) {
+	switches := make([]controls.SwitchOption, 0, len(options))
+	for _, option := range options {
+		switches = append(switches, controls.SwitchOption{ID: option.Value, Label: option.Label, Checked: option.Checked})
+	}
+	k.SettingsSwitchGroup(c, controls.SwitchGroupOptions{Options: switches, Disabled: disabled, OnChange: change})
+}
+
+func (k Kit) SettingsSwitchGroup(c *ui.Context, options controls.SwitchGroupOptions) {
 	group, optionStyle, labelStyle := k.style("privacyDetectionOptions"), k.style("privacyDetectionOption"), k.style("privacyDetectionLabel")
 	switchStyle := k.style("settingsSwitch")
 	ui.Column(c).FillWidth().MinWidth(0).Padding(group.Margin[:]...).Children(func() {
-		ui.Row(c).FillWidth().MinWidth(0).Wrap().GapX(group.ColumnGap).GapY(group.RowGap).Children(func() {
-			for _, option := range options {
-				checked := option.Checked
-				control := ui.CheckboxBase(c.Key(option.Value), &checked).Label(option.Label).
-					AlignItems(ui.Center).Gap(optionStyle.ColumnGap).FocusRing(true).Disabled(disabled).Cursor(actionCursor(disabled))
-				control.Children(func() {
+		controls.SwitchGroup(c, options, controls.SwitchGroupAppearance{
+			Group: func(row ui.Element) { row.GapX(group.ColumnGap).GapY(group.RowGap) },
+			Switch: func(control ui.Element, option controls.SwitchOption) {
+				control.AlignItems(ui.Center).Gap(optionStyle.ColumnGap).Children(func() {
 					track := ui.Box(c).Size(switchStyle.Width, switchStyle.Height).Shrink(0).PassThrough()
-					if disabled {
+					if option.Disabled {
 						track.Opacity(k.style("settingsSwitchDisabled").Opacity)
 					}
-					k.paintSettingsSwitch(c, track, checked)
+					k.paintSettingsSwitch(c, track, option.Checked)
 					text(c, option.Label, labelStyle).Wrap().PassThrough()
 				})
-				if control.Changed() && change != nil {
-					change(option.Value, checked)
-				}
-			}
+			},
 		})
 	})
 }
 
 // PrivacyPatternsField draws the indented multiline input for custom detection patterns.
 func (k Kit) PrivacyPatternsField(c *ui.Context, value *string, label, placeholder string) ui.Element {
-	style := k.style("privacyPatternsField")
-	var field ui.Element
-	padding := k.style("privacyPatternsContainer").Padding
-	ui.Column(c).FillWidth().MinWidth(0).Padding(padding[:]...).Children(func() {
-		field = k.resizablePrivacyTextArea(c, value, label, placeholder, "privacyPatternsField", style.MinHeight)
-	})
-	return field
+	return k.SettingsResizableTextArea(c, value, controls.FieldOptions{Label: label, Placeholder: placeholder}, IndentedTextArea)
 }
 
-func (k Kit) resizablePrivacyTextArea(c *ui.Context, value *string, label, placeholder, widget string, minimum float32) ui.Element {
-	style := k.style(widget)
-	minimum = max(minimum, style.MinHeight)
-	wrapper := ui.Column(c).FillWidth().MinWidth(0)
-	type resizeState struct {
-		height, startHeight, startPointer float32
-		active                            bool
+type SettingsTextAreaLayout uint8
+
+const (
+	FullWidthTextArea SettingsTextAreaLayout = iota
+	IndentedTextArea
+)
+
+func (k Kit) SettingsResizableTextArea(c *ui.Context, value *string, options controls.FieldOptions, layout SettingsTextAreaLayout) ui.Element {
+	widget, minimum := "privacySourceExclusion", float32(88)
+	if layout == IndentedTextArea {
+		widget, minimum = "privacyPatternsField", 0
 	}
-	resize := ui.Local(wrapper, "text-area-resize", func() resizeState {
-		return resizeState{height: max(minimum, style.Height)}
-	})
-	height := max(minimum, resize.height)
-	var field ui.Element
-	wrapper.Children(func() {
-		field = k.styleField(c, ui.TextAreaBase(c, value).Label(label).Placeholder(placeholder).FillWidth(), widget).Height(height)
-		ui.Box(c).Absolute().Bottom(1).Right(1).Size(12, 12).Role(ui.RoleNone).Cursor(ui.CursorResizeNS).
-			HandleInput(func(event ui.InputEvent) bool {
-				if event.Button != 0 {
-					return false
-				}
-				// The corner moves with the field. Measure from the field's top edge.
-				pointer := height + event.Y
-				switch event.Kind {
-				case ui.InputPointerDown:
-					resize.active, resize.startHeight, resize.startPointer = true, height, pointer
-					return true
-				case ui.InputPointerMove:
-					if resize.active {
-						resize.height = max(minimum, resize.startHeight+pointer-resize.startPointer)
-						return true
-					}
-				case ui.InputPointerUp:
-					if resize.active {
-						resize.active = false
-						return true
-					}
-				}
-				return false
-			}).Draw(func(p *ui.Painter, r ui.Rect) {
-			x, y := r.X+r.W-2, r.Y+r.H-2
-			color := styleColor(style.Text).Alpha(0.55)
-			var grip ui.Path
-			grip.MoveTo(x-4, y).LineTo(x, y-4)
-			grip.MoveTo(x-8, y).LineTo(x, y-8)
-			p.StrokePath(&grip, 1, color)
+	style := k.style(widget)
+	color := styleColor(style.Text).Alpha(0.55)
+	render := func() ui.Element {
+		return controls.ResizableTextAreaView(c, value, controls.ResizableTextAreaOptions{
+			FieldOptions: options, InitialHeight: style.Height, MinHeight: max(minimum, style.MinHeight),
+		}, controls.ResizableTextAreaAppearance{
+			Field: func(field ui.Element) { k.styleField(c, field, widget) }, GripColor: &color,
 		})
-	})
+	}
+	if layout != IndentedTextArea {
+		return render()
+	}
+	var field ui.Element
+	padding := k.style("privacyPatternsContainer").Padding
+	ui.Column(c).FillWidth().MinWidth(0).Padding(padding[:]...).Children(func() { field = render() })
 	return field
 }

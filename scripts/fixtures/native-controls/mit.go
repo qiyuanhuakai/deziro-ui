@@ -80,6 +80,7 @@ func main() {
 	verifyModalBusy()
 	verifyCustomConfirmation()
 	verifyInlineConfirmation()
+	verifyProjectPreferences()
 	verifySections()
 	verifyControlledDisclosure()
 	verifyVirtualList()
@@ -647,6 +648,76 @@ func verifyInlineConfirmation() {
 		panic("inline confirmation blocked the surrounding application")
 	}
 	fmt.Println("Verified inline Native file filter confirmation and focus restoration")
+}
+
+func verifyProjectPreferences() {
+	kit := controls.NewKit(theme.Select("light"), false)
+	notifications, requests := false, 0
+	notes := "Draft project notes"
+	view := ui.NewTester(func(c *ui.Context) {
+		ui.Column(c).Children(func() {
+			controls.SwitchGroup(c, controls.SwitchGroupOptions{
+				Label: "Project notifications",
+				Options: []controls.SwitchOption{
+					{ID: "builds", Label: "Build results", Checked: notifications},
+					{ID: "archived", Label: "Archived runs", Disabled: true},
+				},
+				OnChange: func(id string, checked bool) {
+					if id != "builds" {
+						panic("the disabled notification dispatched a change")
+					}
+					notifications, requests = checked, requests+1
+				},
+			}, controls.SwitchGroupAppearance{})
+			kit.ResizableTextArea(c, &notes, controls.ResizableTextAreaOptions{
+				FieldOptions: controls.FieldOptions{Label: "Project notes"}, InitialHeight: 80, MinHeight: 60,
+			})
+		})
+	}, 330, 250)
+	view.Key(0, ui.KeyTab)
+	if !view.Focused("Build results") {
+		panic("the first notification switch is not reachable from the keyboard")
+	}
+	view.Key(0, ui.KeySpace)
+	if live, ok := view.AccessByRole(ui.RoleSwitch, "Build results"); !ok || !live.Checked || requests != 1 {
+		panic("keyboard activation did not dispatch the selected switch once")
+	}
+	if locked, ok := view.AccessByRole(ui.RoleSwitch, "Archived runs"); !ok || !locked.Disabled || locked.Checked {
+		panic("the archived notification did not remain disabled")
+	}
+	rect := func() ui.Rect {
+		bounds, found := view.Find("Project notes")
+		if !found {
+			panic("resizable project notes are missing")
+		}
+		return bounds
+	}
+	initial := rect()
+	x, y := initial.X+initial.W-5, initial.Y+initial.H-5
+	view.Press(x, y)
+	view.Move(x-8, y+23)
+	view.Move(x-10, y+47)
+	view.Release(x-10, y+47)
+	grown := rect()
+	if grown.H != initial.H+47 || grown.W != initial.W || notes != "Draft project notes" {
+		panic("resizing the notes changed their width or text, or lost pointer movement")
+	}
+	x, y = grown.X+grown.W-5, grown.Y+grown.H-5
+	view.Press(x, y)
+	view.Move(x, y-100)
+	if rect().H != 60 {
+		panic("the notes were resized below their minimum height")
+	}
+	view.CancelPress()
+	if rect() != grown {
+		panic("canceling the resize did not restore its starting height")
+	}
+	view.ClickAt(grown.X+12, grown.Y+12)
+	view.Type("Updated ")
+	if notes == "Draft project notes" {
+		panic("editing did not work after resizing")
+	}
+	fmt.Println("Verified Native project notification switches and resizable notes")
 }
 
 func verifyScopes() {

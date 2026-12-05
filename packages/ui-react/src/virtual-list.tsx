@@ -55,7 +55,6 @@ interface ReadingPositionProps<Row> {
 }
 
 interface ReadingPosition {
-  row: HTMLElement;
   index: number;
   key: Key;
   fraction: number;
@@ -77,8 +76,8 @@ class KeepReadingPosition<Row> extends Component<ReadingPositionProps<Row>, obje
       const bounds = row.getBoundingClientRect();
       if (bounds.bottom > top && bounds.height > 0) {
         const index = Number(row.dataset.itemIndex);
-        if (index < 0 || index >= previous.items.length) return null;
-        return { row, index, key: previous.itemKey(previous.items[index]),
+        if (!Number.isInteger(index) || index < 0 || index >= previous.items.length) return null;
+        return { index, key: previous.itemKey(previous.items[index]),
           fraction: Math.max(0, (top - bounds.top) / bounds.height) };
       }
     }
@@ -96,12 +95,8 @@ class KeepReadingPosition<Row> extends Component<ReadingPositionProps<Row>, obje
     const scroller = this.props.scroller.current;
     if (!anchor || !scroller) return;
     this.cancelRestore?.();
-    const { items, itemKey } = this.props;
-    const currentIndex = anchor.index < items.length && itemKey(items[anchor.index]) === anchor.key
-      ? anchor.index : items.findIndex(item => itemKey(item) === anchor.key);
-    const index = currentIndex >= 0 ? currentIndex : Math.min(anchor.index, items.length - 1);
     const view = scroller.ownerDocument.defaultView;
-    if (index < 0 || !view) return;
+    if (!this.props.items.length || !view) return;
     const inputEvents = ["wheel", "pointerdown", "keydown"] as const;
     let remaining = 9;
     let frame: number;
@@ -119,8 +114,15 @@ class KeepReadingPosition<Row> extends Component<ReadingPositionProps<Row>, obje
         frame = view.requestAnimationFrame(restore);
         return;
       }
-      const row = scroller.contains(anchor.row) ? anchor.row
-        : this.rows(scroller).find(item => Number(item.dataset.itemIndex) === index);
+      const { items, itemKey } = this.props;
+      const currentIndex = anchor.index < items.length && itemKey(items[anchor.index]) === anchor.key
+        ? anchor.index : items.findIndex(item => itemKey(item) === anchor.key);
+      const index = currentIndex >= 0 ? currentIndex : Math.min(anchor.index, items.length - 1);
+      if (index < 0) {
+        cancel();
+        return;
+      }
+      const row = this.rows(scroller, index)[0];
       if (row) {
         const bounds = row.getBoundingClientRect();
         const top = scroller.getBoundingClientRect().top + scroller.clientTop;
@@ -141,8 +143,9 @@ class KeepReadingPosition<Row> extends Component<ReadingPositionProps<Row>, obje
     this.cancelRestore?.();
   }
 
-  private rows(scroller: HTMLElement) {
-    return Array.from(scroller.querySelectorAll<HTMLElement>("[data-item-index][data-known-size]"))
+  private rows(scroller: HTMLElement, index?: number) {
+    const item = index === undefined ? "[data-item-index]" : `[data-item-index="${index}"]`;
+    return Array.from(scroller.querySelectorAll<HTMLElement>(`${item}[data-known-size]`))
       .filter(row => row.closest("[data-virtuoso-scroller]") === scroller);
   }
 

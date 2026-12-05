@@ -216,6 +216,7 @@ function FileShelf() {
   const [alternateColor, setAlternateColor] = useState(false);
   const [mixedHeights, setMixedHeights] = useState(false);
   const [shelfVisible, setShelfVisible] = useState(true);
+  const [inserted, setInserted] = useState(false);
   const [removed, setRemoved] = useState(() => new Set<number>());
   const viewport = useRef<VirtualListHandle>(null);
   const calls = useRef<number>(0);
@@ -224,8 +225,10 @@ function FileShelf() {
     const rows = Array.from({ length: total }, (_, index) => ({ id: index, name: `File ${index}` }));
     return { rows, indexMs: performance.now() - start };
   }, [total]);
-  const rows = useMemo(() => removed.size === 0 ? source.rows : source.rows.filter(row => !removed.has(row.id)),
-    [source.rows, removed]);
+  const rows = useMemo(() => {
+    const remaining = removed.size === 0 ? source.rows : source.rows.filter(row => !removed.has(row.id));
+    return inserted ? [{ id: -1, name: "Newly arrived file" }, ...remaining] : remaining;
+  }, [source.rows, removed, inserted]);
   return <section aria-label="File shelf example" data-index-ms={source.indexMs}>
     <Button onClick={() => { setTotal(100_000); calls.current = 0; }}>Use large shelf</Button>
     <Button onClick={() => viewport.current?.scrollToIndex({ index: Math.floor(total / 2), align: "start" })}>Read middle files</Button>
@@ -236,6 +239,7 @@ function FileShelf() {
     <Button onClick={() => setAlternateColor(value => !value)}>Change shelf color</Button>
     <Button onClick={() => setMixedHeights(value => !value)}>Change shelf row heights</Button>
     <Button onClick={() => setShelfVisible(value => !value)}>{shelfVisible ? "Hide shelf" : "Show shelf"}</Button>
+    <Button onClick={() => setInserted(true)}>Receive new file</Button>
     <output aria-label="Selected file">{selected}</output>
     <ThemeRoot theme={paper} density={compact ? "compact" : "comfortable"}
       overrides={{ controlHeight: 28, accent: alternateColor ? "#006050" : paper.tokens.accent }}>

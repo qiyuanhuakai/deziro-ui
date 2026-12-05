@@ -381,6 +381,7 @@ async function verifyVirtualLists(page, button) {
   await button("Hide shelf").click();
   await files.waitFor({ state: "hidden" });
   await button("Change shelf row heights").click();
+  await button("Receive new file").click();
   await button("Show shelf").click();
   await settleLayout();
   await waitForReadingPosition(tall, -1);

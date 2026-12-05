@@ -351,6 +351,14 @@ disabled actions and Escape while saving, and focus restoration when saving
 finishes. The compatibility backup, tag editor, and confirmation exports
 also use these primitives and retain their original theme classes.
 
+Native exposes `controls.DialogView` and `controls.DialogActions`. Use
+`RequestDialogFocus` when a caller-rendered form needs a specific initial
+field. It queues focus after MyGo has recorded the element that opened the
+overlay. The file confirmation fixture verifies that Cancel receives initial
+focus, a disabled Confirm cannot run, a busy modal stays open, and closing
+returns focus to the opener. The compatibility Kit uses the same controls to
+render its editor, confirmation and scrollable dialog styles.
+
 ## Tabs and disclosure
 
 React exports `Tabs`, `Disclosure` and the unstyled `DisclosureView` from

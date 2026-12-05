@@ -1,7 +1,8 @@
 import { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Button, DialogActions, DialogView, Field } from "@deziro/ui-react/controls";
-import { BatchToolbar, SelectableRow, FieldGroup, FilterGroup, Header, InlineConfirmation, SearchField, ViewerAction, ViewerMagnification, ViewerPercentage, ViewerToolbar, type ViewerZoom } from "@deziro/ui-react/patterns";
+import { OverlayHost } from "@deziro/ui-react/theme";
+import { AnchoredMenu, Button, DialogActions, DialogView, Field } from "@deziro/ui-react/controls";
+import { BatchToolbar, SelectableRow, FieldGroup, FilterGroup, Header, InlineConfirmation, SearchField, ViewerAction, ViewerMagnification, ViewerPercentage, ViewerToolbar, VirtualPicker, type ViewerZoom } from "@deziro/ui-react/patterns";
 import { TextField } from "@deziro/ui-react/components/TextField";
 import { BackupActions, BackupDialog } from "@deziro/ui-react/components/BackupDialog";
 import ConfirmDialog from "@deziro/ui-react/components/ConfirmDialog";
@@ -150,4 +151,36 @@ function BlueprintSelection() {
   </section>;
 }
 
-createRoot(document.getElementById("root")!).render(<><ProjectHeader /><DocumentSearch /><ProjectEditor /><BlueprintViewer /><BlueprintSelection /><RevisionDialog /><SavedFilters /><CompatibilityDialogs /></>);
+const libraryFiles = Array.from({ length: 1200 }, (_, index) => ({
+  id: String(index + 1), label: `Blueprint ${String(index + 1).padStart(4, "0")}`,
+}));
+
+function BlueprintLibrary() {
+  const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState("");
+  const [lastAction, setLastAction] = useState("");
+  const trigger = useRef<HTMLButtonElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  return <section aria-label="Blueprint library">
+    <button type="button" ref={trigger} aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(value => !value)}>Choose drawing</button>
+    {open && <VirtualPicker label="Search drawings" listLabel="Drawings" trigger={trigger} query={query}
+      items={libraryFiles.filter(item => item.label.toLowerCase().includes(query.toLowerCase()))} selected={selected}
+      rowHeight={32} visibleRows={5} empty={<span role="status">No drawings</span>}
+      renderOption={item => <span style={{ display: "block", height: 26 }}>{item.label}</span>}
+      onQueryChange={setQuery} onDismiss={() => setOpen(false)} onChoose={item => setSelected(item.id)} />}
+    <button type="button" id="blueprint-actions-trigger" ref={menuButton} aria-expanded={menu}
+      aria-haspopup="menu" onClick={() => setMenu(value => !value)}>Blueprint actions</button>
+    {menu && menuButton.current && <AnchoredMenu label="Blueprint actions" anchor={menuButton.current} align="end"
+      options={[
+        { id: "pending", label: "Pending work", disabled: true },
+        { id: "scan", label: "Scan drawing", icon: <span>+</span> },
+        { id: "export", label: "Export drawing", separatorBefore: true },
+      ]} onDismiss={() => setMenu(false)} onPick={setLastAction} />}
+    <output aria-label="Drawing number">{selected}</output>
+    <output aria-label="Drawing action">{lastAction}</output>
+  </section>;
+}
+
+createRoot(document.getElementById("root")!).render(<OverlayHost><ProjectHeader /><DocumentSearch /><ProjectEditor /><BlueprintViewer /><BlueprintSelection /><BlueprintLibrary /><RevisionDialog /><SavedFilters /><CompatibilityDialogs /></OverlayHost>);

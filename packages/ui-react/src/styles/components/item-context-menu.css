@@ -163,3 +163,8 @@
   cursor: default;
   opacity: 0.6;
 }
+
+.deziro-legacy-menu-item[data-separator-before] {
+  margin-block-start: 4px;
+  border-block-start: 1px solid var(--border-light, ButtonBorder);
+}

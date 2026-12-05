@@ -1,6 +1,6 @@
 import {
   useCallback, useId, useLayoutEffect, useRef, useState,
-  type KeyboardEvent,
+  type KeyboardEvent, type ReactNode,
 } from "react";
 import { OverlayPortal } from "./theme.js";
 import { useRecipeStyle } from "./recipe.js";
@@ -12,6 +12,8 @@ export interface Choice {
 }
 
 export interface MenuOption extends Choice {
+  icon?: ReactNode;
+  separatorBefore?: boolean;
   /** A branch opens another menu. An empty branch is disabled. */
   children?: readonly MenuOption[];
   /** Keep the menu visible after invoking this leaf action. */
@@ -48,7 +50,7 @@ function popupZoom(panel: HTMLElement, view: Window) {
   return zoom;
 }
 
-function positionPopup(panel: HTMLElement, anchor: HTMLElement, submenu: boolean, branches: boolean, point?: Point, legacy = false) {
+function positionPopup(panel: HTMLElement, anchor: HTMLElement, submenu: boolean, branches: boolean, point?: Point, legacy = false, align: "start" | "end" = "start") {
   const view = panel.ownerDocument.defaultView;
   if (!view) return;
   const edge = 8;
@@ -108,7 +110,8 @@ function positionPopup(panel: HTMLElement, anchor: HTMLElement, submenu: boolean
   const opensUp = panel.scrollHeight > below && above > below;
   panel.style.maxBlockSize = `${Math.max(0, Math.min(height, opensUp ? above : below))}px`;
 
-  const inlineStart = rtl ? bounds.right - panel.offsetWidth : bounds.left;
+  const rightAligned = align === "end" ? !rtl : rtl;
+  const inlineStart = rightAligned ? bounds.right - panel.offsetWidth : bounds.left;
   panel.style.left = `${placeRootInline(inlineStart)}px`;
   const top = opensUp ? bounds.top - gap - panel.offsetHeight : bounds.bottom + gap;
   panel.style.top = `${Math.max(edge, Math.min(top, viewportHeight - edge - panel.offsetHeight))}px`;
@@ -128,10 +131,12 @@ interface PopupProps {
   closeLevel?: () => void;
   onPick: (id: string) => void;
   legacy?: boolean;
+  align?: "start" | "end";
+  keepAnchor?: boolean;
 }
 
 function ChoicePopup({
-  id, labelledBy, label, anchor, point, role, options, selected, initial, closeAll, closeLevel, onPick, legacy = false,
+  id, labelledBy, label, anchor, point, role, options, selected, initial, closeAll, closeLevel, onPick, legacy = false, align, keepAnchor = Boolean(labelledBy),
 }: PopupProps) {
   const panelPaint = useRecipeStyle("menu");
   const itemPaint = useRecipeStyle("menuItem");
@@ -155,20 +160,20 @@ function ChoicePopup({
     panel.showPopover?.();
     const outside = (event: PointerEvent) => {
       const path = event.composedPath();
-      if (!path.includes(panel) && (!labelledBy || !path.includes(anchor))) dismiss.current(false);
+      if (!path.includes(panel) && (!keepAnchor || !path.includes(anchor))) dismiss.current(false);
     };
     if (!submenu) doc.addEventListener("pointerdown", outside, true);
     return () => {
       if (!submenu) doc.removeEventListener("pointerdown", outside, true);
       panel.hidePopover?.();
     };
-  }, [anchor, labelledBy, submenu]);
+  }, [anchor, keepAnchor, submenu]);
 
   useLayoutEffect(() => {
     const panel = ref.current;
     const view = panel?.ownerDocument.defaultView;
     if (!panel || !view) return;
-    const place = () => positionPopup(panel, anchor, submenu, hasBranches, point, legacy);
+    const place = () => positionPopup(panel, anchor, submenu, hasBranches, point, legacy, align);
     place();
     const observer = typeof ResizeObserver === "function" ? new ResizeObserver(place) : null;
     observer?.observe(panel);
@@ -180,7 +185,7 @@ function ChoicePopup({
       view.removeEventListener("resize", place);
       view.removeEventListener("scroll", place, true);
     };
-  }, [anchor, submenu, hasBranches, point, legacy]);
+  }, [anchor, submenu, hasBranches, point, legacy, align]);
 
   useLayoutEffect(() => {
     const panel = ref.current;
@@ -275,7 +280,7 @@ function ChoicePopup({
             aria-selected={role === "listbox" ? selected === value : undefined}
             aria-haspopup={hasMenu ? "menu" : undefined} aria-expanded={hasMenu ? expanded : undefined}
             aria-controls={expanded ? id + "-submenu" : undefined}
-            tabIndex={-1} className={itemClass} style={legacy ? undefined : itemPaint}
+            tabIndex={-1} data-separator-before={option.separatorBefore || undefined} className={itemClass} style={legacy ? undefined : itemPaint}
             onFocus={legacy ? () => setFocused(value) : undefined}
             onBlur={legacy ? () => setFocused(null) : undefined}
             onPointerMove={role === "menu" ? event => {
@@ -289,7 +294,9 @@ function ChoicePopup({
                 onPick(value);
               }
             }}>
-            {legacy ? <span className="item-context-menu__item-label">{label}</span> : label}
+            {legacy || option.icon ? <span className={legacy ? "item-context-menu__item-label" : "deziro-choice-label"}>
+              {option.icon && <span className="deziro-choice-icon" aria-hidden="true">{option.icon}</span>}{label}
+            </span> : label}
             {hasMenu && <span className={legacy ? "item-context-menu__item-arrow" : "deziro-submenu-arrow"}
               aria-hidden="true">{legacy ? "▶" : "›"}</span>}
           </button>
@@ -342,6 +349,27 @@ function ChoiceControl({
 
 export function Menu(props: MenuProps) {
   return <ChoiceControl {...props} role="menu" />;
+}
+
+export interface AnchoredMenuProps extends Omit<MenuProps, "disabled"> {
+  id?: string;
+  anchor: HTMLButtonElement;
+  align?: "start" | "end";
+  appearance?: "default" | "desktop";
+  onDismiss: () => void;
+}
+
+/** A menu opened by a caller-rendered button. Place its popup in the trigger's theme scope. */
+export function AnchoredMenu({ id, label, anchor, options, align, onDismiss, onPick, appearance }: AnchoredMenuProps) {
+  const fallback = useId();
+  return <OverlayPortal>
+    <ChoicePopup id={id ?? fallback} label={label} labelledBy={anchor.id || undefined} anchor={anchor} role="menu"
+      options={options} initial="selected" align={align} keepAnchor legacy={appearance === "desktop"}
+      closeAll={restoreFocus => {
+        if (restoreFocus) anchor.focus({ preventScroll: true });
+        onDismiss();
+      }} onPick={onPick} />
+  </OverlayPortal>;
 }
 
 export interface ContextMenuProps extends Omit<MenuProps, "disabled"> {

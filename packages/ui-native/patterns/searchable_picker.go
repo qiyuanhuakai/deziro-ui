@@ -17,6 +17,7 @@ type PickerItem struct {
 }
 
 type PickerResultsOptions struct {
+	RenderRow   func(index int, item PickerItem, active bool) ui.Element
 	Style       PickerStyle
 	Label       string
 	Count       int
@@ -83,7 +84,13 @@ func PickerResults(c *ui.Context, state *ui.ListState, options PickerResultsOpti
 		}
 
 		selected := options.Selected != nil && *options.Selected == index
-		row := PickerRow(c, item, selected, options.Style).Role(ui.RoleButton).Label(item.Label).Description(item.Detail)
+		var row ui.Element
+		if options.RenderRow != nil {
+			row = options.RenderRow(index, item, selected)
+		} else {
+			row = PickerRow(c, item, selected, options.Style)
+		}
+		row.Role(ui.RoleButton).Label(item.Label).Description(item.Detail)
 		if options.Disabled {
 			return
 		}

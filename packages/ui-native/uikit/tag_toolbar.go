@@ -6,6 +6,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
 )
 
 // TagPicker provides keyboard and text filtering in a compact toolbar.
@@ -222,6 +223,28 @@ type TagNavigationOptions struct {
 }
 
 func (k Kit) TagNavigation(c *ui.Context, options TagNavigationOptions) (ui.Element, bool) {
+	choices := make([]patterns.PickerChoice, len(options.Choices))
+	for index, item := range options.Choices {
+		choices[index] = patterns.PickerChoice{ID: item.ID,
+			PickerItem: patterns.PickerItem{Label: item.Label, Detail: strconv.FormatUint(item.Count, 10)}}
+	}
+	return k.LibraryPicker(c, LibraryPickerOptions{
+		Label: options.Label, SearchLabel: options.SearchLabel, CreateLabel: options.CreateLabel, EmptyLabel: options.EmptyLabel,
+		Selected: options.Selected, Choices: choices, OnChoose: options.OnChoose, OnCreate: options.OnCreate,
+		Match: func(choice patterns.PickerChoice, query string) bool { return MatchesTagName(choice.Label, query) },
+	})
+}
+
+type LibraryPickerOptions struct {
+	Label, SearchLabel, CreateLabel, EmptyLabel string
+	Selected                                    string
+	Choices                                     []patterns.PickerChoice
+	Match                                       func(patterns.PickerChoice, string) bool
+	OnChoose                                    func(string)
+	OnCreate                                    func()
+}
+
+func (k Kit) LibraryPicker(c *ui.Context, options LibraryPickerOptions) (ui.Element, bool) {
 	current := options.Label
 	for _, choice := range options.Choices {
 		if choice.ID == options.Selected {
@@ -231,110 +254,49 @@ func (k Kit) TagNavigation(c *ui.Context, options TagNavigationOptions) (ui.Elem
 	}
 	trigger := ui.ButtonBase(c).Height(27).Grow(1).MinWidth(72).AlignItems(ui.Center).Gap(5).
 		Label(options.Label + ": " + current).Tooltip(current).Cursor(ui.CursorPointer)
-	type pickerState struct {
-		open, focus          bool
-		query, previousQuery string
-		active               int
-	}
-	state := ui.Local(trigger, "tag-navigation", func() pickerState { return pickerState{} })
-	if trigger.Clicked() || !state.open && (trigger.Shortcut(0, ui.KeyDown) || trigger.Shortcut(0, ui.KeyUp)) {
-		if state.open {
-			state.open = false
-		} else {
-			*state = pickerState{open: true, focus: true}
-			for index, choice := range options.Choices {
-				if choice.ID == options.Selected {
-					state.active = index
-					break
-				}
-			}
-		}
-	}
-	style := k.style("tagPickerTrigger")
-	paint(trigger.Selected(state.open), k.interactive(c, trigger, style, state.open)).Children(func() {
-		ui.Icon(c, headerIcons["tag"]).Size(14, 14).Shrink(0).TextColor(styleColor(style.Text)).PassThrough()
-		text(c, current, style).Grow(1).MinWidth(0).SingleLine().PassThrough()
-		ui.Icon(c, chevronDown).Size(13, 13).Shrink(0).TextColor(styleColor(style.Text)).PassThrough()
-	})
 	width, height := c.Size()
-	ui.PopoverBase(c, trigger, &state.open, func(panel ui.Element) {
-		surface := k.style("contextMenu")
-		paint(panel.Width(min(420, max(0, width-12))).Translate(0, 3).Gap(6), surface)
-		choose := func(id string) {
-			state.open = false
-			trigger.Focus()
-			if options.OnChoose != nil {
-				options.OnChoose(id)
-			}
-		}
-		var input ui.Element
-		ui.Row(c).FillWidth().Gap(5).AlignItems(ui.Center).Children(func() {
-			ui.Column(c).Width(0).Grow(1).MinWidth(0).Children(func() {
-				input = k.TagSearch(c, TagSearchOptions{Variant: TagPickerSearch,
-					Query: &state.query, Label: options.SearchLabel})
+	open := patterns.AnchoredPicker(c, trigger, patterns.AnchoredPickerOptions{
+		Label: options.Label, Selected: options.Selected, Choices: options.Choices, Matches: options.Match, OnChoose: options.OnChoose,
+	}, patterns.AnchoredPickerAppearance{
+		RowHeight: 34, MaxHeight: max(38, min(height-165, 228)),
+		Trigger: func(control ui.Element, open bool) {
+			style := k.style("tagPickerTrigger")
+			paint(control.Selected(open), k.interactive(c, control, style, open)).Children(func() {
+				ui.Icon(c, headerIcons["tag"]).Size(14, 14).Shrink(0).TextColor(styleColor(style.Text)).PassThrough()
+				text(c, current, style).Grow(1).MinWidth(0).SingleLine().PassThrough()
+				ui.Icon(c, chevronDown).Size(13, 13).Shrink(0).TextColor(styleColor(style.Text)).PassThrough()
 			})
-			if options.OnCreate != nil {
-				if k.TagToolbarButton(c, HeaderAction{Icon: "add", Label: options.CreateLabel}).Clicked() {
-					state.open = false
+		},
+		Panel: func(panel ui.Element) {
+			paint(panel.Width(min(420, max(0, width-12))).Translate(0, 3).Gap(6), k.style("contextMenu"))
+		},
+		Query: func(query *string, dismiss func()) ui.Element {
+			var input ui.Element
+			ui.Row(c).FillWidth().Gap(5).AlignItems(ui.Center).Children(func() {
+				ui.Column(c).Width(0).Grow(1).MinWidth(0).Children(func() {
+					input = k.TagSearch(c, TagSearchOptions{Variant: TagPickerSearch, Query: query, Label: options.SearchLabel})
+				})
+				if options.OnCreate != nil && k.TagToolbarButton(c, HeaderAction{Icon: "add", Label: options.CreateLabel}).Clicked() {
+					dismiss()
 					options.OnCreate()
 				}
-			}
-		})
-		if state.focus {
-			input.Focus()
-			state.focus = false
-		}
-		if state.query != state.previousQuery {
-			state.previousQuery, state.active = state.query, 0
-		}
-		matches := make([]TagChoice, 0, len(options.Choices))
-		for _, choice := range options.Choices {
-			if MatchesTagName(choice.Label, state.query) {
-				matches = append(matches, choice)
-			}
-		}
-		if len(matches) == 0 {
-			text(c, options.EmptyLabel, k.style("settingsLabel")).Wrap()
-			return
-		}
-		state.active = min(state.active, len(matches)-1)
-		moved := false
-		if !input.Composing() {
-			before := state.active
-			if input.Shortcut(0, ui.KeyDown) {
-				state.active = (state.active + 1) % len(matches)
-			}
-			if input.Shortcut(0, ui.KeyUp) {
-				state.active = (state.active + len(matches) - 1) % len(matches)
-			}
-			moved = state.active != before
-		}
-		if input.Submitted() {
-			choose(matches[state.active].ID)
-			return
-		}
-		ui.Scroll(c).FillWidth().MaxHeight(max(38, min(height-165, 228))).Children(func() {
-			ui.Column(c).FillWidth().Children(func() {
-				for i, choice := range matches {
-					item := k.tagChoice(c, choice, choice.ID == options.Selected, i == state.active, false, true)
-					if moved && i == state.active {
-						item.ScrollIntoView()
-					}
-					if item.Clicked() {
-						choose(choice.ID)
-					}
-				}
 			})
-		})
+			return input
+		},
+		Option: func(choice patterns.PickerChoice, selected, active bool) ui.Element {
+			return k.libraryChoice(c, choice.PickerItem, selected, active, false, true)
+		},
+		Empty: func() { text(c, options.EmptyLabel, k.style("settingsLabel")).Wrap() },
 	})
-	return trigger, state.open
+	return trigger, open
 }
 
 func (k Kit) TagRailChoice(c *ui.Context, choice TagChoice, selected, collapsed bool) ui.Element {
-	return k.tagChoice(c, choice, selected, false, collapsed, false)
+	return k.libraryChoice(c, patterns.PickerItem{Label: choice.Label, Detail: strconv.FormatUint(choice.Count, 10)},
+		selected, false, collapsed, false)
 }
 
-func (k Kit) tagChoice(c *ui.Context, choice TagChoice, selected, active, collapsed, popup bool) ui.Element {
+func (k Kit) libraryChoice(c *ui.Context, choice patterns.PickerItem, selected, active, collapsed, popup bool) ui.Element {
 	widget := "settingsRailItem"
 	if selected {
 		widget = "settingsRailActive"
@@ -362,7 +324,7 @@ func (k Kit) tagChoice(c *ui.Context, choice TagChoice, selected, active, collap
 		}
 		text(c, choice.Label, style).Grow(1).MinWidth(0).SingleLine().PassThrough()
 		style.Size = 10
-		text(c, strconv.FormatUint(choice.Count, 10), style).SingleLine().Opacity(.65).PassThrough()
+		text(c, choice.Detail, style).SingleLine().Opacity(.65).PassThrough()
 	})
 	return button
 }

@@ -514,3 +514,20 @@ The independent file fixtures verify filtering, keyboard navigation,
 query focus, pointer activation and an empty result. The React fixture
 also sends a composing Enter and verifies that scrolling keeps the
 active file visible. Native verifies the accessible result description.
+
+`VirtualPicker` handles searchable catalogs with thousands of choices.
+Mount it while the caller's trigger is open. The browser keeps focus on
+the combobox, scrolls the virtual list to the highlighted result, and
+exposes an active descendant only while that row is mounted. Escape and
+activation restore the trigger. The caller provides the filtered rows and
+can render its own input and row content. For a button that opens a menu,
+`AnchoredMenu` uses the nearest overlay host and provides initial focus,
+disabled-item skipping and focus restoration.
+
+`patterns.AnchoredPicker` provides the virtualized equivalent for a Native
+trigger. An application supplies filtering and receives the selected ID;
+custom query and row renderers let the existing style recipes supply
+geometry. The independent Blueprint fixtures use 1,200 choices, assert
+that mounted or drawn rows stay bounded, and select the far endpoint with
+the keyboard. The packed browser fixture also checks composition, empty
+results, Escape and a button-anchored menu with a disabled first action.

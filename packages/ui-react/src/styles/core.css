@@ -4,6 +4,7 @@
 @import "./components/searchable-picker.css";
 @import "./components/viewer-toolbar.css";
 @import "./components/selection.css";
+@import "./components/virtual-picker.css";
 
 .deziro-button,
 .deziro-field-input,
@@ -352,3 +353,7 @@
     outline-offset: -1px;
   }
 }
+
+.deziro-choice-label { display: flex; align-items: center; gap: 8px; }
+.deziro-choice-icon { flex: none; display: inline-flex; align-items: center; }
+.deziro-choice-item[data-separator-before] { margin-block-start: 4px; border-block-start: 1px solid var(--deziro-border, ButtonBorder); }

@@ -32,3 +32,4 @@ export { InlineConfirmation, type InlineConfirmationProps } from "./inline-confi
 export { ViewerAction, ViewerMagnification, ViewerPercentage, ViewerToolbar } from "./viewer-toolbar.js";
 export type { ViewerActionProps, ViewerMagnificationProps, ViewerPercentageProps, ViewerToolbarProps, ViewerZoom } from "./viewer-toolbar.js";
 export { BatchToolbar, SelectableRow, type BatchToolbarProps, type RowSelection, type SelectableRowProps } from "./selection.js";
+export { VirtualPicker, type VirtualPickerItem, type VirtualPickerProps } from "./virtual-picker.js";

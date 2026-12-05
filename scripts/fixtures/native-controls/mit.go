@@ -87,6 +87,7 @@ func main() {
 	verifyVirtualList()
 	verifyRadialMenu()
 	verifySearchablePicker()
+	verifyAnchoredPicker()
 	verifyStatusActions()
 	verifyRecipe()
 }
@@ -241,6 +242,59 @@ func verifySearchablePicker() {
 		panic("an empty results viewport accepted an action or hid the caller's message")
 	}
 	fmt.Println("Verified searchable Native file picker with independent input and result actions")
+}
+
+func verifyAnchoredPicker() {
+	var choices []patterns.PickerChoice
+	for index := 1; index <= 1200; index++ {
+		choices = append(choices, patterns.PickerChoice{
+			ID: strconv.Itoa(index), PickerItem: patterns.PickerItem{Label: fmt.Sprintf("Blueprint %04d", index)},
+		})
+	}
+	var selected string
+	drawn := 0
+	view := ui.NewTester(func(c *ui.Context) {
+		trigger := ui.Button(c, "Choose drawing")
+		patterns.AnchoredPicker(c, trigger, patterns.AnchoredPickerOptions{
+			Label: "Drawings", Choices: choices, Selected: selected,
+			Matches:  func(item patterns.PickerChoice, query string) bool { return strings.Contains(item.Label, query) },
+			OnChoose: func(id string) { selected = id },
+		}, patterns.AnchoredPickerAppearance{
+			RowHeight: 30, MaxHeight: 120,
+			Query: func(value *string, _ func()) ui.Element {
+				return patterns.PickerQuery(c, value, "Search drawings", patterns.PickerStyle{Radius: 6})
+			},
+			Option: func(item patterns.PickerChoice, _, _ bool) ui.Element {
+				drawn++
+				return ui.ButtonBase(c).Height(30).Label(item.Label).Children(func() { ui.Text(c, item.Label) })
+			},
+		})
+	}, 360, 360)
+	if err := view.Click("Choose drawing"); err != nil {
+		panic(err)
+	}
+	drawn = 0
+	view.Frame()
+	if drawn == 0 || drawn > 32 {
+		panic(fmt.Sprintf("Native picker built %d rows from %d items", drawn, len(choices)))
+	}
+	if info, ok := view.AccessByRole(ui.RoleTextField, "Search drawings"); !ok || !info.Focused {
+		panic("opening Native picker did not focus its query")
+	}
+	view.Key(0, ui.KeyUp)
+	view.Key(0, ui.KeyEnter)
+	if selected != "1200" {
+		panic(fmt.Sprintf("Native picker selected %q instead of the last drawing", selected))
+	}
+	if err := view.Click("Choose drawing"); err != nil {
+		panic(err)
+	}
+	view.Type("0010")
+	view.Key(0, ui.KeyEnter)
+	if selected != "10" {
+		panic(fmt.Sprintf("Native picker selected %q after filtering, wanted 10", selected))
+	}
+	fmt.Println("Verified Native anchored picker query focus, virtualization and keyboard selection")
 }
 
 func verifySlider() {

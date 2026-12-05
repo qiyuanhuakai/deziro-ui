@@ -33,11 +33,12 @@ export interface SearchFieldProps {
   className?: string;
   inputClassName?: string;
   iconClassName?: string;
+  inputRole?: "searchbox" | "textbox";
 }
 
 export function SearchField({ label, placeholder = label, query, onQueryChange, inputRef, onActivate,
   onInteract, onCompositionChange, suggestions, className = "deziro-search-field",
-  inputClassName = "deziro-field-input deziro-search-input", iconClassName = "deziro-search-icon",
+  inputClassName = "deziro-field-input deziro-search-input", iconClassName = "deziro-search-icon", inputRole,
 }: SearchFieldProps) {
   const paint = useRecipeStyle("field");
   const localInput = useRef<HTMLInputElement>(null);
@@ -58,7 +59,7 @@ export function SearchField({ label, placeholder = label, query, onQueryChange, 
     <Search size={14} className={iconClassName} aria-hidden="true" />
     <input ref={input} type="text" className={`${inputClassName}${open ? " dropdown-open" : ""}`} style={paint}
       placeholder={placeholder} aria-label={label} value={query}
-      role={hasPopup ? "combobox" : undefined} aria-autocomplete={hasPopup ? "list" : undefined}
+      role={hasPopup ? "combobox" : inputRole} aria-autocomplete={hasPopup ? "list" : undefined}
       aria-expanded={hasPopup ? open : undefined} aria-controls={open ? id : undefined}
       onKeyDown={event => {
         if (popup.current) popup.current.handleInputKeyDown(event);

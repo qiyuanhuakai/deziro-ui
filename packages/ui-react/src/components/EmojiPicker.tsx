@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Search } from "lucide-react";
 import { TabsView, type TabsProps } from "../sections.js";
+import { SearchField } from "../search.js";
 
 export type EmojiTab = "emoji" | "symbols" | "favorites";
 
@@ -13,11 +14,16 @@ export function CharacterPanel({ children }: { children: ReactNode }) {
   return <div className="emoji-panel">{children}</div>;
 }
 
-export function CharacterSearch({ label, value, onChange }: {
+export function CharacterSearch({ label, value, onChange, scoped = false }: {
   label: string;
   value: string;
   onChange: (value: string) => void;
+  scoped?: boolean;
 }) {
+  if (scoped) {
+    return <SearchField className="emoji-search deziro-search-field" inputRole="searchbox"
+      label={label} query={value} onQueryChange={onChange} />;
+  }
   return <div className="emoji-search">
     <Search className="search-icon" size={14} aria-hidden="true" />
     <input className="search-input" type="text" role="searchbox" value={value}

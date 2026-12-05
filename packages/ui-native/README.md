@@ -14,6 +14,13 @@ when the caller sets `Expanded`. Native history cards accept
 `MetaTrailing` and `Details` slots. `uikit.ItemCardStatus` and
 `uikit.ItemCardTextDetails` give those slots the established card styles.
 
+`patterns.ItemCard` provides an accessible card with independent header,
+body, details, footer, and overlay slots. Its body receives the width left
+after the frame and leading control. Callers supply the text, state, and
+callbacks. The `uikit.Kit` methods `ItemCard`, `InsetItemCard`, and `SelectableItemCard` use
+the desktop catalog for the frame, badges, metadata, reordering grip, and
+compact hover toolbar. Existing HistoryCard callers use the same layout.
+
 `uikit.Kit.AttachContextMenu` uses the same menu behavior with a legacy
 Kit's widget styles. Its action callback runs while the menu is open so
 callers can refresh availability without building choices for every row.

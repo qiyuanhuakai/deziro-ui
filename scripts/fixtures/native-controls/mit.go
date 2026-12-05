@@ -89,7 +89,42 @@ func main() {
 	verifySearchablePicker()
 	verifyAnchoredPicker()
 	verifyStatusActions()
+	verifyItemCard()
 	verifyRecipe()
+}
+
+func verifyItemCard() {
+	kit := controls.NewKit(theme.Select("light"), false)
+	favorite, activated := false, 0
+	var bodyWidth float32
+	view := ui.NewTester(func(c *ui.Context) {
+		patterns.ItemCard(c, patterns.ItemCardOptions{
+			Label: "Budget file", Description: "Finance", Width: 200, Compact: true, Selected: favorite,
+			LeadingWidth: 28, Leading: func() { ui.Box(c).Width(24).Height(18) },
+			Header: func() { ui.Text(c, "Budget.xlsx") },
+			Body: func(width float32) {
+				bodyWidth = width
+				ui.Text(c, "Fiscal year estimates").PassThrough()
+			},
+			Footer: func() {
+				if kit.Button(c, controls.ButtonOptions{Label: "Favorite file"}).Clicked() {
+					favorite = !favorite
+				}
+			},
+			OnActivate: func() { activated++ },
+		})
+	}, 200, 130)
+	info, ok := view.AccessByRole(ui.RoleGroup, "Budget file")
+	if !ok || bodyWidth != 154 {
+		panic(fmt.Sprintf("Native file card did not expose its label and measure its body: %+v, width %.1f", info, bodyWidth))
+	}
+	if err := view.Click("Favorite file"); err != nil {
+		panic(err)
+	}
+	if !favorite || activated != 0 {
+		panic("Native file card did not preserve its independent child action")
+	}
+	fmt.Println("Verified the independent Native file card, body measurement and child action")
 }
 
 func verifyStatusActions() {

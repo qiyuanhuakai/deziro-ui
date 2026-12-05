@@ -2,7 +2,6 @@ package uikit
 
 import (
 	"strings"
-	"time"
 
 	"github.com/egoist/mygo/ui"
 	"github.com/go-text/typesetting/segmenter"
@@ -46,23 +45,12 @@ type HistoryCardOptions struct {
 	ReadOnly        bool
 }
 
-// HistoryReorder enables a local drag grip and Alt+arrow movement for a pinned card.
-type HistoryReorder struct {
-	Label    string
-	Value    any
-	Disabled bool
-	Focus    bool
-	OnMove   func(earlier bool)
-	OnDrag   func()
-}
+type HistoryReorder = ItemCardReorder
 
 var historyGrip = icon("GripHorizontal")
 var historyFileText = icon("FileText")
 
-type HistoryTag struct {
-	Name  string
-	Color ui.Color
-}
+type HistoryTag = ItemCardBadge
 
 type HistoryCardMetaOptions struct {
 	Source   string
@@ -75,146 +63,36 @@ type HistoryCardMetaOptions struct {
 }
 
 func (k Kit) HistoryCard(c *ui.Context, options HistoryCardOptions) ui.Element {
-	// Keep row actions and attachments available to assistive technology.
-	var card ui.Element
-	if options.ReadOnly {
-		card = ui.Column(c)
-	} else {
-		card = ui.ButtonBase(c).Cursor(ui.CursorPointer)
-	}
-	label := options.Summary
-	if label == "" && !options.Concealed {
-		label = options.Placeholder
-	}
-	card.Role(ui.RoleGroup).Label(label)
-	style := k.style("historyCard")
-	hoverStyle := "historyCardHover"
-	pressedStyle := "historyCardPressed"
-	if options.Compact {
-		style = k.style("historyCardCompact")
-		hoverStyle = "historyCardCompactHover"
-		pressedStyle = "historyCardCompactPressed"
-		if options.Selected {
-			if _, ok := k.widgets["historyCardCompactSelected"]; ok {
-				style = k.style("historyCardCompactSelected")
-			} else {
-				selected := k.style("historyCardSelected")
-				style.Fill, style.Border, style.Outline, style.Shadows = selected.Fill, selected.Border, selected.Outline, selected.Shadows
-			}
-		}
-	} else if options.Selected {
-		style = k.style("historyCardSelected")
-	}
-	_, themedHover := k.widgets[hoverStyle]
-	_, themedPress := k.widgets[pressedStyle]
-	if !options.ReadOnly && !options.Selected {
-		if card.Pressed() && themedPress {
-			style = k.style(pressedStyle)
-		} else if card.Hovered() && themedHover {
-			style = k.style(hoverStyle)
-		}
-	}
-	if !options.ReadOnly && (card.Pressed() && (!themedPress || options.Selected) ||
-		!options.Selected && card.Hovered() && !themedHover) {
-		style = k.interactive(c, card, style, false)
-	} else {
-		style = k.animatePaint(card, style)
-	}
-	if options.FlushHorizontal {
-		style.Margin[1], style.Margin[3] = 0, 0
-	}
-	k.paintTranslated(card, style).Margin(style.Margin[:]...)
-	if duration := time.Duration(k.palette().TransitionMs) * time.Millisecond; duration > 0 {
-		card.Transition(ui.ElementTransition{Size: true, Duration: duration})
-	}
-	if len(options.Tags) > 0 {
-		names := make([]string, 0, len(options.Tags))
-		for _, tag := range options.Tags {
-			names = append(names, tag.Name)
-		}
-		card.Description(strings.Join(names, ", "))
-	}
-	card.Children(func() {
-		contentColumn := func() {
-			if options.Compact {
-				// Some themes retain a pixel of metadata padding in compact cards.
-				if spacer := k.style("historyMetaCompact").Height; spacer > 0 {
-					ui.Box(c).Height(spacer)
-				}
-			}
-			if !options.Compact && (options.Source != "" || options.Time != "" || options.Pinned ||
-				len(options.Actions) > 0 || options.MetaTrailing != nil || options.OCRBadge != nil) {
-				k.HistoryCardMeta(c, HistoryCardMetaOptions{
-					Source: options.Source, Time: options.Time, Pinned: options.Pinned, Actions: options.Actions, Reorder: options.Reorder,
-					Trailing: options.MetaTrailing, OCR: options.OCRBadge,
-				})
-			}
-			if options.Body != nil {
-				options.Body()
-			} else if options.Media != nil || options.Rich != nil && !options.Concealed {
-				width := options.Width
-				if width <= 0 {
-					width, _ = c.Size()
-				}
-				width -= style.Margin[1] + style.Margin[3] + style.Padding[1] + style.Padding[3]
-				width -= horizontalBorders(style)
-				switch {
-				case options.Leading != nil:
-					width -= 28
-				case options.Compact && options.Reorder != nil:
-					width -= 20
-				}
-				if options.Media != nil {
-					options.Media(max(1, width))
-				} else {
-					k.historyRichText(c, options, max(1, width))
-				}
-			} else {
-				k.historyCardText(c, options)
-			}
-			if options.Details != nil {
-				options.Details()
-			} else if options.OCRResult != nil {
-				k.HistoryOCRResult(c, *options.OCRResult)
-			}
-			if !options.Compact && len(options.Tags) > 0 {
-				k.HistoryCardTags(c, options.Tags, options.TagSize, false, 0)
-			}
-		}
-		if options.Leading != nil || options.Compact && options.Reorder != nil {
-			ui.Row(c).Grow(1).Gap(4).AlignItems(ui.Center).Children(func() {
-				if options.Leading != nil {
-					options.Leading()
-				} else {
-					k.historyReorderGrip(c, options.Reorder, k.style("historySource"), 22)
-				}
-				ui.Column(c).Grow(1).MinWidth(0).Children(contentColumn)
-			})
-		} else {
-			ui.Column(c).Grow(1).MinWidth(0).Children(contentColumn)
-		}
-		if options.Compact && options.Pinned {
-			pin := k.style("historyCompactPin")
-			paint(ui.Box(c).Absolute().Left(0).Top(0).Bottom(0).Width(pin.Width).PassThrough(), pin)
-		}
-		if options.Compact && len(options.Tags) > 0 {
-			width := options.Width
-			if width <= 0 {
-				width, _ = c.Size()
-			}
-			k.HistoryCardTags(c, options.Tags, options.TagSize, true, width-style.Margin[1]-style.Margin[3]-horizontalBorders(style))
-		}
-		if options.Compact && len(options.Actions) > 0 {
-			k.compactHistoryActions(c, card, options)
-		}
-	})
-	if options.Activate != nil && card.Clicked() {
-		options.Activate()
-	}
-	return card
+	return k.ItemCard(c, k.historyItemCardOptions(c, options))
 }
 
-func (k Kit) historyCardText(c *ui.Context, options HistoryCardOptions) {
+func (k Kit) historyItemCardOptions(c *ui.Context, options HistoryCardOptions) ItemCardOptions {
+	trailing, details := options.MetaTrailing, options.Details
+	if trailing == nil && options.OCRBadge != nil {
+		trailing = func() { k.HistoryOCRBadge(c, *options.OCRBadge) }
+	}
+	if details == nil && options.OCRResult != nil {
+		details = func() { k.HistoryOCRResult(c, *options.OCRResult) }
+	}
+	media, rich := options.Media, options.Rich
+	if options.Body != nil {
+		media = func(float32) { options.Body() }
+	}
+	if options.Concealed {
+		rich = nil
+	}
+	return ItemCardOptions{
+		Heading: options.Source, Detail: options.Time, Summary: options.Summary, Placeholder: options.Placeholder,
+		Selected: options.Selected, Compact: options.Compact, Muted: options.Concealed, First: options.First, Marked: options.Pinned,
+		Actions: options.Actions, Badges: options.Tags, Match: options.Match, TextFont: options.TextFont,
+		TextSize: options.TextSize, TextRows: options.TextRows, BadgeSize: options.TagSize, Rich: rich,
+		MetaTrailing: trailing, Details: details, Media: media, Width: options.Width,
+		Leading: options.Leading, Activate: options.Activate, Reorder: options.Reorder,
+		FlushHorizontal: options.FlushHorizontal, ReadOnly: options.ReadOnly,
+	}
+}
+
+func (k Kit) itemCardText(c *ui.Context, options ItemCardOptions) {
 	widget := "historyContent"
 	if options.Compact {
 		widget = "historyContentCompact"
@@ -227,7 +105,7 @@ func (k Kit) historyCardText(c *ui.Context, options HistoryCardOptions) {
 		content.Font = options.TextFont
 	}
 	minHeight := content.Size * content.MinHeightEm
-	if options.Concealed {
+	if options.Muted {
 		concealed := k.style("historyConcealed")
 		content.Size, content.Text, content.Padding, content.Font = concealed.Size, concealed.Text, concealed.Padding, concealed.Font
 	}
@@ -238,7 +116,7 @@ func (k Kit) historyCardText(c *ui.Context, options HistoryCardOptions) {
 		}
 		return false
 	}), " ")
-	if summary == "" && options.Placeholder != "" && !options.Concealed {
+	if summary == "" && options.Placeholder != "" && !options.Muted {
 		placeholder := k.style("historyPreviewPlaceholder")
 		placeholder.Size, placeholder.LineHeight = content.Size, content.LineHeight
 		ui.Row(c).FillWidth().MinWidth(0).AlignItems(ui.Center).Gap(placeholder.ColumnGap).
@@ -292,6 +170,10 @@ func historyTextCanWrap(summary string) bool {
 // HistoryCardTags draws the colored labels on a clipboard entry. In a compact
 // card the labels are overlaid at the lower right and do not enlarge the card.
 func (k Kit) HistoryCardTags(c *ui.Context, tags []HistoryTag, size float32, compact bool, cardWidth float32) ui.Element {
+	return k.ItemCardBadges(c, tags, size, compact, cardWidth)
+}
+
+func (k Kit) ItemCardBadges(c *ui.Context, tags []ItemCardBadge, size float32, compact bool, cardWidth float32) ui.Element {
 	group, chip := k.style("historyTags"), k.style("historyTag")
 	if compact {
 		group, chip = k.style("historyTagsCompact"), k.style("historyTagCompact")
@@ -318,11 +200,27 @@ func (k Kit) HistoryCardTags(c *ui.Context, tags []HistoryTag, size float32, com
 
 // HistoryCardMeta renders the source label, available actions and timestamp.
 func (k Kit) HistoryCardMeta(c *ui.Context, options HistoryCardMetaOptions) {
-	meta := k.style("historyMeta")
 	trailing := options.Trailing
 	if trailing == nil && options.OCR != nil {
 		trailing = func() { k.HistoryOCRBadge(c, *options.OCR) }
 	}
+	k.ItemCardMeta(c, ItemCardMetaOptions{
+		Heading: options.Source, Detail: options.Time, Marked: options.Pinned,
+		Actions: options.Actions, Reorder: options.Reorder, Trailing: trailing,
+	})
+}
+
+type ItemCardMetaOptions struct {
+	Heading, Detail string
+	Marked          bool
+	Actions         []HeaderAction
+	Reorder         *ItemCardReorder
+	Trailing        func()
+}
+
+func (k Kit) ItemCardMeta(c *ui.Context, options ItemCardMetaOptions) {
+	meta := k.style("historyMeta")
+	trailing := options.Trailing
 	if len(options.Actions) == 0 && trailing == nil {
 		if compactMeta, ok := k.widgets["historyMetaWithoutActions"]; ok {
 			meta = compactMeta
@@ -333,26 +231,26 @@ func (k Kit) HistoryCardMeta(c *ui.Context, options HistoryCardMetaOptions) {
 		ui.Row(c).Grow(1).Gap(source.ColumnGap).AlignItems(ui.Center).Children(func() {
 			if drag := options.Reorder; drag != nil {
 				k.historyReorderGrip(c, drag, source, meta.Height)
-			} else if options.Pinned {
+			} else if options.Marked {
 				ui.Icon(c, headerIcons["pin"]).Size(10, 10).TextColor(styleColor(source.Text))
 			}
-			text(c, options.Source, source).SingleLine()
+			text(c, options.Heading, source).SingleLine()
 		})
 		if len(options.Actions) > 0 {
-			k.HistoryCardActions(c, options.Actions, false)
+			k.ItemCardActions(c, options.Actions, false)
 		}
 		if trailing != nil {
 			ui.Row(c).Gap(6).AlignItems(ui.Center).Opacity(0.6).Children(func() {
 				trailing()
-				text(c, options.Time, k.style("historyTime"))
+				text(c, options.Detail, k.style("historyTime"))
 			})
 		} else {
-			text(c, options.Time, k.style("historyTime")).Opacity(0.6)
+			text(c, options.Detail, k.style("historyTime")).Opacity(0.6)
 		}
 	})
 }
 
-func (k Kit) historyReorderGrip(c *ui.Context, drag *HistoryReorder, source theme.WidgetStyle, height float32) {
+func (k Kit) historyReorderGrip(c *ui.Context, drag *ItemCardReorder, source theme.WidgetStyle, height float32) {
 	grip := ui.ButtonBase(c).Label(drag.Label).Tooltip(drag.Label).Size(16, height).
 		Center().Cursor(ui.CursorGrab).Disabled(drag.Disabled).Drag(drag.Value)
 	if drag.Focus && !drag.Disabled {

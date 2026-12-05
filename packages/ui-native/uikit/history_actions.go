@@ -8,13 +8,17 @@ import (
 
 // HistoryCardActions draws inline or compact card actions using the matching theme styles.
 func (k Kit) HistoryCardActions(c *ui.Context, actions []HeaderAction, compact bool) ui.Element {
-	return k.historyCardActions(c, ui.Row(c), actions, compact, false)
+	return k.ItemCardActions(c, actions, compact)
 }
 
-func (k Kit) compactHistoryActions(c *ui.Context, card ui.Element, options HistoryCardOptions) {
+func (k Kit) ItemCardActions(c *ui.Context, actions []HeaderAction, compact bool) ui.Element {
+	return k.itemCardActions(c, ui.Row(c), actions, compact, false)
+}
+
+func (k Kit) compactItemCardActions(c *ui.Context, card ui.Element, actions []HeaderAction, first bool) {
 	anchor := k.style("historyActionsCompactAnchor")
 	top := anchor.Top
-	if options.First {
+	if first {
 		top = max(top, -4)
 	}
 	row := ui.Row(c).Absolute().Right(anchor.Right).Top(top).PassThrough()
@@ -30,11 +34,11 @@ func (k Kit) compactHistoryActions(c *ui.Context, card ui.Element, options Histo
 		return
 	}
 	hidden := k.style("historyActionsCompact").TranslateY
-	k.historyCardActions(c, row, options.Actions, true, !visible).
+	k.itemCardActions(c, row, actions, true, !visible).
 		Opacity(progress).Translate(0, hidden*(1-progress))
 }
 
-func (k Kit) historyCardActions(c *ui.Context, row ui.Element, actions []HeaderAction, compact, fading bool) ui.Element {
+func (k Kit) itemCardActions(c *ui.Context, row ui.Element, actions []HeaderAction, compact, fading bool) ui.Element {
 	group, widget := "historyActions", "historyAction"
 	iconWidget := "historyActionIcon"
 	if compact {

@@ -90,19 +90,27 @@ func (k Kit) TagHistoryEntry(c *ui.Context, options HistoryCardOptions, selectio
 }
 
 func (k Kit) InsetHistoryCard(c *ui.Context, options HistoryCardOptions) ui.Element {
+	return k.InsetItemCard(c, k.historyItemCardOptions(c, options))
+}
+
+func (k Kit) InsetItemCard(c *ui.Context, options ItemCardOptions) ui.Element {
 	style := k.style("tagHistoryEntry")
-	options = insetHistoryOptions(c, options, style.Padding[1]+style.Padding[3])
+	options = insetItemCardOptions(c, options, style.Padding[1]+style.Padding[3])
 	var card ui.Element
 	ui.Column(c).FillWidth().Padding(style.Padding[:]...).Children(func() {
-		card = k.HistoryCard(c, options).FillWidth()
+		card = k.ItemCard(c, options).FillWidth()
 	})
 	return card
 }
 
 func (k Kit) SelectableHistoryCard(c *ui.Context, options HistoryCardOptions, selection controls.RowSelection) ui.Element {
+	return k.SelectableItemCard(c, k.historyItemCardOptions(c, options), selection)
+}
+
+func (k Kit) SelectableItemCard(c *ui.Context, options ItemCardOptions, selection controls.RowSelection) ui.Element {
 	style := k.style("tagHistoryEntry")
 	check := k.style("tagHistorySelection")
-	options = insetHistoryOptions(c, options, style.Padding[1]+style.Padding[3]+check.Width+style.ColumnGap)
+	options = insetItemCardOptions(c, options, style.Padding[1]+style.Padding[3]+check.Width+style.ColumnGap)
 	options.Selected, options.ReadOnly, options.Activate, options.Actions = selection.Checked, true, nil, nil
 	var card ui.Element
 	controls.SelectableRow(c, selection, controls.SelectableRowAppearance{
@@ -121,11 +129,11 @@ func (k Kit) SelectableHistoryCard(c *ui.Context, options HistoryCardOptions, se
 				}
 			})
 		},
-	}, func() { card = k.HistoryCard(c, options).FillWidth() })
+	}, func() { card = k.ItemCard(c, options).FillWidth() })
 	return card
 }
 
-func insetHistoryOptions(c *ui.Context, options HistoryCardOptions, horizontal float32) HistoryCardOptions {
+func insetItemCardOptions(c *ui.Context, options ItemCardOptions, horizontal float32) ItemCardOptions {
 	options.FlushHorizontal = true
 	if options.Width <= 0 {
 		options.Width, _ = c.Size()

@@ -13,8 +13,8 @@ import (
 	"golang.org/x/net/html/atom"
 )
 
-// HistoryRichText is a bounded, read-only rendition of a clipboard HTML fragment.
-type HistoryRichText struct {
+// ItemCardRichText is a bounded, read-only rendition of an HTML fragment.
+type ItemCardRichText struct {
 	text richtext.Text
 }
 
@@ -25,9 +25,15 @@ func ColorEffect(pos vec2, color vec4) vec4 {
 }
 `).Effect(shader.Options{})
 
-// ParseHistoryRichText accepts local formatting and a small embedded preview image.
-// A nil result lets the card show its ordinary text summary.
+type HistoryRichText = ItemCardRichText
+
 func ParseHistoryRichText(markup string) *HistoryRichText {
+	return ParseItemCardRichText(markup)
+}
+
+// ParseItemCardRichText accepts local formatting and a small embedded preview image.
+// A nil result lets the card show its ordinary text summary.
+func ParseItemCardRichText(markup string) *ItemCardRichText {
 	if len(markup) > 2<<20 || strings.TrimSpace(markup) == "" {
 		return nil
 	}
@@ -53,7 +59,7 @@ func ParseHistoryRichText(markup string) *HistoryRichText {
 	if strings.TrimSpace(contents.String()) == "" {
 		return nil
 	}
-	return &HistoryRichText{text: contents.Slice(0, min(1600, contents.Len()))}
+	return &ItemCardRichText{text: contents.Slice(0, min(1600, contents.Len()))}
 }
 
 func smallHistoryRichImage(attributes []html.Attribute) bool {
@@ -71,7 +77,7 @@ func smallHistoryRichImage(attributes []html.Attribute) bool {
 	return false
 }
 
-func (k Kit) historyRichText(c *ui.Context, options HistoryCardOptions, width float32) {
+func (k Kit) itemCardRichText(c *ui.Context, options ItemCardOptions, width float32) {
 	widget := "historyRichContent"
 	if options.Compact {
 		widget += "Compact"

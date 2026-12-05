@@ -1,6 +1,14 @@
 import assert from "node:assert/strict";
 
 const builtinNames = ["FlatWhite", "Liquid Glass", "Sci-Fi", "Retro", "Mica", "Acrylic"];
+const tabMetrics = {
+  FlatWhite: [31, 2, 9],
+  "Liquid Glass": [31, 2, 9],
+  "Sci-Fi": [29, 1, 9],
+  Retro: [29, 2, 0],
+  Mica: [29, 1, 6],
+  Acrylic: [29, 1, 6],
+};
 
 function rgba(color) {
   const match = color.match(/^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)$/);
@@ -48,6 +56,9 @@ export async function verifyScopedContrast(page) {
   const field = form.getByRole("textbox", { name: "Track number" });
   const card = form.getByRole("article", { name: "Signal card" });
   const editor = form.getByRole("button", { name: "Open signal editor" });
+  const views = form.getByRole("tablist", { name: "Signal views" });
+  const overview = views.getByRole("tab", { name: "Overview" });
+  const details = views.getByRole("tab", { name: "Details" });
   const dialog = page.getByRole("dialog", { name: "Signal editor" });
   const title = dialog.getByRole("heading", { name: "Signal editor" });
   const headingColors = [];
@@ -86,6 +97,13 @@ export async function verifyScopedContrast(page) {
         finally { await page.mouse.up(); }
         await page.mouse.move(0, 0);
         await textContrast(field, "field value", theme, mode);
+        const metrics = await overview.evaluate(tab => {
+          const style = getComputedStyle(tab);
+          return [style.minHeight, style.borderTopWidth, style.borderTopLeftRadius].map(parseFloat);
+        });
+        assert.deepEqual(metrics, tabMetrics[theme], `${theme} ${mode} tab metrics`);
+        await textContrast(overview, "selected tab", theme, mode);
+        await textContrast(details, "unselected tab", theme, mode);
         await field.focus();
         const focus = await field.evaluate(element => {
           const { outlineColor, outlineStyle, outlineWidth, outlineOffset } = getComputedStyle(element);
@@ -117,8 +135,12 @@ export async function verifyScopedContrast(page) {
           const pixels = await paintSamples(page, title);
           headingColors.push({ theme, mode, name: "dialog title on opposite canvas",
             ratio: Math.min(...pixels.map(sample => contrast(rgba(text), sample))) });
-          await dialog.getByRole("button", { name: "Switch popup material", exact: true }).click();
+          const switchMaterial = dialog.getByRole("button", { name: "Switch popup material", exact: true });
+          await switchMaterial.click();
+          const fallback = await dialog.evaluate(element => getComputedStyle(element).backgroundColor);
+          assert.equal(rgba(fallback)[3], 1, `${theme} ${mode} opaque dialog fill`);
           await textContrast(title, "opaque dialog title on opposite canvas", theme, mode);
+          await switchMaterial.click();
         }
         await page.keyboard.press("Escape");
       }
@@ -132,6 +154,36 @@ export async function verifyScopedContrast(page) {
   console.log("Scoped recipe contrast", JSON.stringify({ samples: measurements.length, below,
     text: lowest(4.5), focus: lowest(3), autoBackdrop: headingColors }));
   assert.deepEqual(below, [], "Scoped controls must retain readable text and visible field focus");
+}
+
+async function verifyAuthoredTabs(page, form, style) {
+  const tabs = form.getByRole("tablist", { name: "Signal views" });
+  const overview = tabs.getByRole("tab", { name: "Overview" });
+  const details = tabs.getByRole("tab", { name: "Details" });
+  const offline = tabs.getByRole("tab", { name: "Offline" });
+  assert.equal(await style(overview, "min-height"), "26px");
+  assert.equal(await style(overview, "border-top-width"), "3px");
+  assert.equal(await style(overview, "background-color"), "rgb(179, 194, 238)");
+  assert.equal(await style(details, "background-color"), "rgb(247, 251, 248)");
+  await details.hover();
+  assert.equal(await style(details, "background-color"), "rgb(198, 223, 182)");
+  await page.mouse.down();
+  try {
+    assert.equal(await style(details, "background-color"), "rgb(17, 56, 42)");
+  } finally {
+    await page.mouse.up();
+  }
+  await offline.hover();
+  assert.equal(await style(offline, "background-color"), "rgb(205, 219, 211)");
+  assert.ok(await offline.isDisabled());
+  assert.equal(await details.getAttribute("aria-selected"), "true");
+  assert.equal(await style(details, "background-color"), "rgb(179, 194, 238)");
+  await details.press("ArrowLeft");
+  await overview.press("Enter");
+  assert.equal(await overview.getAttribute("aria-selected"), "true");
+  assert.equal(await style(overview, "outline-color"), "rgb(38, 62, 188)");
+  assert.equal(await style(overview, "outline-style"), "solid");
+  console.log("Verified independently authored tab sizes, paint, action and focus");
 }
 
 export async function verifyReactRecipe(page) {
@@ -152,6 +204,7 @@ export async function verifyReactRecipe(page) {
   assert.equal(await style(card, "background-color"), "rgb(230, 240, 162)");
   assert.equal(await style(trigger, "border-width"), "2px");
   assert.equal(await style(trigger, "border-radius"), "3px");
+  await verifyAuthoredTabs(page, form, style);
   await trigger.hover();
   assert.equal(await style(trigger, "background-color"), "rgb(52, 109, 85)");
   await page.mouse.down();
@@ -164,6 +217,10 @@ export async function verifyReactRecipe(page) {
   await field.focus();
   assert.equal(await style(field, "outline-color"), "rgb(38, 62, 188)");
   await form.getByRole("button", { name: "Switch mode" }).click();
+  const darkTab = form.getByRole("tab", { name: "Overview" });
+  assert.equal(await style(darkTab, "border-top-width"), "1px");
+  assert.equal(await style(darkTab, "min-height"), "33px");
+  assert.equal(await style(darkTab, "background-color"), "rgb(80, 102, 122)");
   assert.equal(await style(trigger, "background-color"), "rgb(237, 189, 120)");
   assert.equal(await style(trigger, "border-radius"), "10px");
   assert.equal(await style(field, "border-top-color"), "rgb(255, 160, 174)");

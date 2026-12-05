@@ -58,6 +58,7 @@ type recipeBook struct {
 	backdropSaturation            float32
 	popupFallback                 ui.Color
 	controlHeight, controlPadding float32
+	tabHeight, tabBorderWidth     float32
 }
 
 type controlState struct {
@@ -82,6 +83,7 @@ type compiledMode struct {
 		BlurStrength                              *float32
 		BackdropSaturation                        *float32
 		ControlHeight, ControlPadding, FontSize   *float32
+		TabHeight, TabBorderWidth                 *float32
 	}
 	Recipes map[string]map[string]paintRoles
 }
@@ -156,7 +158,7 @@ func (m compiledMode) kit() (Kit, error) {
 	}
 	for component, states := range m.Recipes {
 		switch component {
-		case "button", "primaryButton", "field", "dialog", "menu", "menuItem", "card":
+		case "button", "primaryButton", "tab", "field", "dialog", "menu", "menuItem", "card":
 		default:
 			return Kit{}, fmt.Errorf("unknown component %q", component)
 		}
@@ -176,7 +178,7 @@ func (m compiledMode) kit() (Kit, error) {
 			}
 			if gradient := roles.Gradient; gradient != nil {
 				switch component {
-				case "button", "primaryButton", "menuItem", "card":
+				case "button", "primaryButton", "tab", "menuItem", "card":
 				default:
 					return Kit{}, fmt.Errorf("unsupported gradient in %s.%s", component, state)
 				}
@@ -212,6 +214,7 @@ func (m compiledMode) kit() (Kit, error) {
 	book := recipeBook{
 		colors: colors, components: m.Recipes, borderWidth: *t.BorderWidth, blur: *t.Blur,
 		blurStrength: 1, backdropSaturation: 1, controlHeight: 34, controlPadding: 12,
+		tabBorderWidth: *t.BorderWidth,
 	}
 	if t.BlurStrength != nil {
 		if *t.BlurStrength < 0 || *t.BlurStrength > 1 {
@@ -233,6 +236,8 @@ func (m compiledMode) kit() (Kit, error) {
 		{"controlHeight", t.ControlHeight, &book.controlHeight, 24, 64},
 		{"controlPadding", t.ControlPadding, &book.controlPadding, 0, 32},
 		{"fontSize", t.FontSize, &appearance.FontSize, 8, 32},
+		{"tabHeight", t.TabHeight, &book.tabHeight, 24, 64},
+		{"tabBorderWidth", t.TabBorderWidth, &book.tabBorderWidth, 0, 8},
 	} {
 		if role.value == nil {
 			continue

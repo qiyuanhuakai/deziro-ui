@@ -30,6 +30,8 @@
         "controlHeight": 28,
         "controlPadding": 10,
         "fontSize": 13,
+        "tabHeight": 31,
+        "tabBorderWidth": 2,
         "popupFallback": "#ffffff",
         "blurStrength": 0.14
       },
@@ -57,6 +59,12 @@
         "selected": "#dfeeff",
         "success": "#247447",
         "surface": "#ffffffb8",
+        "tabBorder": "#3a3a421f",
+        "tabInk": "#1d1d1f",
+        "tabSelected": "#0a84ff",
+        "tabSelectedBorder": "#0a84ff66",
+        "tabSelectedInk": "#020b14",
+        "tabSurface": "#ffffffd9",
         "text": "#1d1d1f",
         "warning": "#976300"
       },
@@ -84,6 +92,30 @@
           },
           "hover": {
             "fill": "primaryHover"
+          }
+        },
+        "tab": {
+          "default": {
+            "fill": "tabSurface",
+            "text": "tabInk",
+            "border": "tabBorder",
+            "radius": 9
+          },
+          "selected": {
+            "fill": "tabSelected",
+            "text": "tabSelectedInk",
+            "border": "tabSelectedBorder"
+          },
+          "hover": {
+            "border": "focus"
+          },
+          "pressed": {
+            "border": "tabSelectedBorder"
+          },
+          "disabled": {
+            "fill": "tabSurface",
+            "text": "muted",
+            "border": "tabBorder"
           }
         },
         "field": {
@@ -153,6 +185,8 @@
         "controlHeight": 28,
         "controlPadding": 10,
         "fontSize": 13,
+        "tabHeight": 31,
+        "tabBorderWidth": 2,
         "popupFallback": "#27334b",
         "blurStrength": 0.14
       },
@@ -180,6 +214,12 @@
         "selected": "#263e63",
         "success": "#70d69b",
         "surface": "#21232ec2",
+        "tabBorder": "#ffffff14",
+        "tabInk": "#f5f5f7",
+        "tabSelected": "#0a84ff",
+        "tabSelectedBorder": "#0984ff70",
+        "tabSelectedInk": "#020b14",
+        "tabSurface": "#282b36eb",
         "text": "#f4f7ff",
         "warning": "#f4c96b"
       },
@@ -207,6 +247,30 @@
           },
           "hover": {
             "fill": "primaryHover"
+          }
+        },
+        "tab": {
+          "default": {
+            "fill": "tabSurface",
+            "text": "tabInk",
+            "border": "tabBorder",
+            "radius": 9
+          },
+          "selected": {
+            "fill": "tabSelected",
+            "text": "tabSelectedInk",
+            "border": "tabSelectedBorder"
+          },
+          "hover": {
+            "border": "focus"
+          },
+          "pressed": {
+            "border": "tabSelectedBorder"
+          },
+          "disabled": {
+            "fill": "tabSurface",
+            "text": "muted",
+            "border": "tabBorder"
           }
         },
         "field": {

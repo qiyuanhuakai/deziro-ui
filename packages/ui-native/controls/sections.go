@@ -70,7 +70,7 @@ func TabStrip(c *ui.Context, options TabsOptions, appearance TabAppearance) (Tab
 func (k Kit) Tabs(c *ui.Context, options TabsOptions) {
 	ui.Column(c).Gap(6).Children(func() {
 		tab, trigger := TabStrip(c, options, TabAppearance{Tab: func(button ui.Element, tab TabOption, active bool) {
-			k.styleButton(c, button, ButtonOptions{Label: tab.Label, Primary: active}, tab.Disabled)
+			k.styleButtonPart(c, button, ButtonOptions{Label: tab.Label, Primary: active}, tab.Disabled, true)
 		}})
 		TabPanel(c, tab, trigger)
 	})

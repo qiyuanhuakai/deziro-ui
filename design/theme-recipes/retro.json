@@ -34,7 +34,13 @@
       "optionText": "#ffffff",
       "empty": "#00000000",
       "shadow": "#373737",
-      "dialogShadow": "#0000001f"
+      "dialogShadow": "#0000001f",
+      "tabSurface": "#e0e0e0",
+      "tabInk": "#373737",
+      "tabBorder": "#373737",
+      "tabSelected": "#487bdb",
+      "tabSelectedBorder": "#373737",
+      "tabSelectedInk": "#020b14"
     },
     "lengths": {
       "radius": { "value": 0, "unit": "dip" },
@@ -46,7 +52,10 @@
       "borderWidth": { "value": 2, "unit": "dip" },
       "controlHeight": { "value": 34, "unit": "dip" },
       "controlPadding": { "value": 12, "unit": "dip" },
-      "fontSize": { "value": 14, "unit": "dip" }
+      "fontSize": { "value": 14, "unit": "dip" },
+      "tabCorner": { "value": 0, "unit": "dip" },
+      "tabHeight": { "value": 29, "unit": "dip" },
+      "tabBorderWidth": { "value": 2, "unit": "dip" }
     }
   },
   "modes": {
@@ -75,7 +84,11 @@
         "dialogBorder": "#3d3d3d",
         "menuBorder": "#111111",
         "shadow": "#000000",
-        "dialogShadow": "#00000094"
+        "dialogShadow": "#00000094",
+        "tabSurface": "#383838",
+        "tabInk": "#ededed",
+        "tabBorder": "#000000",
+        "tabSelectedBorder": "#000000"
       }
     }
   },
@@ -157,6 +170,13 @@
           "color": "empty"
         }
       }
+    },
+    "tab": {
+      "default": { "fill": "tabSurface", "text": "tabInk", "border": "tabBorder", "radius": "tabCorner" },
+      "selected": { "fill": "tabSelected", "text": "tabSelectedInk", "border": "tabSelectedBorder" },
+      "hover": { "border": "focus" },
+      "pressed": { "border": "tabSelectedBorder" },
+      "disabled": { "fill": "tabSurface", "text": "muted", "border": "tabBorder" }
     },
     "field": {
       "default": {

@@ -18,6 +18,11 @@ test("each mode resolves late aliases from its own token overrides", () => {
   assert.equal(modes.dark.tokens.popup, "#1e2c26ed");
   assert.equal(modes.dark.tokens.popupFallback, "#342b22");
   assert.equal(modes.dark.recipes.primaryButton.default.fill, "accent");
+  assert.equal(modes.light.tokens.tabHeight, 26);
+  assert.equal(modes.dark.tokens.tabHeight, 33);
+  assert.equal(modes.dark.tokens.tabBorderWidth, 1);
+  assert.equal(modes.light.recipes.tab.selected.fill, "menuSelected");
+  assert.equal(modes.dark.recipes.tab.default.radius, 10);
   const reordered = structuredClone(fixture);
   reordered.tokens.colors = Object.fromEntries(Object.entries(reordered.tokens.colors).reverse());
   assert.equal(JSON.stringify(compileTheme(reordered)), JSON.stringify(compileTheme(fixture)));
@@ -29,6 +34,8 @@ test("schema errors reject the whole document", () => {
     [source => { source.tokens.lengths.corner.unit = "px"; }, /tokens\/lengths\/corner/],
     [source => { source.tokens.lengths.borderWidth.value = -1; }, /borderWidth/],
     [source => { source.tokens.lengths.fontSize = { value: 6, unit: "dip" }; }, /fontSize must be between/],
+    [source => { source.tokens.lengths.tabHeight.value = 23; }, /tabHeight must be between/],
+    [source => { source.tokens.lengths.tabBorderWidth.value = 9; }, /tabBorderWidth must be between/],
     [source => { source.tokens.blurStrength = 1.1; }, /blurStrength/],
     [source => { source.tokens.colors.accent = "url(file:///external.png)"; }, /tokens\/colors\/accent/],
     [source => { source.recipes.productAction = {}; }, /recipes/],
@@ -67,6 +74,7 @@ test("unknown, cross-type and circular references are rejected", () => {
     [source => { source.tokens.lengths.radius.ref = "signal"; }, /light has no length token "signal"/],
     [source => { source.modes.dark.colors.signal = { ref: "accent" }; }, /dark color token cycle/],
     [source => { source.recipes.field.invalid.border = "missing"; }, /field.invalid.border uses unknown color "missing"/],
+    [source => { source.recipes.tab.selected.fill = "missing"; }, /tab.selected.fill uses unknown color "missing"/],
     [source => { source.recipes.primaryButton.default.radius = "missing"; }, /primaryButton uses unknown radius "missing"/],
   ];
   for (const [edit, error] of invalid) {

@@ -30,6 +30,8 @@
         "controlHeight": 34,
         "controlPadding": 12,
         "fontSize": 14,
+        "tabHeight": 29,
+        "tabBorderWidth": 2,
         "popupFallback": "#ffffff"
       },
       "colors": {
@@ -58,6 +60,12 @@
         "shadow": "#373737",
         "success": "#21c55d",
         "surface": "#ffffff",
+        "tabBorder": "#373737",
+        "tabInk": "#373737",
+        "tabSelected": "#487bdb",
+        "tabSelectedBorder": "#373737",
+        "tabSelectedInk": "#020b14",
+        "tabSurface": "#e0e0e0",
         "text": "#373737",
         "warning": "#976300"
       },
@@ -138,6 +146,30 @@
               "blur": 0,
               "color": "empty"
             }
+          }
+        },
+        "tab": {
+          "default": {
+            "fill": "tabSurface",
+            "text": "tabInk",
+            "border": "tabBorder",
+            "radius": 0
+          },
+          "selected": {
+            "fill": "tabSelected",
+            "text": "tabSelectedInk",
+            "border": "tabSelectedBorder"
+          },
+          "hover": {
+            "border": "focus"
+          },
+          "pressed": {
+            "border": "tabSelectedBorder"
+          },
+          "disabled": {
+            "fill": "tabSurface",
+            "text": "muted",
+            "border": "tabBorder"
           }
         },
         "field": {
@@ -230,6 +262,8 @@
         "controlHeight": 34,
         "controlPadding": 12,
         "fontSize": 14,
+        "tabHeight": 29,
+        "tabBorderWidth": 2,
         "popupFallback": "#1f1f1f"
       },
       "colors": {
@@ -258,6 +292,12 @@
         "shadow": "#000000",
         "success": "#21c55d",
         "surface": "#202020",
+        "tabBorder": "#000000",
+        "tabInk": "#ededed",
+        "tabSelected": "#487bdb",
+        "tabSelectedBorder": "#000000",
+        "tabSelectedInk": "#020b14",
+        "tabSurface": "#383838",
         "text": "#ededed",
         "warning": "#f4c96b"
       },
@@ -338,6 +378,30 @@
               "blur": 0,
               "color": "empty"
             }
+          }
+        },
+        "tab": {
+          "default": {
+            "fill": "tabSurface",
+            "text": "tabInk",
+            "border": "tabBorder",
+            "radius": 0
+          },
+          "selected": {
+            "fill": "tabSelected",
+            "text": "tabSelectedInk",
+            "border": "tabSelectedBorder"
+          },
+          "hover": {
+            "border": "focus"
+          },
+          "pressed": {
+            "border": "tabSelectedBorder"
+          },
+          "disabled": {
+            "fill": "tabSurface",
+            "text": "muted",
+            "border": "tabBorder"
           }
         },
         "field": {

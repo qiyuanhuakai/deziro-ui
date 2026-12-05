@@ -101,7 +101,12 @@ preset packages. CI verifies that both outputs match the author sources.
 Independent consumers load the React JSON export or the Go preset's embedded
 bytes, alongside fixtures that supply their own recipes to the MIT controls.
 
-All six recipes cover the scoped Button, Field, Card, Dialog and Menu.
+All six recipes cover the scoped Button, Field, Card, Dialog, Menu and Tabs.
+Tabs use their own `tab` recipe for the fill, text and border at rest,
+when selected, hovered or pressed, and when disabled. Set the corner radius
+on the default state and use the optional `tabHeight` and `tabBorderWidth`
+tokens to size the controls. Existing recipes without a tab entry continue
+to inherit the button paint.
 Full theme migration still includes typography, detailed layout, window
 materials and the rest of the supported controls. DezirClip loads its
 existing CSS and preset catalog through the legacy product paths today. See the

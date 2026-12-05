@@ -9,7 +9,7 @@ type Paint = Partial<Record<typeof parts[number], string>> & {
   backdropBlur?: number;
 };
 type ComponentRecipe = Partial<Record<typeof states[number], Paint>>;
-type RecipeComponent = "button" | "primaryButton" | "field" | "dialog" | "menu" | "menuItem" | "card";
+type RecipeComponent = "button" | "primaryButton" | "tab" | "field" | "dialog" | "menu" | "menuItem" | "card";
 
 export type Recipes = Readonly<Partial<Record<RecipeComponent, ComponentRecipe>>>;
 export const RecipeContext = createContext<{
@@ -27,9 +27,11 @@ export function backdropFilter(blur: number, opaque: boolean, strength?: number,
   return `blur(${blur}px)${saturate}${opacity}`;
 }
 
-export function useRecipeStyle(component: RecipeComponent): CSSProperties | undefined {
+export function useRecipeStyle(component: RecipeComponent, fallback?: RecipeComponent): CSSProperties | undefined {
   const theme = useContext(RecipeContext);
-  const recipe = theme?.recipes[component];
+  if (!theme) return undefined;
+  const preferred = theme.recipes[component];
+  const recipe = preferred ?? (fallback === undefined ? undefined : theme.recipes[fallback]);
   if (!recipe) return undefined;
   const style: Record<string, string> = {};
   const radius = recipe.default?.radius;
@@ -41,6 +43,7 @@ export function useRecipeStyle(component: RecipeComponent): CSSProperties | unde
     style["--deziro-backdrop-filter"] = backdropFilter(blur, theme.opaque, theme.strength, theme.saturation);
   }
   for (const state of states) {
+    if (!preferred && state === "selected") continue;
     for (const part of parts) {
       const role = recipe[state]?.[part];
       const value = role === undefined ? undefined : theme.colors[role];

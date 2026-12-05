@@ -141,6 +141,7 @@ function RecipeTools() {
   const [material, setMaterial] = useState<"auto" | "opaque">("auto");
   const [open, setOpen] = useState(false);
   const [track, setTrack] = useState("north");
+  const [tab, setTab] = useState<"overview" | "details" | "offline">("overview");
   const [authorTheme, setAuthorTheme] = useState<
     typeof switchyard | typeof plain | typeof migrated | typeof builtinRecipes[number][1]
   >(switchyard);
@@ -155,6 +156,11 @@ function RecipeTools() {
         <Field label="Track number" aria-invalid="true" />
         <SearchField label="Find a signal" query={query} onQueryChange={setQuery} />
       </Card>
+      <Tabs label="Signal views" value={tab} onChange={setTab} tabs={[
+        { id: "overview", label: "Overview", panel: <>Signal overview</> },
+        { id: "details", label: "Details", panel: <>Signal details</> },
+        { id: "offline", label: "Offline", panel: null, disabled: true },
+      ]} />
       <Button onClick={() => setMode(current => current === "light" ? "dark" : "light")}>Switch mode</Button>
       <Button onClick={() => { setAuthorTheme(plain); setMaterial("auto"); }}>Use plain theme</Button>
       <Button onClick={() => setCompact(true)}>Use compact controls</Button>

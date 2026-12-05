@@ -7,11 +7,18 @@ export type ButtonProps = ComponentPropsWithRef<"button"> & {
   tone?: "default" | "primary";
 };
 
-export function Button({ busy = false, tone = "default", disabled, type = "button", className, style, ...props }: ButtonProps) {
-  const paint = useRecipeStyle(tone === "primary" ? "primaryButton" : "button");
+function ButtonSurface({ recipe, busy = false, tone = "default", disabled, type = "button", className, style, ...props }: ButtonProps & {
+  recipe?: "tab";
+}) {
+  const buttonRecipe = tone === "primary" ? "primaryButton" : "button";
+  const paint = useRecipeStyle(recipe ?? buttonRecipe, recipe ? buttonRecipe : undefined);
   return <button {...props} type={type} data-tone={tone} disabled={disabled || busy}
     aria-busy={busy || undefined} style={paint ? { ...paint, ...style } : style}
     className={["deziro-button", className].filter(Boolean).join(" ")} />;
+}
+
+export function Button(props: ButtonProps) {
+  return <ButtonSurface {...props} />;
 }
 
 export { Field } from "./field.js";
@@ -31,7 +38,8 @@ export type { DisclosureProps, DisclosureViewProps, TabOption, TabsProps } from 
 
 export function Tabs<ID extends string>(props: TabsProps<ID>) {
   return <TabsView {...props} listClassName="deziro-tabs" panelClassName="deziro-tab-panel"
-    renderTab={({ key, ...button }, selected) => <Button key={key} {...button} tone={selected ? "primary" : "default"} />} />;
+    renderTab={({ key, ...button }, selected) =>
+      <ButtonSurface key={key} {...button} recipe="tab" tone={selected ? "primary" : "default"} />} />;
 }
 
 export function Disclosure(props: DisclosureProps) {

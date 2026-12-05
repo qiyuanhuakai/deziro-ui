@@ -195,19 +195,22 @@ control height, inline padding and font size. The packed browser fixture
 checks compact dimensions and the visible focus indicator in forced-colors
 mode. The Native fixture checks the flat card edge and opaque modal.
 
-The trial covers five component families across flat, framed and translucent
+The trial covers six component families across flat, framed and translucent
 examples. Both packages carry six built-in recipes in light and dark.
 The browser checks the Retro shadow states and distinct Mica and Acrylic
 filters. Native pixel tests verify Retro's shadow offsets and both dark
 blurred backdrops, including the opaque fallback.
+Both consumers exercise tab selection and the tab recipe in each built-in
+theme and mode. The independent Switchyard recipe also exercises hover,
+press and disabled paint separately from the surrounding buttons.
 See the [theme recipes and remaining migration work](legacy-theme-migration.md).
 
 ### Scoped recipe contrast
 
-The packed Chromium consumer checks 98 combinations across six themes and
+The packed Chromium consumer checks 122 combinations across six themes and
 two modes. It covers primary-button text at rest, on hover and when pressed,
 field values, the keyboard focus outline against the adjoining card paint,
-dialog titles, selected and unselected choices, and Liquid Glass's opaque
+dialog titles, selected and unselected tabs and choices, and Liquid Glass's opaque
 fallback over the opposite canvas color. For translucent or gradient paint,
 it samples the rendered background with the text hidden and uses the computed
 text color. It compares ordinary text and field focus against 4.5:1 and 3:1
@@ -221,6 +224,9 @@ consumer separately checks the painted ink and the default and hover fills
 for the FlatWhite and Liquid Glass primary buttons in both modes. The
 Chromium samples cover the authored test canvases and do not represent all
 wallpapers or assistive technologies.
+The same test records the Liquid Glass automatic material over the opposite
+canvas as a diagnostic. The 4.5:1 assertion for that canvas applies to the
+opaque material.
 
 ### Reflow under document zoom
 

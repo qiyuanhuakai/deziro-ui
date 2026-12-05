@@ -22,6 +22,8 @@ export interface ThemeTokens {
   controlHeight?: number;
   controlPadding?: number;
   fontSize?: number;
+  tabHeight?: number;
+  tabBorderWidth?: number;
   success?: string;
   warning?: string;
   danger?: string;
@@ -82,7 +84,7 @@ export function ThemeRoot({
   const compact = density === "compact";
   const opaque = material === "opaque";
   const layout = JSON.stringify([theme.id, theme.mode, density, dir, tokens.fontSize, tokens.controlHeight,
-    tokens.controlPadding, tokens.borderWidth]);
+    tokens.controlPadding, tokens.borderWidth, tokens.tabHeight, tokens.tabBorderWidth]);
   const recipeTheme = theme.recipes ? {
     colors: { ...theme.colors, ...tokens }, recipes: theme.recipes,
     opaque, strength: tokens.blurStrength, saturation: tokens.backdropSaturation,
@@ -110,6 +112,9 @@ export function ThemeRoot({
       ? (compact ? "1.875rem" : "2.25rem") : `${tokens.controlHeight * (compact ? 5 / 6 : 1)}px`,
     "--deziro-control-padding": tokens.controlPadding === undefined
       ? (compact ? "0.5rem" : "0.75rem") : `${tokens.controlPadding * (compact ? 2 / 3 : 1)}px`,
+    "--deziro-tab-height": tokens.tabHeight === undefined
+      ? "initial" : `${tokens.tabHeight * (compact ? 5 / 6 : 1)}px`,
+    "--deziro-tab-border-width": tokens.tabBorderWidth === undefined ? "initial" : `${tokens.tabBorderWidth}px`,
     "--deziro-field-gap": compact ? "0.25rem" : "0.35rem",
     "--deziro-transition": resolvedMotion === "reduce" ? "0ms" : "120ms",
   } as CSSProperties;

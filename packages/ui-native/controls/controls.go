@@ -76,12 +76,27 @@ func (k Kit) Button(c *ui.Context, options ButtonOptions) ui.Element {
 }
 
 func (k Kit) styleButton(c *ui.Context, button ui.Element, options ButtonOptions, disabled bool) ui.Element {
+	return k.styleButtonPart(c, button, options, disabled, false)
+}
+
+func (k Kit) styleButtonPart(c *ui.Context, button ui.Element, options ButtonOptions, disabled, tab bool) ui.Element {
 	palette := k.Theme(c)
 	component := "button"
 	if options.Primary {
 		component = "primaryButton"
 	}
 	height, padding := k.controlDimensions()
+	if tab && k.recipes != nil {
+		if k.recipes.components["tab"] != nil {
+			component = "tab"
+		}
+		if k.recipes.tabHeight > 0 {
+			height = k.recipes.tabHeight
+			if k.compact {
+				height *= 5.0 / 6
+			}
+		}
+	}
 	button.Label(options.Label).Disabled(disabled).
 		Height(height).PaddingX(padding).Radius(k.componentRadius(component, palette.Radius)).FocusRing(true)
 	fill, text := palette.Surface, palette.Text
@@ -108,9 +123,13 @@ func (k Kit) styleButton(c *ui.Context, button ui.Element, options ButtonOptions
 	style := paint{fill: fill, text: text, border: border}
 	if k.recipes != nil {
 		style = k.recipes.paint(component, style, controlState{
-			hovered: button.Hovered(), pressed: button.Pressed(), invalid: options.Invalid, disabled: disabled,
+			selected: component == "tab" && options.Primary, hovered: button.Hovered(), pressed: button.Pressed(),
+			invalid: options.Invalid, disabled: disabled,
 		})
 		width = k.recipes.borderWidth
+		if tab {
+			width = k.recipes.tabBorderWidth
+		}
 	}
 	style.applyDecoration(button, k.recipes).Border(width, style.border).Center()
 	button.Children(func() { ui.Text(c, options.Label).TextColor(style.text).PassThrough() })

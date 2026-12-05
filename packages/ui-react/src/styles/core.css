@@ -21,6 +21,7 @@
   --deziro-recipe-selected-fill: initial;
   --deziro-recipe-selected-text: initial;
   --deziro-recipe-selected-border: initial;
+  --deziro-recipe-selected-shadow: initial;
   --deziro-recipe-hover-fill: initial;
   --deziro-recipe-hover-text: initial;
   --deziro-recipe-hover-border: initial;
@@ -48,14 +49,18 @@
   --deziro-rest-fill: var(--deziro-surface, #fff);
   --deziro-rest-text: var(--deziro-text, #191b20);
   --deziro-rest-border: var(--deziro-border, #85868a);
+  --deziro-paint-selected-fill: initial;
+  --deziro-paint-selected-text: initial;
+  --deziro-paint-selected-border: initial;
+  --deziro-paint-selected-shadow: initial;
   background: var(--deziro-paint-disabled-fill, var(--deziro-paint-invalid-fill, var(--deziro-paint-pressed-fill,
-    var(--deziro-paint-hover-fill, var(--deziro-recipe-default-fill, var(--deziro-rest-fill))))));
+    var(--deziro-paint-hover-fill, var(--deziro-paint-selected-fill, var(--deziro-recipe-default-fill, var(--deziro-rest-fill)))))));
   color: var(--deziro-paint-disabled-text, var(--deziro-paint-invalid-text, var(--deziro-paint-pressed-text,
-    var(--deziro-paint-hover-text, var(--deziro-recipe-default-text, var(--deziro-rest-text))))));
+    var(--deziro-paint-hover-text, var(--deziro-paint-selected-text, var(--deziro-recipe-default-text, var(--deziro-rest-text)))))));
   border-color: var(--deziro-paint-disabled-border, var(--deziro-paint-invalid-border, var(--deziro-paint-pressed-border,
-    var(--deziro-paint-hover-border, var(--deziro-recipe-default-border, var(--deziro-rest-border))))));
+    var(--deziro-paint-hover-border, var(--deziro-paint-selected-border, var(--deziro-recipe-default-border, var(--deziro-rest-border)))))));
   box-shadow: var(--deziro-paint-disabled-shadow, var(--deziro-paint-invalid-shadow, var(--deziro-paint-pressed-shadow,
-    var(--deziro-paint-hover-shadow, var(--deziro-recipe-default-shadow, var(--deziro-rest-shadow, none))))));
+    var(--deziro-paint-hover-shadow, var(--deziro-paint-selected-shadow, var(--deziro-recipe-default-shadow, var(--deziro-rest-shadow, none)))))));
   font: inherit;
 }
 
@@ -378,11 +383,17 @@
 }
 
 .deziro-tabs > .deziro-button {
+  min-height: var(--deziro-tab-height, var(--deziro-control-height, 2.25rem));
+  border-width: var(--deziro-tab-border-width, var(--deziro-border-width, 1px));
   max-inline-size: 100%;
   overflow-wrap: anywhere;
 }
 
 .deziro-tabs > .deziro-button[aria-selected="true"] {
+  --deziro-paint-selected-fill: var(--deziro-recipe-selected-fill);
+  --deziro-paint-selected-text: var(--deziro-recipe-selected-text);
+  --deziro-paint-selected-border: var(--deziro-recipe-selected-border);
+  --deziro-paint-selected-shadow: var(--deziro-recipe-selected-shadow);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 0.2em;

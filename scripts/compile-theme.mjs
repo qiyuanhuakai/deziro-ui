@@ -9,11 +9,11 @@ const validate = new Ajv({ strict: true, allErrors: true, ownProperties: true })
 const coreColors = ["background", "surface", "popup", "text", "muted", "accent", "onAccent",
   "border", "focus", "selected", "success", "warning", "danger"];
 const coreLengths = ["radius", "blur", "borderWidth"];
-const layoutRanges = { controlHeight: [24, 64], controlPadding: [0, 32], fontSize: [8, 32] };
+const layoutRanges = { controlHeight: [24, 64], controlPadding: [0, 32], fontSize: [8, 32], tabHeight: [24, 64], tabBorderWidth: [0, 8] };
 const paintParts = ["fill", "text", "border"];
 const states = ["default", "selected", "hover", "pressed", "invalid", "disabled"];
-const components = ["button", "primaryButton", "field", "dialog", "menu", "menuItem", "card"];
-const gradientComponents = new Set(["button", "primaryButton", "menuItem", "card"]);
+const components = ["button", "primaryButton", "tab", "field", "dialog", "menu", "menuItem", "card"];
+const gradientComponents = new Set(["button", "primaryButton", "tab", "menuItem", "card"]);
 
 function resolveTokens(entries, required, mode, type, readValue) {
   const tokens = new Map(Object.entries(entries));

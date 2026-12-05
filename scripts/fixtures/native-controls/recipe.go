@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"encoding/json"
 	"fmt"
 	"image/color"
 	"math"
@@ -81,6 +82,97 @@ func verifyRecipe() {
 	verifyRetroShadow()
 	verifyModernBackdrop("mica", 1.5)
 	verifyModernBackdrop("acrylic", 1.6)
+	verifyTabRecipes()
+}
+
+func verifyTabRecipes() {
+	for _, id := range []string{"switchyard", "retro", "mica", "acrylic", "liquid-glass", "macos", "scifi"} {
+		data, err := os.ReadFile(id + ".json")
+		if err != nil {
+			panic(err)
+		}
+		type rule struct{ Fill, Border string }
+		var descriptor struct {
+			Modes map[string]struct {
+				Colors  map[string]string
+				Tokens  struct{ TabHeight, TabBorderWidth float32 }
+				Recipes struct{ Tab map[string]rule }
+			}
+		}
+		if err := json.Unmarshal(data, &descriptor); err != nil {
+			panic(err)
+		}
+		for _, mode := range []string{"light", "dark"} {
+			recipe := descriptor.Modes[mode]
+			kit := builtinKit(data, mode)
+			canvas := ui.Hex(recipe.Colors["background"])
+			if canvas.A != 255 {
+				panic("Tab recipe test requires an opaque canvas")
+			}
+			pixel := func(role string) color.RGBA {
+				foreground := ui.Hex(recipe.Colors[role])
+				blend := func(value, background uint8) uint8 {
+					alpha := float64(foreground.A) / 255
+					return uint8(math.Round(float64(value)*alpha + float64(background)*(1-alpha)))
+				}
+				return color.RGBA{blend(foreground.R, canvas.R), blend(foreground.G, canvas.G), blend(foreground.B, canvas.B), 255}
+			}
+			selection := "overview"
+			view := ui.NewTester(func(c *ui.Context) {
+				kit.Scope(c).Background(canvas).Padding(10).Children(func() {
+					kit.Tabs(c, controls.TabsOptions{Label: "Signal views", Value: selection, OnChange: func(next string) {
+						selection = next
+					}, Tabs: []controls.TabOption{
+						{ID: "overview", Label: "Overview"}, {ID: "details", Label: "Details"},
+						{ID: "offline", Label: "Offline", Disabled: true},
+					}})
+				})
+			}, 320, 100)
+			read := func(label string) ui.Rect {
+				bounds, visible := view.Find(label)
+				if !visible || bounds.H != recipe.Tokens.TabHeight {
+					panic(fmt.Sprintf("%s %s %s height %v, expected %v", id, mode, label, bounds.H, recipe.Tokens.TabHeight))
+				}
+				return bounds
+			}
+			sample := func(bounds ui.Rect) color.RGBA {
+				return view.Image().RGBAAt(int(bounds.X+7), int(bounds.Y+bounds.H/2))
+			}
+			check := func(label string, bounds ui.Rect, state string) {
+				got, want := sample(bounds), pixel(recipe.Recipes.Tab[state].Fill)
+				if math.Abs(float64(got.R)-float64(want.R)) > 1 ||
+					math.Abs(float64(got.G)-float64(want.G)) > 1 ||
+					math.Abs(float64(got.B)-float64(want.B)) > 1 || got.A != want.A {
+					panic(fmt.Sprintf("%s %s %s %s painted %v, expected %v", id, mode, label, state, got, want))
+				}
+			}
+			overview, details, offline := read("Overview"), read("Details"), read("Offline")
+			check("Overview", overview, "selected")
+			check("Details", details, "default")
+			disabled := sample(offline)
+			view.Move(offline.X+7, offline.Y+offline.H/2)
+			if after := sample(offline); after != disabled {
+				panic(fmt.Sprintf("%s %s disabled tab changed paint on hover", id, mode))
+			}
+			x, y := details.X+7, details.Y+details.H/2
+			view.Move(x, y)
+			if id == "switchyard" {
+				check("Details", details, "hover")
+			}
+			view.Press(x, y)
+			if id == "switchyard" {
+				check("Details", details, "pressed")
+			}
+			view.Release(x, y)
+			view.Move(300, 80)
+			active, ok := view.AccessByRole(ui.RoleTab, "Details")
+			if !ok || !active.Selected || selection != "details" {
+				panic(fmt.Sprintf("%s %s tab lost its selection", id, mode))
+			}
+			check("Details", details, "selected")
+		}
+	}
+	fmt.Println("Verified tab geometry, paint and selection in six Native themes and an independent recipe")
 }
 
 func builtinKit(data []byte, mode string) controls.Kit {

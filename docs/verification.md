@@ -366,6 +366,21 @@ its consequence, moves focus to Cancel, and returns focus to the trigger
 when the focused confirmation is canceled. Independent saved-filter
 fixtures verify keyboard cancellation while neighboring controls stay active.
 
+## Native switch groups and resizable fields
+
+Use `controls.SwitchGroup` to render independent switches with a shared
+accessible group label. Give each option a stable ID and a visible label.
+The caller owns the checked values and can disable a single option or the
+whole group. The appearance hooks let a theme draw the same controls.
+The independent project settings fixture verifies keyboard activation,
+checked state and disabled options.
+
+`controls.Kit.ResizableTextArea` combines the shared field with a vertical
+pointer grip. Its height stays local while the field is mounted. The caller
+owns the text, validation and persistence. The project notes fixture
+verifies a multi-step drag, minimum height, height restoration after a
+canceled gesture and editing after resizing.
+
 ## Tabs and disclosure
 
 React exports `Tabs`, `Disclosure` and the unstyled `DisclosureView` from

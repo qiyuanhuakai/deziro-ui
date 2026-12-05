@@ -24,7 +24,8 @@ export type { DialogProps } from "./dialog.js";
 export { ContextMenu, Menu, Select } from "./choices.js";
 export type { Choice, ContextMenuProps, MenuOption, MenuProps, SelectProps } from "./choices.js";
 
-export type { DisclosureProps, TabOption, TabsProps } from "./sections.js";
+export { DisclosureView } from "./sections.js";
+export type { DisclosureProps, DisclosureViewProps, TabOption, TabsProps } from "./sections.js";
 
 export function Tabs<ID extends string>(props: TabsProps<ID>) {
   return <TabsView {...props} listClassName="deziro-tabs" panelClassName="deziro-tab-panel"

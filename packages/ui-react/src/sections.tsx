@@ -1,4 +1,4 @@
-import { useId, useLayoutEffect, useRef, useState, type ComponentPropsWithRef, type KeyboardEvent, type ReactNode } from "react";
+import { useId, useLayoutEffect, useRef, useState, type ComponentPropsWithoutRef, type ComponentPropsWithRef, type KeyboardEvent, type ReactNode } from "react";
 
 type TriggerProps = ComponentPropsWithRef<"button">;
 
@@ -109,9 +109,13 @@ export interface DisclosureProps {
   children: ReactNode;
 }
 
+export type DisclosureViewProps = DisclosureProps & ComponentPropsWithoutRef<"div"> & {
+  renderTrigger: (props: TriggerProps) => ReactNode;
+};
+
 export function DisclosureView({
-  label, open, onOpenChange, disabled, className, children, renderTrigger,
-}: DisclosureProps & { renderTrigger: (props: TriggerProps) => ReactNode }) {
+  label, open, onOpenChange, disabled, children, renderTrigger, ...container
+}: DisclosureViewProps) {
   const id = useId();
   const trigger = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -126,7 +130,7 @@ export function DisclosureView({
     focusWithin.current = false;
   }, [open]);
 
-  return <div className={className}>
+  return <div {...container}>
     {renderTrigger({
       ref: trigger, type: "button", disabled, "aria-expanded": open, "aria-controls": id,
       onClick: () => onOpenChange(!open), children: label,

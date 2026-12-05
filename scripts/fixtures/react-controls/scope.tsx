@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Button, ContextMenu, Dialog, Disclosure, Field, Menu, Select, Slider, Tabs, type ContextMenuProps } from "@deziro/ui-react/controls";
+import { Button, ContextMenu, Dialog, Disclosure, DisclosureView, Field, Menu, Select, Slider, Tabs, type ContextMenuProps } from "@deziro/ui-react/controls";
 import { Card, RadialMenu, SearchablePicker, SearchField, StatusActions, VirtualList, type RadialDock, type VirtualListHandle, type VirtualListPage } from "@deziro/ui-react/patterns";
 import { ThemeRoot, type ResolvedTheme } from "@deziro/ui-react/theme";
 import ThemedSelect from "@deziro/ui-react/components/ThemedSelect";
@@ -186,6 +186,7 @@ createRoot(document.getElementById("recipe-root")!).render(<RecipeTools />);
 function SectionTools() {
   const [view, setView] = useState<"outline" | "archive" | "notes">("outline");
   const [open, setOpen] = useState(false);
+  const [metadataOpen, setMetadataOpen] = useState(false);
   return <ThemeRoot theme={dusk} dir="rtl">
     <Button>Before sections</Button>
     <Tabs label="Project views" value={view} onChange={setView} tabs={[
@@ -199,6 +200,10 @@ function SectionTools() {
     <Button onClick={() => setOpen(false)}>Collapse details externally</Button>
     <Button onClick={() => setView("outline")}>Select outline externally</Button>
     <ThemeRoot theme={paper} dir="ltr">
+      <DisclosureView label="File metadata" open={metadataOpen} onOpenChange={setMetadataOpen}
+        data-testid="file-metadata" renderTrigger={button => <Button {...button} tone="primary" />}>
+        {metadataOpen && <Field label="File owner" />}
+      </DisclosureView>
       <Tabs label="Issue views" value="open" onChange={() => {}} orientation="vertical" tabs={[
         { id: "open", label: "Open issues", panel: <>No open issues</> },
         { id: "closed", label: "Closed issues", panel: <>No closed issues</> },

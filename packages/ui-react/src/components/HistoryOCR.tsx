@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { DisclosureView } from "../sections.js";
 
 export type HistoryOCRStatus = "processing" | "done" | "failed" | "unsupported";
 
@@ -16,13 +17,15 @@ export interface HistoryOCRResultProps {
 }
 
 export function HistoryOCRResult({ label, toggleLabel, text, expanded, protectedContent, onToggle }: HistoryOCRResultProps) {
-  return <div className="ocr-text-section" data-testid="ocr-section"
+  return <DisclosureView label={label} open={expanded} onOpenChange={onToggle}
+    className="ocr-text-section" data-testid="ocr-section"
     data-privacy-protected={protectedContent ? "true" : undefined}
-    onDragStart={event => { if (protectedContent) event.preventDefault(); }}>
-    <button type="button" className="btn-icon ocr-text-toggle" data-testid="ocr-toggle"
-      title={toggleLabel} aria-label={toggleLabel} aria-expanded={expanded} onClick={event => { event.stopPropagation(); onToggle(); }}>
-      <span aria-hidden="true">{expanded ? "▼" : "▶"}</span>{label}
-    </button>
+    onDragStart={event => { if (protectedContent) event.preventDefault(); }}
+    renderTrigger={({ children, onClick, ...button }) => <button {...button}
+      className="btn-icon ocr-text-toggle" data-testid="ocr-toggle" title={toggleLabel} aria-label={toggleLabel}
+      onClick={event => { event.stopPropagation(); onClick?.(event); }}>
+      <span aria-hidden="true">{expanded ? "▼" : "▶"}</span>{children}
+    </button>}>
     {expanded && <div className="ocr-text-content" data-testid="ocr-text" onClick={event => event.stopPropagation()}>{text}</div>}
-  </div>;
+  </DisclosureView>;
 }

@@ -339,7 +339,10 @@ menus in DezirClip are separate remaining checks.
 
 ## Tabs and disclosure
 
-React exports `Tabs` and `Disclosure` from `@deziro/ui-react/controls`.
+React exports `Tabs`, `Disclosure` and the unstyled `DisclosureView` from
+`@deziro/ui-react/controls`. `DisclosureView` lets callers render their own
+trigger using the supplied button props, and owns the panel relationship,
+hidden state and focus restoration.
 Native exposes the corresponding methods on `controls.Kit`. The caller owns
 the selected tab ID and whether the disclosure is open. Use unique,
 nonempty tab IDs. Arrow keys, Home and End move tab focus, and Enter or Space

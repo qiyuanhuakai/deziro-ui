@@ -333,6 +333,18 @@ async function verifySections(page, button, focusIsOn) {
   assert.equal(await details.getAttribute("aria-expanded"), "false");
   assert.equal(await detail.count(), 0);
   assert.equal(await focusIsOn(details), true);
+
+  const metadata = button("File metadata");
+  const metadataPanel = page.getByTestId("file-metadata").locator("[id]").first();
+  assert.equal(await metadata.getAttribute("aria-controls"), await metadataPanel.getAttribute("id"));
+  assert.equal(await metadata.getAttribute("data-tone"), "primary");
+  assert.equal(await metadataPanel.evaluate(element => element.hidden && element.inert), true);
+  await metadata.press("Space");
+  assert.equal(await metadata.getAttribute("aria-expanded"), "true");
+  await page.getByRole("textbox", { name: "File owner" }).waitFor();
+  await metadata.press("Enter");
+  assert.equal(await metadata.getAttribute("aria-expanded"), "false");
+  assert.equal(await metadataPanel.getByLabel("File owner").count(), 0);
   console.log("Verified packed tabs and disclosure with RTL, disabled options, hidden panels and focus restoration");
 }
 

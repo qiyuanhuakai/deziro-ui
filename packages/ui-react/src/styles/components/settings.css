@@ -540,7 +540,6 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  position: static;
   pointer-events: auto;
 }
 

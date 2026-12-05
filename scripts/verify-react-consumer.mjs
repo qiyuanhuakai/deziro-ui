@@ -246,6 +246,26 @@ try {
   await page.setViewportSize({ width: 390, height: 840 });
   assert.equal(await blueprint.evaluate(element => getComputedStyle(element).display), "grid");
   await page.setViewportSize({ width: 1280, height: 720 });
+  const drawings = page.getByRole("region", { name: "Drawing selection" });
+  const archiveDrawings = drawings.getByRole("button", { name: "Archive drawings" });
+  assert.equal(await archiveDrawings.isDisabled(), true);
+  const previewAction = drawings.getByText("Open map", { exact: true });
+  assert.equal(await previewAction.evaluate(button => {
+    button.focus();
+    return button === document.activeElement;
+  }), false);
+  const map = drawings.getByRole("checkbox", { name: "Select map" });
+  await map.press("Space");
+  assert.equal(await map.isChecked(), true);
+  await map.press("Enter");
+  assert.equal(await map.isChecked(), false);
+  await drawings.locator('[aria-label="Map drawing"]').press("Enter");
+  assert.equal(await map.isChecked(), true);
+  await drawings.locator('[aria-label="Locked drawing"]').press("Enter");
+  assert.equal(await drawings.getByRole("status", { name: "Open state" }).textContent(), "Closed");
+  assert.equal(await drawings.getByRole("checkbox", { name: "Select locked drawing" }).isDisabled(), true);
+  await archiveDrawings.press("Enter");
+  assert.equal(await drawings.getByRole("status", { name: "Archive state" }).textContent(), "Archived");
   const documents = page.getByRole("region", { name: "Documents" });
   const search = documents.getByRole("combobox", { name: "Find a document" });
   await search.fill("or");

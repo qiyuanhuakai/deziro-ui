@@ -383,6 +383,21 @@ zero for fit or a numeric scale for actual size and proportional zoom.
 Testing covers arbitrary actions and zoom at two widths. The legacy preview
 toolbar exports compose the same controls.
 
+## Row selection and batch actions
+
+React exports `SelectableRow` and `BatchToolbar` through `patterns`.
+Supply a labeled, controlled selection and caller-owned actions. The
+checkbox and row both request a selection change, and the preview content
+is inert while selection is active. Disabled rows cannot submit a change.
+The toolbar announces the selection count.
+
+Native exposes `controls.SelectableRow` and `controls.BatchToolbar`.
+Use the optional navigation callback to move the parent list while keeping
+selection in the caller. In a selectable row, render the content preview
+with non-interactive controls. The themed Kit uses these controls in its
+existing tag surfaces. Independent proof-archive fixtures cover the
+individual checkbox, row target, selection count and batch action.
+
 ## Native switch groups and resizable fields
 
 Use `controls.SwitchGroup` to render independent switches with a shared

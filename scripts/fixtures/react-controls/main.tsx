@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, DialogActions, DialogView, Field } from "@deziro/ui-react/controls";
-import { FieldGroup, FilterGroup, Header, InlineConfirmation, SearchField, ViewerAction, ViewerMagnification, ViewerPercentage, ViewerToolbar, type ViewerZoom } from "@deziro/ui-react/patterns";
+import { BatchToolbar, SelectableRow, FieldGroup, FilterGroup, Header, InlineConfirmation, SearchField, ViewerAction, ViewerMagnification, ViewerPercentage, ViewerToolbar, type ViewerZoom } from "@deziro/ui-react/patterns";
 import { TextField } from "@deziro/ui-react/components/TextField";
 import { BackupActions, BackupDialog } from "@deziro/ui-react/components/BackupDialog";
 import ConfirmDialog from "@deziro/ui-react/components/ConfirmDialog";
@@ -130,4 +130,24 @@ function BlueprintViewer() {
   </ViewerToolbar>;
 }
 
-createRoot(document.getElementById("root")!).render(<><ProjectHeader /><DocumentSearch /><ProjectEditor /><BlueprintViewer /><RevisionDialog /><SavedFilters /><CompatibilityDialogs /></>);
+function BlueprintSelection() {
+  const [selected, setSelected] = useState(false);
+  const [archived, setArchived] = useState(false);
+  const [opened, setOpened] = useState(false);
+  return <section aria-label="Drawing selection">
+    <BatchToolbar count={selected ? "One selected" : "None selected"}
+      leading={<Button aria-pressed={selected} onClick={() => setSelected(value => !value)}>Select all drawings</Button>}>
+      <Button disabled={!selected} onClick={() => setArchived(true)}>Archive drawings</Button>
+    </BatchToolbar>
+    <SelectableRow aria-label="Map drawing" selection={{
+      label: "Select map", checked: selected, onToggle: () => setSelected(value => !value),
+    }}><button type="button" onClick={() => setOpened(true)}>Open map</button><span>Map drawing text</span></SelectableRow>
+    <SelectableRow aria-label="Locked drawing" selection={{
+      label: "Select locked drawing", checked: false, disabled: true, onToggle: () => setOpened(true),
+    }}>Locked drawing text</SelectableRow>
+    <output aria-label="Archive state">{archived ? "Archived" : "Active"}</output>
+    <output aria-label="Open state">{opened ? "Opened" : "Closed"}</output>
+  </section>;
+}
+
+createRoot(document.getElementById("root")!).render(<><ProjectHeader /><DocumentSearch /><ProjectEditor /><BlueprintViewer /><BlueprintSelection /><RevisionDialog /><SavedFilters /><CompatibilityDialogs /></>);

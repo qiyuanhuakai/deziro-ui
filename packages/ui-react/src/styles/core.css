@@ -3,6 +3,7 @@
 @import "./components/radial-menu.css";
 @import "./components/searchable-picker.css";
 @import "./components/viewer-toolbar.css";
+@import "./components/selection.css";
 
 .deziro-button,
 .deziro-field-input,

@@ -31,3 +31,4 @@ export { StatusActions, type StatusActionsProps } from "./status-actions.js";
 export { InlineConfirmation, type InlineConfirmationProps } from "./inline-confirmation.js";
 export { ViewerAction, ViewerMagnification, ViewerPercentage, ViewerToolbar } from "./viewer-toolbar.js";
 export type { ViewerActionProps, ViewerMagnificationProps, ViewerPercentageProps, ViewerToolbarProps, ViewerZoom } from "./viewer-toolbar.js";
+export { BatchToolbar, SelectableRow, type BatchToolbarProps, type RowSelection, type SelectableRowProps } from "./selection.js";

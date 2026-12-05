@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 )
 
 // TagPicker provides keyboard and text filtering in a compact toolbar.
@@ -44,18 +45,26 @@ type TagBatchToolbarOptions struct {
 	OnSelect, OnDelete                          func()
 }
 
-// TagBatchToolbar separates the selection state from the destructive action.
+// TagBatchToolbar preserves the tag manager's original entry point.
 func (k Kit) TagBatchToolbar(c *ui.Context, options TagBatchToolbarOptions) {
+	k.SelectionToolbar(c, controls.BatchToolbarOptions{
+		SelectLabel: options.SelectLabel, CountLabel: options.CountLabel, ActionLabel: options.DeleteLabel,
+		AllSelected: options.AllSelected, SelectDisabled: options.SelectDisabled, ActionDisabled: options.DeleteDisabled,
+		OnSelect: options.OnSelect, OnAction: options.OnDelete,
+	})
+}
+
+func (k Kit) SelectionToolbar(c *ui.Context, options controls.BatchToolbarOptions) {
 	style := k.style("tagBatchToolbar")
-	row := ui.Row(c).FillWidth().Wrap().GapX(style.ColumnGap).GapY(style.RowGap).AlignItems(ui.Center)
-	paint(row, style).Children(func() {
-		if k.tagBatchButton(c, "tagBatchSelect", options.SelectLabel, options.AllSelected, options.SelectDisabled).Clicked() && options.OnSelect != nil {
-			options.OnSelect()
-		}
-		text(c, options.CountLabel, k.style("tagBatchCount")).Grow(1).MinWidth(56).SingleLine().Role(ui.RoleStatus)
-		if k.tagBatchButton(c, "tagBatchDelete", options.DeleteLabel, false, options.DeleteDisabled).Clicked() && options.OnDelete != nil {
-			options.OnDelete()
-		}
+	controls.BatchToolbar(c, options, controls.BatchToolbarAppearance{
+		Container: func(row ui.Element) { paint(row.GapX(style.ColumnGap).GapY(style.RowGap), style) },
+		Select: func(button ui.Element, options controls.BatchToolbarOptions) {
+			k.paintBatchButton(c, button, "tagBatchSelect", options.SelectLabel, options.AllSelected, options.SelectDisabled)
+		},
+		Count: func(count ui.Element) { styledText(count, k.style("tagBatchCount")) },
+		Action: func(button ui.Element, options controls.BatchToolbarOptions) {
+			k.paintBatchButton(c, button, "tagBatchDelete", options.ActionLabel, false, options.ActionDisabled)
+		},
 	})
 }
 
@@ -68,86 +77,69 @@ type TagHistorySelection struct {
 
 var tagSelectionCheck = icon("Check")
 
-// TagHistoryEntry puts batch selection in its own column and keeps the card's
-// preview visible. During batch selection the row and the checkbox both toggle
-// membership in the selection.
-func (k Kit) TagHistoryEntry(c *ui.Context, cardOptions HistoryCardOptions, selection *TagHistorySelection) ui.Element {
-	style := k.style("tagHistoryEntry")
-	options := cardOptions
-	options.FlushHorizontal = true
-	width := options.Width
-	if width <= 0 {
-		width, _ = c.Size()
-	}
-	options.Width = width - style.Padding[1] - style.Padding[3]
-	var card ui.Element
+// TagHistoryEntry preserves the tagged history card composition for old callers.
+func (k Kit) TagHistoryEntry(c *ui.Context, options HistoryCardOptions, selection *TagHistorySelection) ui.Element {
 	if selection == nil {
-		ui.Column(c).FillWidth().Padding(style.Padding[:]...).Children(func() {
-			card = k.HistoryCard(c, options).FillWidth()
-		})
-		return card
+		return k.InsetHistoryCard(c, options)
 	}
+	return k.SelectableHistoryCard(c, options, controls.RowSelection{
+		Label: selection.Label, TargetLabel: options.Summary, Checked: selection.Checked,
+		Disabled: selection.Disabled, Focus: selection.Focus, OnToggle: selection.OnToggle, OnNavigate: selection.OnNavigate,
+	})
+}
 
-	checkStyle := k.style("tagHistorySelection")
-	options.Width -= checkStyle.Width + style.ColumnGap
-	options.Selected, options.ReadOnly, options.Activate, options.Actions = selection.Checked, true, nil, nil
-	navigate := func(control ui.Element) {
-		if selection.OnNavigate == nil {
-			return
-		}
-		for _, key := range [...]ui.Key{ui.KeyUp, ui.KeyDown, ui.KeyHome, ui.KeyEnd} {
-			if control.Shortcut(0, key) {
-				selection.OnNavigate(key)
-			}
-		}
-	}
-	row := ui.Row(c).FillWidth().AlignItems(ui.Center).Gap(style.ColumnGap).
-		Padding(style.Padding[:]...)
-	row.Children(func() {
-		checked := selection.Checked
-		box := ui.CheckboxBase(c, &checked).Size(checkStyle.Width, checkStyle.Height).Center().
-			Label(selection.Label).Cursor(actionCursor(selection.Disabled)).FocusRing(true).Disabled(selection.Disabled)
-		face := checkStyle
-		if checked {
-			face = k.style("tagHistorySelectionChecked")
-		} else if box.Hovered() {
-			face.Border = k.style("tagHistorySelectionChecked").Border
-		}
-		paint(box, k.animatePaint(box, face)).Children(func() {
-			if checked {
-				ui.Icon(c, tagSelectionCheck).Size(11, 11).TextColor(styleColor(face.Text)).PassThrough()
-			}
-		})
-		if (box.Changed() || box.Shortcut(0, ui.KeyEnter)) && selection.OnToggle != nil {
-			selection.OnToggle()
-		}
-		navigate(box)
-		ui.Column(c).Grow(1).MinWidth(0).Children(func() {
-			card = k.HistoryCard(c, options).FillWidth()
-		})
-		// The row target covers the preview so clicking anywhere on the card
-		// selects the entry.
-		target := ui.ButtonBase(c).Absolute().Left(style.Padding[3] + checkStyle.Width).
-			Right(0).Top(0).Bottom(0).Label(options.Summary).Cursor(actionCursor(selection.Disabled)).FocusRing(true).Disabled(selection.Disabled)
-		if selection.Focus && !selection.Disabled {
-			target.Focus()
-		}
-		navigate(target)
-		if (target.Clicked() || target.Shortcut(0, ui.KeyEnter)) && selection.OnToggle != nil {
-			selection.OnToggle()
-		}
+func (k Kit) InsetHistoryCard(c *ui.Context, options HistoryCardOptions) ui.Element {
+	style := k.style("tagHistoryEntry")
+	options = insetHistoryOptions(c, options, style.Padding[1]+style.Padding[3])
+	var card ui.Element
+	ui.Column(c).FillWidth().Padding(style.Padding[:]...).Children(func() {
+		card = k.HistoryCard(c, options).FillWidth()
 	})
 	return card
 }
 
-func (k Kit) tagBatchButton(c *ui.Context, widget, label string, selected, disabled bool) ui.Element {
+func (k Kit) SelectableHistoryCard(c *ui.Context, options HistoryCardOptions, selection controls.RowSelection) ui.Element {
+	style := k.style("tagHistoryEntry")
+	check := k.style("tagHistorySelection")
+	options = insetHistoryOptions(c, options, style.Padding[1]+style.Padding[3]+check.Width+style.ColumnGap)
+	options.Selected, options.ReadOnly, options.Activate, options.Actions = selection.Checked, true, nil, nil
+	var card ui.Element
+	controls.SelectableRow(c, selection, controls.SelectableRowAppearance{
+		CheckboxWidth: check.Width, Gap: style.ColumnGap, Padding: style.Padding,
+		PaintCheckbox: func(box ui.Element, checked bool) {
+			face := check
+			checkedStyle := k.style("tagHistorySelectionChecked")
+			if checked {
+				face = checkedStyle
+			} else if box.Hovered() {
+				face.Border = checkedStyle.Border
+			}
+			paint(box, k.animatePaint(box, face)).Children(func() {
+				if checked {
+					ui.Icon(c, tagSelectionCheck).Size(11, 11).TextColor(styleColor(face.Text)).PassThrough()
+				}
+			})
+		},
+	}, func() { card = k.HistoryCard(c, options).FillWidth() })
+	return card
+}
+
+func insetHistoryOptions(c *ui.Context, options HistoryCardOptions, horizontal float32) HistoryCardOptions {
+	options.FlushHorizontal = true
+	if options.Width <= 0 {
+		options.Width, _ = c.Size()
+	}
+	options.Width -= horizontal
+	return options
+}
+
+func (k Kit) paintBatchButton(c *ui.Context, button ui.Element, widget, label string, selected, disabled bool) {
 	style := k.style(widget)
-	button := ui.ButtonBase(c).Label(label).Height(style.Height).Shrink(0).
-		Selected(selected).Disabled(disabled).Center().FocusRing(true).Cursor(actionCursor(disabled))
+	button.Height(style.Height).Shrink(0).Selected(selected).Disabled(disabled).Center().FocusRing(true).
+		Cursor(actionCursor(disabled))
 	paint(button, k.interactive(c, button, style, false)).Children(func() {
 		text(c, label, style).SingleLine().PassThrough()
 	})
-	return button
 }
 
 func (k Kit) TagToolbarButton(c *ui.Context, action HeaderAction) ui.Element {

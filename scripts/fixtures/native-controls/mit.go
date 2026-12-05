@@ -81,6 +81,7 @@ func main() {
 	verifyCustomConfirmation()
 	verifyInlineConfirmation()
 	verifyProjectPreferences()
+	verifySelectionControls()
 	verifySections()
 	verifyControlledDisclosure()
 	verifyVirtualList()
@@ -817,4 +818,49 @@ func verifyScopes() {
 	if dialog || !view.Focused("Edit status") {
 		panic("dismissing the deferred Native dialog did not return focus")
 	}
+}
+
+func verifySelectionControls() {
+	var selected, applied int
+	a, b := false, false
+	view := ui.NewTester(func(c *ui.Context) {
+		ui.Column(c).Children(func() {
+			controls.BatchToolbar(c.Key("file-batch"), controls.BatchToolbarOptions{
+				SelectLabel: "Select all proofs", CountLabel: fmt.Sprintf("%d proofs", selected),
+				ActionLabel: "Archive proofs", AllSelected: selected == 2, ActionDisabled: selected == 0,
+				OnSelect: func() { a, b, selected = true, true, 2 },
+				OnAction: func() { applied++ },
+			}, controls.BatchToolbarAppearance{})
+			controls.SelectableRow(c.Key("first-proof"), controls.RowSelection{
+				Label: "Select first proof", TargetLabel: "First proof", Checked: a, OnToggle: func() {
+					a = !a
+					if a {
+						selected++
+					} else {
+						selected--
+					}
+				},
+			}, controls.SelectableRowAppearance{Gap: 7}, func() { ui.Text(c, "Blue drawing").Height(30) })
+			controls.SelectableRow(c.Key("second-proof"), controls.RowSelection{
+				Label: "Select second proof", TargetLabel: "Second proof", Checked: b, Disabled: true,
+				OnToggle: func() { panic("disabled row toggled") },
+			}, controls.SelectableRowAppearance{Gap: 7}, func() { ui.Text(c, "Red drawing").Height(30) })
+		})
+	}, 360, 160)
+	if err := view.Click("Select first proof"); err != nil || !a || selected != 1 {
+		panic(fmt.Sprintf("selection checkbox: checked=%t count=%d err=%v", a, selected, err))
+	}
+	if err := view.Click("First proof"); err != nil || a || selected != 0 {
+		panic(fmt.Sprintf("selection row: checked=%t count=%d err=%v", a, selected, err))
+	}
+	if err := view.Click("Select all proofs"); err != nil || selected != 2 {
+		panic(fmt.Sprintf("select all: count=%d err=%v", selected, err))
+	}
+	if info, ok := view.AccessByRole(ui.RoleToggleButton, "Select all proofs"); !ok || !info.Checked {
+		panic("select-all has no checked accessibility state")
+	}
+	if err := view.Click("Archive proofs"); err != nil || applied != 1 {
+		panic(fmt.Sprintf("archive: calls=%d err=%v", applied, err))
+	}
+	fmt.Println("Verified reusable Native row selection and batch toolbar")
 }

@@ -337,6 +337,20 @@ The Native consumer runs MyGo's input tester and also uses right-click and
 Shift+F10. System assistive technology and deployment of the scoped
 menus in DezirClip are separate remaining checks.
 
+## Dialog views and actions
+
+`DialogView` from `@deziro/ui-react/dialog` or `@deziro/ui-react/controls`
+uses the same modal behavior as `Dialog`. Supply the returned heading ID on
+the visible title. The caller chooses the layout, controls whether the view
+is mounted, and can opt into backdrop dismissal. `DialogActions` provides
+cancel and confirm buttons with shared busy handling and optional native form
+submission. The application's callbacks retain validation and write ownership.
+
+The packed file revision example verifies initial focus, Enter submission,
+disabled actions and Escape while saving, and focus restoration when saving
+finishes. The compatibility backup, tag editor, and confirmation exports
+also use these primitives and retain their original theme classes.
+
 ## Tabs and disclosure
 
 React exports `Tabs`, `Disclosure` and the unstyled `DisclosureView` from

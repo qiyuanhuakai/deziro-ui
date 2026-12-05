@@ -2,25 +2,29 @@ package uikit
 
 import (
 	"github.com/egoist/mygo/ui"
-	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/modal"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 )
 
 func (k Kit) BackupDialog(c *ui.Context, open *bool, title string, busy bool, body, footer func()) {
+	k.DialogView(c, open, DialogViewOptions{Title: title, Busy: busy, Layout: ScrollableDialog}, body, footer)
+}
+
+func (k Kit) paintScrollableDialog(c *ui.Context, backdrop, panel ui.Element, title string, body, footer func()) {
 	style := k.style("backupDialog")
-	modal.Open(c, open, title, busy, func(backdrop, panel ui.Element) {
-		backdrop.Background(styleColor(k.style("backupBackdrop").Fill))
-		width, height := c.Size()
-		paint(panel.Width(min(style.Width, max(0, width-40))), style)
-		maxHeight := max(40, height-40-style.Padding[0]-style.Padding[2]-style.BorderWidth*2)
-		ui.Column(c).FillWidth().MaxHeight(maxHeight).Children(func() {
-			titleStyle := k.style("backupTitle")
-			paint(ui.Row(c).AlignSelf(ui.Start).Shrink(0).Margin(0, 0, titleStyle.MarginBottom), titleStyle).
-				Children(func() { text(c, title, titleStyle).Wrap() })
-			ui.Scroll(c).FillWidth().MinHeight(0).Shrink(1).Children(func() {
-				ui.Column(c).FillWidth().Children(body)
-			})
-			footer()
+	backdrop.Background(styleColor(k.style("backupBackdrop").Fill))
+	width, height := c.Size()
+	paint(panel.Width(min(style.Width, max(0, width-40))), style)
+	maxHeight := max(40, height-40-style.Padding[0]-style.Padding[2]-style.BorderWidth*2)
+	ui.Column(c).FillWidth().MaxHeight(maxHeight).Children(func() {
+		titleStyle := k.style("backupTitle")
+		paint(ui.Row(c).AlignSelf(ui.Start).Shrink(0).Margin(0, 0, titleStyle.MarginBottom), titleStyle).
+			Children(func() { text(c, title, titleStyle).Wrap() })
+		ui.Scroll(c).FillWidth().MinHeight(0).Shrink(1).Children(func() {
+			ui.Column(c).FillWidth().Children(body)
 		})
+		if footer != nil {
+			footer()
+		}
 	})
 }
 
@@ -170,19 +174,18 @@ func (k Kit) BackupPreview(c *ui.Context, label string, entries []string) {
 }
 
 func (k Kit) BackupActions(c *ui.Context, cancel, submit string, busy, disabled bool, onCancel, onSubmit func()) {
-	style := k.style("backupActions")
-	ui.Row(c).FillWidth().Shrink(0).Margin(style.MarginTop, 0, 0).Gap(style.ColumnGap).Wrap().Justify(ui.End).Children(func() {
-		if k.backupButton(c, "backupCancel", cancel, busy).Clicked() && onCancel != nil {
-			onCancel()
-		}
-		if k.backupButton(c, "backupSubmit", submit, busy || disabled).Clicked() && onSubmit != nil {
-			onSubmit()
-		}
+	k.DialogActions(c, ScrollableDialog, controls.DialogActionsOptions{
+		CancelLabel: cancel, ConfirmLabel: submit, Busy: busy, ConfirmDisabled: disabled, OnCancel: onCancel, OnConfirm: onSubmit,
 	})
 }
 
 func (k Kit) backupButton(c *ui.Context, widget, label string, disabled bool) ui.Element {
-	button := ui.ButtonBase(c).Label(label).Disabled(disabled).AlignItems(ui.Center).FocusRing(true).Cursor(actionCursor(disabled))
+	button := ui.ButtonBase(c).Label(label).Disabled(disabled).FocusRing(true).Cursor(actionCursor(disabled))
+	return k.paintBackupButton(c, button, widget, label, disabled)
+}
+
+func (k Kit) paintBackupButton(c *ui.Context, button ui.Element, widget, label string, disabled bool) ui.Element {
+	button.AlignItems(ui.Center)
 	style := k.style(widget)
 	if disabled {
 		if disabledStyle, themed := k.widgets[widget+"Disabled"]; themed {

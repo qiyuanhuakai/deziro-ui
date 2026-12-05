@@ -6,7 +6,6 @@ import (
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/material"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/menutree"
-	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/modal"
 )
 
 // WithOpaqueOverlays selects the fallback for hosts that disable backdrop effects.
@@ -32,7 +31,7 @@ type DialogOptions struct {
 }
 
 func (k Kit) DialogWithOptions(c *ui.Context, open *bool, options DialogOptions, body func()) ui.Element {
-	return modal.Open(c, open, options.Title, options.Busy, func(backdrop, panel ui.Element) {
+	return DialogView(c, open, options, func(backdrop, panel ui.Element) {
 		backdrop.Background(ui.RGBA(0, 0, 0, 0.24))
 		width, _ := c.Size()
 		k.surface(c, panel.Width(min(448, max(0, width-24))), "dialog", true)

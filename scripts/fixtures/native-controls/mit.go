@@ -78,6 +78,7 @@ func main() {
 	verifyScopes()
 	verifySlider()
 	verifyModalBusy()
+	verifyCustomConfirmation()
 	verifySections()
 	verifyControlledDisclosure()
 	verifyVirtualList()
@@ -561,6 +562,58 @@ func verifyModalBusy() {
 	if open || !view.Focused("Open properties") {
 		panic("closing on the backdrop did not restore the native trigger focus")
 	}
+}
+
+func verifyCustomConfirmation() {
+	open, busy, valid, submitted := false, false, false, 0
+	view := ui.NewTester(func(c *ui.Context) {
+		if ui.Button(c, "Remove a file").Clicked() {
+			open = true
+		}
+		controls.DialogView(c, &open, controls.DialogOptions{Title: "Remove file", Busy: busy}, func(backdrop, panel ui.Element) {
+			backdrop.Background(ui.RGBA(0, 0, 0, 100))
+			panel.Padding(12).Background(ui.Hex("#f6f3ed")).Radius(8)
+			ui.Column(c).Children(func() {
+				ui.Text(c, "The file will be moved to Trash.")
+				controls.DialogActions(c, controls.DialogActionsOptions{
+					CancelLabel: "Keep file", ConfirmLabel: "Move to Trash", ConfirmDisabled: !valid, Busy: busy,
+					FocusCancel: true, OnCancel: func() { open = false }, OnConfirm: func() { submitted++; busy = true },
+				}, controls.DialogActionsAppearance{})
+			})
+		})
+	}, 330, 200)
+	click := func(label string) {
+		if err := view.Click(label); err != nil {
+			panic(err)
+		}
+	}
+	click("Remove a file")
+	if _, found := view.AccessByRole(ui.RoleDialog, "Remove file"); !found || !view.Focused("Keep file") {
+		panic("the custom confirmation did not name the modal and focus its safe action")
+	}
+	if confirm, ok := view.AccessByRole(ui.RoleButton, "Move to Trash"); !ok || !confirm.Disabled {
+		panic("the confirmation action was enabled before validation")
+	}
+	valid = true
+	view.Frame()
+	click("Move to Trash")
+	view.Frame()
+	if cancel, ok := view.AccessByRole(ui.RoleButton, "Keep file"); !ok || !cancel.Disabled {
+		panic("the confirmation cancel action remained enabled during the write")
+	}
+	view.Key(0, ui.KeyEscape)
+	view.ClickAt(1, 188)
+	if !open || submitted != 1 {
+		panic("the busy dialog was dismissed or the action was dispatched more than once")
+	}
+	busy = false
+	view.Frame()
+	click("Keep file")
+	view.Frame()
+	if open || !view.Focused("Remove a file") {
+		panic(fmt.Sprintf("dismissing the custom confirmation did not return focus (open=%v)", open))
+	}
+	fmt.Println("Verified custom Native file confirmation, guarded actions and focus restoration")
 }
 
 func verifyScopes() {

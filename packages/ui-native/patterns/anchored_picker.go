@@ -51,11 +51,16 @@ func AnchoredPicker(c *ui.Context, trigger ui.Element, options AnchoredPickerOpt
 			}
 		}
 	}
-	trigger.Expanded(picker.open)
+	trigger.HasPopup(ui.PopupDialog).Expanded(picker.open)
 	if appearance.Trigger != nil {
 		appearance.Trigger(trigger, picker.open)
 	}
 	ui.PopoverBase(c, trigger, &picker.open, func(panel ui.Element) {
+		if panel.OverlayShortcut(0, ui.KeyEscape) {
+			picker.open = false
+			trigger.Focus()
+			return
+		}
 		if appearance.Panel != nil {
 			appearance.Panel(panel)
 		}

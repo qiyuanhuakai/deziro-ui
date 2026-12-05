@@ -87,6 +87,7 @@ export function VirtualPicker<T extends VirtualPickerItem>({
     onDismiss();
   };
   const choose = (item: T) => {
+    if (busy) return;
     close();
     onChoose(item);
   };
@@ -119,6 +120,11 @@ export function VirtualPicker<T extends VirtualPickerItem>({
     },
     onKeyDown: event => {
       if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229 || composing.current) return;
+      if (busy && ["ArrowDown", "ArrowUp", "Enter"].includes(event.key)) {
+        event.preventDefault();
+        event.stopPropagation();
+        return;
+      }
       if ((event.key === "ArrowDown" || event.key === "ArrowUp") && items.length) {
         event.preventDefault();
         event.stopPropagation();
@@ -150,7 +156,7 @@ export function VirtualPicker<T extends VirtualPickerItem>({
         style={{ height: Math.min(items.length, visibleRows) * rowHeight, maxHeight: "inherit" }}
         computeItemKey={(_, item) => item.id} rangeChanged={setRange}
         itemContent={(index, item) => <div className={classNames.cell}>
-          <button id={optionId(index)} type="button" role="option" tabIndex={-1} aria-label={item.label}
+          <button id={optionId(index)} type="button" role="option" tabIndex={-1} disabled={busy} aria-label={item.label}
             aria-selected={item.id === selected} title={item.label}
             className={[classNames.option ?? "deziro-virtual-picker-option",
               (highlight === index || highlight < 0 && item.id === selected) && (classNames.highlighted ?? "deziro-virtual-picker-highlighted")]

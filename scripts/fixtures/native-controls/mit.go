@@ -294,6 +294,13 @@ func verifyAnchoredPicker() {
 	if selected != "10" {
 		panic(fmt.Sprintf("Native picker selected %q after filtering, wanted 10", selected))
 	}
+	if err := view.Click("Choose drawing"); err != nil {
+		panic(err)
+	}
+	view.Key(0, ui.KeyEscape)
+	if !view.Focused("Choose drawing") {
+		panic("Escape did not return focus to the Native picker trigger")
+	}
 	fmt.Println("Verified Native anchored picker query focus, virtualization and keyboard selection")
 }
 

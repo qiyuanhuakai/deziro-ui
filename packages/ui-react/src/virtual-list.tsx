@@ -64,11 +64,13 @@ interface ReadingPosition {
 // rows are visited, and ordinary scrolling does not take snapshots.
 class KeepReadingPosition<Row> extends Component<ReadingPositionProps<Row>, object, ReadingPosition | null> {
   private cancelRestore?: () => void;
+  private restoringAnchor: ReadingPosition | null = null;
   private hiddenAnchor: ReadingPosition | null = null;
 
   getSnapshotBeforeUpdate(previous: ReadingPositionProps<Row>): ReadingPosition | null {
     if (!previous.visible || (this.props.visible && previous.themeLayout === this.props.themeLayout &&
       previous.layoutKey === this.props.layoutKey)) return null;
+    if (this.restoringAnchor) return this.restoringAnchor;
     const scroller = this.props.scroller.current;
     if (!scroller?.scrollTop) return null;
     const top = scroller.getBoundingClientRect().top + scroller.clientTop;
@@ -98,26 +100,36 @@ class KeepReadingPosition<Row> extends Component<ReadingPositionProps<Row>, obje
     const view = scroller.ownerDocument.defaultView;
     if (!this.props.items.length || !view) return;
     const inputEvents = ["wheel", "pointerdown", "keydown"] as const;
-    let remaining = 9;
+    const started = view.performance.now();
+    let lastChange = started;
+    let lastOffset = scroller.scrollTop;
+    let nextSeek = started;
+    let indexedItems: readonly Row[] | undefined;
+    let indexedItemKey: typeof this.props.itemKey | undefined;
+    let index = -1;
     let frame: number;
     const cancel = () => {
       view.cancelAnimationFrame(frame);
-      for (const event of inputEvents) scroller.removeEventListener(event, cancel);
+      for (const event of inputEvents) scroller.removeEventListener(event, cancel, true);
+      this.restoringAnchor = null;
       this.cancelRestore = undefined;
     };
-    // Virtuoso relays ResizeObserver results on a frame and can compensate
-    // again when the visible range changes. Check the rendered row during
-    // those updates instead of guessing its new absolute scroll offset.
-    const restore = () => {
-      if (remaining > 3) {
-        remaining--;
-        frame = view.requestAnimationFrame(restore);
+    // ResizeObserver and Virtuoso can move the range again after an initial
+    // correction. Keep the anchor until the viewport settles or input takes over.
+    const restore = (now: number) => {
+      if (now - started >= 400 || !scroller.isConnected) {
+        cancel();
         return;
       }
+      if (lastOffset !== scroller.scrollTop) lastChange = now;
       const { items, itemKey } = this.props;
-      const currentIndex = anchor.index < items.length && itemKey(items[anchor.index]) === anchor.key
-        ? anchor.index : items.findIndex(item => itemKey(item) === anchor.key);
-      const index = currentIndex >= 0 ? currentIndex : Math.min(anchor.index, items.length - 1);
+      if (items !== indexedItems || itemKey !== indexedItemKey) {
+        indexedItems = items;
+        indexedItemKey = itemKey;
+        const currentIndex = anchor.index < items.length && itemKey(items[anchor.index]) === anchor.key
+          ? anchor.index : items.findIndex(item => itemKey(item) === anchor.key);
+        index = currentIndex >= 0 ? currentIndex : Math.min(anchor.index, items.length - 1);
+      }
       if (index < 0) {
         cancel();
         return;
@@ -127,19 +139,30 @@ class KeepReadingPosition<Row> extends Component<ReadingPositionProps<Row>, obje
         const bounds = row.getBoundingClientRect();
         const top = scroller.getBoundingClientRect().top + scroller.clientTop;
         const adjustment = bounds.top + bounds.height * anchor.fraction - top;
-        if (Math.abs(adjustment) >= 1) scroller.scrollTop += adjustment;
-      } else if (remaining === 3) {
+        if (bounds.height > 0 && Math.abs(adjustment) >= 1) {
+          scroller.scrollTop += adjustment;
+          lastChange = now;
+        }
+      } else if (now >= nextSeek) {
         this.props.viewport.current?.scrollToIndex({ index, align: "start" });
+        nextSeek = now + 50;
+        lastChange = now;
       }
-      if (--remaining > 0) frame = view.requestAnimationFrame(restore);
+      lastOffset = scroller.scrollTop;
+      if (now - lastChange < 120) frame = view.requestAnimationFrame(restore);
       else cancel();
     };
+    this.restoringAnchor = anchor;
     frame = view.requestAnimationFrame(restore);
-    for (const event of inputEvents) scroller.addEventListener(event, cancel, { passive: true });
+    for (const event of inputEvents) scroller.addEventListener(event, cancel, { passive: true, capture: true });
     this.cancelRestore = cancel;
   }
 
   componentWillUnmount() {
+    this.cancelRestoration();
+  }
+
+  cancelRestoration() {
     this.cancelRestore?.();
   }
 
@@ -176,7 +199,21 @@ export function VirtualList<Row, Context = undefined>({
   const wrapper = useRef<HTMLDivElement>(null);
   const scrollerRef = useRef<HTMLElement>(null);
   const viewport = useRef<VirtualListHandle>(null);
-  useImperativeHandle(ref, () => viewport.current!, []);
+  const readingPosition = useRef<KeepReadingPosition<Row>>(null);
+  useImperativeHandle(ref, () => {
+    const scroll = (action: (handle: VirtualListHandle) => void) => {
+      readingPosition.current?.cancelRestoration();
+      if (viewport.current) action(viewport.current);
+    };
+    return {
+      autoscrollToBottom: () => scroll(handle => handle.autoscrollToBottom()),
+      getState: receive => viewport.current?.getState(receive),
+      scrollBy: location => scroll(handle => handle.scrollBy(location)),
+      scrollIntoView: location => scroll(handle => handle.scrollIntoView(location)),
+      scrollTo: location => scroll(handle => handle.scrollTo(location)),
+      scrollToIndex: location => scroll(handle => handle.scrollToIndex(location)),
+    };
+  }, []);
   const themeLayout = useThemeLayout();
   const bindScroller = useCallback((scroller: HTMLElement | Window | null) => {
     scrollerRef.current = scroller && "scrollTop" in scroller ? scroller : null;
@@ -237,7 +274,7 @@ export function VirtualList<Row, Context = undefined>({
 
   return <div ref={wrapper} role={label ? "region" : undefined} aria-label={label} className={className}
     style={{ height: "100%", width: "100%" }}>
-    <KeepReadingPosition scroller={scrollerRef} viewport={viewport} themeLayout={themeLayout} layoutKey={layoutKey}
+    <KeepReadingPosition ref={readingPosition} scroller={scrollerRef} viewport={viewport} themeLayout={themeLayout} layoutKey={layoutKey}
       visible={visible} items={items} itemKey={itemKey}>
       <Virtuoso ref={viewport} data={items} computeItemKey={key} itemContent={render} components={slots} context={context}
         style={{ height: "100%" }} endReached={endReached} rangeChanged={rangeChanged} scrollerRef={bindScroller}

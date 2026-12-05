@@ -146,8 +146,7 @@ dispatches a pointer action inside the dialog, and tests Escape and focus
 restoration. MyGo's tester also keeps a composition active across a palette
 change and commits the text at the previous caret.
 
-Expanded primitive coverage, scroll restoration after geometry changes, and
-live desktop accessibility remain under the
+Expanded primitive coverage and live desktop accessibility remain under the
 [architecture specification](specs/general-purpose-multitheme-library.md).
 
 ## Author recipe trial
@@ -255,7 +254,7 @@ still point at v0.4.1. [Scoped PR](https://github.com/qiyuanhuakai/deziro-ui/pul
 | --- | --- |
 | G0 | The inventory maps legacy owners. The legacy profile builds both renderers and checks 12 FlatWhite gallery scenarios. |
 | G1 | React exposes controls, patterns, scoped styles and an optional shell. The Native MIT controls fixture compiles without product or preset dependencies. The compatibility profile exercises the old exports. |
-| G2 | Independent browser and Native fixtures exercise sibling and nested themes, popup scope and cleanup. System accessibility, live IME and scroll restoration across geometry changes still need validation. |
+| G2 | Independent browser and Native fixtures exercise sibling and nested themes, popup scope and cleanup. Their virtual lists verify reading position across geometry changes. Live platform IME and broader system accessibility still need validation. |
 | G3 | The scoped Button, Field, Slider, Dialog, Card, Select, nested menus, tabs, disclosure and virtual lists are exercised. The remaining controls and live accessibility still need validation. |
 | G4 | Six packaged light/dark recipes and separate author examples work in both renderers. The legacy CSS review preserves the source and reports unsupported rules. Full typography, component and shell migration remains open. |
 | G5 | DezirClip owns Native clipboard attachment parsing. Actual X11 product builds compare clear-history confirmation and two backup dialogs against v0.4.1. The region selection window uses a scoped document for its six built-in themes. Its custom CSS route and capture lifecycle were exercised in Windows WebView2, X11 WebKitGTK and private Sway. Windows WebView2 also exercised history card submenus and QR generation. Other product windows and the release candidate still need acceptance. [Product verification record](https://github.com/qiyuanhuakai/dezirclip/blob/be57c7ce0b69c36bc500f9e5e347a7a25e1ac55e/docs/architecture-remaining-work.md#g5-截图选择器局部主题) |
@@ -469,11 +468,13 @@ the viewport. This handles cases where the previous offset would exceed the
 new row height. Calling `Reset` still takes precedence.
 
 React detects changes to a `ThemeRoot`'s layout and accepts `layoutKey` for
-caller-owned row sizing. The viewport restores the first visible row and the
-visible fraction after Virtuoso remeasures the list. Wheel, pointer and keyboard
-input can interrupt the restoration. The packed file shelf verifies unchanged
-pixel offsets for color changes, density changes, growing and strongly
-shrinking uneven rows, and the next visible item after removal.
+caller-owned row sizing. The viewport retains the first visible row and its
+visible fraction while Virtuoso settles its measurements. A further layout
+change during restoration uses the same anchor. Wheel, pointer and keyboard
+input inside the list and explicit scroll commands through its handle end the
+restoration. The packed file shelf verifies unchanged pixel offsets for color
+changes, stable anchors across density and uneven row sizes, the next visible
+item after removal, and the priority of an explicit scroll.
 Pass `visible={false}` when an ancestor takes the mounted list out of layout.
 The list records its reading position before hiding and restores it when shown,
 including when sizing changes while hidden. When the list's contents move,

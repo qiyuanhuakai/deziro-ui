@@ -237,6 +237,7 @@ function FileShelf() {
   return <section aria-label="File shelf example" data-index-ms={source.indexMs}>
     <Button onClick={() => { setTotal(100_000); calls.current = 0; }}>Use large shelf</Button>
     <Button onClick={() => viewport.current?.scrollToIndex({ index: Math.floor(total / 2), align: "start" })}>Read middle files</Button>
+    <Button onClick={() => viewport.current?.scrollToIndex({ index: 10, align: "start" })}>Read early files</Button>
     <Button onClick={() => select(total - 1)}>Select last file without scrolling</Button>
     <Button onClick={() => { calls.current = 0; }}>Reset row counter</Button>
     <Button onClick={event => { event.currentTarget.dataset.rowCalls = String(calls.current); }}>Read row counter</Button>

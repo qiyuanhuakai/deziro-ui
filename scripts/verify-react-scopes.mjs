@@ -425,15 +425,28 @@ async function verifyVirtualLists(page, button) {
     }
     return null;
   });
-  const waitForReadingPosition = ({ row, fraction, height }, direction) => page.waitForFunction(
-    ({ row, fraction, height, direction }) => {
-      const item = document.querySelector(`[data-file="${row}"]`);
-      const scroller = item?.closest('[data-testid="virtuoso-scroller"]');
-      if (!item || !scroller) return false;
-      const bounds = item.getBoundingClientRect();
-      const clippedFraction = (scroller.getBoundingClientRect().top - bounds.top) / bounds.height;
-      return (direction === 0 || (bounds.height - height) * direction > 0) && Math.abs(clippedFraction - fraction) < 0.06;
-    }, { row, fraction, height, direction }, { timeout: 5000 });
+  const waitForReadingPosition = ({ row, fraction, height }, direction) => page.evaluate(
+    ({ row, fraction, height, direction }) => new Promise((resolve, reject) => {
+      const deadline = performance.now() + 5000;
+      let stableSince;
+      const frame = now => {
+        const item = document.querySelector(`[data-file="${row}"]`);
+        const scroller = item?.closest('[data-testid="virtuoso-scroller"]');
+        if (item && scroller) {
+          const bounds = item.getBoundingClientRect();
+          const clippedFraction = (scroller.getBoundingClientRect().top - bounds.top) / bounds.height;
+          const matchedHeight = direction === 0 || (bounds.height - height) * direction > 0;
+          if (matchedHeight && Math.abs(clippedFraction - fraction) < 0.06) stableSince ??= now;
+          else stableSince = undefined;
+        } else {
+          stableSince = undefined;
+        }
+        if (stableSince !== undefined && now - stableSince >= 160) resolve();
+        else if (now >= deadline) reject(new Error(`File ${row} did not retain its reading position`));
+        else requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    }), { row, fraction, height, direction });
   await scroller(files).evaluate(element => { element.scrollTop += 7; });
   await settle();
   const original = await readingPosition();
@@ -481,6 +494,10 @@ async function verifyVirtualLists(page, button) {
   const shortened = await readingPosition();
   assert.equal(shortened?.row, tall.row, JSON.stringify({ tall, shortened }));
   assert.ok(Math.abs(shortened.fraction - tall.fraction) < 0.06, JSON.stringify({ tall, shortened }));
+  await button("Change shelf density").evaluate(element => element.click());
+  await button("Read early files").evaluate(element => element.click());
+  await waitForReadingPosition({ row: 9, fraction: 0, height: 0 }, 0);
+  assert.equal((await readingPosition())?.row, 9, "A caller's explicit scroll takes priority");
   console.log("Verified packed shelf reading position across color, density, unequal row heights, removal and hidden layout changes");
 
   const pages = page.getByRole("region", { name: "File search results" });

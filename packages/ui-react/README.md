@@ -45,6 +45,13 @@ focus to the button after selection or Escape. A desktop settings form can
 opt in to its select variables with `appearance="desktop"` and
 `styles/components/desktop-select.css` from the package's styles export.
 
+`ComboBox` from the same entry accepts a label, a value, and searchable
+options. It matches each option's label and value with the packaged fuzzy
+index, which is created on the first search. An option can set `fontFamily`
+to preview a typeface. Supply a localized `emptyMessage` for unmatched
+queries. The popup stays with the nearest theme or dialog. Desktop hosts
+can set `appearance="desktop"` to use their existing select styles.
+
 `Header` from `@deziro/ui-react/patterns` lays out a heading, an optional leading
 control, actions, and content below the top row. Supply the controls and handlers
 from your application. Set `rowAttributes` for host-specific data attributes on

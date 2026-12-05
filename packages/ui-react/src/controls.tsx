@@ -23,6 +23,8 @@ export { Dialog, DialogActions, DialogView } from "./dialog.js";
 export type { DialogActionsProps, DialogProps, DialogViewProps } from "./dialog.js";
 export { AnchoredMenu, ContextMenu, Menu, Select } from "./choices.js";
 export type { AnchoredMenuProps, Choice, ContextMenuProps, MenuOption, MenuProps, SelectProps } from "./choices.js";
+export { ComboBox } from "./combo-box.js";
+export type { ComboBoxOption, ComboBoxProps } from "./combo-box.js";
 
 export { DisclosureView } from "./sections.js";
 export type { DisclosureProps, DisclosureViewProps, TabOption, TabsProps } from "./sections.js";

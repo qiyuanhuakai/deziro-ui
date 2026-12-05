@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { Button, ContextMenu, Dialog, Disclosure, DisclosureView, Field, Menu, Select, Slider, Tabs, type ContextMenuProps } from "@deziro/ui-react/controls";
+import { Button, ComboBox, ContextMenu, Dialog, Disclosure, DisclosureView, Field, Menu, Select, Slider, Tabs, type ContextMenuProps } from "@deziro/ui-react/controls";
 import { Card, RadialMenu, SearchablePicker, SearchField, StatusActions, VirtualList, type RadialDock, type VirtualListHandle, type VirtualListPage } from "@deziro/ui-react/patterns";
 import { ThemeRoot, type ResolvedTheme } from "@deziro/ui-react/theme";
 import ThemedSelect from "@deziro/ui-react/components/ThemedSelect";
@@ -77,7 +77,7 @@ function Editor() {
             <Button onClick={() => setOpen(true)}>Edit project</Button>
             <Dialog open={open} title="Edit project status" onDismiss={() => setOpen(false)}>
               <Select label="Status" options={states} value={state} onChange={setState} />
-              <ThemedSelect ariaLabel="Project queue" searchable options={queueOptions} value={queue} onChange={setQueue} />
+              <ComboBox label="Project queue" emptyMessage="No matching stages" options={queueOptions} value={queue} onChange={setQueue} />
               <output aria-label="Selected queue">{queue}</output>
               <Menu label="Project actions" options={projectActions} onPick={setPicked} />
               <output aria-label="Chosen action">{picked}</output>

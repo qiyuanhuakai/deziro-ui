@@ -104,8 +104,22 @@ export async function verifyReactScopes(page, baseURL) {
     getComputedStyle(element.parentElement).backgroundColor,
   ]), [true, "dusk", "rtl", "rgba(25, 37, 57, 0.94)"]);
   assert.equal(await queueList.getByRole("option", { name: "Blocked" }).getAttribute("aria-disabled"), "true");
-  await queue.fill("progress");
-  await queueList.getByRole("option", { name: "In progress" }).click();
+  const queueStatus = dialog.getByRole("status", { name: "Selected queue" });
+  const initialQueue = await queueStatus.textContent();
+  await queue.fill("   ");
+  assert.equal(await queueList.getByRole("option", { name: "Blocked" }).count(), 1);
+  await queue.fill("unmatchable-stage");
+  await queueList.getByText("No matching stages", { exact: true }).waitFor();
+  await queue.fill("progres");
+  await queueList.getByRole("option", { name: "In progress" }).waitFor();
+  await queue.evaluate(input => {
+    input.dispatchEvent(new CompositionEvent("compositionstart", { bubbles: true }));
+    input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", isComposing: true, bubbles: true, cancelable: true }));
+    input.dispatchEvent(new CompositionEvent("compositionend", { bubbles: true }));
+  });
+  assert.equal(await queueStatus.textContent(), initialQueue);
+  assert.ok(await queueList.isVisible());
+  await queue.press("Enter");
   assert.equal(await dialog.getByRole("status", { name: "Selected queue" }).textContent(), "doing");
   await queue.press("ArrowDown");
   await queueList.waitFor();

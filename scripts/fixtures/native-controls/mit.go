@@ -79,6 +79,7 @@ func main() {
 	verifySlider()
 	verifyModalBusy()
 	verifySections()
+	verifyControlledDisclosure()
 	verifyVirtualList()
 	verifyRadialMenu()
 	verifySearchablePicker()
@@ -472,6 +473,63 @@ func verifySections() {
 	if !view.Focused("Project details") || view.HasText("Detail action") {
 		panic("collapsing focused content did not restore trigger focus")
 	}
+}
+
+func verifyControlledDisclosure() {
+	expanded, enabled, requests := false, true, 0
+	view := ui.NewTester(func(c *ui.Context) {
+		options := controls.DisclosureOptions{Label: "File information", Expanded: expanded, Content: func() {
+			ui.Button(c, "Open containing folder")
+		}}
+		if enabled {
+			options.OnToggle = func() { requests++ }
+		}
+		controls.DisclosureView(c, options, controls.DisclosureAppearance{Trigger: func(button ui.Element, open bool) {
+			label := "Show file information"
+			if open {
+				label = "Hide file information"
+			}
+			button.Children(func() { ui.Text(c, label) })
+		}})
+	}, 290, 120)
+	if err := view.Click("File information"); err != nil {
+		panic(err)
+	}
+	view.Frame()
+	if requests != 1 || view.HasText("Open containing folder") {
+		panic("the controlled disclosure opened before its caller accepted the request")
+	}
+	expanded = true
+	view.Frame()
+	trigger, ok := view.AccessByRole(ui.RoleDisclosure, "File information")
+	if !ok || !trigger.Expanded || !slices.Equal(trigger.Controls, []string{"File information"}) ||
+		!view.HasText("Hide file information") {
+		panic("the custom disclosure trigger did not identify the accepted panel")
+	}
+	view.Key(0, ui.KeyTab)
+	if !view.Focused("Open containing folder") {
+		panic("the controlled disclosure panel was skipped by Tab")
+	}
+	expanded = false
+	view.Frame()
+	if !view.Focused("File information") || view.HasText("Open containing folder") {
+		panic("the closed controlled disclosure retained content or lost focus")
+	}
+	enabled = false
+	view.Frame()
+	trigger, ok = view.AccessByRole(ui.RoleDisclosure, "File information")
+	if !ok || !trigger.Disabled {
+		panic("a controlled disclosure without a callback remained available")
+	}
+	bounds, ok := view.Find("File information")
+	if !ok {
+		panic("no bounds for the disabled disclosure trigger")
+	}
+	view.ClickAt(bounds.X+bounds.W/2, bounds.Y+bounds.H/2)
+	if requests != 1 {
+		panic("the disabled disclosure dispatched another request")
+	}
+	fmt.Println("Verified caller-owned Native disclosure with a custom file details trigger")
 }
 
 func verifyModalBusy() {

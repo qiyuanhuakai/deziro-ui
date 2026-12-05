@@ -8,6 +8,12 @@ the callback for the selected leaf ID. Call `ContextMenu` with an existing
 element inside its theme scope. It supports secondary click, the menu key
 and Shift+F10 on the focused element.
 
+`controls.DisclosureView` connects a custom trigger to caller-owned expanded
+content. The callback requests a change, and the content becomes visible
+when the caller sets `Expanded`. Native history cards accept
+`MetaTrailing` and `Details` slots. `uikit.ItemCardStatus` and
+`uikit.ItemCardTextDetails` give those slots the established card styles.
+
 `uikit.Kit.AttachContextMenu` uses the same menu behavior with a legacy
 Kit's widget styles. Its action callback runs while the menu is open so
 callers can refresh availability without building choices for every row.

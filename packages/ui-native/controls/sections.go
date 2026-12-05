@@ -114,18 +114,53 @@ func (k Kit) Disclosure(c *ui.Context, label string, open *bool, content func())
 
 // DisclosureWithStyle draws the same disclosure behavior with an existing look.
 func DisclosureWithStyle(c *ui.Context, label string, open *bool, content func(), paintTrigger func(ui.Element)) {
-	ui.Column(c).Children(func() {
-		trigger := ui.ButtonBase(c.Key("disclosure-trigger")).Role(ui.RoleDisclosure).Label(label).
-			FocusRing(true).Cursor(ui.CursorPointer)
-		if trigger.Clicked() {
-			*open = !*open
-		}
-		trigger.Expanded(*open)
-		paintTrigger(trigger)
+	drawDisclosure(c, label, func() bool { return *open }, func() { *open = !*open }, content,
+		DisclosureAppearance{Trigger: func(button ui.Element, _ bool) { paintTrigger(button) }})
+}
 
-		panel := ui.Column(c.Key("disclosure-panel")).Hidden(!*open)
-		if !*open {
-			if panel.FocusWithin() {
+type DisclosureOptions struct {
+	Label    string
+	Expanded bool
+	OnToggle func()
+	Content  func()
+}
+
+type DisclosureAppearance struct {
+	Container func(ui.Element)
+	Trigger   func(button ui.Element, expanded bool)
+}
+
+// DisclosureView renders caller-owned state. OnToggle requests a change; the
+// caller may accept it later or leave Expanded unchanged.
+func DisclosureView(c *ui.Context, options DisclosureOptions, appearance DisclosureAppearance) {
+	drawDisclosure(c, options.Label, func() bool { return options.Expanded }, options.OnToggle, options.Content, appearance)
+}
+
+func drawDisclosure(c *ui.Context, label string, isExpanded func() bool, onToggle, content func(), appearance DisclosureAppearance) {
+	container := ui.Column(c)
+	if appearance.Container != nil {
+		appearance.Container(container)
+	}
+	container.Children(func() {
+		trigger := ui.ButtonBase(c.Key("disclosure-trigger")).Role(ui.RoleDisclosure).Label(label).
+			FocusRing(true).Disabled(onToggle == nil)
+		if onToggle != nil {
+			trigger.Cursor(ui.CursorPointer)
+			if trigger.Clicked() {
+				onToggle()
+			}
+		}
+		expanded := isExpanded()
+		trigger.Expanded(expanded)
+		if appearance.Trigger != nil {
+			appearance.Trigger(trigger, expanded)
+		} else {
+			trigger.Children(func() { ui.Text(c, label) })
+		}
+
+		panel := ui.Column(c.Key("disclosure-panel")).Hidden(!expanded)
+		if !expanded {
+			if onToggle != nil && panel.FocusWithin() {
 				trigger.Focus()
 			}
 			return

@@ -31,6 +31,10 @@ type HistoryCardOptions struct {
 	Body        func()
 	OCRBadge    *HistoryOCRBadgeOptions
 	OCRResult   *HistoryOCRResultOptions
+	// MetaTrailing draws beside the timestamp in the normal card.
+	MetaTrailing func()
+	// Details draws after the body in both card sizes.
+	Details func()
 	// Media draws using the width remaining after the card's margins, frame and leading controls.
 	Media    func(contentWidth float32)
 	Width    float32
@@ -61,12 +65,13 @@ type HistoryTag struct {
 }
 
 type HistoryCardMetaOptions struct {
-	Source  string
-	Time    string
-	Pinned  bool
-	Actions []HeaderAction
-	Reorder *HistoryReorder
-	OCR     *HistoryOCRBadgeOptions
+	Source   string
+	Time     string
+	Pinned   bool
+	Actions  []HeaderAction
+	Reorder  *HistoryReorder
+	OCR      *HistoryOCRBadgeOptions
+	Trailing func()
 }
 
 func (k Kit) HistoryCard(c *ui.Context, options HistoryCardOptions) ui.Element {
@@ -137,10 +142,11 @@ func (k Kit) HistoryCard(c *ui.Context, options HistoryCardOptions) ui.Element {
 					ui.Box(c).Height(spacer)
 				}
 			}
-			if !options.Compact && (options.Source != "" || options.Time != "" || options.Pinned || len(options.Actions) > 0 || options.OCRBadge != nil) {
+			if !options.Compact && (options.Source != "" || options.Time != "" || options.Pinned ||
+				len(options.Actions) > 0 || options.MetaTrailing != nil || options.OCRBadge != nil) {
 				k.HistoryCardMeta(c, HistoryCardMetaOptions{
 					Source: options.Source, Time: options.Time, Pinned: options.Pinned, Actions: options.Actions, Reorder: options.Reorder,
-					OCR: options.OCRBadge,
+					Trailing: options.MetaTrailing, OCR: options.OCRBadge,
 				})
 			}
 			if options.Body != nil {
@@ -166,7 +172,9 @@ func (k Kit) HistoryCard(c *ui.Context, options HistoryCardOptions) ui.Element {
 			} else {
 				k.historyCardText(c, options)
 			}
-			if options.OCRResult != nil {
+			if options.Details != nil {
+				options.Details()
+			} else if options.OCRResult != nil {
 				k.HistoryOCRResult(c, *options.OCRResult)
 			}
 			if !options.Compact && len(options.Tags) > 0 {
@@ -311,7 +319,11 @@ func (k Kit) HistoryCardTags(c *ui.Context, tags []HistoryTag, size float32, com
 // HistoryCardMeta renders the source label, available actions and timestamp.
 func (k Kit) HistoryCardMeta(c *ui.Context, options HistoryCardMetaOptions) {
 	meta := k.style("historyMeta")
-	if len(options.Actions) == 0 && options.OCR == nil {
+	trailing := options.Trailing
+	if trailing == nil && options.OCR != nil {
+		trailing = func() { k.HistoryOCRBadge(c, *options.OCR) }
+	}
+	if len(options.Actions) == 0 && trailing == nil {
 		if compactMeta, ok := k.widgets["historyMetaWithoutActions"]; ok {
 			meta = compactMeta
 		}
@@ -329,9 +341,9 @@ func (k Kit) HistoryCardMeta(c *ui.Context, options HistoryCardMetaOptions) {
 		if len(options.Actions) > 0 {
 			k.HistoryCardActions(c, options.Actions, false)
 		}
-		if options.OCR != nil {
+		if trailing != nil {
 			ui.Row(c).Gap(6).AlignItems(ui.Center).Opacity(0.6).Children(func() {
-				k.HistoryOCRBadge(c, *options.OCR)
+				trailing()
 				text(c, options.Time, k.style("historyTime"))
 			})
 		} else {

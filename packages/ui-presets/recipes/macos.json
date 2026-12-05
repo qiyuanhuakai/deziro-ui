@@ -2,7 +2,7 @@
   "format": "deziro-compiled-theme",
   "schemaVersion": 1,
   "id": "macos",
-  "revision": "scoped-1",
+  "revision": "scoped-2",
   "name": "FlatWhite",
   "author": "qiyuanhuakai",
   "license": "GPL-3.0-or-later",
@@ -53,6 +53,7 @@
         "primary": "#0a84ff",
         "primaryBorder": "#086fe5eb",
         "primaryHover": "#3395ff",
+        "primaryText": "#020b14",
         "selected": "#dfedff",
         "success": "#247447",
         "surface": "#ffffffc7",
@@ -75,7 +76,7 @@
         "primaryButton": {
           "default": {
             "fill": "primary",
-            "text": "onAccent",
+            "text": "primaryText",
             "border": "primaryBorder"
           },
           "hover": {
@@ -169,9 +170,10 @@
         "onAccent": "#ffffff",
         "popup": "#3e404afa",
         "popupFallback": "#303036",
-        "primary": "#0b84ffd9",
+        "primary": "#0b84fff0",
         "primaryBorder": "#6fbeff9e",
         "primaryHover": "#3395ff",
+        "primaryText": "#020b14",
         "selected": "#263e5d",
         "success": "#70d69b",
         "surface": "#4a4c55d1",
@@ -194,7 +196,7 @@
         "primaryButton": {
           "default": {
             "fill": "primary",
-            "text": "onAccent",
+            "text": "primaryText",
             "border": "primaryBorder"
           },
           "hover": {

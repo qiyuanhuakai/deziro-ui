@@ -1,5 +1,139 @@
 import assert from "node:assert/strict";
 
+const builtinNames = ["FlatWhite", "Liquid Glass", "Sci-Fi", "Retro", "Mica", "Acrylic"];
+
+function rgba(color) {
+  const match = color.match(/^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)$/);
+  assert.ok(match, `Unsupported browser color: ${color}`);
+  return [...match.slice(1, 4).map(Number), match[4] === undefined ? 1 : Number(match[4])];
+}
+
+function luminance(rgb) {
+  const linear = rgb.map(value => {
+    const component = value / 255;
+    return component <= 0.04045 ? component / 12.92 : ((component + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+}
+
+function contrast(foreground, background) {
+  const ink = foreground.slice(0, 3).map((value, channel) =>
+    value * foreground[3] + background[channel] * (1 - foreground[3]));
+  const a = luminance(ink) + 0.05;
+  const b = luminance(background) + 0.05;
+  return Math.max(a, b) / Math.min(a, b);
+}
+
+async function paintSamples(page, locator, points = [[0.25, 0.5], [0.5, 0.5], [0.75, 0.5]]) {
+  const png = await locator.screenshot({ scale: "css", caret: "hide",
+    style: "* { -webkit-text-fill-color: transparent !important; text-shadow: none !important; }" });
+  return page.evaluate(async ({ bytes, points }) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${bytes}`;
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = image.width;
+    canvas.height = image.height;
+    const pixels = canvas.getContext("2d");
+    pixels.drawImage(image, 0, 0);
+    return points.map(([x, y]) => Array.from(
+      pixels.getImageData(Math.floor(x * image.width), Math.floor(y * image.height), 1, 1).data.slice(0, 3)));
+  }, { bytes: png.toString("base64"), points });
+}
+
+export async function verifyScopedContrast(page) {
+  const form = page.getByRole("region", { name: "Switchyard project form" });
+  const scope = form.locator("..");
+  const trigger = form.getByRole("button", { name: "Apply signal" });
+  const field = form.getByRole("textbox", { name: "Track number" });
+  const card = form.getByRole("article", { name: "Signal card" });
+  const editor = form.getByRole("button", { name: "Open signal editor" });
+  const dialog = page.getByRole("dialog", { name: "Signal editor" });
+  const title = dialog.getByRole("heading", { name: "Signal editor" });
+  const headingColors = [];
+  const measurements = [];
+  const background = color => page.locator("body").evaluate((body, backgroundColor) => {
+    body.style.backgroundColor = backgroundColor;
+  }, color);
+  const textContrast = async (locator, name, theme, mode) => {
+    const style = await locator.evaluate(element => {
+      const computed = getComputedStyle(element);
+      return { color: computed.color, background: computed.backgroundColor, image: computed.backgroundImage };
+    });
+    const foreground = rgba(style.color);
+    const fill = rgba(style.background);
+    const samples = fill[3] === 1 && style.image === "none" ? [fill.slice(0, 3)] : await paintSamples(page, locator);
+    measurements.push({ theme, mode, name, minimum: 4.5,
+      ratio: Math.min(...samples.map(sample => contrast(foreground, sample))) });
+  };
+
+  try {
+    await field.fill("204");
+    for (const theme of builtinNames) {
+      await form.getByRole("button", { name: `Use ${theme}`, exact: true }).click();
+      for (const mode of ["light", "dark"]) {
+        if (await scope.getAttribute("data-mode") !== mode) {
+          await form.getByRole("button", { name: "Switch mode", exact: true }).click();
+        }
+        const canvasColor = await scope.evaluate(element => getComputedStyle(element).getPropertyValue("--deziro-background"));
+        await background(canvasColor);
+        await page.mouse.move(0, 0);
+        await textContrast(trigger, "primary button", theme, mode);
+        await trigger.hover();
+        await textContrast(trigger, "hovered primary button", theme, mode);
+        await page.mouse.down();
+        try { await textContrast(trigger, "pressed primary button", theme, mode); }
+        finally { await page.mouse.up(); }
+        await page.mouse.move(0, 0);
+        await textContrast(field, "field value", theme, mode);
+        await field.focus();
+        const focus = await field.evaluate(element => {
+          const { outlineColor, outlineStyle, outlineWidth, outlineOffset } = getComputedStyle(element);
+          const field = element.getBoundingClientRect();
+          const card = element.closest(".deziro-card").getBoundingClientRect();
+          const distance = parseFloat(outlineWidth) + parseFloat(outlineOffset) + 1;
+          const y = (field.top + field.height / 2 - card.top) / card.height;
+          return { outlineColor, outlineStyle, outlineWidth,
+            points: [[(field.left - distance - card.left) / card.width, y],
+              [(field.right + distance - card.left) / card.width, y]] };
+        });
+        assert.equal(focus.outlineStyle, "solid");
+        assert.ok(parseFloat(focus.outlineWidth) > 0);
+        assert.ok(focus.points.every(([x, y]) => x > 0 && x < 1 && y > 0 && y < 1));
+        const surrounding = await paintSamples(page, card, focus.points);
+        measurements.push({ theme, mode, name: "field focus outline", minimum: 3,
+          ratio: Math.min(...surrounding.map(sample => contrast(rgba(focus.outlineColor), sample))) });
+        await editor.click();
+        await dialog.waitFor();
+        await textContrast(title, "dialog title", theme, mode);
+        await dialog.getByRole("button", { name: "Track direction", exact: true }).click();
+        const list = dialog.getByRole("listbox", { name: "Track direction" });
+        await textContrast(list.getByRole("option", { selected: true }), "selected menu item", theme, mode);
+        await textContrast(list.getByRole("option", { selected: false }), "unselected menu item", theme, mode);
+        await page.keyboard.press("Escape");
+        if (theme === "Liquid Glass") {
+          await background(mode === "dark" ? "#fff" : "#000");
+          const text = await title.evaluate(element => getComputedStyle(element).color);
+          const pixels = await paintSamples(page, title);
+          headingColors.push({ theme, mode, name: "dialog title on opposite canvas",
+            ratio: Math.min(...pixels.map(sample => contrast(rgba(text), sample))) });
+          await dialog.getByRole("button", { name: "Switch popup material", exact: true }).click();
+          await textContrast(title, "opaque dialog title on opposite canvas", theme, mode);
+        }
+        await page.keyboard.press("Escape");
+      }
+    }
+  } finally {
+    await background("");
+  }
+  const below = measurements.filter(sample => sample.ratio < sample.minimum);
+  const lowest = minimum => measurements.filter(sample => sample.minimum === minimum)
+    .reduce((previous, sample) => sample.ratio < previous.ratio ? sample : previous);
+  console.log("Scoped recipe contrast", JSON.stringify({ samples: measurements.length, below,
+    text: lowest(4.5), focus: lowest(3), autoBackdrop: headingColors }));
+  assert.deepEqual(below, [], "Scoped controls must retain readable text and visible field focus");
+}
+
 export async function verifyReactRecipe(page) {
   const form = page.getByRole("region", { name: "Switchyard project form" });
   const trigger = form.getByRole("button", { name: "Apply signal" });
@@ -94,7 +228,7 @@ export async function verifyReactRecipe(page) {
   await page.keyboard.press("Escape");
 
   await form.getByRole("button", { name: "Use FlatWhite" }).click();
-  await translucent(trigger, [11, 132, 255], 217 / 255);
+  await translucent(trigger, [11, 132, 255], 240 / 255);
   await translucent(card, [48, 50, 58], 153 / 255);
   assert.equal(await style(trigger, "border-radius"), "8px");
   assert.equal(await style(field, "border-radius"), "8px");

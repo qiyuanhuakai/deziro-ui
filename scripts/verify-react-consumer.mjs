@@ -9,7 +9,7 @@ import { chromium } from "playwright";
 import { build, preview } from "vite";
 import { verifyReactScopes } from "./verify-react-scopes.mjs";
 import { writeCompiledThemes } from "./fixtures/theme-author/write-compiled.mjs";
-import { verifyReactRecipe } from "./verify-react-recipe.mjs";
+import { verifyReactRecipe, verifyScopedContrast } from "./verify-react-recipe.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const pnpm = process.env.npm_execpath;
@@ -214,6 +214,7 @@ try {
   await verifyCompatibilityDialogs(page);
   await verifyReactScopes(page, server.resolvedUrls.local[0]);
   await verifyReactRecipe(page);
+  await verifyScopedContrast(page);
   assert.deepEqual(errors, []);
   console.log("Verified packed React controls, stylesheet, legacy fields and dialogs in an independent project");
 } finally {

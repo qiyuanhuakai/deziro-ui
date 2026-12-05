@@ -203,6 +203,26 @@ filters. Native pixel tests verify Retro's shadow offsets and both dark
 blurred backdrops, including the opaque fallback.
 See the [theme recipes and remaining migration work](legacy-theme-migration.md).
 
+### Scoped recipe contrast
+
+The packed Chromium consumer checks 98 combinations across six themes and
+two modes. It covers primary-button text at rest, on hover and when pressed,
+field values, the keyboard focus outline against the adjoining card paint,
+dialog titles, selected and unselected choices, and Liquid Glass's opaque
+fallback over the opposite canvas color. For translucent or gradient paint,
+it samples the rendered background with the text hidden and uses the computed
+text color. It compares ordinary text and field focus against 4.5:1 and 3:1
+respectively, without rounding before the comparison.
+[Text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) ·
+[Non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
+
+FlatWhite's scoped primary button now uses dark ink on its established blue
+fill. The dark fill retains translucency at alpha 240/255. The Native
+consumer separately checks the painted ink and the default and hover fills
+for the FlatWhite and Liquid Glass primary buttons in both modes. The
+Chromium samples cover the authored test canvases and do not represent all
+wallpapers or assistive technologies.
+
 The [legacy CSS review](legacy-theme-migration.md) has an independent
 React and Go consumer fixture. It verifies depth of inheritance, separate
 light/dark colors, an alpha color, inherited layout metrics and the Card

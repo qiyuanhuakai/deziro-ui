@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"fmt"
 	"image/color"
+	"math"
 	"os"
 
 	"github.com/egoist/mygo/ui"
@@ -73,9 +74,9 @@ func verifyRecipe() {
 	verifyPlainRecipe()
 	verifyMigratedRecipe()
 	verifyBuiltinRecipe("macos", "FlatWhite", color.RGBA{10, 132, 255, 255},
-		color.RGBA{51, 149, 255, 255}, color.RGBA{48, 48, 54, 255})
+		color.RGBA{51, 149, 255, 255}, color.RGBA{48, 48, 54, 255}, color.RGBA{2, 11, 20, 255})
 	verifyBuiltinRecipe("liquid-glass", "Liquid Glass", color.RGBA{0, 113, 227, 255},
-		color.RGBA{0, 100, 196, 255}, color.RGBA{39, 51, 75, 255})
+		color.RGBA{0, 100, 196, 255}, color.RGBA{39, 51, 75, 255}, color.RGBA{255, 255, 255, 255})
 	verifySciFiGradient()
 	verifyRetroShadow()
 	verifyModernBackdrop("mica", 1.5)
@@ -261,7 +262,7 @@ func verifySciFiGradient() {
 	fmt.Println("Verified Sci-Fi gradient direction, mode, hover, pressed and disabled paint in the Native consumer")
 }
 
-func verifyBuiltinRecipe(id, name string, lightPrimary, hovered, darkFallback color.RGBA) {
+func verifyBuiltinRecipe(id, name string, lightPrimary, hovered, darkFallback, ink color.RGBA) {
 	data, err := os.ReadFile(id + ".json")
 	if err != nil {
 		panic(err)
@@ -302,8 +303,26 @@ func verifyBuiltinRecipe(id, name string, lightPrimary, hovered, darkFallback co
 			panic(fmt.Sprintf("Native %s %s card lost its round corner or fill: %v / %v", name, mode, corner, body))
 		}
 		x, y := int(button.X+8), int(button.Y+button.H/2)
-		if buttonColor := image.RGBAAt(x, y); mode == "light" && buttonColor != lightPrimary {
+		buttonColor := image.RGBAAt(x, y)
+		if mode == "light" && buttonColor != lightPrimary {
 			panic(fmt.Sprintf("the Native %s light button painted %v", name, buttonColor))
+		}
+		inkSeen := false
+		for row := int(button.Y + 4); row < int(button.Y+button.H-4) && !inkSeen; row++ {
+			for col := int(button.X + 12); col < int(button.X+button.W-12); col++ {
+				if image.RGBAAt(col, row) == ink {
+					inkSeen = true
+					break
+				}
+			}
+		}
+		if !inkSeen {
+			panic(fmt.Sprintf("Native %s %s did not paint its authored primary text %v", name, mode, ink))
+		}
+		for _, fill := range []color.RGBA{buttonColor, hovered} {
+			if ratio := pixelContrast(ink, fill); ratio < 4.5 {
+				panic(fmt.Sprintf("Native %s %s primary text contrast is %.4f", name, mode, ratio))
+			}
 		}
 		view.Move(float32(x), float32(y))
 		if hoverColor := view.Image().RGBAAt(x, y); hoverColor != hovered {
@@ -328,6 +347,21 @@ func verifyBuiltinRecipe(id, name string, lightPrimary, hovered, darkFallback co
 		}
 	}
 	fmt.Printf("Verified the %s recipe in both modes in the Native consumer\n", name)
+}
+
+func pixelContrast(foreground, background color.RGBA) float64 {
+	linear := func(channel uint8) float64 {
+		component := float64(channel) / 255
+		if component <= 0.04045 {
+			return component / 12.92
+		}
+		return math.Pow((component+0.055)/1.055, 2.4)
+	}
+	luminance := func(pixel color.RGBA) float64 {
+		return 0.2126*linear(pixel.R) + 0.7152*linear(pixel.G) + 0.0722*linear(pixel.B) + 0.05
+	}
+	ink, fill := luminance(foreground), luminance(background)
+	return max(ink, fill) / min(ink, fill)
 }
 
 func verifyMigratedRecipe() {

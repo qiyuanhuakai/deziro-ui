@@ -2,7 +2,7 @@
   "format": "deziro-theme",
   "schemaVersion": 1,
   "id": "macos",
-  "revision": "scoped-1",
+  "revision": "scoped-2",
   "name": "FlatWhite",
   "author": "qiyuanhuakai",
   "license": "GPL-3.0-or-later",
@@ -25,6 +25,7 @@
       "buttonHover": "#fffffff2",
       "buttonHoverBorder": "#0983ff52",
       "primary": "#0a84ff",
+      "primaryText": "#020b14",
       "primaryHover": "#3395ff",
       "primaryBorder": "#086fe5eb",
       "dialogFill": "#fffffff2",
@@ -66,7 +67,7 @@
         "danger": "#ff858d",
         "buttonHover": "#565963e6",
         "buttonHoverBorder": "#70bfff80",
-        "primary": "#0b84ffd9",
+        "primary": "#0b84fff0",
         "primaryBorder": "#6fbeff9e",
         "dialogFill": "#1e1e1ecc",
         "dialogBorder": "#ffffff1a",
@@ -83,7 +84,7 @@
       "disabled": { "text": "muted" }
     },
     "primaryButton": {
-      "default": { "fill": "primary", "text": "onAccent", "border": "primaryBorder" },
+      "default": { "fill": "primary", "text": "primaryText", "border": "primaryBorder" },
       "hover": { "fill": "primaryHover" }
     },
     "field": {

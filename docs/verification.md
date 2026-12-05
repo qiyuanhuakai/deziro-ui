@@ -255,7 +255,7 @@ still point at v0.4.1. [Scoped PR](https://github.com/qiyuanhuakai/deziro-ui/pul
 | G0 | The inventory maps legacy owners. The legacy profile builds both renderers and checks 12 FlatWhite gallery scenarios. |
 | G1 | React exposes controls, patterns, scoped styles and an optional shell. The Native MIT controls fixture compiles without product or preset dependencies. The compatibility profile exercises the old exports. |
 | G2 | Independent browser and Native fixtures exercise sibling and nested themes, popup scope and cleanup. Their virtual lists verify reading position across geometry changes. Live platform IME and broader system accessibility still need validation. |
-| G3 | The scoped Button, Field, Slider, Dialog, Card, Select, nested menus, tabs, disclosure and virtual lists are exercised. The remaining controls and live accessibility still need validation. |
+| G3 | The scoped Button, Field, Slider, Dialog, Card, Select, nested menus, tabs, disclosure and virtual lists are exercised. Real backup forms expose field errors on Windows UI Automation and X11 AT-SPI. Other live control paths, screen readers and native IME still need validation. |
 | G4 | Six packaged light/dark recipes and separate author examples work in both renderers. The legacy CSS review preserves the source and reports unsupported rules. Full typography, component and shell migration remains open. |
 | G5 | DezirClip owns Native clipboard attachment parsing. Actual X11 product builds compare clear-history confirmation and two backup dialogs against v0.4.1. The region selection window uses a scoped document for its six built-in themes. Its custom CSS route and capture lifecycle were exercised in Windows WebView2, X11 WebKitGTK and private Sway. Windows WebView2 also exercised history card submenus and QR generation. Other product windows and the release candidate still need acceptance. [Product verification record](https://github.com/qiyuanhuakai/dezirclip/blob/be57c7ce0b69c36bc500f9e5e347a7a25e1ac55e/docs/architecture-remaining-work.md#g5-截图选择器局部主题) |
 | G6 | Both OS jobs verify and retain package consumers. The release workflow uses the selected default-branch Verify attempt, validates the three tags and rechecks the public package. A new public release is still pending. |
@@ -282,8 +282,12 @@ relations. A real DezirClip MyGo window on X11 reported the password role,
 invalid state and the exact error target over AT-SPI after an encrypted backup
 was selected and submitted with an empty password. The product browser smoke
 also exercises the read-only export path and masked password validation.
-Windows UIA and native IME acceptance are pending.
-[Product verification](https://github.com/qiyuanhuakai/dezirclip/blob/29cc9883/docs/architecture-remaining-work.md#g3-表单字段)
+On Windows x64, UI Automation read the password edit's validation state and
+the error through `FullDescription` and `ControllerFor`. The provider supplied
+the edit's name and returned an empty `LabeledBy` relation. The same run
+verified the read-only backup file fields in import and export. System
+screen-reader navigation and live native IME are pending.
+[DezirClip verification](https://github.com/qiyuanhuakai/dezirclip/blob/460a5349eaee4edc07064938ae426effc5ee7656/docs/architecture-remaining-work.md#g3-表单字段)
 
 ## Slider semantics
 

@@ -29,6 +29,7 @@ export interface MenuProps {
 
 type Placement = "last" | "selected" | "pointer";
 type Point = Readonly<{ x: number; y: number }>;
+type Appearance = "default" | "desktop";
 
 function unavailable(option: MenuOption, role: "menu" | "listbox") {
   return option.disabled || role === "menu" && option.children?.length === 0;
@@ -131,12 +132,14 @@ interface PopupProps {
   closeLevel?: () => void;
   onPick: (id: string) => void;
   legacy?: boolean;
+  desktopSelect?: boolean;
   align?: "start" | "end";
   keepAnchor?: boolean;
 }
 
 function ChoicePopup({
-  id, labelledBy, label, anchor, point, role, options, selected, initial, closeAll, closeLevel, onPick, legacy = false, align, keepAnchor = Boolean(labelledBy),
+  id, labelledBy, label, anchor, point, role, options, selected, initial, closeAll, closeLevel, onPick,
+  legacy = false, desktopSelect = false, align, keepAnchor = Boolean(labelledBy),
 }: PopupProps) {
   const panelPaint = useRecipeStyle("menu");
   const itemPaint = useRecipeStyle("menuItem");
@@ -150,6 +153,7 @@ function ChoicePopup({
   const children = options.find(option => option.id === branch?.id && !unavailable(option, role))?.children;
   const legacyPanel = submenu ? "item-context-menu__submenu item-context-menu__submenu--open" : "item-context-menu";
   const legacyItem = submenu ? "item-context-menu__submenu-item" : "item-context-menu__item";
+  const recipePaint = !legacy && !desktopSelect;
 
   useLayoutEffect(() => { dismiss.current = closeAll; }, [closeAll]);
 
@@ -260,8 +264,8 @@ function ChoicePopup({
 
   return (
     <div id={id} ref={ref} popover="manual" role={role} tabIndex={-1} aria-labelledby={labelledBy} aria-label={label}
-      className={legacy ? `${legacyPanel} deziro-legacy-menu` : "deziro-choice-popup"}
-      style={legacy ? undefined : panelPaint} onKeyDown={onKeyDown}
+      className={legacy ? `${legacyPanel} deziro-legacy-menu` : desktopSelect ? "deziro-desktop-select-popup" : "deziro-choice-popup"}
+      style={recipePaint ? panelPaint : undefined} onKeyDown={onKeyDown}
       onContextMenu={legacy ? event => { event.preventDefault(); event.stopPropagation(); } : undefined}
       onClick={legacy ? event => event.stopPropagation() : undefined}
       onWheel={legacy ? event => event.stopPropagation() : undefined}>
@@ -273,14 +277,15 @@ function ChoicePopup({
           legacyItem, "deziro-legacy-menu-item",
           (focused === value || expanded) && `${legacyItem}--active`,
           hasMenu && "item-context-menu__item--has-submenu",
-        ].filter(Boolean).join(" ") : "deziro-choice-item";
+        ].filter(Boolean).join(" ") : desktopSelect ? "deziro-desktop-select-option" : "deziro-choice-item";
         return (
           <button key={value} id={id + "-item-" + index} data-choice={value} type="button"
             role={role === "menu" ? "menuitem" : "option"} disabled={unavailable(option, role)}
             aria-selected={role === "listbox" ? selected === value : undefined}
             aria-haspopup={hasMenu ? "menu" : undefined} aria-expanded={hasMenu ? expanded : undefined}
             aria-controls={expanded ? id + "-submenu" : undefined}
-            tabIndex={-1} data-separator-before={option.separatorBefore || undefined} className={itemClass} style={legacy ? undefined : itemPaint}
+            tabIndex={-1} data-separator-before={option.separatorBefore || undefined} className={itemClass}
+            style={recipePaint ? itemPaint : undefined}
             onFocus={legacy ? () => setFocused(value) : undefined}
             onBlur={legacy ? () => setFocused(null) : undefined}
             onPointerMove={role === "menu" ? event => {
@@ -312,9 +317,11 @@ function ChoicePopup({
 }
 
 function ChoiceControl({
-  label, options, disabled, role, selected, onPick,
-}: MenuProps & { role: "menu" | "listbox"; selected?: string }) {
-  const id = useId();
+  label, options, disabled, role, selected, onPick, id: triggerId, appearance,
+}: MenuProps & { role: "menu" | "listbox"; selected?: string; id?: string; appearance?: Appearance }) {
+  const generatedId = useId();
+  const id = triggerId ?? generatedId;
+  const desktopSelect = role === "listbox" && appearance === "desktop";
   const [popup, setPopup] = useState<{ anchor: HTMLButtonElement; initial: Placement } | null>(null);
   const paint = useRecipeStyle("button");
   const disabledTrigger = disabled || !options.some(option => !unavailable(option, role));
@@ -327,7 +334,8 @@ function ChoiceControl({
   const labelShown = role === "listbox" ? options.find(option => option.id === selected)?.label ?? label : label;
   return (
     <>
-      <button type="button" id={id} className="deziro-button" style={paint} disabled={disabledTrigger}
+      <button type="button" id={id} className={desktopSelect ? "deziro-desktop-select" : "deziro-button"}
+        style={desktopSelect ? undefined : paint} disabled={disabledTrigger}
         aria-label={label} aria-haspopup={role} aria-expanded={open}
         aria-controls={open ? id + "-popup" : undefined}
         onClick={event => open ? close(true) : setPopup({ anchor: event.currentTarget, initial: "selected" })}
@@ -336,11 +344,13 @@ function ChoiceControl({
           event.preventDefault();
           if (!open) setPopup({ anchor: event.currentTarget, initial: event.key === "ArrowUp" ? "last" : "selected" });
         }}
-      >{labelShown}</button>
+      >
+        {desktopSelect ? <><span>{labelShown}</span><span className="deziro-desktop-select-indicator" aria-hidden="true" /></> : labelShown}
+      </button>
       {open && (
         <OverlayPortal>
           <ChoicePopup id={id + "-popup"} labelledBy={id} role={role} anchor={popup.anchor} options={options}
-            selected={selected} initial={popup.initial} closeAll={close} onPick={onPick} />
+            selected={selected} initial={popup.initial} closeAll={close} onPick={onPick} desktopSelect={desktopSelect} />
         </OverlayPortal>
       )}
     </>
@@ -355,7 +365,7 @@ export interface AnchoredMenuProps extends Omit<MenuProps, "disabled"> {
   id?: string;
   anchor: HTMLButtonElement;
   align?: "start" | "end";
-  appearance?: "default" | "desktop";
+  appearance?: Appearance;
   onDismiss: () => void;
 }
 
@@ -377,7 +387,7 @@ export interface ContextMenuProps extends Omit<MenuProps, "disabled"> {
   /** Coordinates in the viewport. Omit for an invocation from the keyboard. */
   point?: Point;
   /** Use the desktop menu styles when migrating a window with global theme CSS. */
-  appearance?: AnchoredMenuProps["appearance"];
+  appearance?: Appearance;
   onDismiss: () => void;
 }
 
@@ -400,6 +410,8 @@ export function ContextMenuLayer({ label, options, anchor, point, appearance, on
 }
 
 export interface SelectProps extends Omit<MenuProps, "onPick" | "options"> {
+  id?: string;
+  appearance?: Appearance;
   options: readonly Choice[];
   value: string;
   onChange: (value: string) => void;

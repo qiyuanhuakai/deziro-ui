@@ -5,6 +5,7 @@
 @import "./components/viewer-toolbar.css";
 @import "./components/selection.css";
 @import "./components/virtual-picker.css";
+@import "./components/desktop-select.css";
 
 .deziro-button,
 .deziro-field-input,

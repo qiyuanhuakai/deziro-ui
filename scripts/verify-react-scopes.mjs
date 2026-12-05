@@ -270,12 +270,16 @@ async function verifyReflow(page) {
     await format.click();
     const list = dialog.getByRole("listbox", { name: "Archive format" });
     await list.waitFor();
+    assert.equal(await list.getByRole("option", { name: "Unavailable format" }).isDisabled(), true);
     assert.equal(await assertInView(list), true, "the zoomed RTL choice popup extends past the viewport");
     assert.equal(await list.evaluate(element => {
       const bounds = element.getBoundingClientRect();
       return bounds.height > 0 && bounds.top >= 0 && bounds.bottom <= innerHeight + 1;
     }), true, "the zoomed RTL choice popup extends vertically past the viewport");
-    await list.getByRole("option", { name: "VerificationReportsForTheSelectedProjectAndArchive" }).click();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    await list.waitFor({ state: "hidden" });
+    assert.equal(await format.evaluate(element => element === document.activeElement), true);
     await save.click({ timeout: 5000 });
     assert.equal(await exportPanel.getByRole("status", { name: "Exported format" }).textContent(), "report");
     assert.equal(await opener.evaluate(element => element === document.activeElement), true);

@@ -338,8 +338,9 @@ function ProjectExport() {
         <Field label="ProjectStorageLocationForArchivalDocumentsAndValidationReports"
           description="此位置用于存放归档文件、校验清单及后续恢复所需的资料。"
           defaultValue="Orchard/archive" />
-        <Select label="Archive format" value={format} onChange={setFormat} options={[
+        <Select label="Archive format" appearance="desktop" value={format} onChange={setFormat} options={[
           { id: "project", label: "完整项目归档和全部校验清单" },
+          { id: "unavailable", label: "Unavailable format", disabled: true },
           { id: "report", label: "VerificationReportsForTheSelectedProjectAndArchive" },
         ]} />
         <Button onClick={() => { setSaved(format); setOpen(false); }}>ExportAllSelectedProjectVerifications</Button>

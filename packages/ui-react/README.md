@@ -39,6 +39,12 @@ Windows that still load the desktop theme CSS can set `appearance="desktop"`
 on `ContextMenu` or `AnchoredMenu`. Supply an `OverlayHost` in that window
 when a `ThemeRoot` does not already provide one.
 
+For a fixed set of values, `Select` renders a labelled button and opens a
+listbox in the same overlay host. It accepts disabled options and restores
+focus to the button after selection or Escape. A desktop settings form can
+opt in to its select variables with `appearance="desktop"` and
+`styles/components/desktop-select.css` from the package's styles export.
+
 `Header` from `@deziro/ui-react/patterns` lays out a heading, an optional leading
 control, actions, and content below the top row. Supply the controls and handlers
 from your application. Set `rowAttributes` for host-specific data attributes on

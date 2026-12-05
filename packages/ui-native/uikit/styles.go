@@ -215,9 +215,12 @@ func actionCursor(disabled bool) ui.Cursor {
 }
 
 func (k Kit) button(c *ui.Context, label, widget string) ui.Element {
+	return k.paintButton(c, ui.ButtonBase(c).Label(label).Cursor(ui.CursorPointer), label, widget)
+}
+
+func (k Kit) paintButton(c *ui.Context, button ui.Element, label, widget string) ui.Element {
 	style := k.style(widget)
-	button := ui.ButtonBase(c).Label(label).Height(style.Height).Cursor(ui.CursorPointer)
-	paint(button, k.interactive(c, button, style, false))
+	paint(button.Height(style.Height), k.interactive(c, button, style, false))
 	button.Children(func() { text(c, label, style) })
 	return button
 }

@@ -1,6 +1,12 @@
 import type { ButtonHTMLAttributes, ComponentPropsWithoutRef, ReactNode, Ref } from "react";
 import { isMotionValue, motion, type HTMLMotionProps } from "framer-motion";
-import { FileText, ImageOff } from "lucide-react";
+import { FileText } from "lucide-react";
+import {
+  ItemCard, ItemCardAction, ItemCardActions, ItemCardBadge, ItemCardBadges, ItemCardContent,
+  ItemCardImage, ItemCardMeta, ItemCardPlaceholder, type ItemCardImageProps,
+} from "../item-card.js";
+
+const AnimatedItemCard = motion.create(ItemCard);
 
 export interface HistoryCardProps extends HTMLMotionProps<"div"> {
   selected?: boolean;
@@ -12,34 +18,29 @@ export interface HistoryCardProps extends HTMLMotionProps<"div"> {
 }
 
 export function HistoryCard({ selected, compact, pinned, pinnedLabel, disableLayout, className = "", children, ...props }: HistoryCardProps) {
-  const classes = ["history-item", selected && "selected", compact && "compact", pinned && "pinned", className]
-    .filter(Boolean).join(" ");
   const content = compact && pinned ? <>
     <span className="compact-pinned-indicator" title={pinnedLabel} aria-hidden="true" />
     {isMotionValue(children) ? <motion.span>{children}</motion.span> : children}
   </> : children;
-  return <motion.div {...props} data-test-clipboard-item className={classes}
+  return <AnimatedItemCard {...props} appearance="desktop" data-test-clipboard-item selected={selected} compact={compact}
+    className={[pinned && "pinned", className].filter(Boolean).join(" ")}
     layout={!disableLayout} initial={false} animate={disableLayout ? undefined : { marginBottom: 0 }}
-    exit={disableLayout ? undefined : { opacity: 0, scale: 0.95 }} transition={disableLayout ? undefined : { duration: 0.1 }}>
-    {content}
-  </motion.div>;
+    exit={disableLayout ? undefined : { opacity: 0, scale: 0.95 }}
+    transition={disableLayout ? undefined : { duration: 0.1 }}>{content}</AnimatedItemCard>;
 }
 
 export function HistoryPreviewPlaceholder({ label }: { label: string }) {
-  return <div className="history-preview-placeholder" role="status">
-    <FileText size={14} aria-hidden="true" /><span>{label}</span>
-  </div>;
+  return <ItemCardPlaceholder appearance="desktop" icon={<FileText size={14} aria-hidden="true" />}>{label}</ItemCardPlaceholder>;
 }
 
 export function HistoryCardContent({ rich, concealed, className = "", children, ...props }: ComponentPropsWithoutRef<"div"> & {
   rich?: boolean;
   concealed?: boolean;
 }) {
-  const classes = ["content-preview", rich && "rich-text", concealed && "privacy-concealed", className]
-    .filter(Boolean).join(" ");
-  return <div {...props} className={classes}>
+  return <ItemCardContent {...props} appearance="desktop"
+    className={[rich && "rich-text", concealed && "privacy-concealed", className].filter(Boolean).join(" ")}>
     {concealed ? <div className="privacy-hidden-content">{children}</div> : children}
-  </div>;
+  </ItemCardContent>;
 }
 
 export function HistoryRichTextPreview({ compact, children }: { compact?: boolean; children: ReactNode }) {
@@ -48,38 +49,28 @@ export function HistoryRichTextPreview({ compact, children }: { compact?: boolea
   </div>;
 }
 
-export function HistoryImagePreview({ source, missing, pending, unavailable, alt, ...props }: {
-  source?: string | null; missing?: string; pending?: boolean; unavailable?: string; alt: string;
-} & Pick<ComponentPropsWithoutRef<"img">, "draggable" | "onError">) {
-  if (missing) return <div className="image-preview error-placeholder history-image-missing" role="status">
-    <ImageOff size={24} /><span>{missing}</span>
-  </div>;
-  if (pending) return <div className="image-preview image-preview-pending" aria-hidden="true" />;
-  if (source) return <img className="image-preview" src={source} alt={alt} loading="lazy" {...props} />;
-  return <div className="image-preview image-preview-unavailable" role="status">
-    <ImageOff size={20} /><span>{unavailable}</span>
-  </div>;
+export function HistoryImagePreview(props: Omit<ItemCardImageProps, "appearance">) {
+  return <ItemCardImage {...props} appearance="desktop" />;
 }
 
 export function HistoryCardTags({ children }: { children?: ReactNode }) {
-  return <div className="item-tags-container">{children}</div>;
+  return <ItemCardBadges appearance="desktop">{children}</ItemCardBadges>;
 }
 
 export function HistoryCardTag({ color, children }: { color: string; children?: ReactNode }) {
-  return <span className="tag-chip" style={{ background: color }}>{children}</span>;
+  return <ItemCardBadge appearance="desktop" color={color}>{children}</ItemCardBadge>;
 }
 
 export function HistoryCardActions({ children }: { children?: ReactNode }) {
-  return <div className="item-actions">{children}</div>;
+  return <ItemCardActions appearance="desktop">{children}</ItemCardActions>;
 }
 
 export interface HistoryCardActionProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   active?: boolean;
 }
 
-export function HistoryCardAction({ active, className = "", ...props }: HistoryCardActionProps) {
-  return <button type="button" aria-pressed={active}
-    className={["btn-icon", active && "active", className].filter(Boolean).join(" ")} {...props} />;
+export function HistoryCardAction(props: HistoryCardActionProps) {
+  return <ItemCardAction {...props} appearance="desktop" />;
 }
 
 export interface HistoryCardMetaProps {
@@ -91,17 +82,6 @@ export interface HistoryCardMetaProps {
   time?: string;
 }
 
-export function HistoryCardMeta({ source, sourceIcon, leading, actions, status, time }: HistoryCardMetaProps) {
-  return <div className="item-meta">
-    <div className="item-meta-left">
-      {leading}
-      <div className="app-info">{sourceIcon}<span>{source}</span></div>
-    </div>
-    <div className="history-card-meta-right" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-      {actions && <HistoryCardActions>{actions}</HistoryCardActions>}
-      <div className="app-info" style={{ opacity: 0.6, fontSize: "10px", display: "flex", gap: "6px", alignItems: "center" }}>
-        {status}<span>{time}</span>
-      </div>
-    </div>
-  </div>;
+export function HistoryCardMeta({ source, sourceIcon, time, ...props }: HistoryCardMetaProps) {
+  return <ItemCardMeta {...props} appearance="desktop" heading={source} icon={sourceIcon} detail={time} />;
 }

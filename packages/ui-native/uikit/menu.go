@@ -4,6 +4,7 @@ import (
 	"slices"
 
 	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/menutree"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
@@ -34,6 +35,45 @@ func (m *ContextMenu) Open(anchor ui.Element, actions func() []MenuAction) {
 	}
 	x, y = bounds.X+x, bounds.Y+y
 	*m = ContextMenu{actions: actions, x: x, y: y, root: -1, active: -1, pointer: ui.Point{X: x, Y: y}}
+}
+
+// AttachContextMenu gives an existing element a themed context menu. It asks for
+// the current actions only while open and preserves the Kit's resolved paint.
+func (k Kit) AttachContextMenu(c *ui.Context, target ui.Element, open *bool, actions func() []MenuAction) {
+	menu := ui.ContextMenuBase(c, target, open)
+	menu.Popup(func(panel ui.Element) {
+		width, height := c.Size()
+		rootStyle, childStyle := k.style("contextMenu"), k.style("contextSubmenu")
+		menutree.Draw(c, menu, panel, attachedMenuActions(actions()), menutree.Skin{
+			Panel: func(panel ui.Element, submenu, sideBySide bool) {
+				_, rootWidth, _, childWidth := contextMenuColumns(0, width, rootStyle.Width, childStyle.Width, sideBySide)
+				style, panelWidth, limit := rootStyle, rootWidth, height
+				if submenu {
+					style, panelWidth, limit = childStyle, childWidth, min(332, height)
+				}
+				paint(panel.Width(panelWidth).MaxHeight(max(0, limit-12)).AttachEdgeMargin(6), style)
+			},
+			Item: func(row ui.Element, action menutree.Action, submenu bool) {
+				// A focused tooltip becomes the top overlay and receives Escape
+				// ahead of the menu. Wrap long labels inside the scrollable panel.
+				row.Cursor(actionCursor(action.Unavailable()))
+				k.paintContextMenuItem(c, row, action.Label, submenu, row.Highlighted(), action.Unavailable(), len(action.Children) != 0, true)
+			},
+		})
+	})
+}
+
+func attachedMenuActions(actions []MenuAction) []menutree.Action {
+	if actions == nil {
+		return nil
+	}
+	rows := make([]menutree.Action, len(actions))
+	for i, action := range actions {
+		rows[i] = menutree.Action{
+			Label: action.Label, Disabled: action.Disabled, Children: attachedMenuActions(action.Children), Run: action.Run,
+		}
+	}
+	return rows
 }
 
 // ContextMenu keeps the root and its submenu in the same overlay, in separate
@@ -202,31 +242,44 @@ func (k Kit) menuPanel(c *ui.Context, style theme.WidgetStyle, x, y, width, heig
 }
 
 func (k Kit) menuItem(c *ui.Context, menu *ContextMenu, action MenuAction, submenu, selected, expanded bool) ui.Element {
+	item := ui.ButtonBase(c).Label(action.Label).Tooltip(action.Label).
+		Role(ui.RoleMenuItem).Disabled(action.Disabled).Cursor(actionCursor(action.Disabled))
+	if len(action.Children) > 0 {
+		item.Expanded(expanded)
+	}
+	k.paintContextMenuItem(c, item, action.Label, submenu, selected, action.Disabled, len(action.Children) != 0, false)
+	if len(action.Children) == 0 && item.Clicked() {
+		menu.activate(action)
+	}
+	return item
+}
+
+func (k Kit) paintContextMenuItem(c *ui.Context, item ui.Element, label string, submenu, selected, disabled, branch, wrap bool) {
 	widget := "contextMenuItem"
 	if submenu {
 		widget = "contextSubmenuItem"
 	}
 	style := k.style(widget)
-	item := ui.ButtonBase(c).Label(action.Label).Tooltip(action.Label).FillWidth().Height(style.Height).
-		Role(ui.RoleMenuItem).Disabled(action.Disabled).Cursor(actionCursor(action.Disabled))
-	if len(action.Children) > 0 {
-		item.Expanded(expanded)
+	item.FillWidth()
+	if wrap {
+		item.MinHeight(style.Height)
+	} else {
+		item.Height(style.Height)
 	}
 	if selected || item.FocusVisible() {
 		style = k.style(widget + "Active")
 	}
-	if action.Disabled {
+	if disabled {
 		style.Text = rgba(c.Theme().TextMuted)
 	}
 	paint(item.AlignItems(ui.Center).Gap(4), k.animatePaint(item, style))
 	item.Children(func() {
-		text(c, action.Label, style).Grow(1).MinWidth(0).SingleLine().PassThrough()
-		if len(action.Children) > 0 {
+		content := text(c, label, style).Grow(1).MinWidth(0).PassThrough()
+		if !wrap {
+			content.SingleLine()
+		}
+		if branch {
 			ui.Icon(c, chevronRight).Size(14, 14).Shrink(0).TextColor(styleColor(style.Text)).PassThrough()
 		}
 	})
-	if len(action.Children) == 0 && item.Clicked() {
-		menu.activate(action)
-	}
-	return item
 }

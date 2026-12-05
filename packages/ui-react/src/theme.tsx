@@ -1,0 +1,139 @@
+import { createContext, useContext, useState, type CSSProperties, type ReactNode } from "react";
+import { createPortal } from "react-dom";
+import { backdropFilter, RecipeContext, type Recipes } from "./recipe.js";
+
+export interface ThemeTokens {
+  background: string;
+  surface: string;
+  popup: string;
+  text: string;
+  muted: string;
+  accent: string;
+  onAccent: string;
+  border: string;
+  focus: string;
+  selected: string;
+  radius: number;
+  blur: number;
+  blurStrength?: number;
+  backdropSaturation?: number;
+  borderWidth?: number;
+  popupFallback?: string;
+  controlHeight?: number;
+  controlPadding?: number;
+  fontSize?: number;
+  tabHeight?: number;
+  tabBorderWidth?: number;
+  tabSurfaceOpacityReference?: number;
+  success?: string;
+  warning?: string;
+  danger?: string;
+}
+
+export interface ResolvedTheme {
+  id: string;
+  mode: "light" | "dark";
+  tokens: Readonly<ThemeTokens>;
+  colors?: Readonly<Record<string, string>>;
+  recipes?: Recipes;
+}
+
+const OverlayContext = createContext<HTMLElement | null>(null);
+const MotionContext = createContext<"system" | "reduce">("system");
+const ThemeLayoutContext = createContext("");
+
+export function useThemeLayout() {
+  return useContext(ThemeLayoutContext);
+}
+
+export function OverlayHost({ children }: { children: ReactNode }) {
+  const [host, setHost] = useState<HTMLDivElement | null>(null);
+  return (
+    <OverlayContext.Provider value={host}>
+      {children}
+      <div ref={setHost} data-deziro-overlay-host="" style={{ display: "contents" }} />
+    </OverlayContext.Provider>
+  );
+}
+
+export function OverlayPortal({ children }: { children: ReactNode }) {
+  const host = useOverlayHost();
+  return host && createPortal(children, host);
+}
+
+export function useOverlayHost() {
+  return useContext(OverlayContext);
+}
+
+export interface ThemeRootProps {
+  theme: ResolvedTheme;
+  overrides?: Readonly<Partial<ThemeTokens>>;
+  density?: "comfortable" | "compact";
+  motion?: "system" | "reduce";
+  dir?: "ltr" | "rtl";
+  className?: string;
+  material?: "auto" | "opaque";
+  surfaceOpacity?: number;
+  children: ReactNode;
+}
+
+export function ThemeRoot({
+  theme, overrides, density = "comfortable", motion, dir, className, material = "auto", surfaceOpacity, children,
+}: ThemeRootProps) {
+  const inheritedMotion = useContext(MotionContext);
+  const resolvedMotion = motion ?? inheritedMotion;
+  const tokens = { ...theme.tokens, ...overrides };
+  const compact = density === "compact";
+  const opaque = material === "opaque";
+  const tabOpacityFactor = surfaceOpacity !== undefined && Number.isFinite(surfaceOpacity) && tokens.tabSurfaceOpacityReference
+    ? Math.min(100, Math.max(0, surfaceOpacity)) / tokens.tabSurfaceOpacityReference : undefined;
+  const layout = JSON.stringify([theme.id, theme.mode, density, dir, tokens.fontSize, tokens.controlHeight,
+    tokens.controlPadding, tokens.borderWidth, tokens.tabHeight, tokens.tabBorderWidth]);
+  const recipeTheme = theme.recipes ? {
+    colors: { ...theme.colors, ...tokens }, recipes: theme.recipes,
+    opaque, strength: tokens.blurStrength, saturation: tokens.backdropSaturation, tabOpacityFactor,
+  } : null;
+  const style = {
+    colorScheme: theme.mode,
+    fontSize: tokens.fontSize === undefined ? undefined : `${tokens.fontSize}px`,
+    "--deziro-background": tokens.background,
+    "--deziro-surface": tokens.surface,
+    "--deziro-popup": tokens.popup,
+    "--deziro-text": tokens.text,
+    "--deziro-muted": tokens.muted,
+    "--deziro-danger": tokens.danger ?? (theme.mode === "dark" ? "#ff9aa2" : "#a72736"),
+    "--deziro-accent": tokens.accent,
+    "--deziro-on-accent": tokens.onAccent,
+    "--deziro-border": tokens.border,
+    "--deziro-focus": tokens.focus,
+    "--deziro-selected": tokens.selected,
+    "--deziro-radius": `${tokens.radius}px`,
+    "--deziro-backdrop-filter": backdropFilter(tokens.blur, opaque, tokens.blurStrength, tokens.backdropSaturation),
+    "--deziro-popup-fallback": tokens.popupFallback ?? tokens.surface,
+    "--deziro-material-fallback": material === "opaque" ? tokens.popupFallback ?? tokens.surface : "initial",
+    "--deziro-border-width": `${tokens.borderWidth ?? 1}px`,
+    "--deziro-control-height": tokens.controlHeight === undefined
+      ? (compact ? "1.875rem" : "2.25rem") : `${tokens.controlHeight * (compact ? 5 / 6 : 1)}px`,
+    "--deziro-control-padding": tokens.controlPadding === undefined
+      ? (compact ? "0.5rem" : "0.75rem") : `${tokens.controlPadding * (compact ? 2 / 3 : 1)}px`,
+    "--deziro-tab-height": tokens.tabHeight === undefined
+      ? "initial" : `${tokens.tabHeight * (compact ? 5 / 6 : 1)}px`,
+    "--deziro-tab-border-width": tokens.tabBorderWidth === undefined ? "initial" : `${tokens.tabBorderWidth}px`,
+    "--deziro-field-gap": compact ? "0.25rem" : "0.35rem",
+    "--deziro-transition": resolvedMotion === "reduce" ? "0ms" : "120ms",
+  } as CSSProperties;
+
+  return (
+    <div className={["deziro-theme", className].filter(Boolean).join(" ")}
+      data-deziro-theme={theme.id} data-mode={theme.mode} data-density={density} data-motion={resolvedMotion}
+      dir={dir} style={style}>
+      <MotionContext.Provider value={resolvedMotion}>
+        <RecipeContext.Provider value={recipeTheme}>
+          <ThemeLayoutContext.Provider value={layout}>
+            <OverlayHost>{children}</OverlayHost>
+          </ThemeLayoutContext.Provider>
+        </RecipeContext.Provider>
+      </MotionContext.Provider>
+    </div>
+  );
+}

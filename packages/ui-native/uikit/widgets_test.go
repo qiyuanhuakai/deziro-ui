@@ -26,6 +26,31 @@ func TestInterfaceFontOverridesCatalogAndFallbackControls(t *testing.T) {
 	}
 }
 
+func TestSettingsSliderFillsFromTheLogicalStart(t *testing.T) {
+	style := map[string]theme.WidgetStyle{
+		"settingsRangeTrack": {Height: 6, Fill: [4]uint8{24, 24, 24, 255}},
+		"settingsRangeFill":  {Fill: [4]uint8{220, 30, 100, 255}},
+		"settingsRangeThumb": {Width: 12, Height: 12, Fill: [4]uint8{255, 255, 255, 255}},
+	}
+	kit := Kit{widgets: style}
+	for _, direction := range []ui.Direction{ui.LeftToRight, ui.RightToLeft} {
+		value := 25.0
+		view := ui.NewTester(func(c *ui.Context) {
+			ui.Column(c).Fill().Direction(direction).Children(func() {
+				kit.Slider(c, &value, 0, 100, "Signal").FillWidth()
+			})
+		}, 200, 30)
+		start, end := 15, 185
+		if direction == ui.RightToLeft {
+			start, end = end, start
+		}
+		img := view.Image()
+		if got, empty := img.RGBAAt(start, 10), img.RGBAAt(end, 10); got.R != 220 || empty.R != 24 {
+			t.Errorf("direction %v: logical start = %v and end = %v", direction, got, empty)
+		}
+	}
+}
+
 func TestSelectReportsChoiceAndRejectsDisabledOption(t *testing.T) {
 	kit := Kit{}
 	choice := "a"

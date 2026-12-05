@@ -1,0 +1,9 @@
+{
+  "format": "dezirclip-theme",
+  "version": 1,
+  "id": "legacy-rail-sample",
+  "name": "Legacy rail sample",
+  "author": "Deziro UI migration fixture",
+  "base": "mica",
+  "css": ":root.theme-custom { --rail-accent: #294463; --dc-accent: var(--rail-accent); --dc-radius: 12px; }\n:root.theme-custom.dark-mode { --rail-accent: #336488; --dc-surface-raised: rgb(18 52 86 / .75); }\nbody.theme-custom.dark-mode { --rail-accent: #b40a11; --dc-surface-panel: #3b3c70; }\n@media (min-width: 600px) { body.theme-custom #root { display: grid; } }\nbody.theme-custom .clipboard-item { translate: 2px; }"
+}

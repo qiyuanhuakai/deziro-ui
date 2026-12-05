@@ -1,0 +1,27 @@
+.deziro-search-field {
+  position: relative;
+}
+
+.deziro-field-input.deziro-search-input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding-inline-start: 2rem;
+}
+
+.deziro-search-icon {
+  position: absolute;
+  inset-block-start: calc(var(--deziro-control-height, 2.25rem) / 2 - 7px);
+  inset-inline-start: 0.625rem;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.deziro-filter-group {
+  display: flex;
+  gap: 0.375rem;
+  overflow-x: auto;
+}
+
+.deziro-filter-group > button {
+  flex: none;
+}

@@ -1,10 +1,6 @@
 package uikit
 
-import (
-	"time"
-
-	"github.com/egoist/mygo/ui"
-)
+import "github.com/egoist/mygo/ui"
 
 // HistoryOCRBadgeOptions describes the recognition status next to the card timestamp.
 type HistoryOCRBadgeOptions struct {
@@ -20,57 +16,21 @@ type HistoryOCRResultOptions struct {
 }
 
 func (k Kit) HistoryOCRBadge(c *ui.Context, options HistoryOCRBadgeOptions) {
-	widget := "historyOCRBadgeUnsupported"
+	tone := ItemStatusNeutral
 	switch options.Status {
 	case "done":
-		widget = "historyOCRBadgeDone"
+		tone = ItemStatusPositive
 	case "processing":
-		widget = "historyOCRBadgeProcessing"
+		tone = ItemStatusPending
 	case "failed":
-		widget = "historyOCRBadgeFailed"
+		tone = ItemStatusNegative
 	}
-	style := k.style(widget)
-	paint(text(c, options.Label, style).SingleLine().Shrink(0), style)
+	k.ItemCardStatus(c, options.Label, tone)
 }
 
 func (k Kit) HistoryOCRResult(c *ui.Context, options HistoryOCRResultOptions) {
-	section := k.style("historyOCRSection")
-	paint(ui.Column(c).FillWidth().Margin(section.MarginTop, 0, 0), section).Children(func() {
-		marker := "▶"
-		if options.Expanded {
-			marker = "▼"
-		}
-		button := k.style("historyOCRButton")
-		toggle := ui.ButtonBase(c).AlignSelf(ui.Start).Height(button.Height).FocusRing(true).
-			Label(options.ToggleLabel).Tooltip(options.ToggleLabel).Expanded(options.Expanded).
-			Cursor(actionCursor(options.OnToggle == nil)).Disabled(options.OnToggle == nil)
-		paint(toggle, button).Children(func() {
-			ui.Row(c).Gap(button.ColumnGap).AlignItems(ui.Center).Children(func() {
-				text(c, marker, button)
-				text(c, options.Label, button)
-			})
-		})
-		if toggle.Clicked() && options.OnToggle != nil {
-			options.OnToggle()
-		}
-		if !options.Expanded {
-			return
-		}
-		body := k.style("historyOCRContent")
-		duration := time.Duration(k.palette().TransitionMs) * time.Millisecond
-		if options.Message != "" {
-			if options.Failed {
-				body.Text = rgba(c.Theme().Danger)
-			}
-			text(c, options.Message, body).Padding(body.Padding[:]...).Wrap()
-			return
-		}
-		result := ui.Scroll(c.Key("history-ocr-text")).FillWidth().MaxHeight(body.MaxHeight).Margin(body.MarginTop, 0, 0)
-		if duration > 0 {
-			result.Transition(ui.ElementTransition{Size: true, Duration: duration, Enter: &ui.Motion{Y: -3}})
-		}
-		paint(result, body).Children(func() {
-			text(c, options.Text, body).Wrap().Selectable()
-		})
+	k.ItemCardTextDetails(c, ItemCardTextDetailsOptions{
+		Label: options.Label, TriggerLabel: options.ToggleLabel, Text: options.Text, Message: options.Message,
+		Expanded: options.Expanded, Failed: options.Failed, Selectable: true, OnToggle: options.OnToggle,
 	})
 }

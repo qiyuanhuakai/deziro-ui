@@ -1,11 +1,30 @@
 package uikit
 
 import (
+	"slices"
 	"testing"
 
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
+
+func TestBackupFieldAssociatesPasswordError(t *testing.T) {
+	kit := Kit{}
+	value, message := "secret", "Use a longer passphrase."
+	view := ui.NewTester(func(c *ui.Context) {
+		kit.BackupField(c, BackupFieldOptions{Label: "Encryption passphrase", Value: &value, Error: message, Password: true})
+	}, 320, 160)
+	field, ok := view.AccessByRole(ui.RoleTextField, "Encryption passphrase")
+	if !ok || !field.Password || !field.Invalid || !slices.Equal(field.ErrorMessage, []string{message}) {
+		t.Fatalf("passphrase error is missing from the accessibility tree: %+v", field)
+	}
+	message = ""
+	view.Frame()
+	field, ok = view.AccessByRole(ui.RoleTextField, "Encryption passphrase")
+	if !ok || field.Invalid || len(field.ErrorMessage) != 0 {
+		t.Fatalf("passphrase kept a cleared error: %+v", field)
+	}
+}
 
 func TestBackupGlassSoftensOnlyTheAreaCoveredByTheDialog(t *testing.T) {
 	t.Run("light", func(t *testing.T) {

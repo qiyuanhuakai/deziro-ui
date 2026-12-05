@@ -12,4 +12,63 @@ Import the shared styles and then load a theme before displaying the interface.
 
 Apply the corresponding theme and color-mode classes to the HTML and body elements. The available themes are Retro, Mica, Acrylic, Liquid Glass, macOS, and Sci-Fi.
 
+For scoped controls, the package includes authored light and dark recipes for
+Retro, Mica, Acrylic, FlatWhite, Liquid Glass and Sci-Fi.
+
+```tsx
+import "@deziro/ui-react/styles/core.css";
+import { Button } from "@deziro/ui-react/controls";
+import { ThemeRoot } from "@deziro/ui-react/theme";
+import liquidGlass from "@deziro/ui-react/recipes/liquid-glass.json";
+
+<ThemeRoot theme={{ ...liquidGlass.modes.dark, mode: "dark" }}>
+  <Button tone="primary">Save</Button>
+</ThemeRoot>;
+```
+
+The recipe export IDs are `retro`, `mica`, `acrylic`, `macos` (FlatWhite),
+`liquid-glass` and `scifi`.
+
+Pass nested choices through `MenuOption.children`. The same options work in
+`Menu` and `ContextMenu`, and `onPick` receives the selected leaf ID.
+Mount `ContextMenu` under the theme of its `anchor`. Pass a viewport
+`point` from the context-menu event and unmount on `onDismiss`. Omit the
+point for keyboard invocation. Choosing an action or dismissing with Escape
+returns focus to the trigger. Escape in a submenu returns to its parent item.
+Windows that still load the desktop theme CSS can set `appearance="desktop"`
+on `ContextMenu` or `AnchoredMenu`. Supply an `OverlayHost` in that window
+when a `ThemeRoot` does not already provide one.
+
+For a fixed set of values, `Select` renders a labelled button and opens a
+listbox in the same overlay host. It accepts disabled options and restores
+focus to the button after selection or Escape. A desktop settings form can
+opt in to its select variables with `appearance="desktop"` and
+`styles/components/desktop-select.css` from the package's styles export.
+
+`ComboBox` from the same entry accepts a label, a value, and searchable
+options. It matches each option's label and value with the packaged fuzzy
+index, which is created on the first search. An option can set `fontFamily`
+to preview a typeface. Supply a localized `emptyMessage` for unmatched
+queries. The popup stays with the nearest theme or dialog. Desktop hosts
+can set `appearance="desktop"` to use their existing select styles.
+
+`ItemCard` from `@deziro/ui-react/patterns` lays out display content. Use
+`ItemCardMeta` for the heading, optional icon, actions, status, and detail.
+`ItemCardAction` accepts button props and exposes a controlled pressed state.
+`ItemCardBadges` and `ItemCardBadge` lay out caller-supplied labels. The card
+forwards its div ref so animated lists can attach their existing motion
+adapter. Existing desktop card skins can opt in with `appearance="desktop"`.
+
+`Header` from `@deziro/ui-react/patterns` lays out a heading, an optional leading
+control, actions, and content below the top row. Supply the controls and handlers
+from your application. Set `rowAttributes` for host-specific data attributes on
+the top row. Existing `AppHeader` consumers can migrate by moving navigation and
+action state to their application and rendering those controls in the slots.
+
+`SearchField` takes a query and emits query changes. Supply an optional inline
+suggestion list through `suggestions.render`. Use the supplied ID for the listbox,
+and forward its keyboard handler through the slot ref. The caller owns matching
+and what selecting a result does. `FilterGroup` accepts labeled options and emits
+the active option ID or `null` when that option is toggled off.
+
 The gallery under showcase uses synthetic data. Run the development server and open the gallery path with theme, mode, fixture and state query parameters to see one component state.

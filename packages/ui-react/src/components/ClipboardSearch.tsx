@@ -1,10 +1,8 @@
-import { Suspense, useEffect, useId, useRef } from "react";
-import type { KeyboardEvent, ReactNode, RefObject } from "react";
-import { Search } from "lucide-react";
+import type { ReactNode, RefObject } from "react";
+import { FilterGroup, SearchField, type SearchSuggestionHandle } from "../search.js";
 
-export interface TagFilterHandle {
-  handleInputKeyDown: (event: KeyboardEvent<HTMLInputElement>) => void;
-}
+export type TagFilterHandle = SearchSuggestionHandle;
+
 
 export interface HeaderTagFilter {
   ref: RefObject<TagFilterHandle | null>;
@@ -35,100 +33,30 @@ export interface ClipboardSearchProps {
   setTypeFilter: (val: string | null) => void;
 }
 
+/** @deprecated Compose SearchField and FilterGroup from the patterns entry point. */
 export function ClipboardSearch({
   t, onActivate, renderTagFilter, contentTypes, search, setSearch, isComposing, setIsComposing,
   searchInputRef, showTagFilter, setShowTagFilter, searchIsFocused, setSearchIsFocused,
   setEditingTagsId, typeFilter, setTypeFilter,
 }: ClipboardSearchProps) {
-  const tagFilter = useRef<TagFilterHandle>(null);
-  const tagFilterId = useId();
-  const blurTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const tagFilterVisible = Boolean(renderTagFilter && showTagFilter && searchIsFocused);
-  useEffect(() => () => { if (blurTimer.current !== null) clearTimeout(blurTimer.current); }, []);
-
-  return (
-    <div className="search-container" data-clipboard-search>
-      <div className="clipboard-search-field">
-        <Search size={14} className="search-icon" aria-hidden="true" />
-        <input
-          ref={searchInputRef}
-          type="text"
-          className={`search-input ${tagFilterVisible ? 'dropdown-open' : ''}`}
-          placeholder={t('search_placeholder')}
-          aria-label={t('search_placeholder')}
-          value={search}
-          role={renderTagFilter ? "combobox" : undefined}
-          aria-autocomplete={renderTagFilter ? "list" : undefined}
-          aria-expanded={renderTagFilter ? tagFilterVisible : undefined}
-          aria-controls={tagFilterVisible ? tagFilterId : undefined}
-          onKeyDown={event => {
-            if (tagFilter.current) tagFilter.current.handleInputKeyDown(event);
-            else if (!event.nativeEvent.isComposing && tagFilterVisible && ['ArrowDown', 'ArrowUp', 'Enter', 'Escape'].includes(event.key)) {
-              event.preventDefault(); event.stopPropagation();
-              if (event.key === 'Escape') setShowTagFilter(false);
-            }
-          }}
-          onCompositionStart={() => setIsComposing(true)}
-          onCompositionEnd={(e) => {
-            setIsComposing(false);
-            setSearch((e.target as HTMLInputElement).value);
-          }}
-          onChange={(e) => {
-            setSearch(e.target.value);
-          }}
-          onMouseDown={onActivate}
-          onClick={() => { setShowTagFilter(true); setEditingTagsId(null); }}
-          onFocus={() => {
-            if (blurTimer.current !== null) clearTimeout(blurTimer.current);
-            onActivate?.();
-            setShowTagFilter(true);
-            setSearchIsFocused(true);
-            setEditingTagsId(null);
-          }}
-          onBlur={() => {
-            setIsComposing(false);
-            blurTimer.current = setTimeout(() => {
-              blurTimer.current = null;
-              if (document.activeElement?.closest('.dc-tag-filter-picker')) return;
-              setShowTagFilter(false);
-              setSearchIsFocused(false);
-            }, 200);
-          }}
-        />
-        {tagFilterVisible && (
-          <Suspense fallback={<div className="dc-tag-filter-picker" id={tagFilterId} role="listbox" aria-label={t('tags')}><div className="dc-tag-filter-empty">{t('common_loading')}</div></div>}>
-            {renderTagFilter?.({
-              ref: tagFilter, id: tagFilterId, query: search, isComposing, inputRef: searchInputRef,
-              onClose: () => {
-                setShowTagFilter(false);
-                if (document.activeElement !== searchInputRef.current) setSearchIsFocused(false);
-              },
-              onSelect: tag => { setSearch("tag:" + tag); setShowTagFilter(false); },
-            })}
-          </Suspense>
-        )}
-      </div>
-      <div
-        className="hide-scrollbar clipboard-search-types"
-        onWheel={(e) => {
-          if (e.deltaY !== 0) {
-            e.currentTarget.scrollLeft += e.deltaY;
-          }
-        }}
-      >
-        {contentTypes.map(({ id: type, label }) => (
-          <button
-            key={type}
-            type="button"
-            className={`btn-icon ${typeFilter === type ? 'active' : ''}`}
-            onClick={() => setTypeFilter(typeFilter === type ? null : type)}
-            aria-pressed={typeFilter === type}
-            title={label}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
+  return <div className="search-container" data-clipboard-search>
+    <SearchField label={t("search_placeholder")} query={search} onQueryChange={setSearch}
+      inputRef={searchInputRef} onActivate={onActivate} onInteract={() => setEditingTagsId(null)}
+      onCompositionChange={setIsComposing} className="clipboard-search-field"
+      inputClassName="search-input" iconClassName="search-icon"
+      suggestions={{
+        open: showTagFilter && searchIsFocused,
+        onOpenChange: setShowTagFilter,
+        onFocusChange: setSearchIsFocused,
+        pending: id => <div className="dc-tag-filter-picker" id={id} role="listbox" aria-label={t("tags")}>
+          <div className="dc-tag-filter-empty">{t("common_loading")}</div>
+        </div>,
+        render: renderTagFilter && (({ id, ref, inputRef, close }) => renderTagFilter({
+          ref, id, query: search, isComposing, inputRef, onClose: close,
+          onSelect: tag => { setSearch("tag:" + tag); setShowTagFilter(false); },
+        })),
+      }} />
+    <FilterGroup options={contentTypes} selected={typeFilter} onSelectionChange={setTypeFilter}
+      className="hide-scrollbar clipboard-search-types" buttonClassName="btn-icon" />
+  </div>;
 }

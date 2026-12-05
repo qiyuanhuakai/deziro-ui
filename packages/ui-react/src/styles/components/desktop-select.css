@@ -1,0 +1,93 @@
+.deziro-desktop-select {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  inline-size: 100%;
+  min-block-size: 34px;
+  padding: 2px 9px;
+  border: var(--select-control-border, 1px solid var(--deziro-border, #85868a));
+  border-radius: var(--select-control-radius, var(--deziro-radius, 0.5rem));
+  background: var(--select-control-bg, var(--deziro-surface, #fff));
+  color: var(--select-single-value-color, var(--deziro-text, #191b20));
+  box-shadow: var(--select-control-shadow, none);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+
+.deziro-desktop-select > span:first-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.deziro-desktop-select-indicator {
+  width: 6px;
+  height: 6px;
+  margin: 0 3px 3px;
+  border: solid var(--select-indicator-color, var(--deziro-muted, #555862));
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.deziro-desktop-select:is(:focus-visible, [aria-expanded="true"]) {
+  border: var(--select-control-focus-border, 1px solid var(--deziro-focus, #1757c2));
+  box-shadow: var(--select-control-focus-shadow, none);
+}
+
+.deziro-desktop-select-popup {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 4px;
+  overflow: auto;
+  border: var(--select-menu-border, 1px solid var(--deziro-border, #85868a));
+  border-radius: var(--deziro-radius, 10px);
+  background: var(--select-menu-bg, var(--deziro-material-fallback, var(--deziro-popup, #fff)));
+  backdrop-filter: var(--deziro-backdrop-filter, none);
+  box-shadow: var(--select-menu-shadow, none);
+}
+
+.deziro-desktop-select-option {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--select-option-radius, var(--deziro-radius, 6px));
+  background: transparent;
+  color: var(--select-option-color, var(--deziro-text, #191b20));
+  font: inherit;
+  font-size: 12px;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.deziro-desktop-select-option:not(:disabled):is(:hover, :focus-visible) {
+  background: var(--select-option-focus-bg, var(--deziro-selected, #dce8fb));
+  color: var(--select-option-focus-color, var(--deziro-text, #191b20));
+}
+
+.deziro-desktop-select-option[aria-selected="true"] {
+  background: var(--select-option-selected-bg, var(--deziro-selected, #dce8fb));
+  color: var(--select-option-selected-color, var(--deziro-text, #191b20));
+}
+
+.deziro-desktop-select:disabled,
+.deziro-desktop-select-option:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+@media (forced-colors: active) {
+  .deziro-desktop-select-option[aria-selected="true"] {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+}

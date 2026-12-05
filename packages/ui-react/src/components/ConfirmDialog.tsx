@@ -1,3 +1,6 @@
+import { useId, useRef } from "react";
+import { DialogActions, DialogView } from "../dialog.js";
+
 export interface ConfirmDialogProps {
   open: boolean;
   title: string;
@@ -9,8 +12,7 @@ export interface ConfirmDialogProps {
   onClose: () => void;
 }
 
-const ConfirmDialog = ({
-  open,
+function Confirmation({
   title,
   message,
   themeClass,
@@ -18,25 +20,23 @@ const ConfirmDialog = ({
   cancelLabel,
   onConfirm,
   onClose
-}: ConfirmDialogProps) => {
-  if (!open) return null;
+}: Omit<ConfirmDialogProps, "open">) {
+  const messageId = useId();
+  const cancel = useRef<HTMLButtonElement>(null);
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
-      <div className={["confirm-dialog", themeClass].filter(Boolean).join(" ")} onClick={(e) => e.stopPropagation()}>
-        <div className="confirm-dialog-title">{title}</div>
-        <div className="confirm-dialog-message">{message}</div>
-        <div className="confirm-dialog-buttons">
-          <button className="confirm-dialog-button" onClick={onClose}>
-            {cancelLabel}
-          </button>
-          <button className="confirm-dialog-button primary" onClick={onConfirm}>
-            {confirmLabel}
-          </button>
-        </div>
-      </div>
-    </div>
+    <DialogView className="modal-overlay confirm-dialog-overlay" onDismiss={onClose} dismissOnBackdrop
+      aria-describedby={messageId} initialFocus={cancel}>
+      {titleId => <div className={["confirm-dialog", themeClass].filter(Boolean).join(" ")}>
+        <div className="confirm-dialog-title" id={titleId}>{title}</div>
+        <div className="confirm-dialog-message" id={messageId}>{message}</div>
+        <DialogActions cancelLabel={cancelLabel} confirmLabel={confirmLabel} onCancel={onClose} onConfirm={onConfirm}
+          cancelRef={cancel} classes={{ root: "confirm-dialog-buttons", cancel: "confirm-dialog-button", confirm: "confirm-dialog-button primary" }} />
+      </div>}
+    </DialogView>
   );
-};
+}
 
-export default ConfirmDialog;
+export default function ConfirmDialog({ open, ...props }: ConfirmDialogProps) {
+  return open ? <Confirmation {...props} /> : null;
+}

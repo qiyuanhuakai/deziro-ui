@@ -136,3 +136,35 @@
 .item-context-menu::-webkit-scrollbar-thumb:hover {
   background: var(--scrollbar-thumb-hover-bg);
 }
+
+.deziro-legacy-menu {
+  box-sizing: border-box;
+  inset: auto;
+  margin: 0;
+  inline-size: 180px;
+}
+
+.deziro-legacy-menu.item-context-menu__submenu {
+  inline-size: 168px;
+}
+
+.deziro-legacy-menu-item {
+  appearance: none;
+  box-sizing: border-box;
+  inline-size: 100%;
+  border: 0;
+  font: inherit;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.deziro-legacy-menu-item:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.deziro-legacy-menu-item[data-separator-before] {
+  margin-block-start: 4px;
+  border-block-start: 1px solid var(--border-light, ButtonBorder);
+}

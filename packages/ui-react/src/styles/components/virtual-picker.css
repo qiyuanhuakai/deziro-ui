@@ -1,0 +1,25 @@
+.deziro-virtual-picker {
+  color: var(--deziro-text, CanvasText);
+  background: var(--deziro-popup, Canvas);
+  border: 1px solid var(--deziro-border, ButtonBorder);
+  border-radius: var(--deziro-radius, 6px);
+  padding: 6px;
+}
+.deziro-virtual-picker-tools { display: flex; align-items: center; gap: 6px; }
+.deziro-virtual-picker-tools > input { flex: 1; min-width: 0; }
+.deziro-virtual-picker-option {
+  display: block;
+  inline-size: 100%;
+  border: none;
+  border-radius: var(--deziro-radius, 6px);
+  color: inherit;
+  background: transparent;
+  text-align: start;
+  font: inherit;
+  cursor: pointer;
+}
+.deziro-virtual-picker-option:where(:hover, .deziro-virtual-picker-highlighted) {
+  background: var(--deziro-selected, Highlight);
+  color: var(--deziro-text, HighlightText);
+}
+.deziro-virtual-picker-empty { padding: 8px 0; }

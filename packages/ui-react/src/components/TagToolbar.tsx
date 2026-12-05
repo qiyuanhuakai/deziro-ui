@@ -1,5 +1,8 @@
-import type { ComponentPropsWithoutRef, ComponentPropsWithRef, ReactNode } from "react";
+import type { ComponentPropsWithRef, ReactNode } from "react";
 import { ChevronDown, Search, Tag, X } from "lucide-react";
+import { Button } from "../controls.js";
+import { useRecipeStyle } from "../recipe.js";
+import { BatchToolbar, SelectableRow, type SelectableRowProps } from "../selection.js";
 
 export function TagToolbar({ children }: { children: ReactNode }) {
   return <div className="tag-manager-toolbar">{children}</div>;
@@ -15,71 +18,53 @@ export function TagBatchToolbar({ selectLabel, countLabel, deleteLabel, allSelec
   selectLabel: string; countLabel: string; deleteLabel: string; allSelected: boolean;
   selectDisabled?: boolean; deleteDisabled?: boolean; onSelect: () => void; onDelete: () => void;
 }) {
-  return <div className="tag-manager-batch-toolbar">
-    <button type="button" className="btn-icon tag-manager-text-button" aria-pressed={allSelected}
-      disabled={selectDisabled} onClick={onSelect}>{selectLabel}</button>
-    <span role="status" aria-live="polite">{countLabel}</span>
+  return <BatchToolbar className="tag-manager-batch-toolbar" count={countLabel}
+    leading={<button type="button" className="btn-icon tag-manager-text-button" aria-pressed={allSelected}
+      disabled={selectDisabled} onClick={onSelect}>{selectLabel}</button>}>
     <button type="button" className="btn-icon tag-manager-text-button tag-manager-batch-delete"
       disabled={deleteDisabled} onClick={onDelete}>{deleteLabel}</button>
-  </div>;
+  </BatchToolbar>;
 }
 
-interface TagHistorySelection {
-  label: string;
-  checked: boolean;
-  disabled?: boolean;
-  onToggle: () => void;
-}
-
-export function TagHistoryEntry({ children, selection, onKeyDown, ...row }: ComponentPropsWithoutRef<"div"> & {
-  selection?: TagHistorySelection;
-}) {
-  return <div {...row} className={selection ? "tag-history-row tag-history-row--managing" : "tag-history-row"}
-    tabIndex={selection?.disabled ? -1 : 0}
-    onClick={selection ? () => { if (!selection.disabled) selection.onToggle(); } : row.onClick}
-    onContextMenu={selection ? event => { event.preventDefault(); event.stopPropagation(); } : row.onContextMenu}
-    onKeyDown={event => {
-      if (!selection) { onKeyDown?.(event); return; }
-      if (selection.disabled || event.target !== event.currentTarget || (event.key !== "Enter" && event.key !== " ")) return;
-      event.preventDefault();
-      selection.onToggle();
-    }}>
-    {selection && <input type="checkbox" className="tag-history-selection" aria-label={selection.label}
-      checked={selection.checked} disabled={selection.disabled} onClick={event => event.stopPropagation()}
-      onChange={selection.onToggle} onKeyDown={event => {
-        if (event.key !== "Enter") return;
-        event.preventDefault();
-        event.stopPropagation();
-        selection.onToggle();
-      }} />}
-    <div className="tag-history-row-content" inert={Boolean(selection)}>{children}</div>
-  </div>;
+export function TagHistoryEntry(props: Omit<SelectableRowProps, "classNames">) {
+  return <SelectableRow {...props} className="tag-history-row" classNames={{
+    selecting: "tag-history-row--managing", checkbox: "tag-history-selection", content: "tag-history-row-content",
+  }} />;
 }
 
 interface TagSearchFieldProps extends ComponentPropsWithRef<"input"> {
   variant: "contents" | "rail" | "picker";
   onClear?: () => void;
   clearLabel?: string;
+  scoped?: boolean;
 }
 
-export function TagSearchField({ variant, className, clearLabel, onClear, ...input }: TagSearchFieldProps) {
+export function TagSearchField({ variant, className, clearLabel, onClear, scoped = false, style, ...input }: TagSearchFieldProps) {
   const scope = variant === "contents" ? "tag-manager-search" : `tag-manager-${variant}-search`;
-  return <div className={`search-container ${scope}`}>
-    <Search className="search-icon" size={variant === "contents" ? 14 : 13} aria-hidden="true" />
-    <input {...input} className={["search-input", className].filter(Boolean).join(" ")} />
-    {Boolean(input.value) && !input.disabled && onClear && <button type="button" className="btn-icon tag-manager-clear"
-      aria-label={clearLabel} onClick={onClear}><X size={13} aria-hidden="true" /></button>}
+  const paint = useRecipeStyle("field");
+  const ClearButton = scoped ? Button : "button";
+  return <div className={`${scoped ? "deziro-search-field" : "search-container"} ${scope}`}>
+    <Search className={scoped ? "deziro-search-icon" : "search-icon"}
+      size={variant === "contents" ? 14 : 13} aria-hidden="true" />
+    <input {...input} style={scoped && paint ? { ...paint, ...style } : style}
+      className={[scoped ? "deziro-field-input deziro-search-input" : "search-input", className].filter(Boolean).join(" ")} />
+    {Boolean(input.value) && !input.disabled && onClear && <ClearButton type="button"
+      className={scoped ? "tag-manager-clear" : "btn-icon tag-manager-clear"}
+      aria-label={clearLabel} onClick={onClear}><X size={13} aria-hidden="true" /></ClearButton>}
   </div>;
 }
 
 interface TagPickerTriggerProps extends ComponentPropsWithRef<"button"> {
   current: string;
+  scoped?: boolean;
 }
 
-export function TagPickerTrigger({ current, className, ...button }: TagPickerTriggerProps) {
+export function TagPickerTrigger({ current, className, scoped = false, ...button }: TagPickerTriggerProps) {
   const expanded = button["aria-expanded"];
-  return <button type="button" aria-haspopup="dialog" {...button}
-    className={["btn-icon tag-manager-current tag-manager-picker-trigger", (expanded === true || expanded === "true") && "active", className].filter(Boolean).join(" ")}>
+  const Trigger = scoped ? Button : "button";
+  return <Trigger type="button" aria-haspopup="dialog" {...button}
+    className={[!scoped && "btn-icon", "tag-manager-current tag-manager-picker-trigger",
+      !scoped && (expanded === true || expanded === "true") && "active", className].filter(Boolean).join(" ")}>
     <Tag size={14} aria-hidden="true" /><span>{current}</span><ChevronDown size={13} aria-hidden="true" />
-  </button>;
+  </Trigger>;
 }

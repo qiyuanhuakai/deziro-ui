@@ -1,0 +1,371 @@
+{
+  "format": "deziro-compiled-theme",
+  "schemaVersion": 1,
+  "id": "scifi",
+  "revision": "scoped-1",
+  "name": "Sci-Fi",
+  "author": "qiyuanhuakai",
+  "license": "GPL-3.0-or-later",
+  "modes": {
+    "light": {
+      "id": "scifi",
+      "mode": "light",
+      "tokens": {
+        "background": "#f5faff",
+        "surface": "#ffffffda",
+        "popup": "#fafdfffa",
+        "text": "#0a2746",
+        "muted": "#3f6d95",
+        "accent": "#2de9b8",
+        "onAccent": "#03101f",
+        "border": "#2de9b857",
+        "focus": "#147560",
+        "selected": "#2de9b824",
+        "success": "#21c55d",
+        "warning": "#976300",
+        "danger": "#b02536",
+        "radius": 10,
+        "blur": 0,
+        "borderWidth": 1,
+        "controlHeight": 28,
+        "controlPadding": 10,
+        "fontSize": 13,
+        "tabHeight": 29,
+        "tabBorderWidth": 1,
+        "popupFallback": "#fafdff"
+      },
+      "colors": {
+        "accent": "#2de9b8",
+        "background": "#f5faff",
+        "border": "#2de9b857",
+        "buttonBorder": "#2de9b849",
+        "buttonFill": "#deefffd5",
+        "cardFill": "#eef8ffbd",
+        "danger": "#b02536",
+        "dialogBorder": "#80ffdb42",
+        "dialogFill": "#eef8ffce",
+        "disabledFill": "#deefff",
+        "empty": "#00000000",
+        "focus": "#147560",
+        "hoverBorder": "#80ffdb48",
+        "hoverFill": "#ffffffd5",
+        "menuBorder": "#54e6c06b",
+        "muted": "#3f6d95",
+        "onAccent": "#03101f",
+        "optionFrom": "#2de9b8db",
+        "optionTo": "#56f8d3d1",
+        "popup": "#fafdfffa",
+        "popupFallback": "#fafdff",
+        "primaryBorder": "#96ffe3",
+        "primaryFrom": "#3ed5c5",
+        "primaryTo": "#3abbd3",
+        "selected": "#2de9b824",
+        "success": "#21c55d",
+        "surface": "#ffffffda",
+        "tabBorder": "#2de9b950",
+        "tabInk": "#0a2746",
+        "tabSelected": "#2de9b8",
+        "tabSelectedBorder": "#90ffe1",
+        "tabSelectedInk": "#020b14",
+        "tabSurface": "#deefffd0",
+        "text": "#0a2746",
+        "warning": "#976300"
+      },
+      "recipes": {
+        "button": {
+          "default": {
+            "fill": "buttonFill",
+            "border": "buttonBorder"
+          },
+          "hover": {
+            "fill": "hoverFill",
+            "border": "hoverBorder"
+          },
+          "pressed": {
+            "text": "onAccent",
+            "border": "primaryBorder",
+            "gradient": {
+              "from": "primaryFrom",
+              "to": "primaryTo",
+              "angle": 135
+            }
+          },
+          "disabled": {
+            "fill": "disabledFill",
+            "text": "muted"
+          }
+        },
+        "primaryButton": {
+          "default": {
+            "text": "onAccent",
+            "border": "primaryBorder",
+            "gradient": {
+              "from": "primaryFrom",
+              "to": "primaryTo",
+              "angle": 135
+            }
+          },
+          "hover": {
+            "border": "focus"
+          },
+          "disabled": {
+            "fill": "disabledFill",
+            "text": "muted",
+            "border": "buttonBorder"
+          }
+        },
+        "tab": {
+          "default": {
+            "fill": "tabSurface",
+            "text": "tabInk",
+            "border": "tabBorder",
+            "radius": 9
+          },
+          "selected": {
+            "fill": "tabSelected",
+            "text": "tabSelectedInk",
+            "border": "tabSelectedBorder"
+          },
+          "hover": {
+            "border": "focus"
+          },
+          "pressed": {
+            "border": "tabSelectedBorder"
+          },
+          "disabled": {
+            "fill": "tabSurface",
+            "text": "muted",
+            "border": "tabBorder"
+          }
+        },
+        "field": {
+          "default": {
+            "fill": "surface"
+          },
+          "invalid": {
+            "border": "danger"
+          }
+        },
+        "dialog": {
+          "default": {
+            "fill": "dialogFill",
+            "border": "dialogBorder",
+            "radius": 14
+          }
+        },
+        "menu": {
+          "default": {
+            "fill": "popup",
+            "border": "menuBorder"
+          }
+        },
+        "menuItem": {
+          "default": {
+            "fill": "empty",
+            "border": "empty",
+            "radius": 6
+          },
+          "selected": {
+            "text": "onAccent",
+            "gradient": {
+              "from": "optionFrom",
+              "to": "optionTo",
+              "angle": 135
+            }
+          },
+          "hover": {
+            "fill": "selected",
+            "text": "text"
+          }
+        },
+        "card": {
+          "default": {
+            "fill": "cardFill",
+            "border": "buttonBorder",
+            "radius": 14
+          }
+        }
+      }
+    },
+    "dark": {
+      "id": "scifi",
+      "mode": "dark",
+      "tokens": {
+        "background": "#080e1e",
+        "surface": "#091023ce",
+        "popup": "#0e1832dc",
+        "text": "#dcfbff",
+        "muted": "#7fc5df",
+        "accent": "#2de9ff",
+        "onAccent": "#03101f",
+        "border": "#2de9ff52",
+        "focus": "#67efff",
+        "selected": "#163b56e5",
+        "success": "#21c55d",
+        "warning": "#f4c96b",
+        "danger": "#ff8796",
+        "radius": 10,
+        "blur": 0,
+        "borderWidth": 1,
+        "controlHeight": 28,
+        "controlPadding": 10,
+        "fontSize": 13,
+        "tabHeight": 29,
+        "tabBorderWidth": 1,
+        "popupFallback": "#0e1832"
+      },
+      "colors": {
+        "accent": "#2de9ff",
+        "background": "#080e1e",
+        "border": "#2de9ff52",
+        "buttonBorder": "#2de9ff46",
+        "buttonFill": "#182750c1",
+        "cardFill": "#0e1832c5",
+        "danger": "#ff8796",
+        "dialogBorder": "#76fff62e",
+        "dialogFill": "#0e1832d8",
+        "disabledFill": "#182750",
+        "empty": "#00000000",
+        "focus": "#67efff",
+        "hoverBorder": "#76fff632",
+        "hoverFill": "#091023ca",
+        "menuBorder": "#76fff62e",
+        "muted": "#7fc5df",
+        "onAccent": "#03101f",
+        "optionFrom": "#48a7ff",
+        "optionTo": "#48a7ff",
+        "popup": "#0e1832dc",
+        "popupFallback": "#0e1832",
+        "primaryBorder": "#98f7ff",
+        "primaryFrom": "#3ed5ff",
+        "primaryTo": "#3abbff",
+        "selected": "#163b56e5",
+        "success": "#21c55d",
+        "surface": "#091023ce",
+        "tabBorder": "#2ce8ff4c",
+        "tabInk": "#dcfbff",
+        "tabSelected": "#2de9ff",
+        "tabSelectedBorder": "#93f6ff",
+        "tabSelectedInk": "#020b14",
+        "tabSurface": "#182750bc",
+        "text": "#dcfbff",
+        "warning": "#f4c96b"
+      },
+      "recipes": {
+        "button": {
+          "default": {
+            "fill": "buttonFill",
+            "border": "buttonBorder"
+          },
+          "hover": {
+            "fill": "hoverFill",
+            "border": "hoverBorder"
+          },
+          "pressed": {
+            "text": "onAccent",
+            "border": "primaryBorder",
+            "gradient": {
+              "from": "primaryFrom",
+              "to": "primaryTo",
+              "angle": 135
+            }
+          },
+          "disabled": {
+            "fill": "disabledFill",
+            "text": "muted"
+          }
+        },
+        "primaryButton": {
+          "default": {
+            "text": "onAccent",
+            "border": "primaryBorder",
+            "gradient": {
+              "from": "primaryFrom",
+              "to": "primaryTo",
+              "angle": 135
+            }
+          },
+          "hover": {
+            "border": "focus"
+          },
+          "disabled": {
+            "fill": "disabledFill",
+            "text": "muted",
+            "border": "buttonBorder"
+          }
+        },
+        "tab": {
+          "default": {
+            "fill": "tabSurface",
+            "text": "tabInk",
+            "border": "tabBorder",
+            "radius": 9
+          },
+          "selected": {
+            "fill": "tabSelected",
+            "text": "tabSelectedInk",
+            "border": "tabSelectedBorder"
+          },
+          "hover": {
+            "border": "focus"
+          },
+          "pressed": {
+            "border": "tabSelectedBorder"
+          },
+          "disabled": {
+            "fill": "tabSurface",
+            "text": "muted",
+            "border": "tabBorder"
+          }
+        },
+        "field": {
+          "default": {
+            "fill": "surface"
+          },
+          "invalid": {
+            "border": "danger"
+          }
+        },
+        "dialog": {
+          "default": {
+            "fill": "dialogFill",
+            "border": "dialogBorder",
+            "radius": 14
+          }
+        },
+        "menu": {
+          "default": {
+            "fill": "popup",
+            "border": "menuBorder"
+          }
+        },
+        "menuItem": {
+          "default": {
+            "fill": "empty",
+            "border": "empty",
+            "radius": 6
+          },
+          "selected": {
+            "text": "onAccent",
+            "gradient": {
+              "from": "optionFrom",
+              "to": "optionTo",
+              "angle": 135
+            }
+          },
+          "hover": {
+            "fill": "selected",
+            "text": "text"
+          }
+        },
+        "card": {
+          "default": {
+            "fill": "cardFill",
+            "border": "buttonBorder",
+            "radius": 14
+          }
+        }
+      }
+    }
+  }
+}

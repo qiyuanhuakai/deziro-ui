@@ -4,6 +4,7 @@ import (
 	"slices"
 
 	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 )
 
 type CharacterTab struct {
@@ -45,26 +46,33 @@ func (k Kit) EmojiTabs(c *ui.Context, emojiLabel, favoritesLabel string, favorit
 
 // CharacterTabs draws the emoji, symbol and favorite tabs with their shared theme.
 func (k Kit) CharacterTabs(c *ui.Context, tabs []CharacterTab, active string, disabled bool, onSelect func(string)) {
-	style := k.style("emojiTabs")
-	paint(ui.Row(c).FillWidth().Gap(style.ColumnGap), style).Children(func() {
-		for _, tab := range tabs {
-			if k.emojiTab(c, tab.Label, tab.ID == active, disabled).Clicked() && tab.ID != active {
-				onSelect(tab.ID)
-			}
-		}
-	})
+	k.CharacterTabStrip(c, "", tabs, active, disabled, onSelect)
 }
 
-func (k Kit) emojiTab(c *ui.Context, label string, selected, disabled bool) ui.Element {
+// CharacterTabStrip returns the selected trigger so the host can link its panel.
+func (k Kit) CharacterTabStrip(c *ui.Context, label string, tabs []CharacterTab, active string, disabled bool, onSelect func(string)) ui.Element {
+	style := k.style("emojiTabs")
+	options := make([]controls.TabOption, 0, len(tabs))
+	for _, tab := range tabs {
+		options = append(options, controls.TabOption{ID: tab.ID, Label: tab.Label, Disabled: disabled})
+	}
+	_, trigger := controls.TabStrip(c, controls.TabsOptions{Label: label, Value: active, Tabs: options, OnChange: onSelect}, controls.TabAppearance{
+		List: func(list ui.Element) { paint(list.FillWidth().Gap(style.ColumnGap), style) },
+		Tab: func(button ui.Element, tab controls.TabOption, selected bool) {
+			k.paintEmojiTab(c, button, tab.Label, selected)
+		},
+	})
+	return trigger
+}
+
+func (k Kit) paintEmojiTab(c *ui.Context, button ui.Element, label string, selected bool) {
 	style := k.style("emojiTab")
 	if selected {
 		style = k.style("emojiTabActive")
 	}
-	button := ui.ButtonBase(c).Label(label).Height(style.Height).Grow(1).Center().FocusRing(true).
-		Cursor(actionCursor(disabled)).Selected(selected).Disabled(disabled)
+	button.Height(style.Height).Grow(1).Center().Selected(selected)
 	style = k.animatePaint(button, style)
 	paint(button, style).Children(func() { text(c, label, style).PassThrough() })
-	return button
 }
 
 func (k Kit) EmojiGrid(c *ui.Context, label string, entries []string, disabled bool, selectEmoji func(string)) {

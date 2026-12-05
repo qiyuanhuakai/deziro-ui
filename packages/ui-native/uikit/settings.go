@@ -93,13 +93,17 @@ func (k Kit) SettingsDataAction(c *ui.Context, label, action string, disabled bo
 var settingsExportIcon, settingsImportIcon = icon("Download"), icon("Upload")
 
 func (k Kit) SettingsRemoveButton(c *ui.Context, label string, iconOnly, disabled bool) ui.Element {
+	button := ui.ButtonBase(c).Label(label).Disabled(disabled).Cursor(actionCursor(disabled))
+	return k.paintRemoveButton(c, button, label, iconOnly)
+}
+
+func (k Kit) paintRemoveButton(c *ui.Context, button ui.Element, label string, iconOnly bool) ui.Element {
 	widget := "settingsRemove"
 	if iconOnly {
 		widget = "settingsRemoveIcon"
 	}
 	style := k.style(widget)
-	button := ui.ButtonBase(c).Label(label).Tooltip(label).Height(style.Height).Disabled(disabled).
-		AlignItems(ui.Center).Gap(5).Cursor(actionCursor(disabled))
+	button.Tooltip(label).Height(style.Height).AlignItems(ui.Center).Gap(5)
 	if iconOnly {
 		button.Width(style.Width).Center()
 	}
@@ -151,7 +155,8 @@ func (k Kit) settingsSectionCard(c *ui.Context, title string, open *bool, column
 		if open == nil {
 			row = ui.Row(c)
 		} else {
-			row = ui.ButtonBase(c).Label(title).Expanded(expanded).FocusRing(true).Cursor(ui.CursorPointer)
+			row = ui.ButtonBase(c).Role(ui.RoleDisclosure).Label(title).
+				Expanded(expanded).FocusRing(true).Cursor(ui.CursorPointer)
 		}
 		paint(row.FillWidth().Height(header.Height).AlignItems(ui.Center).Gap(8), k.animatePaint(row, header)).Children(func() {
 			text(c, title, header).Grow(1).Wrap().Translate(0, header.TranslateY).PassThrough()
@@ -169,6 +174,10 @@ func (k Kit) settingsSectionCard(c *ui.Context, title string, open *bool, column
 		}
 		if expanded {
 			body := ui.Column(c.Key("settings-section-content"))
+			if open != nil {
+				body.Role(ui.RoleGroup).Label(title).LabelledBy(row)
+				row.Controls(body)
+			}
 			if open != nil && duration > 0 {
 				body.Transition(ui.ElementTransition{Size: true, Duration: duration})
 			}

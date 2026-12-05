@@ -1,5 +1,6 @@
-import { useEffect, useId, useRef, type ReactNode, type RefObject } from 'react';
+import { type ReactNode, type RefObject } from 'react';
 import { X } from 'lucide-react';
+import { DialogActions, DialogView } from '../dialog.js';
 
 export interface TagDialogProps {
     title: string;
@@ -24,36 +25,21 @@ export function TagConfirmation({ message, cancelLabel, confirmLabel, onConfirm,
         <form onSubmit={event => { event.preventDefault(); if (!dialog.busy) onConfirm(); }}>
             <p className="confirm-dialog-message">{message}</p>
             {error && <p className="tag-manager-dialog-error" role="alert">{error}</p>}
-            <div className="confirm-dialog-buttons">
-                <button type="button" className="confirm-dialog-button" disabled={dialog.busy} onClick={dialog.onClose}>{cancelLabel}</button>
-                <button type="submit" className="confirm-dialog-button primary" disabled={dialog.busy}>{confirmLabel}</button>
-            </div>
+            <DialogActions cancelLabel={cancelLabel} confirmLabel={confirmLabel} busy={dialog.busy} onCancel={dialog.onClose}
+                submit classes={{ root: 'confirm-dialog-buttons', cancel: 'confirm-dialog-button', confirm: 'confirm-dialog-button primary' }} />
         </form>
     </TagDialog>;
 }
 
 export function TagDialog({ title, closeLabel, busy, onClose, children, wide = false, initialFocus }: TagDialogProps) {
-    const dialog = useRef<HTMLDialogElement>(null);
-    const titleId = useId();
-    useEffect(() => {
-        const element = dialog.current;
-        element?.showModal();
-        if (element && initialFocus?.current && element.contains(initialFocus.current)) {
-            initialFocus.current.focus();
-        }
-        return () => element?.close();
-    }, [initialFocus]);
-
     return (
-        <dialog ref={dialog} className={`confirm-dialog tag-manager-dialog${wide ? ' tag-manager-dialog--wide' : ''}`}
-            aria-labelledby={titleId} aria-busy={busy}
-            onCancel={event => { event.preventDefault(); if (!busy) onClose(); }}>
-            <div className="tag-manager-dialog-heading">
+        <DialogView className={`confirm-dialog tag-manager-dialog${wide ? ' tag-manager-dialog--wide' : ''}`}
+            initialFocus={initialFocus} busy={busy} onDismiss={onClose}>
+            {titleId => <><div className="tag-manager-dialog-heading">
                 <h2 className="confirm-dialog-title" id={titleId}>{title}</h2>
                 <button type="button" className="btn-icon" onClick={onClose} disabled={busy}
                     aria-label={closeLabel} title={closeLabel}><X size={18} /></button>
-            </div>
-            {children}
-        </dialog>
+            </div>{children}</>}
+        </DialogView>
     );
 }

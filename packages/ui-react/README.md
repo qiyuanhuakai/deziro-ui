@@ -52,6 +52,13 @@ to preview a typeface. Supply a localized `emptyMessage` for unmatched
 queries. The popup stays with the nearest theme or dialog. Desktop hosts
 can set `appearance="desktop"` to use their existing select styles.
 
+`ItemCard` from `@deziro/ui-react/patterns` lays out display content. Use
+`ItemCardMeta` for the heading, optional icon, actions, status, and detail.
+`ItemCardAction` accepts button props and exposes a controlled pressed state.
+`ItemCardBadges` and `ItemCardBadge` lay out caller-supplied labels. The card
+forwards its div ref so animated lists can attach their existing motion
+adapter. Existing desktop card skins can opt in with `appearance="desktop"`.
+
 `Header` from `@deziro/ui-react/patterns` lays out a heading, an optional leading
 control, actions, and content below the top row. Supply the controls and handlers
 from your application. Set `rowAttributes` for host-specific data attributes on

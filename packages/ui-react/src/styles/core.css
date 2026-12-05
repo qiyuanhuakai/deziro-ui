@@ -179,6 +179,70 @@
   background: var(--deziro-recipe-default-fill, var(--deziro-surface, #fff));
 }
 
+.deziro-item-card {
+  --deziro-item-card-gap: .625rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--deziro-item-card-gap);
+  min-inline-size: 0;
+}
+
+.deziro-item-card[data-selected] {
+  border-color: var(--deziro-recipe-selected-border, var(--deziro-focus, #1757c2));
+  background: var(--deziro-recipe-selected-fill, var(--deziro-selected, #dce8fb));
+}
+
+.deziro-item-card[data-compact] {
+  --deziro-item-card-gap: .35rem;
+  padding: .5rem;
+}
+
+.deziro-item-card-meta,
+.deziro-item-card-heading,
+.deziro-item-card-label,
+.deziro-item-card-detail,
+.deziro-item-card-actions,
+.deziro-item-card-badges,
+.deziro-item-card-placeholder {
+  display: flex;
+  align-items: center;
+  gap: var(--deziro-item-card-gap, .5rem);
+}
+
+.deziro-item-card-meta {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.deziro-item-card-heading,
+.deziro-item-card-label {
+  min-inline-size: 0;
+}
+
+.deziro-item-card-label > span,
+.deziro-item-card-content {
+  overflow-wrap: anywhere;
+}
+
+.deziro-item-card-label > span { font-weight: 600; }
+.deziro-item-card-detail,
+.deziro-item-card-placeholder { color: var(--deziro-muted, #555862); }
+.deziro-item-card-actions,
+.deziro-item-card-badges { flex-wrap: wrap; }
+.deziro-item-card-actions .deziro-button[aria-pressed="true"] {
+  background: var(--deziro-selected, #dce8fb);
+  border-color: var(--deziro-focus, #1757c2);
+}
+
+.deziro-item-card-badge {
+  border: 1px solid var(--deziro-border, #85868a);
+  border-radius: var(--deziro-radius, .5rem);
+  padding: .125rem .375rem;
+}
+
+.deziro-item-card-image { display: block; max-inline-size: 100%; block-size: auto; }
+.deziro-item-card-image-pending { min-block-size: 2rem; background: var(--deziro-background, #f2f3f4); }
+
 .deziro-dialog,
 .deziro-choice-popup {
   background: var(--deziro-material-fallback, var(--deziro-recipe-default-fill, var(--deziro-popup, #fff)));

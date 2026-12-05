@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, ComboBox, ContextMenu, Dialog, Disclosure, DisclosureView, Field, Menu, Select, Slider, Tabs, type ContextMenuProps } from "@deziro/ui-react/controls";
-import { Card, RadialMenu, SearchablePicker, SearchField, StatusActions, VirtualList, type RadialDock, type VirtualListHandle, type VirtualListPage } from "@deziro/ui-react/patterns";
+import { Card, ItemCard, ItemCardAction, ItemCardBadge, ItemCardBadges, ItemCardContent, ItemCardMeta, RadialMenu, SearchablePicker, SearchField, StatusActions, VirtualList, type RadialDock, type VirtualListHandle, type VirtualListPage } from "@deziro/ui-react/patterns";
 import { ThemeRoot, type ResolvedTheme } from "@deziro/ui-react/theme";
 import ThemedSelect from "@deziro/ui-react/components/ThemedSelect";
 import switchyard from "./switchyard.json";
@@ -350,8 +350,19 @@ function ProjectExport() {
   </ThemeRoot>;
 }
 
+function ProjectFileCard() {
+  const [saved, setSaved] = useState(false);
+  return <ItemCard role="article" aria-label="Budget file" selected={saved} compact>
+    <ItemCardMeta heading="Budget.xlsx" detail="31 KB" actions={
+      <ItemCardAction active={saved} onClick={() => setSaved(current => !current)}>Favorite file</ItemCardAction>
+    } />
+    <ItemCardContent>Fiscal year estimates</ItemCardContent>
+    <ItemCardBadges><ItemCardBadge>Finance</ItemCardBadge></ItemCardBadges>
+  </ItemCard>;
+}
+
 createRoot(document.getElementById("list-root")!).render(
-  <ThemeRoot theme={paper}><FileShelf /><FilePages /><FileActions /><FilePicker /><FileIndexStatus /><ProjectExport /></ThemeRoot>,
+  <ThemeRoot theme={paper}><FileShelf /><FilePages /><FileActions /><FilePicker /><FileIndexStatus /><ProjectExport /><ProjectFileCard /></ThemeRoot>,
 );
 
 function FileIndexStatus() {

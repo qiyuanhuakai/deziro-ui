@@ -249,6 +249,17 @@ export async function verifyReactScopes(page, baseURL) {
   await scrollingPopup.waitFor({ state: "detached" });
   assert.equal(await page.locator("[popover]:popover-open").count(), 0);
   await verifySections(page, button, focusIsOn);
+  const fileCard = page.getByRole("article", { name: "Budget file" });
+  assert.equal(await fileCard.getByText("31 KB").isVisible(), true);
+  assert.equal(await fileCard.getByText("Finance").isVisible(), true);
+  assert.equal(await fileCard.getAttribute("data-compact"), "true");
+  const favoriteFile = fileCard.getByRole("button", { name: "Favorite file" });
+  const beforeSelection = await background(fileCard);
+  await favoriteFile.press("Enter");
+  assert.equal(await favoriteFile.getAttribute("aria-pressed"), "true");
+  assert.equal(await fileCard.getAttribute("data-selected"), "true");
+  assert.notEqual(await background(fileCard), beforeSelection);
+  assert.equal(await focusIsOn(favoriteFile), true);
   await verifyVirtualLists(page, button);
   await verifyReflow(page);
   console.log("Verified packed scoped themes, modal overlays, focus restoration, clipping, scrolling and teardown");

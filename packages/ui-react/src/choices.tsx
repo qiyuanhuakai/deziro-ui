@@ -376,6 +376,8 @@ export interface ContextMenuProps extends Omit<MenuProps, "disabled"> {
   anchor: HTMLElement;
   /** Coordinates in the viewport. Omit for an invocation from the keyboard. */
   point?: Point;
+  /** Use the desktop menu styles when migrating a window with global theme CSS. */
+  appearance?: AnchoredMenuProps["appearance"];
   onDismiss: () => void;
 }
 
@@ -388,10 +390,10 @@ export function ContextMenu(props: ContextMenuProps) {
   );
 }
 
-export function ContextMenuLayer({ label, options, anchor, point, onDismiss, onPick, legacy }: ContextMenuProps & { legacy?: boolean }) {
+export function ContextMenuLayer({ label, options, anchor, point, appearance, onDismiss, onPick }: ContextMenuProps) {
   const id = useId();
   return <ChoicePopup id={id} label={label} role="menu" anchor={anchor} point={point} options={options}
-    initial="selected" onPick={onPick} legacy={legacy} closeAll={restoreFocus => {
+    initial="selected" onPick={onPick} legacy={appearance === "desktop"} closeAll={restoreFocus => {
       if (restoreFocus) anchor.focus({ preventScroll: true });
       onDismiss();
     }} />;

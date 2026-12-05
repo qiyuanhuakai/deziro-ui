@@ -4,7 +4,7 @@ import { ContextMenuLayer, type ContextMenuProps } from "../choices.js";
 
 /** Use the shared menu interaction in a window still using global theme styles. */
 export function LegacyContextMenu(props: ContextMenuProps) {
-  return createPortal(<ContextMenuLayer {...props} legacy />, props.anchor.ownerDocument.body);
+  return createPortal(<ContextMenuLayer {...props} appearance="desktop" />, props.anchor.ownerDocument.body);
 }
 
 export type { ContextMenuProps, MenuOption } from "../choices.js";

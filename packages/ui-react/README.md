@@ -35,6 +35,9 @@ Mount `ContextMenu` under the theme of its `anchor`. Pass a viewport
 `point` from the context-menu event and unmount on `onDismiss`. Omit the
 point for keyboard invocation. Choosing an action or dismissing with Escape
 returns focus to the trigger. Escape in a submenu returns to its parent item.
+Windows that still load the desktop theme CSS can set `appearance="desktop"`
+on `ContextMenu` or `AnchoredMenu`. Supply an `OverlayHost` in that window
+when a `ThemeRoot` does not already provide one.
 
 `Header` from `@deziro/ui-react/patterns` lays out a heading, an optional leading
 control, actions, and content below the top row. Supply the controls and handlers

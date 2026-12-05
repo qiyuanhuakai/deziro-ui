@@ -138,3 +138,40 @@ func TestPreviewToolbarZoomOutUsesActualSizeBeforeImageLayout(t *testing.T) {
 		t.Fatalf("below the minimum: scale = %g, fitted = %t", scale, fitted)
 	}
 }
+
+func TestViewerToolbarAcceptsIndependentActionsAndControlledZoom(t *testing.T) {
+	var zoom float32
+	ink := 60.0
+	var toggles int
+	draw := func(c *ui.Context) {
+		(Kit{}).ViewerToolbar(c, ViewerToolbarOptions{
+			Title: "Blueprint", OpacityLabel: "Ink density", Opacity: &ink,
+			Actions: []ViewerToolbarAction{
+				{Label: "Show grid", Run: func() { toggles++ }},
+				{Label: "Save drawing", Disabled: true, Run: func() { t.Error("disabled action ran") }},
+			},
+			Zoom: &ViewerMagnification{
+				Labels: ImageZoomLabels{Out: "Reduce", In: "Enlarge", Fit: "Fit drawing", FitLabel: "Fit", Actual: "Actual drawing size"},
+				Scale:  zoom, Fit: zoom == 0, Change: func(scale float32) { zoom = scale },
+			},
+		})
+	}
+	for _, width := range []float32{560, 340} {
+		viewer := ui.NewTester(draw, int(width), 130)
+		if _, ok := viewer.AccessByRole(ui.RoleToolbar, "Blueprint"); !ok {
+			t.Fatal("viewer toolbar has no accessible name")
+		}
+		if err := viewer.Click("Show grid"); err != nil {
+			t.Fatal(err)
+		}
+		if err := viewer.Click("Enlarge"); err != nil || zoom != 1.25 {
+			t.Fatalf("enlarge: scale %v, error %v", zoom, err)
+		}
+		if err := viewer.Click("Fit drawing"); err != nil || zoom != 0 {
+			t.Fatalf("fit: scale %v, error %v", zoom, err)
+		}
+	}
+	if toggles != 2 {
+		t.Fatalf("show grid ran %d times", toggles)
+	}
+}

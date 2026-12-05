@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, DialogActions, DialogView, Field } from "@deziro/ui-react/controls";
-import { FieldGroup, FilterGroup, Header, InlineConfirmation, SearchField } from "@deziro/ui-react/patterns";
+import { FieldGroup, FilterGroup, Header, InlineConfirmation, SearchField, ViewerAction, ViewerMagnification, ViewerPercentage, ViewerToolbar, type ViewerZoom } from "@deziro/ui-react/patterns";
 import { TextField } from "@deziro/ui-react/components/TextField";
 import { BackupActions, BackupDialog } from "@deziro/ui-react/components/BackupDialog";
 import ConfirmDialog from "@deziro/ui-react/components/ConfirmDialog";
@@ -118,4 +118,16 @@ function SavedFilters() {
   </section>;
 }
 
-createRoot(document.getElementById("root")!).render(<><ProjectHeader /><DocumentSearch /><ProjectEditor /><RevisionDialog /><SavedFilters /><CompatibilityDialogs /></>);
+function BlueprintViewer() {
+  const [grid, setGrid] = useState(false);
+  const [ink, setInk] = useState(60);
+  const [zoom, setZoom] = useState<ViewerZoom>("fit");
+  return <ViewerToolbar label="Blueprint" actions={<ViewerAction label="Show grid" pressed={grid}
+    onClick={() => setGrid(value => !value)}>Grid</ViewerAction>}>
+    <ViewerPercentage label="Ink density" value={ink} onChange={setInk} />
+    <ViewerMagnification label="Magnification" labels={{ decrease: "Reduce", increase: "Enlarge",
+      fit: "Fit drawing", fitValue: "Fit", actual: "Actual drawing size" }} value={zoom} fitScale={0.6} onChange={setZoom} />
+  </ViewerToolbar>;
+}
+
+createRoot(document.getElementById("root")!).render(<><ProjectHeader /><DocumentSearch /><ProjectEditor /><BlueprintViewer /><RevisionDialog /><SavedFilters /><CompatibilityDialogs /></>);

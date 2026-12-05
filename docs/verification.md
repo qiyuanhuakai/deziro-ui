@@ -343,8 +343,10 @@ React exports `Tabs`, `Disclosure` and the unstyled `DisclosureView` from
 `@deziro/ui-react/controls`. `DisclosureView` lets callers render their own
 trigger using the supplied button props, and owns the panel relationship,
 hidden state and focus restoration.
-Native exposes the corresponding methods on `controls.Kit`. The caller owns
-the selected tab ID and whether the disclosure is open. Use unique,
+Native exposes the corresponding methods on `controls.Kit` and
+`controls.DisclosureView` for a custom trigger with caller-owned state.
+The file details fixture verifies a pending toggle request, disabled state,
+panel association and focus restoration on collapse. Use unique,
 nonempty tab IDs. Arrow keys, Home and End move tab focus, and Enter or Space
 activates the focused tab. React can opt into automatic arrow activation
 and a vertical tab list. Native callbacks run on the render thread once per

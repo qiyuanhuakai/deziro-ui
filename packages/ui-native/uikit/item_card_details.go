@@ -62,6 +62,12 @@ func (k Kit) ItemCardTextDetails(c *ui.Context, options ItemCardTextDetailsOptio
 				label := text(c, options.Text, body).Wrap()
 				if options.Selectable {
 					label.Selectable()
+				} else {
+					// A click in the read-only paragraph must stay inside the
+					// details, even when the surrounding card is actionable.
+					label.Unselectable().Cursor(ui.CursorDefault).HandleInput(func(event ui.InputEvent) bool {
+						return event.Kind == ui.InputPointerDown && event.Button == 0
+					})
 				}
 			})
 		},

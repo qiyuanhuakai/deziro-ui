@@ -59,6 +59,12 @@ can set `appearance="desktop"` to use their existing select styles.
 forwards its div ref so animated lists can attach their existing motion
 adapter. Existing desktop card skins can opt in with `appearance="desktop"`.
 
+`AttachmentGallery` from the same entry takes an accessible group label and
+an array of `AttachmentTile` objects with a name and optional image source.
+Supply display-ready files and previews from your application. The gallery
+adapts to its available width and supports compact and expanded views.
+`thumbnailClassName` can select an existing thumbnail skin during migration.
+
 `Header` from `@deziro/ui-react/patterns` lays out a heading, an optional leading
 control, actions, and content below the top row. Supply the controls and handlers
 from your application. Set `rowAttributes` for host-specific data attributes on

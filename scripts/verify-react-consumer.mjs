@@ -303,6 +303,12 @@ try {
   await archiveDrawings.press("Enter");
   assert.equal(await drawings.getByRole("status", { name: "Archive state" }).textContent(), "Archived");
   const blueprintLibrary = page.getByRole("region", { name: "Blueprint library" });
+  const planFiles = blueprintLibrary.getByRole("group", { name: "Site plan files" });
+  const survey = planFiles.getByRole("img", { name: "Survey.png" });
+  await survey.waitFor();
+  await page.waitForFunction(() => document.querySelector('img[alt="Survey.png"]')?.naturalWidth === 1);
+  assert.equal(await planFiles.getByText("Site plan.pdf").isVisible(), true);
+  console.log("Verified a blueprint gallery renders caller-supplied images and filenames from the packed package");
   const chooseDrawing = blueprintLibrary.getByRole("button", { name: "Choose drawing" });
   await chooseDrawing.click();
   const query = page.getByRole("combobox", { name: "Search drawings" });

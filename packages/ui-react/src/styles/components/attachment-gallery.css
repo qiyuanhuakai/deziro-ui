@@ -1,0 +1,105 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+
+.attachment-gallery {
+  --attachment-columns: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+}
+
+.attachment-gallery[data-columns="2"] { --attachment-columns: 2; }
+.attachment-gallery[data-columns="3"] { --attachment-columns: 3; }
+.attachment-gallery[data-columns="4"] { --attachment-columns: 4; }
+
+:where(.attachment-gallery) .attachment-items,
+:where(.attachment-gallery) .attachment-overflow {
+  display: grid;
+  grid-template-columns: repeat(var(--attachment-columns), minmax(0, 1fr));
+  column-gap: 6px;
+  row-gap: 0;
+  min-width: 0;
+}
+
+:where(.attachment-gallery) .attachment-tile {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: var(--deziro-attachment-text, var(--deziro-text, currentColor));
+}
+
+:where(.attachment-gallery) .attachment-items[data-last-span="2"] > .attachment-tile:last-child { grid-column: span 2; }
+:where(.attachment-gallery) .attachment-items[data-last-span="3"] > .attachment-tile:last-child { grid-column: span 3; }
+:where(.attachment-gallery) .attachment-items[data-last-span="4"] > .attachment-tile:last-child { grid-column: span 4; }
+
+:where(.attachment-gallery) .attachment-tile figcaption,
+:where(.attachment-gallery) .attachment-name {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+:where(.attachment-gallery) .attachment-tile figcaption > span,
+:where(.attachment-gallery) .attachment-name > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.attachment-gallery svg {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  color: var(--deziro-attachment-muted, var(--deziro-muted, currentColor));
+}
+
+:where(.attachment-gallery) .attachment-media { align-items: start; }
+:where(.attachment-gallery) .attachment-media .attachment-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+:where(.attachment-gallery) .attachment-tile > :is(.image-preview, .deziro-attachment-thumbnail) {
+  box-sizing: border-box;
+}
+
+:where(.attachment-gallery) .deziro-attachment-thumbnail {
+  display: block;
+  max-width: 100%;
+  max-height: 100px;
+  object-fit: contain;
+  border: var(--deziro-attachment-border, 0);
+  border-radius: var(--deziro-attachment-radius, 4px);
+}
+
+:where(.attachment-gallery[data-compact]) .deziro-attachment-thumbnail {
+  align-self: flex-start;
+  width: auto;
+  min-width: 44px;
+  max-height: 44px;
+  background-color: rgba(0, 0, 0, .05);
+}
+
+:where(.attachment-gallery) .attachment-ellipsis {
+  color: var(--deziro-attachment-muted, var(--deziro-muted, currentColor));
+  line-height: inherit;
+}
+
+:where(.attachment-gallery) .attachment-expanded-image {
+  display: block;
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.attachment-expanded .attachment-tile figcaption,
+.attachment-expanded .attachment-name {
+  font-size: 12px;
+}

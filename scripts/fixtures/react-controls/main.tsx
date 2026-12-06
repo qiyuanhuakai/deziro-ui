@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { OverlayHost } from "@deziro/ui-react/theme";
 import { AnchoredMenu, Button, DialogActions, DialogView, Field } from "@deziro/ui-react/controls";
-import { BatchToolbar, SelectableRow, FieldGroup, FilterGroup, Header, InlineConfirmation, SearchField, ViewerAction, ViewerMagnification, ViewerPercentage, ViewerToolbar, VirtualPicker, type ViewerZoom } from "@deziro/ui-react/patterns";
+import { AttachmentGallery, BatchToolbar, SelectableRow, FieldGroup, FilterGroup, Header, InlineConfirmation, SearchField, ViewerAction, ViewerMagnification, ViewerPercentage, ViewerToolbar, VirtualPicker, type ViewerZoom } from "@deziro/ui-react/patterns";
 import { TextField } from "@deziro/ui-react/components/TextField";
 import { BackupActions, BackupDialog } from "@deziro/ui-react/components/BackupDialog";
 import ConfirmDialog from "@deziro/ui-react/components/ConfirmDialog";
@@ -166,6 +166,10 @@ function BlueprintLibrary() {
   const trigger = useRef<HTMLButtonElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   return <section aria-label="Blueprint library">
+    <AttachmentGallery label="Site plan files" attachments={[
+      { name: "Survey.png", src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aUioAAAAASUVORK5CYII=" },
+      { name: "Site plan.pdf", src: null },
+    ]} />
     <button type="button" ref={trigger} aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(value => !value)}>Choose drawing</button>
     {open && <VirtualPicker label="Search drawings" listLabel="Drawings" trigger={trigger} query={query}
       items={libraryFiles.filter(item => item.label.toLowerCase().includes(query.toLowerCase()))} selected={selected}

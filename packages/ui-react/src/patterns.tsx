@@ -33,6 +33,8 @@ export { ViewerAction, ViewerMagnification, ViewerPercentage, ViewerToolbar } fr
 export type { ViewerActionProps, ViewerMagnificationProps, ViewerPercentageProps, ViewerToolbarProps, ViewerZoom } from "./viewer-toolbar.js";
 export { BatchToolbar, SelectableRow, type BatchToolbarProps, type RowSelection, type SelectableRowProps } from "./selection.js";
 export { VirtualPicker, type VirtualPickerItem, type VirtualPickerProps } from "./virtual-picker.js";
+export { AttachmentGallery, type AttachmentGalleryProps } from "./attachment-gallery.js";
+export { attachmentKind, type AttachmentTile } from "./attachment-gallery-layout.js";
 export {
   ItemCard, ItemCardAction, ItemCardActions, ItemCardBadge, ItemCardBadges, ItemCardContent, ItemCardImage,
   ItemCardMeta, ItemCardPlaceholder, type ItemCardActionProps, type ItemCardImageProps, type ItemCardMetaProps, type ItemCardProps,

@@ -1,0 +1,19 @@
+.deziro-choice-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: .5rem;
+  min-inline-size: 0;
+}
+
+.deziro-choice-buttons > .deziro-button {
+  flex: 1 0 auto;
+}
+
+.deziro-choice-buttons[data-segmented] {
+  gap: 2px;
+}
+
+.deziro-choice-buttons[data-segmented] > .deziro-button {
+  flex: 1 1 auto;
+}

@@ -310,6 +310,12 @@ try {
   assert.equal(await planFiles.getByText("Site plan.pdf").isVisible(), true);
   console.log("Verified a blueprint gallery renders caller-supplied images and filenames from the packed package");
   const notifications = page.getByRole("region", { name: "Drawing notifications" });
+  const paper = notifications.getByRole("group", { name: "Drawing paper size" });
+  assert.equal(await paper.getByRole("button", { name: "A4" }).getAttribute("aria-pressed"), "true");
+  await paper.getByRole("button", { name: "A3" }).press("Space");
+  assert.equal(await paper.getByRole("button", { name: "A3" }).getAttribute("aria-pressed"), "true");
+  assert.equal(await paper.getByRole("button", { name: "A4" }).getAttribute("aria-pressed"), "false");
+  assert.ok(await paper.getByRole("button", { name: "Poster" }).isDisabled());
   const startExport = notifications.getByRole("button", { name: "Start drawing export" });
   const exportStatus = notifications.getByRole("status");
   assert.equal(await exportStatus.textContent(), "Ready to export drawings");

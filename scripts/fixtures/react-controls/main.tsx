@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { OverlayHost } from "@deziro/ui-react/theme";
 import { AnchoredMenu, Button, DialogActions, DialogView, Field } from "@deziro/ui-react/controls";
 import {
-  AttachmentGallery, BatchToolbar, FieldGroup, FilterGroup, Header, InlineConfirmation, ProgressToastStack,
+  AttachmentGallery, BatchToolbar, ChoiceButtons, FieldGroup, FilterGroup, Header, InlineConfirmation, ProgressToastStack,
   SearchField, SelectableRow, StatusActions, ToastStack, ViewerAction, ViewerMagnification, ViewerPercentage, ViewerToolbar,
   VirtualPicker, type ProgressToastItem, type ViewerZoom,
 } from "@deziro/ui-react/patterns";
@@ -210,7 +210,11 @@ function DocumentSettings() {
 
 function BlueprintNotifications() {
   const [progress, setProgress] = useState<ProgressToastItem[]>([]);
+  const [paper, setPaper] = useState("a4");
   return <section aria-label="Drawing notifications">
+    <ChoiceButtons label="Drawing paper size" value={paper} onChange={setPaper}
+      options={[{ value: "a4", label: "A4" }, { value: "a3", label: "A3" },
+        { value: "poster", label: "Poster", disabled: true }]} />
     <StatusActions variant="message" status={progress.length ? "Drawing export queued" : "Ready to export drawings"}
       leading={<Button onClick={() => setProgress([
       { id: "export", message: "Exporting drawings", progress: .38, status: "running" },

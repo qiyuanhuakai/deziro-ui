@@ -316,7 +316,7 @@ try {
   assert.equal(await progress.getAttribute("aria-valuenow"), "38");
   assert.equal(await notifications.locator('[aria-live="polite"]').textContent(), "Drawing export scheduled");
   assert.equal(await notifications.getByRole("alert").textContent(), "Could not publish drawing");
-  assert.equal(await focusIsOn(startExport), true);
+  assert.equal(await startExport.evaluate(element => element === document.activeElement), true);
   await notifications.getByRole("button", { name: "Dismiss drawing error" }).press("Enter");
   assert.equal(await notifications.getByRole("alert").count(), 0);
   assert.equal(await progress.count(), 1);

@@ -298,6 +298,14 @@ export async function verifyReactScopes(page, baseURL) {
   assert.equal(await fileCard.getAttribute("data-selected"), "true");
   assert.notEqual(await background(fileCard), beforeSelection);
   assert.equal(await focusIsOn(favoriteFile), true);
+  const fileShortcut = page.getByRole("region", { name: "Project shortcut" });
+  assert.equal(await background(fileShortcut.getByText("Ctrl", { exact: true })), "rgb(255, 253, 248)");
+  assert.equal(await background(fileShortcut.getByText("Alt", { exact: true })), "rgb(36, 51, 76)");
+  const removeShortcut = fileShortcut.getByRole("button", { name: "Remove folder shortcut" });
+  assert.deepEqual(await removeShortcut.evaluate(element => [element.offsetWidth, element.offsetHeight]), [24, 24]);
+  await removeShortcut.press("Enter");
+  assert.equal(await fileShortcut.getByText("Unassigned").isVisible(), true);
+  assert.equal(await removeShortcut.isDisabled(), true);
   await verifyVirtualLists(page, button);
   await verifyReflow(page);
   console.log("Verified packed scoped themes, modal overlays, focus restoration, clipping, scrolling and teardown");

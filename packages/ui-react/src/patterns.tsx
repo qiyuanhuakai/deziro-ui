@@ -29,6 +29,7 @@ export { RadialMenu, type RadialBand, type RadialDock, type RadialItem, type Rad
 
 export { SearchablePicker, type PickerItem, type SearchablePickerProps } from "./searchable-picker.js";
 export { StatusActions, type StatusActionsProps } from "./status-actions.js";
+export { ShortcutKeys, ShortcutRemove, type ShortcutKeysProps } from "./shortcut-keys.js";
 export {
   ToastStack, ProgressToastStack, type ToastStackProps, type ToastItem,
   type ProgressToastStackProps, type ProgressToastItem,

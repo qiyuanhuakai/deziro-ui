@@ -1,0 +1,105 @@
+.deziro-shortcut-keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: var(--deziro-shortcut-alignment, stretch);
+  gap: var(--deziro-shortcut-gap, 6px);
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--deziro-shortcut-padding, 4px);
+  margin-top: var(--deziro-shortcut-margin, 4px);
+  border-radius: var(--deziro-shortcut-radius, 4px);
+  font-family: var(--deziro-shortcut-font, inherit);
+  transition: background .2s;
+}
+
+.deziro-shortcut-keys[role="button"] {
+  justify-content: center;
+  cursor: pointer;
+}
+
+.deziro-shortcut-keys[role="button"][aria-disabled="true"] {
+  opacity: .55;
+  cursor: default;
+}
+
+.deziro-shortcut-keys[data-recording] {
+  opacity: .8;
+  background: var(--deziro-shortcut-recording-fill, transparent);
+  box-shadow: var(--deziro-shortcut-recording-shadow, none);
+}
+
+.deziro-shortcut-keys[role="button"]:focus-visible,
+.deziro-shortcut-remove:focus-visible {
+  outline: 2px solid var(--deziro-shortcut-focus, var(--deziro-focus, #1757c2));
+  outline-offset: var(--deziro-shortcut-focus-offset, 4px);
+}
+
+.deziro-keycap {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--deziro-keycap-min-width, 2.2em);
+  min-height: var(--deziro-keycap-height, 2.2em);
+  padding: var(--deziro-keycap-padding, 0 .5em);
+  margin: var(--deziro-keycap-margin, 0 3px);
+  background: var(--deziro-keycap-fill, var(--deziro-surface, #fff));
+  color: var(--deziro-keycap-ink, var(--deziro-text, #191b20));
+  border: var(--deziro-keycap-edge, 1px) solid var(--deziro-keycap-border, var(--deziro-border, #85868a));
+  border-bottom-width: var(--deziro-keycap-bottom, var(--deziro-keycap-edge, 1px));
+  border-radius: var(--deziro-keycap-radius, 4px);
+  box-shadow: var(--deziro-keycap-shadow, none);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: var(--deziro-keycap-weight, 700);
+  letter-spacing: var(--deziro-keycap-tracking, normal);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  transition: all .1s;
+}
+
+.deziro-keycap--placeholder { min-width: var(--deziro-keycap-placeholder-width, 8em); }
+.deziro-keycap--unset { opacity: .5; }
+
+.deziro-shortcut-keys:is([role="button"]:active, [data-recording]):not([aria-disabled="true"]) .deziro-keycap {
+  background: var(--deziro-keycap-pressed-fill, var(--deziro-keycap-fill, var(--deziro-surface, #fff)));
+  border-color: var(--deziro-keycap-pressed-border, var(--deziro-keycap-border, var(--deziro-border, #85868a)));
+  border-bottom-width: var(--deziro-keycap-pressed-bottom, var(--deziro-keycap-bottom, var(--deziro-keycap-edge, 1px)));
+  box-shadow: var(--deziro-keycap-pressed-shadow, var(--deziro-keycap-shadow, none));
+  transform: var(--deziro-keycap-pressed-transform, none);
+}
+
+.deziro-shortcut-remove {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: var(--deziro-shortcut-remove-fill, var(--deziro-surface, #fff));
+  color: var(--deziro-shortcut-remove-ink, var(--deziro-text, #191b20));
+  border: var(--deziro-shortcut-remove-edge, 1px) solid var(--deziro-shortcut-remove-border, var(--deziro-border, #85868a));
+  border-radius: var(--deziro-shortcut-remove-radius, 6px);
+  box-shadow: var(--deziro-shortcut-remove-shadow, none);
+  cursor: pointer;
+  transition: var(--deziro-shortcut-remove-transition, background-color .15s, border-color .15s, box-shadow .15s);
+}
+
+.deziro-shortcut-remove:enabled:hover {
+  background: var(--deziro-shortcut-remove-hover-fill, var(--deziro-selected, #edf2fa));
+  border-color: var(--deziro-shortcut-remove-hover-border, var(--deziro-shortcut-remove-border, var(--deziro-border, #85868a)));
+  box-shadow: var(--deziro-shortcut-remove-hover-shadow, var(--deziro-shortcut-remove-shadow, none));
+  transform: var(--deziro-shortcut-remove-hover-transform, none);
+}
+
+.deziro-shortcut-remove:enabled:active {
+  box-shadow: var(--deziro-shortcut-remove-pressed-shadow, none);
+  transform: var(--deziro-shortcut-remove-pressed-transform, none);
+}
+
+.deziro-shortcut-remove:disabled {
+  opacity: .55;
+  cursor: default;
+}

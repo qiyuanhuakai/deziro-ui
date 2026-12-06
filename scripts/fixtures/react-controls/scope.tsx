@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, ComboBox, ContextMenu, Dialog, Disclosure, DisclosureView, Field, Menu, Select, Slider, Tabs, type ContextMenuProps } from "@deziro/ui-react/controls";
-import { Card, ItemCard, ItemCardAction, ItemCardBadge, ItemCardBadges, ItemCardContent, ItemCardMeta, RadialMenu, SearchablePicker, SearchField, StatusActions, VirtualList, type RadialDock, type VirtualListHandle, type VirtualListPage } from "@deziro/ui-react/patterns";
+import { Card, ItemCard, ItemCardAction, ItemCardBadge, ItemCardBadges, ItemCardContent, ItemCardMeta, RadialMenu, SearchablePicker, SearchField, ShortcutKeys, ShortcutRemove, StatusActions, VirtualList, type RadialDock, type VirtualListHandle, type VirtualListPage } from "@deziro/ui-react/patterns";
 import { ThemeRoot, type ResolvedTheme } from "@deziro/ui-react/theme";
 import ThemedSelect from "@deziro/ui-react/components/ThemedSelect";
 import switchyard from "./switchyard.json";
@@ -15,6 +15,7 @@ import mica from "@deziro/ui-react/recipes/mica.json";
 import acrylic from "@deziro/ui-react/recipes/acrylic.json";
 import "@deziro/ui-react/styles/core.css";
 import "@deziro/ui-react/styles/desktop-shell.css";
+import "@deziro/ui-react/styles/components/shortcut-keys.css";
 
 const paper: ResolvedTheme = { id: "paper", mode: "light", tokens: {
   background: "#f2f0e9", surface: "#fffdf8", popup: "#fffdf8", text: "#242422",
@@ -387,8 +388,19 @@ function ProjectFileCard() {
 }
 
 createRoot(document.getElementById("list-root")!).render(
-  <ThemeRoot theme={paper}><FileShelf /><FilePages /><FileActions /><FilePicker /><FileIndexStatus /><ProjectExport /><ProjectFileCard /></ThemeRoot>,
+  <ThemeRoot theme={paper}><FileShelf /><FilePages /><FileActions /><FilePicker /><FileIndexStatus /><ProjectExport /><ProjectFileCard /><FileShortcut /></ThemeRoot>,
 );
+
+function FileShortcut() {
+  const [removed, setRemoved] = useState(false);
+  return <section aria-label="Project shortcut">
+    <ShortcutKeys keys={removed ? [] : ["Ctrl", "F"]} placeholder="Unassigned" unset={removed} />
+    <ShortcutRemove label="Remove folder shortcut" disabled={removed} onClick={() => setRemoved(true)} />
+    <ThemeRoot theme={dusk}>
+      <ShortcutKeys keys={["Alt", "F"]} />
+    </ThemeRoot>
+  </section>;
+}
 
 function FileIndexStatus() {
   const [ready, setReady] = useState(false);

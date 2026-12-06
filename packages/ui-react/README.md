@@ -73,6 +73,12 @@ and positions each stack. Existing desktop themes can use
 `appearance="desktop"` with the `toast.css` and `progress-toast.css` files
 from the package's component styles.
 
+`ShortcutKeys` and `ShortcutRemove` from `patterns` use
+`@deziro/ui-react/styles/components/shortcut-keys.css`. Supply display-ready
+key names and a localized remove label. The application handles recording,
+validation and persistence. Existing `HotkeyBinding` and `HotkeyList`
+consumers can opt into these styles with `appearance="scoped"`.
+
 `StatusActions` renders a status badge by default. Use `variant="message"`
 for plain text, `leading` for controls before the status, and children
 for controls after it. Keep the status mounted with an empty string when

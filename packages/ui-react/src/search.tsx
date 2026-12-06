@@ -45,6 +45,7 @@ export function SearchField({ label, placeholder = label, query, onQueryChange, 
   const field = useRef<HTMLDivElement>(null);
   const input = inputRef ?? localInput;
   const popup = useRef<SearchSuggestionHandle>(null);
+  const composing = useRef(false);
   const id = useId();
   const blur = useRef<ReturnType<typeof setTimeout> | null>(null);
   const hasPopup = Boolean(suggestions?.render);
@@ -62,15 +63,20 @@ export function SearchField({ label, placeholder = label, query, onQueryChange, 
       role={hasPopup ? "combobox" : inputRole} aria-autocomplete={hasPopup ? "list" : undefined}
       aria-expanded={hasPopup ? open : undefined} aria-controls={open ? id : undefined}
       onKeyDown={event => {
+        if (composing.current || event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
         if (popup.current) popup.current.handleInputKeyDown(event);
-        else if (!event.nativeEvent.isComposing && open && ["ArrowDown", "ArrowUp", "Enter", "Escape"].includes(event.key)) {
+        else if (open && ["ArrowDown", "ArrowUp", "Enter", "Escape"].includes(event.key)) {
           event.preventDefault();
           event.stopPropagation();
           if (event.key === "Escape") suggestions?.onOpenChange(false);
         }
       }}
-      onCompositionStart={() => onCompositionChange?.(true)}
+      onCompositionStart={() => {
+        composing.current = true;
+        onCompositionChange?.(true);
+      }}
       onCompositionEnd={event => {
+        composing.current = false;
         onCompositionChange?.(false);
         onQueryChange(event.currentTarget.value);
       }}
@@ -85,6 +91,7 @@ export function SearchField({ label, placeholder = label, query, onQueryChange, 
         onInteract?.();
       }}
       onBlur={() => {
+        composing.current = false;
         onCompositionChange?.(false);
         if (!suggestions) return;
         blur.current = setTimeout(() => {

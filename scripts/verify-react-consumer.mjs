@@ -366,6 +366,16 @@ try {
   const options = documents.getByRole("listbox", { name: "Matching documents" });
   await options.waitFor();
   assert.equal(await search.getAttribute("aria-controls"), await options.getAttribute("id"));
+  await search.dispatchEvent("compositionstart");
+  assert.equal(await search.evaluate(input => input.dispatchEvent(new KeyboardEvent("keydown", {
+    key: "Escape", bubbles: true, cancelable: true,
+  }))), true);
+  assert.equal(await search.getAttribute("aria-expanded"), "true");
+  await search.dispatchEvent("compositionend");
+  assert.equal(await search.evaluate(input => input.dispatchEvent(new KeyboardEvent("keydown", {
+    key: "Escape", keyCode: 229, bubbles: true, cancelable: true,
+  }))), true);
+  assert.equal(await search.getAttribute("aria-expanded"), "true");
   await search.press("Escape");
   await options.waitFor({ state: "hidden" });
   assert.equal(await search.getAttribute("aria-expanded"), "false");

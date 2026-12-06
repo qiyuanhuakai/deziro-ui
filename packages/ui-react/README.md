@@ -73,6 +73,12 @@ and positions each stack. Existing desktop themes can use
 `appearance="desktop"` with the `toast.css` and `progress-toast.css` files
 from the package's component styles.
 
+`StatusActions` renders a status badge by default. Use `variant="message"`
+for plain text, `leading` for controls before the status, and children
+for controls after it. Keep the status mounted with an empty string when
+an action will supply its message later. Your application supplies the
+copy and operation state.
+
 `Header` from `@deziro/ui-react/patterns` lays out a heading, an optional leading
 control, actions, and content below the top row. Supply the controls and handlers
 from your application. Set `rowAttributes` for host-specific data attributes on

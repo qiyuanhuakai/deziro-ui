@@ -269,6 +269,16 @@ still point at v0.4.1. [Scoped PR](https://github.com/qiyuanhuakai/deziro-ui/pul
 
 ## Status actions
 
+The packed blueprint application moves from an idle message to a queued
+message using the keyboard action in the leading slot. DezirClip uses
+the same message layout for privacy status and foreground clipboard import.
+Its main window and Quick Paste privacy actions update a real Host on
+Windows WebView2 and X11 WebKitGTK. A private Weston session also saved
+synthetic clipboard text through the foreground import button and confirmed
+the stored row.
+[Packed consumer Verify](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47661311685)
+· [Product status and import verification](https://github.com/qiyuanhuakai/dezirclip/blob/301da833be9e3668efad967484795c90d2a94199/docs/architecture-remaining-work.md#g5-隐私状态与剪贴板导入)
+
 The packed blueprint application exercises `ToastStack` and
 `ProgressToastStack` with a live update, named progress value and keyboard
 dismissal without moving focus when notices appear. The DezirClip main

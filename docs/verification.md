@@ -267,6 +267,18 @@ still point at v0.4.1. [Scoped PR](https://github.com/qiyuanhuakai/deziro-ui/pul
 | G6 | Both OS jobs verify and retain package consumers. The release workflow uses the selected default-branch Verify attempt, validates the three tags and rechecks the public package. A new public release is still pending. |
 | G7 | Compatibility retirement, verification across the supported live platforms and release acceptance remain open. |
 
+## Appearance choices
+
+The packed blueprint application changes its paper size with the keyboard,
+updates the pressed state, and keeps the unavailable size disabled.
+DezirClip uses the same entry for built-in themes, imported themes,
+color mode and language. The product checks include a real X11 theme
+import with a native file dialog and a private Windows Service test.
+Both retained platform archives contain the same files. The Linux archive
+also passed a fresh install and browser run in the independent app.
+[Packed consumer Verify](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47663712722)
+· [Product appearance verification](https://github.com/qiyuanhuakai/dezirclip/blob/26ad8100617951bed1eda1228b0e4e6ce06ccac6/docs/architecture-remaining-work.md#g5-tauri-主题管理与背景选择)
+
 ## Status actions
 
 The packed blueprint application moves from an idle message to a queued

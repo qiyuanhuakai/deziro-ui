@@ -91,4 +91,10 @@ and forward its keyboard handler through the slot ref. The caller owns matching
 and what selecting a result does. `FilterGroup` accepts labeled options and emits
 the active option ID or `null` when that option is toggled off.
 
+`ChoiceButtons` displays a controlled option group with a pressed state
+on the current value. It accepts disabled options and a group label.
+Choosing the current value leaves the selection alone. Use a `null`
+value when the group has no current choice. Desktop callers that load
+the older settings stylesheet can use `appearance="desktop"`.
+
 The gallery under showcase uses synthetic data. Run the development server and open the gallery path with theme, mode, fixture and state query parameters to see one component state.

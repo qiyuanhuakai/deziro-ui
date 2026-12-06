@@ -21,6 +21,7 @@ export interface ComboBoxProps {
   width?: string;
   placeholder?: string;
   disabled?: boolean;
+  busy?: boolean;
   id?: string;
   onActivate?: () => void;
   appearance?: "default" | "desktop";
@@ -46,6 +47,7 @@ export function SelectInput({
   searchable,
   emptyMessage,
   disabled = false,
+  busy = false,
   id,
   onActivate,
   appearance,
@@ -53,12 +55,17 @@ export function SelectInput({
 }: SelectInputProps) {
   const selected = options.find((option) => option.value === value) ?? null;
   const control = useRef<SelectInstance<ComboBoxOption, false>>(null);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const menuOpen = open && !busy;
   const [anchor, setAnchor] = useState<HTMLDivElement | null>(null);
   const [portalLayer, setPortalLayer] = useState<HTMLDivElement | null>(null);
   const overlayHost = useOverlayHost();
   const dialog = anchor?.closest("dialog");
   const boundary = overlayHost && (!dialog || dialog.contains(overlayHost)) ? overlayHost : dialog;
+
+  useLayoutEffect(() => {
+    if (busy) setOpen(false);
+  }, [busy]);
 
   useLayoutEffect(() => {
     if (!portalLayer || !menuOpen) return;
@@ -108,6 +115,7 @@ export function SelectInput({
     <div
       ref={setAnchor}
       className={appearance === "desktop" ? "settings-themed-select" : "deziro-combo-box"}
+      aria-busy={busy || undefined}
       style={{ width, maxWidth: "100%", flex: "none" }}
       onMouseDown={onActivate}
       onFocus={onActivate}
@@ -123,21 +131,23 @@ export function SelectInput({
         isSearchable={searchable}
         isClearable={false}
         isDisabled={disabled}
+        isLoading={busy}
         isOptionDisabled={(option) => !!option.disabled}
         noOptionsMessage={() => emptyMessage}
         menuPortalTarget={boundary ? portalLayer : documentPortal ? anchor?.ownerDocument.body : undefined}
         menuPosition="fixed"
         filterOption={filterOption}
-        onMenuOpen={() => setMenuOpen(true)}
-        onMenuClose={() => setMenuOpen(false)}
+        menuIsOpen={menuOpen}
+        onMenuOpen={() => { if (!busy) setOpen(true); }}
+        onMenuClose={() => setOpen(false)}
         onKeyDown={(event) => {
-          if (event.key === "Enter" && !event.nativeEvent.isComposing && !disabled && !menuOpen) {
+          if (event.key === "Enter" && !event.nativeEvent.isComposing && !disabled && !busy && !menuOpen) {
             event.preventDefault();
             control.current?.openMenu("first");
           }
         }}
         onChange={(option: SingleValue<ComboBoxOption>) => {
-          if (!option) return;
+          if (!option || busy) return;
           void onChange(option.value);
         }}
         styles={{

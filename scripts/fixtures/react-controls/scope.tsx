@@ -48,6 +48,7 @@ function Editor() {
   const [accent, setAccent] = useState("#ac2142");
   const [state, setState] = useState("todo");
   const [queue, setQueue] = useState("todo");
+  const [queueBusy, setQueueBusy] = useState(false);
   const [note, setNote] = useState("Draft title");
   const [picked, setPicked] = useState("");
   const [context, setContext] = useState<Pick<ContextMenuProps, "anchor" | "point"> | null>(null);
@@ -56,6 +57,11 @@ function Editor() {
   const [gain, setGain] = useState(0);
 
   return <div onKeyDown={event => {
+    if (event.key === "F3") {
+      event.preventDefault();
+      setQueueBusy(value => !value);
+      return;
+    }
     if (event.key !== "F2") return;
     event.preventDefault();
     setAccent(value => value === "#ac2142" ? "#077448" : "#ac2142");
@@ -85,7 +91,8 @@ function Editor() {
             <Button onClick={() => setOpen(true)}>Edit project</Button>
             <Dialog open={open} title="Edit project status" onDismiss={() => setOpen(false)}>
               <Select label="Status" options={states} value={state} onChange={setState} />
-              <ComboBox label="Project queue" emptyMessage="No matching stages" options={queueOptions} value={queue} onChange={setQueue} />
+              <ComboBox label="Project queue" emptyMessage="No matching stages" options={queueOptions}
+                value={queue} onChange={setQueue} busy={queueBusy} />
               <output aria-label="Selected queue">{queue}</output>
               <Menu label="Project actions" options={projectActions} onPick={setPicked} />
               <output aria-label="Chosen action">{picked}</output>

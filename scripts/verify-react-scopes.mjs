@@ -145,6 +145,22 @@ export async function verifyReactScopes(page, baseURL) {
   assert.equal(await dialog.getByRole("status", { name: "Selected queue" }).textContent(), "doing");
   await queue.press("ArrowDown");
   await queueList.waitFor();
+  await page.keyboard.press("F3");
+  await queueList.waitFor({ state: "hidden" });
+  assert.deepEqual(await queue.evaluate(input => [
+    input === input.ownerDocument.activeElement,
+    input.closest("[aria-busy]")?.getAttribute("aria-busy"),
+  ]), [true, "true"]);
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Enter");
+  assert.equal(await queue.getAttribute("aria-expanded"), "false");
+  assert.equal(await queueStatus.textContent(), "doing");
+  await page.keyboard.press("Tab");
+  assert.ok(await button("Project actions").evaluate(element => element === element.ownerDocument.activeElement));
+  await page.keyboard.press("F3");
+  assert.equal(await queue.getAttribute("aria-expanded"), "false");
+  await queue.press("ArrowDown");
+  await queueList.waitFor();
   await queue.press("Escape");
   assert.equal(await queueList.count(), 0);
   assert.ok(await dialog.isVisible());

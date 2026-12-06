@@ -4,7 +4,7 @@ import { OverlayHost } from "@deziro/ui-react/theme";
 import { AnchoredMenu, Button, DialogActions, DialogView, Field } from "@deziro/ui-react/controls";
 import {
   AttachmentGallery, BatchToolbar, FieldGroup, FilterGroup, Header, InlineConfirmation, ProgressToastStack,
-  SearchField, SelectableRow, ToastStack, ViewerAction, ViewerMagnification, ViewerPercentage, ViewerToolbar,
+  SearchField, SelectableRow, StatusActions, ToastStack, ViewerAction, ViewerMagnification, ViewerPercentage, ViewerToolbar,
   VirtualPicker, type ProgressToastItem, type ViewerZoom,
 } from "@deziro/ui-react/patterns";
 import { TextField } from "@deziro/ui-react/components/TextField";
@@ -211,10 +211,11 @@ function DocumentSettings() {
 function BlueprintNotifications() {
   const [progress, setProgress] = useState<ProgressToastItem[]>([]);
   return <section aria-label="Drawing notifications">
-    <Button onClick={() => setProgress([
+    <StatusActions variant="message" status={progress.length ? "Drawing export queued" : "Ready to export drawings"}
+      leading={<Button onClick={() => setProgress([
       { id: "export", message: "Exporting drawings", progress: .38, status: "running" },
       { id: "publish", message: "Could not publish drawing", progress: 0, status: "error" },
-    ])}>Start drawing export</Button>
+    ])}>Start drawing export</Button>} />
     <ToastStack toasts={progress.length ? [{ id: 1, msg: "Drawing export scheduled" }] : []} />
     <ProgressToastStack toasts={progress} dismissLabel="Dismiss drawing error"
       onDismiss={id => setProgress(items => items.filter(item => item.id !== id))} />

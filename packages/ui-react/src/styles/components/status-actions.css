@@ -12,6 +12,10 @@
   min-inline-size: 0;
 }
 
+.deziro-status-actions[data-variant="message"] > [role="status"] {
+  overflow-wrap: anywhere;
+}
+
 .deziro-status-badge {
   --deziro-status-color: var(--deziro-muted, var(--dc-text-secondary, #525661));
   display: inline-flex;

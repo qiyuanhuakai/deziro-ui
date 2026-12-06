@@ -311,7 +311,10 @@ try {
   console.log("Verified a blueprint gallery renders caller-supplied images and filenames from the packed package");
   const notifications = page.getByRole("region", { name: "Drawing notifications" });
   const startExport = notifications.getByRole("button", { name: "Start drawing export" });
+  const exportStatus = notifications.getByRole("status");
+  assert.equal(await exportStatus.textContent(), "Ready to export drawings");
   await startExport.press("Enter");
+  assert.equal(await exportStatus.textContent(), "Drawing export queued");
   const progress = notifications.getByRole("progressbar", { name: "Exporting drawings" });
   assert.equal(await progress.getAttribute("aria-valuenow"), "38");
   assert.equal(await notifications.locator('[aria-live="polite"]').textContent(), "Drawing export scheduled");

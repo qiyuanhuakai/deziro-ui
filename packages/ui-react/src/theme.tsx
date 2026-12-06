@@ -42,6 +42,10 @@ const OverlayContext = createContext<HTMLElement | null>(null);
 const MotionContext = createContext<"system" | "reduce">("system");
 const ThemeLayoutContext = createContext("");
 
+export function useThemeMotion() {
+  return useContext(MotionContext);
+}
+
 export function useThemeLayout() {
   return useContext(ThemeLayoutContext);
 }

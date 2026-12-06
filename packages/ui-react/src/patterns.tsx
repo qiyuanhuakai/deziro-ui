@@ -28,6 +28,10 @@ export { RadialMenu, type RadialBand, type RadialDock, type RadialItem, type Rad
 
 export { SearchablePicker, type PickerItem, type SearchablePickerProps } from "./searchable-picker.js";
 export { StatusActions, type StatusActionsProps } from "./status-actions.js";
+export {
+  ToastStack, ProgressToastStack, type ToastStackProps, type ToastItem,
+  type ProgressToastStackProps, type ProgressToastItem,
+} from "./notifications.js";
 export { InlineConfirmation, type InlineConfirmationProps } from "./inline-confirmation.js";
 export { ViewerAction, ViewerMagnification, ViewerPercentage, ViewerToolbar } from "./viewer-toolbar.js";
 export type { ViewerActionProps, ViewerMagnificationProps, ViewerPercentageProps, ViewerToolbarProps, ViewerZoom } from "./viewer-toolbar.js";

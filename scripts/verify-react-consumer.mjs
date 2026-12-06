@@ -309,6 +309,17 @@ try {
   await page.waitForFunction(() => document.querySelector('img[alt="Survey.png"]')?.naturalWidth === 1);
   assert.equal(await planFiles.getByText("Site plan.pdf").isVisible(), true);
   console.log("Verified a blueprint gallery renders caller-supplied images and filenames from the packed package");
+  const notifications = page.getByRole("region", { name: "Drawing notifications" });
+  const startExport = notifications.getByRole("button", { name: "Start drawing export" });
+  await startExport.press("Enter");
+  const progress = notifications.getByRole("progressbar", { name: "Exporting drawings" });
+  assert.equal(await progress.getAttribute("aria-valuenow"), "38");
+  assert.equal(await notifications.locator('[aria-live="polite"]').textContent(), "Drawing export scheduled");
+  assert.equal(await notifications.getByRole("alert").textContent(), "Could not publish drawing");
+  assert.equal(await focusIsOn(startExport), true);
+  await notifications.getByRole("button", { name: "Dismiss drawing error" }).press("Enter");
+  assert.equal(await notifications.getByRole("alert").count(), 0);
+  assert.equal(await progress.count(), 1);
   const chooseDrawing = blueprintLibrary.getByRole("button", { name: "Choose drawing" });
   await chooseDrawing.click();
   const query = page.getByRole("combobox", { name: "Search drawings" });

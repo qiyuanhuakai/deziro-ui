@@ -2,7 +2,11 @@ import { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { OverlayHost } from "@deziro/ui-react/theme";
 import { AnchoredMenu, Button, DialogActions, DialogView, Field } from "@deziro/ui-react/controls";
-import { AttachmentGallery, BatchToolbar, SelectableRow, FieldGroup, FilterGroup, Header, InlineConfirmation, SearchField, ViewerAction, ViewerMagnification, ViewerPercentage, ViewerToolbar, VirtualPicker, type ViewerZoom } from "@deziro/ui-react/patterns";
+import {
+  AttachmentGallery, BatchToolbar, FieldGroup, FilterGroup, Header, InlineConfirmation, ProgressToastStack,
+  SearchField, SelectableRow, ToastStack, ViewerAction, ViewerMagnification, ViewerPercentage, ViewerToolbar,
+  VirtualPicker, type ProgressToastItem, type ViewerZoom,
+} from "@deziro/ui-react/patterns";
 import { TextField } from "@deziro/ui-react/components/TextField";
 import { BackupActions, BackupDialog } from "@deziro/ui-react/components/BackupDialog";
 import ConfirmDialog from "@deziro/ui-react/components/ConfirmDialog";
@@ -204,4 +208,17 @@ function DocumentSettings() {
   </section>;
 }
 
-createRoot(document.getElementById("root")!).render(<OverlayHost><ProjectHeader /><DocumentSearch /><ProjectEditor /><BlueprintViewer /><BlueprintSelection /><BlueprintLibrary /><RevisionDialog /><SavedFilters /><CompatibilityDialogs /><DocumentSettings /></OverlayHost>);
+function BlueprintNotifications() {
+  const [progress, setProgress] = useState<ProgressToastItem[]>([]);
+  return <section aria-label="Drawing notifications">
+    <Button onClick={() => setProgress([
+      { id: "export", message: "Exporting drawings", progress: .38, status: "running" },
+      { id: "publish", message: "Could not publish drawing", progress: 0, status: "error" },
+    ])}>Start drawing export</Button>
+    <ToastStack toasts={progress.length ? [{ id: 1, msg: "Drawing export scheduled" }] : []} />
+    <ProgressToastStack toasts={progress} dismissLabel="Dismiss drawing error"
+      onDismiss={id => setProgress(items => items.filter(item => item.id !== id))} />
+  </section>;
+}
+
+createRoot(document.getElementById("root")!).render(<OverlayHost><ProjectHeader /><DocumentSearch /><ProjectEditor /><BlueprintViewer /><BlueprintSelection /><BlueprintLibrary /><RevisionDialog /><SavedFilters /><CompatibilityDialogs /><DocumentSettings /><BlueprintNotifications /></OverlayHost>);

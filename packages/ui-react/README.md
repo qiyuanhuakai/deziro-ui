@@ -65,6 +65,14 @@ Supply display-ready files and previews from your application. The gallery
 adapts to its available width and supports compact and expanded views.
 `thumbnailClassName` can select an existing thumbnail skin during migration.
 
+`ToastStack` and `ProgressToastStack` from `patterns` render controlled
+notifications in the current theme. Give each notification a stable ID.
+Progress values range from zero to one. Supply a localized `dismissLabel`
+and an `onDismiss` callback for errors. Your application schedules expiry
+and positions each stack. Existing desktop themes can use
+`appearance="desktop"` with the `toast.css` and `progress-toast.css` files
+from the package's component styles.
+
 `Header` from `@deziro/ui-react/patterns` lays out a heading, an optional leading
 control, actions, and content below the top row. Supply the controls and handlers
 from your application. Set `rowAttributes` for host-specific data attributes on

@@ -269,6 +269,15 @@ still point at v0.4.1. [Scoped PR](https://github.com/qiyuanhuakai/deziro-ui/pul
 
 ## Status actions
 
+The packed blueprint application exercises `ToastStack` and
+`ProgressToastStack` with a live update, named progress value and keyboard
+dismissal without moving focus when notices appear. The DezirClip main
+window uses these entries across the six built-in light and dark themes.
+Its event bridge was exercised in Windows WebView2, X11 WebKitGTK and
+private Sway. The custom CSS route was checked in WebView2.
+[Packed consumer Verify](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47659357184)
+· [Product notification verification](https://github.com/qiyuanhuakai/dezirclip/blob/d61dae5b63e2762f2eb18ba35cecd00a30bb76b2/docs/architecture-remaining-work.md#g5-tauri-主窗口通知的局部主题)
+
 React and Native expose `StatusActions` in their public patterns. The caller
 supplies the status text, its positive state and any actions. The independent
 file-index fixtures verify that the action updates the status and becomes

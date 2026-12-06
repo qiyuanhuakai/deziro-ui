@@ -92,7 +92,7 @@ function Editor() {
             <Dialog open={open} title="Edit project status" onDismiss={() => setOpen(false)}>
               <Select label="Status" options={states} value={state} onChange={setState} />
               <ComboBox label="Project queue" emptyMessage="No matching stages" options={queueOptions}
-                value={queue} onChange={setQueue} busy={queueBusy} />
+                value={queue} onChange={setQueue} busy={queueBusy} keepFocusOnSelect />
               <output aria-label="Selected queue">{queue}</output>
               <Menu label="Project actions" options={projectActions} onPick={setPicked} />
               <output aria-label="Chosen action">{picked}</output>

@@ -22,6 +22,7 @@ export interface ComboBoxProps {
   placeholder?: string;
   disabled?: boolean;
   busy?: boolean;
+  keepFocusOnSelect?: boolean;
   id?: string;
   onActivate?: () => void;
   appearance?: "default" | "desktop";
@@ -48,6 +49,7 @@ export function SelectInput({
   emptyMessage,
   disabled = false,
   busy = false,
+  keepFocusOnSelect = false,
   id,
   onActivate,
   appearance,
@@ -132,6 +134,7 @@ export function SelectInput({
         isClearable={false}
         isDisabled={disabled}
         isLoading={busy}
+        blurInputOnSelect={keepFocusOnSelect ? false : undefined}
         isOptionDisabled={(option) => !!option.disabled}
         noOptionsMessage={() => emptyMessage}
         menuPortalTarget={boundary ? portalLayer : documentPortal ? anchor?.ownerDocument.body : undefined}

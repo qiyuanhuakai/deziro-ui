@@ -33,7 +33,8 @@
         "dialog": { "$ref": "#/definitions/surface" },
         "menu": { "$ref": "#/definitions/surface" },
         "menuItem": { "$ref": "#/definitions/states" },
-        "card": { "$ref": "#/definitions/surface" }
+        "card": { "$ref": "#/definitions/surface" },
+        "window": { "$ref": "#/definitions/surface" }
       }
     }
   },
@@ -80,6 +81,7 @@
         "blurStrength": { "type": "number", "minimum": 0, "maximum": 1 },
         "backdropSaturation": { "type": "number", "minimum": 0, "maximum": 3 },
         "tabSurfaceOpacityReference": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "letterSpacing": { "type": "number", "minimum": 0, "maximum": 4 },
         "fontFamilies": { "$ref": "#/definitions/fontStack" },
         "monospaceFontFamilies": { "$ref": "#/definitions/fontStack" },
         "colors": {
@@ -136,7 +138,9 @@
         "text": { "$ref": "#/definitions/tokenName" },
         "border": { "$ref": "#/definitions/tokenName" },
         "radius": { "$ref": "#/definitions/tokenName" },
-        "backdropBlur": { "$ref": "#/definitions/tokenName" }
+        "backdropBlur": { "$ref": "#/definitions/tokenName" },
+        "backdropSaturation": { "type": "number", "minimum": 0, "maximum": 3 },
+        "opaqueFill": { "$ref": "#/definitions/tokenName" }
       }
     },
     "states": {

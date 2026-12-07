@@ -64,10 +64,12 @@ component. The shared radius supplies the remaining defaults.
 The [Liquid Glass author descriptor](../design/theme-recipes/liquid-glass.json)
 uses the existing light and dark settings, backup and tag-menu colors for the
 same scoped controls. Its overlay samples the backdrop with a 0.8-DIP blur
-and a strength of 0.14. The host can choose an opaque fallback. Themes that
+and a strength of 0.14. The dialog uses a translucent tint at roughly 65%
+opacity so the title remains readable over both dark and light backdrops.
+The host can choose an opaque fallback. Themes that
 omit the optional `blurStrength` use full-strength blur. The derived descriptor
-retains GPL-3.0-or-later. Legacy gradient, shadow and window layout rules
-remain part of the existing CSS while their scoped equivalents are developed.
+retains GPL-3.0-or-later. The legacy multilayer edges and host-specific
+window layout remain part of the compatibility CSS.
 
 The [Sci-Fi author descriptor](../design/theme-recipes/scifi.json) uses
 the existing mint and cyan modes, rounded console surfaces, and diagonal
@@ -75,8 +77,10 @@ control gradients. Buttons, menu items and cards can declare a two-stop
 `gradient` with named `from` and `to` colors and an `angle` in degrees
 clockwise from up. A state can supply either a gradient or a solid fill.
 States that only change text or border keep the preceding fill. The scoped
-recipe uses a higher-contrast focus color in light mode. Window-level
-lighting, shadows and typography still use the legacy styles.
+recipe uses a higher-contrast focus color in light mode. The scoped window
+uses the diagonal base gradient and tinted shadow. Its interface uses
+0.26 DIP of letter spacing. The legacy radial lighting and grid textures
+remain available through the compatibility CSS.
 
 The [Retro descriptor](../design/theme-recipes/retro.json) carries the square
 button outline, thick border, and hard shadow that changes between rest,
@@ -129,7 +133,28 @@ Native fields opt in with `FieldOptions.Monospace`, and other controls can read
 `Kit.WithMonospaceFont` independently. Themes without this role use the
 renderer’s generic monospace family.
 
-Full theme migration still includes weights, line height,
-detailed layout, window materials and additional controls. See the
+The scoped `window` recipe describes the local surface. Use the React
+`WindowSurface` inside `ThemeRoot`, or `kit.WindowSurface(c).Children(...)`
+in Native. The host supplies the width, layout, background content and OS
+window appearance. All six authored themes provide a window surface in both
+modes. Retro keeps the hard shadow, FlatWhite uses a solid rounded surface,
+and Liquid Glass, Mica and Acrylic use separate tints and blur treatments.
+Mica and Acrylic specify shell blur and saturation independently of dialogs.
+
+The optional `opaqueFill` role on a window, dialog or menu must resolve to
+an opaque color. Reducible backdrops use that color when the host selects
+an opaque appearance or the OS requests reduced transparency. The React
+renderer also uses it when backdrop filters are unavailable. Forced colors
+use the browser's Canvas and CanvasText. In Native, scoped controls respond
+to MyGO's live high-contrast and text-scale signals. Native transitions are
+governed by MyGO's window-level reduce-motion preference. The engine offers
+that setting for the entire window.
+
+`letterSpacing` is optional and can be overridden per mode. React inherits
+it inside the theme. Native applies it to built-in controls and exposes
+`Kit.LetterSpacing()` for host-drawn labels.
+
+Native font weights and line heights, detailed layout and the remaining
+host-specific legacy effects still need migration. See the
 [architecture specification](specs/general-purpose-multitheme-library.md)
 for the six-theme migration and parity requirements.

@@ -2,14 +2,18 @@
   "format": "deziro-theme",
   "schemaVersion": 1,
   "id": "scifi",
-  "revision": "scoped-2",
+  "revision": "scoped-3",
   "name": "Sci-Fi",
   "author": "qiyuanhuakai",
   "license": "GPL-3.0-or-later",
   "tokens": {
+    "letterSpacing": 0.26,
     "fontFamilies": ["Orbitron", "Rajdhani", "Segoe UI Variable Text", "Segoe UI", "Noto Sans", "Noto Sans CJK SC", "sans-serif"],
     "monospaceFontFamilies": ["JetBrains Mono", "Cascadia Code", "Noto Sans Mono", "Consolas", "monospace"],
     "colors": {
+      "windowFrom": "#f9fcff",
+      "windowTo": "#edf5ff",
+      "windowShadow": "#11544629",
       "background": "#f5faff",
       "surface": "#ffffffda",
       "popup": "#fafdfffa",
@@ -47,6 +51,8 @@
       "tabSelectedInk": "#020b14"
     },
     "lengths": {
+      "windowCorner": {"value": 12, "unit": "dip"},
+      "windowBlur": {"value": 0, "unit": "dip"},
       "radius": { "value": 10, "unit": "dip" },
       "panelCorner": { "value": 14, "unit": "dip" },
       "optionCorner": { "value": 6, "unit": "dip" },
@@ -64,6 +70,9 @@
     "light": {},
     "dark": {
       "colors": {
+        "windowFrom": "#091024",
+        "windowTo": "#060a17",
+        "windowShadow": "#000818b3",
         "background": "#080e1e",
         "surface": "#091023ce",
         "popup": "#0e1832dc",
@@ -99,6 +108,9 @@
     }
   },
   "recipes": {
+    "window": {
+      "default": {"gradient": {"from": "windowFrom", "to": "windowTo", "angle": 165}, "shadow": {"x": 0, "y": 14, "blur": 32, "color": "windowShadow"}, "radius": "windowCorner", "backdropBlur": "windowBlur", "opaqueFill": "background"}
+    },
     "button": {
       "default": { "fill": "buttonFill", "border": "buttonBorder" },
       "hover": { "fill": "hoverFill", "border": "hoverBorder" },

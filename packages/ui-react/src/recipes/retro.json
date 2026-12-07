@@ -2,7 +2,7 @@
   "format": "deziro-compiled-theme",
   "schemaVersion": 1,
   "id": "retro",
-  "revision": "scoped-2",
+  "revision": "scoped-3",
   "name": "Retro",
   "author": "DezirClip contributors, derived from tiez-clipboard",
   "license": "GPL-3.0-only",
@@ -265,6 +265,20 @@
               "color": "shadow"
             }
           }
+        },
+        "window": {
+          "default": {
+            "fill": "background",
+            "radius": 0,
+            "shadow": {
+              "x": 4,
+              "y": 4,
+              "blur": 0,
+              "color": "shadow"
+            },
+            "backdropBlur": 0,
+            "opaqueFill": "background"
+          }
         }
       }
     },
@@ -525,6 +539,20 @@
               "blur": 0,
               "color": "shadow"
             }
+          }
+        },
+        "window": {
+          "default": {
+            "fill": "background",
+            "radius": 0,
+            "shadow": {
+              "x": 4,
+              "y": 4,
+              "blur": 0,
+              "color": "shadow"
+            },
+            "backdropBlur": 0,
+            "opaqueFill": "background"
           }
         }
       }

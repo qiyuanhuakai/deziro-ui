@@ -2,7 +2,7 @@
   "format": "deziro-compiled-theme",
   "schemaVersion": 1,
   "id": "acrylic",
-  "revision": "scoped-2",
+  "revision": "scoped-3",
   "name": "Acrylic",
   "author": "DezirClip contributors, derived from tiez-clipboard",
   "license": "GPL-3.0-only",
@@ -88,7 +88,8 @@
         "tabSelectedInk": "#020b14",
         "tabSurface": "#ffffff52",
         "text": "#373737",
-        "warning": "#976300"
+        "warning": "#976300",
+        "windowTint": "#f6f8fda6"
       },
       "recipes": {
         "button": {
@@ -241,6 +242,15 @@
               "blur": 12,
               "color": "cardShadow"
             }
+          }
+        },
+        "window": {
+          "default": {
+            "fill": "windowTint",
+            "radius": 8,
+            "backdropBlur": 40,
+            "opaqueFill": "background",
+            "backdropSaturation": 2.2
           }
         }
       }
@@ -327,7 +337,8 @@
         "tabSelectedInk": "#020b14",
         "tabSurface": "#ffffff0a",
         "text": "#e8e8e8",
-        "warning": "#f4c96b"
+        "warning": "#f4c96b",
+        "windowTint": "#14161ca6"
       },
       "recipes": {
         "button": {
@@ -480,6 +491,15 @@
               "blur": 12,
               "color": "cardShadow"
             }
+          }
+        },
+        "window": {
+          "default": {
+            "fill": "windowTint",
+            "radius": 8,
+            "backdropBlur": 40,
+            "opaqueFill": "background",
+            "backdropSaturation": 2.2
           }
         }
       }

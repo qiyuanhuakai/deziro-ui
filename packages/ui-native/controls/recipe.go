@@ -12,13 +12,15 @@ import (
 )
 
 type paintRoles struct {
-	Fill         string
-	Text         string
-	Border       string
-	Radius       *float32
-	Gradient     *gradientRoles
-	Shadow       *shadowRoles
-	BackdropBlur *float32
+	Fill               string
+	Text               string
+	Border             string
+	Radius             *float32
+	Gradient           *gradientRoles
+	Shadow             *shadowRoles
+	BackdropBlur       *float32
+	BackdropSaturation *float32
+	OpaqueFill         string
 }
 
 type gradientRoles struct {
@@ -73,6 +75,7 @@ type recipeBook struct {
 	popupFallback                 style.Color
 	controlHeight, controlPadding float32
 	tabHeight, tabBorderWidth     float32
+	letterSpacing                 float32
 	tabSurfaceOpacityReference    int
 }
 
@@ -98,6 +101,7 @@ type compiledMode struct {
 		BlurStrength                              *float32
 		BackdropSaturation                        *float32
 		ControlHeight, ControlPadding, FontSize   *float32
+		LetterSpacing                             *float32
 		FontFamilies, MonospaceFontFamilies       json.RawMessage
 		TabHeight, TabBorderWidth                 *float32
 		TabSurfaceOpacityReference                *int
@@ -194,7 +198,7 @@ func (m compiledMode) kit() (Kit, error) {
 	}
 	for component, states := range m.Recipes {
 		switch component {
-		case "button", "primaryButton", "tab", "field", "dialog", "menu", "menuItem", "card":
+		case "button", "primaryButton", "tab", "field", "dialog", "menu", "menuItem", "card", "window":
 		default:
 			return Kit{}, fmt.Errorf("unknown component %q", component)
 		}
@@ -214,7 +218,7 @@ func (m compiledMode) kit() (Kit, error) {
 			}
 			if gradient := roles.Gradient; gradient != nil {
 				switch component {
-				case "button", "primaryButton", "tab", "menuItem", "card":
+				case "button", "primaryButton", "tab", "menuItem", "card", "window":
 				default:
 					return Kit{}, fmt.Errorf("unsupported gradient in %s.%s", component, state)
 				}
@@ -232,8 +236,15 @@ func (m compiledMode) kit() (Kit, error) {
 					return Kit{}, fmt.Errorf("invalid shadow in %s.%s", component, state)
 				}
 			}
-			if blur := roles.BackdropBlur; blur != nil && (state != "default" || (component != "dialog" && component != "menu") || *blur < 0 || *blur > 64) {
+			material := component == "dialog" || component == "menu" || component == "window"
+			if blur := roles.BackdropBlur; blur != nil && (state != "default" || !material || *blur < 0 || *blur > 64) {
 				return Kit{}, fmt.Errorf("invalid backdrop blur in %s.%s", component, state)
+			}
+			if saturation := roles.BackdropSaturation; saturation != nil && (state != "default" || !material || *saturation < 0 || *saturation > 3) {
+				return Kit{}, fmt.Errorf("invalid backdrop saturation in %s.%s", component, state)
+			}
+			if roles.OpaqueFill != "" && (state != "default" || !material || colors[roles.OpaqueFill].A != 255) {
+				return Kit{}, fmt.Errorf("invalid opaque fill in %s.%s", component, state)
 			}
 		}
 	}
@@ -290,6 +301,7 @@ func (m compiledMode) kit() (Kit, error) {
 		{"controlHeight", t.ControlHeight, &book.controlHeight, 24, 64},
 		{"controlPadding", t.ControlPadding, &book.controlPadding, 0, 32},
 		{"fontSize", t.FontSize, &appearance.FontSize, 8, 32},
+		{"letterSpacing", t.LetterSpacing, &book.letterSpacing, 0, 4},
 		{"tabHeight", t.TabHeight, &book.tabHeight, 24, 64},
 		{"tabBorderWidth", t.TabBorderWidth, &book.tabBorderWidth, 0, 8},
 	} {

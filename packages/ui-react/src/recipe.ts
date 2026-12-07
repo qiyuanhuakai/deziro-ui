@@ -7,15 +7,18 @@ type Paint = Partial<Record<typeof parts[number], string>> & {
   gradient?: { from: string; to: string; angle: number };
   shadow?: { x: number; y: number; blur: number; color: string };
   backdropBlur?: number;
+  backdropSaturation?: number;
+  opaqueFill?: string;
 };
 type ComponentRecipe = Partial<Record<typeof states[number], Paint>>;
-type RecipeComponent = "button" | "primaryButton" | "tab" | "field" | "dialog" | "menu" | "menuItem" | "card";
+type RecipeComponent = "button" | "primaryButton" | "tab" | "field" | "dialog" | "menu" | "menuItem" | "card" | "window";
 
 export type Recipes = Readonly<Partial<Record<RecipeComponent, ComponentRecipe>>>;
 export const RecipeContext = createContext<{
   colors: Readonly<Record<string, unknown>>;
   recipes: Recipes;
   opaque: boolean;
+  blur: number;
   strength?: number;
   saturation?: number;
   tabOpacityFactor?: number;
@@ -39,9 +42,18 @@ export function useRecipeStyle(component: RecipeComponent, fallback?: RecipeComp
   if (typeof radius === "number" && radius >= 0 && radius <= 64) {
     style.borderRadius = `${radius}px`;
   }
-  const blur = recipe.default?.backdropBlur;
+  const saturation = recipe.default?.backdropSaturation;
+  const blur = recipe.default?.backdropBlur ?? (saturation !== undefined ? theme.blur : undefined);
   if (blur !== undefined) {
-    style["--deziro-backdrop-filter"] = backdropFilter(blur, theme.opaque, theme.strength, theme.saturation);
+    style["--deziro-recipe-backdrop-filter"] = backdropFilter(blur, theme.opaque, theme.strength, saturation ?? theme.saturation);
+  }
+  const opaqueRole = recipe.default?.opaqueFill;
+  const opaqueFill = opaqueRole === undefined ? undefined : theme.colors[opaqueRole];
+  if (typeof opaqueFill === "string" && /^#[\da-f]{6}(ff)?$/i.test(opaqueFill)) {
+    style["--deziro-recipe-opaque-fill"] = opaqueFill;
+    if (theme.opaque) {
+      style["--deziro-recipe-material-fallback"] = opaqueFill;
+    }
   }
   for (const state of states) {
     if (!preferred && state === "selected") continue;

@@ -12,12 +12,16 @@
 .deziro-dialog,
 .deziro-choice-popup,
 .deziro-choice-item,
-.deziro-card {
+.deziro-card,
+.deziro-window-surface {
   /* Component paint stays on its own surface, including inside dialogs. */
   --deziro-recipe-default-fill: initial;
   --deziro-recipe-default-text: initial;
   --deziro-recipe-default-border: initial;
   --deziro-recipe-default-shadow: initial;
+  --deziro-recipe-opaque-fill: initial;
+  --deziro-recipe-backdrop-filter: initial;
+  --deziro-recipe-material-fallback: initial;
   --deziro-recipe-selected-fill: initial;
   --deziro-recipe-selected-text: initial;
   --deziro-recipe-selected-border: initial;
@@ -175,7 +179,8 @@
 
 .deziro-dialog,
 .deziro-choice-popup,
-.deziro-card {
+.deziro-card,
+.deziro-window-surface {
   box-sizing: border-box;
   border: var(--deziro-border-width, 1px) solid var(--deziro-recipe-default-border, var(--deziro-border, #85868a));
   border-radius: var(--deziro-radius, 0.5rem);
@@ -254,21 +259,35 @@
 
 .deziro-dialog,
 .deziro-choice-popup {
-  background: var(--deziro-material-fallback, var(--deziro-recipe-default-fill, var(--deziro-popup, #fff)));
-  backdrop-filter: var(--deziro-backdrop-filter, blur(var(--deziro-blur, 0px)));
+  background: var(--deziro-recipe-material-fallback, var(--deziro-material-fallback,
+    var(--deziro-recipe-default-fill, var(--deziro-popup, #fff))));
+  backdrop-filter: var(--deziro-recipe-backdrop-filter, var(--deziro-backdrop-filter, blur(var(--deziro-blur, 0px))));
+}
+
+.deziro-window-surface {
+  background: var(--deziro-recipe-material-fallback, var(--deziro-window-fallback,
+    var(--deziro-recipe-default-fill, var(--deziro-background, Canvas))));
+  backdrop-filter: var(--deziro-recipe-backdrop-filter, var(--deziro-backdrop-filter, none));
 }
 
 @supports not (backdrop-filter: blur(1px)) {
   .deziro-dialog,
   .deziro-choice-popup {
-    background: var(--deziro-popup-fallback, #fff);
+    background: var(--deziro-recipe-opaque-fill, var(--deziro-popup-fallback, #fff));
+  }
+  .deziro-window-surface {
+    background: var(--deziro-recipe-opaque-fill, var(--deziro-background, Canvas));
   }
 }
 
 @media (prefers-reduced-transparency: reduce) {
   .deziro-dialog,
   .deziro-choice-popup {
-    background: var(--deziro-popup-fallback, #fff);
+    background: var(--deziro-recipe-opaque-fill, var(--deziro-popup-fallback, #fff));
+    backdrop-filter: none;
+  }
+  .deziro-window-surface {
+    background: var(--deziro-recipe-opaque-fill, var(--deziro-background, Canvas));
     backdrop-filter: none;
   }
 }
@@ -428,6 +447,15 @@
 }
 
 @media (forced-colors: active) {
+  .deziro-window-surface,
+  .deziro-dialog,
+  .deziro-choice-popup {
+    background: Canvas;
+    color: CanvasText;
+    border-color: CanvasText;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
   .deziro-choice-item[aria-selected="true"] {
     outline: 1px solid Highlight;
     outline-offset: -1px;

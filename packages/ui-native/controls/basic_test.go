@@ -57,6 +57,55 @@ func TestButtonAndFieldUseRetainedState(t *testing.T) {
 	}
 }
 
+func TestWindowSurfaceFollowsPreferencesWithoutReplacingFocusedInput(t *testing.T) {
+	corner, blur := float32(6), float32(2)
+	tint, fallback := style.Hex("#ff223380"), style.Hex("#203040")
+	kit := Kit{appearance: ui.DarkTheme(), recipes: &recipeBook{
+		colors: map[string]style.Color{"tint": tint, "fallback": fallback},
+		components: map[string]map[string]paintRoles{
+			"window": {"default": {Fill: "tint", OpaqueFill: "fallback", Radius: &corner, BackdropBlur: &blur}},
+		},
+		borderWidth: 1, blurStrength: 1, backdropSaturation: 1, controlHeight: 30, controlPadding: 6,
+	}}
+	value := ui.NewSignal("")
+	builds := 0
+	view := ui.NewTester(func() {
+		c := ui.Current()
+		ui.Row().Style(style.Gap(4)).Children(func() {
+			ui.Box().Style(style.Width(140), style.Height(85), style.Background(style.Hex("#ffffff"))).Children(func() {
+				kit.WindowSurface(c).Style(style.Width(140), style.Height(85), style.Padding(8)).Children(func() {
+					builds++
+					kit.Field(c, value, FieldOptions{Label: "Project"}).Style(style.Width(115))
+				})
+			})
+			ui.Box().Style(style.Width(40), style.Height(85), style.Background(style.Hex("#477fa1")))
+		})
+	}, 200, 100)
+	if err := view.Focus("Project"); err != nil {
+		t.Fatal(err)
+	}
+	view.Type("River")
+	sample := func(x int) color.RGBA { return view.Image().RGBAAt(x, 65) }
+	initial := sample(80)
+	outside := sample(161)
+	check := func(preferences ui.Preferences, want color.RGBA) {
+		t.Helper()
+		view.SetPreferences(preferences)
+		if got := sample(80); got != want {
+			t.Fatalf("surface with preferences %+v painted %v, want %v", preferences, got, want)
+		}
+		if sample(161) != outside || builds != 1 || !view.Focused("Project") || value.Peek() != "River" {
+			t.Fatal("changing preferences replaced the field, moved focus or recolored the sibling surface")
+		}
+	}
+	if initial == (color.RGBA{R: fallback.R, G: fallback.G, B: fallback.B, A: 255}) {
+		t.Fatal("the normal surface must use the translucent tint")
+	}
+	check(ui.Preferences{ReduceTransparency: true, ReduceMotion: true}, color.RGBA{R: fallback.R, G: fallback.G, B: fallback.B, A: 255})
+	check(ui.Preferences{HighContrast: true, TextScale: 1.2}, color.RGBA{A: 255})
+	check(ui.Preferences{}, initial)
+}
+
 func TestTabsRetainTriggersAndRestoreFocus(t *testing.T) {
 	selected := ui.NewSignal("emoji")
 	var picks []string

@@ -2,7 +2,7 @@
   "format": "deziro-theme",
   "schemaVersion": 1,
   "id": "retro",
-  "revision": "scoped-2",
+  "revision": "scoped-3",
   "name": "Retro",
   "author": "DezirClip contributors, derived from tiez-clipboard",
   "license": "GPL-3.0-only",
@@ -45,6 +45,8 @@
       "tabSelectedInk": "#020b14"
     },
     "lengths": {
+      "windowCorner": {"value": 0, "unit": "dip"},
+      "windowBlur": {"value": 0, "unit": "dip"},
       "radius": { "value": 0, "unit": "dip" },
       "fieldCorner": { "value": 4, "unit": "dip" },
       "panelCorner": { "value": 4, "unit": "dip" },
@@ -95,6 +97,9 @@
     }
   },
   "recipes": {
+    "window": {
+      "default": {"fill": "background", "shadow": {"x": 4, "y": 4, "blur": 0, "color": "shadow"}, "radius": "windowCorner", "backdropBlur": "windowBlur", "opaqueFill": "background"}
+    },
     "button": {
       "default": {
         "fill": "button",

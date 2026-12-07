@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { backdropFilter, RecipeContext, type Recipes } from "./recipe.js";
+import { backdropFilter, RecipeContext, useRecipeStyle, type Recipes } from "./recipe.js";
 
 export interface ThemeTokens {
   background: string;
@@ -22,6 +22,7 @@ export interface ThemeTokens {
   controlHeight?: number;
   controlPadding?: number;
   fontSize?: number;
+  letterSpacing?: number;
   fontFamilies?: readonly string[];
   monospaceFontFamilies?: readonly string[];
   tabHeight?: number;
@@ -77,6 +78,14 @@ export function useOverlayHost() {
   return useContext(OverlayContext);
 }
 
+/** Paint the scoped window material while letting the host own window geometry. */
+export function WindowSurface({ children, className }: { children: ReactNode; className?: string }) {
+  const style = useRecipeStyle("window");
+  return <div className={["deziro-window-surface", className].filter(Boolean).join(" ")} style={style}>
+    {children}
+  </div>;
+}
+
 export interface ThemeRootProps {
   theme: ResolvedTheme;
   overrides?: Readonly<Partial<ThemeTokens>>;
@@ -99,16 +108,17 @@ export function ThemeRoot({
   const opaque = material === "opaque";
   const tabOpacityFactor = surfaceOpacity !== undefined && Number.isFinite(surfaceOpacity) && tokens.tabSurfaceOpacityReference
     ? Math.min(100, Math.max(0, surfaceOpacity)) / tokens.tabSurfaceOpacityReference : undefined;
-  const layout = JSON.stringify([theme.id, theme.mode, density, dir, tokens.fontSize, tokens.controlHeight,
+  const layout = JSON.stringify([theme.id, theme.mode, density, dir, tokens.fontSize, tokens.letterSpacing, tokens.controlHeight,
     tokens.controlPadding, tokens.borderWidth, tokens.tabHeight, tokens.tabBorderWidth, tokens.fontFamilies, tokens.monospaceFontFamilies]);
   const recipeTheme = theme.recipes ? {
     colors: { ...theme.colors, ...tokens }, recipes: theme.recipes,
-    opaque, strength: tokens.blurStrength, saturation: tokens.backdropSaturation, tabOpacityFactor,
+    opaque, blur: tokens.blur, strength: tokens.blurStrength, saturation: tokens.backdropSaturation, tabOpacityFactor,
   } : null;
   const family = fontStack(tokens.fontFamilies);
   const style = {
     colorScheme: theme.mode,
     fontSize: tokens.fontSize === undefined ? undefined : `${tokens.fontSize}px`,
+    letterSpacing: tokens.letterSpacing === undefined ? "normal" : `${tokens.letterSpacing}px`,
     fontFamily: family ? `var(--deziro-font-family-override, ${family})` : undefined,
     "--deziro-font-monospace": `var(--deziro-font-monospace-override, ${fontStack(tokens.monospaceFontFamilies) || "monospace"})`,
     "--deziro-background": tokens.background,
@@ -126,6 +136,7 @@ export function ThemeRoot({
     "--deziro-backdrop-filter": backdropFilter(tokens.blur, opaque, tokens.blurStrength, tokens.backdropSaturation),
     "--deziro-popup-fallback": tokens.popupFallback ?? tokens.surface,
     "--deziro-material-fallback": material === "opaque" ? tokens.popupFallback ?? tokens.surface : "initial",
+    "--deziro-window-fallback": material === "opaque" ? tokens.background : "initial",
     "--deziro-border-width": `${tokens.borderWidth ?? 1}px`,
     "--deziro-control-height": tokens.controlHeight === undefined
       ? (compact ? "1.875rem" : "2.25rem") : `${tokens.controlHeight * (compact ? 5 / 6 : 1)}px`,

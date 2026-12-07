@@ -217,11 +217,12 @@ See the [theme recipes and remaining migration work](legacy-theme-migration.md).
 
 ### Scoped recipe contrast
 
-The packed Chromium consumer checks 122 combinations across six themes and
+The source candidate's packed Chromium consumer checks 136 combinations across six themes and
 two modes. It covers primary-button text at rest, on hover and when pressed,
 field values, the keyboard focus outline against the adjoining card paint,
-dialog titles, selected and unselected tabs and choices, and Liquid Glass's opaque
-fallback over the opposite canvas color. For translucent or gradient paint,
+dialog titles, selected and unselected tabs and choices, window surfaces, and
+Liquid Glass's translucent and opaque materials over the opposite canvas color.
+For translucent or gradient paint,
 it samples the rendered background with the text hidden and uses the computed
 text color. It compares ordinary text and field focus against 4.5:1 and 3:1
 respectively, without rounding before the comparison.
@@ -234,9 +235,18 @@ consumer separately checks the painted ink and the default and hover fills
 for the FlatWhite and Liquid Glass primary buttons in both modes. The
 Chromium samples cover the authored test canvases and do not represent all
 wallpapers or assistive technologies.
-The same test records the Liquid Glass automatic material over the opposite
-canvas as a diagnostic. The 4.5:1 assertion for that canvas applies to the
-opaque material.
+The candidate's Liquid Glass automatic material meets 7.68:1 in light mode
+over black and 7.87:1 in dark mode over white. The translucent dialog keeps
+its 0.8-DIP backdrop blur. The v0.6.1 published fixture reported those
+automatic-material canvases as diagnostics. The candidate applies its 4.5:1
+assertion to both automatic and opaque modes.
+
+The source candidate's Native tester renders all twelve built-in window
+surfaces from the embedded preset recipes. It checks the Sci-Fi gradient,
+the authored opaque fills, and live transparency and high-contrast changes
+while an edited input keeps focus and the neighboring surface keeps its color.
+Actual OS preferences and assistive technologies have their platform coverage
+documented in the renderer matrix below.
 
 ### Reflow under document zoom
 
@@ -291,9 +301,10 @@ still point at v0.4.1. [Scoped PR](https://github.com/qiyuanhuakai/deziro-ui/pul
 | G1 | React exposes controls, patterns, scoped styles and an optional shell. The Native MIT controls fixture compiles without product or preset dependencies. The compatibility profile exercises the old exports. |
 | G2 | Independent browser and Native fixtures exercise sibling and nested themes, popup scope and cleanup. Their virtual lists verify reading position across geometry changes. Live platform IME and broader system accessibility still need validation. |
 | G3 | The scoped Button, Field, Slider, Dialog, Card, Select, nested menus, tabs, disclosure and virtual lists are exercised. Real backup forms expose field errors on Windows UI Automation and X11 AT-SPI. Other live control paths, screen readers and native IME still need validation. |
-| G4 | Six packaged light/dark recipes and separate author examples work in both renderers. The six interface font stacks are compiled from the author descriptors. Browser checks cover fonts in controls and a dialog. The Native fixture checks font order and restores the outer font when leaving a scope. The legacy CSS review preserves the source and reports unsupported rules. Detailed typography, component and shell migration remain open. [Font verification run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47729790732) |
+| G4 | Six packaged light/dark recipes and separate author examples work in both renderers. The legacy CSS review preserves the source and reports unsupported rules. The source candidate adds scoped window paint for all six themes and verifies capability fallbacks, authored tracking and dynamic Native preferences. The current release's fonts and legacy CSS remain supported. Detailed weights, line heights, product layout and compatibility-specific effects still require migration. [Font verification run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47729790732) |
 | G5 | DezirClip owns Native and Web clipboard attachment parsing. Web history and floating previews use the structured `AttachmentGallery`. The independent blueprint library rendered named files and an image from the packed package. DezirClip exercised actual file previews in Windows WebView2, X11 WebKitGTK and private Sway, including pinning in Sway. Actual X11 product builds compare clear-history confirmation and two backup dialogs against v0.4.1. The region selection window uses a scoped document for its six built-in themes. Its custom CSS route and capture lifecycle were exercised in Windows WebView2, X11 WebKitGTK and private Sway. Windows WebView2 also exercised history card submenus and QR generation. Other product windows and the release candidate still need acceptance. [Attachment verification](https://github.com/qiyuanhuakai/dezirclip/blob/8cf79d42effaa883a79b15373c384031ace304bb/docs/architecture-remaining-work.md#g5-tauri-历史卡片与浮窗的附件) · [Region verification](https://github.com/qiyuanhuakai/dezirclip/blob/be57c7ce0b69c36bc500f9e5e347a7a25e1ac55e/docs/architecture-remaining-work.md#g5-截图选择器局部主题) |
 | G6 | The v0.6.1 release used the first main Verify attempt for commit `aabc10283d3a16018782871d1ee237e3fb4acc0f`. Windows and Ubuntu passed and retained their tested archives. The top-level, Native and Presets tags all resolve to that source. Both official Go modules passed external consumption without replacements. Release attempt 2 published the asset and froze its receipt, but the anonymous release-metadata request returned HTTP 403. The public React archive has SHA-256 `b358a3a2afe668f57e15be53fb1bfb2580a32dde32948e0f6a3812df14bfd997`. [Verify](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47789498503) · [Original publication](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47790064557/attempts/2) · [Public release](https://github.com/qiyuanhuakai/deziro-ui/releases/tag/v0.6.1) |
+| G7 | The first scoped release is published with its compatibility entry points. The remaining live-platform checks, matched runtime benchmarks and retirement of compatibility entry points keep G7 open. |
 
 The v0.6.1 readback passed in the hosted Ubuntu 24.04 job on its first attempt
 and locally on Windows with Edge. Both ran against the original source
@@ -302,7 +313,6 @@ release `472060196`, both asset IDs and the anonymous downloads against the
 frozen bytes. The public archive passed external installation, type checking,
 production build and browser interactions. The hosted job uploaded its
 receipt as Actions artifact `16061701718`. [Hosted readback](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47823760910) · [Readback receipt](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47823760910/artifacts/16061701718)
-| G7 | The first scoped release is published with its compatibility entry points. The remaining live-platform checks, matched runtime benchmarks and retirement of compatibility entry points keep G7 open. |
 
 ### Renderer capabilities exercised for v0.5.0
 

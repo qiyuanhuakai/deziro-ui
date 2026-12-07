@@ -2,7 +2,7 @@
   "format": "deziro-theme",
   "schemaVersion": 1,
   "id": "liquid-glass",
-  "revision": "scoped-2",
+  "revision": "scoped-3",
   "name": "Liquid Glass",
   "author": "qiyuanhuakai",
   "license": "GPL-3.0-or-later",
@@ -12,6 +12,7 @@
     "blurStrength": 0.14,
     "tabSurfaceOpacityReference": 65,
     "colors": {
+      "windowTint": "#ffffffa6",
       "background": "#f5f8ff",
       "surface": "#ffffffb8",
       "popup": "#fffffff3",
@@ -32,7 +33,7 @@
       "inputText": "#111217",
       "primary": "#0071e3",
       "primaryHover": "#0064c4",
-      "dialog": "#ffffff45",
+      "dialog": "#ffffffa6",
       "menuBorder": "#39394024",
       "card": "#ffffff80",
       "cardBorder": "#3b3b451a",
@@ -45,6 +46,8 @@
       "tabSelectedInk": "#020b14"
     },
     "lengths": {
+      "windowCorner": {"value": 14, "unit": "dip"},
+      "windowBlur": {"value": 0.8, "unit": "dip"},
       "radius": { "value": 10, "unit": "dip" },
       "dialogCorner": { "value": 16, "unit": "dip" },
       "optionCorner": { "value": 5.4, "unit": "dip" },
@@ -63,6 +66,7 @@
     "light": {},
     "dark": {
       "colors": {
+        "windowTint": "#191c26a6",
         "background": "#151c2d",
         "surface": "#21232ec2",
         "popup": "#262934f3",
@@ -80,7 +84,7 @@
         "buttonHover": "#323640db",
         "buttonHoverBorder": "#ffffff29",
         "inputText": "#f9faff",
-        "dialog": "#0f121854",
+        "dialog": "#0f1218a6",
         "menuBorder": "#ffffff1a",
         "card": "#1d212ac7",
         "cardBorder": "#ffffff0f",
@@ -92,6 +96,9 @@
     }
   },
   "recipes": {
+    "window": {
+      "default": {"fill": "windowTint", "radius": "windowCorner", "backdropBlur": "windowBlur", "opaqueFill": "background"}
+    },
     "button": {
       "default": { "fill": "button" },
       "hover": { "fill": "buttonHover", "border": "buttonHoverBorder" },

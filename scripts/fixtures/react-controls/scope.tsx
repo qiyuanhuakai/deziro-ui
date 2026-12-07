@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, ComboBox, ContextMenu, Dialog, Disclosure, DisclosureView, Field, Menu, Select, Slider, Tabs, type ContextMenuProps } from "@deziro/ui-react/controls";
 import { Card, ItemCard, ItemCardAction, ItemCardBadge, ItemCardBadges, ItemCardContent, ItemCardMeta, RadialMenu, SearchablePicker, SearchField, ShortcutKeys, ShortcutRemove, StatusActions, VirtualList, type RadialDock, type VirtualListHandle, type VirtualListPage } from "@deziro/ui-react/patterns";
-import { ThemeRoot, type ResolvedTheme } from "@deziro/ui-react/theme";
+import { ThemeRoot, WindowSurface, type ResolvedTheme } from "@deziro/ui-react/theme";
 import ThemedSelect from "@deziro/ui-react/components/ThemedSelect";
 import switchyard from "./switchyard.json";
 import plain from "./plain.json";
@@ -167,6 +167,7 @@ function RecipeTools() {
   const theme = { ...authorTheme.modes[mode], mode };
   return <ThemeRoot theme={theme} motion="reduce" material={material} surfaceOpacity={surfaceOpacity}
     density={compact ? "compact" : "comfortable"}>
+    <WindowSurface className="recipe-window-sample">Window material sample</WindowSurface>
     <section aria-label="Switchyard project form">
       <Card aria-label="Signal card">
         <Button tone="primary">Apply signal</Button>

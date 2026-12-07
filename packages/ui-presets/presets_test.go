@@ -1,8 +1,14 @@
 package presets
 
 import (
+	"bytes"
+	"encoding/json"
+	"image/color"
 	"testing"
 
+	"github.com/egoist/mygo/style"
+	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
@@ -30,6 +36,59 @@ func TestSciFiSelectedSettingCardsKeepTheirGradient(t *testing.T) {
 		gradient := Select("scifi", mode).widgets["settingsChoiceCardActive"].Gradient
 		if gradient == nil || gradient.From[3] == 0 || gradient.To[3] == 0 || gradient.From == gradient.To {
 			t.Errorf("Sci-Fi %s selected cards lost their fill gradient: %+v", mode, gradient)
+		}
+	}
+}
+
+func TestBuiltinWindowSurfacesRenderBothModes(t *testing.T) {
+	for _, name := range []string{"retro", "mica", "acrylic", "liquid-glass", "macos", "scifi"} {
+		data, err := ReadRecipe(name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		compiled, err := controls.ReadCompiledTheme(bytes.NewReader(data))
+		if err != nil {
+			t.Fatal(err)
+		}
+		var descriptor struct {
+			Modes map[string]struct {
+				Colors  map[string]string
+				Recipes struct {
+					Window map[string]struct{ OpaqueFill string }
+				}
+			}
+		}
+		if err := json.Unmarshal(data, &descriptor); err != nil {
+			t.Fatal(err)
+		}
+		for _, mode := range []string{"light", "dark"} {
+			t.Run(name+"/"+mode, func(t *testing.T) {
+				kit, err := compiled.Kit(mode)
+				if err != nil {
+					t.Fatal(err)
+				}
+				recipe := descriptor.Modes[mode]
+				role := recipe.Recipes.Window["default"].OpaqueFill
+				if role == "" {
+					t.Fatal("a built-in window needs an explicit opaque fallback")
+				}
+				fallback := style.Hex(recipe.Colors[role])
+				view := ui.NewTester(func() {
+					c := ui.Current()
+					ui.Box().Style(style.Width(128), style.Height(80), style.Background(style.Hex("#a6416e"))).Children(func() {
+						kit.WindowSurface(c).Style(style.Width(128), style.Height(80))
+					})
+				}, 128, 80)
+				normal := view.Image()
+				if name == "scifi" && normal.RGBAAt(60, 13) == normal.RGBAAt(60, 68) {
+					t.Fatal("Sci-Fi window gradient did not render")
+				}
+				view.SetPreferences(ui.Preferences{ReduceTransparency: true})
+				want := color.RGBA{R: fallback.R, G: fallback.G, B: fallback.B, A: 255}
+				if got := view.Image().RGBAAt(64, 40); got != want {
+					t.Fatalf("opaque fallback rendered %v, want %v", got, want)
+				}
+			})
 		}
 	}
 }

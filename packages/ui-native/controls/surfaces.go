@@ -9,7 +9,7 @@ import (
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/menutree"
 )
 
-// WithOpaqueOverlays selects the fallback for hosts that disable backdrop effects.
+// WithOpaqueOverlays selects the fallback for hosts that disable backdrop effects on themed surfaces.
 func (k Kit) WithOpaqueOverlays() Kit {
 	k.opaqueOverlays = true
 	return k
@@ -18,6 +18,12 @@ func (k Kit) WithOpaqueOverlays() Kit {
 // Card provides an article surface for content and actions supplied by the host.
 func (k Kit) Card(c *ui.Context) ui.Element {
 	return k.surface(c, ui.Column().Role(ui.RoleArticle).Style(style.Padding(12), style.Gap(8)), "card", false)
+}
+
+// WindowSurface draws a window recipe while preserving a local theme scope.
+// The host still owns the outer window, placement, and content layout.
+func (k Kit) WindowSurface(c *ui.Context) ui.Element {
+	return k.surface(c, k.Scope(c), "window", true)
 }
 
 // Dialog builds a modal with the supplied accessible title and body.
@@ -37,7 +43,7 @@ func (k Kit) DialogWithOptions(c *ui.Context, open *ui.Signal[bool], options Dia
 		width := func() float32 { return min(448, max(0, c.Size().Get().Width-24)) }
 		k.surface(c, panel.Style(style.Width(width)), "dialog", true)
 		ui.Column().Style(style.Padding(16), style.Gap(8)).Children(func() {
-			ui.Text(options.Title)
+			ui.Text(options.Title).Style(style.LetterSpacing(k.LetterSpacing()))
 			body()
 		})
 	})
@@ -100,7 +106,7 @@ func (k Kit) menuSkin(c *ui.Context) menutree.Skin {
 			row.Style(style.MinHeight(30), style.Padding(4, 10), style.Gap(6))
 			k.menuItem(c, row, choice)
 			row.Children(func() {
-				label := ui.Text(choice.Label).PassThrough(true)
+				label := ui.Text(choice.Label).Style(style.LetterSpacing(k.LetterSpacing())).PassThrough(true)
 				if choice.Children != nil {
 					label.Style(style.Grow(1), style.MinWidth(0))
 					ui.Text(func() string {
@@ -115,46 +121,85 @@ func (k Kit) menuSkin(c *ui.Context) menutree.Skin {
 	}
 }
 
-func (k Kit) surface(c *ui.Context, view ui.Element, component string, popup bool) ui.Element {
-	palette := k.Theme(c)
-	appearance := paint{fill: palette.Surface, text: palette.Text, border: palette.Border}
-	width := float32(1)
-	if k.recipes != nil {
-		book := k.recipes
-		if popup {
-			appearance.fill = book.colors["popup"]
+func (k Kit) surface(c *ui.Context, view ui.Element, component string, backdrop bool) ui.Element {
+	book := k.recipes
+	var tint, fallback style.Color
+	if book != nil && backdrop {
+		role := "popup"
+		fallback = book.popupFallback
+		if component == "window" {
+			role, fallback = "background", book.colors["background"]
+			fallback.A = 255
 		}
-		appearance = book.paint(component, appearance, controlState{})
-		width = book.borderWidth
-		if popup {
-			blur := book.blur
-			if authored := book.components[component]["default"].BackdropBlur; authored != nil {
-				blur = *authored
-			}
-			if k.opaqueOverlays {
-				appearance.fill = book.popupFallback
-			} else if blur > 0 && book.blurStrength > 0 && appearance.fill.A < 255 {
-				view.Material(material.Frosted{
-					Blur: blur, Strength: book.blurStrength, Saturation: book.backdropSaturation, Tint: appearance.fill,
-				})
-			}
+		defaultPaint := book.components[component]["default"]
+		if defaultPaint.OpaqueFill != "" {
+			fallback = book.colors[defaultPaint.OpaqueFill]
+		}
+		if defaultPaint.Fill != "" {
+			role = defaultPaint.Fill
+		}
+		tint = book.colors[role]
+		blur := book.blur
+		if defaultPaint.BackdropBlur != nil {
+			blur = *defaultPaint.BackdropBlur
+		}
+		saturation := book.backdropSaturation
+		if defaultPaint.BackdropSaturation != nil {
+			saturation = *defaultPaint.BackdropSaturation
+		}
+		if !k.opaqueOverlays && blur > 0 && book.blurStrength > 0 && tint.A < 255 && defaultPaint.Gradient == nil {
+			view.Material(material.Frosted{
+				Blur: blur, Strength: book.blurStrength, Saturation: saturation,
+				Tint: tint, OpaqueFallback: fallback, ContrastFallback: contrastPalette(k.appearance).Background,
+			})
 		}
 	}
-	return view.Style(style.Radius(k.componentRadius(component, palette.Radius)), appearance.attributes(k.recipes, width))
+	return view.Style(style.Dynamic(func() style.Attr {
+		palette := k.Theme(c)
+		appearance := paint{fill: palette.Surface, text: palette.Text, border: palette.Border}
+		if component == "window" {
+			appearance.fill = palette.Background
+		}
+		width := float32(1)
+		if book != nil {
+			width = book.borderWidth
+			preferences := c.Preferences()
+			if preferences.HighContrast {
+				width = max(1, width)
+			} else {
+				if backdrop {
+					appearance.fill = tint
+				}
+				appearance = book.paint(component, appearance, controlState{})
+				if backdrop && (preferences.ReduceTransparency || k.opaqueOverlays) {
+					appearance.fill, appearance.gradient = fallback, nil
+				}
+			}
+		}
+		return style.Of(style.Radius(k.componentRadius(component, palette.Radius)), appearance.attributes(book, width))
+	}))
 }
 
 func (k Kit) menuItem(c *ui.Context, row ui.Element, choice menutree.Action) {
 	row.DimDisabled(false).Style(style.Dynamic(func() style.Attr {
 		palette := k.Theme(c)
+		contrast := k.recipes != nil && c.Preferences().HighContrast
 		base := controlState{selected: choice.Selected}
 		draw := func(state controlState) style.Attr {
 			appearance, width := paint{text: palette.Text}, float32(1)
 			if state.selected || state.hovered {
 				appearance.fill = palette.Selection
+				if contrast {
+					appearance.text = palette.AccentText
+				}
 			}
 			if k.recipes != nil {
-				appearance = k.recipes.paint("menuItem", appearance, state)
 				width = k.recipes.borderWidth
+				if !contrast {
+					appearance = k.recipes.paint("menuItem", appearance, state)
+				} else {
+					width = max(1, width)
+				}
 			}
 			return appearance.attributes(k.recipes, width)
 		}

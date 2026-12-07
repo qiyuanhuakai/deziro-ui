@@ -30,12 +30,23 @@ func paintBackdrop(p *ui.Painter, bounds ui.Rect, corner, sigma, strength, satur
 }
 
 type Frosted struct {
-	Blur, Strength float32
-	Saturation     float32
-	Tint           style.Color
+	Blur, Strength   float32
+	Saturation       float32
+	Tint             style.Color
+	OpaqueFallback   style.Color
+	ContrastFallback style.Color
 }
 
 func (m Frosted) PaintMaterial(p *ui.Painter, bounds ui.Rect, radii [4]float32) {
+	preferences := p.Preferences()
+	if preferences.HighContrast && m.ContrastFallback.A == 255 {
+		p.Fill(bounds, m.ContrastFallback, radii[0])
+		return
+	}
+	if preferences.ReduceTransparency && m.OpaqueFallback.A == 255 {
+		p.Fill(bounds, m.OpaqueFallback, radii[0])
+		return
+	}
 	paintBackdrop(p, bounds, radii[0], m.Blur, m.Strength, m.Saturation)
 	p.Fill(bounds, m.Tint, radii[0])
 }

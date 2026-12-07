@@ -2,7 +2,7 @@
   "format": "deziro-compiled-theme",
   "schemaVersion": 1,
   "id": "liquid-glass",
-  "revision": "scoped-2",
+  "revision": "scoped-3",
   "name": "Liquid Glass",
   "author": "qiyuanhuakai",
   "license": "GPL-3.0-or-later",
@@ -64,7 +64,7 @@
         "card": "#ffffff80",
         "cardBorder": "#3b3b451a",
         "danger": "#cb3038",
-        "dialog": "#ffffff45",
+        "dialog": "#ffffffa6",
         "empty": "#00000000",
         "focus": "#0a84ff",
         "inputText": "#111217",
@@ -85,7 +85,8 @@
         "tabSelectedInk": "#020b14",
         "tabSurface": "#ffffffd9",
         "text": "#1d1d1f",
-        "warning": "#976300"
+        "warning": "#976300",
+        "windowTint": "#ffffffa6"
       },
       "recipes": {
         "button": {
@@ -177,6 +178,14 @@
             "fill": "card",
             "border": "cardBorder",
             "radius": 14
+          }
+        },
+        "window": {
+          "default": {
+            "fill": "windowTint",
+            "radius": 14,
+            "backdropBlur": 0.8,
+            "opaqueFill": "background"
           }
         }
       }
@@ -238,7 +247,7 @@
         "card": "#1d212ac7",
         "cardBorder": "#ffffff0f",
         "danger": "#ff858d",
-        "dialog": "#0f121854",
+        "dialog": "#0f1218a6",
         "empty": "#00000000",
         "focus": "#6aafff",
         "inputText": "#f9faff",
@@ -259,7 +268,8 @@
         "tabSelectedInk": "#020b14",
         "tabSurface": "#282b36eb",
         "text": "#f4f7ff",
-        "warning": "#f4c96b"
+        "warning": "#f4c96b",
+        "windowTint": "#191c26a6"
       },
       "recipes": {
         "button": {
@@ -351,6 +361,14 @@
             "fill": "card",
             "border": "cardBorder",
             "radius": 14
+          }
+        },
+        "window": {
+          "default": {
+            "fill": "windowTint",
+            "radius": 14,
+            "backdropBlur": 0.8,
+            "opaqueFill": "background"
           }
         }
       }

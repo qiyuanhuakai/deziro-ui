@@ -9,6 +9,14 @@ const tabMetrics = {
   Mica: [29, 1, 6],
   Acrylic: [29, 1, 6],
 };
+const windowTreatments = {
+  FlatWhite: [12, "blur(0px)", false, false],
+  "Liquid Glass": [14, "blur(0.8px) opacity(0.14)", false, false],
+  "Sci-Fi": [12, "blur(0px)", true, true],
+  Retro: [0, "blur(0px)", false, true],
+  Mica: [8, "blur(20px) saturate(1.4)", false, false],
+  Acrylic: [8, "blur(40px) saturate(2.2)", false, false],
+};
 
 function rgba(color) {
   const match = color.match(/^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)$/);
@@ -52,6 +60,7 @@ async function paintSamples(page, locator, points = [[0.25, 0.5], [0.5, 0.5], [0
 export async function verifyScopedContrast(page) {
   const form = page.getByRole("region", { name: "Switchyard project form" });
   const scope = form.locator("..");
+  const windowSurface = scope.locator(".recipe-window-sample");
   const trigger = form.getByRole("button", { name: "Apply signal" });
   const field = form.getByRole("textbox", { name: "Track number" });
   const card = form.getByRole("article", { name: "Signal card" });
@@ -88,6 +97,13 @@ export async function verifyScopedContrast(page) {
         }
         const canvasColor = await scope.evaluate(element => getComputedStyle(element).getPropertyValue("--deziro-background"));
         await background(canvasColor);
+        const windowPaint = await windowSurface.evaluate(element => {
+          const style = getComputedStyle(element);
+          return [parseFloat(style.borderTopLeftRadius), style.backdropFilter,
+            style.backgroundImage.includes("gradient"), style.boxShadow !== "none"];
+        });
+        assert.deepEqual(windowPaint, windowTreatments[theme], `${theme} ${mode} window geometry and paint`);
+        await textContrast(windowSurface, "window text", theme, mode);
         await page.mouse.move(0, 0);
         await textContrast(trigger, "primary button", theme, mode);
         await trigger.hover();
@@ -146,10 +162,17 @@ export async function verifyScopedContrast(page) {
           const pixels = await paintSamples(page, title);
           headingColors.push({ theme, mode, name: "dialog title on opposite canvas",
             ratio: Math.min(...pixels.map(sample => contrast(rgba(text), sample))) });
+          measurements.push({ ...headingColors.at(-1), minimum: 4.5 });
           const switchMaterial = dialog.getByRole("button", { name: "Switch popup material", exact: true });
           await switchMaterial.click();
           const fallback = await dialog.evaluate(element => getComputedStyle(element).backgroundColor);
           assert.equal(rgba(fallback)[3], 1, `${theme} ${mode} opaque dialog fill`);
+          const windowFallback = await windowSurface.evaluate(element => {
+            const style = getComputedStyle(element);
+            return [style.backgroundColor, style.backdropFilter];
+          });
+          assert.equal(rgba(windowFallback[0])[3], 1, `${mode} opaque window fill`);
+          assert.equal(windowFallback[1], "blur(0px)");
           await textContrast(title, "opaque dialog title on opposite canvas", theme, mode);
           await switchMaterial.click();
         }
@@ -158,6 +181,19 @@ export async function verifyScopedContrast(page) {
     }
   } finally {
     await background("");
+  }
+  await page.emulateMedia({ forcedColors: "active" });
+  try {
+    const { fill, ink, backdrop, shadow } = await windowSurface.evaluate(element => {
+      const style = getComputedStyle(element);
+      return { fill: style.backgroundColor, ink: style.color, backdrop: style.backdropFilter, shadow: style.boxShadow };
+    });
+    assert.equal(rgba(fill)[3], 1);
+    assert.ok(contrast(rgba(ink), rgba(fill)) >= 4.5);
+    assert.equal(backdrop, "none");
+    assert.equal(shadow, "none");
+  } finally {
+    await page.emulateMedia({ forcedColors: null });
   }
   const below = measurements.filter(sample => sample.ratio < sample.minimum);
   const lowest = minimum => measurements.filter(sample => sample.minimum === minimum)
@@ -343,14 +379,14 @@ export async function verifyReactRecipe(page) {
   assert.equal(await style(field, "border-radius"), "10px");
   await translucent(card, [255, 255, 255], 128 / 255);
   await editor.click();
-  await translucent(dialog, [255, 255, 255], 69 / 255);
+  await translucent(dialog, [255, 255, 255], 166 / 255);
   assert.equal(await style(dialog, "border-radius"), "16px");
   assert.equal(await style(dialog, "backdrop-filter"), "blur(0.8px) opacity(0.14)");
   await page.keyboard.press("Escape");
   await form.getByRole("button", { name: "Switch mode" }).click();
   await translucent(card, [29, 33, 42], 199 / 255);
   await editor.click();
-  await translucent(dialog, [15, 18, 24], 84 / 255);
+  await translucent(dialog, [15, 18, 24], 166 / 255);
   assert.equal(await style(dialog, "backdrop-filter"), "blur(0.8px) opacity(0.14)");
   await dialog.getByRole("button", { name: "Switch popup material" }).click();
   assert.equal(await style(dialog, "background-color"), "rgb(39, 51, 75)");

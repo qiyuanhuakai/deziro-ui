@@ -12,8 +12,9 @@ const coreLengths = ["radius", "blur", "borderWidth"];
 const layoutRanges = { controlHeight: [24, 64], controlPadding: [0, 32], fontSize: [8, 32], tabHeight: [24, 64], tabBorderWidth: [0, 8] };
 const paintParts = ["fill", "text", "border"];
 const states = ["default", "selected", "hover", "pressed", "invalid", "disabled"];
-const components = ["button", "primaryButton", "tab", "field", "dialog", "menu", "menuItem", "card"];
-const gradientComponents = new Set(["button", "primaryButton", "tab", "menuItem", "card"]);
+const components = ["button", "primaryButton", "tab", "field", "dialog", "menu", "menuItem", "card", "window"];
+const materialComponents = new Set(["dialog", "menu", "window"]);
+const gradientComponents = new Set(["button", "primaryButton", "tab", "menuItem", "card", "window"]);
 
 function resolveTokens(entries, required, mode, type, readValue) {
   const tokens = new Map(Object.entries(entries));
@@ -91,13 +92,25 @@ export function compileTheme(source) {
           paint.shadow = { x, y, blur, color };
         }
         if (authored.backdropBlur !== undefined) {
-          if (component !== "dialog" && component !== "menu") {
+          if (!materialComponents.has(component)) {
             throw new Error(`${mode} ${component} does not support backdrop blur`);
           }
           if (!Object.hasOwn(lengths, authored.backdropBlur)) {
             throw new Error(`${mode} ${component} uses unknown backdrop blur "${authored.backdropBlur}"`);
           }
           paint.backdropBlur = lengths[authored.backdropBlur];
+        }
+        if (authored.opaqueFill !== undefined) {
+          if (!materialComponents.has(component)) throw new Error(`${mode} ${component} does not support opaqueFill`);
+          const value = Object.hasOwn(colors, authored.opaqueFill) && colors[authored.opaqueFill];
+          if (!value || (value.length === 9 && !value.endsWith("ff"))) {
+            throw new Error(`${mode} ${component}.${state}.opaqueFill must reference an opaque color`);
+          }
+          paint.opaqueFill = authored.opaqueFill;
+        }
+        if (authored.backdropSaturation !== undefined) {
+          if (!materialComponents.has(component)) throw new Error(`${mode} ${component} does not support backdrop saturation`);
+          paint.backdropSaturation = authored.backdropSaturation;
         }
         recipe[state] = paint;
       }
@@ -109,6 +122,8 @@ export function compileTheme(source) {
       ...layout,
       ["popupFallback", popupFallback],
     ]);
+    const letterSpacing = overrides.letterSpacing ?? tokens.letterSpacing;
+    if (letterSpacing !== undefined) resolvedTokens.letterSpacing = letterSpacing;
     const blurStrength = overrides.blurStrength ?? tokens.blurStrength;
     if (blurStrength !== undefined) resolvedTokens.blurStrength = blurStrength;
     const saturation = overrides.backdropSaturation ?? tokens.backdropSaturation;

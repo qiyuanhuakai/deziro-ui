@@ -2,7 +2,7 @@
   "format": "deziro-theme",
   "schemaVersion": 1,
   "id": "acrylic",
-  "revision": "scoped-2",
+  "revision": "scoped-3",
   "name": "Acrylic",
   "author": "DezirClip contributors, derived from tiez-clipboard",
   "license": "GPL-3.0-only",
@@ -10,6 +10,7 @@
     "fontFamilies": ["Segoe UI Variable Text", "Segoe UI", "Inter", "Noto Sans", "Noto Sans CJK SC", "Microsoft YaHei", "sans-serif"],
     "monospaceFontFamilies": ["Cascadia Code", "Cascadia Mono", "JetBrains Mono", "Noto Sans Mono", "Consolas", "monospace"],
     "colors": {
+      "windowTint": "#f6f8fda6",
       "background": "#f6f8fd",
       "surface": "#ffffffa6",
       "popup": "#fffffff2",
@@ -49,6 +50,8 @@
       "tabSelectedInk": "#020b14"
     },
     "lengths": {
+      "windowCorner": {"value": 8, "unit": "dip"},
+      "windowBlur": {"value": 40, "unit": "dip"},
       "radius": { "value": 6, "unit": "dip" },
       "fieldCorner": { "value": 8, "unit": "dip" },
       "panelCorner": { "value": 12, "unit": "dip" },
@@ -70,6 +73,7 @@
     "dark": {
       "backdropSaturation": 1.6,
       "colors": {
+        "windowTint": "#14161ca6",
         "background": "#14161c",
         "surface": "#ffffff24",
         "popup": "#191919f2",
@@ -109,6 +113,9 @@
     }
   },
   "recipes": {
+    "window": {
+      "default": {"fill": "windowTint", "radius": "windowCorner", "backdropBlur": "windowBlur", "opaqueFill": "background", "backdropSaturation": 2.2}
+    },
     "button": {
       "default": {
         "fill": "button",

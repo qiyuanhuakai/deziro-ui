@@ -28,9 +28,22 @@ function verify(profile, legacy) {
   copyFileSync(new URL(`fixtures/native-controls/${profile}.go`, import.meta.url), join(workspace, "main.go"));
   if (!legacy) {
     writeCompiledThemes(workspace);
+    let recipes = fileURLToPath(new URL("recipes/", presets));
+    if (published) {
+      // The standalone MIT fixture renders the public preset data as input
+      // without adding the GPL presets module to its Go dependency graph.
+      const cwd = mkdtempSync(join(tmpdir(), "deziro-published-recipes-"));
+      const moduleName = `${prefix}/ui-presets`;
+      const download = JSON.parse(execFileSync(go, ["mod", "download", "-json", `${moduleName}@${version}`],
+        { cwd, env, encoding: "utf8" }));
+      assert.equal(download.Path, moduleName);
+      assert.equal(download.Version, version);
+      assert.ok(download.Dir && download.Sum, "Published preset recipe module was not verified");
+      recipes = join(download.Dir, "recipes");
+    }
     for (const id of ["retro", "mica", "acrylic", "macos", "liquid-glass", "scifi"]) {
       const name = `${id}.json`;
-      copyFileSync(new URL("recipes/" + name, presets), join(workspace, name));
+      copyFileSync(join(recipes, name), join(workspace, name));
     }
     copyFileSync(new URL("fixtures/native-controls/recipe.go", import.meta.url), join(workspace, "recipe.go"));
   }

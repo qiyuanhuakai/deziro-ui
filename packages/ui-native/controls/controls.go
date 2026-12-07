@@ -37,12 +37,43 @@ func (k Kit) Theme(c *ui.Context) *ui.Theme {
 	if appearance == nil {
 		appearance = c.Theme()
 	}
+	if k.recipes != nil {
+		preferences := c.Preferences()
+		if preferences.HighContrast {
+			appearance = contrastPalette(appearance)
+		}
+		if preferences.TextScale > 0 && preferences.TextScale != 1 {
+			appearance = appearance.WithPreferences(ui.Preferences{TextScale: preferences.TextScale})
+		}
+	}
 	if k.interfaceFont == "" {
 		return appearance
 	}
 	fontTheme := *appearance
 	fontTheme.Font = k.interfaceFont
 	return &fontTheme
+}
+
+func contrastPalette(theme *ui.Theme) *ui.Theme {
+	palette := *theme
+	background, text := style.Hex("#ffffff"), style.Hex("#000000")
+	if theme.Dark {
+		background, text = text, background
+	}
+	palette.Background, palette.Surface = background, background
+	palette.SurfaceHover, palette.SurfacePressed = background, background
+	palette.Text, palette.TextMuted, palette.Border, palette.Focus = text, text, text, text
+	palette.Accent, palette.AccentHover, palette.AccentPressed, palette.AccentText = text, text, text, background
+	palette.Selection = text
+	return &palette
+}
+
+// LetterSpacing is the authored tracking for this scope's interface text.
+func (k Kit) LetterSpacing() float32 {
+	if k.recipes != nil {
+		return k.recipes.letterSpacing
+	}
+	return 0
 }
 
 // WithInterfaceFont applies a host-selected font to this kit's UI labels.
@@ -96,7 +127,7 @@ func (k Kit) controlDimensions() (height, padding float32) {
 // Call Children to draw its contents. The surrounding palette resumes after
 // the children finish. The column is transparent unless the caller paints it.
 func (k Kit) Scope(c *ui.Context) ui.Element {
-	if k.interfaceFont != "" {
+	if k.interfaceFont != "" || k.recipes != nil {
 		return ui.Themed(func() *ui.Theme { return k.Theme(c) }).Style(style.Background(style.Transparent))
 	}
 	return ui.Themed(k.appearance).Style(style.Background(style.Transparent))
@@ -142,6 +173,7 @@ func (k Kit) styleButtonPart(c *ui.Context, button ui.Element, options ButtonOpt
 			style.Cursor(style.CursorPointer), style.Disabled(style.Cursor(style.CursorDefault)),
 			style.Dynamic(func() style.Attr {
 				palette := k.Theme(c)
+				contrast := k.recipes != nil && c.Preferences().HighContrast
 				primary := options.Primary || active != nil && active()
 				component := "button"
 				if primary {
@@ -153,7 +185,7 @@ func (k Kit) styleButtonPart(c *ui.Context, button ui.Element, options ButtonOpt
 				state := controlState{selected: component == "tab" && primary, invalid: options.Invalid}
 				return style.Of(style.Radius(k.componentRadius(component, palette.Radius)),
 					interactivePaint(state, func(state controlState) style.Attr {
-						return k.buttonPaint(palette, component, primary, tab, state)
+						return k.buttonPaint(palette, component, primary, tab, contrast, state)
 					}))
 			}))
 	button.Children(func() {
@@ -162,7 +194,7 @@ func (k Kit) styleButtonPart(c *ui.Context, button ui.Element, options ButtonOpt
 				return options.visualLabel()
 			}
 			return options.Label
-		}).PassThrough(true)
+		}).Style(style.LetterSpacing(k.LetterSpacing())).PassThrough(true)
 		if tab {
 			label.Style(style.Font(func() string { return k.Theme(c).Font }))
 		}
@@ -170,7 +202,7 @@ func (k Kit) styleButtonPart(c *ui.Context, button ui.Element, options ButtonOpt
 	return button
 }
 
-func (k Kit) buttonPaint(palette *ui.Theme, component string, primary, tab bool, state controlState) style.Attr {
+func (k Kit) buttonPaint(palette *ui.Theme, component string, primary, tab, contrast bool, state controlState) style.Attr {
 	fill, text := palette.Surface, palette.Text
 	if primary {
 		fill, text = palette.Accent, palette.AccentText
@@ -191,12 +223,16 @@ func (k Kit) buttonPaint(palette *ui.Theme, component string, primary, tab bool,
 	}
 	appearance, width := paint{fill: fill, text: text, border: palette.Border}, float32(1)
 	if k.recipes != nil {
-		appearance = k.recipes.paint(component, appearance, state)
 		width = k.recipes.borderWidth
 		if tab {
 			width = k.recipes.tabBorderWidth
 		}
-		if component == "tab" && k.hasSurfaceOpacity && k.recipes.tabSurfaceOpacityReference > 0 && appearance.gradient == nil {
+		if !contrast {
+			appearance = k.recipes.paint(component, appearance, state)
+		} else {
+			width = max(1, width)
+		}
+		if !contrast && component == "tab" && k.hasSurfaceOpacity && k.recipes.tabSurfaceOpacityReference > 0 && appearance.gradient == nil {
 			role := k.recipes.components["tab"]["default"].Fill
 			if appearance.fillRole == role {
 				reference := k.recipes.tabSurfaceOpacityReference
@@ -240,16 +276,21 @@ func (k Kit) Field(c *ui.Context, value *ui.Signal[string], options FieldOptions
 
 func (k Kit) paintField(c *ui.Context, field ui.Element, options FieldOptions) ui.Element {
 	height, padding := k.controlDimensions()
-	return field.DimDisabled(false).FocusRing(true).Style(style.Height(height), style.PaddingX(padding),
+	return field.DimDisabled(false).FocusRing(true).Style(style.Height(height), style.PaddingX(padding), style.LetterSpacing(k.LetterSpacing()),
 		style.Dynamic(func() style.Attr {
 			palette := k.Theme(c)
+			contrast := k.recipes != nil && c.Preferences().HighContrast
 			base := controlState{invalid: options.Invalid || options.Error != ""}
 			return style.Of(style.Radius(k.componentRadius("field", palette.Radius)),
 				interactivePaint(base, func(state controlState) style.Attr {
 					appearance, width := paint{fill: palette.Surface, text: palette.Text, border: palette.Border}, float32(1)
 					if k.recipes != nil {
-						appearance = k.recipes.paint("field", appearance, state)
 						width = k.recipes.borderWidth
+						if !contrast {
+							appearance = k.recipes.paint("field", appearance, state)
+						} else {
+							width = max(1, width)
+						}
 					}
 					return appearance.attributes(k.recipes, width)
 				}))

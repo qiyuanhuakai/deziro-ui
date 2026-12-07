@@ -2,12 +2,15 @@
 package controls
 
 import (
+	"strings"
+
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
 type Kit struct {
 	appearance        *ui.Theme
+	interfaceFont     string
 	recipes           *recipeBook
 	opaqueOverlays    bool
 	compact           bool
@@ -27,10 +30,22 @@ func NewKit(tokens theme.Tokens, dark bool) Kit {
 }
 
 func (k Kit) Theme(c *ui.Context) *ui.Theme {
-	if k.appearance == nil {
-		return c.Theme()
+	appearance := k.appearance
+	if appearance == nil {
+		appearance = c.Theme()
 	}
-	return k.appearance
+	if k.interfaceFont == "" {
+		return appearance
+	}
+	fontTheme := *appearance
+	fontTheme.Font = k.interfaceFont
+	return &fontTheme
+}
+
+// WithInterfaceFont applies a host-selected font to this kit's UI labels.
+func (k Kit) WithInterfaceFont(family string) Kit {
+	k.interfaceFont = strings.TrimSpace(family)
+	return k
 }
 
 // WithCompactControls applies the compact size to buttons and fields in this Kit.
@@ -61,6 +76,9 @@ func (k Kit) controlDimensions() (height, padding float32) {
 // Call Children to draw its contents. The surrounding palette resumes after
 // the children finish. The column is transparent unless the caller paints it.
 func (k Kit) Scope(c *ui.Context) ui.Element {
+	if k.interfaceFont != "" {
+		return ui.Themed(c, k.Theme(c)).Background(ui.Transparent)
+	}
 	return ui.Themed(c, k.appearance).Background(ui.Transparent)
 }
 
@@ -148,7 +166,12 @@ func (k Kit) styleButtonPart(c *ui.Context, button ui.Element, options ButtonOpt
 		}
 	}
 	style.applyDecoration(button, k.recipes).Border(width, style.border).Center()
-	button.Children(func() { ui.Text(c, options.Label).TextColor(style.text).PassThrough() })
+	button.Children(func() {
+		label := ui.Text(c, options.Label).TextColor(style.text).PassThrough()
+		if tab && palette.Font != "" {
+			label.Font(palette.Font)
+		}
+	})
 	return button
 }
 

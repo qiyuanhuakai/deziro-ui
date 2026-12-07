@@ -99,11 +99,12 @@ export function ThemeRoot({
     colors: { ...theme.colors, ...tokens }, recipes: theme.recipes,
     opaque, strength: tokens.blurStrength, saturation: tokens.backdropSaturation, tabOpacityFactor,
   } : null;
+  const family = tokens.fontFamilies?.map(name => genericFontFamilies.has(name.toLowerCase())
+    ? name : JSON.stringify(name)).join(", ");
   const style = {
     colorScheme: theme.mode,
     fontSize: tokens.fontSize === undefined ? undefined : `${tokens.fontSize}px`,
-    fontFamily: tokens.fontFamilies?.map(family => genericFontFamilies.has(family.toLowerCase())
-      ? family : JSON.stringify(family)).join(", "),
+    fontFamily: family ? `var(--deziro-font-family-override, ${family})` : undefined,
     "--deziro-background": tokens.background,
     "--deziro-surface": tokens.surface,
     "--deziro-popup": tokens.popup,

@@ -117,6 +117,9 @@ Each mode can supply its own stack. A change to the stack updates the React
 layout identity so that virtual lists can restore their reading position. Native
 uses the same order within the themed scope. Both renderers resolve fonts from
 the host environment.
+The host can apply a selected interface font through
+`--deziro-font-family-override` in React or `Kit.WithInterfaceFont` in Native.
+Clearing the override restores the recipe stack.
 
 Full theme migration still includes monospace roles, weights, line height,
 detailed layout, window materials and additional controls. See the

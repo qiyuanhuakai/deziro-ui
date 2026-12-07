@@ -219,6 +219,11 @@ export async function verifyReactRecipe(page) {
   assert.equal(await style(trigger, "border-radius"), "3px");
   assert.deepEqual(await fonts(trigger), ["Segoe UI", "Noto Sans", "sans-serif"]);
   assert.deepEqual(await fonts(field), await fonts(trigger));
+  await form.evaluate(element => element.parentElement.style.setProperty("--deziro-font-family-override", "Georgia, serif"));
+  assert.deepEqual(await fonts(trigger), ["Georgia", "serif"]);
+  assert.deepEqual(await fonts(field), await fonts(trigger));
+  await form.evaluate(element => element.parentElement.style.removeProperty("--deziro-font-family-override"));
+  assert.deepEqual(await fonts(trigger), ["Segoe UI", "Noto Sans", "sans-serif"]);
   await verifyAuthoredTabs(page, form, style);
   await trigger.hover();
   assert.equal(await style(trigger, "background-color"), "rgb(52, 109, 85)");

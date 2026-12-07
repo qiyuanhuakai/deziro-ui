@@ -54,6 +54,19 @@ func verifyRecipe() {
 	if err != nil {
 		panic(err)
 	}
+	override := kit.WithInterfaceFont(" Georgia ")
+	ui.NewTester(func(c *ui.Context) {
+		outer := c.Theme().Font
+		override.Scope(c).Children(func() {
+			if c.Theme().Font != "Georgia" {
+				panic("the host font did not override the Native theme")
+			}
+		})
+		if c.Theme().Font != outer || kit.Theme(c).Font != "Segoe UI, Noto Sans, sans-serif" ||
+			override.WithInterfaceFont("").Theme(c).Font != kit.Theme(c).Font {
+			panic("the host font changed the underlying palette or surrounding scope")
+		}
+	}, 260, 140)
 	trackNumber := "12"
 	view := ui.NewTester(func(c *ui.Context) {
 		kit.Scope(c).Children(func() {

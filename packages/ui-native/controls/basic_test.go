@@ -247,4 +247,13 @@ func TestDisclosureKeepsTriggerOnCollapse(t *testing.T) {
 	if _, found := view.Find("Copy details"); found || !view.Focused("Details") {
 		t.Fatal("collapsing focused details did not hide the body and restore focus")
 	}
+	for _, want := range []bool{true, false} {
+		if err := view.Click("Details"); err != nil {
+			t.Fatal(err)
+		}
+		trigger, found := view.AccessByRole(ui.RoleDisclosure, "Details")
+		if !found || expanded.Peek() != want || trigger.Expanded != want {
+			t.Fatalf("click did not set disclosure expanded=%t: %+v", want, trigger)
+		}
+	}
 }

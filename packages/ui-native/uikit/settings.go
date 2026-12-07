@@ -202,7 +202,7 @@ func (k Kit) settingsSectionCard(_ *ui.Context, title string, open *ui.Signal[bo
 		section := ui.CollapsibleBase(open)
 		header(section.Trigger.Label(title).FocusRing(true).Style(s.Cursor(s.CursorPointer)))
 		section.Panel(func(panel ui.Element) {
-			panel.Role(ui.RoleGroup).Label(title).LabelledBy(section.Trigger)
+			panel.Role(ui.RoleGroup).Label(title)
 			section.Trigger.Controls(panel)
 			body(panel)
 		})

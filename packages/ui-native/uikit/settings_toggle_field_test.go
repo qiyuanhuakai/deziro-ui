@@ -102,6 +102,16 @@ func TestSettingsCardExposesItsDisclosureStateAndContent(t *testing.T) {
 	if _, found := tester.AccessNamed(setting); !found {
 		t.Fatal("expanded settings content is missing")
 	}
+	if err := tester.Click(title); err != nil {
+		t.Fatal(err)
+	}
+	closed, found = tester.AccessByRole(ui.RoleDisclosure, title)
+	if !found || open.Peek() || closed.Expanded || len(closed.Controls) != 0 {
+		t.Fatalf("second activation did not close the settings card: %+v", closed)
+	}
+	if _, found := tester.AccessNamed(setting); found {
+		t.Fatal("closed settings content is still accessible")
+	}
 }
 
 func TestPrivacyDetectionSwitchesKeepTheirValuesWhenWrapping(t *testing.T) {

@@ -211,7 +211,8 @@ func DisclosureView(_ *ui.Context, options DisclosureOptions, appearance Disclos
 			displayed.Set(now)
 		})
 		parts.Panel(func(content ui.Element) {
-			panel = content.Key("disclosure-panel").Role(ui.RoleGroup).Label(options.Label).LabelledBy(trigger)
+			// LabelledBy forwards clicks from the label, replacing the trigger's own handler.
+			panel = content.Key("disclosure-panel").Role(ui.RoleGroup).Label(options.Label)
 			trigger.Controls(panel)
 			if options.Content != nil {
 				options.Content()

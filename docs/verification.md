@@ -248,6 +248,15 @@ light/dark colors, an alpha color, inherited layout metrics and the Card
 fill. The command tests diagnose unsupported selectors and CSS values and
 preserve the original export, authored base and prior review.
 
+### Host interface font override
+
+The React package fixture applies and removes an interface font override from
+a scoped button and field. The independent Go controls fixture verifies that
+the override remains in its scope, preserves the original recipe and can be
+cleared. Windows and Ubuntu passed both verification profiles at
+`95be030f`. The retained React archives contain identical files across
+the two jobs. [Host font verification run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47730960620)
+
 ## Implementation status
 
 The scoped source used here is `51fd991`. Windows and Ubuntu passed both

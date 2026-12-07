@@ -5,6 +5,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
@@ -20,14 +21,15 @@ func TestSettingsSectionUsesThemedGapsAndEntrance(t *testing.T) {
 			Enter:   &theme.WidgetEntrance{DurationMs: 180, Y: -2, ScaleY: 1},
 		},
 	}}
-	open, second := false, false
-	accent := ui.RGB(228, 25, 129)
-	tester := ui.NewTester(func(c *ui.Context) {
+	open, second := ui.NewSignal(false), ui.NewSignal(false)
+	accent := style.RGB(228, 25, 129)
+	tester := ui.NewTester(func() {
+		c := ui.Current()
 		SettingsSectionStack(c, func() {
-			kit.SettingsSectionCard(c, "General", &open, func() {
-				ui.Box(c).FillWidth().Height(25).Label("Settings content").Background(accent)
+			kit.SettingsSectionCard(c, "General", open, func() {
+				ui.Box().Style(style.Width(style.Percent(100)), style.Height(25), style.Background(accent)).Label("Settings content")
 			})
-			kit.SettingsSectionCard(c, "Clipboard", &second, func() {})
+			kit.SettingsSectionCard(c, "Clipboard", second, func() {})
 		})
 	}, 240, 180)
 	first, ok := tester.Find("General")
@@ -57,23 +59,21 @@ func TestSettingsSectionUsesThemedGapsAndEntrance(t *testing.T) {
 
 func TestHistoryCardInterpolatesHoverAndSelection(t *testing.T) {
 	kit := Kit{Mode: "light"}
-	selected := false
-	view := ui.NewTester(func(c *ui.Context) {
+	selected := ui.NewSignal(false)
+	view := ui.NewTester(func() {
+		c := ui.Current()
 		kit.Apply(c)
-		kit.HistoryCard(c, HistoryCardOptions{Summary: "History fixture", Selected: selected})
+		ui.Dynamic(func() { kit.HistoryCard(c, HistoryCardOptions{Summary: "History fixture", Selected: selected.Get()}) })
 	}, 280, 165)
 	bounds, ok := view.Find("History fixture")
 	if !ok {
 		t.Fatal("history card did not render")
 	}
 	x, y := int(bounds.X+bounds.W-12), int(bounds.Y+bounds.H/2)
-	pixel := func() ui.Color {
-		p := view.Image().RGBAAt(x, y)
-		return ui.Color{R: p.R, G: p.G, B: p.B, A: p.A}
-	}
+	pixel := func() color.RGBA { return view.Image().RGBAAt(x, y) }
 	duration := time.Duration(kit.palette().TransitionMs) * time.Millisecond
 	rest := pixel()
-	view.Move(float32(x), float32(y))
+	view.MoveTo(ui.Point{X: float32(x), Y: float32(y)})
 	view.Advance(duration / 3)
 	hoverFrame := pixel()
 	view.Advance(duration)
@@ -81,7 +81,7 @@ func TestHistoryCardInterpolatesHoverAndSelection(t *testing.T) {
 	if rest == hover || hoverFrame == rest || hoverFrame == hover {
 		t.Fatalf("hover did not interpolate: rest=%v intermediate=%v hover=%v", rest, hoverFrame, hover)
 	}
-	selected = true
+	selected.Set(true)
 	view.Frame()
 	view.Advance(duration)
 	if pixel() == hover {
@@ -91,39 +91,41 @@ func TestHistoryCardInterpolatesHoverAndSelection(t *testing.T) {
 
 func TestClickableComponentsUseHandCursor(t *testing.T) {
 	kit := Kit{Mode: "light"}
-	open, on := false, false
-	selected := "work"
+	open, on := ui.NewSignal(false), ui.NewSignal(false)
+	selected := ui.NewSignal("work")
 	for _, test := range []struct {
 		label  string
-		cursor ui.Cursor
+		cursor style.CursorShape
 		draw   func(*ui.Context)
 	}{
-		{"Settings button", ui.CursorPointer, func(c *ui.Context) { kit.IconButton(c, "settings", "Settings button", false, false) }},
-		{"General settings", ui.CursorPointer, func(c *ui.Context) {
-			kit.SettingsSectionCard(c, "General settings", &open, func() {})
+		{"Settings button", style.CursorPointer, func(c *ui.Context) { kit.IconButton(c, "settings", "Settings button", false, false) }},
+		{"General settings", style.CursorPointer, func(c *ui.Context) {
+			kit.SettingsSectionCard(c, "General settings", open, func() {})
 		}},
-		{"Automatic updates", ui.CursorPointer, func(c *ui.Context) { kit.SettingsToggle(c, &on, "Automatic updates") }},
-		{"Smile", ui.CursorPointer, func(c *ui.Context) { kit.characterTile(c, CharacterChoice{Value: "Smile"}, 80, false, nil) }},
-		{"History fixture", ui.CursorPointer, func(c *ui.Context) { kit.HistoryCard(c, HistoryCardOptions{Summary: "History fixture"}) }},
-		{"Pin", ui.CursorPointer, func(c *ui.Context) { kit.HistoryCardActions(c, []HeaderAction{{Icon: "pin", Label: "Pin"}}, false) }},
-		{"Check for updates", ui.CursorPointer, func(c *ui.Context) { kit.UpdateAction(c, UpdateCheck, "Check for updates", false) }},
-		{"Update unavailable", ui.CursorDefault, func(c *ui.Context) { kit.UpdateAction(c, UpdateInstall, "Update unavailable", true) }},
-		{"Remove shortcut", ui.CursorPointer, func(c *ui.Context) { kit.HotkeyRemoveButton(c, "Remove shortcut", false) }},
-		{"Work", ui.CursorPointer, func(c *ui.Context) { kit.TagRailChoice(c, TagChoice{ID: "work", Label: "Work"}, true, false) }},
-		{"Interface font", ui.CursorPointer, func(c *ui.Context) {
+		{"Automatic updates", style.CursorPointer, func(c *ui.Context) { kit.SettingsToggle(c, on, "Automatic updates") }},
+		{"Smile", style.CursorPointer, func(c *ui.Context) {
+			kit.characterTile(c, CharacterChoice{Value: "Smile"}, 80, func() bool { return false }, nil)
+		}},
+		{"History fixture", style.CursorPointer, func(c *ui.Context) { kit.HistoryCard(c, HistoryCardOptions{Summary: "History fixture"}) }},
+		{"Pin", style.CursorPointer, func(c *ui.Context) { kit.HistoryCardActions(c, []HeaderAction{{Icon: "pin", Label: "Pin"}}, false) }},
+		{"Check for updates", style.CursorPointer, func(c *ui.Context) { kit.UpdateAction(c, UpdateCheck, "Check for updates", false) }},
+		{"Update unavailable", style.CursorDefault, func(c *ui.Context) { kit.UpdateAction(c, UpdateInstall, "Update unavailable", true) }},
+		{"Remove shortcut", style.CursorPointer, func(c *ui.Context) { kit.HotkeyRemoveButton(c, "Remove shortcut", false) }},
+		{"Work", style.CursorPointer, func(c *ui.Context) { kit.TagRailChoice(c, TagChoice{ID: "work", Label: "Work"}, true, false) }},
+		{"Interface font", style.CursorPointer, func(c *ui.Context) {
 			kit.SearchSelect(c, SearchSelectOptions{
-				Value: &selected, Label: "Interface font", Choices: []SelectOption{{Value: "work", Label: "Work"}},
+				Value: selected, Label: "Interface font", Choices: []SelectOption{{Value: "work", Label: "Work"}},
 			})
 		}},
-		{"Search history", ui.CursorText, func(c *ui.Context) { kit.QuickPasteSearch(c, &selected, "Search history") }},
+		{"Search history", style.CursorText, func(*ui.Context) { kit.QuickPasteSearch(selected, "Search history") }},
 	} {
 		t.Run(test.label, func(t *testing.T) {
-			view := ui.NewTester(test.draw, 280, 130)
+			view := ui.NewTester(func() { test.draw(ui.Current()) }, 280, 130)
 			bounds, ok := view.Find(test.label)
 			if !ok {
 				t.Fatalf("missing control %q", test.label)
 			}
-			view.Move(bounds.X+bounds.W/2, bounds.Y+bounds.H/2)
+			view.MoveTo(ui.Point{X: bounds.X + bounds.W/2, Y: bounds.Y + bounds.H/2})
 			if cursor := view.Cursor(); cursor != test.cursor {
 				t.Fatalf("hover cursor = %v, want %v", cursor, test.cursor)
 			}
@@ -134,15 +136,16 @@ func TestClickableComponentsUseHandCursor(t *testing.T) {
 func TestHistoryCardAnimatesOCRExpansionAndDropsClosedTextImmediately(t *testing.T) {
 	kit := Kit{Mode: "light"}
 	const recognized = "Recognized clipboard text"
-	open := false
-	view := ui.NewTester(func(c *ui.Context) {
+	open := ui.NewSignal(false)
+	view := ui.NewTester(func() {
+		c := ui.Current()
 		kit.Apply(c)
 		kit.HistoryCard(c, HistoryCardOptions{
 			Summary: "Image card",
-			Body:    func() { ui.Box(c).Height(20) },
+			Body:    func() { ui.Box().Style(style.Height(20)) },
 			OCRResult: &HistoryOCRResultOptions{
-				Label: "OCR", ToggleLabel: "Toggle OCR", Text: recognized, Expanded: open,
-				OnToggle: func() { open = !open },
+				Label: "OCR", ToggleLabel: "Toggle OCR", Text: recognized, Expanded: open.Get,
+				OnToggle: func() { open.Set(!open.Peek()) },
 			},
 		})
 	}, 280, 180)
@@ -156,7 +159,7 @@ func TestHistoryCardAnimatesOCRExpansionAndDropsClosedTextImmediately(t *testing
 	}
 	duration := time.Duration(kit.palette().TransitionMs) * time.Millisecond
 	collapsed := height()
-	open = true
+	open.Set(true)
 	view.Frame()
 	view.Advance(duration / 3)
 	animating := height()
@@ -168,7 +171,7 @@ func TestHistoryCardAnimatesOCRExpansionAndDropsClosedTextImmediately(t *testing
 	if !view.HasText(recognized) {
 		t.Fatal("expanded card did not expose its OCR result")
 	}
-	open = false
+	open.Set(false)
 	view.Frame()
 	if view.HasText(recognized) {
 		t.Fatal("collapsed card retained its OCR result during the transition")

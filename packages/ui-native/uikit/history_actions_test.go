@@ -4,6 +4,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
@@ -22,18 +23,20 @@ func TestHistoryActionUsesThemeForHoverPressAndSelection(t *testing.T) {
 				}
 			}
 			kit := Kit{widgets: widgets}
-			active := false
-			view := ui.NewTester(func(c *ui.Context) {
-				ui.Column(c).Padding(12).Children(func() {
-					kit.HistoryCardActions(c, []HeaderAction{{Icon: "pin", Label: "Pin", Active: active}},
-						widget == "historyActionCompact")
+			active := ui.NewSignal(false)
+			view := ui.NewTester(func() {
+				ui.Column().Style(style.Padding(12)).Children(func() {
+					ui.Dynamic(func() {
+						kit.HistoryCardActions(ui.Current(), []HeaderAction{{Icon: "pin", Label: "Pin", Active: active.Get()}},
+							widget == "historyActionCompact")
+					})
 				})
 			}, 120, 90)
 			bounds, ok := view.Find("Pin")
 			if !ok {
 				t.Fatal("the card action was not rendered")
 			}
-			x, y := bounds.X+bounds.W/2, bounds.Y+bounds.H/2
+			point := ui.Point{X: bounds.X + bounds.W/2, Y: bounds.Y + bounds.H/2}
 			assertColor := func(state string, want uint8) {
 				t.Helper()
 				view.Advance(210 * time.Millisecond)
@@ -42,20 +45,20 @@ func TestHistoryActionUsesThemeForHoverPressAndSelection(t *testing.T) {
 				}
 			}
 			assertColor("resting", 25)
-			view.Move(x, y)
+			view.MoveTo(point)
 			assertColor("hovered", 50)
-			view.Press(x, y)
+			view.Press(point, 0)
 			assertColor("pressed", 75)
-			view.Release(x, y)
-			view.Move(100, 80)
-			active = true
+			view.Release(point)
+			view.MoveTo(ui.Point{X: 100, Y: 80})
+			active.Set(true)
 			view.Frame()
 			assertColor("selected", 100)
-			view.Move(x, y)
+			view.MoveTo(point)
 			assertColor("selected and hovered", 125)
-			view.Press(x, y)
+			view.Press(point, 0)
 			assertColor("selected and pressed", 150)
-			view.Release(x, y)
+			view.Release(point)
 		})
 	}
 }

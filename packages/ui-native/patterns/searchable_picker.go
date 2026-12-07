@@ -3,12 +3,13 @@ package patterns
 import (
 	"time"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 )
 
 type PickerStyle struct {
 	Radius     float32
-	Selection  ui.Color
+	Selection  style.Color
 	Transition time.Duration
 }
 
@@ -16,104 +17,103 @@ type PickerItem struct {
 	Label, Detail string
 }
 
+type PickerResult struct {
+	Key any
+	PickerItem
+}
+
 type PickerResultsOptions struct {
-	RenderRow   func(index int, item PickerItem, active bool) ui.Element
+	Items       func() []PickerResult
+	RenderRow   func(item PickerResult, active func() bool) ui.Element
 	Style       PickerStyle
 	Label       string
-	Count       int
-	Selected    *int
-	Disabled    bool
-	Item        func(index int) (PickerItem, bool)
-	Key         func(index int) any
-	OnHighlight func(index int)
-	OnActivate  func(index int)
-	Empty       func()
+	RowHeight   float32
+	Selected    *ui.Signal[any]
+	Disabled    func() bool
+	OnHighlight func(item PickerResult)
+	OnActivate  func(item PickerResult)
 }
 
 // PickerQuery keeps text and composition owned by the caller.
-func PickerQuery(c *ui.Context, value *string, label string, style PickerStyle) ui.Element {
-	field := ui.TextInputBase(c, value).FillWidth().Height(36).Label(label).Placeholder(label)
-	palette := c.Theme()
-	border, foreground := palette.Border, palette.Text
-	if *value == "" && !field.Composing() {
-		foreground = palette.TextMuted
-	}
-	if field.Focused() {
-		border = palette.Accent
-	}
-	return field.Padding(0, 12).Radius(style.Radius).
-		Background(palette.Surface).Border(1, border).TextColor(foreground).FontSize(14)
+func PickerQuery(value *ui.Signal[string], label string, appearance PickerStyle) *ui.TextInputElement {
+	field := ui.TextInputBase(value).Placeholder(label)
+	field.Label(label).Style(
+		style.Width(style.Percent(100)), style.Height(36), style.Padding(0, 12), style.Radius(appearance.Radius),
+		style.Background(style.Palette.Surface), style.BorderWidth(1), style.BorderColor(style.Palette.Border),
+		style.Focused(style.BorderColor(style.Palette.Accent)), style.TextColor(style.Palette.Text),
+		style.PlaceholderColor(style.Palette.TextMuted), style.FontSize(14),
+	)
+	return field
 }
 
-func PickerRow(c *ui.Context, item PickerItem, selected bool, style PickerStyle) ui.Element {
-	palette := c.Theme()
-	row := ui.Column(c).FillWidth().Height(48).Gap(2).Selected(selected).Cursor(ui.CursorPointer)
-	fill := ui.Color{}
-	if selected || row.Hovered() {
-		fill = style.Selection
-	}
-	if style.Transition > 0 {
-		fill = row.AnimateColor("deziro-fill", fill, ui.Animation{Duration: style.Transition})
-	}
-	row.Background(fill).Border(0, ui.Color{}).Radius(min(8, style.Radius)).Padding(6, 12, 6, 12).
-		Opacity(1).Children(func() {
-		ui.Text(c, item.Label).FontSize(13).TextColor(palette.Text).SingleLine()
-		ui.Text(c, item.Detail).FontSize(11).TextColor(palette.TextMuted).SingleLine()
-	})
-	return row
-}
-
-// PickerResults draws a virtualized set of labeled actions. The caller owns
-// filtering, the selected index and the lifetime of each result. Activation
-// is delivered after the rows have finished building.
-func PickerResults(c *ui.Context, state *ui.ListState, options PickerResultsOptions) ui.Element {
-	state.Selected, state.Key = options.Selected, options.Key
-	state.Label = func(index int) string {
-		item, _ := options.Item(index)
-		return item.Label
-	}
-	palette := c.Theme()
-	listTheme := *palette
-	listTheme.Accent, listTheme.AccentText, listTheme.SurfaceHover = ui.Color{}, palette.Text, ui.Color{}
-	c.SetTheme(&listTheme)
-	clicked := -1
-	list := ui.List(c, state, options.Count, func(index int) {
-		item, current := options.Item(index)
-		if !current {
-			return
-		}
-
-		selected := options.Selected != nil && *options.Selected == index
-		var row ui.Element
-		if options.RenderRow != nil {
-			row = options.RenderRow(index, item, selected)
-		} else {
-			row = PickerRow(c, item, selected, options.Style)
-		}
-		row.Role(ui.RoleButton).Label(item.Label).Description(item.Detail)
-		if options.Disabled {
-			return
-		}
-		if options.OnHighlight != nil {
-			if _, _, over := row.PointerPosition(); over {
-				options.OnHighlight(index)
+func PickerRow(item PickerItem, selected func() bool, appearance PickerStyle) ui.Element {
+	row := ui.Column().Style(style.Width(style.Percent(100)), style.Height(style.Percent(100)), style.Gap(2),
+		style.Radius(min(8, appearance.Radius)), style.Padding(6, 12), style.Cursor(style.CursorPointer),
+		style.Background(func() style.Color {
+			if selected() {
+				return appearance.Selection
 			}
-		}
-		if row.Clicked() && row.ClickModifiers() == 0 {
-			clicked = index
-		}
-	}).Grow(1).Label(options.Label).Disabled(options.Disabled)
-	if options.Count == 0 && options.Empty != nil {
-		list.Children(options.Empty)
+			return style.Transparent
+		}),
+		style.Hover(style.Background(appearance.Selection)),
+	)
+	if appearance.Transition > 0 {
+		row.Style(ui.Animate(&ui.Transition{Colors: true, Animation: ui.Animation{Duration: appearance.Transition}}))
 	}
-	c.SetTheme(palette)
+	return row.Children(func() {
+		ui.Text(item.Label).Style(style.FontSize(13), style.TextColor(style.Palette.Text), style.SingleLine(true))
+		ui.Text(item.Detail).Style(style.FontSize(11), style.TextColor(style.Palette.TextMuted), style.SingleLine(true))
+	})
+}
 
-	if !options.Disabled && options.OnActivate != nil {
-		if clicked >= 0 {
-			options.OnActivate(clicked)
-		} else if list.Submitted() && options.Selected != nil {
-			options.OnActivate(*options.Selected)
+// PickerResults shows caller-supplied results and retains the visible rows by
+// key. The caller owns the current selection and refreshes Items as data changes.
+func PickerResults(options PickerResultsOptions) *ui.ListElement[PickerResult, any] {
+	context := ui.Current()
+	disabled := func() bool { return options.Disabled != nil && options.Disabled() }
+	list := ui.List(options.Items, func(item PickerResult) any { return item.Key }, func(item PickerResult, slot ui.ListRow) {
+		if options.RenderRow != nil {
+			options.RenderRow(item, slot.Selected)
+		} else {
+			PickerRow(item.PickerItem, slot.Selected, options.Style)
 		}
+		row := slot.Element().Role(ui.RoleButton).Label(item.Label).Description(item.Detail)
+		if options.OnHighlight != nil {
+			row.OnPointerMove(func(_, _ float32) {
+				if !disabled() {
+					options.OnHighlight(item)
+				}
+			})
+		}
+		if options.OnActivate != nil {
+			row.OnClick(func() {
+				if !disabled() && context.Modifiers() == 0 {
+					options.OnActivate(item)
+				}
+			})
+		}
+	})
+	if options.RowHeight > 0 {
+		list.RowHeight(options.RowHeight)
+	}
+	if options.Selected != nil {
+		list.Select(options.Selected)
+	}
+	list.SelectionColor(style.Transparent).SelectionTextColor(style.Palette.Text).
+		RowLabel(func(item PickerResult) string { return item.Label }).
+		RowStyle(style.Hover(style.Background(style.Transparent))).
+		Label(options.Label).Style(style.Grow(1)).Disabled(disabled)
+	if options.OnActivate != nil && options.Selected != nil {
+		list.OnShortcut(0, ui.KeyEnter, func() {
+			if !disabled() {
+				for _, item := range options.Items() {
+					if item.Key == options.Selected.Get() {
+						options.OnActivate(item)
+						return
+					}
+				}
+			}
+		})
 	}
 	return list
 }

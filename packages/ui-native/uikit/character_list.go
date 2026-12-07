@@ -1,9 +1,12 @@
 package uikit
 
 import (
+	"math"
 	"slices"
 
+	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
 )
 
 type CharacterGroup struct {
@@ -20,11 +23,54 @@ type characterListRow struct {
 
 // CharacterList renders visible glyph rows across all groups in one scrollable
 // viewport. Reset state when replacing the results of a search.
-func (k Kit) CharacterList(c *ui.Context, state *ui.ListState, width float32, groups []CharacterGroup, label, empty string, disabled bool, onSelect func(string)) {
+func (k Kit) CharacterList(c *ui.Context, state *patterns.VirtualListState, width func() float32, groups func() []CharacterGroup, label, empty string, disabled func() bool, onSelect func(string)) {
 	content := k.style("emojiContent")
 	title, group, grid := k.style("emojiGroupTitle"), k.style("emojiGroup"), k.style("emojiGrid")
-	width = max(1, width-content.Padding[1]-content.Padding[3])
 	gap := grid.ColumnGap
+	type model struct {
+		rows []characterListRow
+		keys []any
+	}
+	list := ui.NewMemo(func() *model {
+		available := max(1, width()-content.Padding[1]-content.Padding[3])
+		rows := characterRows(groups(), available, gap, content.RowGap)
+		keys := make([]any, len(rows))
+		for index := range rows {
+			keys[index] = index
+		}
+		return &model{rows: rows, keys: keys}
+	})
+	patterns.VirtualList(state, patterns.VirtualListOptions{
+		Label: label,
+		Items: func() []any { return list.Get().keys },
+		LayoutKey: func() uint64 { return uint64(math.Float32bits(width())) },
+		Empty: func() { text(c, empty, k.style("settingsLabel")).Style(s.AlignSelf(s.Center)) },
+		Row: func(row ui.ListRow) {
+			ui.Dynamic(func() {
+				rows := list.Get().rows
+				index := row.Index()
+				if index < 0 || index >= len(rows) {
+					return
+				}
+				item := rows[index]
+				if len(item.choices) == 0 {
+					ui.Column().Style(s.Width(s.Fill), s.Padding(item.top, 0, group.RowGap)).Children(func() {
+						paint(text(c, item.title, title).Style(s.Width(s.Fill)), title)
+					})
+					return
+				}
+				ui.Row().Style(s.Width(s.Fill), s.Padding(item.top, 0, 0), s.Gap(gap)).Children(func() {
+					for _, entry := range item.choices {
+						k.characterTile(c, entry, item.cell, disabled, onSelect)
+					}
+				})
+			})
+		},
+	})
+	state.List.Style(s.Padding(content.Padding[0], content.Padding[1:]...))
+}
+
+func characterRows(groups []CharacterGroup, width, gap, groupGap float32) []characterListRow {
 	var rows []characterListRow
 	for _, section := range groups {
 		if len(section.Choices) == 0 {
@@ -32,36 +78,18 @@ func (k Kit) CharacterList(c *ui.Context, state *ui.ListState, width float32, gr
 		}
 		top := float32(0)
 		if len(rows) > 0 {
-			top = content.RowGap
+			top = groupGap
 		}
 		rows = append(rows, characterListRow{title: section.Label, top: top})
 		columns := characterChoiceColumns(width, gap, section.Choices)
 		cell := (width - float32(columns-1)*gap) / float32(columns)
 		for choices := range slices.Chunk(section.Choices, columns) {
-			top := grid.ColumnGap
+			top := gap
 			if len(rows[len(rows)-1].choices) == 0 {
 				top = 0
 			}
 			rows = append(rows, characterListRow{choices: choices, top: top, cell: cell})
 		}
 	}
-	if len(rows) == 0 {
-		k.SettingsLabel(c, empty).AlignSelf(ui.Center)
-		return
-	}
-	ui.List(c, state, len(rows)).Grow(1).MinHeight(0).FillWidth().Padding(content.Padding[:]...).Label(label).
-		Rows(func(row ui.ListRow) {
-			ctx, item := row.Context, rows[row.Index]
-			if len(item.choices) == 0 {
-				ui.Column(ctx).FillWidth().Padding(item.top, 0, group.RowGap).Children(func() {
-					paint(text(ctx, item.title, title).FillWidth(), title)
-				})
-				return
-			}
-			ui.Row(ctx).FillWidth().Padding(item.top, 0, 0).Gap(gap).Children(func() {
-				for _, entry := range item.choices {
-					k.characterTile(ctx, entry, item.cell, disabled, onSelect)
-				}
-			})
-		})
+	return rows
 }

@@ -1,57 +1,79 @@
 package uikit
 
-import "github.com/egoist/mygo/ui"
+import (
+	"slices"
+
+	s "github.com/egoist/mygo/style"
+	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
+)
 
 type ThemeManagerOptions struct {
 	Label, BuiltinLabel, ImportedLabel    string
-	Active                                string
-	Builtins, Imported                    []SelectOption
+	Active                                func() string
+	Builtins                              []SelectOption
+	Imported                              func() []SelectOption
 	ImportLabel, ExportLabel, RemoveLabel string
-	LimitMessage                          string
-	Disabled, ImportDisabled              bool
+	LimitMessage                          func() string
+	Disabled, ImportDisabled              func() bool
 	OnChange                              func(string)
 	OnImport, OnExport, OnRemove          func()
 }
 
 // SettingsThemeManager groups preset and imported themes under the same themed controls.
-func (k Kit) SettingsThemeManager(c *ui.Context, width float32, options ThemeManagerOptions) {
-	ui.Column(c).FillWidth().Gap(12).Label(options.Label).Children(func() {
-		ui.Row(c).FillWidth().Wrap().AlignItems(ui.Center).Gap(8).Children(func() {
+func (k Kit) SettingsThemeManager(c *ui.Context, width func() float32, options ThemeManagerOptions) {
+	disabled := func() bool { return options.Disabled != nil && options.Disabled() }
+	ui.Column().Style(s.Width(s.Fill), s.Gap(12)).Label(options.Label).Children(func() {
+		ui.Row().Style(s.Width(s.Fill), s.Wrap(true), s.Align(s.Center), s.Gap(8)).Children(func() {
 			labelWidth := settingsTextWidth(c, options.Label, k.style("settingsLabel"))
-			k.SettingsLabel(c, options.Label).Basis(labelWidth).Grow(1).Shrink(0).MaxWidthPercent(100).MinWidth(0).Wrap()
-			if k.appearanceAction(c, options.ImportLabel, options.Disabled || options.ImportDisabled, false).Clicked() && options.OnImport != nil {
-				options.OnImport()
-			}
+			k.SettingsLabel(c, options.Label).Style(s.Basis(labelWidth), s.Grow(1), s.NoShrink(true),
+				s.MaxWidth(s.Percent(100)), s.MinWidth(0), s.Wrap(true))
+			k.appearanceAction(c, options.ImportLabel, func() bool {
+				return disabled() || options.ImportDisabled != nil && options.ImportDisabled()
+			}, false).OnClick(options.OnImport)
 		})
 		if len(options.Builtins) > 0 {
-			k.themeChoices(c, width, options.BuiltinLabel, options.Active, options.Builtins, options.Disabled, options.OnChange)
+			k.themeChoices(c, width, options.BuiltinLabel, options.Active, options.Builtins, disabled, options.OnChange)
 		}
-		if len(options.Imported) > 0 {
-			k.themeChoices(c, width, options.ImportedLabel, options.Active, options.Imported, options.Disabled, options.OnChange)
-		}
-		for _, option := range options.Imported {
-			if options.Active == option.Value {
-				ui.Row(c).FillWidth().Wrap().AlignItems(ui.Center).Gap(8).Label(option.Label).Children(func() {
-					if k.appearanceAction(c, options.ExportLabel, options.Disabled, false).Clicked() && options.OnExport != nil {
-						options.OnExport()
+		if options.Imported != nil {
+			ui.Dynamic(func() {
+				if imported := options.Imported(); len(imported) > 0 {
+					k.themeChoices(c, width, options.ImportedLabel, options.Active, imported, disabled, options.OnChange)
+				}
+			})
+			selectedImport := func() SelectOption {
+				if options.Active != nil {
+					active := options.Active()
+					imported := options.Imported()
+					if index := slices.IndexFunc(imported, func(option SelectOption) bool { return option.Value == active }); index >= 0 {
+						return imported[index]
 					}
-					if k.SettingsRemoveButton(c, options.RemoveLabel, false, options.Disabled).Height(36).Clicked() && options.OnRemove != nil {
-						options.OnRemove()
-					}
-				})
-				break
+				}
+				return SelectOption{}
 			}
+			ui.Show(func() bool { return selectedImport().Value != "" }, func() {
+				ui.Row().Style(s.Width(s.Fill), s.Wrap(true), s.Align(s.Center), s.Gap(8)).
+					Label(func() string { return selectedImport().Label }).Children(func() {
+					k.appearanceAction(c, options.ExportLabel, disabled, false).OnClick(options.OnExport)
+					k.SettingsRemoveButton(c, options.RemoveLabel, false, false).Disabled(disabled).
+						Style(s.Height(36), s.Disabled(s.Cursor(s.CursorDefault))).OnClick(options.OnRemove)
+				})
+			})
 		}
-		if options.LimitMessage != "" {
-			ui.Text(c, options.LimitMessage).Wrap()
+		if options.LimitMessage != nil {
+			ui.Show(func() bool { return options.LimitMessage() != "" }, func() {
+				ui.Text(options.LimitMessage).Style(s.Wrap(true))
+			})
 		}
 	})
 }
 
-func (k Kit) themeChoices(c *ui.Context, width float32, label, active string, options []SelectOption, disabled bool, onChange func(string)) {
+func (k Kit) themeChoices(c *ui.Context, width func() float32, label string, active func() string, options []SelectOption, disabled func() bool, onChange func(string)) {
 	const gap, minWidth = 8, 110
-	columns := min(len(options), max(1, int(width+gap)/(minWidth+gap)))
-	ui.Grid(c).FillWidth().Columns(columns).Gap(gap).Role(ui.RoleGroup).Label(label).Children(func() {
+	ui.Box().Style(s.Width(s.Fill), s.Columns(func() s.TrackList {
+		columns := min(len(options), max(1, int(width()+gap)/(minWidth+gap)))
+		return s.Repeat(columns, s.Fr(1))
+	}), s.Gap(gap)).Role(ui.RoleGroup).Label(label).Children(func() {
 		for _, option := range options {
 			k.settingsChoiceButton(c, "settingsChoiceCard", active, option, false, disabled, onChange)
 		}
@@ -59,32 +81,34 @@ func (k Kit) themeChoices(c *ui.Context, width float32, label, active string, op
 }
 
 type SettingsBackgroundOptions struct {
-	Label, ChooseLabel, ClearLabel, Filename string
-	Disabled                                 bool
-	OnChoose, OnClear                        func()
+	Label, ChooseLabel, ClearLabel string
+	Filename                       func() string
+	Disabled                       func() bool
+	OnChoose, OnClear              func()
 }
 
 func (k Kit) SettingsBackground(c *ui.Context, options SettingsBackgroundOptions, opacity func()) {
-	ui.Column(c).FillWidth().Gap(6).Padding(6, 0, 0).Children(func() {
-		ui.Row(c).FillWidth().Gap(8).Wrap().AlignItems(ui.Center).Children(func() {
-			k.SettingsLabel(c, options.Label).Grow(1).MinWidth(0).Wrap()
-			if k.appearanceAction(c, options.ChooseLabel, options.Disabled, true).Clicked() && options.OnChoose != nil {
-				options.OnChoose()
-			}
-			if options.Filename != "" && k.SettingsRemoveButton(c, options.ClearLabel, true, options.Disabled).Clicked() && options.OnClear != nil {
-				options.OnClear()
+	disabled := func() bool { return options.Disabled != nil && options.Disabled() }
+	hasFile := func() bool { return options.Filename != nil && options.Filename() != "" }
+	ui.Column().Style(s.Width(s.Fill), s.Gap(6), s.Padding(6, 0, 0)).Children(func() {
+		ui.Row().Style(s.Width(s.Fill), s.Gap(8), s.Wrap(true), s.Align(s.Center)).Children(func() {
+			k.SettingsLabel(c, options.Label).Style(s.Grow(1), s.MinWidth(0), s.Wrap(true))
+			k.appearanceAction(c, options.ChooseLabel, disabled, true).OnClick(options.OnChoose)
+			ui.Show(hasFile, func() {
+				k.SettingsRemoveButton(c, options.ClearLabel, true, false).Disabled(disabled).
+					Style(s.Disabled(s.Cursor(s.CursorDefault))).OnClick(options.OnClear)
+			})
+		})
+		ui.Show(hasFile, func() {
+			ui.Text(options.Filename).Style(s.Margin(4, 0, 0), s.FontSize(11), s.TextColor(s.Palette.TextMuted), s.Wrap(true))
+			if opacity != nil {
+				ui.Column().Style(s.Width(s.Fill), s.Margin(12, 0, 0)).Children(opacity)
 			}
 		})
-		if options.Filename != "" {
-			ui.Text(c, options.Filename).Margin(4, 0, 0).FontSize(11).TextColor(c.Theme().TextMuted).Wrap()
-			if opacity != nil {
-				ui.Column(c).FillWidth().Margin(12, 0, 0).Children(opacity)
-			}
-		}
 	})
 }
 
-func (k Kit) appearanceAction(c *ui.Context, label string, disabled, compact bool) ui.Element {
+func (k Kit) appearanceAction(c *ui.Context, label string, disabled func() bool, compact bool) ui.Element {
 	if compact {
 		return k.settingsAction(c, label, disabled, 28, &[4]float32{4, 8, 4, 8}, nil)
 	}
@@ -93,41 +117,40 @@ func (k Kit) appearanceAction(c *ui.Context, label string, disabled, compact boo
 
 // CompactSettingsAction draws a compact action with the current settings style.
 func (k Kit) CompactSettingsAction(c *ui.Context, label string, disabled bool) ui.Element {
-	return k.settingsAction(c, label, disabled, 28, &[4]float32{5, 10, 5, 10}, nil)
+	return k.settingsAction(c, label, func() bool { return disabled }, 28, &[4]float32{5, 10, 5, 10}, nil)
 }
 
 var settingsFolderIcon = icon("FolderOpen")
 
 func (k Kit) SettingsFolderAction(c *ui.Context, label, tooltip string, disabled bool) ui.Element {
-	return k.settingsAction(c, "", disabled, 28, &[4]float32{5, 10, 5, 10}, settingsFolderIcon).
+	return k.settingsAction(c, "", func() bool { return disabled }, 28, &[4]float32{5, 10, 5, 10}, settingsFolderIcon).
 		Label(label).Tooltip(tooltip)
 }
 
-func (k Kit) settingsAction(c *ui.Context, label string, disabled bool, height float32, padding *[4]float32, glyph *ui.SVG) ui.Element {
-	button := ui.ButtonBase(c).Label(label).Disabled(disabled).FocusRing(true).Center().Cursor(actionCursor(disabled))
-	widget := "updateAction"
-	if disabled {
-		widget += "Disabled"
-	} else if button.Hovered() {
-		widget += "Hover"
+func (k Kit) settingsAction(c *ui.Context, label string, disabled func() bool, height float32, padding *[4]float32, glyph *ui.SVG) ui.Element {
+	button := ui.ButtonBase().Label(label).Disabled(disabled).FocusRing(true).
+		Style(s.Align(s.Center), s.Justify(s.Center), s.Cursor(s.CursorPointer))
+	skin := func(name string) theme.WidgetStyle {
+		style := k.style(name)
+		if height > 0 {
+			style.Height = height
+		}
+		if padding != nil {
+			style.Padding = *padding
+		}
+		return style
 	}
-	style := k.style(widget)
-	if disabled {
-		// ButtonBase already reduces the opacity of disabled controls.
-		style.Opacity = 1
-	}
-	if height > 0 {
-		style.Height = height
-	}
-	if padding != nil {
-		style.Padding = *padding
-	}
-	paint(button.Height(style.Height).Gap(style.ColumnGap), k.animatePaint(button, style)).Children(func() {
+	normal, hover, muted := skin("updateAction"), skin("updateActionHover"), skin("updateActionDisabled")
+	// ButtonBase already dims disabled controls.
+	muted.Opacity = 1
+	button.Style(s.Height(normal.Height), s.Gap(normal.ColumnGap), s.Hover(widgetPaint(hover)),
+		s.Disabled(widgetPaint(muted), s.Cursor(s.CursorDefault)))
+	paint(button, k.animatePaint(button, normal)).Children(func() {
 		if glyph != nil {
-			ui.Icon(c, glyph).Size(14, 14).TextColor(styleColor(style.Text)).Shrink(0).PassThrough()
+			ui.Icon(glyph).Style(s.Width(14), s.Height(14), s.TextColor(styleColor(normal.Text)), s.NoShrink(true)).PassThrough(true)
 		}
 		if label != "" {
-			text(c, label, style).SingleLine().PassThrough()
+			text(c, label, normal).Style(s.SingleLine(true)).PassThrough(true)
 		}
 	})
 	return button

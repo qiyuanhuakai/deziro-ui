@@ -2,8 +2,9 @@ package uikit
 
 import (
 	"fmt"
-	"math"
+	"time"
 
+	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 )
@@ -12,7 +13,7 @@ type PreviewToolbarOptions struct {
 	Title, PinLabel, CloseLabel, OpacityLabel string
 	DragLabel                                 string
 	Pinned, PinPending                        bool
-	Opacity                                   *float64
+	Opacity                                   *ui.Signal[float64]
 	Image                                     *PreviewImage
 	ImageLabels                               ImageZoomLabels
 	OnPin, OnClose                            func()
@@ -25,7 +26,7 @@ type ViewerToolbarOptions struct {
 	Title, DragLabel, OpacityLabel string
 	Movable                        bool
 	Actions                        []ViewerToolbarAction
-	Opacity                        *float64
+	Opacity                        *ui.Signal[float64]
 	Zoom                           *ViewerMagnification
 	OnOpacityChange                func(float64)
 }
@@ -34,13 +35,14 @@ type ViewerToolbarAction struct {
 	Label            string
 	Icon             string
 	Active, Disabled bool
+	DisabledWhen     func() bool
 	Run              func()
 }
 
 type ViewerMagnification struct {
 	Labels ImageZoomLabels
-	Scale  float32
-	Fit    bool
+	Scale  func() float32
+	Fit    func() bool
 	Change func(scale float32)
 }
 
@@ -69,8 +71,11 @@ func (k Kit) PreviewToolbar(c *ui.Context, options PreviewToolbarOptions) ui.Ele
 		view.Actions = append(view.Actions, ViewerToolbarAction{Label: options.CloseLabel, Icon: "close", Run: options.OnClose})
 	}
 	if options.Image != nil {
-		scale, fit := options.Image.Zoom()
-		view.Zoom = &ViewerMagnification{Labels: options.ImageLabels, Scale: scale, Fit: fit, Change: options.Image.SetZoom}
+		view.Zoom = &ViewerMagnification{
+			Labels: options.ImageLabels, Change: options.Image.SetZoom,
+			Scale: func() float32 { scale, _ := options.Image.Zoom(); return scale },
+			Fit:   func() bool { _, fit := options.Image.Zoom(); return fit },
+		}
 	}
 	return k.ViewerToolbar(c, view)
 }
@@ -78,25 +83,25 @@ func (k Kit) PreviewToolbar(c *ui.Context, options PreviewToolbarOptions) ui.Ele
 // ViewerToolbar renders caller-supplied actions and controls in the themed
 // window toolbar. The optional magnification row stacks in narrow windows.
 func (k Kit) ViewerToolbar(c *ui.Context, options ViewerToolbarOptions) ui.Element {
-	width, _ := c.Size()
-	stackZoom := options.Zoom != nil && width <= 420
+	viewport := c.Size()
+	stackZoom := func() bool { return options.Zoom != nil && viewport.Get().Width <= 420 }
 	drawRow := func() {
-		title := ui.Row(c).MinWidth(20).Grow(1).Shrink(1).Gap(6).AlignItems(ui.Center).AlignSelf(ui.Stretch).Clip()
+		title := ui.Row().Style(s.MinWidth(20), s.Grow(1), s.Shrink(1), s.Gap(6), s.Align(s.Center), s.AlignSelf(s.Stretch), s.Overflow(s.Clip))
 		if options.Movable {
 			title.DragWindow().Tooltip(options.DragLabel)
 		}
 		title.Children(func() {
 			style := k.style("previewToolbarTitle")
-			ui.Icon(c, previewGrip).Size(14, 14).TextColor(c.Theme().TextMuted).PassThrough()
-			text(c, options.Title, style).SingleLine().MinWidth(0).Shrink(1).PassThrough()
+			ui.Icon(previewGrip).Style(s.Width(14), s.Height(14), s.TextColor(s.Palette.TextMuted)).PassThrough(true)
+			text(c, options.Title, style).Style(s.SingleLine(true), s.MinWidth(0), s.Shrink(1)).PassThrough(true)
 		})
 		if options.Opacity != nil {
 			k.previewOpacity(c, options)
 		}
-		if options.Zoom != nil && !stackZoom {
-			k.viewerMagnification(c, *options.Zoom)
+		if options.Zoom != nil {
+			ui.Show(func() bool { return !stackZoom() }, func() { k.viewerMagnification(c, *options.Zoom) })
 		}
-		ui.Row(c).Shrink(0).Gap(6).AlignItems(ui.Center).Children(func() {
+		ui.Row().Style(s.Shrink(0), s.Gap(6), s.Align(s.Center)).Children(func() {
 			for _, action := range options.Actions {
 				if action.Label == "" {
 					continue
@@ -105,24 +110,21 @@ func (k Kit) ViewerToolbar(c *ui.Context, options ViewerToolbarOptions) ui.Eleme
 				if action.Icon == "close" {
 					symbol = closeIcon
 				}
-				if k.previewButton(c, action.Label, action.Label, symbol, action.Active, action.Disabled).Clicked() && action.Run != nil {
-					action.Run()
+				button := k.previewButton(c, action.Label, action.Label, symbol, func() bool { return action.Active },
+					func() bool { return action.Disabled || action.DisabledWhen != nil && action.DisabledWhen() })
+				if action.Run != nil {
+					button.OnClick(action.Run)
 				}
 			}
 		})
 	}
-	var toolbar ui.Element
-	if stackZoom {
-		toolbar = ui.Column(c).Gap(6)
-	} else {
-		toolbar = ui.Row(c).Gap(4).AlignItems(ui.Center)
-	}
-	paint(toolbar.FillWidth().MinWidth(0).Role(ui.RoleToolbar).Label(options.Title), k.style("previewToolbar")).Children(func() {
-		if stackZoom {
-			ui.Row(c).FillWidth().Gap(4).AlignItems(ui.Center).Children(drawRow)
-			ui.Row(c).FillWidth().Justify(ui.End).Children(func() { k.viewerMagnification(c, *options.Zoom) })
-		} else {
-			drawRow()
+	toolbar := ui.Column().Style(s.Width(s.Percent(100)), s.MinWidth(0), s.Gap(6)).Role(ui.RoleToolbar).Label(options.Title)
+	paint(toolbar, k.style("previewToolbar")).Children(func() {
+		ui.Row().Style(s.Width(s.Percent(100)), s.Gap(4), s.Align(s.Center)).Children(drawRow)
+		if options.Zoom != nil {
+			ui.Show(stackZoom, func() {
+				ui.Row().Style(s.Width(s.Percent(100)), s.Justify(s.End)).Children(func() { k.viewerMagnification(c, *options.Zoom) })
+			})
 		}
 	})
 	return toolbar
@@ -130,27 +132,42 @@ func (k Kit) ViewerToolbar(c *ui.Context, options ViewerToolbarOptions) ui.Eleme
 
 // PreviewAction draws a toolbar icon in compact or floating previews.
 func (k Kit) PreviewAction(c *ui.Context, name, label string, active, disabled bool) ui.Element {
-	return k.previewButton(c, label, "", headerIcons[name], active, disabled)
+	return k.previewButton(c, label, "", headerIcons[name], func() bool { return active }, func() bool { return disabled })
 }
 
-func (k Kit) previewButton(c *ui.Context, label, value string, symbol *ui.SVG, active, disabled bool) ui.Element {
-	widget := "previewToolbarButton"
-	if active {
-		widget = "previewToolbarActive"
+func (k Kit) previewButton(c *ui.Context, label, value string, symbol *ui.SVG, active, disabled func() bool) ui.Element {
+	widget := func() string {
+		if symbol == nil {
+			return "previewToolbarActual"
+		}
+		if active() {
+			return "previewToolbarActive"
+		}
+		return "previewToolbarButton"
 	}
-	if symbol == nil {
-		widget = "previewToolbarActual"
+	button := ui.ButtonBase().Label(label).Tooltip(label).AccessSelected(active).Disabled(disabled).FocusRing(true).
+		Style(s.Cursor(func() s.CursorShape { return actionCursor(disabled()) }))
+	button.Style(s.Dynamic(func() s.Attr {
+		name := widget()
+		appearance := k.style(name)
+		attrs := []s.Attr{widgetPaint(appearance), s.MinWidth(appearance.Width), s.Height(appearance.Height),
+			s.X(appearance.TranslateX), s.Y(appearance.TranslateY), s.TextColor(styleColor(appearance.Text))}
+		if _, ok := k.widgets[name+"Hover"]; ok {
+			attrs = append(attrs, s.Hover(widgetPaint(k.style(name+"Hover"))))
+		}
+		if _, ok := k.widgets[name+"Pressed"]; ok {
+			attrs = append(attrs, s.Pressed(widgetPaint(k.style(name+"Pressed"))))
+		}
+		return s.Of(attrs...)
+	}))
+	if duration := time.Duration(k.palette().TransitionMs) * time.Millisecond; duration > 0 {
+		button.Style(ui.Animate(&ui.Transition{Colors: true, Pose: true, Animation: ui.Animation{Duration: duration}}))
 	}
-	style := k.style(widget)
-	button := ui.ButtonBase(c).Label(label).Tooltip(label).MinWidth(style.Width).Height(style.Height).Disabled(disabled).FocusRing(true).
-		Cursor(actionCursor(disabled))
-	style = k.buttonInteraction(button, widget, style)
-	k.paintTranslated(button, style)
 	button.Children(func() {
 		if symbol != nil {
-			ui.Icon(c, symbol).Size(14, 14).TextColor(styleColor(style.Text)).PassThrough()
+			ui.Icon(symbol).Style(s.Width(14), s.Height(14)).PassThrough(true)
 		} else {
-			text(c, value, style)
+			text(c, value, k.style("previewToolbarActual"))
 		}
 	})
 	return button
@@ -158,52 +175,61 @@ func (k Kit) previewButton(c *ui.Context, label, value string, symbol *ui.SVG, a
 
 func (k Kit) previewOpacity(c *ui.Context, options ViewerToolbarOptions) {
 	trackStyle, thumbStyle := k.style("previewOpacityTrack"), k.style("previewOpacityThumb")
-	ui.Row(c).Grow(1).MinWidth(90).MaxWidth(220).Gap(6).AlignItems(ui.Center).Children(func() {
-		ui.Icon(c, previewBlend).Size(14, 14).TextColor(c.Theme().TextMuted)
-		slider := ui.SliderBase(c, options.Opacity, 0, 100).Grow(1).MinWidth(40).MaxWidth(160).
-			Height(18).PaddingX(thumbStyle.Width / 2).Step(1).FocusRing(true).Label(options.OpacityLabel).Tooltip(options.OpacityLabel)
-		if slider.Changed() {
-			*options.Opacity = math.Round(*options.Opacity)
-			if options.OnOpacityChange != nil {
-				options.OnOpacityChange(*options.Opacity)
+	ui.Row().Style(s.Grow(1), s.MinWidth(90), s.MaxWidth(220), s.Gap(6), s.Align(s.Center)).Children(func() {
+		ui.Icon(previewBlend).Style(s.Width(14), s.Height(14), s.TextColor(s.Palette.TextMuted))
+		slider := ui.SliderBase(options.Opacity, 0, 100, ui.SliderOptions{Step: 1}).
+			Style(s.Grow(1), s.MinWidth(40), s.MaxWidth(160), s.Height(18), s.PaddingX(thumbStyle.Width/2)).
+			FocusRing(true).Label(options.OpacityLabel).Tooltip(options.OpacityLabel)
+		before := options.Opacity.Peek()
+		ui.Watch(options.Opacity.Get, func(value, _ float64) {
+			slider.Repaint()
+			if value != before {
+				before = value
+				if options.OnOpacityChange != nil {
+					options.OnOpacityChange(value)
+				}
 			}
-		}
+		})
 		slider.Draw(func(p *ui.Painter, r ui.Rect) {
 			track := ui.Rect{X: r.X, Y: r.Y + (r.H-trackStyle.Height)/2, W: r.W, H: trackStyle.Height}
 			p.Fill(track, styleColor(trackStyle.Fill), trackStyle.Radius)
-			p.Stroke(track, styleColor(trackStyle.Border), trackStyle.Radius, trackStyle.BorderWidth)
-			thumb := ui.Rect{X: r.X + max(0, r.W-thumbStyle.Width)*float32(*options.Opacity/100),
+			p.Border(track, styleColor(trackStyle.Border), trackStyle.BorderWidth, trackStyle.Radius)
+			thumb := ui.Rect{X: r.X + max(0, r.W-thumbStyle.Width)*float32(options.Opacity.Peek()/100),
 				Y: r.Y + (r.H-thumbStyle.Height)/2, W: thumbStyle.Width, H: thumbStyle.Height}
 			p.Fill(thumb, styleColor(thumbStyle.Fill), thumbStyle.Radius)
-			p.Stroke(thumb, styleColor(thumbStyle.Border), thumbStyle.Radius, thumbStyle.BorderWidth)
+			p.Border(thumb, styleColor(thumbStyle.Border), thumbStyle.BorderWidth, thumbStyle.Radius)
 		})
-		ui.Row(c).Width(32).Shrink(0).Justify(ui.End).Children(func() {
-			text(c, fmt.Sprintf("%.0f%%", *options.Opacity), k.style("previewToolbarTitle"))
+		ui.Row().Style(s.Width(32), s.Shrink(0), s.Justify(s.End)).Children(func() {
+			styledText(ui.Text(func() string { return fmt.Sprintf("%.0f%%", options.Opacity.Get()) }), k.style("previewToolbarTitle"))
 		})
 	})
 }
 
 func (k Kit) viewerMagnification(c *ui.Context, zoom ViewerMagnification) {
-	ui.Row(c).Shrink(0).Gap(4).AlignItems(ui.Center).Children(func() {
-		scale, fitted, labels := controls.BoundMagnification(zoom.Scale), zoom.Fit, zoom.Labels
-		if k.previewButton(c, labels.Out, "", previewMinus, false, scale <= 0.1 || zoom.Change == nil).Clicked() {
-			zoom.Change(controls.BoundMagnification(scale * 0.8))
+	ui.Row().Style(s.Shrink(0), s.Gap(4), s.Align(s.Center)).Children(func() {
+		scale := func() float32 {
+			if zoom.Scale == nil {
+				return 1
+			}
+			return controls.BoundMagnification(zoom.Scale())
 		}
-		value := labels.FitLabel
-		if !fitted {
-			value = fmt.Sprintf("%.0f%%", float64(scale)*100)
-		}
-		ui.Row(c).Width(35).Center().Children(func() {
-			text(c, value, k.style("previewToolbarTitle"))
+		fitted := func() bool { return zoom.Fit != nil && zoom.Fit() }
+		unselected := func() bool { return false }
+		disabled := func() bool { return zoom.Change == nil }
+		labels := zoom.Labels
+		k.previewButton(c, labels.Out, "", previewMinus, unselected, func() bool { return scale() <= .1 || disabled() }).
+			OnClick(func() { zoom.Change(controls.BoundMagnification(scale() * .8)) })
+		ui.Row().Style(s.Width(35), s.Align(s.Center), s.Justify(s.Center)).Children(func() {
+			styledText(ui.Text(func() string {
+				if fitted() {
+					return labels.FitLabel
+				}
+				return fmt.Sprintf("%.0f%%", float64(scale())*100)
+			}), k.style("previewToolbarTitle"))
 		})
-		if k.previewButton(c, labels.In, "", previewPlus, false, scale >= 8 || zoom.Change == nil).Clicked() {
-			zoom.Change(controls.BoundMagnification(scale * 1.25))
-		}
-		if k.previewButton(c, labels.Fit, "", previewFit, fitted, zoom.Change == nil).Clicked() {
-			zoom.Change(0)
-		}
-		if k.previewButton(c, labels.Actual, "100%", nil, false, zoom.Change == nil).Clicked() {
-			zoom.Change(1)
-		}
+		k.previewButton(c, labels.In, "", previewPlus, unselected, func() bool { return scale() >= 8 || disabled() }).
+			OnClick(func() { zoom.Change(controls.BoundMagnification(scale() * 1.25)) })
+		k.previewButton(c, labels.Fit, "", previewFit, fitted, disabled).OnClick(func() { zoom.Change(0) })
+		k.previewButton(c, labels.Actual, "100%", nil, unselected, disabled).OnClick(func() { zoom.Change(1) })
 	})
 }

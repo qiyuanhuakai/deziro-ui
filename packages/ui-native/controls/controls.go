@@ -4,6 +4,7 @@ package controls
 import (
 	"strings"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
@@ -96,9 +97,9 @@ func (k Kit) controlDimensions() (height, padding float32) {
 // the children finish. The column is transparent unless the caller paints it.
 func (k Kit) Scope(c *ui.Context) ui.Element {
 	if k.interfaceFont != "" {
-		return ui.Themed(c, k.Theme(c)).Background(ui.Transparent)
+		return ui.Themed(func() *ui.Theme { return k.Theme(c) }).Style(style.Background(style.Transparent))
 	}
-	return ui.Themed(c, k.appearance).Background(ui.Transparent)
+	return ui.Themed(k.appearance).Style(style.Background(style.Transparent))
 }
 
 // Capture copies the nearest resolved palette for an overlay drawn later.
@@ -109,33 +110,26 @@ func (k Kit) Capture(c *ui.Context) Kit {
 }
 
 type ButtonOptions struct {
-	Label    string
-	Primary  bool
-	Busy     bool
-	Disabled bool
-	Invalid  bool
+	Label       string
+	Primary     bool
+	Busy        bool
+	Disabled    bool
+	Invalid     bool
+	visualLabel func() string
 }
 
 func (k Kit) Button(c *ui.Context, options ButtonOptions) ui.Element {
 	disabled := options.Disabled || options.Busy
-	return k.styleButton(c, ui.ButtonBase(c), options, disabled)
+	return k.styleButton(c, ui.ButtonBase(), options, disabled)
 }
 
 func (k Kit) styleButton(c *ui.Context, button ui.Element, options ButtonOptions, disabled bool) ui.Element {
-	return k.styleButtonPart(c, button, options, disabled, false)
+	return k.styleButtonPart(c, button, options, disabled, false, nil)
 }
 
-func (k Kit) styleButtonPart(c *ui.Context, button ui.Element, options ButtonOptions, disabled, tab bool) ui.Element {
-	palette := k.Theme(c)
-	component := "button"
-	if options.Primary {
-		component = "primaryButton"
-	}
+func (k Kit) styleButtonPart(c *ui.Context, button ui.Element, options ButtonOptions, disabled, tab bool, active func() bool) ui.Element {
 	height, padding := k.controlDimensions()
 	if tab && k.recipes != nil {
-		if k.recipes.components["tab"] != nil {
-			component = "tab"
-		}
 		if k.recipes.tabHeight > 0 {
 			height = k.recipes.tabHeight
 			if k.compact {
@@ -143,55 +137,84 @@ func (k Kit) styleButtonPart(c *ui.Context, button ui.Element, options ButtonOpt
 			}
 		}
 	}
-	button.Label(options.Label).Disabled(disabled).
-		Height(height).PaddingX(padding).Radius(k.componentRadius(component, palette.Radius)).FocusRing(true)
+	button.Label(options.Label).Disabled(disabled).FocusRing(true).
+		Style(style.Height(height), style.PaddingX(padding), style.Align(style.Center), style.Justify(style.Center),
+			style.Cursor(style.CursorPointer), style.Disabled(style.Cursor(style.CursorDefault)),
+			style.Dynamic(func() style.Attr {
+				palette := k.Theme(c)
+				primary := options.Primary || active != nil && active()
+				component := "button"
+				if primary {
+					component = "primaryButton"
+				}
+				if tab && k.recipes != nil && k.recipes.components["tab"] != nil {
+					component = "tab"
+				}
+				state := controlState{selected: component == "tab" && primary, invalid: options.Invalid}
+				return style.Of(style.Radius(k.componentRadius(component, palette.Radius)),
+					interactivePaint(state, func(state controlState) style.Attr {
+						return k.buttonPaint(palette, component, primary, tab, state)
+					}))
+			}))
+	button.Children(func() {
+		label := ui.Text(func() string {
+			if options.visualLabel != nil {
+				return options.visualLabel()
+			}
+			return options.Label
+		}).PassThrough(true)
+		if tab {
+			label.Style(style.Font(func() string { return k.Theme(c).Font }))
+		}
+	})
+	return button
+}
+
+func (k Kit) buttonPaint(palette *ui.Theme, component string, primary, tab bool, state controlState) style.Attr {
 	fill, text := palette.Surface, palette.Text
-	if options.Primary {
+	if primary {
 		fill, text = palette.Accent, palette.AccentText
 	}
-	if disabled {
+	switch {
+	case state.disabled:
 		text = palette.TextMuted
-	} else {
-		button.Cursor(ui.CursorPointer)
-		if button.Pressed() {
-			fill = palette.SurfacePressed
-			if options.Primary {
-				fill = palette.AccentPressed
-			}
-		} else if button.Hovered() {
-			fill = palette.SurfaceHover
-			if options.Primary {
-				fill = palette.AccentHover
-			}
+	case state.pressed:
+		fill = palette.SurfacePressed
+		if primary {
+			fill = palette.AccentPressed
+		}
+	case state.hovered:
+		fill = palette.SurfaceHover
+		if primary {
+			fill = palette.AccentHover
 		}
 	}
-	border, width := palette.Border, float32(1)
-	style := paint{fill: fill, text: text, border: border}
+	appearance, width := paint{fill: fill, text: text, border: palette.Border}, float32(1)
 	if k.recipes != nil {
-		style = k.recipes.paint(component, style, controlState{
-			selected: component == "tab" && options.Primary, hovered: button.Hovered(), pressed: button.Pressed(),
-			invalid: options.Invalid, disabled: disabled,
-		})
+		appearance = k.recipes.paint(component, appearance, state)
 		width = k.recipes.borderWidth
 		if tab {
 			width = k.recipes.tabBorderWidth
 		}
-		if component == "tab" && k.hasSurfaceOpacity && k.recipes.tabSurfaceOpacityReference > 0 && style.gradient == nil {
+		if component == "tab" && k.hasSurfaceOpacity && k.recipes.tabSurfaceOpacityReference > 0 && appearance.gradient == nil {
 			role := k.recipes.components["tab"]["default"].Fill
-			if style.fillRole == role {
+			if appearance.fillRole == role {
 				reference := k.recipes.tabSurfaceOpacityReference
-				style.fill.A = uint8(min(255, (int(style.fill.A)*k.surfaceOpacity+reference/2)/reference))
+				appearance.fill.A = uint8(min(255, (int(appearance.fill.A)*k.surfaceOpacity+reference/2)/reference))
 			}
 		}
 	}
-	style.applyDecoration(button, k.recipes).Border(width, style.border).Center()
-	button.Children(func() {
-		label := ui.Text(c, options.Label).TextColor(style.text).PassThrough()
-		if tab && palette.Font != "" {
-			label.Font(palette.Font)
-		}
-	})
-	return button
+	return appearance.attributes(k.recipes, width)
+}
+
+func interactivePaint(base controlState, draw func(controlState) style.Attr) style.Attr {
+	hover := base
+	hover.hovered = true
+	pressed := hover
+	pressed.pressed = true
+	disabled := base
+	disabled.disabled = true
+	return style.Of(draw(base), style.Hover(draw(hover)), style.Pressed(draw(pressed)), style.Disabled(draw(disabled)))
 }
 
 type FieldOptions struct {
@@ -205,26 +228,30 @@ type FieldOptions struct {
 	Monospace   bool
 }
 
-func (k Kit) Field(c *ui.Context, value *string, options FieldOptions) ui.Element {
-	field := ui.TextInputBase(c, value).Label(options.Label).Placeholder(options.Placeholder).Disabled(options.Disabled).
-		ReadOnly(options.ReadOnly).Description(options.Description).Error(options.Error).Invalid(options.Invalid || options.Error != "")
+func (k Kit) Field(c *ui.Context, value *ui.Signal[string], options FieldOptions) ui.Element {
+	input := ui.TextInputBase(value).Placeholder(options.Placeholder).ReadOnly(options.ReadOnly)
+	field := input.Element.Label(options.Label).Disabled(options.Disabled).
+		Description(options.Description).Error(options.Error).Invalid(options.Invalid || options.Error != "")
 	if options.Monospace {
-		field.Font(k.MonospaceFont())
+		field.Style(style.Font(k.MonospaceFont()))
 	}
 	return k.paintField(c, field, options)
 }
 
 func (k Kit) paintField(c *ui.Context, field ui.Element, options FieldOptions) ui.Element {
-	palette := k.Theme(c)
 	height, padding := k.controlDimensions()
-	invalid := options.Invalid || options.Error != ""
-	field.Height(height).PaddingX(padding).Radius(k.componentRadius("field", palette.Radius)).FocusRing(true)
-	style, width := paint{fill: palette.Surface, text: palette.Text, border: palette.Border}, float32(1)
-	if k.recipes != nil {
-		style = k.recipes.paint("field", style, controlState{
-			hovered: field.Hovered(), pressed: field.Pressed(), invalid: invalid, disabled: options.Disabled,
-		})
-		width = k.recipes.borderWidth
-	}
-	return style.applyDecoration(field, k.recipes).Border(width, style.border).TextColor(style.text)
+	return field.DimDisabled(false).FocusRing(true).Style(style.Height(height), style.PaddingX(padding),
+		style.Dynamic(func() style.Attr {
+			palette := k.Theme(c)
+			base := controlState{invalid: options.Invalid || options.Error != ""}
+			return style.Of(style.Radius(k.componentRadius("field", palette.Radius)),
+				interactivePaint(base, func(state controlState) style.Attr {
+					appearance, width := paint{fill: palette.Surface, text: palette.Text, border: palette.Border}, float32(1)
+					if k.recipes != nil {
+						appearance = k.recipes.paint("field", appearance, state)
+						width = k.recipes.borderWidth
+					}
+					return appearance.attributes(k.recipes, width)
+				}))
+		}))
 }

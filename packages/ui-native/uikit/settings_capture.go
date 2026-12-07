@@ -1,6 +1,7 @@
 package uikit
 
 import (
+	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
 )
@@ -9,8 +10,8 @@ var captureCamera = icon("Camera")
 
 // CaptureSettingsHeading identifies the capture settings in both pane layouts.
 func (k Kit) CaptureSettingsHeading(c *ui.Context, label string) {
-	k.SettingsField(c, SettingsFieldOptions{}).MinHeight(34).ColumnSpan(-1).Children(func() {
-		k.SettingsLabel(c, label).Wrap()
+	k.SettingsField(c, SettingsFieldOptions{}).Style(s.MinHeight(34), s.ColumnSpan(-1)).Children(func() {
+		k.SettingsLabel(c, label).Style(s.Wrap(true))
 	})
 }
 
@@ -22,19 +23,16 @@ type CaptureSettingsActionsOptions struct {
 }
 
 func (k Kit) CaptureSettingsActions(c *ui.Context, options CaptureSettingsActionsOptions) {
-	k.SettingsField(c, SettingsFieldOptions{Detail: true}).ColumnSpan(-1).Children(func() {
+	k.SettingsField(c, SettingsFieldOptions{Detail: true}).Style(s.ColumnSpan(-1)).Children(func() {
 		k.SettingsDetailLabel(c, options.Label)
-		ui.Row(c).AlignItems(ui.Center).Wrap().Gap(8).MinWidth(0).Children(func() {
-			if k.settingsAction(c, options.Region, options.Disabled, 0, nil, captureCamera).Clicked() && options.OnRegion != nil {
-				options.OnRegion()
-			}
-			if k.settingsAction(c, options.Full, options.Disabled, 0, nil, captureCamera).Clicked() && options.OnFull != nil {
-				options.OnFull()
-			}
+		ui.Row().Style(s.Align(s.Center), s.Wrap(true), s.Gap(8), s.MinWidth(0)).Children(func() {
+			disabled := func() bool { return options.Disabled }
+			k.settingsAction(c, options.Region, disabled, 0, nil, captureCamera).OnClick(options.OnRegion)
+			k.settingsAction(c, options.Full, disabled, 0, nil, captureCamera).OnClick(options.OnFull)
 		})
 	})
 	if options.Error != "" {
-		ui.Text(c, options.Error).ColumnSpan(-1).TextColor(c.Theme().Danger).Wrap()
+		ui.Text(options.Error).Style(s.ColumnSpan(-1), s.TextColor(s.Palette.Danger), s.Wrap(true))
 	}
 }
 
@@ -45,29 +43,27 @@ type CaptureEngineStatusOptions struct {
 }
 
 func (k Kit) CaptureEngineStatus(c *ui.Context, options CaptureEngineStatusOptions) {
-	k.SettingsField(c, SettingsFieldOptions{}).ColumnSpan(-1).Children(func() {
+	k.SettingsField(c, SettingsFieldOptions{}).Style(s.ColumnSpan(-1)).Children(func() {
 		k.SettingsDetailLabel(c, options.Label)
-		patterns.StatusActions(c, options.Status, options.Available, func() {
-			if k.CompactSettingsAction(c, options.Retry, options.Disabled).Clicked() && options.OnRetry != nil {
-				options.OnRetry()
-			}
+		patterns.StatusActions(options.Status, options.Available, func() {
+			k.CompactSettingsAction(c, options.Retry, options.Disabled).OnClick(options.OnRetry)
 		})
 	})
 }
 
-func (k Kit) SettingsStatusBadge(c *ui.Context, label string, available bool) {
-	patterns.StatusBadge(c, label, available)
+func (k Kit) SettingsStatusBadge(_ *ui.Context, label string, available bool) {
+	patterns.StatusBadge(label, available)
 }
 
 func (k Kit) FixedCaptureRenderer(c *ui.Context, label, value string) {
 	k.SettingsField(c, SettingsFieldOptions{Detail: true}).Children(func() {
 		k.SettingsDetailLabel(c, label)
-		ui.Text(c, value).FontSize(12).TextColor(c.Theme().TextMuted).Wrap()
+		ui.Text(value).Style(s.FontSize(12), s.TextColor(s.Palette.TextMuted), s.Wrap(true))
 	})
 }
 
 // SettingsDetailLabel keeps the label width consistent in horizontal detail rows.
 func (k Kit) SettingsDetailLabel(c *ui.Context, label string) {
 	// The horizontal settings label reserves the same 9 em as its Web counterpart.
-	k.SettingsLabel(c, label).Width(144).MaxWidthPercent(100).Grow(1).Shrink(0).Wrap()
+	k.SettingsLabel(c, label).Style(s.Width(144), s.MaxWidth(s.Percent(100)), s.Grow(1), s.NoShrink(true), s.Wrap(true))
 }

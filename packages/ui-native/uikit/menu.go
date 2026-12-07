@@ -1,66 +1,89 @@
 package uikit
 
 import (
-	"slices"
-
+	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/menutree"
-	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
 type MenuAction struct {
 	Label    string
 	Disabled bool
 	Run      func()
-	Children []MenuAction
+	Children    []MenuAction
+	ChildrenFor func() []MenuAction
 }
 
+// ContextMenu keeps the open state of a menu independently of its window view.
 type ContextMenu struct {
-	actions func() []MenuAction
-	x, y    float32
-	root    int
-	active  int
-	child   int
-	pointer ui.Point
+	open *ui.Signal[bool]
 }
 
-func (m *ContextMenu) Active() bool { return m.actions != nil }
-func (m *ContextMenu) Close()       { *m = ContextMenu{} }
+func (m *ContextMenu) Active() bool { return m.open != nil && m.open.Get() }
 
-func (m *ContextMenu) Open(anchor ui.Element, actions func() []MenuAction) {
-	bounds := anchor.Bounds()
-	x, y := float32(0), bounds.H
-	if px, py, ok := anchor.PointerPosition(); ok {
-		x, y = px, py
+func (m *ContextMenu) Close() {
+	if m.open != nil {
+		m.open.Set(false)
 	}
-	x, y = bounds.X+x, bounds.Y+y
-	*m = ContextMenu{actions: actions, x: x, y: y, root: -1, active: -1, pointer: ui.Point{X: x, Y: y}}
 }
 
-// AttachContextMenu gives an existing element a themed context menu. It asks for
-// the current actions only while open and preserves the Kit's resolved paint.
-func (k Kit) AttachContextMenu(c *ui.Context, target ui.Element, open *bool, actions func() []MenuAction) {
-	menu := ui.ContextMenuBase(c, target, open)
-	menu.Popup(func(panel ui.Element) {
-		width, height := c.Size()
-		rootStyle, childStyle := k.style("contextMenu"), k.style("contextSubmenu")
-		menutree.Draw(c, menu, panel, attachedMenuActions(actions()), menutree.Skin{
+// AttachContextMenu requests the current actions only when the context menu opens.
+func (k Kit) AttachContextMenu(c *ui.Context, target ui.Element, open *ui.Signal[bool], actions func() []MenuAction) {
+	k.menuPopup(c, ui.ContextMenuBase(target, open), actions, ui.Placement{EdgeMargin: 6})
+}
+
+// TagToolbarMenu opens the shared two-level menu below the existing toolbar button.
+func (k Kit) TagToolbarMenu(c *ui.Context, state *ContextMenu, action HeaderAction, actions func() []MenuAction) {
+	if state.open == nil {
+		state.open = ui.NewSignal(false)
+	}
+	menu := ui.MenuBase(state.open)
+	k.paintTagToolbarButton(c, menu.Trigger, action)
+	k.menuPopup(c, menu, actions, ui.Placement{Offset: 4, EdgeMargin: 6})
+}
+
+func (k Kit) menuPopup(c *ui.Context, menu *ui.MenuParts, actions func() []MenuAction, place ui.Placement) {
+	size := c.Size()
+	rootStyle, childStyle := k.style("contextMenu"), k.style("contextSubmenu")
+	menu.Popup(func(rootPanel ui.Element) {
+		rootLayout := rootPanel.Size()
+		menutree.Draw(menu, rootPanel, attachedMenuActions(actions()), menutree.Skin{
 			Panel: func(panel ui.Element, submenu, sideBySide bool) {
-				_, rootWidth, _, childWidth := contextMenuColumns(0, width, rootStyle.Width, childStyle.Width, sideBySide)
-				style, panelWidth, limit := rootStyle, rootWidth, height
+				appearance := rootStyle
 				if submenu {
-					style, panelWidth, limit = childStyle, childWidth, min(332, height)
+					appearance = childStyle
 				}
-				paint(panel.Width(panelWidth).MaxHeight(max(0, limit-12)).AttachEdgeMargin(6), style)
+				paint(panel, appearance).Style(s.Overflow(s.Scroll), s.Width(func() float32 {
+					space := max(0, size.Get().Width-12)
+					if !sideBySide {
+						return min(rootStyle.Width, space)
+					}
+					remaining := max(0, space-4)
+					root := rootStyle.Width
+					if root+childStyle.Width > remaining {
+						root = min(root, remaining/2)
+					}
+					if submenu {
+						actual := rootLayout.Get()
+						bounds := rootPanel.Bounds()
+						right := size.Get().Width - bounds.X - actual.Width - 10
+						left := bounds.X - 10
+						return min(childStyle.Width, remaining-root, max(0, left, right))
+					}
+					return root
+				}), s.MaxHeight(func() float32 {
+					limit := size.Get().Height
+					if submenu {
+						limit = min(332, limit)
+					}
+					return max(0, limit-12)
+				}))
 			},
 			Item: func(row ui.Element, action menutree.Action, submenu bool) {
-				// A focused tooltip becomes the top overlay and receives Escape
-				// ahead of the menu. Wrap long labels inside the scrollable panel.
-				row.Cursor(actionCursor(action.Unavailable()))
-				k.paintContextMenuItem(c, row, action.Label, submenu, row.Highlighted(), action.Unavailable(), len(action.Children) != 0, true)
+				k.paintContextMenuItem(c, row, action, submenu)
 			},
 		})
-	})
+	}, place)
 }
 
 func attachedMenuActions(actions []MenuAction) []menutree.Action {
@@ -72,214 +95,31 @@ func attachedMenuActions(actions []MenuAction) []menutree.Action {
 		rows[i] = menutree.Action{
 			Label: action.Label, Disabled: action.Disabled, Children: attachedMenuActions(action.Children), Run: action.Run,
 		}
+		if action.ChildrenFor != nil {
+			rows[i].ChildrenFor = func() []menutree.Action { return attachedMenuActions(action.ChildrenFor()) }
+		}
 	}
 	return rows
 }
 
-// ContextMenu keeps the root and its submenu in the same overlay, in separate
-// scroll regions. Space for the submenu is reserved when positioning the root.
-func (k Kit) ContextMenu(c *ui.Context, menu *ContextMenu, dismiss string) {
-	if !menu.Active() {
-		return
-	}
-	actions := menu.actions()
-	if menu.root < 0 || menu.root >= len(actions) || actions[menu.root].Disabled {
-		menu.root = nextMenuAction(actions, -1, 1)
-		menu.active = -1
-	}
-	if menu.active >= 0 && len(actions[menu.active].Children) == 0 {
-		menu.active = -1
-	}
-	width, height := c.Size()
-	rootStyle, childStyle := k.style("contextMenu"), k.style("contextSubmenu")
-	rootItem, childItem := k.style("contextMenuItem"), k.style("contextSubmenuItem")
-	hasChildren := slices.ContainsFunc(actions, func(action MenuAction) bool { return len(action.Children) > 0 })
-	left, rootWidth, childLeft, childWidth := contextMenuColumns(menu.x, width, rootStyle.Width, childStyle.Width, hasChildren)
-	rootHeight := menuHeight(rootStyle, rootItem, height, len(actions))
-	top := max(6, min(menu.y, height-rootHeight-6))
-	ui.Overlay(c, func() {
-		overlay := ui.Column(c).Absolute().Top(0).Left(0).Right(0).Bottom(0).Focusable().Modal()
-		overlay.Children(func() {
-			backdrop := ui.ButtonBase(c).Label(dismiss).Absolute().Top(0).Left(0).Right(0).Bottom(0)
-			if backdrop.Clicked() || backdrop.RightClicked() || overlay.Shortcut(0, ui.KeyEscape) {
-				menu.Close()
-				return
-			}
-			keyboard := menu.navigate(overlay, actions)
-			if !menu.Active() {
-				return
-			}
-			x, y, hasPointer := overlay.PointerPosition()
-			pointer := ui.Point{X: x, Y: y}
-			moved := !keyboard && hasPointer && pointer != menu.pointer
-			if hasPointer {
-				menu.pointer = pointer
-			}
-
-			childTop := top
-			k.menuPanel(c, rootStyle, left, top, rootWidth, rootHeight, func() {
-				for index, action := range actions {
-					item := k.menuItem(c, menu, action, false, menu.root == index, menu.active == index)
-					if !action.Disabled && (moved && item.Hovered() || len(action.Children) > 0 && item.Clicked()) {
-						menu.root = index
-						if len(action.Children) == 0 {
-							menu.active = -1
-						} else if menu.active != index {
-							menu.openSubmenu(action)
-						}
-						c.Invalidate()
-					}
-					if keyboard && menu.root == index && (menu.active < 0 || menu.child < 0) {
-						item.Focus().ScrollIntoView()
-					}
-					if menu.active == index {
-						childTop = item.Bounds().Y
-					}
-				}
-			})
-			if !menu.Active() || menu.active < 0 {
-				return
-			}
-			children := actions[menu.active].Children
-			childHeight := menuHeight(childStyle, childItem, min(height, 332), len(children))
-			childTop = max(6, min(childTop, height-childHeight-6))
-			k.menuPanel(c, childStyle, childLeft, childTop, childWidth, childHeight, func() {
-				for index, action := range children {
-					item := k.menuItem(c, menu, action, true, menu.child == index, false)
-					if keyboard && menu.child == index {
-						item.Focus().ScrollIntoView()
-					}
-					if moved && !action.Disabled && item.Hovered() {
-						menu.child = index
-						c.Invalidate()
-					}
-				}
-			})
-		})
-	})
-}
-
-func (m *ContextMenu) openSubmenu(action MenuAction) {
-	m.active = m.root
-	m.child = nextMenuAction(action.Children, -1, 1)
-}
-
-func (m *ContextMenu) navigate(keys ui.Element, root []MenuAction) bool {
-	down := keys.Shortcut(0, ui.KeyDown)
-	up := keys.Shortcut(0, ui.KeyUp)
-	right := keys.Shortcut(0, ui.KeyRight)
-	left := keys.Shortcut(0, ui.KeyLeft)
-	enter := keys.Shortcut(0, ui.KeyEnter)
-	if !down && !up && !right && !left && !enter {
-		return false
-	}
-	level, selected := root, &m.root
-	if m.active >= 0 {
-		level, selected = root[m.active].Children, &m.child
-	}
-	switch {
-	case down:
-		*selected = nextMenuAction(level, *selected, 1)
-	case up:
-		*selected = nextMenuAction(level, *selected, -1)
-	case left:
-		m.active = -1
-	case (right || enter) && m.active < 0 && m.root >= 0 && len(root[m.root].Children) != 0:
-		m.openSubmenu(root[m.root])
-	case enter && *selected >= 0 && *selected < len(level) && !level[*selected].Disabled:
-		m.activate(level[*selected])
-	}
-	return true
-}
-
-func nextMenuAction(actions []MenuAction, index, direction int) int {
-	if index < 0 && direction < 0 {
-		index = 0
-	}
-	for range actions {
-		index = (index + direction + len(actions)) % len(actions)
-		if !actions[index].Disabled {
-			return index
-		}
-	}
-	return -1
-}
-
-func (m *ContextMenu) activate(action MenuAction) {
-	if action.Run != nil {
-		m.Close()
-		action.Run()
-	}
-}
-
-func contextMenuColumns(x, viewport, root, child float32, hasChildren bool) (left, rootWidth, childLeft, childWidth float32) {
-	const edge, gap = 6, 4
-	space := max(0, viewport-edge*2)
-	if !hasChildren {
-		root = min(root, space)
-		return max(edge, min(x, viewport-root-edge)), root, 0, 0
-	}
-	if available := max(0, space-gap); root+child > available {
-		root = min(root, available/2)
-		child = min(child, available-root)
-	}
-	right := max(edge, min(x, viewport-edge-root-gap-child))
-	left = max(edge+child+gap, min(x, viewport-edge-root))
-	if x-right <= left-x {
-		return right, root, right + root + gap, child
-	}
-	return left, root, left - child - gap, child
-}
-
-func menuHeight(surface, item theme.WidgetStyle, viewport float32, count int) float32 {
-	return min(max(0, viewport-12), item.Height*float32(count)+surface.Padding[0]+surface.Padding[2]+2*surface.BorderWidth)
-}
-
-func (k Kit) menuPanel(c *ui.Context, style theme.WidgetStyle, x, y, width, height float32, content func()) {
-	paint(ui.Column(c).Absolute().Left(x).Top(y).Size(width, height).Role(ui.RoleMenu), style).Children(func() {
-		ui.Scroll(c).Fill().MinHeight(0).Children(content)
-	})
-}
-
-func (k Kit) menuItem(c *ui.Context, menu *ContextMenu, action MenuAction, submenu, selected, expanded bool) ui.Element {
-	item := ui.ButtonBase(c).Label(action.Label).Tooltip(action.Label).
-		Role(ui.RoleMenuItem).Disabled(action.Disabled).Cursor(actionCursor(action.Disabled))
-	if len(action.Children) > 0 {
-		item.Expanded(expanded)
-	}
-	k.paintContextMenuItem(c, item, action.Label, submenu, selected, action.Disabled, len(action.Children) != 0, false)
-	if len(action.Children) == 0 && item.Clicked() {
-		menu.activate(action)
-	}
-	return item
-}
-
-func (k Kit) paintContextMenuItem(c *ui.Context, item ui.Element, label string, submenu, selected, disabled, branch, wrap bool) {
+func (k Kit) paintContextMenuItem(c *ui.Context, item ui.Element, action menutree.Action, submenu bool) {
 	widget := "contextMenuItem"
 	if submenu {
 		widget = "contextSubmenuItem"
 	}
-	style := k.style(widget)
-	item.FillWidth()
-	if wrap {
-		item.MinHeight(style.Height)
-	} else {
-		item.Height(style.Height)
-	}
-	if selected || item.FocusVisible() {
-		style = k.style(widget + "Active")
-	}
-	if disabled {
-		style.Text = rgba(c.Theme().TextMuted)
-	}
-	paint(item.AlignItems(ui.Center).Gap(4), k.animatePaint(item, style))
-	item.Children(func() {
-		content := text(c, label, style).Grow(1).MinWidth(0).PassThrough()
-		if !wrap {
-			content.SingleLine()
+	normal, active := k.style(widget), k.style(widget+"Active")
+	item.Style(s.Width(s.Percent(100)), s.MinHeight(normal.Height), s.Align(s.Center), s.Gap(4), s.Cursor(actionCursor(action.Unavailable())))
+	k.animatePaint(item, normal)
+	paint(item, normal).Style(s.Focused(widgetPaint(active)), s.Hover(widgetPaint(active))).Children(func() {
+		color := func() s.Color {
+			if action.Unavailable() {
+				return s.Palette.TextMuted
+			}
+			return styleColor(normal.Text)
 		}
-		if branch {
-			ui.Icon(c, chevronRight).Size(14, 14).Shrink(0).TextColor(styleColor(style.Text)).PassThrough()
+		text(c, action.Label, normal).Style(s.Grow(1), s.MinWidth(0), s.TextColor(color)).PassThrough(true)
+		if action.Branch() {
+			ui.Icon(chevronRight).Style(s.Width(14), s.Height(14), s.Shrink(0), s.TextColor(color)).PassThrough(true)
 		}
 	})
 }

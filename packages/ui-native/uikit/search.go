@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"strings"
 
+	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 )
 
@@ -13,8 +14,8 @@ type SearchMode struct {
 }
 
 type SearchOptions struct {
-	Query       *string
-	Mode        *string
+	Query       *ui.Signal[string]
+	Mode        *ui.Signal[string]
 	Modes       []SearchMode
 	Label       string
 	Placeholder string
@@ -25,62 +26,55 @@ type SearchOptions struct {
 }
 
 func (k Kit) SearchBar(c *ui.Context, options SearchOptions) {
-	ui.Column(c).Gap(8).Children(func() {
+	ui.Column().Style(s.Gap(8)).Children(func() {
 		field, modeBox := k.style("searchInput"), k.style("searchModes")
-		ui.Row(c).Gap(8).AlignItems(ui.Center).Children(func() {
-			ui.Box(c).Grow(1).Height(field.Height).Children(func() {
-				input := ui.TextInputBase(c, options.Query).Label(options.Label).Placeholder(options.Placeholder).Fill().FocusRing(false)
-				if input.Focused() {
-					blue := c.Theme().Accent
-					field.Border = [4]uint8{blue.R, blue.G, blue.B, blue.A}
-				}
-				styledText(paintTextField(input, field), field)
+		ui.Row().Style(s.Gap(8), s.Align(s.Center)).Children(func() {
+			ui.Box().Style(s.Grow(1), s.Height(field.Height)).Children(func() {
+				input := ui.TextInputBase(options.Query).Placeholder(options.Placeholder).Label(options.Label).FocusRing(false)
+				styledText(paintTextField(input, field), field).Style(s.Width(s.Percent(100)), s.Height(s.Percent(100)),
+					s.Focused(s.BorderColor(s.Palette.Accent)))
 				icon := k.style("searchIcon")
-				ui.Icon(c, headerIcons["search"]).Size(icon.Width, icon.Height).TextColor(styleColor(icon.Text)).
-					Absolute().Left(10).Top((field.Height - icon.Height) / 2).PassThrough()
-				if *options.Query != "" {
+				ui.Icon(headerIcons["search"]).Style(s.Position(s.Absolute), s.Left(10), s.Top((field.Height-icon.Height)/2),
+					s.Width(icon.Width), s.Height(icon.Height), s.TextColor(styleColor(icon.Text))).PassThrough(true)
+				ui.Show(func() bool { return options.Query.Get() != "" }, func() {
 					clear := k.style("searchClear")
-					button := k.button(c, "×", "searchClear").Label(options.ClearLabel).
-						Absolute().Right(8).Top((field.Height - clear.Height) / 2).Width(clear.Width)
-					if button.Clicked() {
-						*options.Query = ""
-					}
-				}
+					k.button(c, "×", "searchClear").Label(options.ClearLabel).
+						Style(s.Position(s.Absolute), s.Right(8), s.Top((field.Height-clear.Height)/2), s.Width(clear.Width)).
+						OnClick(func() { options.Query.Set("") })
+				})
 			})
-			paint(ui.Row(c).Width(modeBox.Width).Height(modeBox.Height).Gap(2).AlignItems(ui.Center), modeBox).
+			paint(ui.Row().Style(s.Width(modeBox.Width), s.Height(modeBox.Height), s.Gap(2), s.Align(s.Center)), modeBox).
 				Children(func() {
 					for _, mode := range options.Modes {
-						widget := "searchMode"
-						if *options.Mode == mode.ID {
-							widget = "searchModeSelected"
-						}
-						if k.searchModeButton(c, mode, widget).Clicked() {
-							*options.Mode = mode.ID
-						}
+						k.searchModeButton(c, mode, func() bool { return options.Mode.Get() == mode.ID }).
+							OnClick(func() { options.Mode.Set(mode.ID) })
 					}
 				})
 		})
 		switch {
 		case options.Error != "":
 			style := k.style("searchError")
-			text(c, options.Error, style).Padding(style.Padding[:]...)
+			text(c, options.Error, style).Style(s.Padding(style.Padding[0], style.Padding[1:]...))
 		case options.Loading:
 			style := k.style("searchSpinner")
-			ui.Box(c).Size(style.Width, style.Height).AlignSelf(ui.Center).
-				Border(style.BorderWidth, styleColor(style.Border)).Radius(style.Radius).
+			ui.Box().Style(s.Width(style.Width), s.Height(style.Height), s.AlignSelf(s.Center),
+				s.BorderWidth(style.BorderWidth), s.BorderColor(styleColor(style.Border)), s.Radius(style.Radius)).
 				Draw(func(p *ui.Painter, r ui.Rect) {
-					p.Line(r.X+3, r.Y+2, r.X+r.W-3, r.Y+2, 2, c.Theme().Accent)
+					p.Line(r.X+3, r.Y+2, r.X+r.W-3, r.Y+2, 2, s.Palette.Accent)
 				})
-		case *options.Query != "" && options.Results > 0:
+		case options.Results > 0:
 			style := k.style("searchCount")
-			text(c, fmt.Sprintf("找到 %d 条结果", options.Results), style).Padding(style.Padding[:]...)
+			text(c, fmt.Sprintf("找到 %d 条结果", options.Results), style).Style(s.Padding(style.Padding[0], style.Padding[1:]...)).
+				Hidden(func() bool { return options.Query.Get() == "" })
 		}
 	})
 }
 
-func (k Kit) searchModeButton(c *ui.Context, mode SearchMode, widget string) ui.Element {
-	style := k.style(widget)
-	button := paint(ui.ButtonBase(c).Label(mode.Label).Height(style.Height).Cursor(ui.CursorPointer), style)
+func (k Kit) searchModeButton(c *ui.Context, mode SearchMode, selected func() bool) ui.Element {
+	style := k.style("searchMode")
+	active := k.style("searchModeSelected")
+	button := paint(ui.ButtonBase().Label(mode.Label).Checked(selected).Style(s.Height(style.Height), s.Cursor(s.CursorPointer)), style).
+		Style(s.Checked(widgetPaint(active)))
 	glyph := mode.Label
 	switch mode.ID {
 	case "fuzzy":
@@ -91,11 +85,16 @@ func (k Kit) searchModeButton(c *ui.Context, mode SearchMode, widget string) ui.
 	caption := strings.TrimSpace(strings.TrimPrefix(mode.Label, glyph))
 	button.Children(func() {
 		symbol, label := k.style("searchModeIcon"), k.style("searchModeLabel")
-		symbol.Text, label.Text = style.Text, style.Text
-		ui.Row(c).Gap(style.ColumnGap).AlignItems(ui.Center).Children(func() {
-			text(c, glyph, symbol)
+		color := s.TextColor(func() s.Color {
+			if selected() {
+				return styleColor(active.Text)
+			}
+			return styleColor(style.Text)
+		})
+		ui.Row().Style(s.Gap(style.ColumnGap), s.Align(s.Center)).Children(func() {
+			text(c, glyph, symbol).Style(color)
 			if caption != "" {
-				text(c, caption, label).Opacity(label.Opacity)
+				text(c, caption, label).Style(color, s.Opacity(label.Opacity))
 			}
 		})
 	})

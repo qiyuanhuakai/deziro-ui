@@ -1,11 +1,15 @@
 package patterns
 
-import "github.com/egoist/mygo/ui"
+import (
+	"github.com/egoist/mygo/style"
+	"github.com/egoist/mygo/ui"
+)
 
 // ItemCardOptions describes a card and its caller-owned display slots.
 type ItemCardOptions struct {
 	Label, Description string
-	Compact, Selected  bool
+	Compact            bool
+	Selected           func() bool
 	ReadOnly           bool
 	Width              float32
 	LeadingWidth       float32
@@ -22,46 +26,65 @@ type ItemCardOptions struct {
 }
 
 // ItemCard renders display content and delegates data and actions to its caller.
-func ItemCard(c *ui.Context, options ItemCardOptions) ui.Element {
+func ItemCard(options ItemCardOptions) ui.Element {
+	context := ui.Current()
+	selected := func() bool { return options.Selected != nil && options.Selected() }
 	var card ui.Element
 	if options.ReadOnly {
-		card = ui.Column(c)
+		card = ui.Column()
 	} else {
-		card = ui.ButtonBase(c).Cursor(ui.CursorPointer)
+		card = ui.ButtonBase().Style(style.Cursor(style.CursorPointer))
 	}
 	card.Role(ui.RoleGroup).Label(options.Label)
 	var inset float32
 	if options.Paint != nil {
 		inset = options.Paint(card)
 	} else {
-		palette := c.Theme()
-		fill, border := palette.Surface, palette.Border
-		if options.Selected {
-			fill, border = palette.Selection, palette.Accent
-		} else if !options.ReadOnly && card.Hovered() {
-			fill = fill.Mix(palette.Selection, .5)
+		fill := func() style.Color {
+			if selected() {
+				return style.Palette.Selection
+			}
+			return style.Palette.Surface
+		}
+		border := func() style.Color {
+			if selected() {
+				return style.Palette.Accent
+			}
+			return style.Palette.Border
 		}
 		padding := float32(12)
 		if options.Compact {
 			padding = 8
 		}
-		card.Background(fill).Border(1, border).Padding(padding).Radius(8)
+		card.Style(style.Background(fill), style.BorderWidth(1), style.BorderColor(border), style.Padding(padding), style.Radius(8))
+		if !options.ReadOnly {
+			card.Style(style.Dynamic(func() style.Attr {
+				palette := context.Theme()
+				fill := palette.Selection
+				if !selected() {
+					fill = palette.Surface.Mix(palette.Selection, .5)
+				}
+				return style.Hover(style.Background(fill))
+			}))
+		}
 		inset = 2*padding + 2
 	}
 	if options.Description != "" {
 		card.Description(options.Description)
 	}
 	card.Children(func() {
-		width := options.Width
-		if width <= 0 {
-			width, _ = c.Size()
+		width := func() float32 {
+			if options.Width > 0 {
+				return options.Width
+			}
+			return context.Size().Get().Width
 		}
 		content := func() {
 			if options.Header != nil {
 				options.Header()
 			}
 			if options.Body != nil {
-				options.Body(max(1, width-inset-options.LeadingWidth))
+				ui.Dynamic(func() { options.Body(max(1, width()-inset-options.LeadingWidth)) })
 			}
 			if options.Details != nil {
 				options.Details()
@@ -71,19 +94,19 @@ func ItemCard(c *ui.Context, options ItemCardOptions) ui.Element {
 			}
 		}
 		if options.Leading != nil {
-			ui.Row(c).Grow(1).Gap(4).AlignItems(ui.Center).Children(func() {
+			ui.Row().Style(style.Grow(1), style.Gap(4), style.Align(style.Center)).Children(func() {
 				options.Leading()
-				ui.Column(c).Grow(1).MinWidth(0).Children(content)
+				ui.Column().Style(style.Grow(1), style.MinWidth(0)).Children(content)
 			})
 		} else {
-			ui.Column(c).Grow(1).MinWidth(0).Children(content)
+			ui.Column().Style(style.Grow(1), style.MinWidth(0)).Children(content)
 		}
 		if options.Overlay != nil {
-			options.Overlay(card, width)
+			ui.Dynamic(func() { options.Overlay(card, width()) })
 		}
 	})
-	if !options.ReadOnly && options.OnActivate != nil && card.Clicked() {
-		options.OnActivate()
+	if !options.ReadOnly && options.OnActivate != nil {
+		card.OnClick(options.OnActivate)
 	}
 	return card
 }

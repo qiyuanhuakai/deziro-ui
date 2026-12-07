@@ -10,6 +10,7 @@ import (
 	"regexp"
 	"strings"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 )
 
@@ -125,38 +126,41 @@ func AttachmentPreview(c *ui.Context, rows []PreviewAttachment) {
 	for _, row := range rows {
 		media = media || row.Bitmap != nil
 	}
-	width, height := c.Size()
-	shown, names, thumbnail := attachmentPreviewCapacity(width, height, len(rows), media)
-	ui.Column(c).Fill().Gap(8).Children(func() {
+	size := c.Size()
+	ui.Column().Style(style.Width(style.Percent(100)), style.Height(style.Percent(100)), style.Gap(8)).Children(func() {
 		if len(rows) > 1 {
-			ui.Text(c, fmt.Sprintf("× %d", len(rows))).FontSize(12).TextColor(c.Theme().TextMuted)
+			ui.Text(fmt.Sprintf("× %d", len(rows))).Style(style.FontSize(12), style.TextColor(style.Palette.TextMuted))
 		}
-		if shown > 0 {
-			ui.Row(c).FillWidth().Gap(6).Children(func() {
-				for _, row := range rows[:shown] {
-					ui.Column(c).Width(0).Grow(1).Gap(4).Children(func() {
-						if row.Bitmap != nil {
-							ui.Image(c, row.Bitmap).FillWidth().Height(thumbnail).Fit(ui.Contain)
-						}
-						drawAttachmentName(c, row.Name)
-					})
-				}
-			})
-		}
-		limit := shown + names
-		for _, row := range rows[shown:limit] {
-			drawAttachmentName(c, row.Name)
-		}
-		if limit < len(rows) {
-			ui.Text(c, "…").FontSize(13).TextColor(c.Theme().TextMuted)
-		}
+		ui.Dynamic(func() {
+			bounds := size.Get()
+			shown, names, thumbnail := attachmentPreviewCapacity(bounds.Width, bounds.Height, len(rows), media)
+			if shown > 0 {
+				ui.Row().Style(style.Width(style.Percent(100)), style.Gap(6)).Children(func() {
+					for _, row := range rows[:shown] {
+						ui.Column().Style(style.Width(0), style.Grow(1), style.Gap(4)).Children(func() {
+							if row.Bitmap != nil {
+								ui.Image(row.Bitmap).Fit(ui.Contain).Style(style.Width(style.Percent(100)), style.Height(thumbnail))
+							}
+							drawAttachmentName(c, row.Name)
+						})
+					}
+				})
+			}
+			limit := shown + names
+			for _, row := range rows[shown:limit] {
+				drawAttachmentName(c, row.Name)
+			}
+			if limit < len(rows) {
+				ui.Text("…").Style(style.FontSize(13), style.TextColor(style.Palette.TextMuted))
+			}
+		})
 	})
 }
 
 func drawAttachmentName(c *ui.Context, name string) {
-	ui.Row(c).FillWidth().Height(22).Gap(5).Children(func() {
+	ui.Row().Style(style.Width(style.Percent(100)), style.Height(22), style.Gap(5)).Children(func() {
 		PreviewMetadataIcon(c, attachmentIconKind(name))
-		ui.Text(c, name).Grow(1).SingleLine().FontSize(12)
+		ui.Text(name).Style(style.Grow(1), style.SingleLine(true), style.FontSize(12))
 	})
 }
 
@@ -170,6 +174,6 @@ func HistoryAttachments(c *ui.Context, rows []PreviewAttachment, compact bool) {
 		drawAttachmentName(c, row.Name)
 	}
 	if shown < len(rows) {
-		ui.Text(c, fmt.Sprintf("+%d", len(rows)-shown)).FontSize(11).TextColor(c.Theme().TextMuted)
+		ui.Text(fmt.Sprintf("+%d", len(rows)-shown)).Style(style.FontSize(11), style.TextColor(style.Palette.TextMuted))
 	}
 }

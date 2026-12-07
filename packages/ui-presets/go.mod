@@ -3,8 +3,8 @@ module github.com/qiyuanhuakai/deziro-ui/packages/ui-presets
 go 1.27.3
 
 require (
-	github.com/egoist/mygo v0.10.0
-	github.com/qiyuanhuakai/deziro-ui/packages/ui-native v0.5.0
+	github.com/egoist/mygo v1.0.0-beta.2
+	github.com/qiyuanhuakai/deziro-ui/packages/ui-native v0.6.0
 	github.com/tdewolff/parse/v2 v2.25.0
 )
 

@@ -5,21 +5,23 @@ import (
 	"testing"
 	"time"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 )
 
 func TestSettingsChoicesFitAndKeepSelectionInNarrowFields(t *testing.T) {
-	active, disabled := "preview", false
+	active, disabled := ui.NewSignal("preview"), ui.NewSignal(false)
 	var changes []string
 	options := []SelectOption{
 		{Value: "stable", Label: "Stable releases"},
 		{Value: "preview", Label: "Preview releases"},
 	}
-	view := ui.NewTester(func(c *ui.Context) {
-		ui.Column(c).Width(112).Children(func() {
-			Kit{}.SettingsChoices(c, "Update channel", active, options, true, disabled, func(value string) {
+	view := ui.NewTester(func() {
+		c := ui.Current()
+		ui.Column().Style(style.Width(112)).Children(func() {
+			Kit{}.SettingsChoices(c, "Update channel", active.Get, options, true, disabled.Get, func(value string) {
 				changes = append(changes, value)
-				active = value
+				active.Set(value)
 			})
 		})
 	}, 160, 140)
@@ -33,21 +35,22 @@ func TestSettingsChoicesFitAndKeepSelectionInNarrowFields(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	disabled = true
+	disabled.Set(true)
 	view.Frame()
-	view.ClickAt(right.X+right.W/2, right.Y+right.H/2)
-	if !slices.Equal(changes, []string{"stable"}) || active != "stable" {
+	view.ClickAt(right.Center())
+	if !slices.Equal(changes, []string{"stable"}) || active.Peek() != "stable" {
 		t.Fatalf("active or disabled segments triggered an extra change: %v", changes)
 	}
 }
 
 func TestSettingsChoiceCardsWrapAtTheirLabelWidths(t *testing.T) {
 	const system = "Follow system appearance"
-	view := ui.NewTester(func(c *ui.Context) {
-		ui.Column(c).Width(168).Children(func() {
-			Kit{}.SettingsChoices(c, "Color mode", "light", []SelectOption{
+	view := ui.NewTester(func() {
+		c := ui.Current()
+		ui.Column().Style(style.Width(168)).Children(func() {
+			Kit{}.SettingsChoices(c, "Color mode", func() string { return "light" }, []SelectOption{
 				{Value: "system", Label: system}, {Value: "light", Label: "Light"}, {Value: "dark", Label: "Dark"},
-			}, false, false, nil)
+			}, false, nil, nil)
 		})
 	}, 190, 150)
 	first, firstVisible := view.Find(system)
@@ -61,8 +64,9 @@ func TestSettingsChoiceCardsWrapAtTheirLabelWidths(t *testing.T) {
 
 func TestSettingsHotkeyBindingWrapsLongChords(t *testing.T) {
 	kit := Kit{}.WithHotkeyPlatform("windows")
-	view := ui.NewTester(func(c *ui.Context) {
-		ui.Column(c).FillWidth().Padding(8).Children(func() {
+	view := ui.NewTester(func() {
+		c := ui.Current()
+		ui.Column().Style(style.Width(style.Fill), style.Padding(8)).Children(func() {
 			kit.HotkeyRow(c, "Search hotkey", func() {
 				kit.HotkeyBinding(c, "Search hotkey", "Ctrl+Alt+Shift+Super+NumpadSubtract", "", false, false)
 			})
@@ -80,25 +84,23 @@ func TestSettingsHotkeyBindingWrapsLongChords(t *testing.T) {
 }
 
 func TestSettingsNumberFieldCommitsAfterFocusLeaves(t *testing.T) {
-	value := "30"
+	value := ui.NewSignal("30")
 	var commits []string
-	view := ui.NewTester(func(c *ui.Context) {
+	view := ui.NewTester(func() {
+		c := ui.Current()
 		kit := Kit{}
-		ui.Column(c).Children(func() {
-			field, commit := kit.SettingsNumberField(c, &value, "Idle timeout", false)
-			field.Width(112)
-			if commit {
-				commits = append(commits, value)
-			}
-			ui.Button(c, "Other setting")
+		ui.Column().Children(func() {
+			field := kit.SettingsNumberField(c, value, "Idle timeout", nil, func(current string) { commits = append(commits, current) })
+			field.Style(style.Width(112))
+			ui.Button("Other setting")
 		})
 	}, 320, 140)
 	if err := view.Click("Idle timeout"); err != nil {
 		t.Fatal(err)
 	}
 	view.Type("60")
-	if value != "60" || len(commits) != 0 {
-		t.Fatalf("expected to replace the existing value without committing, got %q and %v", value, commits)
+	if value.Peek() != "60" || len(commits) != 0 {
+		t.Fatalf("expected to replace the existing value without committing, got %q and %v", value.Peek(), commits)
 	}
 	if err := view.Click("Other setting"); err != nil {
 		t.Fatal(err)
@@ -113,20 +115,21 @@ func TestTooltipUsesOpaqueTextOnTransparentWindows(t *testing.T) {
 		t.Run(mode, func(t *testing.T) {
 			const help = "Read more about this setting"
 			kit := Kit{Mode: mode}
-			view := ui.NewTester(func(c *ui.Context) {
+			view := ui.NewTester(func() {
+				c := ui.Current()
 				kit.Apply(c)
 				windowTheme := *c.Theme()
-				windowTheme.Background = ui.Transparent
+				windowTheme.Background = style.Transparent
 				c.SetTheme(&windowTheme)
-				ui.Column(c).Padding(50).Children(func() {
-					ui.Button(c, "Details").Tooltip(help)
+				ui.Column().Style(style.Padding(50)).Children(func() {
+					ui.Button("Details").Tooltip(help)
 				})
 			}, 360, 240)
 			anchor, ok := view.Find("Details")
 			if !ok {
 				t.Fatal("missing tooltip anchor")
 			}
-			view.Move(anchor.X+anchor.W/2, anchor.Y+anchor.H/2)
+			view.MoveTo(anchor.Center())
 			view.Advance(time.Second)
 			text, ok := view.Find(help)
 			if !ok {

@@ -3,6 +3,7 @@ package uikit
 import (
 	"strings"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/go-text/typesetting/segmenter"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
@@ -119,10 +120,10 @@ func (k Kit) itemCardText(c *ui.Context, options ItemCardOptions) {
 	if summary == "" && options.Placeholder != "" && !options.Muted {
 		placeholder := k.style("historyPreviewPlaceholder")
 		placeholder.Size, placeholder.LineHeight = content.Size, content.LineHeight
-		ui.Row(c).FillWidth().MinWidth(0).AlignItems(ui.Center).Gap(placeholder.ColumnGap).
-			Padding(content.Padding[:]...).MinHeight(minHeight).Children(func() {
-			ui.Icon(c, historyFileText).Size(14, 14).TextColor(styleColor(placeholder.Text)).Shrink(0).PassThrough()
-			text(c, options.Placeholder, placeholder).MinWidth(0).Wrap().Role(ui.RoleStatus).PassThrough()
+		ui.Row().Style(style.Width(style.Percent(100)), style.MinWidth(0), style.Align(style.Center), style.Gap(placeholder.ColumnGap),
+			style.Padding(content.Padding[0], content.Padding[1:]...), style.MinHeight(minHeight)).Children(func() {
+			ui.Icon(historyFileText).Style(style.Width(14), style.Height(14), style.TextColor(styleColor(placeholder.Text)), style.Shrink(0)).PassThrough(true)
+			text(c, options.Placeholder, placeholder).Style(style.MinWidth(0), style.Wrap(true)).Role(ui.RoleStatus).PassThrough(true)
 		})
 		return
 	}
@@ -130,30 +131,28 @@ func (k Kit) itemCardText(c *ui.Context, options ItemCardOptions) {
 	drawText := func() {
 		var label ui.Element
 		if spans := k.matchSpans(summary, options.Match); spans != nil {
-			label = styledText(ui.RichText(c, spans...), content)
+			label = styledText(ui.Spans(spans), content)
 		} else {
 			label = text(c, summary, content)
 		}
-		label.Padding(content.Padding[:]...).MinHeight(minHeight)
-		if wrap {
-			label.Wrap()
-		} else {
-			label.NoWrap().FillWidth().MinWidth(0)
+		label.Style(style.Padding(content.Padding[0], content.Padding[1:]...), style.MinHeight(minHeight), style.NoWrap(!wrap))
+		if !wrap {
+			label.Style(style.Width(style.Percent(100)), style.MinWidth(0))
 		}
 		maxLines := content.MaxLines
 		if options.TextRows > 0 {
 			maxLines = options.TextRows
 		}
-		label.MaxLines(maxLines)
+		label.Style(style.MaxLines(maxLines))
 		if content.MaxHeight > 0 {
-			label.MaxHeight(content.MaxHeight).Clip()
+			label.Style(style.MaxHeight(content.MaxHeight), style.Overflow(style.Clip))
 		}
 	}
 	if wrap {
 		drawText()
 	} else {
 		// Clip the painted glyphs of the child, including any overhang.
-		ui.Box(c).FillWidth().MinWidth(0).ClipX().Children(drawText)
+		ui.Box().Style(style.Width(style.Percent(100)), style.MinWidth(0), style.Overflow(style.ClipX)).Children(drawText)
 	}
 }
 
@@ -182,17 +181,19 @@ func (k Kit) ItemCardBadges(c *ui.Context, tags []ItemCardBadge, size float32, c
 		// The sampled size uses the default 10px preference. Keep the theme offset.
 		chip.Size += size - 10
 	}
-	row := ui.Row(c).Gap(group.ColumnGap).Margin(group.MarginTop, 0, 0).Opacity(group.Opacity).PassThrough()
+	row := ui.Row().Style(style.Gap(group.ColumnGap), style.MarginTop(group.MarginTop), style.Opacity(group.Opacity)).PassThrough(true)
 	if compact {
-		row.Absolute().Right(group.Right).Bottom(group.Bottom).MaxWidth(max(0, cardWidth*group.MaxWidthPercent/100)).Clip()
+		row.Style(style.Position(style.Absolute), style.Right(group.Right), style.Bottom(group.Bottom),
+			style.MaxWidth(max(0, cardWidth*group.MaxWidthPercent/100)), style.Overflow(style.Clip))
 	} else {
-		row.FillWidth().Justify(ui.End).Wrap()
+		row.Style(style.Width(style.Percent(100)), style.Justify(style.End), style.Wrap(true))
 	}
 	row.Children(func() {
 		for _, tag := range tags {
-			style := chip
-			style.Fill = rgba(tag.Color)
-			paint(text(c, tag.Name, style).SingleLine().MinHeight(style.MinHeight), style).Shrink(0).PassThrough()
+			appearance := chip
+			appearance.Fill = rgba(tag.Color)
+			paint(text(c, tag.Name, appearance), appearance).
+				Style(style.SingleLine(true), style.MinHeight(appearance.MinHeight), style.Shrink(0)).PassThrough(true)
 		}
 	})
 	return row
@@ -226,51 +227,52 @@ func (k Kit) ItemCardMeta(c *ui.Context, options ItemCardMetaOptions) {
 			meta = compactMeta
 		}
 	}
-	paint(ui.Row(c).Height(meta.Height).Margin(0, 0, meta.MarginBottom).Gap(8).AlignItems(ui.Center), meta).Children(func() {
+	paint(ui.Row().Style(style.Height(meta.Height), style.MarginBottom(meta.MarginBottom), style.Gap(8), style.Align(style.Center)), meta).Children(func() {
 		source := k.style("historySource")
-		ui.Row(c).Grow(1).Gap(source.ColumnGap).AlignItems(ui.Center).Children(func() {
+		ui.Row().Style(style.Grow(1), style.Gap(source.ColumnGap), style.Align(style.Center)).Children(func() {
 			if drag := options.Reorder; drag != nil {
 				k.historyReorderGrip(c, drag, source, meta.Height)
 			} else if options.Marked {
-				ui.Icon(c, headerIcons["pin"]).Size(10, 10).TextColor(styleColor(source.Text))
+				ui.Icon(headerIcons["pin"]).Style(style.Width(10), style.Height(10), style.TextColor(styleColor(source.Text)))
 			}
-			text(c, options.Heading, source).SingleLine()
+			text(c, options.Heading, source).Style(style.SingleLine(true))
 		})
 		if len(options.Actions) > 0 {
 			k.ItemCardActions(c, options.Actions, false)
 		}
 		if trailing != nil {
-			ui.Row(c).Gap(6).AlignItems(ui.Center).Opacity(0.6).Children(func() {
+			ui.Row().Style(style.Gap(6), style.Align(style.Center), style.Opacity(.6)).Children(func() {
 				trailing()
 				text(c, options.Detail, k.style("historyTime"))
 			})
 		} else {
-			text(c, options.Detail, k.style("historyTime")).Opacity(0.6)
+			text(c, options.Detail, k.style("historyTime")).Style(style.Opacity(.6))
 		}
 	})
 }
 
 func (k Kit) historyReorderGrip(c *ui.Context, drag *ItemCardReorder, source theme.WidgetStyle, height float32) {
-	grip := ui.ButtonBase(c).Label(drag.Label).Tooltip(drag.Label).Size(16, height).
-		Center().Cursor(ui.CursorGrab).Disabled(drag.Disabled).Drag(drag.Value)
-	if drag.Focus && !drag.Disabled {
-		grip.Focus()
-	}
-	if grip.Dragging() {
-		grip.Cursor(ui.CursorGrabbing)
-		if drag.OnDrag != nil {
+	dragging := ui.NewSignal(false)
+	grip := ui.ButtonBase().Label(drag.Label).Tooltip(drag.Label).
+		Style(style.Width(16), style.Height(height), style.Cursor(func() style.CursorShape {
+			if dragging.Get() {
+				return style.CursorGrabbing
+			}
+			return style.CursorGrab
+		})).Disabled(drag.Disabled).Drag(drag.Value).OnDragging(func(active bool) {
+		dragging.Set(active)
+		if active && drag.OnDrag != nil {
 			drag.OnDrag()
 		}
+	})
+	if drag.Focus && !drag.Disabled {
+		grip.AutoFocus()
 	}
 	grip.Children(func() {
-		ui.Icon(c, historyGrip).Size(14, 14).Rotate(90).TextColor(styleColor(source.Text)).PassThrough()
+		ui.Icon(historyGrip).Style(style.Width(14), style.Height(14), style.Rotate(90), style.TextColor(styleColor(source.Text))).PassThrough(true)
 	})
 	if drag.OnMove != nil {
-		if grip.Shortcut(ui.Alt, ui.KeyUp) {
-			drag.OnMove(true)
-		}
-		if grip.Shortcut(ui.Alt, ui.KeyDown) {
-			drag.OnMove(false)
-		}
+		grip.OnShortcut(ui.Alt, ui.KeyUp, func() { drag.OnMove(true) }).
+			OnShortcut(ui.Alt, ui.KeyDown, func() { drag.OnMove(false) })
 	}
 }

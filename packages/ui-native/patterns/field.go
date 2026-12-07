@@ -2,25 +2,27 @@
 package patterns
 
 import (
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 )
 
-func LabeledField(c *ui.Context, kit controls.Kit, value *string, options controls.FieldOptions) ui.Element {
-	palette := kit.Theme(c)
+func LabeledField(kit controls.Kit, value *ui.Signal[string], options controls.FieldOptions) ui.Element {
+	context := ui.Current()
+	palette := kit.Theme(context)
 	description, message := options.Description, options.Error
 	options.Description, options.Error = "", ""
 	options.Invalid = options.Invalid || message != ""
 	var field ui.Element
-	ui.Column(c).Gap(6).FillWidth().Children(func() {
-		label := ui.Text(c.Key("label"), options.Label).TextColor(palette.Text).Wrap().PassThrough()
-		field = kit.Field(c.Key("input"), value, options).FillWidth().LabelledBy(label)
+	ui.Column().Style(style.Gap(6), style.Width(style.Percent(100))).Children(func() {
+		label := ui.Text(options.Label).Style(style.TextColor(palette.Text), style.Wrap(true)).PassThrough(true)
+		field = kit.Field(context, value, options).Style(style.Width(style.Percent(100))).LabelledBy(label)
 		if description != "" {
-			hint := ui.Text(c.Key("description"), description).TextColor(palette.TextMuted).Wrap().PassThrough()
+			hint := ui.Text(description).Style(style.TextColor(palette.TextMuted), style.Wrap(true)).PassThrough(true)
 			field.DescribedBy(hint)
 		}
 		if message != "" {
-			errorText := ui.Text(c.Key("error"), message).TextColor(palette.Danger).Wrap().PassThrough()
+			errorText := ui.Text(message).Style(style.TextColor(palette.Danger), style.Wrap(true)).PassThrough(true)
 			field.ErrorMessage(errorText)
 		}
 	})

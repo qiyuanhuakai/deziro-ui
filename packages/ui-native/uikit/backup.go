@@ -1,26 +1,29 @@
 package uikit
 
 import (
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 )
 
-func (k Kit) BackupDialog(c *ui.Context, open *bool, title string, busy bool, body, footer func()) {
+func (k Kit) BackupDialog(c *ui.Context, open *ui.Signal[bool], title string, busy func() bool, body, footer func()) {
 	k.DialogView(c, open, DialogViewOptions{Title: title, Busy: busy, Layout: ScrollableDialog}, body, footer)
 }
 
 func (k Kit) paintScrollableDialog(c *ui.Context, backdrop, panel ui.Element, title string, body, footer func()) {
-	style := k.style("backupDialog")
-	backdrop.Background(styleColor(k.style("backupBackdrop").Fill))
-	width, height := c.Size()
-	paint(panel.Width(min(style.Width, max(0, width-40))), style)
-	maxHeight := max(40, height-40-style.Padding[0]-style.Padding[2]-style.BorderWidth*2)
-	ui.Column(c).FillWidth().MaxHeight(maxHeight).Children(func() {
+	appearance := k.style("backupDialog")
+	backdrop.Style(style.Background(styleColor(k.style("backupBackdrop").Fill)))
+	paint(panel, appearance).Style(style.Width(func() float32 {
+		return min(appearance.Width, max(0, c.Size().Get().Width-40))
+	}))
+	ui.Column().Style(style.Width(style.Fill), style.MaxHeight(func() float32 {
+		return max(40, c.Size().Get().Height-40-appearance.Padding[0]-appearance.Padding[2]-appearance.BorderWidth*2)
+	})).Children(func() {
 		titleStyle := k.style("backupTitle")
-		paint(ui.Row(c).AlignSelf(ui.Start).Shrink(0).Margin(0, 0, titleStyle.MarginBottom), titleStyle).
-			Children(func() { text(c, title, titleStyle).Wrap() })
-		ui.Scroll(c).FillWidth().MinHeight(0).Shrink(1).Children(func() {
-			ui.Column(c).FillWidth().Children(body)
+		paint(ui.Row().Style(style.AlignSelf(style.Start), style.Shrink(0), style.MarginBottom(titleStyle.MarginBottom)), titleStyle).
+			Children(func() { text(c, title, titleStyle) })
+		ui.ScrollView().Style(style.Width(style.Fill), style.MinHeight(0), style.Shrink(1)).Children(func() {
+			ui.Column().Style(style.Width(style.Fill)).Children(body)
 		})
 		if footer != nil {
 			footer()
@@ -29,80 +32,98 @@ func (k Kit) paintScrollableDialog(c *ui.Context, backdrop, panel ui.Element, ti
 }
 
 func (k Kit) backupField(c *ui.Context, label string, content func()) {
-	style, labelStyle := k.style("backupField"), k.style("backupLabel")
-	ui.Column(c).FillWidth().Gap(labelStyle.MarginBottom).Margin(0, 0, style.MarginBottom).Children(func() {
+	field, labelStyle := k.style("backupField"), k.style("backupLabel")
+	ui.Column().Style(style.Width(style.Fill), style.Gap(labelStyle.MarginBottom), style.MarginBottom(field.MarginBottom)).Children(func() {
 		k.backupCaption(c, label, "backupLabel")
 		content()
 	})
 }
 
 func (k Kit) backupCaption(c *ui.Context, value, widget string) ui.Element {
-	style := k.style(widget)
+	appearance := k.style(widget)
 	var caption ui.Element
-	paint(ui.Row(c).AlignSelf(ui.Start).MaxWidthPercent(100), style).Children(func() {
-		caption = text(c, value, style).Wrap()
+	paint(ui.Row().Style(style.AlignSelf(style.Start), style.MaxWidth(style.Percent(100))), appearance).Children(func() {
+		caption = text(c, value, appearance)
 	})
 	return caption
 }
 
-func (k Kit) BackupChoices(c *ui.Context, label string, selected *string, options []SelectOption, disabled bool) bool {
-	style := k.style("backupChoices")
-	changed := false
+func (k Kit) BackupChoices(c *ui.Context, label string, selected *ui.Signal[string], options []SelectOption, disabled bool, onChange func()) {
+	layout := k.style("backupChoices")
 	k.backupField(c, label, func() {
-		ui.RadioGroup(c, func() {
+		ui.RadioGroup(func() {
 			for _, option := range options {
-				radio := ui.RadioBase(c, selected, option.Value).Label(option.Label).
-					Disabled(disabled || option.Disabled).FocusRing(true).AlignItems(ui.Center).Cursor(actionCursor(disabled || option.Disabled))
-				widget := "backupChoice"
-				if *selected == option.Value {
-					widget += "Selected"
-				}
-				if radio.Hovered() && !disabled && !option.Disabled {
-					widget += "Hover"
-				}
-				choice := k.style(widget)
-				paint(radio.Gap(choice.ColumnGap), k.animatePaint(radio, choice)).Children(func() {
-					widget := "backupRadio"
-					if *selected == option.Value {
-						widget += "Checked"
+				blocked := disabled || option.Disabled
+				radio := ui.RadioBase(selected, option.Value).Key(option.Value).Label(option.Label).
+					Disabled(blocked).FocusRing(true).Style(style.Align(style.Center), style.Cursor(actionCursor(blocked)))
+				rest, chosen := k.style("backupChoice"), k.style("backupChoiceSelected")
+				hover, chosenHover := k.style("backupChoiceHover"), k.style("backupChoiceSelectedHover")
+				paint(radio, rest).Style(style.Dynamic(func() style.Attr {
+					if selected.Get() == option.Value {
+						return style.Of(widgetPaint(chosen), style.Gap(chosen.ColumnGap), style.Hover(widgetPaint(chosenHover)))
 					}
-					mark := k.style(widget)
-					box := ui.Box(c).Size(mark.Width, mark.Height).Shrink(0).PassThrough()
-					paint(box, k.animatePaint(box, mark)).Radius(mark.Width / 2)
-					text(c, option.Label, choice).Wrap().PassThrough()
+					return style.Of(style.Gap(rest.ColumnGap), style.Hover(widgetPaint(hover)))
+				}))
+				k.animatePaint(radio, rest)
+				radio.Children(func() {
+					mark, checked := k.style("backupRadio"), k.style("backupRadioChecked")
+					box := ui.Box().Style(style.Width(mark.Width), style.Height(mark.Height), style.Shrink(0)).
+						PassThrough(true)
+					paint(box, mark).Style(style.Radius(mark.Width/2), style.Dynamic(func() style.Attr {
+						if selected.Get() == option.Value {
+							return style.Of(widgetPaint(checked), style.Radius(checked.Width/2))
+						}
+						return style.Attr{}
+					}))
+					k.animatePaint(box, mark)
+					text(c, option.Label, rest).PassThrough(true).
+						Style(style.TextColor(func() style.Color {
+							if selected.Get() == option.Value {
+								return styleColor(chosen.Text)
+							}
+							return styleColor(rest.Text)
+						}))
 				})
-				changed = radio.Changed() || changed
+				if onChange != nil {
+					radio.OnChange(onChange)
+				}
 			}
-		}).Label(label).Row().Wrap().Gap(style.ColumnGap)
+		}).Label(label).Style(style.Direction(style.Horizontal), style.Wrap(true), style.Gap(layout.ColumnGap))
 	})
-	return changed
 }
 
 // BackupReplaceConfirmation is the explicit opt-in before replacing clipboard history.
-func (k Kit) BackupReplaceConfirmation(c *ui.Context, checked *bool, label string, disabled bool) ui.Element {
-	widget := "backupReplaceConfirmation"
-	if *checked {
-		widget += "Checked"
-	}
-	style := k.style(widget)
-	row := ui.CheckboxBase(c, checked).Label(label).FillWidth().Disabled(disabled).FocusRing(true).
-		MinHeight(style.MinHeight).Margin(0, 0, style.MarginBottom).Gap(style.ColumnGap).AlignItems(ui.Center).Cursor(actionCursor(disabled))
-	paint(row, k.animatePaint(row, style)).Children(func() {
-		widget := "backupReplaceMark"
-		if *checked {
-			widget += "Checked"
-		} else if row.Hovered() && !disabled {
-			widget += "Hover"
-		}
-		mark := k.style(widget)
-		box := ui.Box(c).Size(mark.Width, mark.Height).Shrink(0).Center().PassThrough()
-		paint(box, k.animatePaint(box, mark))
-		if *checked {
-			box.Children(func() {
-				ui.Icon(c, backupConfirmationCheck).Size(12, 12).TextColor(styleColor(mark.Text)).PassThrough()
+func (k Kit) BackupReplaceConfirmation(c *ui.Context, checked *ui.Signal[bool], label string, disabled bool) ui.Element {
+	rest, selected := k.style("backupReplaceConfirmation"), k.style("backupReplaceConfirmationChecked")
+	row := ui.CheckboxBase(checked).Label(label).Disabled(disabled).FocusRing(true).
+		Style(style.Width(style.Fill), style.Align(style.Center), style.Cursor(actionCursor(disabled)),
+			style.MinHeight(rest.MinHeight), style.MarginBottom(rest.MarginBottom), style.Gap(rest.ColumnGap),
+			style.Checked(widgetPaint(selected)))
+	paint(row, rest)
+	k.animatePaint(row, rest)
+	row.Children(func() {
+		mark, checkedMark := k.style("backupReplaceMark"), k.style("backupReplaceMarkChecked")
+		box := ui.Box().Style(style.Width(mark.Width), style.Height(mark.Height), style.Shrink(0),
+			style.Align(style.Center), style.Justify(style.Center)).PassThrough(true)
+		paint(box, mark).Style(style.Dynamic(func() style.Attr {
+			if checked.Get() {
+				return widgetPaint(checkedMark)
+			}
+			return style.Hover(widgetPaint(k.style("backupReplaceMarkHover")))
+		}))
+		k.animatePaint(box, mark)
+		box.Children(func() {
+			ui.Show(checked, func() {
+				ui.Icon(backupConfirmationCheck).Style(style.Width(12), style.Height(12), style.TextColor(styleColor(checkedMark.Text))).
+					PassThrough(true)
 			})
-		}
-		text(c, label, style).Grow(1).Wrap().PassThrough()
+		})
+		text(c, label, rest).Style(style.Grow(1), style.TextColor(func() style.Color {
+			if checked.Get() {
+				return styleColor(selected.Text)
+			}
+			return styleColor(rest.Text)
+		})).PassThrough(true)
 	})
 	return row
 }
@@ -111,33 +132,35 @@ var backupConfirmationCheck = icon("Check")
 
 type BackupFieldOptions struct {
 	Label, Placeholder, Error, BrowseLabel string
-	Value                                  *string
+	Value                                  *ui.Signal[string]
 	Password, ReadOnly, Disabled           bool
-	OnBrowse                               func()
+	OnBrowse, OnChange                     func()
 }
 
 func (k Kit) BackupField(c *ui.Context, options BackupFieldOptions) {
 	k.backupField(c, options.Label, func() {
 		var input ui.Element
 		field := func() ui.Element {
-			edit := ui.TextInputBase(c, options.Value).Label(options.Label).Placeholder(options.Placeholder).
-				ReadOnly(options.ReadOnly || options.Disabled).Disabled(options.Disabled)
-			edit.Invalid(options.Error != "")
-			if options.Password {
-				edit.Password()
+			edit := ui.TextInputBase(options.Value)
+			edit.Placeholder(options.Placeholder)
+			edit.Password(options.Password)
+			control := edit.Element.Label(options.Label).ReadOnly(options.ReadOnly || options.Disabled).
+				Disabled(options.Disabled).Invalid(options.Error != "")
+			if options.OnChange != nil {
+				control.OnChange(options.OnChange)
 			}
-			return k.styleField(c, edit, "backupInput").MinWidth(0)
+			return k.styleField(c, control, "backupInput").Style(style.MinWidth(0))
 		}
 		if options.BrowseLabel == "" {
-			input = field().FillWidth()
+			input = field().Style(style.Width(style.Fill))
 		} else {
-			ui.Row(c).FillWidth().AlignItems(ui.Center).Gap(k.style("backupPathRow").ColumnGap).Children(func() {
-				input = field().Grow(1)
-				if *options.Value != "" {
-					input.Tooltip(*options.Value)
-				}
-				if k.backupButton(c, "backupBrowse", options.BrowseLabel, options.Disabled).Shrink(0).Clicked() && options.OnBrowse != nil {
-					options.OnBrowse()
+			ui.Row().Style(style.Width(style.Fill), style.Align(style.Center), style.Gap(k.style("backupPathRow").ColumnGap)).Children(func() {
+				input = field().Style(style.Grow(1)).Tooltip(options.Value)
+				button := ui.ButtonBase().Label(options.BrowseLabel).Disabled(options.Disabled).FocusRing(true).
+					Style(style.Shrink(0))
+				k.paintBackupButton(c, button, "backupBrowse", options.BrowseLabel)
+				if options.OnBrowse != nil {
+					button.OnClick(options.OnBrowse)
 				}
 			})
 		}
@@ -156,16 +179,16 @@ func (k Kit) BackupPreview(c *ui.Context, label string, entries []string) {
 		return
 	}
 	k.backupField(c, label, func() {
-		style := k.style("backupPreview")
-		paint(ui.Column(c).FillWidth(), style).Children(func() {
-			ui.Scroll(c).FillWidth().MaxHeight(style.Height).Children(func() {
-				ui.Column(c).FillWidth().Children(func() {
+		appearance := k.style("backupPreview")
+		paint(ui.Column().Style(style.Width(style.Fill)), appearance).Children(func() {
+			ui.ScrollView().Style(style.Width(style.Fill), style.MaxHeight(appearance.Height)).Children(func() {
+				ui.Column().Style(style.Width(style.Fill)).Children(func() {
 					for i, entry := range entries {
 						row := k.style("backupPreviewRow")
 						if i == len(entries)-1 {
 							row.BorderWidth, row.BorderWidths = 0, nil
 						}
-						paint(text(c, entry, row).FillWidth().SingleLine().Tooltip(entry), row)
+						paint(text(c, entry, row).Style(style.Width(style.Fill), style.SingleLine(true)).Tooltip(entry), row)
 					}
 				})
 			})
@@ -175,30 +198,25 @@ func (k Kit) BackupPreview(c *ui.Context, label string, entries []string) {
 
 func (k Kit) BackupActions(c *ui.Context, cancel, submit string, busy, disabled bool, onCancel, onSubmit func()) {
 	k.DialogActions(c, ScrollableDialog, controls.DialogActionsOptions{
-		CancelLabel: cancel, ConfirmLabel: submit, Busy: busy, ConfirmDisabled: disabled, OnCancel: onCancel, OnConfirm: onSubmit,
+		CancelLabel: cancel, ConfirmLabel: submit,
+		Busy: func() bool { return busy }, ConfirmDisabled: func() bool { return disabled },
+		OnCancel: onCancel, OnConfirm: onSubmit,
 	})
 }
 
-func (k Kit) backupButton(c *ui.Context, widget, label string, disabled bool) ui.Element {
-	button := ui.ButtonBase(c).Label(label).Disabled(disabled).FocusRing(true).Cursor(actionCursor(disabled))
-	return k.paintBackupButton(c, button, widget, label, disabled)
-}
-
-func (k Kit) paintBackupButton(c *ui.Context, button ui.Element, widget, label string, disabled bool) ui.Element {
-	button.AlignItems(ui.Center)
-	style := k.style(widget)
-	if disabled {
-		if disabledStyle, themed := k.widgets[widget+"Disabled"]; themed {
-			style = disabledStyle
-		}
-		// MyGo's disabled state already paints the control at half opacity.
-		style.Opacity = 1
-	} else if button.Hovered() {
-		style = k.style(widget + "Hover")
+func (k Kit) paintBackupButton(c *ui.Context, button ui.Element, widget, label string) ui.Element {
+	rest, hover := k.style(widget), k.style(widget+"Hover")
+	disabled := rest
+	if appearance, themed := k.widgets[widget+"Disabled"]; themed {
+		disabled = appearance
 	}
-	style = k.animatePaint(button, style)
-	paint(button.Height(style.Height), style).Children(func() {
-		text(c, label, style).Wrap().PassThrough()
+	// The native disabled state already dims the entire control.
+	disabled.Opacity = 1
+	paint(button, rest).Style(style.Height(rest.Height), style.Align(style.Center), style.Cursor(style.CursorPointer),
+		style.Hover(widgetPaint(hover)), style.Disabled(widgetPaint(disabled), style.Cursor(style.CursorDefault)))
+	k.animatePaint(button, rest)
+	button.Children(func() {
+		text(c, label, rest).PassThrough(true)
 	})
 	return button
 }

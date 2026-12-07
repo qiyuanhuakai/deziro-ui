@@ -9,6 +9,7 @@ import (
 	"os"
 	"strings"
 
+	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 )
@@ -68,7 +69,8 @@ func verifyRecipe() {
 		(controls.Kit{}).MonospaceFont() != "monospace" {
 		panic("the Native monospace override did not preserve the recipe and fallback")
 	}
-	ui.NewTester(func(c *ui.Context) {
+	ui.NewTester(func() {
+		c := ui.Current()
 		outer := c.Theme().Font
 		mono.Scope(c).Children(func() {
 			if c.Theme().Font != "Georgia" {
@@ -80,13 +82,14 @@ func verifyRecipe() {
 			panic("the host font changed the underlying palette or surrounding scope")
 		}
 	}, 260, 140)
-	trackNumber := "12"
-	view := ui.NewTester(func(c *ui.Context) {
+	trackNumber := ui.NewSignal("12")
+	appearance := ui.NewSignal(kit)
+	view := recipeView(appearance, 260, 140, func(c *ui.Context, kit controls.Kit) {
 		kit.Scope(c).Children(func() {
 			kit.Button(c, controls.ButtonOptions{Label: "Apply signal", Primary: true})
-			kit.Field(c, &trackNumber, controls.FieldOptions{Label: "Track number", Invalid: true, Monospace: true})
+			kit.Field(c, trackNumber, controls.FieldOptions{Label: "Track number", Invalid: true, Monospace: true})
 		})
-	}, 260, 140)
+	})
 	rect, visible := view.Find("Apply signal")
 	if !visible {
 		panic("the compiled Native button was not visible")
@@ -98,12 +101,12 @@ func verifyRecipe() {
 		}
 	}
 	check(color.RGBA{36, 83, 67, 255})
-	view.Move(float32(x), float32(y))
+	view.MoveTo(ui.Point{X: float32(x), Y: float32(y)})
 	check(color.RGBA{52, 109, 85, 255})
-	view.Press(float32(x), float32(y))
+	view.Press(ui.Point{X: float32(x), Y: float32(y)}, 0)
 	check(color.RGBA{17, 56, 42, 255})
-	view.Release(float32(x), float32(y))
-	view.Move(220, 110)
+	view.Release(ui.Point{X: float32(x), Y: float32(y)})
+	view.MoveTo(ui.Point{X: 220, Y: 110})
 	kit, err = recipe.Kit("dark")
 	if err != nil {
 		panic(err)
@@ -111,6 +114,7 @@ func verifyRecipe() {
 	if kit.MonospaceFont() != "Courier New, monospace" {
 		panic("the dark mode did not apply the authored monospace stack")
 	}
+	appearance.Set(kit)
 	view.Frame()
 	check(color.RGBA{237, 189, 120, 255})
 	field, visible := view.Find("Track number")
@@ -163,36 +167,37 @@ func verifyTabRecipes() {
 			if wantMono == "" || kit.MonospaceFont() != wantMono {
 				panic(fmt.Sprintf("%s %s monospace font %q, expected %q", id, mode, kit.MonospaceFont(), wantMono))
 			}
-			canvas := ui.Hex(recipe.Colors["background"])
+			canvas := s.Hex(recipe.Colors["background"])
 			if canvas.A != 255 {
 				panic("Tab recipe test requires an opaque canvas")
 			}
 			pixel := func(role string) color.RGBA {
-				foreground := ui.Hex(recipe.Colors[role])
+				foreground := s.Hex(recipe.Colors[role])
 				blend := func(value, background uint8) uint8 {
 					alpha := float64(foreground.A) / 255
 					return uint8(math.Round(float64(value)*alpha + float64(background)*(1-alpha)))
 				}
 				return color.RGBA{blend(foreground.R, canvas.R), blend(foreground.G, canvas.G), blend(foreground.B, canvas.B), 255}
 			}
-			selection := "overview"
-			surfaceOpacity := 65
-			view := ui.NewTester(func(c *ui.Context) {
+			selection := ui.NewSignal("overview")
+			surfaceOpacity := ui.NewSignal(65)
+			view := ui.NewTester(func() {
+				c := ui.Current()
 				outerFont := c.Theme().Font
-				kit.Scope(c).Background(canvas).Padding(10).Children(func() {
+				kit.Scope(c).Style(s.Background(canvas), s.Padding(10)).Children(func() {
 					font := c.Theme().Font
 					wantFont := strings.Join(recipe.Tokens.FontFamilies, ", ")
 					if wantFont == "" || font != wantFont {
 						panic(fmt.Sprintf("%s %s scope font %q, expected %q", id, mode, font, wantFont))
 					}
-					options := controls.TabsOptions{Label: "Signal views", Value: selection, OnChange: func(next string) {
-						selection = next
-					}, Tabs: []controls.TabOption{
+					options := controls.TabsOptions{Label: "Signal views", Value: selection, OnChange: selection.Set, Tabs: []controls.TabOption{
 						{ID: "overview", Label: "Overview"}, {ID: "details", Label: "Details"},
 						{ID: "offline", Label: "Offline", Disabled: true},
 					}}
 					if id == "liquid-glass" {
-						kit.WithSurfaceOpacity(surfaceOpacity).TabStrip(c, options, true)
+						ui.DynamicOn(surfaceOpacity.Get, func(opacity int) {
+							kit.WithSurfaceOpacity(opacity).TabStrip(c, options, true)
+						})
 					} else {
 						kit.Tabs(c, options)
 					}
@@ -227,40 +232,47 @@ func verifyTabRecipes() {
 					offline.X+offline.W < 309 {
 					panic(fmt.Sprintf("%s tab strip did not fill the row equally", mode))
 				}
-				surfaceOpacity = 0
+				surfaceOpacity.Set(0)
 				view.Frame()
 				if got := sample(details); got != (color.RGBA{canvas.R, canvas.G, canvas.B, 255}) {
 					panic(fmt.Sprintf("%s transparent tab painted %v over %v", mode, got, canvas))
 				}
 				check("Overview", overview, "selected")
-				surfaceOpacity = 65
+				surfaceOpacity.Set(65)
 				view.Frame()
 				check("Details", details, "default")
 			}
 			disabled := sample(offline)
-			view.Move(offline.X+7, offline.Y+offline.H/2)
+			view.MoveTo(ui.Point{X: offline.X + 7, Y: offline.Y + offline.H/2})
 			if after := sample(offline); after != disabled {
 				panic(fmt.Sprintf("%s %s disabled tab changed paint on hover", id, mode))
 			}
 			x, y := details.X+7, details.Y+details.H/2
-			view.Move(x, y)
+			view.MoveTo(ui.Point{X: x, Y: y})
 			if id == "switchyard" {
 				check("Details", details, "hover")
 			}
-			view.Press(x, y)
+			view.Press(ui.Point{X: x, Y: y}, 0)
 			if id == "switchyard" {
 				check("Details", details, "pressed")
 			}
-			view.Release(x, y)
-			view.Move(300, 80)
+			view.Release(ui.Point{X: x, Y: y})
+			view.MoveTo(ui.Point{X: 300, Y: 80})
 			active, ok := view.AccessByRole(ui.RoleTab, "Details")
-			if !ok || !active.Selected || selection != "details" {
+			if !ok || !active.Selected || selection.Peek() != "details" {
 				panic(fmt.Sprintf("%s %s tab lost its selection", id, mode))
 			}
 			check("Details", details, "selected")
 		}
 	}
 	fmt.Println("Verified tab geometry, paint and selection in six Native themes and an independent recipe")
+}
+
+func recipeView(appearance *ui.Signal[controls.Kit], width, height float32, build func(*ui.Context, controls.Kit)) *ui.Tester {
+	return ui.NewTester(func() {
+		c := ui.Current()
+		ui.DynamicOn(appearance.Get, func(kit controls.Kit) { build(c, kit) })
+	}, width, height)
 }
 
 func builtinKit(data []byte, mode string) controls.Kit {
@@ -280,12 +292,12 @@ func verifyRetroShadow() {
 	if err != nil {
 		panic(err)
 	}
-	kit := builtinKit(data, "light")
-	view := ui.NewTester(func(c *ui.Context) {
-		kit.Scope(c).Background(ui.Hex("#ffffff")).Padding(16).Children(func() {
+	appearance := ui.NewSignal(builtinKit(data, "light"))
+	view := recipeView(appearance, 280, 140, func(c *ui.Context, kit controls.Kit) {
+		kit.Scope(c).Style(s.Background(s.Hex("#ffffff")), s.Padding(16)).Children(func() {
 			kit.Button(c, controls.ButtonOptions{Label: "Save document", Primary: true})
 		})
-	}, 280, 140)
+	})
 	button, visible := view.Find("Save document")
 	if !visible {
 		panic("Retro button was not visible")
@@ -301,13 +313,13 @@ func verifyRetroShadow() {
 	check(2, shadow)
 	check(3, white)
 	y := button.Y + button.H/2
-	view.Move(float32(x), y)
+	view.MoveTo(ui.Point{X: float32(x), Y: y})
 	check(3, shadow)
-	view.Press(float32(x), y)
+	view.Press(ui.Point{X: float32(x), Y: y}, 0)
 	check(2, white)
-	view.Release(float32(x), y)
-	view.Move(0, 0)
-	kit = builtinKit(data, "dark")
+	view.Release(ui.Point{X: float32(x), Y: y})
+	view.MoveTo(ui.Point{X: 0, Y: 0})
+	appearance.Set(builtinKit(data, "dark"))
 	view.Frame()
 	check(2, color.RGBA{0, 0, 0, 255})
 	fmt.Println("Verified Retro's hard shadow and its hover and pressed offsets in the Native consumer")
@@ -319,21 +331,22 @@ func verifyModernBackdrop(id string, saturation float64) {
 		panic(err)
 	}
 	kit := builtinKit(data, "dark")
-	open := false
-	view := ui.NewTester(func(c *ui.Context) {
-		kit.Scope(c).Fill().Children(func() {
-			ui.Row(c).Size(360, 220).Children(func() {
-				ui.Box(c).Width(180).FillHeight().Background(ui.Hex("#da4343"))
-				ui.Box(c).Width(180).FillHeight().Background(ui.Hex("#4155db"))
+	open := ui.NewSignal(false)
+	appearance := ui.NewSignal(kit)
+	view := recipeView(appearance, 360, 220, func(c *ui.Context, kit controls.Kit) {
+		kit.Scope(c).Style(s.Width(s.Fill), s.Height(s.Fill)).Children(func() {
+			ui.Row().Style(s.Width(360), s.Height(220)).Children(func() {
+				ui.Box().Style(s.Width(180), s.Height(s.Fill), s.Background(s.Hex("#da4343")))
+				ui.Box().Style(s.Width(180), s.Height(s.Fill), s.Background(s.Hex("#4155db")))
 			})
-			kit.Dialog(c, &open, "Inspect backdrop", func() { ui.Text(c, "Color sample") })
+			kit.Dialog(c, open, "Inspect backdrop", func() { ui.Text("Color sample") })
 		})
-	}, 360, 220)
+	})
 	base := view.Image()
 	if red, blue := base.RGBAAt(108, 140), base.RGBAAt(250, 140); red.R <= red.B || blue.B <= blue.R {
 		panic(fmt.Sprintf("backdrop fixture failed to lay out red/blue surfaces: %v and %v", red, blue))
 	}
-	open = true
+	open.Set(true)
 	view.Frame()
 	panel, found := view.Find("Inspect backdrop")
 	if !found {
@@ -348,12 +361,13 @@ func verifyModernBackdrop(id string, saturation float64) {
 		panic("the builtin fixture did not declare its dark backdrop saturation")
 	}
 	kit = builtinKit(neutral, "dark")
+	appearance.Set(kit)
 	view.Frame()
 	untinted, boundary := sample(108), sample(179)
 	if int(saturated.R)-int(saturated.G) <= int(untinted.R)-int(untinted.G) || boundary.B <= untinted.B {
 		panic(fmt.Sprintf("%s backdrop did not saturate and blur the red/blue backdrop: saturated %v, neutral %v, edge %v, outside %v, panel %v", id, saturated, untinted, boundary, sample(3), panel))
 	}
-	kit = kit.WithOpaqueOverlays()
+	appearance.Set(kit.WithOpaqueOverlays())
 	view.Frame()
 	if fallback := sample(108); fallback != (color.RGBA{25, 25, 25, 255}) || fallback == saturated {
 		panic(fmt.Sprintf("%s opaque fallback painted %v", id, fallback))
@@ -374,18 +388,19 @@ func verifySciFiGradient() {
 	if err != nil {
 		panic(err)
 	}
-	menuOpen := false
-	view := ui.NewTester(func(c *ui.Context) {
+	menuOpen := ui.NewSignal(false)
+	appearance := ui.NewSignal(kit)
+	view := recipeView(appearance, 280, 240, func(c *ui.Context, kit controls.Kit) {
 		kit.Scope(c).Children(func() {
 			kit.Button(c, controls.ButtonOptions{Label: "Transmit signal", Primary: true})
 			kit.Button(c, controls.ButtonOptions{Label: "Offline signal", Primary: true, Disabled: true})
 			kit.Button(c, controls.ButtonOptions{Label: "Check antenna"})
-			kit.Menu(c, &menuOpen, "Change band", []controls.MenuChoice{
+			kit.Menu(c, menuOpen, "Change band", []controls.MenuChoice{
 				{ID: "unselected", Label: "Monitor band"},
 				{ID: "selected", Label: "Selected band", Selected: true},
 			}, nil)
 		})
-	}, 280, 240)
+	})
 	read := func(label string) ui.Rect {
 		bounds, visible := view.Find(label)
 		if !visible {
@@ -407,19 +422,19 @@ func verifySciFiGradient() {
 	}
 	primary, disabled, regular := read("Transmit signal"), read("Offline signal"), read("Check antenna")
 	checkGradient("primary", primary, false)
-	view.Move(primary.X+primary.W/2, primary.Y+primary.H/2)
+	view.MoveTo(ui.Point{X: primary.X + primary.W/2, Y: primary.Y + primary.H/2})
 	checkGradient("hovered primary", primary, false)
-	view.Move(disabled.X+disabled.W/2, disabled.Y+disabled.H/2)
+	view.MoveTo(ui.Point{X: disabled.X + disabled.W/2, Y: disabled.Y + disabled.H/2})
 	// MyGo blends disabled controls with the white tester surface.
 	if start, end := sample(disabled); start != end || start != (color.RGBA{238, 247, 255, 255}) {
 		panic(fmt.Sprintf("disabled Sci-Fi button drew %v to %v", start, end))
 	}
 	x, y := regular.X+regular.W/2, regular.Y+regular.H/2
-	view.Move(x, y)
+	view.MoveTo(ui.Point{X: x, Y: y})
 	idle, _ := sample(regular)
-	view.Press(x, y)
+	view.Press(ui.Point{X: x, Y: y}, 0)
 	checkGradient("pressed regular", regular, false)
-	view.Release(x, y)
+	view.Release(ui.Point{X: x, Y: y})
 	if start, _ := sample(regular); start != idle {
 		panic("released Sci-Fi button kept its pressed gradient")
 	}
@@ -428,7 +443,7 @@ func verifySciFiGradient() {
 	}
 	selected := read("Selected band")
 	other := read("Monitor band")
-	view.Move(other.X+other.W/2, other.Y+other.H/2)
+	view.MoveTo(ui.Point{X: other.X + other.W/2, Y: other.Y + other.H/2})
 	if start, end := sample(selected); start.R >= end.R || end.R >= 150 {
 		panic(fmt.Sprintf("the selected Sci-Fi menu item lost its gradient: %v to %v", start, end))
 	}
@@ -437,6 +452,7 @@ func verifySciFiGradient() {
 	if err != nil {
 		panic(err)
 	}
+	appearance.Set(kit)
 	view.Frame()
 	checkGradient("dark primary", primary, true)
 	fmt.Println("Verified Sci-Fi gradient direction, mode, hover, pressed and disabled paint in the Native consumer")
@@ -456,18 +472,17 @@ func verifyBuiltinRecipe(id, name string, lightPrimary, hovered, darkFallback, i
 		if err != nil {
 			panic(err)
 		}
-		black := ui.Hex("#000000")
-		open := false
-		view := ui.NewTester(func(c *ui.Context) {
-			kit.Scope(c).Background(black).Children(func() {
-				kit.Card(c).Label(name + " card").Width(180).Height(76).Children(func() {
-					if kit.Button(c, controls.ButtonOptions{Label: name + " action", Primary: true}).Clicked() {
-						open = true
-					}
+		black := s.Hex("#000000")
+		open := ui.NewSignal(false)
+		appearance := ui.NewSignal(kit)
+		view := recipeView(appearance, 260, 140, func(c *ui.Context, kit controls.Kit) {
+			kit.Scope(c).Style(s.Background(black)).Children(func() {
+				kit.Card(c).Label(name+" card").Style(s.Width(180), s.Height(76)).Children(func() {
+					kit.Button(c, controls.ButtonOptions{Label: name + " action", Primary: true}).OnClick(func() { open.Set(true) })
 				})
-				kit.Dialog(c, &open, name+" dialog", func() { ui.Text(c, "Theme material") })
+				kit.Dialog(c, open, name+" dialog", func() { ui.Text("Theme material") })
 			})
-		}, 260, 140)
+		})
 		card, found := view.Find(name + " card")
 		if !found {
 			panic(name + " card was not visible")
@@ -504,7 +519,7 @@ func verifyBuiltinRecipe(id, name string, lightPrimary, hovered, darkFallback, i
 				panic(fmt.Sprintf("Native %s %s primary text contrast is %.4f", name, mode, ratio))
 			}
 		}
-		view.Move(float32(x), float32(y))
+		view.MoveTo(ui.Point{X: float32(x), Y: float32(y)})
 		if hoverColor := view.Image().RGBAAt(x, y); hoverColor != hovered {
 			panic(fmt.Sprintf("the Native %s %s button hover painted %v", name, mode, hoverColor))
 		}
@@ -518,7 +533,7 @@ func verifyBuiltinRecipe(id, name string, lightPrimary, hovered, darkFallback, i
 			}
 			x, y := int(panel.X+12), int(panel.Y+panel.H-6)
 			glass := view.Image().RGBAAt(x, y)
-			kit = kit.WithOpaqueOverlays()
+			appearance.Set(kit.WithOpaqueOverlays())
 			view.Frame()
 			fallback := view.Image().RGBAAt(x, y)
 			if fallback != darkFallback || fallback == glass {
@@ -557,9 +572,10 @@ func verifyMigratedRecipe() {
 	if err != nil {
 		panic(err)
 	}
-	view := ui.NewTester(func(c *ui.Context) {
+	view := ui.NewTester(func() {
+		c := ui.Current()
 		kit.Scope(c).Children(func() {
-			kit.Card(c).Label("Migrated card").Width(180).Height(64).Children(func() {
+			kit.Card(c).Label("Migrated card").Style(s.Width(180), s.Height(64)).Children(func() {
 				kit.Button(c, controls.ButtonOptions{Label: "Migrated action", Primary: true})
 			})
 		})
@@ -589,20 +605,19 @@ func verifyPlainRecipe() {
 	if err != nil {
 		panic(err)
 	}
-	open := false
-	view := ui.NewTester(func(c *ui.Context) {
+	open := ui.NewSignal(false)
+	appearance := ui.NewSignal(kit)
+	view := recipeView(appearance, 330, 200, func(c *ui.Context, kit controls.Kit) {
 		kit.Scope(c).Children(func() {
 			if c.Theme().FontSize != 14 || c.Theme().Radius != 0 {
 				panic("the authored plain type size or radius did not reach the Native scope")
 			}
-			kit.Card(c).Label("Plain card").Width(180).Height(55).Children(func() {
-				if kit.Button(c, controls.ButtonOptions{Label: "Show plain modal", Primary: true}).Clicked() {
-					open = true
-				}
+			kit.Card(c).Label("Plain card").Style(s.Width(180), s.Height(55)).Children(func() {
+				kit.Button(c, controls.ButtonOptions{Label: "Show plain modal", Primary: true}).OnClick(func() { open.Set(true) })
 			})
-			kit.Dialog(c, &open, "Plain modal", func() { ui.Text(c, "An opaque surface") })
+			kit.Dialog(c, open, "Plain modal", func() { ui.Text("An opaque surface") })
 		})
-	}, 330, 200)
+	})
 	card, found := view.Find("Plain card")
 	if !found || view.Image().RGBAAt(int(card.X+card.W-4), int(card.Y+2)) != (color.RGBA{28, 41, 51, 255}) {
 		panic("the plain card's full rectangular edge did not receive its flat fill")
@@ -611,7 +626,7 @@ func verifyPlainRecipe() {
 	if !found || bounds.H != 30 {
 		panic(fmt.Sprintf("the plain button did not use its authored height: %v", bounds))
 	}
-	kit = kit.WithCompactControls()
+	appearance.Set(kit.WithCompactControls())
 	view.Frame()
 	bounds, found = view.Find("Show plain modal")
 	if !found || bounds.H != 25 {
@@ -628,7 +643,7 @@ func verifyPlainRecipe() {
 }
 
 func verifyRecipeSurfaces(kit controls.Kit) {
-	var dialogOpen, menuOpen, contextOpen bool
+	dialogOpen, menuOpen, contextOpen := ui.NewSignal(false), ui.NewSignal(false), ui.NewSignal(false)
 	var chosen []string
 	choices := []controls.MenuChoice{
 		{ID: "reserved", Label: "Reserved track", Disabled: true},
@@ -644,21 +659,20 @@ func verifyRecipeSurfaces(kit controls.Kit) {
 		}},
 	}
 	pick := func(id string) { chosen = append(chosen, id) }
-	view := ui.NewTester(func(c *ui.Context) {
+	appearance := ui.NewSignal(kit)
+	view := recipeView(appearance, 420, 260, func(c *ui.Context, kit controls.Kit) {
 		kit.Scope(c).Children(func() {
-			kit.Card(c).Label("Signal card").Width(180).Height(42).Children(func() {
-				ui.Text(c, "Signal report")
+			kit.Card(c).Label("Signal card").Style(s.Width(180), s.Height(42)).Children(func() {
+				ui.Text("Signal report")
 			})
 			editor := kit.Button(c, controls.ButtonOptions{Label: "Open signal editor"})
-			if editor.Clicked() {
-				dialogOpen = true
-			}
-			kit.ContextMenu(c, editor, &contextOpen, choices, pick)
-			kit.Dialog(c, &dialogOpen, "Signal editor", func() {
-				kit.Menu(c, &menuOpen, "Track actions", choices, pick)
+			editor.OnClick(func() { dialogOpen.Set(true) })
+			kit.ContextMenu(c, editor, contextOpen, choices, pick)
+			kit.Dialog(c, dialogOpen, "Signal editor", func() {
+				kit.Menu(c, menuOpen, "Track actions", choices, pick)
 			})
 		})
-	}, 420, 260)
+	})
 	read := func(label string) ui.Rect {
 		bounds, visible := view.Find(label)
 		if !visible {
@@ -679,8 +693,11 @@ func verifyRecipeSurfaces(kit controls.Kit) {
 	dialog := read("Signal editor")
 	x, y := int(dialog.X+12), int(dialog.Y+dialog.H-6)
 	glass := view.Image().RGBAAt(x, y)
-	kit = kit.WithOpaqueOverlays()
+	dialogOpen.Set(false)
 	view.Frame()
+	appearance.Set(kit.WithOpaqueOverlays())
+	view.Frame()
+	click("Open signal editor")
 	fallback := view.Image().RGBAAt(x, y)
 	if fallback != (color.RGBA{52, 43, 34, 255}) || fallback == glass {
 		panic(fmt.Sprintf("Native dialog did not switch from glass to opaque paint: %v -> %v", glass, fallback))
@@ -688,12 +705,12 @@ func verifyRecipeSurfaces(kit controls.Kit) {
 	click("Track actions")
 	read("North track")
 	view.Key(0, ui.KeyEscape)
-	if menuOpen || !dialogOpen || !view.Focused("Track actions") {
+	if menuOpen.Peek() || !dialogOpen.Peek() || !view.Focused("Track actions") {
 		panic("dismissing the Native recipe menu did not return focus inside the dialog")
 	}
 	click("Track actions")
 	click("North track")
-	if len(chosen) != 1 || chosen[0] != "north" || menuOpen {
+	if len(chosen) != 1 || chosen[0] != "north" || menuOpen.Peek() {
 		panic("the Native recipe menu did not complete the selected action")
 	}
 	click("Track actions")
@@ -720,28 +737,28 @@ func verifyRecipeSurfaces(kit controls.Kit) {
 	view.Key(0, ui.KeyEnter)
 	view.Key(0, ui.KeyEnd)
 	view.Key(0, ui.KeyEnter)
-	if len(chosen) != 2 || chosen[1] != "weekly" || menuOpen || !view.Focused("Track actions") {
+	if len(chosen) != 2 || chosen[1] != "weekly" || menuOpen.Peek() || !view.Focused("Track actions") {
 		panic("the third-level action did not fire once and restore Native trigger focus")
 	}
 	view.Key(0, ui.KeyEscape)
-	if dialogOpen || !view.Focused("Open signal editor") {
+	if dialogOpen.Peek() || !view.Focused("Open signal editor") {
 		panic("dismissing the Native recipe dialog did not return focus")
 	}
-	if err := view.RightClick("Open signal editor"); err != nil || !contextOpen {
+	if err := view.RightClick("Open signal editor"); err != nil || !contextOpen.Peek() {
 		panic(fmt.Sprintf("the scoped Native context menu did not open on right-click: %v", err))
 	}
 	reports := read("Track reports")
-	view.Move(reports.X+reports.W/2, reports.Y+reports.H/2)
+	view.MoveTo(ui.Point{X: reports.X + reports.W/2, Y: reports.Y + reports.H/2})
 	click("Track summary")
-	if contextOpen || len(chosen) != 3 || chosen[2] != "summary" {
+	if contextOpen.Peek() || len(chosen) != 3 || chosen[2] != "summary" {
 		panic("the scoped context menu did not select its submenu action")
 	}
 	view.Key(ui.Shift, ui.KeyF10)
-	if !contextOpen {
+	if !contextOpen.Peek() {
 		panic("Shift+F10 did not open the scoped Native context menu")
 	}
 	view.Key(0, ui.KeyEscape)
-	if contextOpen || !view.Focused("Open signal editor") {
+	if contextOpen.Peek() || !view.Focused("Open signal editor") {
 		panic("the Native context menu did not restore focus after Escape")
 	}
 	fmt.Println("Verified card, dialog fallback, nested menu actions and focus in the Native consumer")

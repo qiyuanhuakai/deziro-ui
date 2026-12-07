@@ -11,7 +11,8 @@ type HistoryOCRBadgeOptions struct {
 // Applications own recognition and may supply a message while loading the text.
 type HistoryOCRResultOptions struct {
 	Label, ToggleLabel, Text, Message string
-	Expanded, Failed                  bool
+	Expanded                          func() bool
+	Failed                            bool
 	OnToggle                          func()
 }
 

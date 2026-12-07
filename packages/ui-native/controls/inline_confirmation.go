@@ -1,9 +1,12 @@
 package controls
 
-import "github.com/egoist/mygo/ui"
+import (
+	"github.com/egoist/mygo/style"
+	"github.com/egoist/mygo/ui"
+)
 
 type InlineConfirmationOptions struct {
-	Open         bool
+	Open         func() bool
 	Label        string
 	Prompt       string
 	TriggerLabel string
@@ -20,55 +23,48 @@ type InlineConfirmationAppearance struct {
 
 // InlineConfirmation keeps a confirmation within its row and returns focus to
 // its trigger when closing a focused confirmation. The caller owns Open.
-func InlineConfirmation(c *ui.Context, options InlineConfirmationOptions, appearance InlineConfirmationAppearance) {
-	type focusState struct {
-		panel ui.Handle
-		open  bool
-	}
-	container := ui.Column(c)
-	state := ui.Local(container, "inline-confirmation-focus", func() focusState { return focusState{} })
-	restoreFocus := state.open && !options.Open && c.FocusWithin(state.panel)
-	state.open = options.Open
-	container.Children(func() {
-		if !options.Open {
-			trigger := ui.ButtonBase(c.Key("inline-confirm-trigger")).Label(options.TriggerLabel).
-				Disabled(options.Busy).FocusRing(true)
-			if options.Busy {
-				trigger.Cursor(ui.CursorDefault)
-			} else {
-				trigger.Cursor(ui.CursorPointer)
-			}
-			if appearance.Trigger != nil {
-				appearance.Trigger(trigger)
-			} else {
-				trigger.Children(func() { ui.Text(c, options.TriggerLabel) })
-			}
-			if restoreFocus && !options.Busy {
-				trigger.Focus()
-			}
-			if !options.Busy && trigger.Clicked() && options.OnRequest != nil {
-				options.OnRequest()
-			}
-			return
+func InlineConfirmation(_ *ui.Context, options InlineConfirmationOptions, appearance InlineConfirmationAppearance) {
+	open := func() bool { return options.Open != nil && options.Open() }
+	busy := func() bool { return options.Busy != nil && options.Busy() }
+	ui.Column().Children(func() {
+		trigger := ui.ButtonBase().Key("inline-confirm-trigger").Label(options.TriggerLabel).
+			Disabled(busy).Hidden(open).FocusRing(true).OnClick(options.OnRequest).
+			Style(style.Cursor(style.CursorPointer), style.Disabled(style.Cursor(style.CursorDefault)))
+		if appearance.Trigger != nil {
+			appearance.Trigger(trigger)
+		} else {
+			trigger.Children(func() { ui.Text(options.TriggerLabel) })
 		}
 
-		panel := ui.Column(c.Key("inline-confirm-panel")).FillWidth().Gap(8).Role(ui.RoleGroup).
-			Label(options.Label).Description(options.Prompt).Bind(&state.panel)
-		if appearance.Panel != nil {
-			appearance.Panel(panel)
-		}
-		if panel.Shortcut(0, ui.KeyEscape) && !options.Busy && options.OnCancel != nil {
-			options.OnCancel()
-		}
-		panel.Children(func() {
-			if appearance.Message != nil {
-				appearance.Message()
-			} else {
-				ui.Text(c, options.Prompt).Wrap()
+		var panel ui.Element
+		ui.Watch(open, func(now, previous bool) {
+			if previous && !now && panel.FocusWithin() && !busy() {
+				trigger.Focus()
 			}
-			actions := options.DialogActionsOptions
-			actions.FocusCancel = true
-			DialogActions(c, actions, appearance.Actions)
+		})
+		ui.Show(open, func() {
+			panel = ui.Column().Key("inline-confirm-panel").Style(style.Width(style.Fill), style.Gap(8)).
+				Role(ui.RoleGroup).Label(options.Label).Description(options.Prompt)
+			if appearance.Panel != nil {
+				appearance.Panel(panel)
+			}
+			if options.OnCancel != nil {
+				panel.OnShortcut(0, ui.KeyEscape, func() {
+					if !busy() {
+						options.OnCancel()
+					}
+				})
+			}
+			panel.Children(func() {
+				if appearance.Message != nil {
+					appearance.Message()
+				} else {
+					ui.Text(options.Prompt).Style(style.Wrap(true))
+				}
+				actions := options.DialogActionsOptions
+				actions.FocusCancel = true
+				DialogActions(actions, appearance.Actions)
+			})
 		})
 	})
 }

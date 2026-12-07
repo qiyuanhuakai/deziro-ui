@@ -4,27 +4,32 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 )
 
 func TestHistoryListBuildsOnlyVisibleRowsAndRequestsEachPageOnce(t *testing.T) {
 	kit := Kit{}
 	state := &HistoryListState{}
-	selected, count, requests := -1, 300, 0
+	count, requests := ui.NewSignal(300), 0
 	built := map[int]bool{}
-	state.List.Selected = &selected
-	state.List.Key = func(index int) any { return index + 1 }
-	view := ui.NewTester(func(c *ui.Context) {
-		kit.Apply(c)
-		ui.Column(c).Fill().Children(func() {
-			kit.HistoryList(c, state, HistoryListOptions{
-				Count: count, HasMore: true, MoreLabel: "Load more",
+	view := ui.NewTester(func() {
+		kit.Apply(ui.Current())
+		ui.Column().Style(style.Width(style.Percent(100)), style.Height(style.Percent(100))).Children(func() {
+			kit.HistoryList(state, HistoryListOptions{
+				Items: func() []any {
+					keys := make([]any, count.Get())
+					for i := range keys {
+						keys[i] = i
+					}
+					return keys
+				},
+				HasMore: func() bool { return true }, MoreLabel: "Load more",
 				OnLoadMore: func() { requests++ },
 				Row: func(row ui.ListRow) {
-					built[row.Index] = true
-					kit.HistoryCard(row.Context, HistoryCardOptions{
-						Summary: fmt.Sprintf("Clipboard entry %d", row.Index), Selected: row.Selected(),
-					})
+					index := row.Index()
+					built[index] = true
+					ui.Text(fmt.Sprintf("Clipboard entry %d", index)).Style(style.Height(48))
 				},
 			})
 		})
@@ -36,15 +41,16 @@ func TestHistoryListBuildsOnlyVisibleRowsAndRequestsEachPageOnce(t *testing.T) {
 	view.Frame()
 	view.Frame()
 	view.Frame()
-	if requests != 1 || !built[count-1] {
-		t.Fatalf("reaching end requested %d pages, last row built %v", requests, built[count-1])
+	if requests != 1 || !built[count.Peek()-1] {
+		t.Fatalf("reaching end requested %d pages, last row built %v", requests, built[count.Peek()-1])
 	}
-	count += 40
+	count.Set(count.Peek() + 40)
+	view.Frame()
 	state.List.ScrollToEnd()
 	view.Frame()
 	view.Frame()
-	if requests != 2 || !built[count-1] {
-		t.Fatalf("reaching next page requested %d pages, last row built %v", requests, built[count-1])
+	if requests != 2 || !built[count.Peek()-1] {
+		t.Fatalf("reaching next page requested %d pages, last row built %v", requests, built[count.Peek()-1])
 	}
 	state.Reset()
 	view.Frame()

@@ -1,22 +1,28 @@
 package patterns
 
-import "github.com/egoist/mygo/ui"
+import (
+	"github.com/egoist/mygo/style"
+	"github.com/egoist/mygo/ui"
+)
 
 // VirtualListState retains one viewport and its last automatic page demand.
 // The host owns items, page identity, selection and network activity.
 type VirtualListState struct {
-	List      ui.ListState
+	List      *ui.ListElement[any, any]
 	requested bool
 	page      PageKey
-	layoutKey uint64
-	hasLayout bool
+	reset     func()
 }
 
 // Reset returns to the beginning of the list and retires its page demand.
 func (s *VirtualListState) Reset() {
-	s.List.ScrollTo(0, ui.Start)
+	if s.reset != nil {
+		s.reset()
+	}
+	if s.List != nil {
+		s.List.ScrollTo(0, style.Start)
+	}
 	s.requested = false
-	s.hasLayout = false
 }
 
 // PageKey combines a collection revision and a position supplied by the caller.
@@ -42,75 +48,103 @@ type VirtualListPage struct {
 }
 
 type VirtualListOptions struct {
-	Count int
+	// Items returns the stable comparable identities in display order.
+	Items func() []any
 	Label string
 	Gap   float32
 	// ListTheme optionally paints the viewport. Rows keep the enclosing palette.
 	ListTheme *ui.Theme
-	// ItemKey must return a stable comparable identity. If omitted, the
-	// existing key function on state.List is used.
-	ItemKey func(index int) any
 	// LayoutKey changes when the caller changes row geometry within this collection.
 	// It keeps the first visible item and aligns its top with the viewport.
-	LayoutKey uint64
+	LayoutKey func() uint64
 	Row       func(ui.ListRow)
 	Empty     func()
-	Page      VirtualListPage
+	Page      func() VirtualListPage
 }
 
 // VirtualList draws on the current UI thread. Page requests should schedule
 // I/O asynchronously and publish their phase and results back on that thread.
-func VirtualList(c *ui.Context, state *VirtualListState, options VirtualListOptions) ui.Element {
-	if state.hasLayout && state.layoutKey != options.LayoutKey {
-		if first, _ := state.List.Visible(); first >= 0 && options.Count > 0 {
-			state.List.ScrollTo(min(first, options.Count-1), ui.Start)
+func VirtualList(state *VirtualListState, options VirtualListOptions) ui.Element {
+	context := ui.Current()
+	palette := context.Theme()
+	empty := func() bool { return len(options.Items()) == 0 }
+	mount := func() {
+		list := ui.List(options.Items, func(key any) any { return key }, func(_ any, row ui.ListRow) {
+			if options.Row == nil {
+				return
+			}
+			if options.ListTheme == nil {
+				options.Row(row)
+				return
+			}
+			ui.Themed(palette).Style(style.Background(style.Transparent)).Children(func() { options.Row(row) })
+		}).Style(style.Grow(1), style.Width(style.Percent(100)), style.Gap(options.Gap)).Label(options.Label)
+		list.Hidden(empty)
+		state.List = list
+		state.reset = nil
+		if options.LayoutKey != nil {
+			resetPending := false
+			state.reset = func() {
+				if !resetPending {
+					resetPending = true
+					context.Post(func() { resetPending = false })
+				}
+			}
+			// A reset wins over preserving the old viewport in the same update.
+			ui.Watch(options.LayoutKey, func(_, _ uint64) {
+				if resetPending {
+					return
+				}
+				if first, _ := list.Visible(); first >= 0 && !empty() {
+					list.ScrollTo(min(first, len(options.Items())-1), style.Start)
+				}
+			})
 		}
 	}
-	state.layoutKey = options.LayoutKey
-	state.hasLayout = options.Count > 0
-	outer := c.Theme()
-	if options.ListTheme != nil {
-		c.SetTheme(options.ListTheme)
-	}
-	list := ui.List(c, &state.List, options.Count).Grow(1).FillWidth().Gap(options.Gap).Label(options.Label)
-	if options.ItemKey != nil {
-		list.ItemKey(options.ItemKey)
-	}
-	list.Rows(func(row ui.ListRow) {
-		if options.Row == nil {
-			return
-		}
+	viewport := ui.Column().Style(style.Grow(1), style.Width(style.Percent(100)), style.MinHeight(0))
+	viewport.Children(func() {
 		if options.ListTheme != nil {
-			row.Context.SetTheme(outer)
-			defer row.Context.SetTheme(options.ListTheme)
+			ui.Themed(options.ListTheme).Style(style.Grow(1), style.MinHeight(0), style.Background(style.Transparent)).Children(mount)
+		} else {
+			mount()
 		}
-		options.Row(row)
 	})
-	if options.ListTheme != nil {
-		c.SetTheme(outer)
+	if options.Empty != nil {
+		ui.Show(empty, options.Empty)
 	}
-	if options.Count == 0 {
-		if options.Empty != nil {
-			list.Children(options.Empty)
-		}
-		return list
+	if options.Page == nil {
+		return viewport
 	}
-	_, last := state.List.Visible()
-	atEnd := last >= options.Count-1 && state.List.AtEnd()
-	page := options.Page
-	request := func() {
+	list := state.List
+	atEnd := func() bool { return !empty() && list.AtEnd() }
+	request := func(page VirtualListPage) {
 		state.page, state.requested = page.Key, true
 		page.OnRequest()
 	}
-	if atEnd && page.Phase == PageReady && page.OnRequest != nil && (!state.requested || state.page != page.Key) {
-		request()
+	type demand struct {
+		key   PageKey
+		phase PagePhase
+		atEnd bool
 	}
-	var retry func()
-	if page.Phase == PageFailed && page.OnRequest != nil {
-		retry = request
-	}
-	if (page.Phase == PageFailed || atEnd && page.Phase != PageIdle) && page.DrawStatus != nil {
+	ui.Watch(func() demand {
+		page := options.Page()
+		return demand{key: page.Key, phase: page.Phase, atEnd: atEnd()}
+	}, func(next, _ demand) {
+		page := options.Page()
+		if next.atEnd && next.phase == PageReady && page.OnRequest != nil && (!state.requested || state.page != page.Key) {
+			request(page)
+		}
+	})
+	ui.Dynamic(func() {
+		page := options.Page()
+		if page.DrawStatus == nil || empty() || page.Phase == PageIdle || (page.Phase != PageFailed && !atEnd()) {
+			return
+		}
+		var retry func()
+		if page.Phase == PageFailed && page.OnRequest != nil {
+			retry = func() { request(page) }
+		}
 		page.DrawStatus(page.Phase, retry)
-	}
-	return list
+	})
+	return viewport
 }

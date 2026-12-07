@@ -8,37 +8,36 @@ import (
 )
 
 func TestSettingsToggleFieldDoesNotChangeTheValueWhenHelpOpens(t *testing.T) {
-	enabled, changes := true, 0
+	enabled, changes := ui.NewSignal(true), 0
 	const label = "Move pasted entries to top"
 	const help = "Setting help: " + label
 	const description = "After pasting, move the item to the top of the list."
-	tester := ui.NewTester(func(c *ui.Context) {
-		if (Kit{}).SettingsToggleField(c, &enabled, label, help, description, false) {
-			changes++
-		}
+	tester := ui.NewTester(func() {
+		(Kit{}).SettingsToggleField(ui.Current(), enabled, label, help, description, nil).
+			OnChange(func() { changes++ })
 	}, 350, 120)
 	if tester.HasText(description) {
 		t.Fatal("description opened without interaction")
 	}
-	if err := tester.Click(help); err != nil || !tester.HasText(description) || !enabled || changes != 0 {
-		t.Fatalf("opening help changed the switch: enabled=%t changes=%d err=%v", enabled, changes, err)
+	if err := tester.Click(help); err != nil || !tester.HasText(description) || !enabled.Peek() || changes != 0 {
+		t.Fatalf("opening help changed the switch: enabled=%t changes=%d err=%v", enabled.Peek(), changes, err)
 	}
-	if err := tester.Click(help); err != nil || tester.HasText(description) || !enabled || changes != 0 {
-		t.Fatalf("closing help changed the switch: enabled=%t changes=%d err=%v", enabled, changes, err)
+	if err := tester.Click(help); err != nil || tester.HasText(description) || !enabled.Peek() || changes != 0 {
+		t.Fatalf("closing help changed the switch: enabled=%t changes=%d err=%v", enabled.Peek(), changes, err)
 	}
-	tester.ClickAt(315, 18)
-	if enabled || changes != 1 {
-		t.Fatalf("switch click set enabled=%t changes=%d", enabled, changes)
+	tester.ClickAt(ui.Point{X: 315, Y: 18})
+	if enabled.Peek() || changes != 1 {
+		t.Fatalf("switch click set enabled=%t changes=%d", enabled.Peek(), changes)
 	}
 }
 
 func TestNarrowSettingsToggleLetsTheLabelAndHelpUseTheWholeRow(t *testing.T) {
-	enabled := true
+	enabled := ui.NewSignal(true)
 	const label = "Move pasted entries to top"
 	const help = "Setting help: " + label
 	const description = "After pasting, move the item to the top of the list."
-	tester := ui.NewTester(func(c *ui.Context) {
-		(Kit{}).SettingsToggleField(c, &enabled, label, help, description, false)
+	tester := ui.NewTester(func() {
+		(Kit{}).SettingsToggleField(ui.Current(), enabled, label, help, description, nil)
 	}, 150, 180)
 	bounds, visible := tester.Find(label)
 	if !visible || bounds.W < 149 {
@@ -48,8 +47,8 @@ func TestNarrowSettingsToggleLetsTheLabelAndHelpUseTheWholeRow(t *testing.T) {
 		t.Fatal(err)
 	}
 	descriptionBounds, visible := tester.Find(description)
-	if !visible || descriptionBounds.W < 149 || !enabled {
-		t.Fatalf("expanding help squeezed the description or changed the switch: %+v, enabled=%t", descriptionBounds, enabled)
+	if !visible || descriptionBounds.W < 149 || !enabled.Peek() {
+		t.Fatalf("expanding help squeezed the description or changed the switch: %+v, enabled=%t", descriptionBounds, enabled.Peek())
 	}
 }
 
@@ -58,11 +57,11 @@ func TestSettingsCardUsesItsContentRowSpacing(t *testing.T) {
 		kit := Kit{widgets: map[string]theme.WidgetStyle{
 			"settingsGroupContent": {Opacity: 1, RowGap: gap},
 		}}
-		tester := ui.NewTester(func(c *ui.Context) {
+		tester := ui.NewTester(func() {
+			c := ui.Current()
 			kit.SettingsSectionCard(c, "General settings", nil, func() {
-				first, second := true, false
-				kit.SettingsToggleField(c, &first, "Start hidden", "", "", false)
-				kit.SettingsToggleField(c, &second, "Open near pointer", "", "", false)
+				kit.SettingsToggleField(c, ui.NewSignal(true), "Start hidden", "", "", nil)
+				kit.SettingsToggleField(c, ui.NewSignal(false), "Open near pointer", "", "", nil)
 			})
 		}, 330, 200)
 		first, foundFirst := tester.Find("Start hidden")
@@ -75,18 +74,19 @@ func TestSettingsCardUsesItsContentRowSpacing(t *testing.T) {
 }
 
 func TestSettingsCardExposesItsDisclosureStateAndContent(t *testing.T) {
-	open, enabled := false, true
+	open, enabled := ui.NewSignal(false), ui.NewSignal(true)
 	const title, setting = "Review preferences", "Show review history"
-	tester := ui.NewTester(func(c *ui.Context) {
-		(Kit{}).SettingsSectionCard(c, title, &open, func() {
-			(Kit{}).SettingsToggleField(c, &enabled, setting, "", "", false)
+	tester := ui.NewTester(func() {
+		c := ui.Current()
+		(Kit{}).SettingsSectionCard(c, title, open, func() {
+			(Kit{}).SettingsToggleField(c, enabled, setting, "", "", nil)
 		})
 	}, 320, 180)
 	closed, found := tester.AccessByRole(ui.RoleDisclosure, title)
 	if !found || !closed.Focusable || closed.Expanded || len(closed.Controls) != 0 {
 		t.Fatalf("closed card accessibility: %+v", closed)
 	}
-	if _, found := tester.Access(setting); found {
+	if _, found := tester.AccessNamed(setting); found {
 		t.Fatal("collapsed settings content is still accessible")
 	}
 	if err := tester.Click(title); err != nil {
@@ -99,20 +99,24 @@ func TestSettingsCardExposesItsDisclosureStateAndContent(t *testing.T) {
 	if _, found := tester.AccessByRole(ui.RoleGroup, title); !found {
 		t.Fatal("expanded settings panel has no accessible group")
 	}
-	if _, found := tester.Access(setting); !found {
+	if _, found := tester.AccessNamed(setting); !found {
 		t.Fatal("expanded settings content is missing")
 	}
 }
 
 func TestPrivacyDetectionSwitchesKeepTheirValuesWhenWrapping(t *testing.T) {
+	phoneChecked, identityChecked := ui.NewSignal(true), ui.NewSignal(false)
 	options := []PrivacyDetectionOption{
-		{Value: "phone", Label: "Phone numbers", Checked: true},
-		{Value: "identity", Label: "Identity numbers"},
+		{Value: "phone", Label: "Phone numbers", Checked: phoneChecked},
+		{Value: "identity", Label: "Identity numbers", Checked: identityChecked},
 	}
-	tester := ui.NewTester(func(c *ui.Context) {
-		(Kit{}).PrivacyDetectionOptions(c, options, false, func(value string, checked bool) {
-			if value == options[1].Value {
-				options[1].Checked = checked
+	var got string
+	changes := 0
+	tester := ui.NewTester(func() {
+		(Kit{}).PrivacyDetectionOptions(ui.Current(), options, false, func(value string, checked bool) {
+			changes++
+			if checked {
+				got = value
 			}
 		})
 	}, 150, 110)
@@ -121,7 +125,8 @@ func TestPrivacyDetectionSwitchesKeepTheirValuesWhenWrapping(t *testing.T) {
 	if !foundPhone || !foundIdentity || identity.Y <= phone.Y {
 		t.Fatalf("privacy detection controls did not wrap: %+v %+v", phone, identity)
 	}
-	if err := tester.Click(options[1].Label); err != nil || !options[1].Checked || !options[0].Checked {
-		t.Fatalf("wrapped control did not toggle only its setting: %+v, %v", options, err)
+	if err := tester.Click(options[1].Label); err != nil || !identityChecked.Get() || !phoneChecked.Get() || got != "identity" || changes != 1 {
+		t.Fatalf("wrapped control did not toggle only its setting: phone=%t identity=%t changed=%q count=%d, %v",
+			phoneChecked.Get(), identityChecked.Get(), got, changes, err)
 	}
 }

@@ -5,69 +5,11 @@ import (
 	"slices"
 	"strings"
 
+	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
-
-// ApplyAppearance sets the theme used by the native components in this frame.
-func ApplyAppearance(c *ui.Context, palette theme.Tokens, dark bool) {
-	appearance := ui.LightTheme()
-	if dark {
-		appearance = ui.DarkTheme()
-	}
-	theme.Apply(appearance, palette)
-	appearance.Focus = appearance.Accent
-	appearance.SurfaceHover = appearance.Selection
-	appearance.SurfacePressed = appearance.Selection
-	c.SetTheme(appearance)
-}
-
-type ButtonOptions struct {
-	Label    string
-	Primary  bool
-	Selected bool
-	Disabled bool
-}
-
-func Button(c *ui.Context, options ButtonOptions) ui.Element {
-	return Kit{}.Button(c, options)
-}
-
-func (k Kit) Button(c *ui.Context, options ButtonOptions) ui.Element {
-	control := ui.ButtonBase(c).Label(options.Label).FocusRing(true).Disabled(options.Disabled).Cursor(actionCursor(options.Disabled))
-	return k.paintStandardButton(c, control, options)
-}
-
-func (k Kit) paintStandardButton(c *ui.Context, control ui.Element, options ButtonOptions) ui.Element {
-	palette := c.Theme()
-	control.Height(32).PaddingX(12).Radius(palette.Radius)
-	fill, text := palette.Surface, palette.Text
-	switch {
-	case options.Primary:
-		fill, text = palette.Accent, palette.AccentText
-		if control.Pressed() {
-			fill = palette.AccentPressed
-		} else if control.Hovered() {
-			fill = palette.AccentHover
-		}
-	case options.Selected:
-		fill = palette.Selection
-	case control.Pressed():
-		fill = palette.SurfacePressed
-	case control.Hovered():
-		fill = palette.SurfaceHover
-	}
-	if options.Disabled {
-		text = palette.TextMuted
-	}
-	style := k.style("confirmCancel")
-	style.Fill, style.Text = rgba(fill), rgba(text)
-	style = k.interactive(c, control, style, options.Selected)
-	paint(control, style)
-	control.Children(func() { styledText(ui.Text(c, options.Label).PassThrough(), style) })
-	return control
-}
 
 type SelectOption struct {
 	Value, Label string
@@ -76,79 +18,77 @@ type SelectOption struct {
 	Disabled   bool
 }
 
-func (k Kit) Select(c *ui.Context, selected *string, label string, options []SelectOption, disabled bool) ui.Element {
-	name := label
-	for _, option := range options {
-		if option.Value == *selected {
-			name = option.Label
-			break
+func (k Kit) Select(c *ui.Context, selected *ui.Signal[string], label string, options []SelectOption, disabled bool) ui.Element {
+	name := func() string {
+		value := selected.Get()
+		for _, option := range options {
+			if option.Value == value {
+				return option.Label
+			}
 		}
+		return label
 	}
-	if disabled {
-		// The platform dims disabled widgets by default. Keep the disabled
-		// control's semantics and paint the explicitly styled face next to it.
-		style := k.style("selectDisabled")
-		var trigger ui.Element
-		paint(ui.Box(c).Size(style.Width, style.Height), style).Children(func() {
-			trigger = ui.SelectBase(c, selected).Trigger.Label(label).Disabled(true).Fill()
-			face := ui.Row(c).Absolute().Top(0).Right(0).Bottom(0).Left(0).AlignItems(ui.Center).PassThrough()
-			face.Children(func() { k.selectFace(c, name, style) })
+	parts := ui.SelectBase(selected)
+	trigger := parts.Trigger.Label(label).Disabled(disabled).DimDisabled(false).FocusRing(false)
+	rest, hover, focus := k.style("select"), k.style("selectHover"), k.style("selectFocus")
+	disabledStyle := k.style("selectDisabled")
+	paint(trigger, rest).Style(s.Width(rest.Width), s.MaxWidth(s.Percent(100)), s.Height(rest.Height),
+		s.Cursor(s.CursorPointer), s.Hover(widgetPaint(hover)), s.Focused(widgetPaint(focus)),
+		s.Disabled(widgetPaint(disabledStyle), s.Cursor(s.CursorDefault)))
+	k.animatePaint(trigger, rest)
+	trigger.Children(func() {
+		appearance := rest
+		if disabled {
+			appearance = disabledStyle
+		}
+		k.selectFace(name, appearance)
+	})
+	parts.Popup(func(panel ui.Element) {
+		menu, list := k.style("selectMenu"), k.style("selectMenuList")
+		paint(panel, menu).Style(s.Width(menu.Width), s.Y(menu.MarginTop))
+		ui.Column().Style(s.Padding(list.Padding[0], list.Padding[1:]...)).Children(func() {
+			for _, option := range options {
+				rest, chosen := k.style("selectOption"), k.style("selectSelected")
+				hot := rest
+				hot.Fill = chosen.Fill
+				item := parts.Item(option.Value).Key(option.Value).Label(option.Label).Disabled(option.Disabled).
+					DimDisabled(false).Style(s.Cursor(s.CursorPointer))
+				paint(item, rest).Style(s.Height(rest.Height), s.Hover(widgetPaint(hot)), s.Focused(widgetPaint(hot)),
+					s.Checked(widgetPaint(chosen)), s.Disabled(widgetPaint(k.style("selectOptionDisabled")), s.Cursor(s.CursorDefault)))
+				k.animatePaint(item, rest)
+				item.Children(func() {
+					styledText(ui.Text(option.Label), rest).Style(s.TextColor(func() s.Color {
+						if option.Disabled {
+							return styleColor(k.style("selectOptionDisabled").Text)
+						}
+						if selected.Get() == option.Value {
+							return styleColor(chosen.Text)
+						}
+						return styleColor(rest.Text)
+					})).PassThrough(true)
+				})
+			}
 		})
-		return trigger
-	}
-	parts := ui.SelectBase(c, selected)
-	trigger := parts.Trigger.Label(label).Cursor(ui.CursorPointer)
-	style := k.style("select")
-	switch {
-	case trigger.Focused() || parts.Open():
-		style = k.style("selectFocus")
-	case trigger.Hovered():
-		style = k.style("selectHover")
-	}
-	style = k.animatePaint(trigger, style)
-	paint(trigger.Width(style.Width).MaxWidthPercent(100).Height(style.Height).FocusRing(false), style)
-	trigger.Children(func() { k.selectFace(c, name, style) })
-	if parts.Open() {
-		parts.Popup(func(panel ui.Element) {
-			menu := k.style("selectMenu")
-			list := k.style("selectMenuList")
-			paint(panel.Width(menu.Width).Translate(0, menu.MarginTop), menu)
-			ui.Column(c).Padding(list.Padding[:]...).Children(func() {
-				for _, option := range options {
-					if option.Disabled {
-						style := k.style("selectOptionDisabled")
-						paint(ui.Row(c).Height(style.Height).AlignItems(ui.Center), style).
-							Children(func() { text(c, option.Label, style) })
-						continue
-					}
-					style := k.style("selectOption")
-					item := parts.Item(option.Value).Label(option.Label).Cursor(ui.CursorPointer)
-					if option.Value == *selected {
-						style = k.style("selectSelected")
-					} else if item.Hovered() {
-						style.Fill = k.style("selectSelected").Fill
-					}
-					paint(item.Height(style.Height), k.interactive(c, item, style, option.Value == *selected))
-					item.Children(func() { text(c, option.Label, style) })
-				}
-			})
-		})
-	}
+	})
 	return trigger
 }
 
-func (k Kit) selectFace(c *ui.Context, name string, style theme.WidgetStyle) {
-	ui.Row(c).Grow(1).PaddingX(10).AlignItems(ui.Center).Children(func() { text(c, name, style).Grow(1) })
-	indicator := k.style("selectIndicator")
-	paint(ui.Row(c).Size(indicator.Width, indicator.Height).Center(), indicator).Children(func() {
-		ui.Icon(c, chevronDown).Size(20, 20).TextColor(styleColor(indicator.Text))
+func (k Kit) selectFace(name func() string, appearance theme.WidgetStyle) {
+	ui.Row().Style(s.Grow(1), s.PaddingX(10), s.Align(s.Center)).Children(func() {
+		styledText(ui.Text(name), appearance).Style(s.Grow(1)).PassThrough(true)
 	})
+	indicator := k.style("selectIndicator")
+	paint(ui.Row().Style(s.Width(indicator.Width), s.Height(indicator.Height), s.Align(s.Center), s.Justify(s.Center)), indicator).
+		Children(func() {
+			ui.Icon(chevronDown).Style(s.Width(20), s.Height(20), s.TextColor(styleColor(indicator.Text))).PassThrough(true)
+		})
 }
 
-func SearchField(c *ui.Context, value *string, label, placeholder string) ui.Element {
+func SearchField(c *ui.Context, value *ui.Signal[string], label, placeholder string) ui.Element {
 	palette := c.Theme()
-	return ui.TextInputBase(c, value).Label(label).Placeholder(placeholder).Height(36).Grow(1).
-		Radius(palette.Radius).PaddingX(10).Background(palette.Surface).Border(1, palette.Border).FocusRing(true)
+	return ui.TextInputBase(value).Placeholder(placeholder).Label(label).FocusRing(true).
+		Style(s.Height(36), s.Grow(1), s.Radius(palette.Radius), s.PaddingX(10), s.Background(s.Palette.Surface),
+			s.BorderWidth(1), s.BorderColor(s.Palette.Border))
 }
 
 type FilterOption struct {
@@ -157,37 +97,32 @@ type FilterOption struct {
 	Count int
 }
 
-func (k Kit) Filters(c *ui.Context, options []FilterOption, active map[string]bool, allLabel, clearLabel string) {
-	ui.Row(c).Gap(6).Wrap().Children(func() {
-		if k.button(c, allLabel, "filterAction").Clicked() {
+func (k Kit) Filters(c *ui.Context, options []FilterOption, active *ui.Set[string], allLabel, clearLabel string) {
+	ui.Row().Style(s.Gap(6), s.Wrap(true)).Children(func() {
+		k.button(c, allLabel, "filterAction").OnClick(func() {
 			for _, option := range options {
-				active[option.ID] = true
+				active.Add(option.ID)
 			}
-		}
+		})
 		for _, option := range options {
 			label := option.Label
 			if option.Count >= 0 {
 				label = fmt.Sprintf("%s %d", label, option.Count)
 			}
-			widget := "filter"
-			if active[option.ID] {
-				widget = "filterSelected"
-			}
-			if k.button(c, label, widget).Clicked() {
-				active[option.ID] = !active[option.ID]
-			}
+			selected := k.style("filterSelected")
+			k.button(c, label, "filter").Checked(func() bool { return active.Has(option.ID) }).
+				Style(s.Checked(widgetPaint(selected), s.Height(selected.Height))).
+				OnClick(func() { active.Toggle(option.ID) })
 		}
-		if k.button(c, clearLabel, "filterAction").Clicked() {
-			clear(active)
-		}
+		k.button(c, clearLabel, "filterAction").OnClick(func() { active.Clear() })
 	})
 }
 
-func (k Kit) MatchHighlight(c *ui.Context, text, query string) {
+func (k Kit) MatchHighlight(_ *ui.Context, text, query string) {
 	if spans := k.matchSpans(text, query); spans != nil {
-		styledText(ui.RichText(c, spans...), k.style("match"))
+		styledText(ui.Spans(spans), k.style("match"))
 	} else {
-		ui.Text(c, text)
+		ui.Text(text)
 	}
 }
 
@@ -212,7 +147,7 @@ func (k Kit) matchSpans(text, query string) []ui.Span {
 				spans = append(spans, ui.Span{Text: string(source[last:start])})
 			}
 			spans = append(spans, ui.Span{Text: string(source[start : start+len(needle)]),
-				Background: styleColor(mark.Fill), Color: styleColor(mark.Text), Radius: mark.Radius})
+				Style: s.Of(s.Background(styleColor(mark.Fill)), s.TextColor(styleColor(mark.Text)), s.Radius(mark.Radius))})
 		}
 		last = start + len(needle)
 	}
@@ -224,66 +159,45 @@ func (k Kit) matchSpans(text, query string) []ui.Span {
 
 func (k Kit) SearchHistory(c *ui.Context, entries []string, emptyLabel string, onSelect func(string)) {
 	panel := k.style("history")
-	paint(ui.Column(c).Width(panel.Width), panel).Margin(panel.Top, 0, 0, 0).Children(func() {
+	paint(ui.Column().Style(s.Width(panel.Width), s.MarginTop(panel.Top)), panel).Children(func() {
 		if len(entries) == 0 {
 			style := k.style("historyEmpty")
-			paint(ui.Row(c).Center().Height(style.Height), style).Children(func() { text(c, emptyLabel, style) })
+			paint(ui.Row().Style(s.Align(s.Center), s.Justify(s.Center), s.Height(style.Height)), style).
+				Children(func() { text(c, emptyLabel, style) })
 			return
 		}
 		style := k.style("historyItem")
 		symbol := k.style("historyIcon")
 		for _, entry := range entries {
-			row := paint(ui.ButtonBase(c).Label(entry).Justify(ui.Start).Height(style.Height).Gap(style.ColumnGap).Cursor(ui.CursorPointer), style)
+			row := paint(ui.ButtonBase().Label(entry).Style(s.Justify(s.Start), s.Height(style.Height), s.Gap(style.ColumnGap),
+				s.Cursor(s.CursorPointer)), style)
 			row.Children(func() {
-				ui.Icon(c, historyClock).Size(symbol.Width, symbol.Height).TextColor(styleColor(symbol.Text)).Opacity(symbol.Opacity)
+				ui.Icon(historyClock).Style(s.Width(symbol.Width), s.Height(symbol.Height), s.TextColor(styleColor(symbol.Text)), s.Opacity(symbol.Opacity))
 				text(c, entry, style)
 			})
-			if row.Clicked() {
-				onSelect(entry)
-			}
+			row.OnClick(func() { onSelect(entry) })
 		}
 	})
 }
 
-func (k Kit) SettingsDisclosure(c *ui.Context, title string, open *bool, content func()) {
+func (k Kit) SettingsDisclosure(c *ui.Context, title string, open *ui.Signal[bool], content func()) {
 	style := k.style("disclosure")
 	controls.DisclosureWithStyle(c, title, open, content, func(row ui.Element) {
-		arrow := chevronRight
-		if *open {
-			arrow = chevronDown
+		arrow := func() *ui.SVG {
+			if open.Get() {
+				return chevronDown
+			}
+			return chevronRight
 		}
-		paint(row.FillWidth().Height(style.Height).Justify(ui.Start).Gap(8), style)
+		paint(row.Style(s.Width(s.Percent(100)), s.Height(style.Height), s.Justify(s.Start), s.Gap(8)), style)
 		row.Children(func() {
 			chevron := k.style("disclosureChevron")
-			paint(ui.Row(c).Size(chevron.Width, chevron.Height).Center(), chevron).Children(func() {
-				ui.Icon(c, arrow).Size(14, 14).TextColor(styleColor(chevron.Text))
+			paint(ui.Row().Style(s.Width(chevron.Width), s.Height(chevron.Height), s.Align(s.Center), s.Justify(s.Center)), chevron).Children(func() {
+				ui.Icon(arrow).Style(s.Width(14), s.Height(14), s.TextColor(styleColor(chevron.Text)))
 			})
 			text(c, title, style)
 		})
 	})
-}
-
-func (k Kit) SettingHelp(c *ui.Context, label string, open *bool, help string) {
-	ui.Column(c).Gap(4).Children(func() {
-		k.settingsHelpButton(c, label, open)
-		if *open {
-			text(c, help, k.style("helpText")).LineHeight(1.5)
-		}
-	})
-}
-
-func (k Kit) settingsHelpButton(c *ui.Context, label string, open *bool) {
-	style := k.style("help")
-	control := ui.ButtonBase(c).Label(label).Expanded(*open).FocusRing(true).Shrink(0).Cursor(ui.CursorPointer)
-	if control.Hovered() {
-		style = k.style("helpActive")
-	}
-	paint(control.Size(style.Width, style.Height).AlignSelf(ui.Start).Center(), style).Children(func() {
-		ui.Icon(c, circleHelp).Size(15, 15).TextColor(styleColor(style.Text)).PassThrough()
-	})
-	if control.Clicked() {
-		*open = !*open
-	}
 }
 
 func (k Kit) ProgressToast(c *ui.Context, message string, progress float64, status string, dismiss func()) {
@@ -297,16 +211,14 @@ func (k Kit) ProgressToast(c *ui.Context, message string, progress float64, stat
 		progress = 1
 	}
 	progress = min(1, max(0, progress))
-	ui.Overlay(c, func() {
-		card := paint(ui.Column(c).Absolute().Top(60).Right(16).Width(style.Width).Height(style.Height).Gap(6), style)
+	ui.Overlay(func() {
+		card := paint(ui.Column().Style(s.Position(s.Absolute), s.Top(60), s.Right(16), s.Width(style.Width), s.Height(style.Height), s.Gap(6)), style)
 		card.Children(func() {
-			ui.Row(c).AlignItems(ui.Center).Gap(8).Children(func() {
-				text(c, message, k.style("progressMessage")).Grow(1)
+			ui.Row().Style(s.Align(s.Center), s.Gap(8)).Children(func() {
+				text(c, message, k.style("progressMessage")).Style(s.Grow(1))
 				switch status {
 				case "error":
-					if k.button(c, "×", "progressClose").Label("Dismiss").Clicked() {
-						dismiss()
-					}
+					k.button(c, "×", "progressClose").Label("Dismiss").OnClick(dismiss)
 				case "done":
 					text(c, "✓", k.style("progressStatus"))
 				default:
@@ -314,7 +226,7 @@ func (k Kit) ProgressToast(c *ui.Context, message string, progress float64, stat
 				}
 			})
 			track := k.style("progressTrack")
-			ui.Box(c).Height(track.Height).Background(styleColor(track.Fill)).Radius(track.Radius).Draw(func(p *ui.Painter, r ui.Rect) {
+			ui.Box().Style(s.Height(track.Height), s.Background(styleColor(track.Fill)), s.Radius(track.Radius)).Draw(func(p *ui.Painter, r ui.Rect) {
 				if progress > 0 {
 					r.W *= float32(progress)
 					p.Fill(r, styleColor(k.style("progressFill").Fill), track.Radius)
@@ -326,25 +238,26 @@ func (k Kit) ProgressToast(c *ui.Context, message string, progress float64, stat
 
 func (k Kit) Toast(c *ui.Context, message string) {
 	style := k.style("toast")
-	width, _ := c.Size()
-	ui.Overlay(c, func() {
-		paint(ui.Row(c).Absolute().Top(60).Left((width-style.Width)/2).Width(style.Width).Height(style.Height).Center(), style).
+	size := c.Size()
+	ui.Overlay(func() {
+		paint(ui.Row().Style(s.Position(s.Absolute), s.Top(60), s.Left(func() float32 { return (size.Get().Width - style.Width) / 2 }),
+			s.Width(style.Width), s.Height(style.Height), s.Align(s.Center), s.Justify(s.Center)), style).
 			Children(func() { text(c, message, style) })
 	})
 }
 
-func (k Kit) Dialog(c *ui.Context, open *bool, title, closeLabel string, busy bool, body func()) {
+func (k Kit) Dialog(c *ui.Context, open *ui.Signal[bool], title, closeLabel string, busy func() bool, body func()) {
 	k.DialogView(c, open, DialogViewOptions{Title: title, CloseLabel: closeLabel, Busy: busy}, body, nil)
 }
 
 type TagConfirmationOptions struct {
 	Title, Message, CloseLabel, CancelLabel, ConfirmLabel string
-	Busy                                                  bool
+	Busy                                                  func() bool
 	Confirm                                               func()
 }
 
 // TagConfirmation renders the tag dialog's message and confirmation controls.
-func (k Kit) TagConfirmation(c *ui.Context, open *bool, options TagConfirmationOptions) {
+func (k Kit) TagConfirmation(c *ui.Context, open *ui.Signal[bool], options TagConfirmationOptions) {
 	k.Confirmation(c, open, ConfirmationOptions{
 		DialogViewOptions: DialogViewOptions{Title: options.Title, CloseLabel: options.CloseLabel, Busy: options.Busy},
 		Message:           options.Message, CancelLabel: options.CancelLabel, ConfirmLabel: options.ConfirmLabel, Confirm: options.Confirm,
@@ -352,21 +265,25 @@ func (k Kit) TagConfirmation(c *ui.Context, open *bool, options TagConfirmationO
 }
 
 // TagNameField renders a labeled name editor in a tag dialog.
-func (k Kit) TagNameField(c *ui.Context, value *string, label string, readOnly bool) ui.Element {
+func (k Kit) TagNameField(c *ui.Context, value *ui.Signal[string], label string, readOnly func() bool) *ui.TextInputElement {
 	field, labelStyle, style := k.style("tagField"), k.style("tagFieldLabel"), k.style("tagInput")
-	var input ui.Element
-	ui.Column(c).FillWidth().Gap(field.RowGap).Margin(0, 0, field.MarginBottom).Children(func() {
+	var input *ui.TextInputElement
+	ui.Column().Style(s.Width(s.Percent(100)), s.Gap(field.RowGap), s.MarginBottom(field.MarginBottom)).Children(func() {
 		text(c, label, labelStyle)
-		input = ui.TextInputBase(c, value).Label(label).ReadOnly(readOnly).FillWidth().Height(style.Height)
-		styledText(paintTextField(input, style), style)
+		input = ui.TextInputBase(value)
+		if readOnly != nil {
+			input.ReadOnly(readOnly)
+		}
+		input.Label(label).Style(s.Width(s.Percent(100)), s.Height(style.Height))
+		styledText(paintTextField(input.Element, style), style)
 	})
 	return input
 }
 
-func (k Kit) ConfirmDialog(c *ui.Context, open *bool, title, message, cancelLabel, confirmLabel string, confirm func()) {
+func (k Kit) ConfirmDialog(c *ui.Context, open *ui.Signal[bool], title, message, cancelLabel, confirmLabel string, confirm func()) {
 	k.Confirmation(c, open, ConfirmationOptions{
 		DialogViewOptions: DialogViewOptions{Title: title, Layout: ConfirmationDialog},
 		Message:           message, CancelLabel: cancelLabel, ConfirmLabel: confirmLabel,
-		Confirm: func() { *open = false; confirm() },
+		Confirm: func() { open.Set(false); confirm() },
 	})
 }

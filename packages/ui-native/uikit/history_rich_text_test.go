@@ -48,8 +48,8 @@ func TestHistoryRichTextCardClipsBodyAndKeepsCardActivation(t *testing.T) {
 	preview := ParseHistoryRichText("<p><strong>Release checklist</strong></p>" + strings.Repeat("<p>A second paragraph</p>", 20))
 	for _, compact := range []bool{false, true} {
 		activated := 0
-		view := ui.NewTester(func(c *ui.Context) {
-			Kit{}.HistoryCard(c, HistoryCardOptions{Summary: "Rich clipboard entry", Rich: preview, Compact: compact,
+		view := ui.NewTester(func() {
+			Kit{}.HistoryCard(ui.Current(), HistoryCardOptions{Summary: "Rich clipboard entry", Rich: preview, Compact: compact,
 				Activate: func() { activated++ }})
 		}, 340, 200)
 		card, ok := view.Find("Rich clipboard entry")

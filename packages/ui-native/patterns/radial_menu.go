@@ -4,6 +4,7 @@ import (
 	"math"
 	"time"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 )
 
@@ -17,20 +18,20 @@ const (
 )
 
 type RadialBand struct {
-	Items []RadialItem
+	Items func() []RadialItem
 	Slots int
 }
 
 type RadialMenuOptions struct {
 	Label        string
 	Dock         RadialDock
-	Fill         ui.Color
+	Fill         style.Color
 	Inner, Outer RadialBand
 }
 
 type RadialItem struct {
 	Key, Label, CompactLabel, Detail string
-	Active                           bool
+	Active                           func() bool
 	Select, Hover                    func()
 }
 
@@ -43,63 +44,69 @@ type radialSector struct {
 
 // RadialMenu lays out two bands of clipped button sectors. The caller supplies
 // the items and actions and chooses whether the ring sits against a surface edge.
-func RadialMenu(c *ui.Context, options RadialMenuOptions) {
-	ring := ui.Box(c).FillWidth().Grow(1).MinHeight(0).Clip()
+func RadialMenu(options RadialMenuOptions) {
+	ring := ui.Box().Style(style.Width(style.Percent(100)), style.Grow(1), style.MinHeight(0), style.Overflow(style.Clip))
 	if options.Label != "" {
 		ring.Role(ui.RoleGroup).Label(options.Label)
 	}
-	size := ring.Bounds()
-	ring.Draw(func(_ *ui.Painter, bounds ui.Rect) {
-		if bounds.W != size.W || bounds.H != size.H {
-			c.Invalidate()
-		}
-	})
-	if size.W <= 0 || size.H <= 0 {
-		return
-	}
+	size := ring.Size()
 	ring.Children(func() {
-		drawRadialBand(c, options.Dock, size, options.Fill, options.Inner, false)
-		drawRadialBand(c, options.Dock, size, options.Fill, options.Outer, true)
+		for index, band := range []RadialBand{options.Inner, options.Outer} {
+			ui.Dynamic(func() {
+				bounds := size.Get()
+				if bounds.Width > 0 && bounds.Height > 0 {
+					drawRadialBand(options.Dock, bounds, options.Fill, band, index == 1)
+				}
+			})
+		}
 	})
 }
 
-func drawRadialBand(c *ui.Context, dock RadialDock, size ui.Rect, tint ui.Color, band RadialBand, outer bool) {
-	palette, count := c.Theme(), band.Slots
-	items := band.Items
-	for index := range count {
-		sector := makeRadialSector(index, count, outer, dock, size.W, size.H)
-		bounds := sector.bounds
+func drawRadialBand(dock RadialDock, size ui.Size, tint style.Color, band RadialBand, outer bool) {
+	context := ui.Current()
+	var items []RadialItem
+	if band.Items != nil {
+		items = band.Items()
+	}
+	for index := range band.Slots {
+		sector := makeRadialSector(index, band.Slots, outer, dock, size.Width, size.Height)
 		if index >= len(items) {
-			key := struct {
-				Outer bool
-				Slot  int
-			}{outer, index}
-			ui.Box(c.Key(key)).Absolute().Left(bounds.X).Top(bounds.Y).Size(bounds.W, bounds.H).
-				PassThrough().Draw(func(p *ui.Painter, rect ui.Rect) {
+			ui.Box().Style(radialPlacement(sector.bounds)).PassThrough(true).Draw(func(p *ui.Painter, rect ui.Rect) {
 				drawRadialSector(p, rect, sector, tint.Alpha(float32(tint.A)*.42/255))
 			})
 			continue
 		}
 
 		item := items[index]
-		button := ui.ButtonBase(c.Key(struct {
-			Outer bool
-			Key   string
-		}{outer, item.Key})).Absolute().Left(bounds.X).Top(bounds.Y).Size(bounds.W, bounds.H).
-			Label(item.Label).Tooltip(item.Label).Role(ui.RoleButton).AccessSelected(item.Active).KeepFocus().
-			Cursor(ui.CursorPointer).FocusRing(false).
+		active := func() bool { return item.Active != nil && item.Active() }
+		hovered, focused := ui.NewSignal(false), ui.NewSignal(false)
+		button := ui.ButtonBase().Style(radialPlacement(sector.bounds), style.Cursor(style.CursorPointer)).
+			Label(item.Label).Tooltip(item.Label).AccessSelected(active).KeepFocus().FocusRing(false).
 			HitTest(func(x, y float32, rect ui.Rect) bool {
 				return sector.path.Contains(x-rect.X, y-rect.Y)
-			})
-		fill, text := tint, palette.Text
-		if item.Active {
-			fill, text = palette.Accent, palette.AccentText
-		} else if button.Hovered() || button.Focused() {
-			fill = palette.SurfaceHover
+			}).OnFocus(focused.Set).OnHover(hovered.Set).OnClick(func() {
+			if context.Modifiers() == 0 && item.Select != nil {
+				item.Select()
+			}
+		})
+		fill := ui.AnimateColorTo(func() style.Color {
+			if active() {
+				return style.Palette.Accent
+			}
+			if hovered.Get() || focused.Get() {
+				return style.Palette.SurfaceHover
+			}
+			return tint
+		}, ui.Animation{Duration: 140 * time.Millisecond})
+		ui.Watch(fill.Get, func(_, _ style.Color) { button.Repaint() })
+		text := func() style.Color {
+			if active() {
+				return style.Palette.AccentText
+			}
+			return style.Palette.Text
 		}
-		fill = button.AnimateColor("fill", fill, ui.Animation{Duration: 140 * time.Millisecond})
 		button.Draw(func(p *ui.Painter, rect ui.Rect) {
-			drawRadialSector(p, rect, sector, fill)
+			drawRadialSector(p, rect, sector, fill.Peek())
 		}).Children(func() {
 			label, font, height := item.Label, float32(12), float32(15)
 			if outer {
@@ -110,26 +117,27 @@ func drawRadialBand(c *ui.Context, dock RadialDock, size ui.Rect, tint ui.Color,
 					label = item.CompactLabel
 				}
 			}
-			ui.Column(c).Absolute().Left(sector.label.X-sector.width/2).Top(sector.label.Y-height/2).
-				Size(sector.width, height).Center().PassThrough().Children(func() {
-				ui.Text(c, label).FillWidth().SingleLine().TextAlign(ui.Center).TextColor(text).FontSize(font).PassThrough()
+			labelBounds := ui.Rect{X: sector.label.X - sector.width/2, Y: sector.label.Y - height/2, W: sector.width, H: height}
+			ui.Column().Style(radialPlacement(labelBounds), style.Align(style.Center), style.Justify(style.Center)).PassThrough(true).Children(func() {
+				textStyle := style.Of(style.Width(style.Percent(100)), style.SingleLine(true), style.TextAlign(style.Center))
+				ui.Text(label).Style(textStyle, style.TextColor(text), style.FontSize(font)).PassThrough(true)
 				if item.Detail != "" {
-					ui.Text(c, item.Detail).FillWidth().SingleLine().TextAlign(ui.Center).
-						TextColor(text.Alpha(.82)).FontSize(10).PassThrough()
+					ui.Text(item.Detail).Style(textStyle, style.TextColor(func() style.Color { return text().Alpha(.82) }), style.FontSize(10)).PassThrough(true)
 				}
 			})
+			if item.Hover != nil {
+				button.OnPointerMove(func(_, _ float32) { item.Hover() })
+			}
 		})
-		if button.Hovered() && item.Hover != nil {
-			item.Hover()
-		}
-		if button.Clicked() && button.ClickModifiers() == 0 && item.Select != nil {
-			item.Select()
-		}
 	}
 }
 
-func drawRadialSector(p *ui.Painter, rect ui.Rect, sector radialSector, fill ui.Color) {
-	p.Transform(ui.Translation(rect.X, rect.Y), 0, 0, func() {
+func radialPlacement(bounds ui.Rect) style.Attr {
+	return style.Of(style.Position(style.Absolute), style.Left(bounds.X), style.Top(bounds.Y), style.Width(bounds.W), style.Height(bounds.H))
+}
+
+func drawRadialSector(p *ui.Painter, rect ui.Rect, sector radialSector, fill style.Color) {
+	p.Transform(ui.Translation(rect.X, rect.Y), func() {
 		p.FillPath(&sector.path, fill)
 	})
 }

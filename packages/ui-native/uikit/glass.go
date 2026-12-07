@@ -1,6 +1,7 @@
 package uikit
 
 import (
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/material"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
@@ -8,7 +9,7 @@ import (
 
 type glassMaterial struct {
 	radius, strength float32
-	tint             ui.Color
+	tint             style.Color
 	gradient         *theme.Gradient
 }
 

@@ -1,6 +1,9 @@
 package patterns
 
-import "github.com/egoist/mygo/ui"
+import (
+	"github.com/egoist/mygo/style"
+	"github.com/egoist/mygo/ui"
+)
 
 type PickerChoice struct {
 	ID string
@@ -8,147 +11,158 @@ type PickerChoice struct {
 }
 
 type AnchoredPickerOptions struct {
-	Label, Selected string
-	Choices         []PickerChoice
-	Matches         func(choice PickerChoice, query string) bool
-	OnChoose        func(id string)
+	Label    string
+	Selected func() string
+	Choices  []PickerChoice
+	Matches  func(choice PickerChoice, query string) bool
+	OnChoose func(id string)
 }
 
 type AnchoredPickerAppearance struct {
 	RowHeight float32
 	MaxHeight float32
 	Panel     func(ui.Element)
-	Trigger   func(ui.Element, bool)
-	Query     func(query *string, dismiss func()) ui.Element
-	Option    func(choice PickerChoice, selected, highlighted bool) ui.Element
+	Trigger   func(ui.Element, func() bool)
+	Query     func(query *ui.Signal[string], dismiss func()) *ui.TextInputElement
+	Option    func(choice PickerChoice, selected, highlighted func() bool) ui.Element
 	Empty     func()
 }
 
 // AnchoredPicker binds a text query and virtualized choices to a caller-owned
 // trigger. The application supplies filtering, selection and option geometry.
-func AnchoredPicker(c *ui.Context, trigger ui.Element, options AnchoredPickerOptions, appearance AnchoredPickerAppearance) bool {
-	type state struct {
-		open, focus          bool
-		query, previousQuery string
-		active               int
-		list                 ui.ListState
+func AnchoredPicker(trigger ui.Element, options AnchoredPickerOptions, appearance AnchoredPickerAppearance) *ui.Signal[bool] {
+	open := ui.NewSignal(false)
+	query := ui.NewSignal("")
+	active := ui.NewSignal[any](nil)
+	choices := make(map[string]PickerChoice, len(options.Choices))
+	for _, choice := range options.Choices {
+		choices[choice.ID] = choice
 	}
-	rowHeight := appearance.RowHeight
-	if rowHeight <= 0 {
-		rowHeight = 48
-	}
-	picker := ui.Local(trigger, "anchored-picker", func() state { return state{} })
-	if trigger.Clicked() || !picker.open && (trigger.Shortcut(0, ui.KeyDown) || trigger.Shortcut(0, ui.KeyUp)) {
-		if picker.open {
-			picker.open = false
-		} else {
-			*picker = state{open: true, focus: true, list: ui.ListState{RowHeight: rowHeight}}
-			for index, choice := range options.Choices {
-				if choice.ID == options.Selected {
-					picker.active = index
-					break
-				}
-			}
+	selected := func() string {
+		if options.Selected != nil {
+			return options.Selected()
 		}
+		return ""
 	}
-	trigger.HasPopup(ui.PopupDialog).Expanded(picker.open)
-	if appearance.Trigger != nil {
-		appearance.Trigger(trigger, picker.open)
-	}
-	ui.PopoverBase(c, trigger, &picker.open, func(panel ui.Element) {
-		if panel.OverlayShortcut(0, ui.KeyEscape) {
-			picker.open = false
-			trigger.Focus()
+	show := func() {
+		if open.Peek() {
 			return
 		}
+		query.Set("")
+		if _, exists := choices[selected()]; exists {
+			active.Set(selected())
+		} else if len(options.Choices) != 0 {
+			active.Set(options.Choices[0].ID)
+		}
+		open.Set(true)
+	}
+	dismiss := func() { open.Set(false) }
+	trigger.HasPopup(ui.PopupDialog).Expanded(open).
+		OnClick(func() {
+			if open.Peek() {
+				dismiss()
+			} else {
+				show()
+			}
+		}).OnShortcut(0, ui.KeyDown, show).OnShortcut(0, ui.KeyUp, show)
+	if appearance.Trigger != nil {
+		appearance.Trigger(trigger, open.Get)
+	}
+	ui.PopoverBase(trigger, open, func(panel ui.Element) {
 		if appearance.Panel != nil {
 			appearance.Panel(panel)
 		}
-		dismiss := func() { picker.open = false }
-		var input ui.Element
+		var input *ui.TextInputElement
 		if appearance.Query != nil {
-			input = appearance.Query(&picker.query, dismiss)
+			input = appearance.Query(query, dismiss)
 		} else {
-			input = PickerQuery(c, &picker.query, options.Label, PickerStyle{Radius: c.Theme().Radius})
+			input = PickerQuery(query, options.Label, PickerStyle{Radius: ui.Current().Theme().Radius})
 		}
-		focus := picker.focus
-		if focus {
-			input.Focus()
-			picker.focus = false
-		}
-
-		matches := options.Choices
-		if options.Matches != nil && picker.query != "" {
-			matches = make([]PickerChoice, 0, len(options.Choices))
+		input.AutoFocus()
+		matches := ui.NewMemoFunc(func() []PickerResult {
+			text := query.Get()
+			items := make([]PickerResult, 0, len(options.Choices))
 			for _, choice := range options.Choices {
-				if options.Matches(choice, picker.query) {
-					matches = append(matches, choice)
+				if text == "" || options.Matches == nil || options.Matches(choice, text) {
+					items = append(items, PickerResult{Key: choice.ID, PickerItem: choice.PickerItem})
 				}
 			}
-		}
-		if len(matches) == 0 {
-			if appearance.Empty != nil {
-				appearance.Empty()
-			}
-			return
-		}
-
-		initial := picker.query != picker.previousQuery
-		if initial {
-			picker.previousQuery, picker.active = picker.query, 0
-		}
-		invalid := picker.active < 0 || picker.active >= len(matches)
-		picker.active = max(0, min(picker.active, len(matches)-1))
-		before := picker.active
-		if !input.Composing() {
-			if input.Shortcut(0, ui.KeyDown) {
-				picker.active = (picker.active + 1) % len(matches)
-			}
-			if input.Shortcut(0, ui.KeyUp) {
-				picker.active = (picker.active + len(matches) - 1) % len(matches)
-			}
-		}
-		choose := func(index int) {
-			if index < 0 || index >= len(matches) {
-				return
-			}
-			dismiss()
-			trigger.Focus()
-			if options.OnChoose != nil {
-				options.OnChoose(matches[index].ID)
-			}
-		}
-		if input.Submitted() && !input.Composing() {
-			choose(picker.active)
-			return
-		}
-		if focus || initial || invalid || before != picker.active {
-			picker.list.Choose(picker.active)
-			picker.list.ScrollIntoView(picker.active)
+			return items
+		}, nil)
+		rowHeight := appearance.RowHeight
+		if rowHeight <= 0 {
+			rowHeight = 48
 		}
 		maxHeight := appearance.MaxHeight
 		if maxHeight <= 0 {
 			maxHeight = 6 * rowHeight
 		}
-		height := min(rowHeight*float32(len(matches)), maxHeight)
-		result := PickerResultsOptions{
-			Label: options.Label, Count: len(matches), Selected: &picker.active,
-			Key: func(index int) any { return matches[index].ID },
-			Item: func(index int) (PickerItem, bool) {
-				if index < 0 || index >= len(matches) {
-					return PickerItem{}, false
-				}
-				return matches[index].PickerItem, true
-			},
-			OnActivate: choose,
-		}
-		if appearance.Option != nil {
-			result.RenderRow = func(index int, _ PickerItem, highlighted bool) ui.Element {
-				choice := matches[index]
-				return appearance.Option(choice, choice.ID == options.Selected, highlighted)
+		choose := func(item PickerResult) {
+			dismiss()
+			if options.OnChoose != nil {
+				options.OnChoose(item.Key.(string))
 			}
 		}
-		PickerResults(c, &picker.list, result).Height(height).FillWidth()
+		result := PickerResultsOptions{
+			Items: matches.Get, Label: options.Label, RowHeight: rowHeight, Selected: active, OnActivate: choose,
+			Style: PickerStyle{Radius: ui.Current().Theme().Radius, Selection: style.Palette.Selection},
+		}
+		if appearance.Option != nil {
+			result.RenderRow = func(item PickerResult, highlighted func() bool) ui.Element {
+				choice := choices[item.Key.(string)]
+				return appearance.Option(choice, func() bool { return choice.ID == selected() }, highlighted)
+			}
+		}
+		hasMatches := func() bool { return len(matches.Get()) != 0 }
+		list := PickerResults(result).Style(style.Height(func() float32 {
+			return min(rowHeight*float32(len(matches.Get())), maxHeight)
+		}), style.Width(style.Percent(100)))
+		list.Hidden(func() bool { return !hasMatches() })
+		if appearance.Empty != nil {
+			ui.Show(func() bool { return !hasMatches() }, appearance.Empty)
+		}
+		ui.Watch(query.Get, func(text, previous string) {
+			if text == previous {
+				return
+			}
+			if items := matches.Get(); len(items) != 0 {
+				active.Set(items[0].Key)
+				list.ScrollTo(0, style.Start)
+			} else {
+				active.Set(nil)
+			}
+		})
+		move := func(delta int) {
+			items := matches.Get()
+			if input.Composing() || len(items) == 0 {
+				return
+			}
+			for index, item := range items {
+				if item.Key == active.Peek() {
+					next := (index + delta + len(items)) % len(items)
+					active.Set(items[next].Key)
+					list.ScrollTo(next, 0)
+					return
+				}
+			}
+		}
+		input.OnShortcut(0, ui.KeyDown, func() { move(1) }).OnShortcut(0, ui.KeyUp, func() { move(-1) })
+		input.OnSubmit(func() {
+			if !input.Composing() {
+				for _, item := range matches.Get() {
+					if item.Key == active.Peek() {
+						choose(item)
+						return
+					}
+				}
+			}
+		})
+		for index, item := range matches.Get() {
+			if item.Key == active.Peek() {
+				list.ScrollTo(index, 0)
+				break
+			}
+		}
 	})
-	return picker.open
+	return open
 }

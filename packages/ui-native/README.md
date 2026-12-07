@@ -1,6 +1,25 @@
 # Deziro MyGo Native components
 
-Import the uikit package from this MIT Go module. Set the Kit's Mode to light or dark, call Apply at the start of the view, and use its components with application-owned state and callbacks. NewKit accepts a caller-supplied palette and widget styles.
+Import the uikit package from this MIT Go module. This source uses MyGo
+`v1.0.0-beta.2` and its retained view API. Set the Kit's Mode to light or
+dark and call Apply at the start of the view. Create application state
+once, bind editable values through `ui.Signal`, and register callbacks
+such as `OnClick` or `OnChange` on the returned elements. NewKit accepts
+a caller-supplied palette and widget styles.
+
+```go
+name := ui.NewSignal("Project")
+view := func() {
+    c := ui.Current()
+    kit := uikit.Kit{Mode: "light"}
+    kit.Apply(c)
+    ui.Column().Children(func() {
+        kit.TextField(c, name, "Project name")
+        kit.Button(c, uikit.ButtonOptions{Label: "Reset"}).
+            OnClick(func() { name.Set("Project") })
+    })
+}
+```
 
 The scoped `controls.Kit` applies the same menu paint and interaction to
 `Menu` and `ContextMenu`. Set `MenuChoice.Children` on a branch and use
@@ -10,7 +29,7 @@ and Shift+F10 on the focused element.
 
 `controls.DisclosureView` connects a custom trigger to caller-owned expanded
 content. The callback requests a change, and the content becomes visible
-when the caller sets `Expanded`. Native history cards accept
+when the caller updates the `Expanded` signal. Native history cards accept
 `MetaTrailing` and `Details` slots. `uikit.ItemCardStatus` and
 `uikit.ItemCardTextDetails` give those slots the established card styles.
 

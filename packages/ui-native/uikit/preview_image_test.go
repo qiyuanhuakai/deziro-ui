@@ -6,6 +6,7 @@ import (
 	"math"
 	"testing"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 )
 
@@ -17,8 +18,9 @@ func TestPinnedImageFitsThinPanoramas(t *testing.T) {
 		}
 		bitmap := ui.NewBitmap(img)
 		v := PreviewImage{}
-		view := ui.NewTester(func(c *ui.Context) {
-			ui.Column(c).Fill().Children(func() {
+		view := ui.NewTester(func() {
+			c := ui.Current()
+			ui.Column().Style(style.Width(style.Percent(100)), style.Height(style.Percent(100))).Children(func() {
 				v.ZoomControls(c, ImageZoomLabels{FitLabel: "Fit"})
 				v.Draw(c, bitmap, "Image")
 			})
@@ -56,8 +58,9 @@ func TestPinnedImageZoomAndPan(t *testing.T) {
 	bitmap := ui.NewBitmap(img)
 	var v PreviewImage
 	appearance := ImageZoomLabels{In: "Zoom in", Out: "Zoom out", Fit: "Fit image", FitLabel: "Fit", Actual: "Actual size"}
-	view := ui.NewTester(func(c *ui.Context) {
-		ui.Column(c).Fill().Children(func() {
+	view := ui.NewTester(func() {
+		c := ui.Current()
+		ui.Column().Style(style.Width(style.Percent(100)), style.Height(style.Percent(100))).Children(func() {
 			v.ZoomControls(c, appearance)
 			v.Draw(c, bitmap, "Picture")
 		})
@@ -67,7 +70,8 @@ func TestPinnedImageZoomAndPan(t *testing.T) {
 	if v.factor() != 0.5 || before.B != 50 {
 		t.Fatalf("initial fit %g pixel %v", v.factor(), before)
 	}
-	view.Wheel(120, 120, 0, -30)
+	pointer := ui.Point{X: 120, Y: 120}
+	view.Scroll(pointer, 0, -30)
 	after := pixel()
 	if math.Abs(float64(v.zoom-0.6)) > 0.0001 || math.Abs(float64(before.R)-float64(after.R)) > 1 || math.Abs(float64(before.G)-float64(after.G)) > 1 {
 		t.Fatalf("wheel failed to hold the image at the pointer: %g %v -> %v", v.zoom, before, after)
@@ -78,35 +82,35 @@ func TestPinnedImageZoomAndPan(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	click("100%")
+	click("Actual size")
 	if v.zoom != 1 {
 		t.Fatal("actual size", v.zoom)
 	}
 	before = pixel()
-	view.Press(120, 120)
-	view.Move(165, 120)
-	view.Release(165, 120)
+	view.Press(pointer, 0)
+	view.MoveTo(ui.Point{X: 165, Y: 120})
+	view.Release(ui.Point{X: 165, Y: 120})
 	after = pixel()
 	if after.R+10 >= before.R {
 		t.Fatalf("drag did not move the rendered image: %v -> %v", before, after)
 	}
-	click("+")
+	click("Zoom in")
 	if v.zoom != 1.25 {
 		t.Fatal("zoom in", v.zoom)
 	}
-	click("−")
+	click("Zoom out")
 	if v.zoom != 1 {
 		t.Fatal("zoom out", v.zoom)
 	}
-	view.Pinch(120, 120, 20)
+	view.Pinch(pointer, 20)
 	if v.zoom != 8 {
 		t.Fatal("upper zoom limit", v.zoom)
 	}
-	view.Pinch(120, 120, 0.001)
+	view.Pinch(pointer, 0.001)
 	if v.zoom != 0.1 {
 		t.Fatal("lower zoom limit", v.zoom)
 	}
-	click("Fit")
+	click("Fit image")
 	if v.zoom != 0 || v.factor() != 0.5 || v.pan != (ui.Point{}) || pixel().B != 50 {
 		t.Fatalf("fit did not reset image: %+v", v)
 	}
@@ -115,8 +119,8 @@ func TestPinnedImageZoomAndPan(t *testing.T) {
 func TestPreviewToolbarZoomOutUsesActualSizeBeforeImageLayout(t *testing.T) {
 	const zoomOut = "Zoom out"
 	var image PreviewImage
-	tester := ui.NewTester(func(c *ui.Context) {
-		(Kit{}).PreviewToolbar(c, PreviewToolbarOptions{
+	tester := ui.NewTester(func() {
+		(Kit{}).PreviewToolbar(ui.Current(), PreviewToolbarOptions{
 			Title: "Content preview", Pinned: true, Image: &image,
 			ImageLabels: ImageZoomLabels{Out: zoomOut, In: "Zoom in", Fit: "Fit image", FitLabel: "Fit", Actual: "Actual size"},
 		})
@@ -130,6 +134,7 @@ func TestPreviewToolbarZoomOutUsesActualSizeBeforeImageLayout(t *testing.T) {
 
 	image.SetZoom(0)
 	image.fit = 0.05
+	image.changed()
 	tester.Image()
 	if err := tester.Click(zoomOut); err != nil {
 		t.Fatal(err)
@@ -140,35 +145,35 @@ func TestPreviewToolbarZoomOutUsesActualSizeBeforeImageLayout(t *testing.T) {
 }
 
 func TestViewerToolbarAcceptsIndependentActionsAndControlledZoom(t *testing.T) {
-	var zoom float32
-	ink := 60.0
+	zoom := ui.NewSignal(float32(0))
+	ink := ui.NewSignal(60.0)
 	var toggles int
-	draw := func(c *ui.Context) {
-		(Kit{}).ViewerToolbar(c, ViewerToolbarOptions{
-			Title: "Blueprint", OpacityLabel: "Ink density", Opacity: &ink,
+	draw := func() {
+		(Kit{}).ViewerToolbar(ui.Current(), ViewerToolbarOptions{
+			Title: "Blueprint", OpacityLabel: "Ink density", Opacity: ink,
 			Actions: []ViewerToolbarAction{
 				{Label: "Show grid", Run: func() { toggles++ }},
 				{Label: "Save drawing", Disabled: true, Run: func() { t.Error("disabled action ran") }},
 			},
 			Zoom: &ViewerMagnification{
 				Labels: ImageZoomLabels{Out: "Reduce", In: "Enlarge", Fit: "Fit drawing", FitLabel: "Fit", Actual: "Actual drawing size"},
-				Scale:  zoom, Fit: zoom == 0, Change: func(scale float32) { zoom = scale },
+				Scale:  zoom.Get, Fit: func() bool { return zoom.Get() == 0 }, Change: zoom.Set,
 			},
 		})
 	}
 	for _, width := range []float32{560, 340} {
-		viewer := ui.NewTester(draw, int(width), 130)
+		viewer := ui.NewTester(draw, width, 130)
 		if _, ok := viewer.AccessByRole(ui.RoleToolbar, "Blueprint"); !ok {
 			t.Fatal("viewer toolbar has no accessible name")
 		}
 		if err := viewer.Click("Show grid"); err != nil {
 			t.Fatal(err)
 		}
-		if err := viewer.Click("Enlarge"); err != nil || zoom != 1.25 {
-			t.Fatalf("enlarge: scale %v, error %v", zoom, err)
+		if err := viewer.Click("Enlarge"); err != nil || zoom.Peek() != 1.25 {
+			t.Fatalf("enlarge: scale %v, error %v", zoom.Peek(), err)
 		}
-		if err := viewer.Click("Fit drawing"); err != nil || zoom != 0 {
-			t.Fatalf("fit: scale %v, error %v", zoom, err)
+		if err := viewer.Click("Fit drawing"); err != nil || zoom.Peek() != 0 {
+			t.Fatalf("fit: scale %v, error %v", zoom.Peek(), err)
 		}
 	}
 	if toggles != 2 {

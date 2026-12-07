@@ -1,19 +1,20 @@
 package uikit
 
 import (
-	"github.com/egoist/mygo/ui"
 	"testing"
+
+	"github.com/egoist/mygo/style"
+	"github.com/egoist/mygo/ui"
 )
 
 func TestVideoCoverPlayReceivesPointerAbovePoster(t *testing.T) {
 	opened := false
-	view := ui.NewTester(func(c *ui.Context) {
-		ui.Column(c).Fill().Children(func() {
-			if (Kit{}).VideoCover(c, "Play video", false, func(c *ui.Context) {
-				ui.Box(c).Fill().Cursor(ui.CursorPointer).Background(ui.Hex("#346bb8"))
-			}) {
-				opened = true
-			}
+	view := ui.NewTester(func() {
+		ui.Column().Style(style.Width(style.Percent(100)), style.Height(style.Percent(100))).Children(func() {
+			(Kit{}).VideoCover(ui.Current(), "Play video", func() bool { return false }, func(*ui.Context) {
+				ui.Box().Style(style.Width(style.Percent(100)), style.Height(style.Percent(100)), style.Cursor(style.CursorPointer),
+					style.Background(style.Hex("#346bb8")))
+			}, func() { opened = true })
 		})
 	}, 480, 360)
 	if err := view.Click("Play video"); err != nil {

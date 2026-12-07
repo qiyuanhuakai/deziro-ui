@@ -1,6 +1,9 @@
 package uikit
 
-import "github.com/egoist/mygo/ui"
+import (
+	s "github.com/egoist/mygo/style"
+	"github.com/egoist/mygo/ui"
+)
 
 type UpdateAction uint8
 
@@ -14,27 +17,26 @@ var updateActionIcons = map[UpdateAction]*ui.SVG{
 	UpdateCheck: icon("RefreshCw"), UpdateInstall: settingsExportIcon, UpdateReleases: headerIcons["open"],
 }
 
-func (k Kit) UpdateActions(c *ui.Context, draw func()) {
+func (k Kit) UpdateActions(_ *ui.Context, draw func()) {
 	style := k.style("updateActions")
-	ui.Row(c).FillWidth().Wrap().AlignItems(ui.Center).GapX(style.ColumnGap).GapY(style.RowGap).
-		Margin(style.MarginTop, 0, style.MarginBottom).Children(draw)
+	ui.Row().Style(s.Width(s.Percent(100)), s.Wrap(true), s.Align(s.Center), s.GapX(style.ColumnGap), s.GapY(style.RowGap),
+		s.Margin(style.MarginTop, 0, style.MarginBottom)).Children(draw)
 }
 
 func (k Kit) UpdateAction(c *ui.Context, action UpdateAction, label string, disabled bool) ui.Element {
-	button := ui.ButtonBase(c).Label(label).Disabled(disabled).FocusRing(true).AlignItems(ui.Center).Cursor(actionCursor(disabled))
-	widget := "updateAction"
-	switch {
-	case disabled:
-		widget = "updateActionDisabled"
-	case button.Hovered():
-		widget = "updateActionHover"
+	button := ui.ButtonBase().Label(label).Disabled(disabled).FocusRing(true).Style(s.Align(s.Center), s.Cursor(actionCursor(disabled)))
+	style := k.style("updateAction")
+	if disabled {
+		style = k.style("updateActionDisabled")
+	} else {
+		hover := k.style("updateActionHover")
+		button.Style(s.Hover(widgetPaint(hover), s.TextColor(styleColor(hover.Text))))
 	}
-	style := k.style(widget)
-	paint(button.Height(style.Height).Gap(style.ColumnGap), k.animatePaint(button, style)).Children(func() {
+	paint(button.Style(s.Height(style.Height), s.Gap(style.ColumnGap)), k.animatePaint(button, style)).Children(func() {
 		if symbol := updateActionIcons[action]; symbol != nil {
-			ui.Icon(c, symbol).Size(14, 14).TextColor(styleColor(style.Text)).Shrink(0).PassThrough()
+			ui.Icon(symbol).Style(s.Width(14), s.Height(14), s.TextColor(styleColor(style.Text)), s.Shrink(0)).PassThrough(true)
 		}
-		text(c, label, style).SingleLine().PassThrough()
+		text(c, label, style).Style(s.SingleLine(true)).PassThrough(true)
 	})
 	return button
 }
@@ -53,32 +55,28 @@ func (k Kit) UpdateVersionRow(c *ui.Context, label, version string) {
 	} else {
 		version = "v" + version
 	}
-	ui.Row(c).FillWidth().Gap(style.ColumnGap).Margin(style.MarginTop, 0, style.MarginBottom).
-		Wrap().Justify(ui.SpaceBetween).Children(func() {
-		text(c, label, style).Wrap()
-		text(c, version, k.style("updateVersionValue")).Wrap().Selectable()
+	ui.Row().Style(s.Width(s.Percent(100)), s.Gap(style.ColumnGap), s.Margin(style.MarginTop, 0, style.MarginBottom),
+		s.Wrap(true), s.Justify(s.SpaceBetween)).Children(func() {
+		text(c, label, style)
+		text(c, version, k.style("updateVersionValue")).Selectable()
 	})
 }
 
 func (k Kit) UpdateProgress(c *ui.Context, options UpdateProgressOptions) {
 	style, track := k.style("updateProgressText"), k.style("updateProgressTrack")
-	ui.Column(c).FillWidth().Role(ui.RoleStatus).Children(func() {
-		ui.Row(c).FillWidth().Gap(8).Wrap().Justify(ui.SpaceBetween).Children(func() {
-			text(c, options.Status, style).Wrap()
-			text(c, options.Amount, style).SingleLine()
+	ui.Column().Style(s.Width(s.Percent(100))).Role(ui.RoleStatus).Children(func() {
+		ui.Row().Style(s.Width(s.Percent(100)), s.Gap(8), s.Wrap(true), s.Justify(s.SpaceBetween)).Children(func() {
+			text(c, options.Status, style)
+			text(c, options.Amount, style).Style(s.SingleLine(true))
 		})
-		original := c.Theme()
-		palette := *original
-		palette.Accent = styleColor(k.style("updateProgressFill").Fill)
-		c.SetTheme(&palette)
-		ui.Progress(c, options.Fraction).FillWidth().Height(track.Height).Margin(track.MarginTop, 0, 0).
-			Background(styleColor(track.Fill)).Radius(track.Height / 2).Label(options.Label).Value(options.Amount)
-		c.SetTheme(original)
+		ui.ProgressBar(options.Fraction).Style(s.Width(s.Percent(100)), s.Height(track.Height), s.MarginTop(track.MarginTop),
+			s.Background(styleColor(track.Fill)), s.Radius(track.Height/2), s.TextColor(styleColor(k.style("updateProgressFill").Fill))).
+			Label(options.Label).Value(options.Amount)
 		if options.Verified != "" {
 			label := k.style("updateProgressVerified")
-			ui.Row(c).FillWidth().Gap(5).Margin(label.MarginTop, 0, label.MarginBottom).AlignItems(ui.Center).Children(func() {
-				ui.Icon(c, updateVerifiedIcon).Size(14, 14).TextColor(styleColor(label.Text)).Shrink(0)
-				text(c, options.Verified, label).Wrap()
+			ui.Row().Style(s.Width(s.Percent(100)), s.Gap(5), s.Margin(label.MarginTop, 0, label.MarginBottom), s.Align(s.Center)).Children(func() {
+				ui.Icon(updateVerifiedIcon).Style(s.Width(14), s.Height(14), s.TextColor(styleColor(label.Text)), s.Shrink(0))
+				text(c, options.Verified, label)
 			})
 		}
 	})

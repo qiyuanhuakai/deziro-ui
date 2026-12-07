@@ -14,17 +14,18 @@ import (
 func main() {
 	legacy := uikit.Kit{Mode: "dark"}.WithInterfaceFont("sans-serif")
 	kit := presets.Select("macos", legacy.Mode).Kit()
-	value := "original value"
-	view := ui.NewTester(func(c *ui.Context) {
+	value := ui.NewSignal("original value")
+	view := ui.NewTester(func() {
+		c := ui.Current()
 		kit.Apply(c)
-		kit.TextField(c, &value, "Existing field")
+		kit.TextField(c, value, "Existing field")
 	}, 240, 100)
 	if err := view.Click("Existing field"); err != nil {
 		panic(err)
 	}
 	view.Key(0, ui.KeyEnd)
 	view.Type(" remains editable")
-	if value != "original value remains editable" {
+	if value.Peek() != "original value remains editable" {
 		panic("legacy preset and existing field stopped working")
 	}
 	for _, id := range []string{"retro", "mica", "acrylic", "macos", "liquid-glass", "scifi"} {
@@ -50,11 +51,11 @@ func verifyPackagedRecipe(id string) {
 			panic(err)
 		}
 		applied := false
-		view := ui.NewTester(func(c *ui.Context) {
+		view := ui.NewTester(func() {
+			c := ui.Current()
 			kit.Scope(c).Children(func() {
-				if kit.Button(c, controls.ButtonOptions{Label: "Apply packaged theme", Primary: true}).Clicked() {
-					applied = true
-				}
+				kit.Button(c, controls.ButtonOptions{Label: "Apply packaged theme", Primary: true}).
+					OnClick(func() { applied = true })
 			})
 		}, 240, 100)
 		if err := view.Click("Apply packaged theme"); err != nil {

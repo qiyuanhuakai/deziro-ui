@@ -1,6 +1,7 @@
 package material
 
 import (
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/egoist/mygo/ui/shader"
 )
@@ -31,7 +32,7 @@ func paintBackdrop(p *ui.Painter, bounds ui.Rect, corner, sigma, strength, satur
 type Frosted struct {
 	Blur, Strength float32
 	Saturation     float32
-	Tint           ui.Color
+	Tint           style.Color
 }
 
 func (m Frosted) PaintMaterial(p *ui.Painter, bounds ui.Rect, radii [4]float32) {

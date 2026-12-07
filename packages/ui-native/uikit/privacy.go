@@ -3,6 +3,7 @@ package uikit
 import (
 	"strconv"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 )
@@ -10,7 +11,7 @@ import (
 type PrivacyRuleCardOptions struct {
 	Title, Source, Scope, Identifier, Created      string
 	RemoveLabel, CancelLabel, ConfirmLabel, Prompt string
-	Confirming, Disabled                           bool
+	Confirming, Disabled                           func() bool
 	OnRequestRemove, OnCancel, OnConfirm           func()
 }
 
@@ -19,11 +20,12 @@ func (k Kit) PrivacyRulesHeading(c *ui.Context, label string, count *int) {
 }
 
 func (k Kit) SettingsListHeading(c *ui.Context, label string, count *int) {
-	style := k.style("privacyRulesHeading")
-	paint(ui.Row(c).FillWidth().AlignItems(ui.Center).Gap(8), style).Children(func() {
-		text(c, label, k.style("privacyRulesHeadingLabel")).Grow(1).Wrap()
+	appearance := k.style("privacyRulesHeading")
+	row := ui.Row().Style(style.Width(style.Fill), style.Align(style.Center), style.Gap(8))
+	paint(row, appearance).Children(func() {
+		text(c, label, k.style("privacyRulesHeadingLabel")).Style(style.Grow(1))
 		if count != nil {
-			text(c, strconv.Itoa(*count), k.style("privacyRuleSource")).SingleLine()
+			text(c, strconv.Itoa(*count), k.style("privacyRuleSource")).Style(style.SingleLine(true))
 		}
 	})
 }
@@ -32,9 +34,9 @@ func (k Kit) PrivacyRuleGrid(c *ui.Context, columns int, content func()) {
 	k.SettingsCardGrid(c, columns, content)
 }
 
-func (k Kit) SettingsCardGrid(c *ui.Context, columns int, content func()) {
-	ui.Grid(c).FillWidth().Columns(max(1, columns)).GapX(20).GapY(12).AlignItems(ui.Start).
-		Margin(8, 0, 0, 0).Children(content)
+func (k Kit) SettingsCardGrid(_ *ui.Context, columns int, content func()) {
+	ui.Box().Style(style.Width(style.Fill), style.Columns(style.Repeat(max(1, columns), style.Fr(1))),
+		style.GapX(20), style.GapY(12), style.Align(style.Start), style.MarginTop(8)).Children(content)
 }
 
 func (k Kit) PrivacyRuleCard(c *ui.Context, options PrivacyRuleCardOptions) {
@@ -62,17 +64,17 @@ type SettingsInformationCardOptions struct {
 
 // SettingsInformationCard displays metadata with caller-supplied actions.
 func (k Kit) SettingsInformationCard(c *ui.Context, options SettingsInformationCardOptions) {
-	style := k.style("privacyRuleCard")
-	paint(ui.Column(c).AlignSelf(ui.Stretch).MinWidth(0).Gap(8), style).Children(func() {
-		ui.Row(c).FillWidth().Wrap().AlignItems(ui.Center).GapX(10).GapY(4).Children(func() {
-			text(c, options.Title, k.style("privacyRuleTitle")).Wrap()
-			text(c, options.Detail, k.style("privacyRuleSource")).MinWidth(0).Wrap()
+	card := ui.Column().Style(style.AlignSelf(style.Stretch), style.MinWidth(0), style.Gap(8))
+	paint(card, k.style("privacyRuleCard")).Children(func() {
+		ui.Row().Style(style.Width(style.Fill), style.Wrap(true), style.Align(style.Center), style.GapX(10), style.GapY(4)).Children(func() {
+			text(c, options.Title, k.style("privacyRuleTitle"))
+			text(c, options.Detail, k.style("privacyRuleSource")).Style(style.MinWidth(0))
 		})
 		body := k.style("privacyRuleScope")
-		text(c, options.Description, body).Wrap()
-		ui.Column(c).FillWidth().Gap(4).Children(func() {
+		text(c, options.Description, body)
+		ui.Column().Style(style.Width(style.Fill), style.Gap(4)).Children(func() {
 			for _, line := range options.Metadata {
-				text(c, line, body).Wrap()
+				text(c, line, body)
 			}
 		})
 		if options.Actions != nil {
@@ -86,10 +88,12 @@ func (k Kit) SettingsInlineConfirmation(c *ui.Context, options controls.InlineCo
 		Trigger: func(button ui.Element) {
 			k.paintSettingsInlineAction(c, button, options.TriggerLabel, "privacyRuleAction")
 		},
-		Message: func() { text(c, options.Prompt, k.style("privacyRuleScope")).Wrap() },
+		Message: func() { text(c, options.Prompt, k.style("privacyRuleScope")) },
 		Actions: controls.DialogActionsAppearance{
-			Row: func(row ui.Element) { row.Wrap().Gap(6).AlignItems(ui.Center).Justify(ui.Start) },
-			Button: func(button ui.Element, label string, confirm, _ bool) {
+			Row: func(row ui.Element) {
+				row.Style(style.Wrap(true), style.Gap(6), style.Align(style.Center), style.Justify(style.Start))
+			},
+			Button: func(button ui.Element, label string, confirm bool) {
 				if confirm {
 					k.paintRemoveButton(c, button, label, false)
 				} else {
@@ -101,19 +105,20 @@ func (k Kit) SettingsInlineConfirmation(c *ui.Context, options controls.InlineCo
 }
 
 func (k Kit) paintSettingsInlineAction(c *ui.Context, button ui.Element, label, widget string) {
-	style := k.style(widget)
-	paint(button.Height(style.Height).AlignSelf(ui.Start).Center(), k.interactive(c, button, style, false)).
-		Children(func() { text(c, label, style).SingleLine().PassThrough() })
+	appearance := k.style(widget)
+	button.Style(style.Height(appearance.Height), style.AlignSelf(style.Start), style.Align(style.Center), style.Justify(style.Center))
+	k.paintButton(c, button, label, widget)
 }
 
 // SourceExclusionField draws the full-width input used for application exclusions.
-func (k Kit) SourceExclusionField(c *ui.Context, value *string, label, placeholder string) ui.Element {
-	return k.SettingsResizableTextArea(c, value, controls.FieldOptions{Label: label, Placeholder: placeholder}, FullWidthTextArea)
+func (k Kit) SourceExclusionField(c *ui.Context, value *ui.Signal[string], label, placeholder string) ui.Element {
+	input := k.SettingsResizableTextArea(c, value, controls.FieldOptions{Label: label, Placeholder: placeholder}, FullWidthTextArea)
+	return input.Element
 }
 
 type PrivacyDetectionOption struct {
 	Value, Label string
-	Checked      bool
+	Checked      *ui.Signal[bool]
 }
 
 // PrivacyDetectionOptions lays out labeled switches that wrap as a group.
@@ -128,17 +133,18 @@ func (k Kit) PrivacyDetectionOptions(c *ui.Context, options []PrivacyDetectionOp
 func (k Kit) SettingsSwitchGroup(c *ui.Context, options controls.SwitchGroupOptions) {
 	group, optionStyle, labelStyle := k.style("privacyDetectionOptions"), k.style("privacyDetectionOption"), k.style("privacyDetectionLabel")
 	switchStyle := k.style("settingsSwitch")
-	ui.Column(c).FillWidth().MinWidth(0).Padding(group.Margin[:]...).Children(func() {
+	ui.Column().Style(style.Width(style.Fill), style.MinWidth(0), style.Padding(group.Margin[0], group.Margin[1:]...)).Children(func() {
 		controls.SwitchGroup(c, options, controls.SwitchGroupAppearance{
-			Group: func(row ui.Element) { row.GapX(group.ColumnGap).GapY(group.RowGap) },
+			Group: func(row ui.Element) { row.Style(style.GapX(group.ColumnGap), style.GapY(group.RowGap)) },
 			Switch: func(control ui.Element, option controls.SwitchOption) {
-				control.AlignItems(ui.Center).Gap(optionStyle.ColumnGap).Children(func() {
-					track := ui.Box(c).Size(switchStyle.Width, switchStyle.Height).Shrink(0).PassThrough()
+				control.Style(style.Align(style.Center), style.Gap(optionStyle.ColumnGap)).Children(func() {
+					track := ui.Box().PassThrough(true).
+						Style(style.Width(switchStyle.Width), style.Height(switchStyle.Height), style.Shrink(0))
+					k.paintSettingsSwitch(track, option.Checked.Get)
 					if option.Disabled {
-						track.Opacity(k.style("settingsSwitchDisabled").Opacity)
+						track.Style(style.Opacity(k.style("settingsSwitchDisabled").Opacity))
 					}
-					k.paintSettingsSwitch(c, track, option.Checked)
-					text(c, option.Label, labelStyle).Wrap().PassThrough()
+					text(c, option.Label, labelStyle).PassThrough(true)
 				})
 			},
 		})
@@ -146,8 +152,9 @@ func (k Kit) SettingsSwitchGroup(c *ui.Context, options controls.SwitchGroupOpti
 }
 
 // PrivacyPatternsField draws the indented multiline input for custom detection patterns.
-func (k Kit) PrivacyPatternsField(c *ui.Context, value *string, label, placeholder string) ui.Element {
-	return k.SettingsResizableTextArea(c, value, controls.FieldOptions{Label: label, Placeholder: placeholder}, IndentedTextArea)
+func (k Kit) PrivacyPatternsField(c *ui.Context, value *ui.Signal[string], label, placeholder string) ui.Element {
+	input := k.SettingsResizableTextArea(c, value, controls.FieldOptions{Label: label, Placeholder: placeholder}, IndentedTextArea)
+	return input.Element
 }
 
 type SettingsTextAreaLayout uint8
@@ -157,25 +164,28 @@ const (
 	IndentedTextArea
 )
 
-func (k Kit) SettingsResizableTextArea(c *ui.Context, value *string, options controls.FieldOptions, layout SettingsTextAreaLayout) ui.Element {
+// SettingsResizableTextArea returns the typed input for composition-aware clients.
+func (k Kit) SettingsResizableTextArea(c *ui.Context, value *ui.Signal[string], options controls.FieldOptions, layout SettingsTextAreaLayout) *ui.TextAreaElement {
 	widget, minimum := "privacySourceExclusion", float32(88)
 	if layout == IndentedTextArea {
 		widget, minimum = "privacyPatternsField", 0
 	}
-	style := k.style(widget)
-	color := styleColor(style.Text).Alpha(0.55)
-	render := func() ui.Element {
-		return controls.ResizableTextAreaView(c, value, controls.ResizableTextAreaOptions{
-			FieldOptions: options, InitialHeight: style.Height, MinHeight: max(minimum, style.MinHeight),
+	appearance := k.style(widget)
+	color := styleColor(appearance.Text).Alpha(0.55)
+	var input *ui.TextAreaElement
+	render := func() {
+		controls.ResizableTextAreaView(c, value, controls.ResizableTextAreaOptions{
+			FieldOptions: options, InitialHeight: appearance.Height, MinHeight: max(minimum, appearance.MinHeight),
 		}, controls.ResizableTextAreaAppearance{
-			Field: func(field ui.Element) { k.styleField(c, field, widget) }, GripColor: &color,
+			Field: func(field ui.Element) { k.styleField(c, field, widget) },
+			Input: func(field *ui.TextAreaElement) { input = field }, GripColor: &color,
 		})
 	}
-	if layout != IndentedTextArea {
-		return render()
+	if layout == IndentedTextArea {
+		padding := k.style("privacyPatternsContainer").Padding
+		ui.Column().Style(style.Width(style.Fill), style.MinWidth(0), style.Padding(padding[0], padding[1:]...)).Children(render)
+	} else {
+		render()
 	}
-	var field ui.Element
-	padding := k.style("privacyPatternsContainer").Padding
-	ui.Column(c).FillWidth().MinWidth(0).Padding(padding[:]...).Children(func() { field = render() })
-	return field
+	return input
 }

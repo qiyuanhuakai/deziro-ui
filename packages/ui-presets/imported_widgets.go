@@ -8,7 +8,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/egoist/mygo/ui"
+	"github.com/egoist/mygo/style"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/uikit"
 )
@@ -239,7 +239,7 @@ func widgetColor(variables themeProperties, value string) ([4]uint8, bool) {
 	if _, err := strconv.ParseUint(value[1:], 16, 32); err != nil {
 		return [4]uint8{}, false
 	}
-	color := ui.Hex(value)
+	color := style.Hex(value)
 	return [4]uint8{color.R, color.G, color.B, color.A}, true
 }
 

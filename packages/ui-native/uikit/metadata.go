@@ -3,13 +3,13 @@ package uikit
 import (
 	"math"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 )
 
 // PreviewMetadataIcon draws a source, file type, or timestamp icon.
 func PreviewMetadataIcon(c *ui.Context, kind string) {
-	color := c.Theme().TextMuted
-	ui.Box(c).Size(14, 14).Draw(func(p *ui.Painter, r ui.Rect) {
+	ui.Box().Style(style.Width(14), style.Height(14)).Draw(func(p *ui.Painter, r ui.Rect) {
 		var path ui.Path
 		line := func(points ...float32) {
 			path.MoveTo(r.X+points[0], r.Y+points[1])
@@ -68,6 +68,6 @@ func PreviewMetadataIcon(c *ui.Context, kind string) {
 			line(5, 7, 9, 7)
 			line(5, 9.5, 9, 9.5)
 		}
-		p.StrokePath(&path, 1.15, color)
+		p.StrokePath(&path, 1.15, style.Palette.TextMuted)
 	})
 }

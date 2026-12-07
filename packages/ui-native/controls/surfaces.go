@@ -3,6 +3,7 @@ package controls
 import (
 	"slices"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/material"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/menutree"
@@ -16,27 +17,27 @@ func (k Kit) WithOpaqueOverlays() Kit {
 
 // Card provides an article surface for content and actions supplied by the host.
 func (k Kit) Card(c *ui.Context) ui.Element {
-	return k.surface(c, ui.Column(c).Role(ui.RoleArticle).Padding(12).Gap(8), "card", false)
+	return k.surface(c, ui.Column().Role(ui.RoleArticle).Style(style.Padding(12), style.Gap(8)), "card", false)
 }
 
 // Dialog builds a modal with the supplied accessible title and body.
-func (k Kit) Dialog(c *ui.Context, open *bool, title string, body func()) ui.Element {
-	return k.DialogWithOptions(c, open, DialogOptions{Title: title}, body)
+func (k Kit) Dialog(c *ui.Context, open *ui.Signal[bool], title string, body func()) {
+	k.DialogWithOptions(c, open, DialogOptions{Title: title}, body)
 }
 
 type DialogOptions struct {
 	Title string
 	// Busy prevents dismissal via Escape and the backdrop.
-	Busy bool
+	Busy func() bool
 }
 
-func (k Kit) DialogWithOptions(c *ui.Context, open *bool, options DialogOptions, body func()) ui.Element {
-	return DialogView(c, open, options, func(backdrop, panel ui.Element) {
-		backdrop.Background(ui.RGBA(0, 0, 0, 0.24))
-		width, _ := c.Size()
-		k.surface(c, panel.Width(min(448, max(0, width-24))), "dialog", true)
-		ui.Column(c).Padding(16).Gap(8).Children(func() {
-			ui.Text(c, options.Title)
+func (k Kit) DialogWithOptions(c *ui.Context, open *ui.Signal[bool], options DialogOptions, body func()) {
+	DialogView(open, options, func(backdrop, panel ui.Element) {
+		backdrop.Style(style.Background(style.RGBA(0, 0, 0, 0.24)))
+		width := func() float32 { return min(448, max(0, c.Size().Get().Width-24)) }
+		k.surface(c, panel.Style(style.Width(width)), "dialog", true)
+		ui.Column().Style(style.Padding(16), style.Gap(8)).Children(func() {
+			ui.Text(options.Title)
 			body()
 		})
 	})
@@ -54,23 +55,23 @@ func (choice MenuChoice) unavailable() bool {
 }
 
 // Menu draws a trigger and themed, keyboard-navigable levels of actions.
-func (k Kit) Menu(c *ui.Context, open *bool, label string, choices []MenuChoice, onPick func(string)) ui.Element {
+func (k Kit) Menu(c *ui.Context, open *ui.Signal[bool], label string, choices []MenuChoice, onPick func(string)) ui.Element {
 	unavailable := !slices.ContainsFunc(choices, func(choice MenuChoice) bool { return !choice.unavailable() })
-	if unavailable && open != nil {
-		*open = false
+	if unavailable {
+		return k.Button(c, ButtonOptions{Label: label, Disabled: true})
 	}
-	m := ui.MenuBase(c, open)
-	trigger := k.styleButton(c, m.Trigger, ButtonOptions{Label: label}, unavailable)
+	m := ui.MenuBase(open)
+	trigger := k.styleButton(c, m.Trigger, ButtonOptions{Label: label}, false)
 	m.Popup(func(panel ui.Element) {
-		menutree.Draw(c, m, panel.Margin(4, 0, 0, 0), menuActions(choices, onPick), k.menuSkin(c))
+		menutree.Draw(m, panel, menuActions(choices, onPick), k.menuSkin(c))
 	})
 	return trigger
 }
 
 // ContextMenu attaches the same themed menu levels to an existing element.
-func (k Kit) ContextMenu(c *ui.Context, target ui.Element, open *bool, choices []MenuChoice, onPick func(string)) {
-	m := ui.ContextMenuBase(c, target, open)
-	m.Popup(func(panel ui.Element) { menutree.Draw(c, m, panel, menuActions(choices, onPick), k.menuSkin(c)) })
+func (k Kit) ContextMenu(c *ui.Context, target ui.Element, open *ui.Signal[bool], choices []MenuChoice, onPick func(string)) {
+	m := ui.ContextMenuBase(target, open)
+	m.Popup(func(panel ui.Element) { menutree.Draw(m, panel, menuActions(choices, onPick), k.menuSkin(c)) })
 }
 
 func menuActions(choices []MenuChoice, pick func(string)) []menutree.Action {
@@ -93,20 +94,21 @@ func menuActions(choices []MenuChoice, pick func(string)) []menutree.Action {
 func (k Kit) menuSkin(c *ui.Context) menutree.Skin {
 	return menutree.Skin{
 		Panel: func(panel ui.Element, _, _ bool) {
-			k.surface(c, panel.Padding(4), "menu", true)
+			k.surface(c, panel.Style(style.Padding(4)), "menu", true)
 		},
 		Item: func(row ui.Element, choice menutree.Action, _ bool) {
-			row.MinHeight(30).Padding(4, 10)
+			row.Style(style.MinHeight(30), style.Padding(4, 10), style.Gap(6))
 			k.menuItem(c, row, choice)
-			row.Gap(6).Children(func() {
-				label := ui.Text(c, choice.Label).PassThrough()
+			row.Children(func() {
+				label := ui.Text(choice.Label).PassThrough(true)
 				if choice.Children != nil {
-					label.Grow(1).MinWidth(0)
-					arrow := "›"
-					if c.Direction() == ui.RightToLeft {
-						arrow = "‹"
-					}
-					ui.Text(c, arrow).Shrink(0).PassThrough()
+					label.Style(style.Grow(1), style.MinWidth(0))
+					ui.Text(func() string {
+						if c.Direction() == ui.RightToLeft {
+							return "‹"
+						}
+						return "›"
+					}).Style(style.NoShrink(true)).PassThrough(true)
 				}
 			})
 		},
@@ -115,14 +117,14 @@ func (k Kit) menuSkin(c *ui.Context) menutree.Skin {
 
 func (k Kit) surface(c *ui.Context, view ui.Element, component string, popup bool) ui.Element {
 	palette := k.Theme(c)
-	style := paint{fill: palette.Surface, text: palette.Text, border: palette.Border}
+	appearance := paint{fill: palette.Surface, text: palette.Text, border: palette.Border}
 	width := float32(1)
 	if k.recipes != nil {
 		book := k.recipes
 		if popup {
-			style.fill = book.colors["popup"]
+			appearance.fill = book.colors["popup"]
 		}
-		style = book.paint(component, style, controlState{})
+		appearance = book.paint(component, appearance, controlState{})
 		width = book.borderWidth
 		if popup {
 			blur := book.blur
@@ -130,30 +132,35 @@ func (k Kit) surface(c *ui.Context, view ui.Element, component string, popup boo
 				blur = *authored
 			}
 			if k.opaqueOverlays {
-				style.fill = book.popupFallback
-			} else if blur > 0 && book.blurStrength > 0 && style.fill.A < 255 {
+				appearance.fill = book.popupFallback
+			} else if blur > 0 && book.blurStrength > 0 && appearance.fill.A < 255 {
 				view.Material(material.Frosted{
-					Blur: blur, Strength: book.blurStrength, Saturation: book.backdropSaturation, Tint: style.fill,
+					Blur: blur, Strength: book.blurStrength, Saturation: book.backdropSaturation, Tint: appearance.fill,
 				})
 			}
 		}
 	}
-	return style.applyDecoration(view, k.recipes).Radius(k.componentRadius(component, palette.Radius)).Border(width, style.border).TextColor(style.text)
+	return view.Style(style.Radius(k.componentRadius(component, palette.Radius)), appearance.attributes(k.recipes, width))
 }
 
 func (k Kit) menuItem(c *ui.Context, row ui.Element, choice menutree.Action) {
-	palette := k.Theme(c)
-	style := paint{text: palette.Text}
-	state := controlState{
-		selected: choice.Selected, hovered: row.Highlighted(), pressed: row.Pressed(), disabled: choice.Unavailable(),
-	}
-	if choice.Selected || state.hovered {
-		style.fill = palette.Selection
-	}
-	width := float32(1)
-	if k.recipes != nil {
-		style = k.recipes.paint("menuItem", style, state)
-		width = k.recipes.borderWidth
-	}
-	style.applyDecoration(row, k.recipes).Radius(k.componentRadius("menuItem", palette.Radius)).Border(width, style.border).TextColor(style.text)
+	row.DimDisabled(false).Style(style.Dynamic(func() style.Attr {
+		palette := k.Theme(c)
+		base := controlState{selected: choice.Selected}
+		draw := func(state controlState) style.Attr {
+			appearance, width := paint{text: palette.Text}, float32(1)
+			if state.selected || state.hovered {
+				appearance.fill = palette.Selection
+			}
+			if k.recipes != nil {
+				appearance = k.recipes.paint("menuItem", appearance, state)
+				width = k.recipes.borderWidth
+			}
+			return appearance.attributes(k.recipes, width)
+		}
+		focused := base
+		focused.hovered = true
+		return style.Of(style.Radius(k.componentRadius("menuItem", palette.Radius)),
+			interactivePaint(base, draw), style.Focused(draw(focused)))
+	}))
 }

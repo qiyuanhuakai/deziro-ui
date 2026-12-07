@@ -1,70 +1,62 @@
 package controls
 
 import (
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/modal"
 )
 
 // DialogView applies the native modal lifecycle to caller-supplied presentation.
-func DialogView(c *ui.Context, open *bool, options DialogOptions, present func(backdrop, panel ui.Element)) ui.Element {
-	return modal.Open(c, open, options.Title, options.Busy, present)
+func DialogView(open *ui.Signal[bool], options DialogOptions, present func(backdrop, panel ui.Element)) {
+	modal.Open(open, options.Title, options.Busy, present)
 }
 
 // RequestDialogFocus moves focus after MyGo has recorded the overlay's opener.
-func RequestDialogFocus(c *ui.Context, control ui.Element) {
-	handle := ui.Local(control, "dialog-focus-handle", func() ui.Handle { return ui.Handle{} })
-	control.Bind(handle)
-	handle.Focus(c)
+func RequestDialogFocus(control ui.Element) {
+	control.AutoFocus()
 }
 
 type DialogActionsOptions struct {
-	CancelLabel, ConfirmLabel          string
-	Busy, ConfirmDisabled, FocusCancel bool
-	OnCancel, OnConfirm                func()
+	CancelLabel, ConfirmLabel string
+	Busy, ConfirmDisabled     func() bool
+	FocusCancel               bool
+	OnCancel, OnConfirm       func()
 }
 
 type DialogActionsAppearance struct {
 	Row    func(ui.Element)
-	Button func(button ui.Element, label string, confirm, disabled bool)
+	Button func(button ui.Element, label string, confirm bool)
 }
 
 // DialogActions draws the two actions and dispatches their callbacks only
 // when allowed. The caller retains ownership of the dialog and any writes.
-func DialogActions(c *ui.Context, options DialogActionsOptions, appearance DialogActionsAppearance) {
-	row := ui.Row(c).Gap(8).Justify(ui.End)
+func DialogActions(options DialogActionsOptions, appearance DialogActionsAppearance) {
+	row := ui.Row().Style(style.Gap(8), style.Justify(style.End))
 	if appearance.Row != nil {
 		appearance.Row(row)
 	}
 	row.Children(func() {
-		button := func(key, label string, confirm, disabled bool) ui.Element {
-			control := ui.ButtonBase(c.Key(key)).Label(label).Disabled(disabled).FocusRing(true)
-			if disabled {
-				control.Cursor(ui.CursorDefault)
-			} else {
-				control.Cursor(ui.CursorPointer)
-			}
+		button := func(key, label string, confirm bool, disabled func() bool, activate func()) ui.Element {
+			control := ui.ButtonBase().Key(key).Label(label).Disabled(disabled).FocusRing(true).
+				Style(style.Cursor(style.CursorPointer), style.Disabled(style.Cursor(style.CursorDefault)))
 			if appearance.Button != nil {
-				appearance.Button(control, label, confirm, disabled)
+				appearance.Button(control, label, confirm)
 			} else {
-				control.Padding(6, 10).Children(func() { ui.Text(c, label).PassThrough() })
+				control.Style(style.Padding(6, 10)).Children(func() { ui.Text(label).PassThrough(true) })
+			}
+			if activate != nil {
+				control.OnClick(activate)
 			}
 			return control
 		}
-		cancel := button("dialog-cancel", options.CancelLabel, false, options.Busy)
+		busy := func() bool { return options.Busy != nil && options.Busy() }
+		confirmDisabled := func() bool {
+			return busy() || options.ConfirmDisabled != nil && options.ConfirmDisabled()
+		}
+		cancel := button("dialog-cancel", options.CancelLabel, false, busy, options.OnCancel)
 		if options.FocusCancel {
-			initial := ui.Local(cancel, "dialog-cancel-initial", func() bool { return true })
-			if *initial && !options.Busy {
-				RequestDialogFocus(c, cancel)
-			}
-			*initial = false
+			RequestDialogFocus(cancel)
 		}
-		confirmDisabled := options.Busy || options.ConfirmDisabled
-		confirm := button("dialog-confirm", options.ConfirmLabel, true, confirmDisabled)
-		switch {
-		case !options.Busy && cancel.Clicked() && options.OnCancel != nil:
-			options.OnCancel()
-		case !confirmDisabled && confirm.Clicked() && options.OnConfirm != nil:
-			options.OnConfirm()
-		}
+		button("dialog-confirm", options.ConfirmLabel, true, confirmDisabled, options.OnConfirm)
 	})
 }

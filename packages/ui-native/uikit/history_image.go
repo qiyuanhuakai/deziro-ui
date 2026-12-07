@@ -1,6 +1,7 @@
 package uikit
 
 import (
+	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
@@ -17,8 +18,18 @@ var historyImageOff = icon("ImageOff")
 
 func (k Kit) HistoryImage(c *ui.Context, options HistoryImageOptions) {
 	if options.Width <= 0 {
-		options.Width, _ = c.Size()
+		size := c.Size()
+		ui.Dynamic(func() {
+			sized := options
+			sized.Width = size.Get().Width
+			k.historyImage(c, sized)
+		})
+		return
 	}
+	k.historyImage(c, options)
+}
+
+func (k Kit) historyImage(c *ui.Context, options HistoryImageOptions) {
 	widget := "attachmentImage"
 	if options.Compact {
 		widget += "Compact"
@@ -36,13 +47,14 @@ func (k Kit) HistoryImage(c *ui.Context, options HistoryImageOptions) {
 			}
 		}
 		width, height := historyImageSize(options.Source, options.Width, style)
-		paint(ui.Image(c, options.Source).Size(width, height).Fit(ui.Contain).Label(options.Label), style)
+		paint(ui.Image(func() ui.ImageSource { return options.Source }).Fit(ui.Contain).
+			Style(s.Width(width), s.Height(height)).Label(options.Label), style)
 	case options.Unavailable != "":
 		style := k.style(widget + "Unavailable")
 		k.historyImagePlaceholder(c, style, options.Width, options.Unavailable, false)
 	default:
 		style := k.style(widget + "Pending")
-		paint(ui.Box(c).Size(min(options.Width, style.Width), style.Height), style).PassThrough()
+		paint(ui.Box().Style(s.Width(min(options.Width, style.Width)), s.Height(style.Height)), style).PassThrough(true)
 	}
 }
 
@@ -77,14 +89,14 @@ func historyImageSize(source ui.ImageSource, available float32, style theme.Widg
 }
 
 func (k Kit) historyImagePlaceholder(c *ui.Context, style theme.WidgetStyle, width float32, label string, missing bool) {
-	box := ui.Row(c).Width(width).MinHeight(style.MinHeight).AlignItems(ui.Center).Justify(ui.Center).Gap(style.ColumnGap)
+	box := ui.Row().Style(s.Width(width), s.MinHeight(style.MinHeight), s.Align(s.Center), s.Justify(s.Center), s.Gap(style.ColumnGap))
 	iconSize := float32(20)
 	if missing {
-		box.Column().Gap(style.RowGap).Height(style.Height)
+		box.Style(s.Direction(s.Vertical), s.Gap(style.RowGap), s.Height(style.Height))
 		iconSize = 24
 	}
 	paint(box, style).Children(func() {
-		ui.Icon(c, historyImageOff).Size(iconSize, iconSize).TextColor(styleColor(style.Text))
-		text(c, label, style).Wrap().TextAlign(ui.Center)
+		ui.Icon(historyImageOff).Style(s.Width(iconSize), s.Height(iconSize), s.TextColor(styleColor(style.Text)))
+		text(c, label, style).Style(s.Wrap(true), s.TextAlign(s.Center))
 	})
 }

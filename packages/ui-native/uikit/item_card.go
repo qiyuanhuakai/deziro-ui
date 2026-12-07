@@ -4,6 +4,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
@@ -42,7 +43,7 @@ type ItemCardReorder struct {
 
 type ItemCardBadge struct {
 	Name  string
-	Color ui.Color
+	Color style.Color
 }
 
 // ItemCard uses the desktop catalog, including the compact hover toolbar.
@@ -61,13 +62,13 @@ func (k Kit) ItemCard(c *ui.Context, options ItemCardOptions) ui.Element {
 	}
 	view := patterns.ItemCardOptions{
 		Label: label, Description: description, Width: options.Width, ReadOnly: options.ReadOnly,
-		Compact: options.Compact, Selected: options.Selected,
+		Compact: options.Compact, Selected: func() bool { return options.Selected },
 		OnActivate: options.Activate, Leading: options.Leading, Details: options.Details,
 	}
-	var style theme.WidgetStyle
+	var appearance theme.WidgetStyle
 	view.Paint = func(card ui.Element) float32 {
-		style = k.paintItemCard(c, card, options)
-		return style.Margin[1] + style.Margin[3] + style.Padding[1] + style.Padding[3] + horizontalBorders(style)
+		appearance = k.paintItemCard(c, card, options)
+		return appearance.Margin[1] + appearance.Margin[3] + appearance.Padding[1] + appearance.Padding[3] + horizontalBorders(appearance)
 	}
 	if view.Leading != nil {
 		view.LeadingWidth = 28
@@ -78,18 +79,18 @@ func (k Kit) ItemCard(c *ui.Context, options ItemCardOptions) ui.Element {
 	if options.Compact {
 		view.Header = func() {
 			if spacer := k.style("historyMetaCompact").Height; spacer > 0 {
-				ui.Box(c).Height(spacer)
+				ui.Box().Style(style.Height(spacer))
 			}
 		}
 		if options.Marked || len(options.Badges) != 0 || len(options.Actions) != 0 {
 			view.Overlay = func(card ui.Element, width float32) {
 				if options.Marked {
 					mark := k.style("historyCompactPin")
-					paint(ui.Box(c).Absolute().Left(0).Top(0).Bottom(0).Width(mark.Width).PassThrough(), mark)
+					paint(ui.Box().Style(style.Position(style.Absolute), style.Left(0), style.Top(0), style.Bottom(0), style.Width(mark.Width)).PassThrough(true), mark)
 				}
 				if len(options.Badges) != 0 {
 					k.ItemCardBadges(c, options.Badges, options.BadgeSize, true,
-						width-style.Margin[1]-style.Margin[3]-horizontalBorders(style))
+						width-appearance.Margin[1]-appearance.Margin[3]-horizontalBorders(appearance))
 				}
 				if len(options.Actions) != 0 {
 					k.compactItemCardActions(c, card, options.Actions, options.First)
@@ -117,49 +118,70 @@ func (k Kit) ItemCard(c *ui.Context, options ItemCardOptions) ui.Element {
 	default:
 		view.Body = func(float32) { k.itemCardText(c, options) }
 	}
-	return patterns.ItemCard(c, view)
+	return patterns.ItemCard(view)
 }
 
 func (k Kit) paintItemCard(c *ui.Context, card ui.Element, options ItemCardOptions) theme.WidgetStyle {
-	style := k.style("historyCard")
+	appearance := k.style("historyCard")
 	hoverStyle := "historyCardHover"
 	pressedStyle := "historyCardPressed"
 	if options.Compact {
-		style = k.style("historyCardCompact")
+		appearance = k.style("historyCardCompact")
 		hoverStyle = "historyCardCompactHover"
 		pressedStyle = "historyCardCompactPressed"
 		if options.Selected {
 			if _, ok := k.widgets["historyCardCompactSelected"]; ok {
-				style = k.style("historyCardCompactSelected")
+				appearance = k.style("historyCardCompactSelected")
 			} else {
 				selected := k.style("historyCardSelected")
-				style.Fill, style.Border, style.Outline, style.Shadows = selected.Fill, selected.Border, selected.Outline, selected.Shadows
+				appearance.Fill, appearance.Border, appearance.Outline, appearance.Shadows = selected.Fill, selected.Border, selected.Outline, selected.Shadows
 			}
 		}
 	} else if options.Selected {
-		style = k.style("historyCardSelected")
-	}
-	_, themedHover := k.widgets[hoverStyle]
-	_, themedPress := k.widgets[pressedStyle]
-	if !options.ReadOnly && !options.Selected {
-		if card.Pressed() && themedPress {
-			style = k.style(pressedStyle)
-		} else if card.Hovered() && themedHover {
-			style = k.style(hoverStyle)
-		}
-	}
-	if !options.ReadOnly && (card.Pressed() && (!themedPress || options.Selected) ||
-		!options.Selected && card.Hovered() && !themedHover) {
-		style = k.interactive(c, card, style, false)
-	} else {
-		style = k.animatePaint(card, style)
+		appearance = k.style("historyCardSelected")
 	}
 	if options.FlushHorizontal {
-		style.Margin[1], style.Margin[3] = 0, 0
+		appearance.Margin[1], appearance.Margin[3] = 0, 0
 	}
-	k.paintTranslated(card, style).Margin(style.Margin[:]...)
+	layout := func(widget theme.WidgetStyle) style.Attr {
+		if options.FlushHorizontal {
+			widget.Margin[1], widget.Margin[3] = 0, 0
+		}
+		return style.Of(style.Margin(widget.Margin[0], widget.Margin[1:]...),
+			style.X(widget.TranslateX), style.Y(widget.TranslateY))
+	}
+	attributes := func(widget theme.WidgetStyle) style.Attr { return style.Of(widgetPaint(widget), layout(widget)) }
+	paint(card, appearance).Style(layout(appearance))
+	if !options.ReadOnly {
+		tinted := func(strength float32) style.Attr {
+			palette := c.Theme()
+			fill := styleColor(appearance.Fill)
+			if fill.A == 0 {
+				fill = palette.Surface
+			}
+			return style.Of(style.Background(fill.Mix(palette.Selection, strength)),
+				style.BorderColor(styleColor(appearance.Border).Mix(palette.Accent, strength)))
+		}
+		if _, exists := k.widgets[pressedStyle]; exists && !options.Selected {
+			card.Style(style.Pressed(attributes(k.style(pressedStyle))))
+		} else {
+			card.Style(style.Dynamic(func() style.Attr { return style.Pressed(tinted(.8)) }))
+		}
+		if !options.Selected {
+			if _, exists := k.widgets[hoverStyle]; exists {
+				card.Style(style.Hover(attributes(k.style(hoverStyle))))
+			} else {
+				card.Style(style.Dynamic(func() style.Attr {
+					hover := tinted(.45)
+					return style.Of(style.Hover(hover), style.FocusVisible(hover))
+				}))
+			}
+		}
+	}
 	if duration := time.Duration(k.palette().TransitionMs) * time.Millisecond; duration > 0 {
-		card.Transition(ui.ElementTransition{Size: true, Duration: duration})
+		card.Style(ui.Animate(&ui.Transition{
+			Size: true, Colors: true, Pose: true, Shadow: true, Animation: ui.Animation{Duration: duration},
+		}))
 	}
-	return style
+	return appearance
 }

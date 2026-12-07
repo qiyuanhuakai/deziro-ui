@@ -4,22 +4,26 @@ import (
 	"slices"
 	"testing"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 )
 
 func TestOptionalHotkeyClearRequiresExpandedHelp(t *testing.T) {
 	const label, clear = "Privacy session shortcut", "Clear shortcut"
 	const help, description = "Setting help: " + label, "Leave empty to disable the shortcut."
-	value := "Ctrl+Alt+P"
-	disabled := true
-	tester := ui.NewTester(func(c *ui.Context) {
+	value, disabled := ui.NewSignal("Ctrl+Alt+P"), ui.NewSignal(true)
+	tester := ui.NewTester(func() {
+		c := ui.Current()
 		kit := Kit{}
-		options := HotkeyRowOptions{HelpLabel: help, Description: description, ClearLabel: clear, Disabled: disabled}
-		if value != "" {
-			options.OnClear = func() { value = "" }
+		options := HotkeyRowOptions{
+			HelpLabel: help, Description: description, ClearLabel: clear, DisabledWhen: disabled.Get,
+			CanClear: func() bool { return value.Get() != "" },
+			OnClear:  func() { value.Set("") },
 		}
 		kit.HotkeyRowWithOptions(c, label, options, func() {
-			kit.HotkeyBinding(c, label, value, "Not set", false, disabled)
+			kit.HotkeyBindingWithOptions(c, HotkeyBindingOptions{
+				Label: label, Value: value.Get, Placeholder: "Not set", Disabled: disabled.Get,
+			})
 		})
 	}, 330, 200)
 	if tester.HasText(clear) || tester.HasText(description) {
@@ -28,13 +32,13 @@ func TestOptionalHotkeyClearRequiresExpandedHelp(t *testing.T) {
 	if err := tester.Click(help); err != nil || !tester.HasText(description) {
 		t.Fatalf("help did not open: %v", err)
 	}
-	if err := tester.Click(clear); err != nil || value != "Ctrl+Alt+P" {
-		t.Fatalf("disabled clear changed the binding: %v, value %q", err, value)
+	if err := tester.Click(clear); err != nil || value.Peek() != "Ctrl+Alt+P" {
+		t.Fatalf("disabled clear changed the binding: %v, value %q", err, value.Peek())
 	}
-	disabled = false
+	disabled.Set(false)
 	tester.Frame()
-	if err := tester.Click(clear); err != nil || value != "" {
-		t.Fatalf("clear did not empty the optional binding: %v, value %q", err, value)
+	if err := tester.Click(clear); err != nil || value.Peek() != "" {
+		t.Fatalf("clear did not empty the optional binding: %v, value %q", err, value.Peek())
 	}
 	tester.Frame()
 	if tester.HasText(clear) || !tester.HasText("NOT SET") {
@@ -45,16 +49,16 @@ func TestOptionalHotkeyClearRequiresExpandedHelp(t *testing.T) {
 func TestPrivacyTextAreasResizeVerticallyWithoutChangingTheText(t *testing.T) {
 	for _, fixture := range []struct {
 		name string
-		draw func(Kit, *ui.Context, *string, string, string) ui.Element
+		draw func(Kit, *ui.Context, *ui.Signal[string], string, string) ui.Element
 	}{
 		{"Excluded applications", Kit.SourceExclusionField},
 		{"Custom patterns", Kit.PrivacyPatternsField},
 	} {
 		t.Run(fixture.name, func(t *testing.T) {
 			const original = "First line\nSecond line"
-			value := original
-			tester := ui.NewTester(func(c *ui.Context) {
-				fixture.draw(Kit{}, c, &value, fixture.name, "")
+			value := ui.NewSignal(original)
+			tester := ui.NewTester(func() {
+				fixture.draw(Kit{}, ui.Current(), value, fixture.name, "")
 			}, 230, 300)
 			bounds := func() ui.Rect {
 				rect, ok := tester.Find(fixture.name)
@@ -65,24 +69,24 @@ func TestPrivacyTextAreasResizeVerticallyWithoutChangingTheText(t *testing.T) {
 			}
 			initial := bounds()
 			x, y := initial.X+initial.W-5, initial.Y+initial.H-5
-			tester.Press(x, y)
-			tester.Move(x-32, y+28)
-			tester.Move(x-46, y+52)
-			tester.Release(x-46, y+52)
+			tester.PressButton(ui.Point{X: x, Y: y}, 0, 1)
+			tester.MoveTo(ui.Point{X: x - 32, Y: y + 28})
+			tester.MoveTo(ui.Point{X: x - 46, Y: y + 52})
+			tester.ReleaseButton(ui.Point{X: x - 46, Y: y + 52}, 0)
 			expanded := bounds()
-			if expanded.H != initial.H+52 || expanded.W != initial.W || value != original {
-				t.Fatalf("drag result %+v, initial %+v, text %q", expanded, initial, value)
+			if expanded.H != initial.H+52 || expanded.W != initial.W || value.Get() != original {
+				t.Fatalf("drag result %+v, initial %+v, text %q", expanded, initial, value.Get())
 			}
 			x, y = expanded.X+expanded.W-5, expanded.Y+expanded.H-5
-			tester.Press(x, y)
-			tester.Move(x, y-100)
-			tester.Release(x, y-100)
+			tester.PressButton(ui.Point{X: x, Y: y}, 0, 1)
+			tester.MoveTo(ui.Point{X: x, Y: y - 100})
+			tester.ReleaseButton(ui.Point{X: x, Y: y - 100}, 0)
 			if reduced := bounds(); reduced != initial {
 				t.Fatalf("resized textarea below its original height: %+v", reduced)
 			}
-			tester.ClickAt(initial.X+15, initial.Y+15)
+			tester.ClickAt(ui.Point{X: initial.X + 15, Y: initial.Y + 15})
 			tester.Type("Edited ")
-			if value == original {
+			if value.Get() == original {
 				t.Fatal("textarea could not be edited after resizing")
 			}
 		})
@@ -90,13 +94,13 @@ func TestPrivacyTextAreasResizeVerticallyWithoutChangingTheText(t *testing.T) {
 }
 
 func TestResizedPrivacyTextAreaKeepsFollowingSettingsReachable(t *testing.T) {
-	var scroll ui.ScrollState
-	value := "One pattern"
-	tester := ui.NewTester(func(c *ui.Context) {
-		ui.Scroll(c).Fill().TrackScroll(&scroll).Children(func() {
-			ui.Column(c).FillWidth().Padding(6).Gap(10).Children(func() {
-				(Kit{}).PrivacyPatternsField(c, &value, "Patterns", "")
-				ui.ButtonBase(c).Height(32).Label("Following setting")
+	value := ui.NewSignal("One pattern")
+	tester := ui.NewTester(func() {
+		c := ui.Current()
+		ui.ScrollView().Style(style.Width(style.Fill), style.Height(style.Fill)).Children(func() {
+			ui.Column().Style(style.Width(style.Fill), style.Padding(6), style.Gap(10)).Children(func() {
+				(Kit{}).PrivacyPatternsField(c, value, "Patterns", "")
+				ui.ButtonBase().Style(style.Height(32)).Label("Following setting")
 			})
 		})
 	}, 245, 145)
@@ -105,16 +109,18 @@ func TestResizedPrivacyTextAreaKeepsFollowingSettingsReachable(t *testing.T) {
 		t.Fatal("privacy textarea missing")
 	}
 	x, y := field.X+field.W-5, field.Y+field.H-5
-	tester.Press(x, y)
-	tester.Move(x, y+51)
-	tester.Release(x, y+51)
-	if scroll.MaxY <= 0 {
+	tester.PressButton(ui.Point{X: x, Y: y}, 0, 1)
+	tester.MoveTo(ui.Point{X: x, Y: y + 51})
+	tester.ReleaseButton(ui.Point{X: x, Y: y + 51}, 0)
+	before, _ := tester.Find("Following setting")
+	if before.Y+before.H <= 145 {
 		t.Fatal("the expanded settings did not create scrollable overflow")
 	}
-	tester.Scroll(4, 90, 0, scroll.MaxY)
+	tester.Scroll(ui.Point{X: 4, Y: 90}, 0, 300)
+	tester.Frame()
 	tail, found := tester.Find("Following setting")
-	if !found || scroll.Y <= 0 || tail.Y+tail.H > 145 {
-		t.Fatalf("could not scroll to the setting below the expanded textarea: %+v at %v", tail, scroll.Y)
+	if !found || tail.Y >= before.Y || tail.Y+tail.H > 145 {
+		t.Fatalf("could not scroll to the setting below the expanded textarea: %+v -> %+v", before, tail)
 	}
 }
 
@@ -134,8 +140,8 @@ func TestHotkeyLabelUsesThePlatformModifier(t *testing.T) {
 
 func TestHotkeyListProtectsOnlyTheSystemBinding(t *testing.T) {
 	removed := ""
-	view := ui.NewTester(func(c *ui.Context) {
-		(Kit{}).WithHotkeyPlatform("windows").HotkeyListWithOptions(c, HotkeyListOptions{
+	view := ui.NewTester(func() {
+		(Kit{}).WithHotkeyPlatform("windows").HotkeyListWithOptions(ui.Current(), HotkeyListOptions{
 			Values: []string{"Super+V", "Alt+C"}, RemoveLabel: "Remove",
 			CanRemove: func(value string) bool { return value != "Super+V" },
 			OnRemove:  func(value string) { removed = value },
@@ -150,15 +156,18 @@ func TestHotkeyListProtectsOnlyTheSystemBinding(t *testing.T) {
 }
 
 func TestHotkeyListRemoveKeepsSingleBindingAndDoesNotClose(t *testing.T) {
-	bindings := []string{"Ctrl+Shift+V", "Alt+F8"}
+	bindings := ui.NewSignalFunc([]string{"Ctrl+Shift+V", "Alt+F8"}, slices.Equal)
 	closed := false
 	kit := (Kit{}).WithHotkeyPlatform("linux")
-	view := ui.NewTester(func(c *ui.Context) {
-		if kit.Button(c, ButtonOptions{Label: "Close Settings"}).Clicked() {
-			closed = true
-		}
-		kit.HotkeyList(c, bindings, "Not set", "Remove", false, func(value string) {
-			bindings = slices.DeleteFunc(bindings, func(binding string) bool { return binding == value })
+	view := ui.NewTester(func() {
+		c := ui.Current()
+		kit.Button(c, ButtonOptions{Label: "Close Settings"}).OnClick(func() { closed = true })
+		kit.HotkeyListWithOptions(c, HotkeyListOptions{
+			ReadValues: bindings.Get, Placeholder: "Not set", RemoveLabel: "Remove",
+			OnRemove: func(value string) {
+				next := slices.DeleteFunc(slices.Clone(bindings.Peek()), func(binding string) bool { return binding == value })
+				bindings.Set(next)
+			},
 		})
 	}, 420, 180)
 
@@ -166,8 +175,8 @@ func TestHotkeyListRemoveKeepsSingleBindingAndDoesNotClose(t *testing.T) {
 		t.Fatal(err)
 	}
 	view.Frame()
-	if !slices.Equal(bindings, []string{"Ctrl+Shift+V"}) || closed {
-		t.Fatalf("shortcut removal changed the wrong state: bindings=%v closed=%t", bindings, closed)
+	if !slices.Equal(bindings.Peek(), []string{"Ctrl+Shift+V"}) || closed {
+		t.Fatalf("shortcut removal changed the wrong state: bindings=%v closed=%t", bindings.Peek(), closed)
 	}
 	if _, ok := view.Find("Remove Ctrl+Shift+V"); ok {
 		t.Fatal("the remaining shortcut still displays a removal button")

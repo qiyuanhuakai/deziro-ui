@@ -6,25 +6,27 @@ import (
 	"testing"
 
 	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
 )
 
 func TestEmojiFavoritesAcceptsFilesAndCentersAShortRow(t *testing.T) {
 	const width = 360
-	var list ui.ListState
-	var names []string
+	var list patterns.VirtualListState
+	names := ui.NewStore([]string(nil))
 	var dropped []string
-	var dragging bool
+	dragging := ui.NewSignal(false)
 	added := 0
 	kit := Kit{}
-	view := ui.NewTester(func(c *ui.Context) {
+	view := ui.NewTester(func() {
+		c := ui.Current()
 		kit.EmojiFavorites(c, &list, EmojiFavoritesOptions{
-			ContentWidth: width, Count: len(names), Label: "Favorites", AddLabel: "Add emoji",
-			EmptyTitle: "No emoji yet", Hint: "Choose or drop images", DropLabel: "Drop images here", Dragging: dragging,
+			ContentWidth: func() float32 { return width }, Count: func() int { return len(names.Get()) }, Label: "Favorites", AddLabel: "Add emoji",
+			EmptyTitle: "No emoji yet", EmptyHint: "Choose or drop images", DropLabel: "Drop images here", Dragging: dragging.Get,
 			OnAdd:  func() { added++ },
 			OnDrop: func(paths []string) { dropped = slices.Clone(paths) },
 			Item: func(c *ui.Context, index int, width float32) {
 				kit.EmojiFavoriteTile(c, EmojiFavoriteOptions{
-					Name: names[index], Width: width, Preview: func() {},
+					Name: names.Get()[index], Width: width, Preview: func() {},
 				})
 			},
 		})
@@ -41,19 +43,19 @@ func TestEmojiFavoritesAcceptsFilesAndCentersAShortRow(t *testing.T) {
 	if err := view.Click("Add emoji"); err != nil || added != 1 {
 		t.Fatalf("add action: %v, count=%d", err, added)
 	}
-	dragging = true
+	dragging.Set(true)
 	view.Frame()
 	if !view.HasText("Drop images here") || view.HasText("No emoji yet") {
 		t.Fatalf("drop hint and empty-state message overlapped: %v", view.Texts())
 	}
-	dragging = false
+	dragging.Set(false)
 	view.Frame()
 	paths := []string{"first.png", "second.gif"}
-	if !view.DropFiles(width/2, 186, paths...) || !slices.Equal(dropped, paths) {
+	if !view.DropFiles(ui.Point{X: width / 2, Y: 186}, paths...) || !slices.Equal(dropped, paths) {
 		t.Fatalf("drop did not reach the gallery: %v", dropped)
 	}
 
-	names = []string{"First image", "Second image"}
+	names.Set([]string{"First image", "Second image"})
 	view.Frame()
 	add, addOK := view.Find("Add emoji")
 	last, lastOK := view.Find("Second image")

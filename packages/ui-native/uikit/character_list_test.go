@@ -4,11 +4,13 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
 )
 
 func TestCharacterListScrollsToLastGroupWithoutPaginationButton(t *testing.T) {
-	var state ui.ListState
+	var state patterns.VirtualListState
 	selected := ""
 	choices := make([]CharacterChoice, 300)
 	for i := range choices {
@@ -17,9 +19,10 @@ func TestCharacterListScrollsToLastGroupWithoutPaginationButton(t *testing.T) {
 	last := "✓"
 	firstGroup, lastGroup := "FIRST GROUP", "LAST GROUP"
 	groups := []CharacterGroup{{Label: firstGroup, Choices: choices}, {Label: lastGroup, Choices: []CharacterChoice{{Value: last}}}}
-	view := ui.NewTester(func(c *ui.Context) {
-		ui.Column(c).Fill().Children(func() {
-			Kit{}.CharacterList(c, &state, 260, groups, "Symbols", "No results", false, func(value string) {
+	view := ui.NewTester(func() {
+		c := ui.Current()
+		ui.Column().Style(style.Width(style.Fill), style.Height(style.Fill)).Children(func() {
+			Kit{}.CharacterList(c, &state, func() float32 { return 260 }, func() []CharacterGroup { return groups }, "Symbols", "No results", nil, func(value string) {
 				selected = value
 			})
 		})
@@ -29,7 +32,7 @@ func TestCharacterListScrollsToLastGroupWithoutPaginationButton(t *testing.T) {
 			len(view.Texts()), view.HasText(firstGroup), view.HasText(lastGroup))
 	}
 	for range 5 {
-		view.Scroll(130, 90, 0, 3200)
+		view.Scroll(ui.Point{X: 130, Y: 90}, 0, 3200)
 		if view.HasText(lastGroup) && view.HasText(last) {
 			break
 		}

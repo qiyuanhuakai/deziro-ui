@@ -4,6 +4,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/uikit"
 )
@@ -55,12 +56,16 @@ func TestImportedCardPaintsHoverAndCompactSelection(t *testing.T) {
 	preset := Imported("mica", "light", widgetTheme)
 	kit := preset.Kit()
 	duration := time.Duration(preset.Tokens().TransitionMs) * time.Millisecond
-	options := uikit.HistoryCardOptions{Summary: "Forest entry"}
-	tester := ui.NewTester(func(c *ui.Context) {
+	compact := ui.NewSignal(false)
+	tester := ui.NewTester(func() {
+		c := ui.Current()
 		kit.Apply(c)
-		ui.Column(c).Fill().Children(func() {
+		ui.Column().Style(style.Width(style.Percent(100)), style.Height(style.Percent(100))).Children(func() {
 			kit.Header(c, uikit.HeaderOptions{Title: "Forest"})
-			kit.HistoryCard(c, options)
+			ui.Dynamic(func() {
+				selected := compact.Get()
+				kit.HistoryCard(c, uikit.HistoryCardOptions{Summary: "Forest entry", Compact: selected, Selected: selected})
+			})
 		})
 	}, 360, 240)
 	card, ok := tester.Find("Forest entry")
@@ -68,13 +73,13 @@ func TestImportedCardPaintsHoverAndCompactSelection(t *testing.T) {
 		t.Fatal("card not laid out")
 	}
 	x, y := card.X+card.W-18, card.Y+card.H/2
-	tester.Move(x, y)
+	tester.MoveTo(ui.Point{X: x, Y: y})
 	tester.Advance(duration)
 	pixel := tester.Image().RGBAAt(int(x), int(y))
 	if pixel.R != 210 || pixel.G != 226 || pixel.B != 211 {
 		t.Fatalf("hover pixel = %v", pixel)
 	}
-	options.Compact, options.Selected = true, true
+	compact.Set(true)
 	tester.Frame()
 	tester.Advance(duration)
 	card, ok = tester.Find("Forest entry")

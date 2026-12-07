@@ -7,6 +7,7 @@ import (
 	"regexp"
 	"strings"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 )
 
@@ -31,34 +32,45 @@ type shadowRoles struct {
 }
 
 type paint struct {
-	fill     ui.Color
+	fill     style.Color
 	fillRole string
-	text     ui.Color
-	border   ui.Color
+	text     style.Color
+	border   style.Color
 	gradient *gradientRoles
 	shadow   *shadowRoles
 }
 
 func (p paint) applyDecoration(element ui.Element, book *recipeBook) ui.Element {
+	return element.Style(p.decoration(book))
+}
+
+func (p paint) attributes(book *recipeBook, width float32) style.Attr {
+	return style.Of(p.decoration(book), style.BorderWidth(width), style.BorderColor(p.border), style.TextColor(p.text))
+}
+
+func (p paint) decoration(book *recipeBook) style.Attr {
+	background := style.Of(style.Background(p.fill), ui.GradientFill(nil))
 	if p.gradient != nil {
-		element.Gradient(book.colors[p.gradient.From], book.colors[p.gradient.To], *p.gradient.Angle)
-	} else {
-		element.Background(p.fill)
+		background = ui.GradientFill(ui.LinearGradient{
+			From: book.colors[p.gradient.From], To: book.colors[p.gradient.To], Angle: *p.gradient.Angle,
+		})
 	}
-	if p.shadow != nil {
-		element.Shadow(*p.shadow.X, *p.shadow.Y, *p.shadow.Blur, 0, book.colors[p.shadow.Color])
+	if p.shadow == nil {
+		return background
 	}
-	return element
+	return style.Of(background, style.Shadow(style.BoxShadow{
+		X: *p.shadow.X, Y: *p.shadow.Y, Blur: *p.shadow.Blur, Color: book.colors[p.shadow.Color],
+	}))
 }
 
 type recipeBook struct {
-	colors                        map[string]ui.Color
+	colors                        map[string]style.Color
 	components                    map[string]map[string]paintRoles
 	borderWidth                   float32
 	blur                          float32
 	blurStrength                  float32
 	backdropSaturation            float32
-	popupFallback                 ui.Color
+	popupFallback                 style.Color
 	controlHeight, controlPadding float32
 	tabHeight, tabBorderWidth     float32
 	tabSurfaceOpacityReference    int
@@ -164,12 +176,12 @@ func (m compiledMode) kit() (Kit, error) {
 			return Kit{}, fmt.Errorf("missing or invalid logical-pixel length %q", name)
 		}
 	}
-	colors := make(map[string]ui.Color, len(m.Colors))
+	colors := make(map[string]style.Color, len(m.Colors))
 	for role, value := range m.Colors {
 		if !recipeColor.MatchString(value) {
 			return Kit{}, fmt.Errorf("invalid color %q", role)
 		}
-		colors[role] = ui.Hex(value)
+		colors[role] = style.Hex(value)
 	}
 	for role, value := range map[string]string{
 		"background": t.Background, "surface": t.Surface, "popup": t.Popup, "text": t.Text,
@@ -294,7 +306,7 @@ func (m compiledMode) kit() (Kit, error) {
 		if !recipeColor.MatchString(t.PopupFallback) {
 			return Kit{}, fmt.Errorf("invalid popup fallback color")
 		}
-		fallback = ui.Hex(t.PopupFallback)
+		fallback = style.Hex(t.PopupFallback)
 	}
 	if fallback.A != 255 {
 		return Kit{}, fmt.Errorf("popup fallback color must be opaque")

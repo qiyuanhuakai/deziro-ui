@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"slices"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 )
 
@@ -78,8 +79,20 @@ func layoutAttachmentGallery(files []PreviewAttachment, width float32, compact, 
 // Width is the space available to the gallery in DIPs, after parent padding.
 func (k Kit) AttachmentGallery(c *ui.Context, files []PreviewAttachment, options AttachmentGalleryOptions) {
 	if options.Width <= 0 {
-		options.Width, _ = c.Size()
+		size := c.Size()
+		ui.Dynamic(func() {
+			sized := options
+			sized.Width = size.Get().Width
+			if sized.Width > 0 {
+				k.attachmentGallery(c, files, sized)
+			}
+		})
+		return
 	}
+	k.attachmentGallery(c, files, options)
+}
+
+func (k Kit) attachmentGallery(c *ui.Context, files []PreviewAttachment, options AttachmentGalleryOptions) {
 	if !options.Expanded {
 		firstVideo := slices.ContainsFunc(files, func(file PreviewAttachment) bool {
 			return file.Bitmap != nil && (options.Video || attachmentIconKind(file.Name) == "video")
@@ -109,28 +122,29 @@ func (k Kit) AttachmentGallery(c *ui.Context, files []PreviewAttachment, options
 	}
 	iconStyle := k.style("attachmentIcon")
 	cellWidth := (max(1, options.Width) - float32(layout.columns-1)*6) / float32(layout.columns)
-	ui.Column(c).FillWidth().Gap(4).Label(fmt.Sprintf("%s × %d", options.Label, len(files))).Children(func() {
+	ui.Column().Style(style.Width(style.Percent(100)), style.Gap(4)).Label(fmt.Sprintf("%s × %d", options.Label, len(files))).Children(func() {
 		drawGrid := func(items []PreviewAttachment, thumbnails, showOverflow bool, lastSpan int) {
 			count := len(items)
 			if showOverflow {
 				count++
 			}
-			grid := ui.Grid(c).FillWidth().Columns(layout.columns).GapX(6).AlignItems(ui.Start)
+			grid := ui.Box().Style(style.Width(style.Percent(100)), style.Columns(style.Repeat(layout.columns, style.Fr(1))),
+				style.GapX(6), style.Align(style.Start))
 			grid.Children(func() {
 				for index := 0; index < count; index++ {
-					cell := ui.Column(c).MinWidth(0).Gap(4)
+					cell := ui.Column().Style(style.MinWidth(0), style.Gap(4))
 					if index == len(items)-1 {
-						cell.ColumnSpan(lastSpan)
+						cell.Style(style.ColumnSpan(lastSpan))
 					}
 					cell.Children(func() {
 						if index == len(items) {
-							text(c, "…", labelStyle).TextColor(styleColor(iconStyle.Text))
+							text(c, "…", labelStyle).Style(style.TextColor(styleColor(iconStyle.Text)))
 							return
 						}
 						file := items[index]
 						if thumbnails && file.Bitmap != nil {
 							if options.Expanded {
-								ui.Image(c, file.Bitmap).FillWidth().Height(160).Fit(ui.Contain).Radius(4)
+								ui.Image(file.Bitmap).Fit(ui.Contain).Style(style.Width(style.Percent(100)), style.Height(160), style.Radius(4))
 							} else {
 								k.HistoryImage(c, HistoryImageOptions{Source: file.Bitmap, Width: cellWidth, Compact: options.Compact, Label: file.Name})
 							}
@@ -138,10 +152,10 @@ func (k Kit) AttachmentGallery(c *ui.Context, files []PreviewAttachment, options
 								return
 							}
 						}
-						ui.Row(c).FillWidth().Height(labelStyle.Height).AlignItems(ui.Center).Gap(5).Tooltip(file.Name).Children(func() {
+						ui.Row().Style(style.Width(style.Percent(100)), style.Height(labelStyle.Height), style.Align(style.Center), style.Gap(5)).Tooltip(file.Name).Children(func() {
 							symbol := attachmentSymbols[attachmentIconKind(file.Name)]
-							ui.Icon(c, symbol).Size(16, 16).Shrink(0).TextColor(styleColor(iconStyle.Text))
-							text(c, file.Name, labelStyle).Grow(1).SingleLine()
+							ui.Icon(symbol).Style(style.Width(16), style.Height(16), style.Shrink(0), style.TextColor(styleColor(iconStyle.Text)))
+							text(c, file.Name, labelStyle).Style(style.Grow(1), style.SingleLine(true))
 						})
 					})
 				}

@@ -4,6 +4,7 @@ import (
 	"strings"
 	"time"
 
+	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
@@ -16,9 +17,9 @@ type SettingsSection struct {
 const SettingsStackMaxWidth = 420
 
 // SettingsSectionStack centers the narrow layout and applies its inter-card gap.
-func SettingsSectionStack(c *ui.Context, content func()) {
-	ui.Column(c).FillWidth().AlignItems(ui.Center).Children(func() {
-		ui.Column(c).FillWidth().MaxWidth(SettingsStackMaxWidth).Gap(4).Children(content)
+func SettingsSectionStack(_ *ui.Context, content func()) {
+	ui.Column().Style(s.Width(s.Fill), s.Align(s.Center)).Children(func() {
+		ui.Column().Style(s.Width(s.Fill), s.MaxWidth(SettingsStackMaxWidth), s.Gap(4)).Children(content)
 	})
 }
 
@@ -33,46 +34,33 @@ func (k Kit) SettingsRailWidth() float32 {
 	return k.style("settingsRail").Width
 }
 
-func (k Kit) SettingsDataPath(c *ui.Context, label, path string, actions func()) {
+func (k Kit) SettingsDataPath(c *ui.Context, label string, path func() string, actions func()) {
 	block, header := k.style("settingsDataBlock"), k.style("settingsDataHeader")
-	paint(ui.Column(c).FillWidth().Gap(block.RowGap+header.MarginBottom), block).Children(func() {
-		paint(ui.Row(c).FillWidth().AlignItems(ui.Center).Gap(max(8, header.ColumnGap)).Wrap(), header).Children(func() {
-			text(c, label, k.style("settingsDataLabel")).Grow(1).Wrap()
+	paint(ui.Column().Style(s.Width(s.Fill), s.Gap(block.RowGap+header.MarginBottom)), block).Children(func() {
+		paint(ui.Row().Style(s.Width(s.Fill), s.Align(s.Center), s.Gap(max(8, header.ColumnGap)), s.Wrap(true)), header).Children(func() {
+			text(c, label, k.style("settingsDataLabel")).Style(s.Grow(1), s.Wrap(true))
 			if actions != nil {
 				actions()
 			}
 		})
-		field := ui.Text(c, path).FillWidth().MinWidth(0).SingleLine()
-		widget := "settingsDataPath"
-		if field.Hovered() {
-			widget = "settingsDataPathHover"
-		}
-		style := k.style(widget)
-		if field.Hovered() {
-			width, _ := c.MeasureText(0, ui.Span{Text: path, Font: style.Font, Size: style.Size, Weight: style.Weight,
-				LetterSpacing: style.LetterSpacing})
-			available := field.Bounds().W - style.Padding[1] - style.Padding[3] - horizontalBorders(style)
-			if available > 0 && width > available {
-				field.Tooltip(path)
-			}
-		}
-		paint(styledText(field, style), k.animatePaint(field, style))
+		normal, hover := k.style("settingsDataPath"), k.style("settingsDataPathHover")
+		field := ui.Text(path).Style(s.Width(s.Fill), s.MinWidth(0), s.SingleLine(true), s.Hover(widgetPaint(hover), widgetText(hover)))
+		paint(styledText(field, normal), k.animatePaint(field, normal)).TooltipTruncated()
 	})
 }
 
-func (k Kit) SettingsDataActions(c *ui.Context, content func()) {
+func (k Kit) SettingsDataActions(_ *ui.Context, content func()) {
 	style := k.style("settingsDataActions")
-	paint(ui.Row(c).FillWidth().Gap(style.ColumnGap).Wrap().AlignItems(ui.Center), style).
-		Margin(style.Margin[:]...).Children(content)
+	paint(ui.Row().Style(s.Width(s.Fill), s.Gap(style.ColumnGap), s.Wrap(true), s.Align(s.Center)), style).
+		Style(s.Margin(style.Margin[0], style.Margin[1:]...)).Children(content)
 }
 
 func (k Kit) SettingsDataAction(c *ui.Context, label, action string, disabled bool) ui.Element {
 	style := k.style("settingsDataAction")
-	button := ui.ButtonBase(c).Label(label).Disabled(disabled).
-		Height(style.Height).AlignItems(ui.Center).Gap(style.ColumnGap).FocusRing(true).Cursor(actionCursor(disabled))
-	if !disabled && (button.Hovered() || button.FocusVisible()) {
-		style = k.style("settingsDataActionHover")
-	}
+	hover := widgetPaint(k.style("settingsDataActionHover"))
+	button := ui.ButtonBase().Label(label).Disabled(disabled).FocusRing(true).
+		Style(s.Height(style.Height), s.Align(s.Center), s.Gap(style.ColumnGap), s.Cursor(actionCursor(disabled)),
+			s.Hover(hover), s.FocusVisible(hover), s.Disabled(widgetPaint(style)))
 	style = k.animatePaint(button, style)
 	paint(button, style).Children(func() {
 		var symbol *ui.SVG
@@ -83,9 +71,9 @@ func (k Kit) SettingsDataAction(c *ui.Context, label, action string, disabled bo
 			symbol = settingsImportIcon
 		}
 		if symbol != nil {
-			ui.Icon(c, symbol).Size(14, 14).TextColor(styleColor(style.Text)).PassThrough()
+			ui.Icon(symbol).Style(s.Width(14), s.Height(14), s.TextColor(styleColor(style.Text))).PassThrough(true)
 		}
-		text(c, label, style).SingleLine().PassThrough()
+		text(c, label, style).Style(s.SingleLine(true)).PassThrough(true)
 	})
 	return button
 }
@@ -93,7 +81,7 @@ func (k Kit) SettingsDataAction(c *ui.Context, label, action string, disabled bo
 var settingsExportIcon, settingsImportIcon = icon("Download"), icon("Upload")
 
 func (k Kit) SettingsRemoveButton(c *ui.Context, label string, iconOnly, disabled bool) ui.Element {
-	button := ui.ButtonBase(c).Label(label).Disabled(disabled).Cursor(actionCursor(disabled))
+	button := ui.ButtonBase().Label(label).Disabled(disabled).Style(s.Cursor(actionCursor(disabled)))
 	return k.paintRemoveButton(c, button, label, iconOnly)
 }
 
@@ -103,117 +91,134 @@ func (k Kit) paintRemoveButton(c *ui.Context, button ui.Element, label string, i
 		widget = "settingsRemoveIcon"
 	}
 	style := k.style(widget)
-	button.Tooltip(label).Height(style.Height).AlignItems(ui.Center).Gap(5)
+	button.Tooltip(label).Style(s.Height(style.Height), s.Align(s.Center), s.Gap(5))
 	if iconOnly {
-		button.Width(style.Width).Center()
+		button.Style(s.Width(style.Width), s.Justify(s.Center))
 	}
 	paint(button, k.interactive(c, button, style, false)).Children(func() {
-		ui.Icon(c, headerIcons["clear"]).Size(14, 14).TextColor(styleColor(style.Text)).PassThrough()
+		ui.Icon(icon("Trash2")).Style(s.Width(14), s.Height(14), s.TextColor(styleColor(style.Text))).PassThrough(true)
 		if !iconOnly {
-			text(c, label, style).SingleLine().PassThrough()
+			text(c, label, style).Style(s.SingleLine(true)).PassThrough(true)
 		}
 	})
 	return button
 }
 
 // SettingsSectionCard paints an accordion card, or a fixed section when open is nil.
-func (k Kit) SettingsSectionCard(c *ui.Context, title string, open *bool, content func()) {
-	k.settingsSectionCard(c, title, open, 1, content)
+func (k Kit) SettingsSectionCard(c *ui.Context, title string, open *ui.Signal[bool], content func()) {
+	k.settingsSectionCard(c, title, open, nil, content)
 }
 
 // SettingsSectionGrid paints an open settings card with responsive field columns.
-// Fields can span the card by setting ColumnSpan(-1) on their outer element.
-func (k Kit) SettingsSectionGrid(c *ui.Context, title string, viewportWidth float32, content func()) {
-	columns := 1
-	switch {
-	case viewportWidth >= 1000:
-		columns = 3
-	case viewportWidth >= 700:
-		columns = 2
+// Fields can span the card with style.ColumnSpan(-1).
+func (k Kit) SettingsSectionGrid(c *ui.Context, title string, viewportWidth func() float32, content func()) {
+	columns := func() int {
+		width := viewportWidth()
+		switch {
+		case width >= 1000:
+			return 3
+		case width >= 700:
+			return 2
+		}
+		return 1
 	}
 	k.settingsSectionCard(c, title, nil, columns, content)
 }
 
-func (k Kit) settingsSectionCard(c *ui.Context, title string, open *bool, columns int, content func()) {
-	expanded := open == nil || *open
-	suffix := ""
-	if expanded {
-		suffix = "Open"
-	}
-	surface, header := k.style("settingsGroup"+suffix), k.style("settingsGroupHeader"+suffix)
-	card := ui.Column(c).FillWidth().Margin(surface.MarginTop, 0, surface.MarginBottom, 0)
-	duration := time.Duration(k.palette().TransitionMs) * time.Millisecond
-	var opening bool
-	if open != nil && duration > 0 {
-		wasExpanded := ui.Local(card, "settings-section-expanded", func() bool { return expanded })
-		opening = expanded && !*wasExpanded
-		*wasExpanded = expanded
-		card.Transition(ui.ElementTransition{Position: true, Size: true, Duration: duration})
-	}
-	paint(card, surface).Children(func() {
-		var row ui.Element
-		if open == nil {
-			row = ui.Row(c)
-		} else {
-			row = ui.ButtonBase(c).Role(ui.RoleDisclosure).Label(title).
-				Expanded(expanded).FocusRing(true).Cursor(ui.CursorPointer)
+func (k Kit) settingsSectionCard(_ *ui.Context, title string, open *ui.Signal[bool], columns func() int, content func()) {
+	expanded := func() bool { return open == nil || open.Get() }
+	part := func(widget string) theme.WidgetStyle {
+		if expanded() {
+			widget += "Open"
 		}
-		paint(row.FillWidth().Height(header.Height).AlignItems(ui.Center).Gap(8), k.animatePaint(row, header)).Children(func() {
-			text(c, title, header).Grow(1).Wrap().Translate(0, header.TranslateY).PassThrough()
-			if open != nil {
+		return k.style(widget)
+	}
+	card := ui.Column().Style(s.Width(s.Fill), s.Dynamic(func() s.Attr {
+		surface := part("settingsGroup")
+		return s.Of(s.Margin(surface.MarginTop, 0, surface.MarginBottom, 0), widgetPaint(surface))
+	}))
+	duration := time.Duration(k.palette().TransitionMs) * time.Millisecond
+	if open != nil && duration > 0 {
+		card.Style(ui.Animate(&ui.Transition{Position: true, Size: true, Animation: ui.Animation{Duration: duration}}))
+	}
+	header := func(row ui.Element) {
+		row.Style(s.Width(s.Fill), s.Align(s.Center), s.Gap(8), s.Dynamic(func() s.Attr {
+			skin := part("settingsGroupHeader")
+			return s.Of(s.Height(skin.Height), widgetPaint(skin))
+		}))
+		k.animatePaint(row, theme.WidgetStyle{})
+		row.Children(func() {
+			ui.Text(func() string {
+				if part("settingsGroupHeader").Uppercase {
+					return strings.ToUpper(title)
+				}
+				return title
+			}).PassThrough(true).Style(s.Grow(1), s.Wrap(true), s.Dynamic(func() s.Attr {
+				skin := part("settingsGroupHeader")
+				return s.Of(widgetText(skin), s.Y(skin.TranslateY))
+			}))
+			if open == nil {
+				return
+			}
+			glyph := k.style("settingsGroupChevron")
+			ui.Dynamic(func() {
 				arrow := chevronRight
-				if expanded {
+				if open.Get() {
 					arrow = chevronDown
 				}
-				glyph := k.style("settingsGroupChevron")
-				ui.Icon(c, arrow).Size(16, 16).Shrink(0).TextColor(styleColor(glyph.Text)).Opacity(glyph.Opacity).PassThrough()
-			}
+				ui.Icon(arrow).Style(s.Width(16), s.Height(16), s.NoShrink(true), s.TextColor(styleColor(glyph.Text)),
+					s.Opacity(glyph.Opacity)).PassThrough(true)
+			})
 		})
-		if open != nil && row.Clicked() {
-			*open = !*open
+	}
+	body := func(element ui.Element) {
+		contentStyle := k.style("settingsGroupContent")
+		paint(element.Style(s.Width(s.Fill), s.GapY(contentStyle.RowGap)), contentStyle)
+		if columns != nil {
+			element.Style(s.Columns(func() s.TrackList { return s.Repeat(columns(), s.Fr(1)) }),
+				s.Align(s.Start), s.GapX(20))
 		}
-		if expanded {
-			body := ui.Column(c.Key("settings-section-content"))
-			if open != nil {
-				body.Role(ui.RoleGroup).Label(title).LabelledBy(row)
-				row.Controls(body)
-			}
-			if open != nil && duration > 0 {
-				body.Transition(ui.ElementTransition{Size: true, Duration: duration})
-			}
-			if columns > 1 {
-				body.Grid().Columns(columns).AlignItems(ui.Start).GapX(20)
-			}
-			contentStyle := k.style("settingsGroupContent")
-			paint(body.FillWidth().GapY(contentStyle.RowGap), contentStyle)
-			if entrance := contentStyle.Enter; open != nil && duration > 0 && entrance != nil {
-				const key = "settings-content-entrance"
-				if opening {
-					card.Jump(key, 0)
-				}
+		if open != nil && duration > 0 {
+			transition := &ui.Transition{Size: true, Animation: ui.Animation{Duration: duration}}
+			if entrance := contentStyle.Enter; entrance != nil {
 				animation := ui.Animation{Duration: time.Duration(entrance.DurationMs) * time.Millisecond}
 				if ease := entrance.Ease; ease != nil {
 					animation.Ease = ui.CubicBezier(ease[0], ease[1], ease[2], ease[3])
 				}
-				remaining := 1 - card.AnimateTo(key, 1, animation)
-				body.TransformOrigin(0.5, 0).Translate(0, entrance.Y*remaining).Scale(1, 1+(entrance.ScaleY-1)*remaining).
-					Opacity(contentStyle.Opacity * (1 + (entrance.Opacity-1)*remaining))
+				transition.Animation, transition.Opacity, transition.Pose = animation, true, true
+				element.Style(s.Enter(s.Y(entrance.Y), s.ScaleY(entrance.ScaleY), s.Opacity(contentStyle.Opacity*entrance.Opacity)))
 			}
-			body.Children(content)
+			element.Style(ui.Animate(transition))
 		}
+		content()
+	}
+	card.Children(func() {
+		if open == nil {
+			header(ui.Row())
+			element := ui.Column()
+			element.Children(func() { body(element) })
+			return
+		}
+		section := ui.CollapsibleBase(open)
+		header(section.Trigger.Label(title).FocusRing(true).Style(s.Cursor(s.CursorPointer)))
+		section.Panel(func(panel ui.Element) {
+			panel.Role(ui.RoleGroup).Label(title).LabelledBy(section.Trigger)
+			section.Trigger.Controls(panel)
+			body(panel)
+		})
 	})
 }
 
-func (k Kit) SettingsChoices(c *ui.Context, label, active string, options []SelectOption, segmented, disabled bool, selectValue func(string)) {
+func (k Kit) SettingsChoices(c *ui.Context, label string, active func() string, options []SelectOption, segmented bool, disabled func() bool, selectValue func(string)) {
 	container, widget := "settingsChoiceCards", "settingsChoiceCard"
 	if segmented {
 		container, widget = "settingsSegments", "settingsSegment"
 	}
 	style := k.style(container)
-	row := ui.Row(c).AlignItems(ui.Stretch).Role(ui.RoleGroup).Label(label).
-		Gap(style.ColumnGap).MinWidth(0).MaxWidthPercent(100)
+	row := ui.Row().Role(ui.RoleGroup).Label(label).
+		Style(s.Align(s.Stretch), s.Gap(style.ColumnGap), s.MinWidth(0), s.MaxWidth(s.Percent(100)))
 	if !segmented {
-		row.FillWidth().Wrap()
+		row.Style(s.Width(s.Fill), s.Wrap(true))
 	}
 	paint(row, style).Children(func() {
 		for _, option := range options {
@@ -222,63 +227,94 @@ func (k Kit) SettingsChoices(c *ui.Context, label, active string, options []Sele
 	})
 }
 
-func (k Kit) settingsChoiceButton(c *ui.Context, widget, active string, option SelectOption, wrapCard, disabled bool, onSelect func(string)) {
-	selected := option.Value == active
-	button := ui.ButtonBase(c.Key(option.Value)).Label(option.Label).Selected(selected).
-		Disabled(disabled || option.Disabled).Center().FocusRing(true).MinWidth(0).MaxWidthPercent(100).Grow(1).Cursor(actionCursor(disabled || option.Disabled))
-	if widget == "settingsSegment" {
-		normal, selected := k.style(widget), k.style(widget+"Active")
-		width := func(style theme.WidgetStyle) float32 {
-			return settingsTextWidth(c, option.Label, style) + style.Padding[1] + style.Padding[3] + horizontalBorders(style)
+func (k Kit) settingsChoiceButton(c *ui.Context, widget string, active func() string, option SelectOption, wrapCard bool, disabled func() bool, onSelect func(string)) {
+	selected := func() bool { return active != nil && option.Value == active() }
+	unavailable := func() bool { return option.Disabled || disabled != nil && disabled() }
+	normal, selectedStyle, hover := k.style(widget), k.style(widget+"Active"), k.style(widget+"Hover")
+	current := func() theme.WidgetStyle {
+		if selected() {
+			return selectedStyle
 		}
-		button.Width(max(64, width(normal), width(selected))).Shrink(1)
+		return normal
 	}
-	if selected {
-		widget += "Active"
-	} else if button.Hovered() && !disabled && !option.Disabled {
-		widget += "Hover"
+	button := ui.ButtonBase().Key(option.Value).Label(option.Label).Role(ui.RoleToggleButton).Checked(selected).
+		Disabled(unavailable).FocusRing(true).
+		Style(s.Align(s.Center), s.Justify(s.Center), s.MinWidth(0), s.MaxWidth(s.Percent(100)), s.Grow(1),
+			s.Cursor(s.CursorPointer), s.Disabled(s.Cursor(s.CursorDefault)))
+	width := func(style theme.WidgetStyle) float32 {
+		return settingsTextWidth(c, option.Label, style) + style.Padding[1] + style.Padding[3] + horizontalBorders(style)
 	}
-	style := k.animatePaint(button, k.style(widget))
+	if widget == "settingsSegment" {
+		button.Style(s.Width(max(64, width(normal), width(selectedStyle))), s.Shrink(1))
+	}
 	if wrapCard {
 		// Use the unwrapped label to choose a row, then allow text to wrap within a full-width card.
-		button.Basis(settingsTextWidth(c, option.Label, style) + style.Padding[1] + style.Padding[3] + horizontalBorders(style)).Shrink(0)
+		button.Style(s.Basis(func() float32 { return width(current()) }), s.NoShrink(true))
 	}
-	paint(button.MinHeight(style.Height), style).Children(func() {
-		text(c, option.Label, style).MinWidth(0).MaxWidthPercent(100).Wrap().TextAlign(ui.Center).PassThrough()
+	button.Style(s.Dynamic(func() s.Attr {
+		skin := current()
+		attrs := s.Of(s.MinHeight(skin.Height), widgetPaint(skin), s.TextColor(styleColor(skin.Text)))
+		if !selected() {
+			attrs = s.Of(attrs, s.Hover(widgetPaint(hover), s.TextColor(styleColor(hover.Text))))
+		}
+		return s.Of(attrs, s.Disabled(widgetPaint(skin), s.TextColor(styleColor(skin.Text))))
+	}))
+	k.animatePaint(button, normal)
+	button.Children(func() {
+		ui.Text(func() string {
+			if current().Uppercase {
+				return strings.ToUpper(option.Label)
+			}
+			return option.Label
+		}).PassThrough(true).Style(s.MinWidth(0), s.MaxWidth(s.Percent(100)), s.Wrap(true), s.TextAlign(s.Center),
+			s.Dynamic(func() s.Attr {
+				skin := current()
+				return s.Of(s.Font(skin.Font), s.FontSize(skin.Size), s.FontWeight(s.Weight(skin.Weight)), s.LetterSpacing(skin.LetterSpacing))
+			}))
 	})
-	if !selected && onSelect != nil && button.Clicked() {
-		onSelect(option.Value)
+	if onSelect != nil {
+		button.OnClick(func() {
+			if !selected() {
+				onSelect(option.Value)
+			}
+		})
 	}
 }
 
-func settingsTextWidth(c *ui.Context, label string, style theme.WidgetStyle) float32 {
+func settingsTextWidth(_ *ui.Context, label string, style theme.WidgetStyle) float32 {
 	if style.Uppercase {
 		label = strings.ToUpper(label)
 	}
-	width, _ := c.MeasureText(0, ui.Span{Text: label, Font: style.Font, Size: style.Size,
-		Weight: style.Weight, LetterSpacing: style.LetterSpacing})
-	return width
+	return ui.ShapeText(label, widgetText(style), 0).Width
 }
 
 // SettingsRail renders the wide settings navigation with application-owned selection.
-func (k Kit) SettingsRail(c *ui.Context, label, active string, sections []SettingsSection, onSelect func(string)) {
+func (k Kit) SettingsRail(_ *ui.Context, label string, active func() string, sections []SettingsSection, onSelect func(string)) {
 	rail := k.style("settingsRail")
-	paint(ui.Column(c).Width(rail.Width).Gap(4).Label(label), rail).Children(func() {
+	paint(ui.Column().Style(s.Width(rail.Width), s.Gap(4)).Label(label), rail).Children(func() {
 		for _, section := range sections {
-			widget := "settingsRailItem"
-			if section.ID == active {
-				widget = "settingsRailActive"
+			selected := func() bool { return active != nil && section.ID == active() }
+			normal, selectedStyle := k.style("settingsRailItem"), k.style("settingsRailActive")
+			current := func() theme.WidgetStyle {
+				if selected() {
+					return selectedStyle
+				}
+				return normal
 			}
-			style := k.style(widget)
-			button := ui.ButtonBase(c).FillWidth().MinHeight(style.Height).Label(section.Label).
-				Selected(section.ID == active).Cursor(ui.CursorPointer)
-			style = k.buttonInteraction(button, widget, style)
-			k.paintTranslated(button, style)
+			button := ui.ButtonBase().Key(section.ID).Label(section.Label).Checked(selected).
+				Style(s.Width(s.Fill), s.Cursor(s.CursorPointer), s.Dynamic(func() s.Attr {
+					skin := current()
+					return s.Of(s.MinHeight(skin.Height), widgetPaint(skin), s.X(skin.TranslateX), s.Y(skin.TranslateY))
+				}))
+			k.animatePaint(button, normal)
 			button.Children(func() {
-				ui.Row(c).FillWidth().Children(func() { text(c, section.Label, style).MinWidth(0).Wrap().PassThrough() })
+				ui.Row().Style(s.Width(s.Fill)).Children(func() {
+					ui.Text(section.Label).PassThrough(true).
+						Style(s.MinWidth(0), s.Wrap(true), s.Dynamic(func() s.Attr { return widgetText(current()) }))
+				})
 			})
-			if onSelect != nil && button.Clicked() {
-				onSelect(section.ID)
+			if onSelect != nil {
+				button.OnClick(func() { onSelect(section.ID) })
 			}
 		}
 	})
@@ -299,31 +335,31 @@ type SettingsFooterOptions struct {
 // SettingsFooter displays application information and settings actions.
 func (k Kit) SettingsFooter(c *ui.Context, options SettingsFooterOptions) {
 	actions := func(gap float32) {
-		ui.Row(c).Gap(gap).Wrap().Justify(ui.Center).Children(func() {
+		ui.Row().Style(s.Gap(gap), s.Wrap(true), s.Justify(s.Center)).Children(func() {
 			k.settingsFooterCard(c, options.Feedback, icon("MessageSquare"), false, options.OnFeedback)
 			k.settingsFooterCard(c, options.Reset, icon("RotateCcw"), options.ResetDisabled, options.OnReset)
 		})
 	}
 	links := func() {
-		ui.Row(c).Gap(10).Wrap().Justify(ui.Center).Children(func() {
+		ui.Row().Style(s.Gap(10), s.Wrap(true), s.Justify(s.Center)).Children(func() {
 			k.settingsFooterLink(c, options.Website, nil, options.OnWebsite)
 			k.settingsFooterLink(c, "GitHub", icon("Github"), options.OnWebsite)
 		})
 	}
 	version := func() { text(c, options.ProductName, k.style("settingsFooterVersion")) }
 	if options.Compact {
-		ui.Row(c).FillWidth().Gap(12).Wrap().AlignItems(ui.Center).Justify(ui.SpaceBetween).Children(func() {
+		ui.Row().Style(s.Width(s.Fill), s.Gap(12), s.Wrap(true), s.Align(s.Center), s.Justify(s.SpaceBetween)).Children(func() {
 			actions(8)
-			ui.Row(c).Gap(10).Wrap().AlignItems(ui.Center).Children(func() {
+			ui.Row().Style(s.Gap(10), s.Wrap(true), s.Align(s.Center)).Children(func() {
 				version()
 				links()
 			})
 		})
 		return
 	}
-	ui.Column(c).FillWidth().Gap(16).AlignItems(ui.Center).Margin(16, 0, 32).Children(func() {
+	ui.Column().Style(s.Width(s.Fill), s.Gap(16), s.Align(s.Center), s.Margin(16, 0, 32)).Children(func() {
 		actions(12)
-		ui.Column(c).Gap(4).AlignItems(ui.Center).Children(func() {
+		ui.Column().Style(s.Gap(4), s.Align(s.Center)).Children(func() {
 			version()
 			links()
 		})
@@ -333,36 +369,36 @@ func (k Kit) SettingsFooter(c *ui.Context, options SettingsFooterOptions) {
 func (k Kit) settingsFooterCard(c *ui.Context, label string, symbol *ui.SVG, disabled bool, run func()) {
 	const widget = "settingsFooterCard"
 	style := k.style(widget)
-	button := ui.ButtonBase(c).Height(style.Height).Label(label).Disabled(disabled).Cursor(actionCursor(disabled))
+	button := ui.ButtonBase().Label(label).Disabled(disabled).Style(s.Height(style.Height), s.Cursor(actionCursor(disabled)))
 	style = k.buttonInteraction(button, widget, style)
 	k.paintTranslated(button, style)
 	button.Children(func() {
-		ui.Row(c).Gap(8).AlignItems(ui.Center).Children(func() {
-			ui.Icon(c, symbol).Size(16, 16).TextColor(styleColor(style.Text))
-			text(c, label, style).SingleLine()
+		ui.Row().Style(s.Gap(8), s.Align(s.Center)).Children(func() {
+			ui.Icon(symbol).Style(s.Width(16), s.Height(16), s.TextColor(styleColor(style.Text)))
+			text(c, label, style).Style(s.SingleLine(true))
 		})
 	})
-	if run != nil && button.Clicked() {
-		run()
+	if run != nil {
+		button.OnClick(run)
 	}
 }
 
 func (k Kit) settingsFooterLink(c *ui.Context, label string, symbol *ui.SVG, run func()) {
 	const widget = "settingsFooterLink"
 	style := k.style(widget)
-	button := ui.ButtonBase(c).Height(style.Height).Label(label).Cursor(ui.CursorPointer)
+	button := ui.ButtonBase().Label(label).Style(s.Height(style.Height), s.Cursor(s.CursorPointer))
 	style = k.buttonInteraction(button, widget, style)
-	style.Opacity = button.Animate("footer-link-opacity", style.Opacity, 120*time.Millisecond)
+	button.Style(ui.Animate(&ui.Transition{Animation: ui.Animation{Duration: 120 * time.Millisecond}, Opacity: true}))
 	paint(button, style)
 	button.Children(func() {
-		ui.Row(c).Gap(4).AlignItems(ui.Center).Children(func() {
+		ui.Row().Style(s.Gap(4), s.Align(s.Center)).Children(func() {
 			if symbol != nil {
-				ui.Icon(c, symbol).Size(12, 12).TextColor(styleColor(style.Text))
+				ui.Icon(symbol).Style(s.Width(12), s.Height(12), s.TextColor(styleColor(style.Text)))
 			}
-			text(c, label, style).Underline().SingleLine()
+			text(c, label, style).Style(s.Underline(true), s.SingleLine(true))
 		})
 	})
-	if run != nil && button.Clicked() {
-		run()
+	if run != nil {
+		button.OnClick(run)
 	}
 }

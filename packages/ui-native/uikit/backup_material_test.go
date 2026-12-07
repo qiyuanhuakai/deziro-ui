@@ -4,21 +4,25 @@ import (
 	"slices"
 	"testing"
 
+	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
 func TestBackupFieldAssociatesPasswordError(t *testing.T) {
 	kit := Kit{}
-	value, message := "secret", "Use a longer passphrase."
-	view := ui.NewTester(func(c *ui.Context) {
-		kit.BackupField(c, BackupFieldOptions{Label: "Encryption passphrase", Value: &value, Error: message, Password: true})
+	const initialMessage = "Use a longer passphrase."
+	value, message := ui.NewSignal("secret"), ui.NewSignal(initialMessage)
+	view := ui.NewTester(func() {
+		ui.Dynamic(func() {
+			kit.BackupField(ui.Current(), BackupFieldOptions{Label: "Encryption passphrase", Value: value, Error: message.Get(), Password: true})
+		})
 	}, 320, 160)
 	field, ok := view.AccessByRole(ui.RoleTextField, "Encryption passphrase")
-	if !ok || !field.Password || !field.Invalid || !slices.Equal(field.ErrorMessage, []string{message}) {
+	if !ok || !field.Password || !field.Invalid || !slices.Equal(field.ErrorMessage, []string{initialMessage}) {
 		t.Fatalf("passphrase error is missing from the accessibility tree: %+v", field)
 	}
-	message = ""
+	message.Set("")
 	view.Frame()
 	field, ok = view.AccessByRole(ui.RoleTextField, "Encryption passphrase")
 	if !ok || field.Invalid || len(field.ErrorMessage) != 0 {
@@ -37,7 +41,7 @@ func TestBackupGlassSoftensOnlyTheAreaCoveredByTheDialog(t *testing.T) {
 
 func verifyBackupGlassStrokes(t *testing.T, tint [4]uint8) {
 	t.Helper()
-	open := false
+	open := ui.NewSignal(false)
 	blurOpacity := float32(0.14)
 	kit := Kit{widgets: map[string]theme.WidgetStyle{
 		"backupBackdrop": {Opacity: 1},
@@ -46,21 +50,21 @@ func verifyBackupGlassStrokes(t *testing.T, tint [4]uint8) {
 			Opacity: 1, Fill: tint,
 		},
 	}}
-	view := ui.NewTester(func(c *ui.Context) {
-		ui.Box(c).Fill().Background(ui.RGB(255, 255, 255)).Draw(func(p *ui.Painter, bounds ui.Rect) {
+	view := ui.NewTester(func() {
+		ui.Box().Style(s.Width(s.Fill), s.Height(s.Fill), s.Background(s.RGB(255, 255, 255))).Draw(func(p *ui.Painter, bounds ui.Rect) {
 			for _, x := range []float32{25, 90, 140} {
-				p.Fill(ui.Rect{X: x, Y: 0, W: 2, H: bounds.H}, ui.RGB(0, 0, 0), 0)
+				p.Fill(ui.Rect{X: x, Y: 0, W: 2, H: bounds.H}, s.RGB(0, 0, 0), 0)
 			}
-			p.Fill(ui.Rect{X: 180, Y: 0, W: 75, H: bounds.H}, ui.RGB(0, 0, 0), 0)
-			p.Fill(ui.Rect{X: 158, Y: 0, W: 1, H: bounds.H}, ui.RGB(0, 0, 0), 0)
+			p.Fill(ui.Rect{X: 180, Y: 0, W: 75, H: bounds.H}, s.RGB(0, 0, 0), 0)
+			p.Fill(ui.Rect{X: 158, Y: 0, W: 1, H: bounds.H}, s.RGB(0, 0, 0), 0)
 		})
-		kit.BackupDialog(c, &open, "Export", false, func() {
-			ui.Box(c).FillWidth().Height(110)
+		kit.BackupDialog(ui.Current(), open, "Export", nil, func() {
+			ui.Box().Style(s.Width(s.Fill), s.Height(110))
 		}, func() {})
 	}, 340, 280)
 
 	withoutDialog := view.Image()
-	open = true
+	open.Set(true)
 	view.Frame()
 	withDialog := view.Image()
 	outside := [][2]int{{25, 140}, {90, 32}, {190, 245}}

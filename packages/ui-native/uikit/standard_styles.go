@@ -3,22 +3,23 @@ package uikit
 import (
 	"strings"
 
+	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
-func rgba(color ui.Color) [4]uint8 {
+func rgba(color s.Color) [4]uint8 {
 	return [4]uint8{color.R, color.G, color.B, color.A}
 }
 
 // DefaultWidgetStyle returns the native geometry and paint for a palette.
 func DefaultWidgetStyle(widget string, palette theme.Tokens) theme.WidgetStyle {
-	panel := rgba(ui.Hex(palette.Panel))
-	border := rgba(ui.Hex(palette.Border))
-	accent := rgba(ui.Hex(palette.Accent))
-	selected := rgba(ui.Hex(palette.Selected))
-	muted := rgba(ui.Hex(palette.Muted))
-	style := theme.WidgetStyle{Text: rgba(ui.Hex(palette.Text)), Size: float32(palette.FontSize),
+	panel := rgba(s.Hex(palette.Panel))
+	border := rgba(s.Hex(palette.Border))
+	accent := rgba(s.Hex(palette.Accent))
+	selected := rgba(s.Hex(palette.Selected))
+	muted := rgba(s.Hex(palette.Muted))
+	style := theme.WidgetStyle{Text: rgba(s.Hex(palette.Text)), Size: float32(palette.FontSize),
 		Weight: palette.RegularWeight, Opacity: 1}
 	if len(palette.FontFamilies) != 0 {
 		style.Font = strings.Join(palette.FontFamilies, ", ")
@@ -46,7 +47,7 @@ func DefaultWidgetStyle(widget string, palette theme.Tokens) theme.WidgetStyle {
 			style.Weight = palette.EmphasisWeight
 		}
 	case "updateProgressTrack":
-		style.Height, style.MarginTop, style.Fill = 8, 8, rgba(ui.Hex(palette.Muted).Alpha(0.2))
+		style.Height, style.MarginTop, style.Fill = 8, 8, rgba(s.Hex(palette.Muted).Alpha(0.2))
 	case "updateProgressFill":
 		style.Fill = accent
 	case "updateProgressVerified":
@@ -120,7 +121,7 @@ func DefaultWidgetStyle(widget string, palette theme.Tokens) theme.WidgetStyle {
 			style.Fill, style.Border, style.Text = accent, accent, [4]uint8{255, 255, 255, 255}
 		}
 		if strings.HasSuffix(widget, "Hover") {
-			style.Fill = rgba(styleColor(style.Fill).Mix(ui.Hex(palette.Selected), 0.5))
+			style.Fill = rgba(styleColor(style.Fill).Mix(s.Hex(palette.Selected), 0.5))
 		}
 	case "settingsDataBlock":
 		style.RowGap, style.Padding = 6, [4]float32{6, 0, 8, 0}
@@ -134,7 +135,7 @@ func DefaultWidgetStyle(widget string, palette theme.Tokens) theme.WidgetStyle {
 	case "settingsDataHeader", "settingsDataActions":
 		style.ColumnGap = 8
 	case "settingsDataLabel":
-		style.Text, style.Weight = rgba(ui.Hex(palette.Text)), palette.EmphasisWeight
+		style.Text, style.Weight = rgba(s.Hex(palette.Text)), palette.EmphasisWeight
 	case "hotkeyRemove":
 		surface()
 		style.Width, style.Height = 24, 24
@@ -256,7 +257,7 @@ func DefaultWidgetStyle(widget string, palette theme.Tokens) theme.WidgetStyle {
 	case "tagSuggestionStatus":
 		style.Size, style.Text, style.Padding = 12, muted, [4]float32{15, 8, 15, 8}
 	case "tagSuggestionRetry":
-		style.Size, style.Text, style.Padding = 11, rgba(ui.Hex("#c22d38")), [4]float32{5, 7, 5, 7}
+		style.Size, style.Text, style.Padding = 11, rgba(s.Hex("#c22d38")), [4]float32{5, 7, 5, 7}
 	case "settingsDataPath", "settingsDataPathHover", "settingsDataAction", "settingsDataActionHover":
 		surface()
 		style.Height, style.Padding, style.Size = 30, [4]float32{5, 9, 5, 9}, 12
@@ -364,7 +365,7 @@ func DefaultWidgetStyle(widget string, palette theme.Tokens) theme.WidgetStyle {
 	case "settingsSwitchDisabled":
 		style.Opacity = 0.56
 	case "settingsSwitchTrack", "settingsSwitchTrackOn":
-		style.Radius, style.Fill = 11, rgba(ui.Hex(palette.Muted).Alpha(.34))
+		style.Radius, style.Fill = 11, rgba(s.Hex(palette.Muted).Alpha(.34))
 		if widget == "settingsSwitchTrackOn" {
 			style.Fill = accent
 		}
@@ -651,7 +652,7 @@ func DefaultWidgetStyle(widget string, palette theme.Tokens) theme.WidgetStyle {
 		style.Size = 12
 	case "previewOpacityTrack":
 		style.Height, style.Radius, style.BorderWidth = 6, 4, 1
-		style.Fill, style.Border = rgba(ui.Hex(palette.Background)), border
+		style.Fill, style.Border = rgba(s.Hex(palette.Background)), border
 	case "previewOpacityThumb":
 		style.Width, style.Height, style.Radius, style.BorderWidth = 14, 14, 4, 2
 		style.Fill, style.Border = panel, border

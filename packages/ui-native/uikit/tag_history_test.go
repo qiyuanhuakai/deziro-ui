@@ -3,26 +3,25 @@ package uikit
 import (
 	"testing"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 )
 
 func TestTagHistorySelectionHasOwnGutterAndTogglesOnce(t *testing.T) {
-	checked, disabled := false, false
+	checked, disabled := ui.NewSignal(false), ui.NewSignal(false)
 	toggles, cardActions := 0, 0
-	view := ui.NewTester(func(c *ui.Context) {
+	view := ui.NewTester(func() {
+		c := ui.Current()
 		kit := Kit{Mode: "light"}
 		kit.Apply(c)
 		kit.TagHistoryEntry(c, HistoryCardOptions{
 			Source: "Editor", Summary: "Tagged entry", Width: 240, Compact: true,
 			Body: func() {
-				button := ui.ButtonBase(c).Label("Embedded action").Size(30, 14)
-				if button.Clicked() {
-					cardActions++
-				}
+				ui.ButtonBase().Label("Embedded action").Style(style.Width(30), style.Height(14)).OnClick(func() { cardActions++ })
 			},
 		}, &TagHistorySelection{
-			Label: "Select tagged entry", Checked: checked, Disabled: disabled,
-			OnToggle: func() { checked = !checked; toggles++ },
+			Label: "Select tagged entry", Checked: checked.Get, Disabled: disabled.Get,
+			OnToggle: func() { checked.Set(!checked.Peek()); toggles++ },
 		})
 	}, 240, 120)
 
@@ -32,26 +31,28 @@ func TestTagHistorySelectionHasOwnGutterAndTogglesOnce(t *testing.T) {
 		t.Fatalf("selection stays outside the preview: checkbox = %v, preview = %v", checkbox, body)
 	}
 
-	view.ClickAt(checkbox.X+checkbox.W/2, checkbox.Y+checkbox.H/2)
-	if !checked || toggles != 1 {
-		t.Fatalf("checkbox toggled %d times and left checked = %v", toggles, checked)
+	checkPoint := ui.Point{X: checkbox.X + checkbox.W/2, Y: checkbox.Y + checkbox.H/2}
+	bodyPoint := ui.Point{X: body.X + body.W/2, Y: body.Y + body.H/2}
+	view.ClickAt(checkPoint)
+	if !checked.Peek() || toggles != 1 {
+		t.Fatalf("checkbox toggled %d times and left checked = %v", toggles, checked.Peek())
 	}
 	view.Key(0, ui.KeyEnter)
-	if checked || toggles != 2 {
-		t.Fatalf("focused checkbox should toggle once on Enter, got %d, %v", toggles, checked)
+	if checked.Peek() || toggles != 2 {
+		t.Fatalf("focused checkbox should toggle once on Enter, got %d, %v", toggles, checked.Peek())
 	}
-	view.ClickAt(body.X+body.W/2, body.Y+body.H/2)
-	if !checked || toggles != 3 || cardActions != 0 {
-		t.Fatalf("preview click should only toggle the row, got %d toggles, checked = %v, %d embedded actions", toggles, checked, cardActions)
+	view.ClickAt(bodyPoint)
+	if !checked.Peek() || toggles != 3 || cardActions != 0 {
+		t.Fatalf("preview click should only toggle the row, got %d toggles, checked = %v, %d embedded actions", toggles, checked.Peek(), cardActions)
 	}
 	view.Key(0, ui.KeySpace)
-	if checked || toggles != 4 {
-		t.Fatalf("focused row should toggle once on Space, got %d, %v", toggles, checked)
+	if checked.Peek() || toggles != 4 {
+		t.Fatalf("focused row should toggle once on Space, got %d, %v", toggles, checked.Peek())
 	}
-	disabled = true
+	disabled.Set(true)
 	view.Frame()
-	view.ClickAt(checkbox.X+checkbox.W/2, checkbox.Y+checkbox.H/2)
-	view.ClickAt(body.X+body.W/2, body.Y+body.H/2)
+	view.ClickAt(checkPoint)
+	view.ClickAt(bodyPoint)
 	if toggles != 4 {
 		t.Fatalf("disabled checkbox or row accepted input: %d toggles", toggles)
 	}

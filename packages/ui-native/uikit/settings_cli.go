@@ -1,6 +1,7 @@
 package uikit
 
 import (
+	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
 )
@@ -38,11 +39,11 @@ func (k Kit) CLISettings(c *ui.Context, options CLISettingsOptions) {
 		k.cliSettingValue(c, field)
 	}
 	status := options.Status
-	k.cliSettingsRow(c.Key("cli-status")).ColumnSpan(-1).Children(func() {
+	k.cliSettingsRow(c).Key("cli-status").Style(s.ColumnSpan(-1)).Children(func() {
 		k.SettingsDetailLabel(c, status.Label)
-		patterns.StatusActions(c, status.Value, status.Available, func() {
-			if status.Action != "" && k.CompactSettingsAction(c, status.Action, status.Disabled).Clicked() && status.Run != nil {
-				status.Run()
+		patterns.StatusActions(status.Value, status.Available, func() {
+			if status.Action != "" {
+				k.CompactSettingsAction(c, status.Action, status.Disabled).OnClick(status.Run)
 			}
 		})
 	})
@@ -50,15 +51,15 @@ func (k Kit) CLISettings(c *ui.Context, options CLISettingsOptions) {
 		k.cliSettingValue(c, field)
 	}
 	if options.Notice != "" {
-		k.SettingsField(c.Key("cli-notice"), SettingsFieldOptions{Detail: true, Last: true}).ColumnSpan(-1).Children(func() {
+		k.SettingsField(c, SettingsFieldOptions{Detail: true, Last: true}).Key("cli-notice").Style(s.ColumnSpan(-1)).Children(func() {
 			k.cliSettingText(c, options.Notice).Role(ui.RoleStatus)
 		})
 	}
 	k.cliSettingsHeading(c, options.GuidesTitle, options.GuidesDescription, options.HelpLabel)
 	for _, guide := range options.Guides {
-		k.cliSettingsRow(c.Key(guide.Fallback)).ColumnSpan(-1).Children(func() {
-			ui.Column(c).MinWidth(0).Grow(1).Children(func() {
-				k.SettingsLabel(c, guide.Label).Wrap()
+		k.cliSettingsRow(c).Key(guide.Fallback).Style(s.ColumnSpan(-1)).Children(func() {
+			ui.Column().Style(s.MinWidth(0), s.Grow(1)).Children(func() {
+				k.SettingsLabel(c, guide.Label).Style(s.Wrap(true))
 				if guide.Path == "" {
 					k.cliSettingText(c, guide.Fallback)
 				} else {
@@ -66,30 +67,27 @@ func (k Kit) CLISettings(c *ui.Context, options CLISettingsOptions) {
 				}
 			})
 			label := options.GuideOpenLabel + ": " + guide.Label
-			button := k.SettingsFolderAction(c, label, options.GuideOpenLabel, guide.Path == "" || guide.Disabled)
-			if button.Clicked() && guide.Open != nil {
-				guide.Open()
-			}
+			k.SettingsFolderAction(c, label, options.GuideOpenLabel, guide.Path == "" || guide.Disabled).OnClick(guide.Open)
 		})
 	}
 }
 
 func (k Kit) cliSettingsHeading(c *ui.Context, title, description, helpLabel string) {
-	k.SettingsField(c.Key(title), SettingsFieldOptions{}).MinHeight(34).ColumnSpan(-1).Children(func() {
-		k.SettingsFieldLabel(c, title, helpLabel+": "+title, description).Grow(1)
+	k.SettingsField(c, SettingsFieldOptions{}).Key(title).Style(s.MinHeight(34), s.ColumnSpan(-1)).Children(func() {
+		k.SettingsFieldLabel(c, title, helpLabel+": "+title, description).Style(s.Grow(1))
 	})
 }
 
 func (k Kit) cliSettingValue(c *ui.Context, field CLISettingField) {
-	row := k.cliSettingsRow(c.Key(field.Label))
+	row := k.cliSettingsRow(c).Key(field.Label)
 	if field.Path {
-		row.ColumnSpan(-1)
+		row.Style(s.ColumnSpan(-1))
 	}
 	row.Children(func() {
 		k.SettingsDetailLabel(c, field.Label)
 		if field.Path {
-			ui.Column(c).Width(180).MaxWidthPercent(100).Grow(1.17).Shrink(0).Children(func() {
-				k.cliSettingText(c, field.Value).FillWidth().Tooltip(field.Value).Selectable()
+			ui.Column().Style(s.Width(180), s.MaxWidth(s.Percent(100)), s.Grow(1.17), s.NoShrink(true)).Children(func() {
+				k.cliSettingText(c, field.Value).Style(s.Width(s.Fill)).Tooltip(field.Value).Selectable()
 			})
 			return
 		}
@@ -98,9 +96,9 @@ func (k Kit) cliSettingValue(c *ui.Context, field CLISettingField) {
 }
 
 func (k Kit) cliSettingsRow(c *ui.Context) ui.Element {
-	return k.SettingsField(c, SettingsFieldOptions{Detail: true}).MinHeight(34)
+	return k.SettingsField(c, SettingsFieldOptions{Detail: true}).Style(s.MinHeight(34))
 }
 
-func (k Kit) cliSettingText(c *ui.Context, value string) ui.Element {
-	return ui.Text(c, value).FontSize(12).LineHeight(1.35).TextColor(c.Theme().TextMuted).Wrap()
+func (k Kit) cliSettingText(_ *ui.Context, value string) ui.Element {
+	return ui.Text(value).Style(s.FontSize(12), s.LineHeight(1.35), s.TextColor(s.Palette.TextMuted), s.Wrap(true))
 }

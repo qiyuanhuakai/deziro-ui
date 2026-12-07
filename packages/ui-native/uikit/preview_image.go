@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"math"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 )
 
@@ -14,6 +15,19 @@ type PreviewImage struct {
 	width, height float32
 	pan, grab     ui.Point
 	dragging      bool
+	revision      *ui.Signal[uint64]
+}
+
+func (v *PreviewImage) changes() *ui.Signal[uint64] {
+	if v.revision == nil {
+		v.revision = ui.NewSignal(uint64(0))
+	}
+	return v.revision
+}
+
+func (v *PreviewImage) changed() {
+	revision := v.changes()
+	revision.Set(revision.Peek() + 1)
 }
 
 func (v *PreviewImage) factor() float32 {
@@ -32,6 +46,7 @@ func (v *PreviewImage) zoomAt(factor, x, y float32) {
 	ratio := v.zoom / before
 	v.pan.X = (x-v.width/2)*(1-ratio) + v.pan.X*ratio
 	v.pan.Y = (y-v.height/2)*(1-ratio) + v.pan.Y*ratio
+	v.changed()
 }
 
 func pinPan(value, view, size float32) float32 {
@@ -51,15 +66,22 @@ type ImageZoomLabels struct {
 }
 
 // FitZoom is the unrounded scale that fits the image to the current viewport.
-func (v *PreviewImage) FitZoom() float32 { return v.fit }
+func (v *PreviewImage) FitZoom() float32 {
+	v.changes().Get()
+	return v.fit
+}
 
 // Zoom reports the rendered scale and whether it follows the viewport.
-func (v *PreviewImage) Zoom() (scale float32, fit bool) { return v.factor(), v.zoom == 0 }
+func (v *PreviewImage) Zoom() (scale float32, fit bool) {
+	v.changes().Get()
+	return v.factor(), v.zoom == 0
+}
 
 // SetZoom preserves the viewport center. A scale of zero fits the image.
 func (v *PreviewImage) SetZoom(scale float32) {
 	if scale == 0 {
 		v.zoom, v.pan = 0, ui.Point{}
+		v.changed()
 		return
 	}
 	if math.IsNaN(float64(scale)) {
@@ -67,6 +89,7 @@ func (v *PreviewImage) SetZoom(scale float32) {
 	}
 	if v.factor() <= 0 {
 		v.zoom = max(0.1, min(8, scale))
+		v.changed()
 		return
 	}
 	v.zoomAt(scale, v.width/2, v.height/2)
@@ -76,80 +99,89 @@ func (v *PreviewImage) SetZoom(scale float32) {
 func (v *PreviewImage) ViewportSize() (width, height float32) { return v.width, v.height }
 
 // ZoomControls renders zoom in, zoom out, fit and actual size controls.
-func (v *PreviewImage) ZoomControls(c *ui.Context, a ImageZoomLabels) {
-	ui.Row(c).FillWidth().Height(24).Gap(4).Children(func() {
+func (v *PreviewImage) ZoomControls(_ *ui.Context, a ImageZoomLabels) {
+	ui.Row().Style(style.Width(style.Percent(100)), style.Height(24), style.Gap(4)).Children(func() {
 		button := func(text, label string) ui.Element {
-			return ui.Button(c, text).Height(24).Padding(0, 7).FontSize(12).Radius(6).Label(label).Tooltip(label)
+			return ui.Button(text).Style(style.Height(24), style.Padding(0, 7), style.FontSize(12), style.Radius(6)).Label(label).Tooltip(label)
 		}
-		factor := max(0.1, min(8, v.factor()))
-		if button("−", a.Out).Width(26).Disabled(factor <= 0.1).Clicked() {
-			v.zoomAt(factor*0.8, v.width/2, v.height/2)
+		factor := func() float32 {
+			scale, _ := v.Zoom()
+			return max(0.1, min(8, scale))
 		}
-		label := a.FitLabel
-		if v.zoom > 0 {
-			label = fmt.Sprintf("%.0f%%", 100*v.zoom)
-		}
-		ui.Text(c, label).FontSize(12).Width(38)
-		if button("+", a.In).Width(26).Disabled(factor >= 8).Clicked() {
-			v.zoomAt(factor*1.25, v.width/2, v.height/2)
-		}
-		if button(a.FitLabel, a.Fit).Clicked() {
-			v.zoom = 0
-			v.pan = ui.Point{}
-		}
-		if button("100%", a.Actual).Clicked() {
-			v.zoomAt(1, v.width/2, v.height/2)
-		}
+		button("−", a.Out).Style(style.Width(26)).Disabled(func() bool { return factor() <= .1 }).
+			OnClick(func() { v.SetZoom(factor() * .8) })
+		ui.Text(func() string {
+			scale, fit := v.Zoom()
+			if fit {
+				return a.FitLabel
+			}
+			return fmt.Sprintf("%.0f%%", 100*scale)
+		}).Style(style.FontSize(12), style.Width(38))
+		button("+", a.In).Style(style.Width(26)).Disabled(func() bool { return factor() >= 8 }).
+			OnClick(func() { v.SetZoom(factor() * 1.25) })
+		button(a.FitLabel, a.Fit).OnClick(func() { v.SetZoom(0) })
+		button("100%", a.Actual).OnClick(func() { v.SetZoom(1) })
 	})
 }
 
 // Draw places the image in a clipped viewport with drag, wheel and pinch support.
-func (v *PreviewImage) Draw(c *ui.Context, bitmap *ui.Bitmap, label string) {
+func (v *PreviewImage) Draw(_ *ui.Context, bitmap *ui.Bitmap, label string) {
 	w, h := bitmap.Size()
-	ui.Box(c).Fill().Label(label).HandleInput(func(e ui.InputEvent) bool {
-		switch e.Kind {
-		case ui.InputScroll:
-			if e.DY == 0 {
-				return false
-			}
-			multiplier := float32(1.2)
-			if e.DY > 0 {
-				multiplier = 1 / multiplier
-			}
-			v.zoomAt(v.factor()*multiplier, e.X, e.Y)
-		case ui.InputZoom:
-			if e.Scale <= 0 {
-				return false
-			}
-			v.zoomAt(v.factor()*e.Scale, e.X, e.Y)
-		case ui.InputPointerDown:
-			if e.Button != 0 {
-				return false
-			}
-			v.dragging = true
-			v.grab = ui.Point{X: e.X - v.pan.X, Y: e.Y - v.pan.Y}
-		case ui.InputPointerMove:
-			if !v.dragging {
-				return false
-			}
-			v.pan = ui.Point{X: e.X - v.grab.X, Y: e.Y - v.grab.Y}
-		case ui.InputPointerUp:
-			if !v.dragging || e.Button != 0 {
-				return false
-			}
-			v.dragging = false
-		default:
+	viewport := ui.Box().Style(style.Width(style.Percent(100)), style.Height(style.Percent(100))).Label(label)
+	viewport.OnScroll(func(event ui.ScrollEvent) bool {
+		if event.DY == 0 {
 			return false
 		}
+		multiplier := float32(1.2)
+		if event.DY > 0 {
+			multiplier = 1 / multiplier
+		}
+		v.zoomAt(v.factor()*multiplier, event.X, event.Y)
 		return true
-	}).Draw(func(p *ui.Painter, r ui.Rect) {
-		v.width, v.height = r.W, r.H
-		v.fit = min(1, r.W/float32(w), r.H/float32(h))
-		width := max(1, float32(math.Round(float64(float32(w)*v.factor()))))
-		height := max(1, float32(math.Round(float64(float32(h)*v.factor()))))
-		v.pan.X = pinPan(v.pan.X, r.W, width)
-		v.pan.Y = pinPan(v.pan.Y, r.H, height)
-		dst := ui.Rect{X: r.X + (r.W-width)/2 + v.pan.X, Y: r.Y + (r.H-height)/2 + v.pan.Y, W: width, H: height}
+	}).OnPinch(func(event ui.Pinch) {
+		if event.Scale > 0 {
+			v.zoomAt(v.factor()*event.Scale, event.X, event.Y)
+		}
+	}).OnPointer(func(event ui.PointerEvent) {
+		if event.Button != 0 {
+			return
+		}
+		switch event.Kind {
+		case ui.PointerPress:
+			v.dragging = true
+			v.grab = ui.Point{X: event.X - v.pan.X, Y: event.Y - v.pan.Y}
+		case ui.PointerMove:
+			if v.dragging {
+				v.pan = ui.Point{X: event.X - v.grab.X, Y: event.Y - v.grab.Y}
+				v.changed()
+			}
+		case ui.PointerRelease, ui.PointerCancel:
+			v.dragging = false
+		}
+	})
+	size := viewport.Size()
+	ui.Watch(size.Get, func(bounds, _ ui.Size) {
+		v.width, v.height = bounds.Width, bounds.Height
+		v.fit = min(1, bounds.Width/float32(w), bounds.Height/float32(h))
+		v.changed()
+	})
+	ui.Watch(v.changes().Get, func(_, _ uint64) {
+		v.pan.X = pinPan(v.pan.X, v.width, float32(w)*v.factor())
+		v.pan.Y = pinPan(v.pan.Y, v.height, float32(h)*v.factor())
+		viewport.Repaint()
+	})
+	viewport.Draw(func(p *ui.Painter, r ui.Rect) {
+		factor := v.zoom
+		if factor <= 0 {
+			factor = min(1, r.W/float32(w), r.H/float32(h))
+		}
+		width := max(1, float32(math.Round(float64(float32(w)*factor))))
+		height := max(1, float32(math.Round(float64(float32(h)*factor))))
+		dst := ui.Rect{
+			X: r.X + (r.W-width)/2 + pinPan(v.pan.X, r.W, width),
+			Y: r.Y + (r.H-height)/2 + pinPan(v.pan.Y, r.H, height),
+			W: width, H: height,
+		}
 		p.Clip(r, 0, func() { p.ImageRegion(bitmap, ui.Rect{}, dst, ui.ImageOptions{}) })
 	})
 }

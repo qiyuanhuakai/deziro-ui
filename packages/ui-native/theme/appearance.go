@@ -4,6 +4,7 @@ import (
 	"regexp"
 	"strings"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 )
 
@@ -37,12 +38,12 @@ func (a Appearance) Valid() bool {
 }
 
 func Apply(t *ui.Theme, tokens Tokens) {
-	t.Background, t.Surface = ui.Hex(tokens.Background), ui.Hex(tokens.Panel)
-	t.Text, t.TextMuted = ui.Hex(tokens.Text), ui.Hex(tokens.Muted)
+	t.Background, t.Surface = style.Hex(tokens.Background), style.Hex(tokens.Panel)
+	t.Text, t.TextMuted = style.Hex(tokens.Text), style.Hex(tokens.Muted)
 	// Tooltips use this pair even when their host window paints a transparent root.
 	t.Inverse, t.InverseText = t.Text, t.Background
 	t.Inverse.A, t.InverseText.A = 255, 255
-	t.Accent, t.Selection, t.Border = ui.Hex(tokens.Accent), ui.Hex(tokens.Selected), ui.Hex(tokens.Border)
+	t.Accent, t.Selection, t.Border = style.Hex(tokens.Accent), style.Hex(tokens.Selected), style.Hex(tokens.Border)
 	t.Radius, t.FontSize = float32(tokens.Radius), float32(tokens.FontSize)
 	if len(tokens.FontFamilies) > 0 {
 		t.Font = strings.Join(tokens.FontFamilies, ", ")

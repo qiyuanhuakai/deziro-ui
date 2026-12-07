@@ -5,160 +5,205 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/searchtext"
 	"golang.org/x/text/unicode/norm"
 )
 
-const searchSelectChoicePrefix = "choice:"
-
 type SearchSelectOptions struct {
 	Label, Placeholder, NoMatches string
-	Value                         *string
+	Value                         *ui.Signal[string]
 	Choices                       []SelectOption
 	Disabled                      bool
+	DisabledWhen                  func() bool
+	OnChange                      func(string)
 }
 
 // SearchSelect displays a committed choice separately from the search query.
 // It reports only a choice from the list, using the option's value as its identity.
-func (k Kit) SearchSelect(c *ui.Context, options SearchSelectOptions) (ui.Element, bool) {
-	style := k.style("select")
-	box := ui.Box(c).FillWidth().MinWidth(0).Height(style.Height)
-	query := ui.Local(box, "select-query", func() string { return "" })
-	wasOpen := ui.Local(box, "select-open", func() bool { return false })
-	changed := false
-	box.Children(func() {
-		parts := ui.ComboboxBase(c, query)
-		input := parts.Input.Fill().Label(options.Label).Disabled(options.Disabled)
-		if !parts.Open() || options.Disabled {
-			input.Cursor(actionCursor(options.Disabled))
+func (k Kit) SearchSelect(c *ui.Context, options SearchSelectOptions) ui.Element {
+	return k.searchSelect(c, options, k.style("select").Height, 300, filterSearchChoices)
+}
+
+func (k Kit) searchSelect(c *ui.Context, options SearchSelectOptions, height, maxPopupHeight float32,
+	filter func([]SelectOption, string) []SelectOption,
+) ui.Element {
+	base := k.style("select")
+	box := ui.Box().Style(s.Width(s.Percent(100)), s.MinWidth(0), s.Height(height))
+	query := ui.NewSignal("")
+	disabled := func() bool { return options.Disabled || options.DisabledWhen != nil && options.DisabledWhen() }
+	commit := func(value string) {
+		if options.Value == nil || disabled() || options.Value.Peek() == value {
+			return
 		}
-		fieldStyle := style
-		switch {
-		case options.Disabled:
-			fieldStyle = k.style("selectDisabled")
-		case input.Focused() || parts.Open():
-			fieldStyle = k.style("selectFocus")
-		case input.Hovered():
-			fieldStyle = k.style("selectHover")
+		options.Value.Set(value)
+		if options.OnChange != nil {
+			options.OnChange(value)
 		}
-		indicator := k.style("selectIndicator")
-		end := max(20, indicator.Width) + 4
-		styledText(paint(input.FocusRing(false), k.animatePaint(input, fieldStyle)), fieldStyle).
-			PaddingStart(9).PaddingEnd(end)
-		if *query != "" {
-			styledText(input, k.style("selectSearchQuery"))
-		} else {
-			label := options.Placeholder
+	}
+	selectedChoice := func() SelectOption {
+		if options.Value != nil {
+			value := options.Value.Get()
 			for _, choice := range options.Choices {
-				if choice.Value == *options.Value {
-					label = choice.Label
-					if choice.FontFamily != "" {
-						fieldStyle.Font = choice.FontFamily
-					}
-					break
+				if choice.Value == value {
+					return choice
 				}
 			}
-			input.Value(label)
-			ui.Row(c).Absolute().Left(9).Right(end).Top(0).Bottom(0).AlignItems(ui.Center).PassThrough().
-				Children(func() { text(c, label, fieldStyle).Grow(1).MinWidth(0).SingleLine().PassThrough() })
 		}
-		paint(ui.Row(c).Absolute().Right(3).Top(0).Bottom(0).Width(indicator.Width).Center().PassThrough(), indicator).
+		return SelectOption{Label: options.Placeholder}
+	}
+	box.Children(func() {
+		parts := ui.ComboboxBase(query)
+		input := parts.Input
+		indicator := k.style("selectIndicator")
+		end := max(20, indicator.Width) + 4
+		focused := k.style("selectFocus")
+		hover := k.style("selectHover")
+		if options.Disabled {
+			base = k.style("selectDisabled")
+		}
+		field := input.Element.Label(options.Label).Disabled(disabled).FocusRing(false)
+		paint(field, k.animatePaint(field, base)).Style(s.Width(s.Percent(100)), s.Height(s.Percent(100)),
+			s.PaddingStart(9), s.PaddingEnd(end), s.Focused(widgetPaint(focused)), s.Hover(widgetPaint(hover)),
+			s.Disabled(widgetPaint(k.style("selectDisabled"))),
+			s.Cursor(func() s.CursorShape {
+				if parts.Open() && !disabled() {
+					return s.CursorText
+				}
+				return actionCursor(disabled())
+			}))
+		queryAppearance := k.style("selectSearchQuery")
+		filtering := func() bool { return parts.Open() && parts.Filtering() }
+		styledText(field, queryAppearance).Style(s.TextColor(func() s.Color {
+			if filtering() {
+				return styleColor(queryAppearance.Text)
+			}
+			return s.Transparent
+		}))
+		ui.Row().Style(s.Position(s.Absolute), s.Left(9), s.Right(end), s.Top(0), s.Bottom(0), s.Align(s.Center)).
+			PassThrough(true).Hidden(filtering).Children(func() {
+			styledText(ui.Text(func() string { return selectedChoice().Label }), base).Style(
+				s.Grow(1), s.MinWidth(0), s.SingleLine(true),
+				s.Font(func() string {
+					if family := selectedChoice().FontFamily; family != "" {
+						return family
+					}
+					return base.Font
+				}),
+			).PassThrough(true)
+		})
+		paint(ui.Row().Style(s.Position(s.Absolute), s.Right(3), s.Top(0), s.Bottom(0), s.Width(indicator.Width),
+			s.Align(s.Center), s.Justify(s.Center)).PassThrough(true), indicator).
 			Children(func() {
-				ui.Icon(c, chevronDown).Size(20, 20).TextColor(styleColor(indicator.Text)).PassThrough()
+				ui.Icon(chevronDown).Style(s.Width(20), s.Height(20), s.TextColor(styleColor(indicator.Text))).PassThrough(true)
 			})
 		if options.Disabled {
-			parts.SetOpen(false)
-		} else if !*wasOpen && !parts.Open() && input.Focused() && input.Submitted() {
-			parts.SetOpen(true)
+			return
 		}
-		hasHighlight := false
+		if options.DisabledWhen != nil {
+			ui.Watch(options.DisabledWhen, func(on, _ bool) {
+				if on {
+					parts.Close()
+				}
+			})
+		}
+		input.OnSubmit(func() {
+			if disabled() {
+				return
+			}
+			if !parts.Open() {
+				parts.SetOpen(true)
+			} else if !parts.Filtering() {
+				parts.Close()
+			} else {
+				for _, choice := range filter(options.Choices, parts.Filter()) {
+					if !choice.Disabled {
+						commit(choice.Value)
+						parts.Close()
+						return
+					}
+				}
+			}
+		})
+		ui.Watch(parts.Open, func(open, _ bool) {
+			if open {
+				input.SetTextSelection(0, utf8.RuneCountInString(query.Peek()))
+			}
+		})
+		items := func() []SelectOption {
+			if parts.Filtering() {
+				return filter(options.Choices, parts.Filter())
+			}
+			return options.Choices
+		}
+		windowSize, fieldSize := c.Size(), field.Size()
 		parts.Popup(func(panel ui.Element) {
 			menu, list := k.style("selectMenu"), k.style("selectMenuList")
-			_, viewportHeight := c.Size()
-			anchor := input.Bounds()
-			maxHeight := min(300, max(0, viewportHeight-64))
-			if anchor.W > 0 && anchor.H > 0 {
-				panel.Width(anchor.W)
-				room := max(anchor.Y, viewportHeight-anchor.Y-anchor.H)
+			paint(panel.Style(s.Width(func() float32 { return fieldSize.Get().Width }), s.MarginTop(menu.MarginTop)), menu)
+			available := func() float32 {
+				viewportHeight := windowSize.Get().Height
+				height := fieldSize.Get().Height
+				anchor := field.Bounds()
+				room := max(anchor.Y, viewportHeight-anchor.Y-height)
 				border := 2 * menu.BorderWidth
 				if menu.BorderWidths != nil {
 					border = menu.BorderWidths[0] + menu.BorderWidths[2]
 				}
-				// Leave the same gap when the toolkit flips the menu above the field.
-				maxHeight = min(300, max(0, room-menu.MarginTop-4-border-menu.Padding[0]-menu.Padding[2]))
+				return min(maxPopupHeight, max(0, room-menu.MarginTop-4-border-menu.Padding[0]-menu.Padding[2]))
 			}
-			paint(panel.Margin(menu.MarginTop, 0, 0), menu)
-			ui.Scroll(c).FillWidth().MaxHeight(maxHeight).Children(func() {
-				ui.Column(c).FillWidth().Padding(list.Padding[:]...).Children(func() {
-					choices := options.Choices
-					if parts.Filtering() {
-						choices = filterSearchChoices(choices, *query)
-					}
-					selectable := 0
-					var selectedRow ui.Element
-					hasSelection := false
-					for _, choice := range choices {
+			ui.ScrollView().Style(s.Width(s.Percent(100)), s.MaxHeight(available)).Children(func() {
+				ui.Column().Style(s.Width(s.Percent(100)), s.Padding(list.Padding[0], list.Padding[1:]...)).Children(func() {
+					ui.For(items, func(choice SelectOption) string { return choice.Value }, func(choice SelectOption) {
 						var row ui.Element
-						widget := "selectOption"
+						appearance := k.style("selectOption")
 						if choice.Disabled {
-							row = ui.Row(c).FillWidth()
-							widget = "selectOptionDisabled"
+							row = ui.Row().Role(ui.RoleOption).Label(choice.Label).Disabled(true)
+							appearance = k.style("selectOptionDisabled")
 						} else {
-							selectable++
-							row = parts.Item(searchSelectChoicePrefix + choice.Value).Label(choice.Label).
-								FillWidth().Selected(choice.Value == *options.Value).Cursor(ui.CursorPointer)
-							hasHighlight = hasHighlight || row.Highlighted()
-							switch {
-							case choice.Value == *options.Value:
-								widget = "selectSelected"
-								selectedRow, hasSelection = row, true
-							case row.Highlighted():
-								widget = "selectOptionFocused"
+							selected := func() bool { return options.Value != nil && options.Value.Get() == choice.Value }
+							highlight := k.style("selectOptionFocused")
+							row = parts.Item(choice.Label).Label(choice.Label).
+								AccessSelected(selected).Style(s.Cursor(s.CursorPointer),
+								s.Checked(widgetPaint(highlight)), s.Hover(widgetPaint(highlight))).
+								OnClick(func() { commit(choice.Value) })
+							row.Style(s.Dynamic(func() s.Attr {
+								if selected() {
+									return widgetPaint(k.style("selectSelected"))
+								}
+								return widgetPaint(appearance)
+							}))
+							size := row.Size()
+							ui.Watch(func() bool { return selected() && !parts.Filtering() && size.Get().Height > 0 }, func(show, _ bool) {
+								if show {
+									row.ScrollIntoView(ui.ScrollIntoViewOptions{Align: s.End})
+								}
+							})
+						}
+						row.Style(s.Width(s.Percent(100)), s.MinWidth(0), s.MinHeight(appearance.Height), s.Align(s.Center))
+						if choice.Disabled {
+							paint(row, appearance)
+						}
+						row.Children(func() {
+							option := appearance
+							if choice.FontFamily != "" {
+								option.Font = choice.FontFamily
 							}
-						}
-						rowStyle := k.style(widget)
-						if choice.FontFamily != "" {
-							rowStyle.Font = choice.FontFamily
-						}
-						paint(row.MinWidth(0).MinHeight(rowStyle.Height).AlignItems(ui.Center), rowStyle).
-							Children(func() { text(c, choice.Label, rowStyle).MinWidth(0).Grow(1).Wrap().PassThrough() })
-					}
-					if !*wasOpen && !parts.Filtering() && hasSelection && !hasHighlight {
-						selectedRow.ScrollIntoView()
-					}
-					if len(choices) > 0 && selectable == 0 {
-						parts.Item("").Disabled(true).Size(0, 0).PassThrough()
-					}
-					if len(choices) == 0 {
-						// ComboboxBase needs one item for the popup to remain visible.
-						// Its empty token cannot select a setting.
-						empty := k.style("selectOptionDisabled")
-						paint(parts.Item("").Label(options.NoMatches).Disabled(true).Height(empty.Height).Center(), empty).
-							Children(func() { text(c, options.NoMatches, empty).SingleLine().PassThrough() })
-					}
+							text(c, choice.Label, option).Style(s.MinWidth(0), s.Grow(1)).PassThrough(true)
+						})
+					})
+					parts.Empty(func() {
+						ui.Show(func() bool { return len(items()) == 0 && options.NoMatches != "" }, func() {
+							empty := k.style("selectOptionDisabled")
+							paint(ui.Row().Style(s.Height(empty.Height), s.Align(s.Center), s.Justify(s.Center)), empty).
+								Children(func() { text(c, options.NoMatches, empty).Style(s.SingleLine(true)).PassThrough(true) })
+						})
+					})
 				})
 			})
 		})
-		if token, ok := parts.Chosen(); ok && !options.Disabled {
-			if value, found := strings.CutPrefix(token, searchSelectChoicePrefix); found {
-				for _, choice := range options.Choices {
-					if choice.Value == value && !choice.Disabled {
-						changed = value != *options.Value
-						*options.Value = value
-						break
-					}
-				}
-			}
-		} else if *wasOpen && parts.Open() && !parts.Filtering() && !hasHighlight && input.Submitted() {
-			parts.SetOpen(false)
-		}
-		if !parts.Open() {
-			*query = ""
-		}
-		*wasOpen = parts.Open()
 	})
-	return box, changed
+	return box
 }
 
 func filterSearchChoices(choices []SelectOption, query string) []SelectOption {

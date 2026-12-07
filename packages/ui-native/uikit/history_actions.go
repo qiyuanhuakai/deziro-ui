@@ -3,7 +3,9 @@ package uikit
 import (
 	"time"
 
+	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
 // HistoryCardActions draws inline or compact card actions using the matching theme styles.
@@ -12,7 +14,7 @@ func (k Kit) HistoryCardActions(c *ui.Context, actions []HeaderAction, compact b
 }
 
 func (k Kit) ItemCardActions(c *ui.Context, actions []HeaderAction, compact bool) ui.Element {
-	return k.itemCardActions(c, ui.Row(c), actions, compact, false)
+	return k.itemCardActions(c, ui.Row(), actions, compact, func() bool { return false })
 }
 
 func (k Kit) compactItemCardActions(c *ui.Context, card ui.Element, actions []HeaderAction, first bool) {
@@ -21,24 +23,35 @@ func (k Kit) compactItemCardActions(c *ui.Context, card ui.Element, actions []He
 	if first {
 		top = max(top, -4)
 	}
-	row := ui.Row(c).Absolute().Right(anchor.Right).Top(top).PassThrough()
-	cardHovered, toolbarHovered := card.Hovered(), row.Hovered()
-	visible := cardHovered || toolbarHovered || card.FocusVisible()
-	target := float32(0)
-	if visible {
-		target = 1
-	}
-	progress := row.Animate("history-toolbar", target, time.Duration(k.palette().TransitionMs)*time.Millisecond)
-	if progress <= 0 && !visible {
-		row.Invisible()
-		return
-	}
+	row := ui.Row().Style(s.Position(s.Absolute), s.Right(anchor.Right), s.Top(top)).PassThrough(true)
+	cardHovered, toolbarHovered, focusVisible := ui.NewSignal(false), ui.NewSignal(false), ui.NewSignal(false)
+	card.OnHover(cardHovered.Set).OnFocus(func(focused bool) {
+		focusVisible.Set(focused && card.FocusVisible())
+	})
+	row.OnHover(toolbarHovered.Set)
+	visible := func() bool { return cardHovered.Get() || toolbarHovered.Get() || focusVisible.Get() }
 	hidden := k.style("historyActionsCompact").TranslateY
-	k.itemCardActions(c, row, actions, true, !visible).
-		Opacity(progress).Translate(0, hidden*(1-progress))
+	k.itemCardActions(c, row, actions, true, func() bool { return !visible() }).Style(
+		s.Opacity(func() float32 {
+			if visible() {
+				return 1
+			}
+			return 0
+		}),
+		s.Y(func() float32 {
+			if visible() {
+				return 0
+			}
+			return hidden
+		}),
+		ui.Animate(&ui.Transition{
+			Opacity: true, Pose: true,
+			Animation: ui.Animation{Duration: time.Duration(k.palette().TransitionMs) * time.Millisecond},
+		}),
+	)
 }
 
-func (k Kit) itemCardActions(c *ui.Context, row ui.Element, actions []HeaderAction, compact, fading bool) ui.Element {
+func (k Kit) itemCardActions(c *ui.Context, row ui.Element, actions []HeaderAction, compact bool, fading func() bool) ui.Element {
 	group, widget := "historyActions", "historyAction"
 	iconWidget := "historyActionIcon"
 	if compact {
@@ -47,54 +60,45 @@ func (k Kit) itemCardActions(c *ui.Context, row ui.Element, actions []HeaderActi
 	style, glyph := k.style(group), k.style(iconWidget)
 	style.Opacity = 1
 	duration := time.Duration(k.palette().TransitionMs) * time.Millisecond
-	return paint(row.Gap(style.ColumnGap).AlignItems(ui.Center), style).Children(func() {
+	return paint(row.Style(s.Gap(style.ColumnGap), s.Align(s.Center)), style).Children(func() {
 		for _, action := range actions {
-			style := k.style(widget)
-			button := ui.ButtonBase(c).Label(action.Label).Tooltip(action.Label).Size(style.Width, style.Height).
-				Disabled(action.Disabled || fading).Selected(action.Active).FocusRing(true).Center().Cursor(actionCursor(action.Disabled || fading))
-			state := widget
+			geometry := k.style(widget)
+			disabled := func() bool { return action.Disabled || fading() }
+			button := ui.ButtonBase().Label(action.Label).Tooltip(action.Label).Disabled(disabled).AccessSelected(action.Active).FocusRing(true).
+				Style(s.Width(geometry.Width), s.Height(geometry.Height), s.Cursor(func() s.CursorShape { return actionCursor(disabled()) }))
+			name := widget
 			if action.Active {
-				state += "Active"
+				name += "Active"
 			}
-			if !action.Disabled && !fading {
-				if button.Pressed() {
-					state += "Pressed"
-				} else if button.Hovered() {
-					state += "Hover"
+			style := geometry
+			if _, exists := k.widgets[name]; exists || compact {
+				style = k.style(name)
+			} else if action.Active {
+				style.Fill, style.Border = rgba(c.Theme().Selection), rgba(c.Theme().Accent)
+			}
+			attributes := func(widget theme.WidgetStyle) s.Attr {
+				return s.Of(widgetPaint(widget), s.X(widget.TranslateX), s.Y(widget.TranslateY), s.TextColor(styleColor(widget.Text)))
+			}
+			paint(button, style).Style(attributes(style))
+			if !action.Disabled {
+				k.interactive(c, button, style, action.Active)
+				if _, exists := k.widgets[name+"Hover"]; exists || compact {
+					button.Style(s.Hover(attributes(k.style(name + "Hover"))))
+				}
+				if _, exists := k.widgets[name+"Pressed"]; exists {
+					button.Style(s.Pressed(attributes(k.style(name + "Pressed"))))
 				}
 			}
-			if _, exists := k.widgets[state]; exists {
-				style = k.animatePaint(button, k.style(state))
-			} else {
-				// Older theme catalogs omit the inline states and compact press states.
-				if compact {
-					fallback := widget
-					if action.Active {
-						fallback += "Active"
-					}
-					if button.Hovered() && !action.Disabled && !fading {
-						fallback += "Hover"
-					}
-					style = k.style(fallback)
-				} else if action.Active {
-					style.Fill, style.Border = rgba(c.Theme().Selection), rgba(c.Theme().Accent)
-				}
-				if !action.Disabled && !fading {
-					style = k.interactive(c, button, style, action.Active)
-				}
-			}
-			x := button.Animate("history-action-x", style.TranslateX, duration)
-			y := button.Animate("history-action-y", style.TranslateY, duration)
-			paint(button, style).Translate(x, y)
+			button.Style(ui.Animate(&ui.Transition{Colors: true, Pose: true, Animation: ui.Animation{Duration: duration}}))
 			button.Children(func() {
 				if image := headerIcons[action.Icon]; image != nil {
-					ui.Icon(c, image).Size(glyph.Width, glyph.Height).TextColor(styleColor(style.Text)).PassThrough()
+					ui.Icon(image).Style(s.Width(glyph.Width), s.Height(glyph.Height)).PassThrough(true)
 				} else {
 					text(c, action.Label, style)
 				}
 			})
-			if action.Run != nil && button.Clicked() {
-				action.Run()
+			if action.Run != nil {
+				button.OnClick(action.Run)
 			}
 		}
 	})

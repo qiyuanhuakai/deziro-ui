@@ -4,6 +4,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
@@ -11,10 +12,11 @@ import (
 
 func TestHistoryCardClipsAnUnbreakablePreviewOnOneLine(t *testing.T) {
 	for _, compact := range []bool{false, true} {
-		tester := ui.NewTester(func(c *ui.Context) {
+		tester := ui.NewTester(func() {
+			c := ui.Current()
 			kit := Kit{Mode: "light"}
 			kit.Apply(c)
-			ui.Column(c).Width(190).Children(func() {
+			ui.Column().Style(style.Width(190)).Children(func() {
 				kit.HistoryCard(c, HistoryCardOptions{Summary: "Short text", Compact: compact}).Label("reference")
 				kit.HistoryCard(c, HistoryCardOptions{Summary: strings.Repeat("Ab09", 66), Compact: compact}).Label("token")
 			})
@@ -63,13 +65,14 @@ func TestHistoryFontUsesItsThemeRole(t *testing.T) {
 
 func TestCompactHistoryTagsDoNotResizeOrBlockCard(t *testing.T) {
 	clicks := 0
-	tester := ui.NewTester(func(c *ui.Context) {
+	tester := ui.NewTester(func() {
+		c := ui.Current()
 		kit := Kit{Mode: "light"}
 		kit.Apply(c)
 		kit.HistoryCard(c, HistoryCardOptions{Summary: "No tag", Compact: true, Width: 240})
 		kit.HistoryCard(c, HistoryCardOptions{
 			Summary: "Has tag", Compact: true, Width: 240,
-			Tags:     []HistoryTag{{Name: "Work", Color: ui.RGB(36, 94, 214)}},
+			Tags:     []HistoryTag{{Name: "Work", Color: style.RGB(36, 94, 214)}},
 			Activate: func() { clicks++ },
 		})
 	}, 240, 180)
@@ -82,7 +85,7 @@ func TestCompactHistoryTagsDoNotResizeOrBlockCard(t *testing.T) {
 	if plain.H != tagged.H || chip.X < tagged.X+tagged.W/2 || chip.Y+chip.H > tagged.Y+tagged.H {
 		t.Fatalf("compact label must overlay its card: plain %v, tagged %v, chip %v", plain, tagged, chip)
 	}
-	tester.ClickAt(chip.X+chip.W/2, chip.Y+chip.H/2)
+	tester.ClickAt(ui.Point{X: chip.X + chip.W/2, Y: chip.Y + chip.H/2})
 	if clicks != 1 {
 		t.Fatalf("click on the label must still activate the card, got %d", clicks)
 	}
@@ -91,10 +94,11 @@ func TestCompactHistoryTagsDoNotResizeOrBlockCard(t *testing.T) {
 func TestCompactHistoryPinKeepsTextWidthAndHeight(t *testing.T) {
 	clicks := 0
 	const summary = "A clipboard preview keeps the same width when a card is pinned."
-	tester := ui.NewTester(func(c *ui.Context) {
+	tester := ui.NewTester(func() {
+		c := ui.Current()
 		kit := Kit{Mode: "light"}
 		kit.Apply(c)
-		ui.Column(c).Width(192).Children(func() {
+		ui.Column().Style(style.Width(192)).Children(func() {
 			kit.HistoryCard(c, HistoryCardOptions{Summary: summary, Compact: true}).Label("plain")
 			kit.HistoryCard(c, HistoryCardOptions{
 				Summary: summary, Compact: true, Pinned: true, Activate: func() { clicks++ },
@@ -110,7 +114,7 @@ func TestCompactHistoryPinKeepsTextWidthAndHeight(t *testing.T) {
 	if pixel := tester.Image().RGBAAt(x, y); pixel.R > 30 || pixel.G < 100 || pixel.B < 230 {
 		t.Fatalf("missing blue compact pin at the border: %v", pixel)
 	}
-	tester.ClickAt(float32(x)+0.5, float32(y)+0.5)
+	tester.ClickAt(ui.Point{X: float32(x) + .5, Y: float32(y) + .5})
 	if clicks != 1 {
 		t.Fatal("the pin marker intercepted activation")
 	}
@@ -126,7 +130,7 @@ func TestRichHistoryCodeKeepsBlankLineHeight(t *testing.T) {
 	}
 	height := func(markup string) float32 {
 		card := HistoryCardOptions{Summary: "Code card", Rich: ParseHistoryRichText(markup), Width: 320}
-		view := ui.NewTester(func(c *ui.Context) { kit.HistoryCard(c, card) }, 320, 240)
+		view := ui.NewTester(func() { kit.HistoryCard(ui.Current(), card) }, 320, 240)
 		bounds, ok := view.Find(card.Summary)
 		if !ok {
 			t.Fatal("rich code card is missing")

@@ -1,10 +1,14 @@
 package controls
 
-import "github.com/egoist/mygo/ui"
+import (
+	"github.com/egoist/mygo/style"
+	"github.com/egoist/mygo/ui"
+)
 
 type SwitchOption struct {
-	ID, Label         string
-	Checked, Disabled bool
+	ID, Label string
+	Checked   *ui.Signal[bool]
+	Disabled  bool
 }
 
 type SwitchGroupOptions struct {
@@ -20,36 +24,36 @@ type SwitchGroupAppearance struct {
 }
 
 // SwitchGroup draws independent switches. The caller owns all checked values.
-func SwitchGroup(c *ui.Context, options SwitchGroupOptions, appearance SwitchGroupAppearance) {
-	group := ui.Row(c).FillWidth().MinWidth(0).Wrap().Gap(8).Role(ui.RoleGroup).Label(options.Label)
+func SwitchGroup(_ *ui.Context, options SwitchGroupOptions, appearance SwitchGroupAppearance) {
+	group := ui.Row().Style(style.Width(style.Fill), style.MinWidth(0), style.Wrap(true), style.Gap(8)).
+		Role(ui.RoleGroup).Label(options.Label)
 	if appearance.Group != nil {
 		appearance.Group(group)
 	}
 	group.Children(func() {
 		for _, option := range options.Options {
 			option.Disabled = option.Disabled || options.Disabled
-			checked := option.Checked
+			if option.Checked == nil {
+				option.Checked = ui.NewSignal(false)
+			}
 			configure := func(control ui.Element) {
 				control.Label(option.Label).Disabled(option.Disabled).FocusRing(true)
 				if !option.Disabled {
-					control.Cursor(ui.CursorPointer)
+					control.Style(style.Cursor(style.CursorPointer))
+				}
+				if options.OnChange != nil {
+					control.OnChange(func() { options.OnChange(option.ID, option.Checked.Peek()) })
 				}
 			}
-			var control ui.Element
 			if appearance.Switch != nil {
-				control = ui.SwitchBase(c.Key(option.ID), &checked)
+				control := ui.SwitchBase(option.Checked).Key(option.ID)
 				configure(control)
-				option.Checked = checked
 				appearance.Switch(control, option)
 			} else {
-				ui.Row(c.Key(option.ID)).AlignItems(ui.Center).Gap(5).Children(func() {
-					control = ui.Switch(c, &checked)
-					configure(control)
-					ui.Text(c, option.Label).Wrap().PassThrough()
+				ui.Row().Key(option.ID).Style(style.Align(style.Center), style.Gap(5)).Children(func() {
+					configure(ui.Switch(option.Checked, ""))
+					ui.Text(option.Label).Style(style.Wrap(true)).PassThrough(true)
 				})
-			}
-			if !option.Disabled && control.Changed() && options.OnChange != nil {
-				options.OnChange(option.ID, checked)
 			}
 		}
 	})

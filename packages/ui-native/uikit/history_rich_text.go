@@ -6,6 +6,7 @@ import (
 	"strconv"
 	"strings"
 
+	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/egoist/mygo/ui/richtext"
 	"github.com/egoist/mygo/ui/shader"
@@ -77,7 +78,7 @@ func smallHistoryRichImage(attributes []html.Attribute) bool {
 	return false
 }
 
-func (k Kit) itemCardRichText(c *ui.Context, options ItemCardOptions, width float32) {
+func (k Kit) itemCardRichText(_ *ui.Context, options ItemCardOptions, width float32) {
 	widget := "historyRichContent"
 	if options.Compact {
 		widget += "Compact"
@@ -92,8 +93,8 @@ func (k Kit) itemCardRichText(c *ui.Context, options ItemCardOptions, width floa
 		style.Size = options.TextSize
 	}
 	mono := k.style("historyCode").Font
-	paint(ui.Column(c).FillWidth().MinWidth(0).MaxHeight(style.MaxHeight).Clip().PassThrough(), style).
-		Margin(style.MarginTop, 0, style.MarginBottom).Effect(historyRichFade).Children(func() {
+	paint(ui.Column().Style(s.Width(s.Percent(100)), s.MinWidth(0), s.MaxHeight(style.MaxHeight), s.Overflow(s.Clip)).PassThrough(true), style).
+		Style(s.Margin(style.MarginTop, 0, style.MarginBottom)).Effect(historyRichFade).Children(func() {
 		number := 0
 		for index, paragraph := range options.Rich.text.Paragraphs() {
 			if index == 8 {
@@ -107,21 +108,31 @@ func (k Kit) itemCardRichText(c *ui.Context, options ItemCardOptions, width floa
 			spans := richParagraphPrefix(paragraph.Style, number)
 			if paragraph.Style.CodeBlock && len(paragraph.Runs) == 0 {
 				// Empty lines inside preformatted text still occupy one line.
-				spans = []ui.Span{{Text: "\u00a0", Font: mono}}
+				spans = []ui.Span{{Text: "\u00a0", Style: s.Font(mono)}}
 			}
 			draw := func() {
 				if len(spans) == 0 {
 					return
 				}
-				row := styledText(ui.RichText(c, spans...), style).FillWidth().MinWidth(0).
-					TextAlign(paragraph.Style.Align).PassThrough()
-				if paragraph.Style.CodeBlock {
-					row.NoWrap()
-				} else {
-					row.Wrap()
+				align := s.Start
+				switch paragraph.Style.Align {
+				case richtext.AlignCenter:
+					align = s.Center
+				case richtext.AlignEnd:
+					align = s.End
+				}
+				row := styledText(ui.Spans(spans), style).Style(s.Width(s.Percent(100)), s.MinWidth(0),
+					s.TextAlign(align), s.NoWrap(paragraph.Style.CodeBlock)).PassThrough(true)
+				if paragraph.Style.CodeBlock && style.LineHeight > 0 {
+					lines := 1
+					for _, span := range spans {
+						lines += strings.Count(span.Text, "\n")
+					}
+					lineHeight := style.Size * style.LineHeight
+					row.Style(s.Height(float32(lines)*lineHeight), s.FixedLineHeight(lineHeight))
 				}
 				if paragraph.Style.Heading > 0 {
-					row.FontWeight(700).Margin(2, 0)
+					row.Style(s.FontWeight(s.Bold), s.Margin(2, 0))
 				}
 				spans = nil
 			}
@@ -132,7 +143,8 @@ func (k Kit) itemCardRichText(c *ui.Context, options ItemCardOptions, width floa
 					imageStyle := style
 					imageStyle.MaxHeight = 80
 					w, h := historyImageSize(a.Attachment.Image, width, imageStyle)
-					preview := ui.Image(c, a.Attachment.Image).Size(w, h).Fit(ui.Contain).AlignSelf(ui.Start).PassThrough()
+					preview := ui.Image(func() ui.ImageSource { return a.Attachment.Image }).Fit(ui.Contain).
+						Style(s.Width(w), s.Height(h), s.AlignSelf(s.Start)).PassThrough(true)
 					if a.Attachment.Name != "" {
 						preview.Label(a.Attachment.Name)
 					}
@@ -141,15 +153,17 @@ func (k Kit) itemCardRichText(c *ui.Context, options ItemCardOptions, width floa
 				if a.Attachment != nil {
 					continue
 				}
-				span := ui.Span{Text: run.Text, Weight: a.Weight, Italic: a.Italic,
-					Underline: a.Underline || a.Link != "", Strikethrough: a.Strikethrough}
+				attributes := []s.Attr{s.Italic(a.Italic), s.Underline(a.Underline || a.Link != ""), s.Strikethrough(a.Strikethrough)}
+				if a.Weight > 0 {
+					attributes = append(attributes, s.FontWeight(s.Weight(a.Weight)))
+				}
 				if a.Link != "" {
-					span.Color = c.Theme().Accent
+					attributes = append(attributes, s.TextColor(s.Palette.Accent))
 				}
 				if a.Code || paragraph.Style.CodeBlock {
-					span.Font = mono
+					attributes = append(attributes, s.Font(mono))
 				}
-				spans = append(spans, span)
+				spans = append(spans, ui.Span{Text: run.Text, Style: s.Of(attributes...)})
 			}
 			draw()
 		}

@@ -48,11 +48,18 @@ the braille presentation `Filter records 你`.
 
 The Wayland run covers the AT-SPI provider and GTK compose. Orca 46.1's
 `refresh_orca_modifiers` reads `DISPLAY` during startup and raised
-`KeyError: 'DISPLAY'` in this native headless Sway session. GTK/MyGO clears
-a selected draft from the signal when preedit starts. The palette change
-preserves that in-progress edit through confirmation. The MyGO GTK provider
-exposes virtual children for reading via AT-SPI. Focus and activation of
-these controls use the desktop's keyboard or pointer.
+`KeyError: 'DISPLAY'` in the pure headless Sway session. A separate run
+provided a private Xvfb display to Orca alone. Sway kept XWayland disabled,
+and the same fixture remained an `xdg_shell` surface with no `DISPLAY`.
+Orca received the native GTK AT-SPI events for **Filter records** and
+**Actions**, presented `Filter records 你` in braille, and sent a frame
+announcement to the private silent Speech Dispatcher backend. The spoken
+labels of the individual controls remain unverified.
+
+GTK/MyGO clears a selected draft from the signal when preedit starts. The
+palette change preserves that in-progress edit through confirmation. The
+MyGO GTK provider exposes virtual children for reading via AT-SPI. Focus
+and activation of these controls use the desktop's keyboard or pointer.
 
 ## IBus Pinyin on X11
 

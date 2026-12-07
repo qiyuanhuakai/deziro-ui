@@ -1,0 +1,61 @@
+{
+  "format": "deziro-theme",
+  "schemaVersion": 1,
+  "id": "plain",
+  "revision": "trial-1",
+  "name": "Plain",
+  "author": "Deziro UI independent consumer fixture",
+  "license": "MIT",
+  "tokens": {
+    "colors": {
+      "background": "#eff2f4",
+      "surface": "#fafbfd",
+      "popup": "#f8f9fc",
+      "text": "#20272d",
+      "muted": "#616a72",
+      "accent": "#294463",
+      "onAccent": "#ffffff",
+      "border": "#67737e",
+      "focus": "#174fad",
+      "selected": "#dbe4ef",
+      "success": "#1e6637",
+      "warning": "#714511",
+      "danger": "#a71e35"
+    },
+    "lengths": {
+      "radius": { "value": 0, "unit": "dip" },
+      "blur": { "value": 0, "unit": "dip" },
+      "borderWidth": { "value": 0, "unit": "dip" },
+      "controlHeight": { "value": 30, "unit": "dip" },
+      "controlPadding": { "value": 9, "unit": "dip" },
+      "fontSize": { "value": 14, "unit": "dip" }
+    }
+  },
+  "modes": {
+    "light": {},
+    "dark": {
+      "colors": {
+        "background": "#111b23",
+        "surface": "#1c2933",
+        "popup": "#243542",
+        "text": "#edf3f9",
+        "muted": "#abbac8",
+        "accent": "#afceec",
+        "onAccent": "#172b3d",
+        "border": "#768a9e",
+        "focus": "#c8dcff",
+        "selected": "#355169",
+        "danger": "#ffacb3"
+      }
+    }
+  },
+  "recipes": {
+    "button": { "hover": { "fill": "selected" }, "disabled": { "text": "muted" } },
+    "primaryButton": { "default": { "fill": "accent", "text": "onAccent" } },
+    "field": { "default": { "fill": "surface" } },
+    "dialog": { "default": { "fill": "popup" } },
+    "menu": { "default": { "fill": "popup" } },
+    "menuItem": { "selected": { "fill": "selected" }, "hover": { "fill": "selected" } },
+    "card": { "default": { "fill": "surface" } }
+  }
+}

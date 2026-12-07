@@ -72,8 +72,8 @@ export function SettingsSectionFixture({ open, stack = false }: { open: boolean;
   if (!stack) return general;
   return <div className="settings-layout--stack">
     {general}
-    <SettingsSectionCard title="Clipboard settings" collapsed={true} onToggle={() => undefined} />
-    <SettingsSectionCard title="Privacy settings" collapsed={true} onToggle={() => undefined} />
+    <SettingsSectionCard title="Clipboard settings" collapsed={true} onToggle={() => undefined} children={null} />
+    <SettingsSectionCard title="Privacy settings" collapsed={true} onToggle={() => undefined} children={null} />
   </div>;
 }
 

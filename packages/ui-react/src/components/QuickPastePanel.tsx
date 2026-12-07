@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef, ComponentPropsWithRef } from "react";
+import { PickerQuery, PickerRow } from "../searchable-picker.js";
 import "../styles/components/QuickPasteWindow.css";
 
 export function QuickPastePanel({ className, ...props }: ComponentPropsWithoutRef<"div">) {
@@ -6,7 +7,7 @@ export function QuickPastePanel({ className, ...props }: ComponentPropsWithoutRe
 }
 
 export function QuickPasteSearch(props: ComponentPropsWithRef<"input">) {
-  return <input type="text" {...props} className="quick-paste-window__search-input" />;
+  return <PickerQuery {...props} className="quick-paste-window__search-input" />;
 }
 
 type QuickPasteRowProps = Omit<ComponentPropsWithoutRef<"div">, "children"> & {
@@ -16,8 +17,7 @@ type QuickPasteRowProps = Omit<ComponentPropsWithoutRef<"div">, "children"> & {
 };
 
 export function QuickPasteRow({ preview, source, active, ...props }: QuickPasteRowProps) {
-  return <div {...props} className={active ? "quick-paste-window__item quick-paste-window__item--active" : "quick-paste-window__item"}>
-    <div className="quick-paste-window__item-preview">{preview}</div>
-    <div className="quick-paste-window__item-meta">{source}</div>
-  </div>;
+  return <PickerRow {...props} label={preview} detail={source} active={active} className="quick-paste-window__item"
+    classNames={{ active: "quick-paste-window__item--active", label: "quick-paste-window__item-preview",
+      detail: "quick-paste-window__item-meta" }} />;
 }

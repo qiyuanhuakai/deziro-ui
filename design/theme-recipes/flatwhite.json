@@ -1,0 +1,131 @@
+{
+  "format": "deziro-theme",
+  "schemaVersion": 1,
+  "id": "macos",
+  "revision": "scoped-3",
+  "name": "FlatWhite",
+  "author": "qiyuanhuakai",
+  "license": "GPL-3.0-or-later",
+  "tokens": {
+    "fontFamilies": ["SF Pro Text", "SF Pro Display", "PingFang SC", "Segoe UI Variable Text", "Segoe UI", "Noto Sans", "Noto Sans CJK SC", "sans-serif"],
+    "monospaceFontFamilies": ["SF Mono", "Cascadia Code", "JetBrains Mono", "Noto Sans Mono", "Consolas", "monospace"],
+    "colors": {
+      "background": "#f5f6f8",
+      "surface": "#ffffffc7",
+      "popup": "#fffffffa",
+      "popupFallback": "#ffffff",
+      "text": "#1d1d1f",
+      "muted": "#636366",
+      "accent": "#006bd6",
+      "onAccent": "#ffffff",
+      "border": "#3b3b4438",
+      "focus": "#0a84ff",
+      "selected": "#dfedff",
+      "success": "#247447",
+      "warning": "#976300",
+      "danger": "#cb3038",
+      "buttonHover": "#fffffff2",
+      "buttonHoverBorder": "#0983ff52",
+      "primary": "#0a84ff",
+      "primaryText": "#020b14",
+      "primaryHover": "#3395ff",
+      "primaryBorder": "#086fe5eb",
+      "dialogFill": "#fffffff2",
+      "dialogBorder": "#ffffffa8",
+      "menuBorder": "#3c3c4133",
+      "cardFill": "#ffffff9e",
+      "cardBorder": "#3e3e4429",
+      "empty": "#00000000",
+      "tabSurface": "#ffffffb3",
+      "tabInk": "#1d1d1f",
+      "tabBorder": "#3b3b433d",
+      "tabSelected": "#0a84ff",
+      "tabSelectedBorder": "#086fe6e6",
+      "tabSelectedInk": "#020b14"
+    },
+    "lengths": {
+      "radius": { "value": 8, "unit": "dip" },
+      "dialogCorner": { "value": 14, "unit": "dip" },
+      "menuCorner": { "value": 10, "unit": "dip" },
+      "optionCorner": { "value": 5.4, "unit": "dip" },
+      "cardCorner": { "value": 14, "unit": "dip" },
+      "blur": { "value": 20, "unit": "dip" },
+      "borderWidth": { "value": 1, "unit": "dip" },
+      "controlHeight": { "value": 28, "unit": "dip" },
+      "controlPadding": { "value": 10, "unit": "dip" },
+      "fontSize": { "value": 13, "unit": "dip" },
+      "tabCorner": { "value": 9, "unit": "dip" },
+      "tabHeight": { "value": 31, "unit": "dip" },
+      "tabBorderWidth": { "value": 2, "unit": "dip" }
+    }
+  },
+  "modes": {
+    "light": {},
+    "dark": {
+      "colors": {
+        "background": "#202024",
+        "surface": "#4a4c55d1",
+        "popup": "#3e404afa",
+        "popupFallback": "#303036",
+        "text": "#f5f5f7",
+        "muted": "#d1d1d6",
+        "accent": "#66acff",
+        "border": "#ffffff2e",
+        "focus": "#70bfff",
+        "selected": "#263e5d",
+        "success": "#70d69b",
+        "warning": "#f4c96b",
+        "danger": "#ff858d",
+        "buttonHover": "#565963e6",
+        "buttonHoverBorder": "#70bfff80",
+        "primary": "#0b84fff0",
+        "primaryBorder": "#6fbeff9e",
+        "dialogFill": "#1e1e1ecc",
+        "dialogBorder": "#ffffff1a",
+        "menuBorder": "#ffffff24",
+        "cardFill": "#30323a99",
+        "cardBorder": "#ffffff1f",
+        "tabSurface": "#3d4049b8",
+        "tabInk": "#f5f5f7",
+        "tabBorder": "#ffffff24",
+        "tabSelectedBorder": "#6fbeff9e"
+      }
+    }
+  },
+  "recipes": {
+    "button": {
+      "hover": { "fill": "buttonHover", "border": "buttonHoverBorder" },
+      "pressed": { "fill": "selected" },
+      "disabled": { "text": "muted" }
+    },
+    "primaryButton": {
+      "default": { "fill": "primary", "text": "primaryText", "border": "primaryBorder" },
+      "hover": { "fill": "primaryHover" }
+    },
+    "tab": {
+      "default": { "fill": "tabSurface", "text": "tabInk", "border": "tabBorder", "radius": "tabCorner" },
+      "selected": { "fill": "tabSelected", "text": "tabSelectedInk", "border": "tabSelectedBorder" },
+      "hover": { "border": "focus" },
+      "pressed": { "border": "tabSelectedBorder" },
+      "disabled": { "fill": "tabSurface", "text": "muted", "border": "tabBorder" }
+    },
+    "field": {
+      "default": { "fill": "surface" },
+      "invalid": { "border": "danger" }
+    },
+    "dialog": {
+      "default": { "fill": "dialogFill", "border": "dialogBorder", "radius": "dialogCorner" }
+    },
+    "menu": {
+      "default": { "fill": "popup", "border": "menuBorder", "radius": "menuCorner" }
+    },
+    "menuItem": {
+      "default": { "fill": "empty", "border": "empty", "radius": "optionCorner" },
+      "hover": { "fill": "selected" },
+      "selected": { "fill": "selected" }
+    },
+    "card": {
+      "default": { "fill": "cardFill", "border": "cardBorder", "radius": "cardCorner" }
+    }
+  }
+}

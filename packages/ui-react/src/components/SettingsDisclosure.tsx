@@ -1,5 +1,6 @@
-import { useId, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
+import { DisclosureView } from "../sections.js";
 
 export default function SettingsDisclosure({ title, className = "", children }: {
     readonly title: string;
@@ -7,13 +8,11 @@ export default function SettingsDisclosure({ title, className = "", children }: 
     readonly children: ReactNode;
 }) {
     const [open, setOpen] = useState(false);
-    const contentId = useId();
-    return <div className={`settings-disclosure ${className}`}>
-        <button type="button" className="settings-disclosure-toggle" aria-expanded={open} aria-controls={contentId}
-            onClick={() => setOpen(value => !value)}>
+    return <DisclosureView label={title} open={open} onOpenChange={setOpen} className={`settings-disclosure ${className}`}
+        renderTrigger={button => <button {...button} className="settings-disclosure-toggle">
             <span className="btn-icon settings-disclosure-chevron" aria-hidden="true">{open ? <ChevronDown size={14} /> : <ChevronRight size={14} />}</span>
             <span className="item-label">{title}</span>
-        </button>
-        <div id={contentId} hidden={!open}>{children}</div>
-    </div>;
+        </button>}>
+        {children}
+    </DisclosureView>;
 }

@@ -1,0 +1,439 @@
+@import "./components/header-layout.css";
+@import "./components/search-patterns.css";
+@import "./components/radial-menu.css";
+@import "./components/searchable-picker.css";
+@import "./components/viewer-toolbar.css";
+@import "./components/selection.css";
+@import "./components/virtual-picker.css";
+@import "./components/desktop-select.css";
+
+.deziro-button,
+.deziro-field-input,
+.deziro-dialog,
+.deziro-choice-popup,
+.deziro-choice-item,
+.deziro-card {
+  /* Component paint stays on its own surface, including inside dialogs. */
+  --deziro-recipe-default-fill: initial;
+  --deziro-recipe-default-text: initial;
+  --deziro-recipe-default-border: initial;
+  --deziro-recipe-default-shadow: initial;
+  --deziro-recipe-selected-fill: initial;
+  --deziro-recipe-selected-text: initial;
+  --deziro-recipe-selected-border: initial;
+  --deziro-recipe-selected-shadow: initial;
+  --deziro-recipe-hover-fill: initial;
+  --deziro-recipe-hover-text: initial;
+  --deziro-recipe-hover-border: initial;
+  --deziro-recipe-hover-shadow: initial;
+  --deziro-recipe-pressed-fill: initial;
+  --deziro-recipe-pressed-text: initial;
+  --deziro-recipe-pressed-border: initial;
+  --deziro-recipe-pressed-shadow: initial;
+  --deziro-recipe-invalid-fill: initial;
+  --deziro-recipe-invalid-text: initial;
+  --deziro-recipe-invalid-border: initial;
+  --deziro-recipe-invalid-shadow: initial;
+  --deziro-recipe-disabled-fill: initial;
+  --deziro-recipe-disabled-text: initial;
+  --deziro-recipe-disabled-border: initial;
+  --deziro-recipe-disabled-shadow: initial;
+}
+
+.deziro-button,
+.deziro-field-input {
+  min-height: var(--deziro-control-height, 2.25rem);
+  border: var(--deziro-border-width, 1px) solid;
+  border-radius: var(--deziro-radius, 0.5rem);
+  padding-inline: var(--deziro-control-padding, 0.75rem);
+  --deziro-rest-fill: var(--deziro-surface, #fff);
+  --deziro-rest-text: var(--deziro-text, #191b20);
+  --deziro-rest-border: var(--deziro-border, #85868a);
+  --deziro-paint-selected-fill: initial;
+  --deziro-paint-selected-text: initial;
+  --deziro-paint-selected-border: initial;
+  --deziro-paint-selected-shadow: initial;
+  background: var(--deziro-paint-disabled-fill, var(--deziro-paint-invalid-fill, var(--deziro-paint-pressed-fill,
+    var(--deziro-paint-hover-fill, var(--deziro-paint-selected-fill, var(--deziro-recipe-default-fill, var(--deziro-rest-fill)))))));
+  color: var(--deziro-paint-disabled-text, var(--deziro-paint-invalid-text, var(--deziro-paint-pressed-text,
+    var(--deziro-paint-hover-text, var(--deziro-paint-selected-text, var(--deziro-recipe-default-text, var(--deziro-rest-text)))))));
+  border-color: var(--deziro-paint-disabled-border, var(--deziro-paint-invalid-border, var(--deziro-paint-pressed-border,
+    var(--deziro-paint-hover-border, var(--deziro-paint-selected-border, var(--deziro-recipe-default-border, var(--deziro-rest-border)))))));
+  box-shadow: var(--deziro-paint-disabled-shadow, var(--deziro-paint-invalid-shadow, var(--deziro-paint-pressed-shadow,
+    var(--deziro-paint-hover-shadow, var(--deziro-paint-selected-shadow, var(--deziro-recipe-default-shadow, var(--deziro-rest-shadow, none)))))));
+  font: inherit;
+}
+
+.deziro-button {
+  cursor: pointer;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.deziro-field-input {
+  box-sizing: border-box;
+  min-inline-size: 0;
+}
+
+.deziro-monospace {
+  font-family: var(--deziro-font-monospace, monospace);
+}
+
+.deziro-button[data-tone="primary"] {
+  --deziro-rest-fill: var(--deziro-accent, #1757c2);
+  --deziro-rest-text: var(--deziro-on-accent, #fff);
+  --deziro-rest-border: transparent;
+}
+
+.deziro-button:not(:disabled):hover {
+  --deziro-rest-shadow: inset 0 0 0 1px currentColor;
+}
+
+.deziro-button:disabled,
+.deziro-field-input:disabled {
+  cursor: default;
+  opacity: var(--deziro-disabled-opacity, 0.6);
+}
+
+.deziro-button:not(:disabled):hover,
+.deziro-field-input:not(:disabled):hover {
+  --deziro-paint-hover-fill: var(--deziro-recipe-hover-fill);
+  --deziro-paint-hover-text: var(--deziro-recipe-hover-text);
+  --deziro-paint-hover-border: var(--deziro-recipe-hover-border);
+  --deziro-paint-hover-shadow: var(--deziro-recipe-hover-shadow);
+}
+
+.deziro-button:not(:disabled):active,
+.deziro-field-input:not(:disabled):active {
+  --deziro-paint-pressed-fill: var(--deziro-recipe-pressed-fill);
+  --deziro-paint-pressed-text: var(--deziro-recipe-pressed-text);
+  --deziro-paint-pressed-border: var(--deziro-recipe-pressed-border);
+  --deziro-paint-pressed-shadow: var(--deziro-recipe-pressed-shadow);
+}
+
+.deziro-button[aria-invalid='true'],
+.deziro-field-input[aria-invalid='true'] {
+  --deziro-paint-invalid-fill: var(--deziro-recipe-invalid-fill);
+  --deziro-paint-invalid-text: var(--deziro-recipe-invalid-text);
+  --deziro-paint-invalid-border: var(--deziro-recipe-invalid-border);
+  --deziro-paint-invalid-shadow: var(--deziro-recipe-invalid-shadow);
+}
+
+.deziro-button:disabled,
+.deziro-field-input:disabled {
+  --deziro-paint-disabled-fill: var(--deziro-recipe-disabled-fill);
+  --deziro-paint-disabled-text: var(--deziro-recipe-disabled-text);
+  --deziro-paint-disabled-border: var(--deziro-recipe-disabled-border);
+  --deziro-paint-disabled-shadow: var(--deziro-recipe-disabled-shadow);
+}
+
+.deziro-button:focus-visible,
+.deziro-field-input:focus-visible {
+  outline: 2px solid var(--deziro-focus, #1757c2);
+  outline-offset: 2px;
+}
+
+.deziro-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--deziro-field-gap, 0.35rem);
+  overflow-wrap: anywhere;
+  color: var(--deziro-text, #191b20);
+}
+
+.deziro-field-description {
+  color: var(--deziro-muted, #525661);
+}
+
+.deziro-field-error {
+  color: var(--deziro-danger, #a72736);
+}
+
+.deziro-slider {
+  inline-size: 100%;
+  accent-color: var(--deziro-accent, #1757c2);
+}
+
+.deziro-slider:focus-visible {
+  outline: 2px solid var(--deziro-focus, #1757c2);
+  outline-offset: 2px;
+}
+
+.deziro-field-group {
+  min-inline-size: 0;
+  display: grid;
+  gap: var(--deziro-field-gap, 0.35rem);
+}
+
+.deziro-theme {
+  color: var(--deziro-text);
+}
+
+[data-deziro-overlay-host] {
+  display: contents;
+}
+
+.deziro-dialog,
+.deziro-choice-popup,
+.deziro-card {
+  box-sizing: border-box;
+  border: var(--deziro-border-width, 1px) solid var(--deziro-recipe-default-border, var(--deziro-border, #85868a));
+  border-radius: var(--deziro-radius, 0.5rem);
+  color: var(--deziro-recipe-default-text, var(--deziro-text, #191b20));
+  box-shadow: var(--deziro-recipe-default-shadow, none);
+}
+
+.deziro-card {
+  padding: 0.75rem;
+  background: var(--deziro-recipe-default-fill, var(--deziro-surface, #fff));
+}
+
+.deziro-item-card {
+  --deziro-item-card-gap: .625rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--deziro-item-card-gap);
+  min-inline-size: 0;
+}
+
+.deziro-item-card[data-selected] {
+  border-color: var(--deziro-recipe-selected-border, var(--deziro-focus, #1757c2));
+  background: var(--deziro-recipe-selected-fill, var(--deziro-selected, #dce8fb));
+}
+
+.deziro-item-card[data-compact] {
+  --deziro-item-card-gap: .35rem;
+  padding: .5rem;
+}
+
+.deziro-item-card-meta,
+.deziro-item-card-heading,
+.deziro-item-card-label,
+.deziro-item-card-detail,
+.deziro-item-card-actions,
+.deziro-item-card-badges,
+.deziro-item-card-placeholder {
+  display: flex;
+  align-items: center;
+  gap: var(--deziro-item-card-gap, .5rem);
+}
+
+.deziro-item-card-meta {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.deziro-item-card-heading,
+.deziro-item-card-label {
+  min-inline-size: 0;
+}
+
+.deziro-item-card-label > span,
+.deziro-item-card-content {
+  overflow-wrap: anywhere;
+}
+
+.deziro-item-card-label > span { font-weight: 600; }
+.deziro-item-card-detail,
+.deziro-item-card-placeholder { color: var(--deziro-muted, #555862); }
+.deziro-item-card-actions,
+.deziro-item-card-badges { flex-wrap: wrap; }
+.deziro-item-card-actions .deziro-button[aria-pressed="true"] {
+  background: var(--deziro-selected, #dce8fb);
+  border-color: var(--deziro-focus, #1757c2);
+}
+
+.deziro-item-card-badge {
+  border: 1px solid var(--deziro-border, #85868a);
+  border-radius: var(--deziro-radius, .5rem);
+  padding: .125rem .375rem;
+}
+
+.deziro-item-card-image { display: block; max-inline-size: 100%; block-size: auto; }
+.deziro-item-card-image-pending { min-block-size: 2rem; background: var(--deziro-background, #f2f3f4); }
+
+.deziro-dialog,
+.deziro-choice-popup {
+  background: var(--deziro-material-fallback, var(--deziro-recipe-default-fill, var(--deziro-popup, #fff)));
+  backdrop-filter: var(--deziro-backdrop-filter, blur(var(--deziro-blur, 0px)));
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .deziro-dialog,
+  .deziro-choice-popup {
+    background: var(--deziro-popup-fallback, #fff);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .deziro-dialog,
+  .deziro-choice-popup {
+    background: var(--deziro-popup-fallback, #fff);
+    backdrop-filter: none;
+  }
+}
+
+.deziro-dialog {
+  padding: 0;
+  inline-size: min(28rem, calc(100% - 2rem));
+  max-block-size: calc(100% - 2rem);
+  overflow: visible;
+}
+
+.deziro-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.deziro-dialog::backdrop {
+  background: rgb(0 0 0 / 24%);
+}
+
+.deziro-dialog-content {
+  box-sizing: border-box;
+  min-block-size: 0;
+  overflow: auto;
+  padding: 1rem;
+}
+
+.deziro-dialog-content h2 {
+  margin-block-start: 0;
+  overflow-wrap: anywhere;
+}
+
+.deziro-choice-popup {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0.25rem;
+  overflow: auto;
+}
+
+.deziro-choice-item {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--deziro-control-height, 2.25rem);
+  padding: 0.25rem var(--deziro-control-padding, 0.75rem);
+  border: 0;
+  border-radius: var(--deziro-radius, 0.5rem);
+  color: var(--deziro-paint-disabled-text, var(--deziro-paint-pressed-text,
+    var(--deziro-paint-hover-text, var(--deziro-paint-selected-text, var(--deziro-recipe-default-text, inherit)))));
+  background: var(--deziro-paint-disabled-fill, var(--deziro-paint-pressed-fill,
+    var(--deziro-paint-hover-fill, var(--deziro-paint-selected-fill, var(--deziro-recipe-default-fill, transparent)))));
+  box-shadow: inset 0 0 0 var(--deziro-border-width, 1px) var(--deziro-paint-disabled-border, var(--deziro-paint-pressed-border,
+    var(--deziro-paint-hover-border, var(--deziro-paint-selected-border, var(--deziro-recipe-default-border, transparent)))));
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.deziro-choice-item[aria-haspopup="menu"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.deziro-submenu-arrow:dir(rtl) {
+  transform: rotate(180deg);
+}
+
+.deziro-choice-item[aria-selected="true"] {
+  --deziro-paint-selected-fill: var(--deziro-recipe-selected-fill, var(--deziro-selected, #dce8fb));
+  --deziro-paint-selected-text: var(--deziro-recipe-selected-text);
+  --deziro-paint-selected-border: var(--deziro-recipe-selected-border);
+}
+
+.deziro-choice-item:not(:disabled):is(:hover, :focus-visible, [aria-expanded="true"]) {
+  --deziro-paint-hover-fill: var(--deziro-recipe-hover-fill, var(--deziro-paint-selected-fill, var(--deziro-selected, #dce8fb)));
+  --deziro-paint-hover-text: var(--deziro-recipe-hover-text);
+  --deziro-paint-hover-border: var(--deziro-recipe-hover-border);
+}
+
+.deziro-choice-item:not(:disabled):active {
+  --deziro-paint-pressed-fill: var(--deziro-recipe-pressed-fill);
+  --deziro-paint-pressed-text: var(--deziro-recipe-pressed-text);
+  --deziro-paint-pressed-border: var(--deziro-recipe-pressed-border);
+}
+
+.deziro-choice-item:disabled {
+  --deziro-paint-disabled-fill: var(--deziro-recipe-disabled-fill);
+  --deziro-paint-disabled-text: var(--deziro-recipe-disabled-text);
+  --deziro-paint-disabled-border: var(--deziro-recipe-disabled-border);
+  opacity: 0.6;
+  cursor: default;
+}
+
+.deziro-choice-item:focus-visible {
+  outline: 2px solid var(--deziro-focus, #1757c2);
+  outline-offset: -2px;
+}
+
+.deziro-theme .deziro-button {
+  transition: box-shadow var(--deziro-transition, 0ms);
+}
+
+.deziro-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--deziro-control-gap, 0.35rem);
+}
+
+.deziro-tabs[aria-orientation="vertical"] {
+  flex-direction: column;
+  align-items: start;
+}
+
+.deziro-tabs > .deziro-button {
+  min-height: var(--deziro-tab-height, var(--deziro-control-height, 2.25rem));
+  border-width: var(--deziro-tab-border-width, var(--deziro-border-width, 1px));
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.deziro-tabs > .deziro-button[aria-selected="true"] {
+  --deziro-paint-selected-fill: var(--deziro-recipe-selected-fill);
+  --deziro-paint-selected-text: var(--deziro-recipe-selected-text);
+  --deziro-paint-selected-border: var(--deziro-recipe-selected-border);
+  --deziro-paint-selected-shadow: var(--deziro-recipe-selected-shadow);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.deziro-disclosure-indicator {
+  margin-inline-end: 0.5em;
+}
+
+.deziro-tab-panel:focus-visible {
+  outline: 2px solid var(--deziro-focus, #1757c2);
+  outline-offset: 2px;
+}
+
+.deziro-virtual-list-status {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  color: var(--deziro-muted, #525661);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deziro-theme .deziro-button {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .deziro-choice-item[aria-selected="true"] {
+    outline: 1px solid Highlight;
+    outline-offset: -1px;
+  }
+}
+
+.deziro-choice-label { display: flex; align-items: center; gap: 8px; }
+.deziro-choice-icon { flex: none; display: inline-flex; align-items: center; }
+.deziro-choice-item[data-separator-before] { margin-block-start: 4px; border-block-start: 1px solid var(--deziro-border, ButtonBorder); }

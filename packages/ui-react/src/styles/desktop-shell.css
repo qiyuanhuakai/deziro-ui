@@ -1,0 +1,7 @@
+.deziro-desktop-shell {
+  background: var(--deziro-background, #fff);
+  color: var(--deziro-text, #191b20);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+}

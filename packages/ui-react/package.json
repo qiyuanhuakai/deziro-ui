@@ -27,6 +27,7 @@
     },
     "./styles/base.css": "./dist/base.css",
     "./styles/*": "./dist/styles/*",
+    "./recipes/*.json": "./dist/recipes/*.json",
     "./fuzzy": {
       "types": "./dist/fuzzy.d.ts",
       "import": "./dist/fuzzy.js",
@@ -56,7 +57,29 @@
       "types": "./dist/scroll-coalesce.d.ts",
       "import": "./dist/scroll-coalesce.js",
       "default": "./dist/scroll-coalesce.js"
-    }
+    },
+    "./controls": {
+      "types": "./dist/controls.d.ts",
+      "import": "./dist/controls.js",
+      "default": "./dist/controls.js"
+    },
+    "./patterns": {
+      "types": "./dist/patterns.d.ts",
+      "import": "./dist/patterns.js",
+      "default": "./dist/patterns.js"
+    },
+    "./styles/core.css": "./dist/styles/core.css",
+    "./theme": {
+      "types": "./dist/theme.d.ts",
+      "import": "./dist/theme.js",
+      "default": "./dist/theme.js"
+    },
+    "./dialog": {
+      "types": "./dist/dialog.d.ts",
+      "import": "./dist/dialog.js",
+      "default": "./dist/dialog.js"
+    },
+    "./styles/desktop-shell.css": "./dist/styles/desktop-shell.css"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -69,6 +92,13 @@
     "framer-motion": "^12.25.0",
     "react-virtuoso": "^4.18.1"
   },
+  "devDependencies": {
+    "@types/react": "19.2.15",
+    "@types/react-dom": "19.2.3",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "typescript": "~5.8.3"
+  },
   "description": "React WebView components and themes extracted from DezirClip",
   "repository": {
     "type": "git",
@@ -76,6 +106,7 @@
     "directory": "packages/ui-react"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && node scripts/copy-styles.mjs"
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-styles.mjs",
+    "prepare": "pnpm run build"
   }
 }

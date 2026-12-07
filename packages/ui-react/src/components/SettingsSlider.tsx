@@ -1,19 +1,12 @@
-import type { ComponentProps, CSSProperties } from "react";
+import { Slider, type SliderProps } from "../slider.js";
 
-export type SettingsSliderProps = Omit<ComponentProps<"input">, "type" | "min" | "max" | "value"> & {
-  min: number;
-  max: number;
-  value: number;
-};
+export type SettingsSliderProps = SliderProps;
 
-export function SettingsSlider({ min, max, value, style, ...props }: SettingsSliderProps) {
-  const progress = max > min ? Math.min(100, Math.max(0, ((value - min) / (max - min)) * 100)) : 0;
-  const appearance = {
+export function SettingsSlider({ style, ...props }: SettingsSliderProps) {
+  return <Slider {...props} style={{
     width: "100%",
     cursor: "pointer",
     accentColor: "var(--accent-color)",
-    "--range-progress": `${progress}%`,
     ...style,
-  } as CSSProperties;
-  return <input {...props} type="range" min={min} max={max} value={value} style={appearance} />;
+  }} />;
 }

@@ -1,0 +1,44 @@
+name: Verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  legacy:
+    name: Legacy consumers (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: packages/ui-native/go.mod
+          cache-dependency-path: packages/*/go.sum
+      - run: pnpm install --frozen-lockfile
+      - if: runner.os == 'Linux'
+        run: pnpm exec playwright install --with-deps chromium
+      - if: runner.os == 'Windows'
+        run: pnpm exec playwright install chromium
+      - name: Verify legacy consumers
+        run: pnpm run verify:legacy
+      - name: Verify independent consumers
+        run: pnpm run verify:consumers --retain "${{ runner.temp }}/tested-react"
+      - name: Preserve the tested React package
+        uses: actions/upload-artifact@v4
+        with:
+          name: tested-react-${{ runner.os }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/tested-react/
+          if-no-files-found: error
+          retention-days: 14

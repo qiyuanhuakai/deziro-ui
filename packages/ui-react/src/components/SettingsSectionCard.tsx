@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
+import type { ComponentPropsWithRef, ReactNode } from "react";
 import { ChevronDown, ChevronRight } from "lucide-react";
+import { DisclosureView } from "../sections.js";
 
 export const PANE_TWO_COLUMNS_MIN_WIDTH = 700;
 export const PANE_THREE_COLUMNS_MIN_WIDTH = 1000;
@@ -10,25 +11,35 @@ export function settingsPaneColumns(width: number): 1 | 2 | 3 {
   return 1;
 }
 
-export function SettingsGroupHeader({ title, collapsed, onToggle }: {
+type SettingsGroupHeaderProps = {
   title: ReactNode;
   collapsed: boolean;
-  onToggle: () => void;
+  onToggle?: () => void;
+};
+
+function GroupHeader({ title, collapsed, trigger }: Omit<SettingsGroupHeaderProps, "onToggle"> & {
+  trigger?: ComponentPropsWithRef<"button">;
 }) {
-  return <div className="group-header" onClick={onToggle}>
-    <h3 style={{ margin: 0 }}>{title}</h3>
-    {collapsed ? <ChevronRight size={16} /> : <ChevronDown size={16} />}
+  const Chevron = collapsed ? ChevronRight : ChevronDown;
+  return <div className={trigger ? "group-header group-header--toggle" : "group-header group-header--static"}>
+    <h3 style={{ margin: 0 }}>{trigger ? <button {...trigger} className="settings-group-toggle">
+      <span>{title}</span><Chevron size={16} aria-hidden="true" />
+    </button> : title}</h3>
   </div>;
 }
 
-export function SettingsSectionCard({ title, collapsed, onToggle, children }: {
-  title: ReactNode;
-  collapsed: boolean;
-  onToggle: () => void;
+export function SettingsGroupHeader({ title, collapsed, onToggle }: SettingsGroupHeaderProps) {
+  const trigger = onToggle ? { type: "button" as const, onClick: onToggle, "aria-expanded": !collapsed } : undefined;
+  return <GroupHeader title={title} collapsed={collapsed} trigger={trigger} />;
+}
+
+export function SettingsSectionCard({ title, collapsed, onToggle, className, children }: SettingsGroupHeaderProps & {
+  className?: string;
   children: ReactNode;
 }) {
-  return <div className={"settings-group" + (collapsed ? " collapsed" : "")}>
-    <SettingsGroupHeader title={title} collapsed={collapsed} onToggle={onToggle} />
-    {!collapsed && <div className="group-content">{children}</div>}
-  </div>;
+  return <DisclosureView className={["settings-group", collapsed && "collapsed", className].filter(Boolean).join(" ")}
+    label={title} open={!collapsed} onOpenChange={() => onToggle?.()} panelClassName="group-content" labelledPanel={Boolean(onToggle)}
+    renderTrigger={trigger => <GroupHeader title={title} collapsed={collapsed} trigger={onToggle ? trigger : undefined} />}>
+    {!collapsed && children}
+  </DisclosureView>;
 }

@@ -1,7 +1,35 @@
+@import "./navigation-rail.css";
+
 /* Settings Panel */
 .about-settings-group .group-header h3 { margin: 0; width: 100%; }
 .about-group-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 0; border: 0; color: inherit; background: none; font: inherit; cursor: pointer; text-align: start; pointer-events: auto !important; }
 .about-group-toggle:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 4px; }
+.settings-group .group-header--static { cursor: default !important; }
+.settings-group .group-header--toggle { position: relative; }
+.settings-group > .group-content[hidden] { display: none; }
+.group-header--toggle h3 { width: 100%; min-width: 0; }
+.settings-group-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.settings-group-toggle > span { min-width: 0; overflow-wrap: anywhere; }
+.settings-group-toggle svg { flex: none; }
+.settings-group-toggle::after { content: ""; position: absolute; inset: 0; }
+.settings-group-toggle:focus-visible { outline: 2px solid var(--accent-color, currentColor); outline-offset: 4px; }
+@media (forced-colors: active) {
+  .settings-group-toggle:focus-visible { outline-color: Highlight; }
+}
 .about-build {
   grid-column: 1 / -1;
   min-width: 0;
@@ -129,84 +157,7 @@
   display: contents;
 }
 
-.settings-split-row.settings-split-row--inert > .settings-rail {
-  display: none;
-}
-
-/* Each group is wrapped in a slot that carries the `hidden` flag. In the narrow
-   layout the slot is `display: contents` so the accordion lays out exactly as it
-   did before the wrapper existed; in the split layout it is an ordinary block the
-   pane can hide. The `[hidden]` rule is spelled out because the author-level
-   `display` above would otherwise beat the user-agent `[hidden]` rule. */
-.settings-group-slot {
-  display: contents;
-}
-
-.settings-layout--split .settings-group-slot {
-  display: block;
-}
-
-.settings-layout--split .settings-group-slot[hidden] {
-  display: none;
-}
-
-.settings-split-row {
-  display: flex;
-  align-items: stretch;
-  gap: 12px;
-  flex: 1 1 0;
-  min-height: 0;
-}
-
-.settings-rail {
-  --settings-rail-width: 160px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  width: var(--settings-rail-width);
-  flex: 0 0 auto;
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-
-/* Sized against `.setting-item` on purpose: same 34px row and same 14px label, so
-   the rail reads as part of the settings rather than a chrome strip bolted on. */
-.settings-rail-item {
-  appearance: none;
-  -webkit-appearance: none;
-  display: block;
-  width: 100%;
-  flex-shrink: 0;
-  text-align: left;
-  font-family: inherit;
-  font-size: var(--font-size-md);
-  font-weight: 700;
-  color: var(--text-primary);
-  background: var(--bg-element);
-  border: 2px solid var(--border-dark);
-  border-radius: 4px;
-  box-shadow: 2px 2px 0 0 var(--shadow-color);
-  min-height: 34px;
-  padding: 8px 12px;
-  cursor: pointer;
-  transition: background 0.12s ease, box-shadow 0.12s ease, transform 0.12s ease;
-}
-
-.settings-rail-item:hover {
-  background: var(--bg-input);
-  transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 0 var(--shadow-color);
-}
-
-.settings-rail-item.is-active {
-  /* Retro's own "selected" idiom, same as `.segment-btn.active`. */
-  background: var(--text-primary);
-  color: var(--bg-window);
-  transform: none;
-  box-shadow: 2px 2px 0 0 var(--shadow-color);
-}
-
-.settings-pane {
+.settings-split-row.settings-split-row--inert > .settings-pane {
   --settings-columns: 1;
   flex: 1 1 0;
   min-width: 0;
@@ -251,8 +202,8 @@
 
 /* Long paths and composite editors need a full row. Label-over-control is
    independent of width: ordinary selects, ranges and button groups share columns. */
-.settings-pane--cols-2 .group-content > .setting-item:has(.data-panel, .capture-engine-badge, .tools-path-text, .setting-btn-group, .theme-manager, .data-path-header, textarea),
-.settings-pane--cols-3 .group-content > .setting-item:has(.data-panel, .capture-engine-badge, .tools-path-text, .setting-btn-group, .theme-manager, .data-path-header, textarea),
+.settings-pane--cols-2 .group-content > .setting-item:has(.data-panel, .capture-engine-badge, .deziro-status-badge, .tools-path-text, .setting-btn-group, .theme-manager, .data-path-header, textarea),
+.settings-pane--cols-3 .group-content > .setting-item:has(.data-panel, .capture-engine-badge, .deziro-status-badge, .tools-path-text, .setting-btn-group, .theme-manager, .data-path-header, textarea),
 .settings-pane .group-content > :is(.settings-background, .tools-note-item) {
   grid-column: 1 / -1;
 }
@@ -514,7 +465,6 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  position: static;
   pointer-events: auto;
 }
 
@@ -692,7 +642,7 @@
 
 .settings-pane .native-feature-boundary > .hotkey-list-editor,
 .settings-pane .native-feature-boundary > .settings-section-title,
-.settings-pane .native-feature-boundary > .setting-item:has(.setting-btn-group, .data-panel, .capture-engine-badge, .tools-path-text, .theme-manager, .data-path-header, textarea),
+.settings-pane .native-feature-boundary > .setting-item:has(.setting-btn-group, .data-panel, .capture-engine-badge, .deziro-status-badge, .tools-path-text, .theme-manager, .data-path-header, textarea),
 .settings-row--wide,
 .privacy-session-section .hotkey-list-editor { grid-column: 1 / -1; }
 
@@ -854,13 +804,17 @@
 }
 
 /* Range Slider (Retro / Default Theme) */
+.settings-view input[type="range"]:dir(rtl) {
+  --settings-range-start: right;
+}
+
 .settings-view input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
   height: 10px;
   background:
-    linear-gradient(var(--accent-color), var(--accent-color)) 0/ var(--range-progress, 0%) 100% no-repeat,
+    linear-gradient(var(--accent-color), var(--accent-color)) var(--settings-range-start, left) center / var(--range-progress, 0%) 100% no-repeat,
     var(--bg-body);
   border: 2px solid var(--border-dark);
   border-radius: 6px;
@@ -1202,7 +1156,7 @@
 .settings-view .about-build-details .settings-value { flex: none; }
 .settings-view .tools-path-status-actions,
 .settings-view .tools-engine-status-actions { min-width: 0; max-width: 100%; flex: 0 1 auto; }
-.settings-view .capture-engine-badge { max-width: 100%; line-height: 1.4; overflow-wrap: anywhere; }
+.settings-view :is(.capture-engine-badge, .deziro-status-badge) { max-width: 100%; line-height: 1.4; overflow-wrap: anywhere; }
 .settings-view .settings-section-title { width: 100%; }
 .settings-view .settings-section-title h3 { margin: 0; }
 .settings-view .settings-range-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 12px; width: 100%; }

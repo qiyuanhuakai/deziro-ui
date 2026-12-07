@@ -1,0 +1,134 @@
+.deziro-toast-stack,
+.deziro-progress-stack {
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.deziro-toast-stack { gap: 10px; }
+.deziro-progress-stack { gap: 8px; }
+
+.deziro-toast,
+.deziro-progress {
+  box-sizing: border-box;
+  min-width: 0;
+  background: var(--deziro-notification-fill, var(--deziro-material-fallback, var(--deziro-popup, Canvas)));
+  color: var(--deziro-notification-ink, var(--deziro-text, CanvasText));
+  border: 1px solid var(--deziro-notification-border, var(--deziro-border, ButtonBorder));
+  border-radius: var(--deziro-notification-radius, var(--deziro-radius, 12px));
+  backdrop-filter: var(--deziro-notification-filter, none);
+  -webkit-backdrop-filter: var(--deziro-notification-filter, none);
+  font-family: var(--deziro-notification-font, inherit);
+  pointer-events: auto;
+}
+
+.deziro-toast {
+  min-width: 200px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: anywhere;
+  box-shadow: var(--deziro-notification-shadow, none);
+}
+
+.deziro-progress {
+  padding: 10px 14px;
+  font-size: 12px;
+  border-width: var(--deziro-progress-border-width, 2px);
+  border-color: var(--deziro-progress-border, var(--deziro-notification-border, var(--deziro-border, ButtonBorder)));
+  box-shadow: var(--deziro-progress-shadow, none);
+  animation: deziro-progress-enter 200ms ease-out;
+}
+
+.deziro-progress--error {
+  border-color: var(--deziro-progress-error, var(--deziro-danger, #a72736));
+  box-shadow: var(--deziro-progress-error-shadow, var(--deziro-progress-shadow, none));
+}
+
+.deziro-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.deziro-progress-message,
+.deziro-progress-percent,
+.deziro-progress-status,
+.deziro-progress-close,
+.deziro-progress-track,
+.deziro-progress-fill {
+  font-family: var(--deziro-notification-ui-font, inherit);
+}
+
+.deziro-progress-message {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.deziro-progress-percent,
+.deziro-progress-status,
+.deziro-progress-close { flex-shrink: 0; }
+
+.deziro-progress-percent,
+.deziro-progress-close { color: var(--deziro-progress-muted, var(--deziro-muted, CanvasText)); }
+
+.deziro-progress-percent {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.deziro-progress-status {
+  color: var(--deziro-progress-accent, var(--deziro-accent, Highlight));
+  font-weight: 900;
+}
+
+.deziro-progress-close {
+  border: 0;
+  border-radius: var(--deziro-progress-close-radius, 0);
+  background: none;
+  cursor: pointer;
+  padding: 0 2px;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.deziro-progress-close:hover {
+  color: var(--deziro-progress-close-hover, var(--deziro-progress-error, var(--deziro-danger, #a72736)));
+}
+
+.deziro-progress-close:focus-visible { outline: 2px solid var(--deziro-focus, Highlight); }
+
+.deziro-progress-track {
+  height: 3px;
+  border-radius: var(--deziro-progress-track-radius, 1px);
+  background: var(--deziro-progress-track, var(--deziro-border, ButtonBorder));
+  overflow: hidden;
+}
+
+.deziro-progress-fill {
+  height: 100%;
+  border-radius: 1px;
+  background: var(--deziro-progress-accent, var(--deziro-accent, Highlight));
+  transition: width 300ms ease;
+}
+
+.deziro-progress--error .deziro-progress-fill { background: var(--deziro-progress-error, var(--deziro-danger, #a72736)); }
+
+@keyframes deziro-progress-enter {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+[data-deziro-progress-stack][data-reduced-motion] :is(.deziro-progress, .progress-toast) { animation: none; }
+[data-deziro-progress-stack][data-reduced-motion] :is(.deziro-progress-fill, .progress-toast-bar-fill) { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .deziro-progress { animation: none; }
+  .deziro-progress-fill { transition: none; }
+}

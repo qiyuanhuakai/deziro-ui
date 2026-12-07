@@ -15,6 +15,22 @@
   padding: 20px;
 }
 
+.confirm-dialog-overlay {
+  position: fixed;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  color: inherit;
+}
+
+.confirm-dialog-overlay::backdrop {
+  background: transparent;
+}
+
 .modal-content{
   background: var(--surface-dialog-bg, var(--bg-window));
   padding: 16px;

@@ -1,0 +1,96 @@
+name: Release library
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Library tag including the v prefix
+        type: string
+        required: true
+      source:
+        description: Exact commit already on the default branch
+        type: string
+        required: true
+      verification_run:
+        description: Verify workflow run ID for that default-branch push
+        type: string
+        required: true
+      verification_attempt:
+        description: Verify attempt with both platform jobs
+        type: string
+        required: true
+        default: '1'
+
+permissions: {}
+
+concurrency:
+  group: library-release-${{ inputs.version }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Publish verified library assets
+    if: github.repository == 'qiyuanhuakai/deziro-ui' && github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
+    permissions:
+      actions: read
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      LIBRARY_VERSION: ${{ inputs.version }}
+      LIBRARY_SOURCE: ${{ inputs.source }}
+      LIBRARY_VERIFY_RUN: ${{ inputs.verification_run }}
+      LIBRARY_VERIFY_ATTEMPT: ${{ inputs.verification_attempt }}
+      LIBRARY_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify source belongs to the triggering default branch
+        shell: bash
+        run: |
+          [[ "$LIBRARY_SOURCE" =~ ^[a-f0-9]{40}$ ]]
+          test "$(git rev-parse HEAD)" = "$LIBRARY_SOURCE"
+          git merge-base --is-ancestor "$LIBRARY_SOURCE" "$GITHUB_SHA"
+          git diff --exit-code "$LIBRARY_SOURCE" "$GITHUB_SHA" -- .github/workflows/
+          echo "LIBRARY_EVIDENCE=$RUNNER_TEMP/deziro-release" >> "$GITHUB_ENV"
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: packages/ui-native/go.mod
+          cache: false
+      - run: pnpm install --frozen-lockfile
+      - name: Prepare browser for the public-package check
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Freeze the package from the selected Verify attempt
+        id: freeze
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          pnpm run release:library freeze "$LIBRARY_VERSION" "$LIBRARY_SOURCE" "$LIBRARY_EVIDENCE"
+          "$LIBRARY_DEFAULT_BRANCH" "$LIBRARY_VERIFY_RUN" "$LIBRARY_VERIFY_ATTEMPT"
+      - name: Verify remote modules and publish the checked draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: pnpm run release:library publish "$LIBRARY_VERSION" "$LIBRARY_SOURCE" "$LIBRARY_EVIDENCE"
+      - name: Verify the public downloads and run the React consumer
+        run: pnpm run release:library verify-public "$LIBRARY_VERSION" "$LIBRARY_SOURCE" "$LIBRARY_EVIDENCE"
+      - name: Preserve publication evidence
+        if: always() && steps.freeze.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: library-release-evidence-${{ github.run_attempt }}
+          path: |
+            ${{ env.LIBRARY_EVIDENCE }}/Linux/deziro-ui-react-*.tgz
+            ${{ env.LIBRARY_EVIDENCE }}/Linux/react-consumer.json
+            ${{ env.LIBRARY_EVIDENCE }}/Linux/release-candidate.json
+            ${{ env.LIBRARY_EVIDENCE }}/publication.json
+            ${{ env.LIBRARY_EVIDENCE }}/public-verification.json
+          if-no-files-found: error
+          retention-days: 30

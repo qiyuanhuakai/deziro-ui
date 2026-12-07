@@ -1,6 +1,9 @@
 package uikit
 
-import "github.com/egoist/mygo/ui"
+import (
+	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
+)
 
 type CLISettingField struct {
 	Label, Value string
@@ -28,8 +31,6 @@ type CLISettingsOptions struct {
 	Guides                                         []CLISettingGuide
 }
 
-var cliGuideFolder = icon("FolderOpen")
-
 // CLISettings renders CLI discovery, PATH status and actions for packaged guides.
 func (k Kit) CLISettings(c *ui.Context, options CLISettingsOptions) {
 	k.cliSettingsHeading(c, options.Title, options.Description, options.HelpLabel)
@@ -38,10 +39,9 @@ func (k Kit) CLISettings(c *ui.Context, options CLISettingsOptions) {
 	}
 	status := options.Status
 	k.cliSettingsRow(c.Key("cli-status")).ColumnSpan(-1).Children(func() {
-		k.captureSettingsLabel(c, status.Label)
-		ui.Row(c).Wrap().AlignItems(ui.Center).Justify(ui.End).Gap(8).MinWidth(0).Children(func() {
-			k.SettingsStatusBadge(c, status.Value, status.Available)
-			if status.Action != "" && k.settingsAction(c, status.Action, status.Disabled, 28, &[4]float32{5, 10, 5, 10}, nil).Clicked() && status.Run != nil {
+		k.SettingsDetailLabel(c, status.Label)
+		patterns.StatusActions(c, status.Value, status.Available, func() {
+			if status.Action != "" && k.CompactSettingsAction(c, status.Action, status.Disabled).Clicked() && status.Run != nil {
 				status.Run()
 			}
 		})
@@ -66,8 +66,8 @@ func (k Kit) CLISettings(c *ui.Context, options CLISettingsOptions) {
 				}
 			})
 			label := options.GuideOpenLabel + ": " + guide.Label
-			button := k.settingsAction(c, "", guide.Path == "" || guide.Disabled, 28, &[4]float32{5, 10, 5, 10}, cliGuideFolder)
-			if button.Label(label).Tooltip(options.GuideOpenLabel).Clicked() && guide.Open != nil {
+			button := k.SettingsFolderAction(c, label, options.GuideOpenLabel, guide.Path == "" || guide.Disabled)
+			if button.Clicked() && guide.Open != nil {
 				guide.Open()
 			}
 		})
@@ -86,7 +86,7 @@ func (k Kit) cliSettingValue(c *ui.Context, field CLISettingField) {
 		row.ColumnSpan(-1)
 	}
 	row.Children(func() {
-		k.captureSettingsLabel(c, field.Label)
+		k.SettingsDetailLabel(c, field.Label)
 		if field.Path {
 			ui.Column(c).Width(180).MaxWidthPercent(100).Grow(1.17).Shrink(0).Children(func() {
 				k.cliSettingText(c, field.Value).FillWidth().Tooltip(field.Value).Selectable()

@@ -1,0 +1,131 @@
+{
+  "format": "deziro-theme",
+  "schemaVersion": 1,
+  "id": "liquid-glass",
+  "revision": "scoped-2",
+  "name": "Liquid Glass",
+  "author": "qiyuanhuakai",
+  "license": "GPL-3.0-or-later",
+  "tokens": {
+    "fontFamilies": ["SF Pro Text", "SF Pro Display", "PingFang SC", "Segoe UI Variable Text", "Segoe UI", "Noto Sans", "Noto Sans CJK SC", "sans-serif"],
+    "monospaceFontFamilies": ["SF Mono", "Cascadia Code", "JetBrains Mono", "Noto Sans Mono", "Consolas", "monospace"],
+    "blurStrength": 0.14,
+    "tabSurfaceOpacityReference": 65,
+    "colors": {
+      "background": "#f5f8ff",
+      "surface": "#ffffffb8",
+      "popup": "#fffffff3",
+      "popupFallback": "#ffffff",
+      "text": "#1d1d1f",
+      "muted": "#636366",
+      "accent": "#006bd6",
+      "onAccent": "#ffffff",
+      "border": "#3a3a421f",
+      "focus": "#0a84ff",
+      "selected": "#dfeeff",
+      "success": "#247447",
+      "warning": "#976300",
+      "danger": "#cb3038",
+      "button": "#ffffff8c",
+      "buttonHover": "#ffffff98",
+      "buttonHoverBorder": "#3c3c4133",
+      "inputText": "#111217",
+      "primary": "#0071e3",
+      "primaryHover": "#0064c4",
+      "dialog": "#ffffff45",
+      "menuBorder": "#39394024",
+      "card": "#ffffff80",
+      "cardBorder": "#3b3b451a",
+      "empty": "#00000000",
+      "tabSurface": "#ffffffd9",
+      "tabInk": "#1d1d1f",
+      "tabBorder": "#3a3a421f",
+      "tabSelected": "#0a84ff",
+      "tabSelectedBorder": "#0a84ff66",
+      "tabSelectedInk": "#020b14"
+    },
+    "lengths": {
+      "radius": { "value": 10, "unit": "dip" },
+      "dialogCorner": { "value": 16, "unit": "dip" },
+      "optionCorner": { "value": 5.4, "unit": "dip" },
+      "cardCorner": { "value": 14, "unit": "dip" },
+      "blur": { "value": 0.8, "unit": "dip" },
+      "borderWidth": { "value": 1, "unit": "dip" },
+      "controlHeight": { "value": 28, "unit": "dip" },
+      "controlPadding": { "value": 10, "unit": "dip" },
+      "fontSize": { "value": 13, "unit": "dip" },
+      "tabCorner": { "value": 9, "unit": "dip" },
+      "tabHeight": { "value": 31, "unit": "dip" },
+      "tabBorderWidth": { "value": 2, "unit": "dip" }
+    }
+  },
+  "modes": {
+    "light": {},
+    "dark": {
+      "colors": {
+        "background": "#151c2d",
+        "surface": "#21232ec2",
+        "popup": "#262934f3",
+        "popupFallback": "#27334b",
+        "text": "#f4f7ff",
+        "muted": "#d1d9eb",
+        "accent": "#6aafff",
+        "border": "#ffffff14",
+        "focus": "#6aafff",
+        "selected": "#263e63",
+        "success": "#70d69b",
+        "warning": "#f4c96b",
+        "danger": "#ff858d",
+        "button": "#2e303ae0",
+        "buttonHover": "#323640db",
+        "buttonHoverBorder": "#ffffff29",
+        "inputText": "#f9faff",
+        "dialog": "#0f121854",
+        "menuBorder": "#ffffff1a",
+        "card": "#1d212ac7",
+        "cardBorder": "#ffffff0f",
+        "tabSurface": "#282b36eb",
+        "tabInk": "#f5f5f7",
+        "tabBorder": "#ffffff14",
+        "tabSelectedBorder": "#0984ff70"
+      }
+    }
+  },
+  "recipes": {
+    "button": {
+      "default": { "fill": "button" },
+      "hover": { "fill": "buttonHover", "border": "buttonHoverBorder" },
+      "pressed": { "fill": "selected" },
+      "disabled": { "text": "muted" }
+    },
+    "primaryButton": {
+      "default": { "fill": "primary", "text": "onAccent", "border": "primary" },
+      "hover": { "fill": "primaryHover" }
+    },
+    "tab": {
+      "default": { "fill": "tabSurface", "text": "tabInk", "border": "tabBorder", "radius": "tabCorner" },
+      "selected": { "fill": "tabSelected", "text": "tabSelectedInk", "border": "tabSelectedBorder" },
+      "hover": { "border": "focus" },
+      "pressed": { "border": "tabSelectedBorder" },
+      "disabled": { "fill": "tabSurface", "text": "muted", "border": "tabBorder" }
+    },
+    "field": {
+      "default": { "fill": "surface", "text": "inputText" },
+      "invalid": { "border": "danger" }
+    },
+    "dialog": {
+      "default": { "fill": "dialog", "text": "inputText", "radius": "dialogCorner" }
+    },
+    "menu": {
+      "default": { "fill": "popup", "border": "menuBorder" }
+    },
+    "menuItem": {
+      "default": { "fill": "empty", "border": "empty", "radius": "optionCorner" },
+      "selected": { "fill": "selected" },
+      "hover": { "fill": "selected" }
+    },
+    "card": {
+      "default": { "fill": "card", "border": "cardBorder", "radius": "cardCorner" }
+    }
+  }
+}

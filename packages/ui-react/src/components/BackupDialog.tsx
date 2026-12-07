@@ -1,29 +1,22 @@
-import { useEffect, useId, useRef, type ComponentProps, type ReactNode } from "react";
+import { useId, useRef, type ComponentProps, type ReactNode } from "react";
 import { Check } from "lucide-react";
+import { FieldView } from "../field.js";
+import { DialogActions, DialogView } from "../dialog.js";
 
-export function BackupDialog({ title, busy = false, onClose, children, footer }: {
+export function BackupDialog({ title, busy = false, onClose, children, footer, appearance }: {
   title: string; busy?: boolean; onClose: () => void; children: ReactNode; footer: ReactNode;
+  /** Use paint tokens from the enclosing theme scope. Omit for document themes. */
+  appearance?: "plain" | "sheet" | "glass";
 }) {
-  const dialog = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  const titleId = useId();
-  useEffect(() => {
-    const element = dialog.current;
-    if (!element) return;
-    if (element.showModal) element.showModal();
-    else element.open = true;
-    heading.current?.focus({ preventScroll: true });
-    return () => { if (element.close) element.close(); else element.open = false; };
-  }, []);
-  return <dialog ref={dialog} className="data-modal-overlay" aria-labelledby={titleId} aria-busy={busy}
-    onClick={event => { if (!busy && event.target === event.currentTarget) onClose(); }}
-    onCancel={event => { event.preventDefault(); if (!busy) onClose(); }}>
-    <div className="data-modal-content">
+  return <DialogView className="data-modal-overlay" data-backup-appearance={appearance}
+    initialFocus={heading} busy={busy} dismissOnBackdrop onDismiss={onClose}>
+    {titleId => <div className="data-modal-content">
       <h2 ref={heading} className="data-modal-title" id={titleId} tabIndex={-1}>{title}</h2>
       <div className="data-modal-body">{children}</div>
       {footer}
-    </div>
-  </dialog>;
+    </div>}
+  </DialogView>;
 }
 
 export function BackupChoices<T extends string>({ label, value, options, disabled, onChange }: {
@@ -42,20 +35,14 @@ export function BackupChoices<T extends string>({ label, value, options, disable
   </fieldset>;
 }
 
-export function BackupField({ label, browse, onBrowse, error, disabled, ...props }: ComponentProps<"input"> & {
+export function BackupField({ browse, onBrowse, disabled, ...props }: ComponentProps<"input"> & {
   label: string; browse?: string; onBrowse?: () => void; error?: string;
 }) {
-  const id = useId();
-  const field = <input {...props} id={id} className={browse ? "data-input data-input-path" : "data-input"}
-    disabled={disabled} aria-invalid={Boolean(error)} aria-describedby={error ? id + "-error" : undefined} />;
-  return <div className="data-form-group">
-    <label className="data-label" htmlFor={id}>{label}</label>
-    {browse ? <div className="data-path-row">
-      {field}
-      <button type="button" className="btn-icon btn-icon-export-browse" disabled={disabled} onClick={onBrowse}>{browse}</button>
-    </div> : field}
-    {error && <span className="data-error" id={id + "-error"}>{error}</span>}
-  </div>;
+  return <FieldView {...props} disabled={disabled} classes={{
+    root: "data-form-group", label: "data-label", input: browse ? "data-input data-input-path" : "data-input",
+    error: "data-error", actionRow: "data-path-row",
+  }} action={browse &&
+    <button type="button" className="btn-icon btn-icon-export-browse" disabled={disabled} onClick={onBrowse}>{browse}</button>} />;
 }
 
 export function BackupPreview({ label, entries }: { label: string; entries: readonly string[] }) {
@@ -82,8 +69,7 @@ export function BackupActions({ cancel, submit, busy, disabled, onCancel, onSubm
   cancel: string; submit: string; busy?: boolean; disabled?: boolean;
   onCancel: () => void; onSubmit: () => void;
 }) {
-  return <div className="data-modal-actions">
-    <button type="button" className="data-btn data-btn-cancel" onClick={onCancel} disabled={busy}>{cancel}</button>
-    <button type="button" className="data-btn data-btn-primary" onClick={onSubmit} disabled={busy || disabled}>{submit}</button>
-  </div>;
+  return <DialogActions cancelLabel={cancel} confirmLabel={submit} onCancel={onCancel} onConfirm={onSubmit}
+    busy={busy} confirmDisabled={disabled}
+    classes={{ root: "data-modal-actions", cancel: "data-btn data-btn-cancel", confirm: "data-btn data-btn-primary" }} />;
 }

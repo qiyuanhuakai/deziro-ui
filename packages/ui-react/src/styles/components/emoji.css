@@ -7,9 +7,62 @@
   padding: 8px 12px 12px 12px;
 }
 
+.emoji-panel.deziro-theme {
+  --emoji-ink: var(--deziro-text);
+  --emoji-muted: var(--deziro-muted);
+  --emoji-edge: var(--deziro-border);
+  --emoji-surface: var(--deziro-surface);
+  --emoji-accent: var(--deziro-accent);
+  --emoji-add-fill: var(--deziro-surface);
+  --emoji-drop-fill: var(--deziro-selected);
+  --emoji-drop-ink: var(--deziro-text);
+}
+
+.emoji-panel.deziro-theme .emoji-content {
+  scrollbar-color: var(--emoji-muted) transparent;
+}
+
+.emoji-panel.deziro-theme .emoji-search .deziro-search-icon {
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  color: var(--emoji-muted);
+}
+
+.emoji-panel.deziro-theme .emoji-search .deziro-search-input {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.emoji-panel.deziro-theme :is(.emoji-btn, .emoji-fav-preview, .emoji-fav-add, .emoji-fav-empty) {
+  border-radius: var(--deziro-radius);
+}
+
+.emoji-panel.deziro-theme :is(.emoji-btn, .emoji-fav-preview, .emoji-fav-remove):focus-visible {
+  outline: 2px solid var(--deziro-focus);
+  outline-offset: 1px;
+}
+
+.emoji-panel.deziro-theme :is(.emoji-btn, .emoji-fav-card, .emoji-fav-remove) {
+  transition-duration: var(--deziro-transition);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .emoji-panel.deziro-theme :is(.emoji-btn, .emoji-fav-card, .emoji-fav-remove) {
+    transition: none;
+  }
+}
+
 .emoji-tabs{
   display: flex;
   gap: 6px;
+}
+
+.emoji-tab-panel:not([hidden]){
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  gap: 8px;
 }
 
 .emoji-search {
@@ -76,9 +129,9 @@
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: 1px;
-  border-bottom: 2px solid var(--border-dark);
+  border-bottom: 2px solid var(--emoji-edge, var(--border-dark));
   padding-bottom: 4px;
-  color: var(--text-primary);
+  color: var(--emoji-ink, var(--text-primary));
 }
 
 .emoji-grid{
@@ -117,7 +170,7 @@
 
 .emoji-btn{
   height: 32px;
-  color: var(--text-primary);
+  color: var(--emoji-ink, var(--text-primary));
   background: transparent;
   border: 1px solid transparent;
   box-shadow: none;
@@ -131,7 +184,7 @@
 
 .emoji-btn:hover{
   transform: translate(-1px, -1px);
-  border-color: var(--border-dark);
+  border-color: var(--emoji-edge, var(--border-dark));
 }
 
 .emoji-btn:active{
@@ -198,10 +251,10 @@
 .emoji-fav-drop-hint{
   position: absolute;
   inset: 4px;
-  border: 2px dashed var(--accent-color);
+  border: 2px dashed var(--emoji-accent, var(--accent-color));
   border-radius: 8px;
-  background: var(--emoji-drag-overlay-bg);
-  color: var(--emoji-drag-overlay-text);
+  background: var(--emoji-drop-fill, var(--emoji-drag-overlay-bg));
+  color: var(--emoji-drop-ink, var(--emoji-drag-overlay-text));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -228,7 +281,7 @@
 
 .emoji-fav-card:is(:hover, :focus-within){
   transform: translateY(-2px);
-  border-color: var(--border-dark);
+  border-color: var(--emoji-edge, var(--border-dark));
 }
 
 .emoji-fav-remove{
@@ -260,7 +313,7 @@
 .emoji-fav-preview{
   width: 100%;
   aspect-ratio: 1;
-  border: 1px solid var(--border-dark);
+  border: 1px solid var(--emoji-edge, var(--border-dark));
   background: transparent;
   display: flex;
   align-items: center;
@@ -280,9 +333,9 @@
 }
 
 .emoji-fav-add .emoji-fav-preview{
-  border: 2px dashed var(--border-dark);
-  background: var(--emoji-fav-add-bg);
-  color: var(--text-primary);
+  border: 2px dashed var(--emoji-edge, var(--border-dark));
+  background: var(--emoji-add-fill, var(--emoji-fav-add-bg));
+  color: var(--emoji-ink, var(--text-primary));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -295,8 +348,8 @@
 }
 
 .emoji-fav-add .emoji-fav-preview:is(:hover, :focus-visible){
-  border-color: var(--accent-color);
-  color: var(--accent-color);
+  border-color: var(--emoji-accent, var(--accent-color));
+  color: var(--emoji-accent, var(--accent-color));
 }
 
 .emoji-fav-add .emoji-fav-preview:disabled{
@@ -322,10 +375,10 @@
 .emoji-fav-empty{
   text-align: center;
   padding: 14px 10px 18px;
-  border: 1px dashed var(--border-dark);
+  border: 1px dashed var(--emoji-edge, var(--border-dark));
   border-radius: 10px;
-  background: var(--bg-panel);
-  color: var(--text-primary);
+  background: var(--emoji-surface, var(--bg-panel));
+  color: var(--emoji-ink, var(--text-primary));
   display: grid;
   gap: 8px;
   justify-items: center;
@@ -334,7 +387,7 @@
 .emoji-fav-tip{
   margin-top: 6px;
   font-size: 11px;
-  color: var(--text-secondary);
+  color: var(--emoji-muted, var(--text-secondary));
   text-align: center;
   opacity: 0.9;
 }

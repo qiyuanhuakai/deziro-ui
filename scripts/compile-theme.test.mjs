@@ -1,0 +1,121 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmdirSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+import { compileTheme } from "./compile-theme.mjs";
+
+const fixture = JSON.parse(readFileSync(new URL("fixtures/theme-author/switchyard.json", import.meta.url), "utf8"));
+
+test("each mode resolves late aliases from its own token overrides", () => {
+  const { modes } = compileTheme(fixture);
+  assert.equal(modes.light.tokens.accent, "#245343");
+  assert.equal(modes.dark.tokens.accent, "#edbd78");
+  assert.equal(modes.light.tokens.radius, 3);
+  assert.equal(modes.dark.tokens.radius, 10);
+  assert.equal(modes.dark.tokens.popup, "#1e2c26ed");
+  assert.equal(modes.dark.tokens.popupFallback, "#342b22");
+  assert.equal(modes.dark.recipes.primaryButton.default.fill, "accent");
+  assert.equal(modes.light.tokens.tabHeight, 26);
+  assert.equal(modes.dark.tokens.tabHeight, 33);
+  assert.equal(modes.dark.tokens.tabBorderWidth, 1);
+  assert.equal(modes.light.recipes.tab.selected.fill, "menuSelected");
+  assert.equal(modes.dark.recipes.tab.default.radius, 10);
+  assert.deepEqual(modes.light.tokens.fontFamilies, ["Segoe UI", "Noto Sans", "sans-serif"]);
+  assert.deepEqual(modes.dark.tokens.fontFamilies, ["Consolas", "Noto Sans Mono", "monospace"]);
+  assert.deepEqual(modes.light.tokens.monospaceFontFamilies, ["Cascadia Mono", "monospace"]);
+  assert.deepEqual(modes.dark.tokens.monospaceFontFamilies, ["Courier New", "monospace"]);
+  const reordered = structuredClone(fixture);
+  reordered.tokens.colors = Object.fromEntries(Object.entries(reordered.tokens.colors).reverse());
+  assert.equal(JSON.stringify(compileTheme(reordered)), JSON.stringify(compileTheme(fixture)));
+});
+
+test("schema errors reject the whole document", () => {
+  const invalid = [
+    [source => { source.schemaVersion = 2; }, /schemaVersion/],
+    [source => { source.tokens.lengths.corner.unit = "px"; }, /tokens\/lengths\/corner/],
+    [source => { source.tokens.lengths.borderWidth.value = -1; }, /borderWidth/],
+    [source => { source.tokens.lengths.fontSize = { value: 6, unit: "dip" }; }, /fontSize must be between/],
+    [source => { source.tokens.fontFamilies = []; }, /fontFamilies/],
+    [source => { source.tokens.fontFamilies = ["Segoe UI", "Segoe UI"]; }, /fontFamilies/],
+    [source => { source.tokens.fontFamilies = ["url(https://example.test/font.woff)"]; }, /fontFamilies/],
+    [source => { source.modes.light.fontFamilies = ["Segoe UI "]; }, /fontFamilies must contain trimmed names/],
+    [source => { source.modes.dark.monospaceFontFamilies = ["Courier New "]; }, /monospaceFontFamilies must contain trimmed names/],
+    [source => { source.tokens.monospaceFontFamilies = ["url(file:///test)"]; }, /monospaceFontFamilies/],
+    [source => { source.tokens.lengths.tabHeight.value = 23; }, /tabHeight must be between/],
+    [source => { source.tokens.lengths.tabBorderWidth.value = 9; }, /tabBorderWidth must be between/],
+    [source => { source.tokens.blurStrength = 1.1; }, /blurStrength/],
+    [source => { source.tokens.colors.accent = "url(file:///external.png)"; }, /tokens\/colors\/accent/],
+    [source => { source.recipes.productAction = {}; }, /recipes/],
+    [source => { source.recipes.primaryButton.hover.radius = "radius"; }, /recipes\/primaryButton\/hover/],
+    [source => { source.recipes.primaryButton.default.gradient = { from: "accent", to: "focus", angle: 361 }; }, /gradient\/angle/],
+    [source => { source.recipes.primaryButton.default.gradient = { from: "accent", to: "focus", angle: 135 }; }, /cannot combine gradient/],
+    [source => { source.recipes.field.default = { gradient: { from: "accent", to: "focus", angle: 135 } }; }, /field.default does not support gradients/],
+    [source => { source.tokens.backdropSaturation = 3.1; }, /backdropSaturation/],
+    [source => { source.tokens.tabSurfaceOpacityReference = 0; }, /tabSurfaceOpacityReference/],
+    [source => { source.tokens.tabSurfaceOpacityReference = 65; delete source.recipes.tab.default.fill; }, /tab opacity requires a solid default tab fill/],
+    [source => { source.recipes.dialog.default.backdropBlur = "missing"; }, /unknown backdrop blur/],
+    [source => { source.recipes.card.default.backdropBlur = "blur"; }, /card does not support backdrop blur/],
+    [source => { source.recipes.button = { default: { shadow: {x: 3, y: 3, blur: -1, color: "text"} } }; }, /shadow\/blur/],
+    [source => { source.recipes.card.default.shadow = {x: 3, y: 3, blur: 0, color: "missing"}; }, /shadow uses unknown color/],
+    [source => { source.recipes.primaryButton.default = { gradient: { from: "missing", to: "focus", angle: 135 } }; }, /gradient uses unknown color/],
+    [source => { source.tokens.colors.popupFallback = "#abcdef44"; }, /popupFallback must be opaque/],
+  ];
+  for (const [edit, error] of invalid) {
+    const source = structuredClone(fixture);
+    edit(source);
+    assert.throws(() => compileTheme(source), error);
+  }
+});
+
+test("backdrop strength inherits and can be turned off in one mode", () => {
+  const source = JSON.parse(readFileSync(new URL("../design/theme-recipes/liquid-glass.json", import.meta.url), "utf8"));
+  source.modes.dark.blurStrength = 0;
+  const { modes } = compileTheme(source);
+  assert.equal(modes.light.tokens.blur, 0.8);
+  assert.equal(modes.light.tokens.blurStrength, 0.14);
+  assert.equal(modes.dark.tokens.blur, 0.8);
+  assert.equal(modes.dark.tokens.blurStrength, 0);
+  assert.equal(modes.light.tokens.tabSurfaceOpacityReference, 65);
+  assert.equal(modes.dark.tokens.tabSurfaceOpacityReference, 65);
+});
+
+test("unknown, cross-type and circular references are rejected", () => {
+  const invalid = [
+    [source => { delete source.tokens.colors.focus; }, /light has no color token "focus"/],
+    [source => { source.tokens.lengths.radius.ref = "signal"; }, /light has no length token "signal"/],
+    [source => { source.modes.dark.colors.signal = { ref: "accent" }; }, /dark color token cycle/],
+    [source => { source.recipes.field.invalid.border = "missing"; }, /field.invalid.border uses unknown color "missing"/],
+    [source => { source.recipes.tab.selected.fill = "missing"; }, /tab.selected.fill uses unknown color "missing"/],
+    [source => { source.recipes.primaryButton.default.radius = "missing"; }, /primaryButton uses unknown radius "missing"/],
+  ];
+  for (const [edit, error] of invalid) {
+    const source = structuredClone(fixture);
+    edit(source);
+    assert.throws(() => compileTheme(source), error);
+  }
+});
+
+test("a rejected author edit preserves the last published compiler output", () => {
+  const work = mkdtempSync(join(tmpdir(), "deziro-theme-compiler-"));
+  const compiler = fileURLToPath(new URL("compile-theme.mjs", import.meta.url));
+  const input = join(work, "author.json");
+  const output = join(work, "compiled.json");
+  try {
+    writeFileSync(input, JSON.stringify(fixture));
+    assert.equal(spawnSync(process.execPath, [compiler, input, output]).status, 0);
+    const last = readFileSync(output, "utf8");
+    assert.equal(spawnSync(process.execPath, [compiler, input, output, "--check"]).status, 0);
+    writeFileSync(input, JSON.stringify({ ...fixture, schemaVersion: 2 }));
+    const bad = spawnSync(process.execPath, [compiler, input, output], { encoding: "utf8" });
+    assert.notEqual(bad.status, 0, bad.stderr);
+    assert.match(bad.stderr, /schemaVersion/);
+    assert.equal(readFileSync(output, "utf8"), last);
+  } finally {
+    rmSync(input, { force: true });
+    rmSync(output, { force: true });
+    rmdirSync(work);
+  }
+});

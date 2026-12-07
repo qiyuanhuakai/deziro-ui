@@ -18,3 +18,9 @@ generated catalog also includes shared Web control styles.
 
 The native comparison gallery is under `cmd/dzc-ui-gallery`. See the top-level
 README for screenshots and reproduction commands.
+
+For scoped controls, `presets.ReadRecipe` accepts the same six IDs and
+returns the two-mode compiled recipe.
+Pass the bytes to `controls.ReadCompiledTheme` from the Native controls
+package, then choose `light` or `dark` with `theme.Kit(mode)`. The recipe data
+is embedded and retains its GPL license. The loader source is MIT.

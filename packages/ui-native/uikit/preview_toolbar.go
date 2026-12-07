@@ -5,6 +5,7 @@ import (
 	"math"
 
 	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 )
 
 type PreviewToolbarOptions struct {
@@ -18,6 +19,31 @@ type PreviewToolbarOptions struct {
 	OnOpacityChange                           func(float64)
 }
 
+// ViewerToolbarOptions lets the caller choose the window actions and which
+// controls are available. A nil opacity or zoom omits that control.
+type ViewerToolbarOptions struct {
+	Title, DragLabel, OpacityLabel string
+	Movable                        bool
+	Actions                        []ViewerToolbarAction
+	Opacity                        *float64
+	Zoom                           *ViewerMagnification
+	OnOpacityChange                func(float64)
+}
+
+type ViewerToolbarAction struct {
+	Label            string
+	Icon             string
+	Active, Disabled bool
+	Run              func()
+}
+
+type ViewerMagnification struct {
+	Labels ImageZoomLabels
+	Scale  float32
+	Fit    bool
+	Change func(scale float32)
+}
+
 var (
 	previewGrip  = icon("GripHorizontal")
 	previewBlend = icon("Blend")
@@ -26,13 +52,37 @@ var (
 	previewFit   = icon("Scan")
 )
 
-// PreviewToolbar renders window navigation, transparency and optional image zoom.
+// PreviewToolbar preserves the compact and pinned preview composition for
+// callers of the compatibility kit.
 func (k Kit) PreviewToolbar(c *ui.Context, options PreviewToolbarOptions) ui.Element {
+	pinLabel, run := options.PinLabel, options.OnPin
+	if options.Pinned {
+		pinLabel, run = options.CloseLabel, options.OnClose
+	}
+	view := ViewerToolbarOptions{
+		Title: options.Title, DragLabel: options.DragLabel, Movable: options.Pinned,
+		OpacityLabel: options.OpacityLabel, Opacity: options.Opacity, OnOpacityChange: options.OnOpacityChange,
+		Actions: []ViewerToolbarAction{{Label: pinLabel, Icon: "pin", Active: options.Pinned,
+			Disabled: options.PinPending, Run: run}},
+	}
+	if !options.Pinned {
+		view.Actions = append(view.Actions, ViewerToolbarAction{Label: options.CloseLabel, Icon: "close", Run: options.OnClose})
+	}
+	if options.Image != nil {
+		scale, fit := options.Image.Zoom()
+		view.Zoom = &ViewerMagnification{Labels: options.ImageLabels, Scale: scale, Fit: fit, Change: options.Image.SetZoom}
+	}
+	return k.ViewerToolbar(c, view)
+}
+
+// ViewerToolbar renders caller-supplied actions and controls in the themed
+// window toolbar. The optional magnification row stacks in narrow windows.
+func (k Kit) ViewerToolbar(c *ui.Context, options ViewerToolbarOptions) ui.Element {
 	width, _ := c.Size()
-	stackZoom := options.Image != nil && width <= 420
+	stackZoom := options.Zoom != nil && width <= 420
 	drawRow := func() {
 		title := ui.Row(c).MinWidth(20).Grow(1).Shrink(1).Gap(6).AlignItems(ui.Center).AlignSelf(ui.Stretch).Clip()
-		if options.Pinned {
+		if options.Movable {
 			title.DragWindow().Tooltip(options.DragLabel)
 		}
 		title.Children(func() {
@@ -43,20 +93,21 @@ func (k Kit) PreviewToolbar(c *ui.Context, options PreviewToolbarOptions) ui.Ele
 		if options.Opacity != nil {
 			k.previewOpacity(c, options)
 		}
-		if options.Image != nil && !stackZoom {
-			k.previewZoom(c, options.Image, options.ImageLabels)
+		if options.Zoom != nil && !stackZoom {
+			k.viewerMagnification(c, *options.Zoom)
 		}
 		ui.Row(c).Shrink(0).Gap(6).AlignItems(ui.Center).Children(func() {
-			label, run := options.PinLabel, options.OnPin
-			if options.Pinned {
-				label, run = options.CloseLabel, options.OnClose
-			}
-			if label != "" && k.previewButton(c, label, "", headerIcons["pin"], options.Pinned, options.PinPending).Clicked() && run != nil {
-				run()
-			}
-			if !options.Pinned && options.CloseLabel != "" &&
-				k.previewButton(c, options.CloseLabel, "", closeIcon, false, false).Clicked() && options.OnClose != nil {
-				options.OnClose()
+			for _, action := range options.Actions {
+				if action.Label == "" {
+					continue
+				}
+				symbol := headerIcons[action.Icon]
+				if action.Icon == "close" {
+					symbol = closeIcon
+				}
+				if k.previewButton(c, action.Label, action.Label, symbol, action.Active, action.Disabled).Clicked() && action.Run != nil {
+					action.Run()
+				}
 			}
 		})
 	}
@@ -69,7 +120,7 @@ func (k Kit) PreviewToolbar(c *ui.Context, options PreviewToolbarOptions) ui.Ele
 	paint(toolbar.FillWidth().MinWidth(0).Role(ui.RoleToolbar).Label(options.Title), k.style("previewToolbar")).Children(func() {
 		if stackZoom {
 			ui.Row(c).FillWidth().Gap(4).AlignItems(ui.Center).Children(drawRow)
-			ui.Row(c).FillWidth().Justify(ui.End).Children(func() { k.previewZoom(c, options.Image, options.ImageLabels) })
+			ui.Row(c).FillWidth().Justify(ui.End).Children(func() { k.viewerMagnification(c, *options.Zoom) })
 		} else {
 			drawRow()
 		}
@@ -105,7 +156,7 @@ func (k Kit) previewButton(c *ui.Context, label, value string, symbol *ui.SVG, a
 	return button
 }
 
-func (k Kit) previewOpacity(c *ui.Context, options PreviewToolbarOptions) {
+func (k Kit) previewOpacity(c *ui.Context, options ViewerToolbarOptions) {
 	trackStyle, thumbStyle := k.style("previewOpacityTrack"), k.style("previewOpacityThumb")
 	ui.Row(c).Grow(1).MinWidth(90).MaxWidth(220).Gap(6).AlignItems(ui.Center).Children(func() {
 		ui.Icon(c, previewBlend).Size(14, 14).TextColor(c.Theme().TextMuted)
@@ -132,16 +183,11 @@ func (k Kit) previewOpacity(c *ui.Context, options PreviewToolbarOptions) {
 	})
 }
 
-func (k Kit) previewZoom(c *ui.Context, image *PreviewImage, labels ImageZoomLabels) {
+func (k Kit) viewerMagnification(c *ui.Context, zoom ViewerMagnification) {
 	ui.Row(c).Shrink(0).Gap(4).AlignItems(ui.Center).Children(func() {
-		scale, fitted := image.Zoom()
-		if scale == 0 {
-			// Use the WebView's initial scale until the viewport is measured.
-			scale = 1
-		}
-		scale = min(8, max(0.1, scale))
-		if k.previewButton(c, labels.Out, "", previewMinus, false, scale <= 0.1).Clicked() {
-			image.SetZoom(scale * 0.8)
+		scale, fitted, labels := controls.BoundMagnification(zoom.Scale), zoom.Fit, zoom.Labels
+		if k.previewButton(c, labels.Out, "", previewMinus, false, scale <= 0.1 || zoom.Change == nil).Clicked() {
+			zoom.Change(controls.BoundMagnification(scale * 0.8))
 		}
 		value := labels.FitLabel
 		if !fitted {
@@ -150,14 +196,14 @@ func (k Kit) previewZoom(c *ui.Context, image *PreviewImage, labels ImageZoomLab
 		ui.Row(c).Width(35).Center().Children(func() {
 			text(c, value, k.style("previewToolbarTitle"))
 		})
-		if k.previewButton(c, labels.In, "", previewPlus, false, scale >= 8).Clicked() {
-			image.SetZoom(scale * 1.25)
+		if k.previewButton(c, labels.In, "", previewPlus, false, scale >= 8 || zoom.Change == nil).Clicked() {
+			zoom.Change(controls.BoundMagnification(scale * 1.25))
 		}
-		if k.previewButton(c, labels.Fit, "", previewFit, fitted, false).Clicked() {
-			image.SetZoom(0)
+		if k.previewButton(c, labels.Fit, "", previewFit, fitted, zoom.Change == nil).Clicked() {
+			zoom.Change(0)
 		}
-		if k.previewButton(c, labels.Actual, "100%", nil, false, false).Clicked() {
-			image.SetZoom(1)
+		if k.previewButton(c, labels.Actual, "100%", nil, false, zoom.Change == nil).Clicked() {
+			zoom.Change(1)
 		}
 	})
 }

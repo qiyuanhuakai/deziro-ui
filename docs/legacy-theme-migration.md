@@ -1,0 +1,135 @@
+# Reviewing a legacy DezirClip CSS theme
+
+The review tool reads a DezirClip v1 CSS theme export and an authored base with
+the same base ID. It writes a separate review to a new file.
+
+```sh
+node scripts/review-legacy-theme.mjs legacy.json base-author.json review.json
+```
+
+The review records the legacy ID and input SHA-256, the base ID, revision and
+license, any diagnostics, and the proposed author descriptor in `recipe`.
+The descriptor keeps the legacy ID. `convertible` means the declared inputs
+fit the supported mapping below. `partial` means the proposed palette is
+available for preview and remaining rules need attention. `blocked` means the
+review could not produce a valid portable descriptor. The command requires
+a new output file, and publishing or selecting a theme is a separate host
+operation.
+
+Keep the original export and the review with the derived recipe. The legacy
+format carries no license field. The proposed descriptor records
+`NOASSERTION` and the review records the declared base license. The source
+terms continue to apply to GPL-derived base data.
+
+## Supported mapping
+
+| Legacy variable | Portable role |
+| --- | --- |
+| `--dc-surface-window`, `--dc-surface-input`, `--dc-surface-raised` | Background, control surface and popup |
+| `--dc-surface-panel` | Default Card fill |
+| `--dc-text-primary`, `--dc-text-secondary`, `--dc-text-on-accent` | Normal, muted and on-accent text |
+| `--dc-border`, `--dc-accent`, `--dc-accent-soft` | Border, accent and selection |
+| `--dc-success`, `--dc-warning`, `--dc-danger` | Status colors |
+| `--dc-radius` | One radius from 0 to 32 logical pixels |
+
+The adapter understands the product's `theme-custom` class on the document
+root and body, including `light-mode` and `dark-mode` qualifiers. It applies
+specificity, declaration order and `!important` within each supported
+element. Root values resolve on the root before being inherited by the body.
+Simple custom-property references use those values, a supported base role
+or an explicit fallback. Cycles and unresolved references produce diagnostics.
+
+Colors use hex or integer RGB channels with an optional alpha from 0 to 1.
+Alpha is stored in the portable eight-digit color representation. The
+authored base provides any omitted roles and the opaque popup fallback.
+
+Element selectors, layouts, keyframes and conditional rules are reported at
+their source locations for manual review. The scoped consumer loads the
+resulting tokens and recipes as data. For themes that still need legacy layout
+or unsupported rules, DezirClip's original legacy window remains the
+compatibility path.
+
+The packaged React and Native fixtures both consume a palette translated
+from a legacy export. The example maps the Mica base ID to a separate
+authored test palette.
+
+The [FlatWhite author descriptor](../design/theme-recipes/flatwhite.json)
+keeps the stored theme ID `macos` and targets the scoped Button, Field, Card,
+Dialog and Menu in both modes. Its colors and corner sizes use the existing
+FlatWhite window palette, settings cards, backup controls and tag menu as
+references. The descriptor carries the GPL-3.0-or-later license for the
+derived values. Recipes can set a corner radius on the default state of each
+component. The shared radius supplies the remaining defaults.
+
+The [Liquid Glass author descriptor](../design/theme-recipes/liquid-glass.json)
+uses the existing light and dark settings, backup and tag-menu colors for the
+same scoped controls. Its overlay samples the backdrop with a 0.8-DIP blur
+and a strength of 0.14. The host can choose an opaque fallback. Themes that
+omit the optional `blurStrength` use full-strength blur. The derived descriptor
+retains GPL-3.0-or-later. Legacy gradient, shadow and window layout rules
+remain part of the existing CSS while their scoped equivalents are developed.
+
+The [Sci-Fi author descriptor](../design/theme-recipes/scifi.json) uses
+the existing mint and cyan modes, rounded console surfaces, and diagonal
+control gradients. Buttons, menu items and cards can declare a two-stop
+`gradient` with named `from` and `to` colors and an `angle` in degrees
+clockwise from up. A state can supply either a gradient or a solid fill.
+States that only change text or border keep the preceding fill. The scoped
+recipe uses a higher-contrast focus color in light mode. Window-level
+lighting, shadows and typography still use the legacy styles.
+
+The [Retro descriptor](../design/theme-recipes/retro.json) carries the square
+button outline, thick border, and hard shadow that changes between rest,
+hover and press. [Mica](../design/theme-recipes/mica.json) and
+[Acrylic](../design/theme-recipes/acrylic.json) keep their separate card tints
+and dark gradients. Their scoped dialog uses a 20-DIP blur in light mode.
+In dark mode Mica uses 22 DIP with 1.5 saturation, and Acrylic uses 26 DIP
+with 1.6 saturation. Their menus use the select-menu tint without blur.
+Retro, Mica and Acrylic carry the existing GPL-3.0 licensing and retain the
+upstream attribution in the package notice.
+
+Button, field, card and popup recipes accept a `shadow` with horizontal and
+vertical offsets, blur in DIP, and a named color role. A transparent shadow
+clears the previous state's shadow. A dialog or menu can override the theme's
+blur via a `backdropBlur` length role. The optional `backdropSaturation` token
+sets the saturation multiplier for blurred backdrops. Both effects are
+disabled for opaque popup fallbacks.
+
+Run `node scripts/compile-builtin-themes.mjs` after editing an author
+descriptor. It refreshes the checked-in outputs in the React and Native
+preset packages. CI verifies that both outputs match the author sources.
+Independent consumers load the React JSON export or the Go preset's embedded
+bytes, alongside fixtures that supply their own recipes to the MIT controls.
+
+All six recipes cover the scoped Button, Field, Card, Dialog, Menu and Tabs.
+Tabs use their own `tab` recipe for the fill, text and border at rest,
+when selected, hovered or pressed, and when disabled. Set the corner radius
+on the default state and use the optional `tabHeight` and `tabBorderWidth`
+tokens to size the controls. Existing recipes without a tab entry continue
+to inherit the button paint.
+When a theme sets `tabSurfaceOpacityReference`, the host's surface opacity
+scales the default fill's alpha relative to that percentage. Liquid Glass
+uses a reference of 65. The separate selected paint keeps its own alpha.
+React passes the setting to `ThemeRoot` and Native uses `Kit.WithSurfaceOpacity`.
+All six author descriptors carry their interface font stacks in `fontFamilies`.
+Use one to eight local family names or generic fallbacks, in display order.
+Each mode can supply its own stack. A change to the stack updates the React
+layout identity so that virtual lists can restore their reading position. Native
+uses the same order within the themed scope. Both renderers resolve fonts from
+the host environment.
+The host can apply a selected interface font through
+`--deziro-font-family-override` in React or `Kit.WithInterfaceFont` in Native.
+Clearing the override restores the recipe stack.
+
+Use `monospaceFontFamilies` for the separate fixed-width text role. It resolves
+by mode and shares the same ordered-name validation. React fields opt in with
+`monospace`, and other scoped text can use the `deziro-monospace` class.
+Native fields opt in with `FieldOptions.Monospace`, and other controls can read
+`Kit.MonospaceFont()`. The host can set `--deziro-font-monospace-override` or
+`Kit.WithMonospaceFont` independently. Themes without this role use the
+renderer’s generic monospace family.
+
+Full theme migration still includes weights, line height,
+detailed layout, window materials and additional controls. See the
+[architecture specification](specs/general-purpose-multitheme-library.md)
+for the six-theme migration and parity requirements.

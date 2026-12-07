@@ -1,0 +1,11 @@
+.deziro-selectable-row[data-selecting] {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+.deziro-selectable-row[data-selecting][data-disabled] { cursor: default; }
+.deziro-selectable-content { flex: 1; min-width: 0; }
+.deziro-selectable-content[inert] { pointer-events: none; }
+.deziro-batch-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.deziro-batch-toolbar > [role="status"] { flex: 1 1 56px; min-width: 0; }

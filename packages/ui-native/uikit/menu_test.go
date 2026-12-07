@@ -137,3 +137,47 @@ func TestContextPrivacyActionsAreReachableByKeyboard(t *testing.T) {
 		t.Fatalf("Escape did not dismiss the entire menu and restore focus: open=%t anchor focused=%t actions=%v", menu.Active(), view.Focused("Clipboard entry"), selected)
 	}
 }
+
+func TestAttachedContextMenuKeepsRootReachableAndLoadsActionsOnOpen(t *testing.T) {
+	var open bool
+	var loaded, chosen int
+	view := ui.NewTester(func(c *ui.Context) {
+		kit := Kit{}
+		anchor := kit.Button(c, ButtonOptions{Label: "Clipboard entry"}).Absolute().Right(9).Bottom(9)
+		kit.AttachContextMenu(c, anchor, &open, func() []MenuAction {
+			loaded++
+			return []MenuAction{
+				{Label: "Copy", Disabled: true},
+				{Label: "Privacy", Children: []MenuAction{{Label: "Manage rules", Run: func() { chosen++ }}}},
+				{Label: "Delete", Run: func() { chosen += 10 }},
+			}
+		})
+	}, 260, 170)
+	view.Frame()
+	if loaded != 0 {
+		t.Fatal("the closed menu built its actions")
+	}
+	if err := view.RightClick("Clipboard entry"); err != nil || !open || loaded == 0 {
+		t.Fatalf("right-click did not open and populate the menu: %v", err)
+	}
+	root, ok := view.Find("Delete")
+	if !ok {
+		t.Fatal("the final root action is missing")
+	}
+	view.Key(0, ui.KeyHome)
+	view.Key(0, ui.KeyRight)
+	child, ok := view.Find("Manage rules")
+	if !ok || !view.Focused("Manage rules") {
+		t.Fatal("the submenu did not receive keyboard focus")
+	}
+	if child.X+child.W > root.X+1 && child.X < root.X+root.W-1 {
+		t.Fatalf("the submenu overlaps the root: root=%+v child=%+v", root, child)
+	}
+	view.Key(0, ui.KeyEscape)
+	if !open || !view.Focused("Privacy") {
+		t.Fatal("Escape did not close only the submenu and restore its parent")
+	}
+	if err := view.Click("Delete"); err != nil || chosen != 10 || open {
+		t.Fatalf("the final root action did not dispatch exactly once: actions=%d open=%t, %v", chosen, open, err)
+	}
+}

@@ -38,6 +38,52 @@ test("convert light and dark roles with computed CSS inheritance and a readable 
   assert.equal(theme.modes.light.colors[theme.modes.light.recipes.card.default.fill], "#fafbfd");
 });
 
+test("replace an authored card gradient only for a valid legacy panel fill", () => {
+  const card = {
+    default: { gradient: { from: "surface", to: "popup", angle: 120 }, border: "border" },
+  };
+  const button = {
+    ...base.recipes.button,
+    hover: { gradient: { from: "cardFillFrom", to: "cardFill", angle: 45 } },
+  };
+  const tokens = { ...base.tokens, colors: { ...base.tokens.colors, cardFillFrom: "#ccddee", cardFill: "#aabbcc" } };
+  const gradientBase = { ...base, tokens, recipes: { ...base.recipes, card, button } };
+  const original = structuredClone(gradientBase);
+  const review = css => reviewLegacyTheme(JSON.stringify({ ...source, css }), gradientBase);
+  const darkOverride = ":root.theme-custom.dark-mode { --dc-surface-panel: #203127; }";
+  const singleMode = review(darkOverride);
+  assert.equal(singleMode.status, "convertible");
+  const single = compileTheme(singleMode.recipe);
+  for (const [mode, expected] of Object.entries({ dark: ["#203127", "#203127"], light: ["#fafbfd", "#f8f9fc"] })) {
+    const { colors, recipes } = single.modes[mode];
+    const { from, to, angle } = recipes.card.default.gradient;
+    assert.deepEqual([colors[from], colors[to]], expected);
+    assert.equal(angle, 120);
+    assert.equal(recipes.card.default.border, "border");
+    assert.deepEqual(recipes.button.hover, button.hover);
+    assert.equal(colors.cardFillFrom, "#ccddee");
+    assert.equal(colors.cardFill, "#aabbcc");
+  }
+
+  const bothModes = review(darkOverride + "\n:root.theme-custom.light-mode { --dc-surface-panel: #e1ebe1; }");
+  assert.equal(bothModes.status, "convertible");
+  const both = compileTheme(bothModes.recipe);
+  for (const [mode, expected] of Object.entries({ dark: "#203127", light: "#e1ebe1" })) {
+    const { colors, recipes } = both.modes[mode];
+    assert.equal(colors[recipes.card.default.fill], expected);
+    assert.equal(recipes.card.default.gradient, undefined);
+    assert.equal(recipes.card.default.border, "border");
+    assert.deepEqual(recipes.button.hover, button.hover);
+    assert.equal(colors.cardFill, "#aabbcc");
+  }
+
+  const rejected = review(":root.theme-custom { --dc-accent: #456789; --dc-surface-panel: red; }");
+  assert.equal(rejected.status, "partial");
+  assert.ok(rejected.diagnostics.some(issue => issue.property === "--dc-surface-panel"));
+  assert.deepEqual(rejected.recipe.recipes.card, card);
+  assert.deepEqual(gradientBase, original);
+});
+
 test("resolve simple fallback and cascade, and reject ambiguous CSS instead of evaluating it", () => {
   const review = css => reviewLegacyTheme(JSON.stringify({ ...source, css }), base);
   const converted = review(`

@@ -42,6 +42,9 @@ or an explicit fallback. Cycles and unresolved references produce diagnostics.
 Colors use hex or integer RGB channels with an optional alpha from 0 to 1.
 Alpha is stored in the portable eight-digit color representation. The
 authored base provides any omitted roles and the opaque popup fallback.
+A panel color can replace the default card gradient. If just one mode
+supplies a panel color, both gradient stops use that color in that mode
+and the other mode keeps its original endpoints.
 
 Element selectors, layouts, keyframes and conditional rules are reported at
 their source locations for manual review. The scoped consumer loads the

@@ -163,6 +163,46 @@ function legacyBaseValue(property, base) {
   return Object.hasOwn(colors, property) ? base.colors[color] : undefined;
 }
 
+function unusedColorRole(base, preferred) {
+  let role = preferred;
+  for (let suffix = 2; Object.values(base.modes).some(mode => Object.hasOwn(mode.colors, role)); suffix++) {
+    role = preferred + suffix;
+  }
+  return role;
+}
+
+function applyCardFill(candidate, compiled, converted) {
+  const modes = Object.entries(converted);
+  const paintedModes = modes.filter(([, patch]) => patch.colors.cardFill !== undefined);
+  if (!paintedModes.length) return;
+
+  candidate.recipes.card ??= {};
+  const paint = candidate.recipes.card.default ??= {};
+  if (paint.gradient && paintedModes.length < modes.length) {
+    // The shared recipe still draws the base gradient in the untouched mode.
+    const gradient = paint.gradient;
+    const from = unusedColorRole(compiled, "cardFillFrom");
+    const to = unusedColorRole(compiled, "cardFillTo");
+    for (const [mode, patch] of modes) {
+      const baseColors = compiled.modes[mode].colors;
+      patch.colors[from] = patch.colors.cardFill ?? baseColors[gradient.from];
+      patch.colors[to] = patch.colors.cardFill ?? baseColors[gradient.to];
+      delete patch.colors.cardFill;
+    }
+    paint.gradient = { ...gradient, from, to };
+    return;
+  }
+
+  const fillRole = unusedColorRole(compiled, "cardFill");
+  for (const [mode, patch] of modes) {
+    const fill = patch.colors.cardFill ?? legacyBaseValue("--dc-surface-panel", compiled.modes[mode]);
+    delete patch.colors.cardFill;
+    patch.colors[fillRole] = fill;
+  }
+  delete paint.gradient;
+  paint.fill = fillRole;
+}
+
 export function reviewLegacyTheme(source, base) {
   const legacy = readLegacy(source);
   const compiled = compileTheme(base);
@@ -219,18 +259,13 @@ export function reviewLegacyTheme(source, base) {
     }
   }
   if (changed) {
-    const hasCard = Object.values(converted).some(mode => mode.colors.cardFill !== undefined);
+    applyCardFill(candidate, compiled, converted);
     for (const mode of ["light", "dark"]) {
       const patch = converted[mode];
       const palette = compiled.modes[mode];
-      if (hasCard && patch.colors.cardFill === undefined) patch.colors.cardFill = legacyBaseValue("--dc-surface-panel", palette);
       if (patch.colors.surface?.length === 9) patch.colors.popupFallback = palette.tokens.popupFallback;
       candidate.modes[mode].colors = { ...candidate.modes[mode].colors, ...patch.colors };
       candidate.modes[mode].lengths = { ...candidate.modes[mode].lengths, ...patch.lengths };
-    }
-    if (hasCard) {
-      candidate.recipes.card ??= {};
-      candidate.recipes.card.default = { ...candidate.recipes.card.default, fill: "cardFill" };
     }
     try {
       compileTheme(candidate);

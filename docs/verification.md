@@ -283,8 +283,8 @@ still point at v0.4.1. [Scoped PR](https://github.com/qiyuanhuakai/deziro-ui/pul
 | G3 | The scoped Button, Field, Slider, Dialog, Card, Select, nested menus, tabs, disclosure and virtual lists are exercised. Real backup forms expose field errors on Windows UI Automation and X11 AT-SPI. Other live control paths, screen readers and native IME still need validation. |
 | G4 | Six packaged light/dark recipes and separate author examples work in both renderers. The six interface font stacks are compiled from the author descriptors. Browser checks cover fonts in controls and a dialog. The Native fixture checks font order and restores the outer font when leaving a scope. The legacy CSS review preserves the source and reports unsupported rules. Detailed typography, component and shell migration remain open. [Font verification run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47729790732) |
 | G5 | DezirClip owns Native and Web clipboard attachment parsing. Web history and floating previews use the structured `AttachmentGallery`. The independent blueprint library rendered named files and an image from the packed package. DezirClip exercised actual file previews in Windows WebView2, X11 WebKitGTK and private Sway, including pinning in Sway. Actual X11 product builds compare clear-history confirmation and two backup dialogs against v0.4.1. The region selection window uses a scoped document for its six built-in themes. Its custom CSS route and capture lifecycle were exercised in Windows WebView2, X11 WebKitGTK and private Sway. Windows WebView2 also exercised history card submenus and QR generation. Other product windows and the release candidate still need acceptance. [Attachment verification](https://github.com/qiyuanhuakai/dezirclip/blob/8cf79d42effaa883a79b15373c384031ace304bb/docs/architecture-remaining-work.md#g5-tauri-历史卡片与浮窗的附件) · [Region verification](https://github.com/qiyuanhuakai/dezirclip/blob/be57c7ce0b69c36bc500f9e5e347a7a25e1ac55e/docs/architecture-remaining-work.md#g5-截图选择器局部主题) |
-| G6 | Both OS jobs verify and retain package consumers. The release workflow uses the selected default-branch Verify attempt, validates the three tags and rechecks the public package. A new public release is still pending. |
-| G7 | Compatibility retirement, verification across the supported live platforms and release acceptance remain open. |
+| G6 | The v0.5.0 release used the first main Verify attempt for commit `7eaf4ef`. Windows and Ubuntu passed and retained their tested archives. All three tags resolve to that source. Both official Go modules passed external consumption without replacements. The public React archive passed installation, type checking, production build and browser checks. [Verify](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47746123402) · [Release verification](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47746846529/attempts/2) · [Public release](https://github.com/qiyuanhuakai/deziro-ui/releases/tag/v0.5.0) |
+| G7 | The first scoped release is published with its compatibility entry points. The remaining live-platform checks, matched runtime benchmarks and retirement of compatibility entry points keep G7 open. |
 
 ### Renderer capabilities exercised for v0.5.0
 
@@ -294,13 +294,31 @@ still point at v0.4.1. [Scoped PR](https://github.com/qiyuanhuakai/deziro-ui/pul
 | Blur within a component | The scoped material uses backdrop filtering when available. The host can choose opaque; reduced transparency and unsupported filters also use the opaque color. | Pixel tests exercise in-window blur and opaque paint. The host can choose `Kit.WithOpaqueOverlays()`. |
 | Transparent windows and system backdrop | The host owns the native window material. The browser fixture exercises in-document overlays. | The host owns the native window material. The tester and software gallery exercise in-window painting. |
 | Keyboard, input and assistive technology | Chromium covers keyboard interaction and synthetic composition. Windows WebView2 and X11 WebKitGTK product checks are listed by scenario below. | MyGo's tester covers interactions and composition. The backup form has system accessibility checks on Windows and X11. Screen-reader navigation and live IME are pending. |
-| Forced colors and motion | Browser fixtures exercise forced colors and scope motion. | Applications set motion on the scoped Kit. System forced-color behavior is pending. |
+| Forced colors and motion | Browser fixtures exercise forced colors and scope motion. | A scoped reduced-motion policy and system forced-color acceptance are pending. |
 
 The two independent package jobs run on Ubuntu and Windows. Use the release's
 `release-candidate.json` to identify the exact jobs and package bytes. The
 separate live product reports identify their desktop sessions. Runtime
 performance comparisons still require matched desktop runs on the same
 hardware, at the same scale, with the same list and theme fixtures.
+
+### v0.5.0 package and list measurements
+
+The public React tgz contains 414 files and is 272,620 bytes. The v0.4.1
+tarball was 202,156 bytes. Both include source and built assets. The
+independent Go consumer resolves 200 dependency packages with MIT controls
+and 217 with compatibility UI and GPL presets on Linux. The Windows
+candidate resolves 203 and 219 respectively. These measurements cover
+distribution inputs.
+
+The independent Native list fixture built 28 rows and visited 36 keys
+during its scroll check for both 2,000 and 100,000 files on Linux and Windows.
+Building the caller's index for 100,000 files took 297 microseconds on
+Linux and 1.05 milliseconds on Windows in the default-branch runs. The
+fixture reports indexing separately from row rendering and has no
+wall-clock performance threshold.
+
+[Default-branch job evidence](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47746123402) · [Public package receipt](https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.5.0/release-candidate.json)
 
 ## Appearance choices
 

@@ -46,11 +46,34 @@ private compositor seat. The X11 Orca 46.1 trace recorded the fixture's frame,
 keystroke announcements through a silent Speech Dispatcher backend, and
 the braille presentation `Filter records 你`.
 
-The Wayland run covers the AT-SPI provider and GTK compose. Orca 46.1 in
-this headless Sway session required `DISPLAY` during startup. The IBus
-Pinyin candidate panel and Orca presentation on a Wayland desktop remain
-separate acceptance cases. GTK/MyGO clears a selected draft from the signal
-when preedit starts. The palette change preserves that in-progress edit
-through confirmation. The MyGO GTK provider exposes virtual children for
-reading via AT-SPI. Focus and activation of these controls use the desktop's
-keyboard or pointer.
+The Wayland run covers the AT-SPI provider and GTK compose. Orca 46.1's
+`refresh_orca_modifiers` reads `DISPLAY` during startup and raised
+`KeyError: 'DISPLAY'` in this native headless Sway session. GTK/MyGO clears
+a selected draft from the signal when preedit starts. The palette change
+preserves that in-progress edit through confirmation. The MyGO GTK provider
+exposes virtual children for reading via AT-SPI. Focus and activation of
+these controls use the desktop's keyboard or pointer.
+
+## IBus Pinyin on X11
+
+The same published Native and Presets `v0.6.1` fixture with MyGO
+`v1.0.0-beta.2` passed a separate X11 candidate-window run on 2026-12-07.
+The run used Xvfb and Openbox with a private D-Bus session and temporary XDG
+config, cache, data and runtime directories. Ubuntu's `ibus-libpinyin`
+1.15.7-1build2 and its data and libraries were extracted into a private
+directory and made available through a user and mount namespace.
+
+Start the normal IBus configuration component and GTK panel in the private
+desktop. Launch the fixture above with `GTK_IM_MODULE=ibus`, select the
+`libpinyin` engine, and read it back with `ibus engine`. The earlier setup
+disabled the configuration component. In that setup the engine reported
+`IBus config component is not ready!` and selection timed out.
+
+With **Filter records** focused, type `nihao`. The IBus GTK panel displayed
+candidate rows and AT-SPI read `你好`, `你好吗`, `你`, `尼` and `呢`.
+Send `theme` while the panel is open. The field retains focus and pressing
+`1` commits `你好` to both the application signal and the AT-SPI text.
+The same run verified the nested menu, dialog and Escape focus return.
+The fixture binary SHA-256 was
+`63db8af15def8c14803731147d7ef3bffd85546615f1a0641d1157bf8662991b`.
+Wayland has a separate IBus candidate panel acceptance case.

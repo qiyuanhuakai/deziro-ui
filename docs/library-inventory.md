@@ -40,14 +40,21 @@ helpers `/fuzzy`, `/attachment-layout`, `/preview-image-geometry` and
 area that owns its policy. Pure layout and matching helpers can be assessed
 separately from the component migration.
 
-The new React `/controls` contains Button, Field, Dialog, Menu and Select.
-`/patterns` exposes FieldGroup and Card. `/theme` provides ThemeRoot, OverlayHost and
-OverlayPortal. `/dialog` exposes the same Dialog as the controls entry. The
-core stylesheet and optional desktop shell are separate exports. Native
-`controls.Kit` contains Button, Field, Dialog, Menu and Card, scoped palettes
-and deferred palette capture. `patterns.LabeledField` combines the label and
-field. Deferred overlays can use the captured scope.
-[Current verification](verification.md)
+## Public entry points and migration
+
+| Status in v0.5.0 | React | Native | Migration |
+| --- | --- | --- | --- |
+| Supported scoped entry points | [`/controls`](../packages/ui-react/src/controls.tsx), [`/patterns`](../packages/ui-react/src/patterns.tsx), [`/theme`](../packages/ui-react/src/theme.tsx), `/dialog`, `/styles/core.css` | [`controls`](../packages/ui-native/controls), [`patterns`](../packages/ui-native/patterns), [`theme`](../packages/ui-native/theme) | Use the package guides to supply state, translated copy, media and actions. For overlays, use the nearest `ThemeRoot` or capture the current Go `Kit` before deferred presentation. |
+| Supported opt-in | `/styles/desktop-shell.css`, `/recipes/*.json` | [`ui-presets`](../packages/ui-presets) | The desktop shell applies to the declared host. Use the mode of a compiled recipe for local controls. Native consumers can load a caller-owned recipe in the MIT module or import one of the six GPL presets. |
+| Compatibility | Root, `/components/*`, `/themes`, existing style and helper subpaths | `uikit.Kit`, `presets.Select(...).Kit()` and `presets.Imported` | Keep existing calls in live consumers. Replace one view at a time and move clipboard, privacy, updater and OS policy to the application before retiring its old view. |
+| Experimental | Legacy CSS recipe review and window material parity | Legacy CSS recipe review and window material parity | Review the diagnostics before choosing a conversion. Verify the host's transparent window and system backdrop on the target platform. |
+
+Existing DezirClip installs use the compatibility group. No removal version is
+scheduled. A removal requires a documented replacement, verification with known
+consumers and a compatible migration period. Keep the original CSS in storage
+until the host has accepted a converted recipe.
+
+[React consumer guide](../packages/ui-react/README.md) · [Native consumer guide](../packages/ui-native/README.md) · [Theme authoring and migration](legacy-theme-migration.md) · [Verification](verification.md)
 
 ## Theme sources and compatibility
 

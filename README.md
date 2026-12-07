@@ -2,7 +2,7 @@
 
 从 DezirClip 提取的 React WebView 和 MyGo Native 组件。两套库提供独立的导出，可在同一个仓库里查看源码、主题和渲染对照。
 
-通用化与多主题演进见 [DUI-ARCH-001](docs/specs/general-purpose-multitheme-library.md) 和 [G0–G7 验收进度](docs/verification.md#implementation-status)。下方安装说明使用已发布的 v0.4.1。
+通用化与多主题演进见 [DUI-ARCH-001](docs/specs/general-purpose-multitheme-library.md) 和 [G0–G7 验收进度](docs/verification.md#implementation-status)。下方安装示例固定到 v0.5.0。
 
 | 导出 | 用途 | 许可证 |
 | --- | --- | --- |
@@ -16,7 +16,7 @@
 ### React WebView
 
 ```sh
-pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.4.1/deziro-ui-react-0.4.1.tgz
+pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.5.0/deziro-ui-react-0.5.0.tgz
 ```
 
 ```tsx
@@ -35,7 +35,7 @@ document.body.classList.add("theme-macos", "light-mode");
 ### MyGo Native
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native/uikit@v0.4.1
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native/uikit@v0.5.0
 ```
 
 ```go
@@ -48,7 +48,7 @@ kit.Apply(c)
 使用自己的主题时，向 `uikit.NewKit` 传入语义颜色和控件样式。应用需要下方完整的 Web 对照主题时，可以额外导入 GPL 预设模块，并通过 `presets.Select("macos", "light").Kit()` 应用。
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.4.1
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.5.0
 ```
 
 ## 主题

@@ -1,6 +1,6 @@
 # Verification
 
-The [library inventory](library-inventory.md) records compatibility exports,
+The [library inventory](library-inventory.md) records public entry points,
 migration ownership, current callers and theme sources.
 
 Run the legacy profile with Go 1.27.3, Node and the pinned pnpm version.
@@ -285,6 +285,22 @@ still point at v0.4.1. [Scoped PR](https://github.com/qiyuanhuakai/deziro-ui/pul
 | G5 | DezirClip owns Native and Web clipboard attachment parsing. Web history and floating previews use the structured `AttachmentGallery`. The independent blueprint library rendered named files and an image from the packed package. DezirClip exercised actual file previews in Windows WebView2, X11 WebKitGTK and private Sway, including pinning in Sway. Actual X11 product builds compare clear-history confirmation and two backup dialogs against v0.4.1. The region selection window uses a scoped document for its six built-in themes. Its custom CSS route and capture lifecycle were exercised in Windows WebView2, X11 WebKitGTK and private Sway. Windows WebView2 also exercised history card submenus and QR generation. Other product windows and the release candidate still need acceptance. [Attachment verification](https://github.com/qiyuanhuakai/dezirclip/blob/8cf79d42effaa883a79b15373c384031ace304bb/docs/architecture-remaining-work.md#g5-tauri-历史卡片与浮窗的附件) · [Region verification](https://github.com/qiyuanhuakai/dezirclip/blob/be57c7ce0b69c36bc500f9e5e347a7a25e1ac55e/docs/architecture-remaining-work.md#g5-截图选择器局部主题) |
 | G6 | Both OS jobs verify and retain package consumers. The release workflow uses the selected default-branch Verify attempt, validates the three tags and rechecks the public package. A new public release is still pending. |
 | G7 | Compatibility retirement, verification across the supported live platforms and release acceptance remain open. |
+
+### Renderer capabilities exercised for v0.5.0
+
+| Capability | React | MyGo Native |
+| --- | --- | --- |
+| Local palettes and overlays | The packaged Chromium consumer exercises nested and sibling scopes, anchored menus, dialogs and cleanup. | The MIT independent consumer exercises nested and sibling scopes and deferred overlays with MyGo's tester. |
+| Blur within a component | The scoped material uses backdrop filtering when available. The host can choose opaque; reduced transparency and unsupported filters also use the opaque color. | Pixel tests exercise in-window blur and opaque paint. The host can choose `Kit.WithOpaqueOverlays()`. |
+| Transparent windows and system backdrop | The host owns the native window material. The browser fixture exercises in-document overlays. | The host owns the native window material. The tester and software gallery exercise in-window painting. |
+| Keyboard, input and assistive technology | Chromium covers keyboard interaction and synthetic composition. Windows WebView2 and X11 WebKitGTK product checks are listed by scenario below. | MyGo's tester covers interactions and composition. The backup form has system accessibility checks on Windows and X11. Screen-reader navigation and live IME are pending. |
+| Forced colors and motion | Browser fixtures exercise forced colors and scope motion. | Applications set motion on the scoped Kit. System forced-color behavior is pending. |
+
+The two independent package jobs run on Ubuntu and Windows. Use the release's
+`release-candidate.json` to identify the exact jobs and package bytes. The
+separate live product reports identify their desktop sessions. Runtime
+performance comparisons still require matched desktop runs on the same
+hardware, at the same scale, with the same list and theme fixtures.
 
 ## Appearance choices
 

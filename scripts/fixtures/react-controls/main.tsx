@@ -89,10 +89,12 @@ function CompatibilityDialogs() {
 
 function RevisionDialog() {
   const [open, setOpen] = useState(false);
+  const [reviewing, setReviewing] = useState(false);
   const [name, setName] = useState("");
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState("");
   const field = useRef<HTMLInputElement>(null);
+  const reviewClose = useRef<HTMLButtonElement>(null);
   const dismiss = () => setOpen(false);
   return <section aria-label="File revisions">
     <Button onClick={() => setOpen(true)}>Add revision</Button>
@@ -105,6 +107,13 @@ function RevisionDialog() {
         <h2 id={titleId}>Name the revision</h2>
         <Field label="Revision name" ref={field} readOnly={saving}
           value={name} onChange={event => setName(event.currentTarget.value)} />
+        <Button type="button" disabled={saving} onClick={() => setReviewing(true)}>Review revision limits</Button>
+        {reviewing && <DialogView scoped onDismiss={() => setReviewing(false)} initialFocus={reviewClose}>
+          {reviewTitle => <div className="deziro-dialog-content">
+            <h2 id={reviewTitle}>Revision limits</h2>
+            <Button type="button" ref={reviewClose} onClick={() => setReviewing(false)}>Close revision limits</Button>
+          </div>}
+        </DialogView>}
         <DialogActions cancelLabel="Discard revision" confirmLabel="Save revision" busy={saving} submit
           confirmDisabled={!name.trim()} onCancel={dismiss} />
         {saving && <Button onClick={() => { setSaving(false); setSaved(name); dismiss(); }}>Finish saving revision</Button>}

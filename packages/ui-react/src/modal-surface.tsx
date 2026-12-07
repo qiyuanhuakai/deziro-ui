@@ -38,6 +38,7 @@ export function ModalSurface({
 
   return <dialog {...props} ref={ref} aria-busy={busy}
     onCancel={event => {
+      if (event.target !== event.currentTarget) return;
       event.preventDefault();
       if (!busy) onDismiss();
     }}

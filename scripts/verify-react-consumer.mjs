@@ -149,6 +149,17 @@ async function verifyRevisionDialog(page) {
   assert.equal(await input.evaluate(node => node === node.ownerDocument.activeElement), true);
   assert.equal(await save.isDisabled(), true);
   await input.fill("Orchard proof");
+  const reviewLimits = dialog.getByRole("button", { name: "Review revision limits" });
+  await reviewLimits.click();
+  const limits = page.getByRole("dialog", { name: "Revision limits" });
+  const closeLimits = limits.getByRole("button", { name: "Close revision limits" });
+  await closeLimits.waitFor();
+  assert.equal(await closeLimits.evaluate(node => node === node.ownerDocument.activeElement), true);
+  await page.keyboard.press("Escape");
+  await limits.waitFor({ state: "detached" });
+  assert.equal(await dialog.isVisible(), true, "Escape must dismiss only the child dialog");
+  assert.equal(await reviewLimits.evaluate(node => node === node.ownerDocument.activeElement), true);
+  assert.equal(await input.inputValue(), "Orchard proof");
   await input.press("Enter");
   await dialog.getByRole("button", { name: "Finish saving revision" }).waitFor();
   assert.equal(await dialog.getAttribute("aria-busy"), "true");

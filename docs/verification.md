@@ -257,6 +257,16 @@ cleared. Windows and Ubuntu passed both verification profiles at
 `95be030f`. The retained React archives contain identical files across
 the two jobs. [Host font verification run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47730960620)
 
+### Monospace role
+
+The six built-in themes and the independent Switchyard recipe have a separate
+monospace font stack. The packed React consumer verifies that changing either
+host font leaves the other role in place, clearing an override restores the
+recipe, and a recipe without a monospace stack uses the generic fallback.
+The independent Go consumer exercises mode-specific stacks, host overrides
+and malformed inputs. Both Windows and Ubuntu passed on the first attempt.
+[Monospace verification](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47735608349)
+
 ## Implementation status
 
 The scoped source used here is `51fd991`. Windows and Ubuntu passed both
@@ -271,7 +281,7 @@ still point at v0.4.1. [Scoped PR](https://github.com/qiyuanhuakai/deziro-ui/pul
 | G1 | React exposes controls, patterns, scoped styles and an optional shell. The Native MIT controls fixture compiles without product or preset dependencies. The compatibility profile exercises the old exports. |
 | G2 | Independent browser and Native fixtures exercise sibling and nested themes, popup scope and cleanup. Their virtual lists verify reading position across geometry changes. Live platform IME and broader system accessibility still need validation. |
 | G3 | The scoped Button, Field, Slider, Dialog, Card, Select, nested menus, tabs, disclosure and virtual lists are exercised. Real backup forms expose field errors on Windows UI Automation and X11 AT-SPI. Other live control paths, screen readers and native IME still need validation. |
-| G4 | Six packaged light/dark recipes and separate author examples work in both renderers. The six interface font stacks are compiled from the author descriptors. Browser checks cover fonts in controls and a dialog. The Native fixture checks font order and restores the outer font when leaving a scope. The legacy CSS review preserves the source and reports unsupported rules. Monospace roles, detailed typography, component and shell migration remain open. [Font verification run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47729790732) |
+| G4 | Six packaged light/dark recipes and separate author examples work in both renderers. The six interface font stacks are compiled from the author descriptors. Browser checks cover fonts in controls and a dialog. The Native fixture checks font order and restores the outer font when leaving a scope. The legacy CSS review preserves the source and reports unsupported rules. Detailed typography, component and shell migration remain open. [Font verification run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47729790732) |
 | G5 | DezirClip owns Native and Web clipboard attachment parsing. Web history and floating previews use the structured `AttachmentGallery`. The independent blueprint library rendered named files and an image from the packed package. DezirClip exercised actual file previews in Windows WebView2, X11 WebKitGTK and private Sway, including pinning in Sway. Actual X11 product builds compare clear-history confirmation and two backup dialogs against v0.4.1. The region selection window uses a scoped document for its six built-in themes. Its custom CSS route and capture lifecycle were exercised in Windows WebView2, X11 WebKitGTK and private Sway. Windows WebView2 also exercised history card submenus and QR generation. Other product windows and the release candidate still need acceptance. [Attachment verification](https://github.com/qiyuanhuakai/dezirclip/blob/8cf79d42effaa883a79b15373c384031ace304bb/docs/architecture-remaining-work.md#g5-tauri-历史卡片与浮窗的附件) · [Region verification](https://github.com/qiyuanhuakai/dezirclip/blob/be57c7ce0b69c36bc500f9e5e347a7a25e1ac55e/docs/architecture-remaining-work.md#g5-截图选择器局部主题) |
 | G6 | Both OS jobs verify and retain package consumers. The release workflow uses the selected default-branch Verify attempt, validates the three tags and rechecks the public package. A new public release is still pending. |
 | G7 | Compatibility retirement, verification across the supported live platforms and release acceptance remain open. |

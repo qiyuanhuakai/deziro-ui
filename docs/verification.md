@@ -295,11 +295,13 @@ still point at v0.4.1. [Scoped PR](https://github.com/qiyuanhuakai/deziro-ui/pul
 | G5 | DezirClip owns Native and Web clipboard attachment parsing. Web history and floating previews use the structured `AttachmentGallery`. The independent blueprint library rendered named files and an image from the packed package. DezirClip exercised actual file previews in Windows WebView2, X11 WebKitGTK and private Sway, including pinning in Sway. Actual X11 product builds compare clear-history confirmation and two backup dialogs against v0.4.1. The region selection window uses a scoped document for its six built-in themes. Its custom CSS route and capture lifecycle were exercised in Windows WebView2, X11 WebKitGTK and private Sway. Windows WebView2 also exercised history card submenus and QR generation. Other product windows and the release candidate still need acceptance. [Attachment verification](https://github.com/qiyuanhuakai/dezirclip/blob/8cf79d42effaa883a79b15373c384031ace304bb/docs/architecture-remaining-work.md#g5-tauri-历史卡片与浮窗的附件) · [Region verification](https://github.com/qiyuanhuakai/dezirclip/blob/be57c7ce0b69c36bc500f9e5e347a7a25e1ac55e/docs/architecture-remaining-work.md#g5-截图选择器局部主题) |
 | G6 | The v0.6.1 release used the first main Verify attempt for commit `aabc10283d3a16018782871d1ee237e3fb4acc0f`. Windows and Ubuntu passed and retained their tested archives. The top-level, Native and Presets tags all resolve to that source. Both official Go modules passed external consumption without replacements. Release attempt 2 published the asset and froze its receipt, but the anonymous release-metadata request returned HTTP 403. The public React archive has SHA-256 `b358a3a2afe668f57e15be53fb1bfb2580a32dde32948e0f6a3812df14bfd997`. [Verify](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47789498503) · [Original publication](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47790064557/attempts/2) · [Public release](https://github.com/qiyuanhuakai/deziro-ui/releases/tag/v0.6.1) |
 
-The readback recovery command passed locally on Windows with Edge for
-v0.6.1. It recovered publication artifact `16048030332`, confirmed release
-`472060196` and both asset IDs, and verified the anonymous downloads against the
+The v0.6.1 readback passed in the hosted Ubuntu 24.04 job on its first attempt
+and locally on Windows with Edge. Both ran against the original source
+checkout and recovered publication artifact `16048030332`. They verified
+release `472060196`, both asset IDs and the anonymous downloads against the
 frozen bytes. The public archive passed external installation, type checking,
-production build and browser interactions using the original source checkout.
+production build and browser interactions. The hosted job uploaded its
+receipt as Actions artifact `16061701718`. [Hosted readback](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47823760910) · [Readback receipt](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47823760910/artifacts/16061701718)
 | G7 | The first scoped release is published with its compatibility entry points. The remaining live-platform checks, matched runtime benchmarks and retirement of compatibility entry points keep G7 open. |
 
 ### Renderer capabilities exercised for v0.5.0

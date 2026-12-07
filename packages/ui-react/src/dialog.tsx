@@ -13,6 +13,7 @@ export function DialogView({ children, scoped = false, className, style, ...surf
   const titleId = useId();
   const paint = useRecipeStyle("dialog");
   return <ModalSurface {...surface} aria-labelledby={titleId}
+    data-deziro-title-typography={scoped && paint && "--deziro-dialog-title-weight" in paint ? "" : undefined}
     className={scoped ? ["deziro-dialog", className].filter(Boolean).join(" ") : className}
     style={scoped && paint ? { ...paint, ...style } : style}>{children(titleId)}</ModalSurface>;
 }

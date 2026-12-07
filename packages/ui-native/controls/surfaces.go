@@ -43,7 +43,7 @@ func (k Kit) DialogWithOptions(c *ui.Context, open *ui.Signal[bool], options Dia
 		width := func() float32 { return min(448, max(0, c.Size().Get().Width-24)) }
 		k.surface(c, panel.Style(style.Width(width)), "dialog", true)
 		ui.Column().Style(style.Padding(16), style.Gap(8)).Children(func() {
-			ui.Text(options.Title).Style(style.LetterSpacing(k.LetterSpacing()))
+			ui.Text(options.Title).Style(k.textStyle("dialog"))
 			body()
 		})
 	})
@@ -106,7 +106,7 @@ func (k Kit) menuSkin(c *ui.Context) menutree.Skin {
 			row.Style(style.MinHeight(30), style.Padding(4, 10), style.Gap(6))
 			k.menuItem(c, row, choice)
 			row.Children(func() {
-				label := ui.Text(choice.Label).Style(style.LetterSpacing(k.LetterSpacing())).PassThrough(true)
+				label := ui.Text(choice.Label).Style(k.textStyle("menuItem")).PassThrough(true)
 				if choice.Children != nil {
 					label.Style(style.Grow(1), style.MinWidth(0))
 					ui.Text(func() string {

@@ -2,7 +2,7 @@
   "format": "deziro-compiled-theme",
   "schemaVersion": 1,
   "id": "liquid-glass",
-  "revision": "scoped-3",
+  "revision": "scoped-4",
   "name": "Liquid Glass",
   "author": "qiyuanhuakai",
   "license": "GPL-3.0-or-later",
@@ -91,7 +91,11 @@
       "recipes": {
         "button": {
           "default": {
-            "fill": "button"
+            "fill": "button",
+            "typography": {
+              "weight": 500,
+              "lineHeight": 1.25
+            }
           },
           "hover": {
             "fill": "buttonHover",
@@ -108,7 +112,11 @@
           "default": {
             "fill": "primary",
             "text": "onAccent",
-            "border": "primary"
+            "border": "primary",
+            "typography": {
+              "weight": 600,
+              "lineHeight": 1.25
+            }
           },
           "hover": {
             "fill": "primaryHover"
@@ -119,7 +127,11 @@
             "fill": "tabSurface",
             "text": "tabInk",
             "border": "tabBorder",
-            "radius": 9
+            "radius": 9,
+            "typography": {
+              "weight": 600,
+              "lineHeight": 1.25
+            }
           },
           "selected": {
             "fill": "tabSelected",
@@ -141,7 +153,11 @@
         "field": {
           "default": {
             "fill": "surface",
-            "text": "inputText"
+            "text": "inputText",
+            "typography": {
+              "weight": 400,
+              "lineHeight": 1.4
+            }
           },
           "invalid": {
             "border": "danger"
@@ -151,7 +167,11 @@
           "default": {
             "fill": "dialog",
             "text": "inputText",
-            "radius": 16
+            "radius": 16,
+            "typography": {
+              "weight": 700,
+              "lineHeight": 1.2
+            }
           }
         },
         "menu": {
@@ -164,7 +184,11 @@
           "default": {
             "fill": "empty",
             "border": "empty",
-            "radius": 5.4
+            "radius": 5.4,
+            "typography": {
+              "weight": 500,
+              "lineHeight": 1.25
+            }
           },
           "selected": {
             "fill": "selected"
@@ -274,7 +298,11 @@
       "recipes": {
         "button": {
           "default": {
-            "fill": "button"
+            "fill": "button",
+            "typography": {
+              "weight": 500,
+              "lineHeight": 1.25
+            }
           },
           "hover": {
             "fill": "buttonHover",
@@ -291,7 +319,11 @@
           "default": {
             "fill": "primary",
             "text": "onAccent",
-            "border": "primary"
+            "border": "primary",
+            "typography": {
+              "weight": 600,
+              "lineHeight": 1.25
+            }
           },
           "hover": {
             "fill": "primaryHover"
@@ -302,7 +334,11 @@
             "fill": "tabSurface",
             "text": "tabInk",
             "border": "tabBorder",
-            "radius": 9
+            "radius": 9,
+            "typography": {
+              "weight": 600,
+              "lineHeight": 1.25
+            }
           },
           "selected": {
             "fill": "tabSelected",
@@ -324,7 +360,11 @@
         "field": {
           "default": {
             "fill": "surface",
-            "text": "inputText"
+            "text": "inputText",
+            "typography": {
+              "weight": 400,
+              "lineHeight": 1.4
+            }
           },
           "invalid": {
             "border": "danger"
@@ -334,7 +374,11 @@
           "default": {
             "fill": "dialog",
             "text": "inputText",
-            "radius": 16
+            "radius": 16,
+            "typography": {
+              "weight": 700,
+              "lineHeight": 1.2
+            }
           }
         },
         "menu": {
@@ -347,7 +391,11 @@
           "default": {
             "fill": "empty",
             "border": "empty",
-            "radius": 5.4
+            "radius": 5.4,
+            "typography": {
+              "weight": 500,
+              "lineHeight": 1.25
+            }
           },
           "selected": {
             "fill": "selected"

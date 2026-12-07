@@ -2,11 +2,19 @@
   "format": "deziro-theme",
   "schemaVersion": 1,
   "id": "liquid-glass",
-  "revision": "scoped-3",
+  "revision": "scoped-4",
   "name": "Liquid Glass",
   "author": "qiyuanhuakai",
   "license": "GPL-3.0-or-later",
   "tokens": {
+    "typography": {
+      "action": {"weight": 500, "lineHeight": 1.25},
+      "primaryAction": {"weight": 600, "lineHeight": 1.25},
+      "tab": {"weight": 600, "lineHeight": 1.25},
+      "fieldValue": {"weight": 400, "lineHeight": 1.4},
+      "option": {"weight": 500, "lineHeight": 1.25},
+      "dialogTitle": {"weight": 700, "lineHeight": 1.2}
+    },
     "fontFamilies": ["SF Pro Text", "SF Pro Display", "PingFang SC", "Segoe UI Variable Text", "Segoe UI", "Noto Sans", "Noto Sans CJK SC", "sans-serif"],
     "monospaceFontFamilies": ["SF Mono", "Cascadia Code", "JetBrains Mono", "Noto Sans Mono", "Consolas", "monospace"],
     "blurStrength": 0.14,
@@ -100,34 +108,34 @@
       "default": {"fill": "windowTint", "radius": "windowCorner", "backdropBlur": "windowBlur", "opaqueFill": "background"}
     },
     "button": {
-      "default": { "fill": "button" },
+      "default": { "typography": "action", "fill": "button" },
       "hover": { "fill": "buttonHover", "border": "buttonHoverBorder" },
       "pressed": { "fill": "selected" },
       "disabled": { "text": "muted" }
     },
     "primaryButton": {
-      "default": { "fill": "primary", "text": "onAccent", "border": "primary" },
+      "default": { "typography": "primaryAction", "fill": "primary", "text": "onAccent", "border": "primary" },
       "hover": { "fill": "primaryHover" }
     },
     "tab": {
-      "default": { "fill": "tabSurface", "text": "tabInk", "border": "tabBorder", "radius": "tabCorner" },
+      "default": { "typography": "tab", "fill": "tabSurface", "text": "tabInk", "border": "tabBorder", "radius": "tabCorner" },
       "selected": { "fill": "tabSelected", "text": "tabSelectedInk", "border": "tabSelectedBorder" },
       "hover": { "border": "focus" },
       "pressed": { "border": "tabSelectedBorder" },
       "disabled": { "fill": "tabSurface", "text": "muted", "border": "tabBorder" }
     },
     "field": {
-      "default": { "fill": "surface", "text": "inputText" },
+      "default": { "typography": "fieldValue", "fill": "surface", "text": "inputText" },
       "invalid": { "border": "danger" }
     },
     "dialog": {
-      "default": { "fill": "dialog", "text": "inputText", "radius": "dialogCorner" }
+      "default": { "typography": "dialogTitle", "fill": "dialog", "text": "inputText", "radius": "dialogCorner" }
     },
     "menu": {
       "default": { "fill": "popup", "border": "menuBorder" }
     },
     "menuItem": {
-      "default": { "fill": "empty", "border": "empty", "radius": "optionCorner" },
+      "default": { "typography": "option", "fill": "empty", "border": "empty", "radius": "optionCorner" },
       "selected": { "fill": "selected" },
       "hover": { "fill": "selected" }
     },

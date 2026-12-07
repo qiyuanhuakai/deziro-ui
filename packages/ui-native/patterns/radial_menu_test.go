@@ -59,3 +59,49 @@ func TestRadialMenuSelectionAndResize(t *testing.T) {
 		})
 	}
 }
+
+func TestRadialHighlightRespectsLocalMotionPreference(t *testing.T) {
+	tint := style.RGB(39, 61, 87)
+	selected := ui.NewSignal(false)
+	const width, height = 160, 150
+	view := ui.NewTester(func() {
+		ui.Row().Style(style.Width(width*2), style.Height(height)).Children(func() {
+			for _, menu := range []func(RadialMenuOptions){RadialMenuWithReducedMotion, RadialMenu} {
+				ui.Column().Style(style.Width(width), style.Height(height)).Children(func() {
+					menu(RadialMenuOptions{Fill: tint, Inner: RadialBand{Slots: 4,
+						Items: func() []RadialItem { return []RadialItem{{Label: "Item", Active: selected.Get}} },
+					}})
+				})
+			}
+		})
+	}, width*2, height)
+	view.Frame()
+	sector := makeRadialSector(0, 4, false, RadialFull, width, height)
+	x, y := int(sector.bounds.X+sector.label.X), int(sector.bounds.Y+sector.label.Y+9)
+	pixels := func() (color.RGBA, color.RGBA) {
+		image := view.Image()
+		return image.RGBAAt(x, y), image.RGBAAt(x+width, y)
+	}
+	before, neighbor := pixels()
+	if before != neighbor || before != (color.RGBA{39, 61, 87, 255}) {
+		t.Fatalf("rings didn't start on the same unselected paint: %v and %v", before, neighbor)
+	}
+	selected.Set(true)
+	view.Frame()
+	left, right := pixels()
+	if left == before || right == left || right.G < before.G || right.G > left.G {
+		t.Fatalf("the local preference should settle one ring immediately: %v and %v", left, right)
+	}
+	view.Advance(150 * time.Millisecond)
+	_, right = pixels()
+	if right != left {
+		t.Fatalf("the animated sibling should reach the same color: %v want %v", right, left)
+	}
+	view.SetPreferences(ui.Preferences{ReduceMotion: true})
+	selected.Set(false)
+	view.Frame()
+	left, right = pixels()
+	if left != before || right != before {
+		t.Fatalf("both rings should settle immediately when the OS requests reduced motion: %v and %v", left, right)
+	}
+}

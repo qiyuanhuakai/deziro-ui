@@ -2,7 +2,7 @@
   "format": "deziro-compiled-theme",
   "schemaVersion": 1,
   "id": "retro",
-  "revision": "scoped-3",
+  "revision": "scoped-4",
   "name": "Retro",
   "author": "DezirClip contributors, derived from tiez-clipboard",
   "license": "GPL-3.0-only",
@@ -95,6 +95,10 @@
               "y": 3,
               "blur": 0,
               "color": "shadow"
+            },
+            "typography": {
+              "weight": 700,
+              "lineHeight": 1.25
             }
           },
           "hover": {
@@ -135,6 +139,10 @@
               "y": 3,
               "blur": 0,
               "color": "shadow"
+            },
+            "typography": {
+              "weight": 700,
+              "lineHeight": 1.25
             }
           },
           "hover": {
@@ -176,6 +184,10 @@
               "y": 2,
               "blur": 0,
               "color": "shadow"
+            },
+            "typography": {
+              "weight": 700,
+              "lineHeight": 1.25
             }
           },
           "selected": {
@@ -203,7 +215,11 @@
         },
         "field": {
           "default": {
-            "radius": 4
+            "radius": 4,
+            "typography": {
+              "weight": 400,
+              "lineHeight": 1.4
+            }
           },
           "invalid": {
             "border": "danger"
@@ -222,6 +238,10 @@
               "y": 8,
               "blur": 32,
               "color": "dialogShadow"
+            },
+            "typography": {
+              "weight": 700,
+              "lineHeight": 1.2
             }
           }
         },
@@ -240,7 +260,11 @@
         "menuItem": {
           "default": {
             "fill": "empty",
-            "border": "empty"
+            "border": "empty",
+            "typography": {
+              "weight": 600,
+              "lineHeight": 1.25
+            }
           },
           "selected": {
             "fill": "selected",
@@ -370,6 +394,10 @@
               "y": 3,
               "blur": 0,
               "color": "shadow"
+            },
+            "typography": {
+              "weight": 700,
+              "lineHeight": 1.25
             }
           },
           "hover": {
@@ -410,6 +438,10 @@
               "y": 3,
               "blur": 0,
               "color": "shadow"
+            },
+            "typography": {
+              "weight": 700,
+              "lineHeight": 1.25
             }
           },
           "hover": {
@@ -451,6 +483,10 @@
               "y": 2,
               "blur": 0,
               "color": "shadow"
+            },
+            "typography": {
+              "weight": 700,
+              "lineHeight": 1.25
             }
           },
           "selected": {
@@ -478,7 +514,11 @@
         },
         "field": {
           "default": {
-            "radius": 4
+            "radius": 4,
+            "typography": {
+              "weight": 400,
+              "lineHeight": 1.4
+            }
           },
           "invalid": {
             "border": "danger"
@@ -497,6 +537,10 @@
               "y": 8,
               "blur": 32,
               "color": "dialogShadow"
+            },
+            "typography": {
+              "weight": 700,
+              "lineHeight": 1.2
             }
           }
         },
@@ -515,7 +559,11 @@
         "menuItem": {
           "default": {
             "fill": "empty",
-            "border": "empty"
+            "border": "empty",
+            "typography": {
+              "weight": 600,
+              "lineHeight": 1.25
+            }
           },
           "selected": {
             "fill": "selected",

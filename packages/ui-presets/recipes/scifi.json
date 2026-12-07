@@ -2,7 +2,7 @@
   "format": "deziro-compiled-theme",
   "schemaVersion": 1,
   "id": "scifi",
-  "revision": "scoped-3",
+  "revision": "scoped-4",
   "name": "Sci-Fi",
   "author": "qiyuanhuakai",
   "license": "GPL-3.0-or-later",
@@ -95,7 +95,11 @@
         "button": {
           "default": {
             "fill": "buttonFill",
-            "border": "buttonBorder"
+            "border": "buttonBorder",
+            "typography": {
+              "weight": 600,
+              "lineHeight": 1.25
+            }
           },
           "hover": {
             "fill": "hoverFill",
@@ -123,6 +127,10 @@
               "from": "primaryFrom",
               "to": "primaryTo",
               "angle": 135
+            },
+            "typography": {
+              "weight": 700,
+              "lineHeight": 1.25
             }
           },
           "hover": {
@@ -139,7 +147,11 @@
             "fill": "tabSurface",
             "text": "tabInk",
             "border": "tabBorder",
-            "radius": 9
+            "radius": 9,
+            "typography": {
+              "weight": 600,
+              "lineHeight": 1.25
+            }
           },
           "selected": {
             "fill": "tabSelected",
@@ -160,7 +172,11 @@
         },
         "field": {
           "default": {
-            "fill": "surface"
+            "fill": "surface",
+            "typography": {
+              "weight": 400,
+              "lineHeight": 1.4
+            }
           },
           "invalid": {
             "border": "danger"
@@ -170,7 +186,11 @@
           "default": {
             "fill": "dialogFill",
             "border": "dialogBorder",
-            "radius": 14
+            "radius": 14,
+            "typography": {
+              "weight": 700,
+              "lineHeight": 1.2
+            }
           }
         },
         "menu": {
@@ -183,7 +203,11 @@
           "default": {
             "fill": "empty",
             "border": "empty",
-            "radius": 6
+            "radius": 6,
+            "typography": {
+              "weight": 600,
+              "lineHeight": 1.25
+            }
           },
           "selected": {
             "text": "onAccent",
@@ -313,7 +337,11 @@
         "button": {
           "default": {
             "fill": "buttonFill",
-            "border": "buttonBorder"
+            "border": "buttonBorder",
+            "typography": {
+              "weight": 600,
+              "lineHeight": 1.25
+            }
           },
           "hover": {
             "fill": "hoverFill",
@@ -341,6 +369,10 @@
               "from": "primaryFrom",
               "to": "primaryTo",
               "angle": 135
+            },
+            "typography": {
+              "weight": 700,
+              "lineHeight": 1.25
             }
           },
           "hover": {
@@ -357,7 +389,11 @@
             "fill": "tabSurface",
             "text": "tabInk",
             "border": "tabBorder",
-            "radius": 9
+            "radius": 9,
+            "typography": {
+              "weight": 600,
+              "lineHeight": 1.25
+            }
           },
           "selected": {
             "fill": "tabSelected",
@@ -378,7 +414,11 @@
         },
         "field": {
           "default": {
-            "fill": "surface"
+            "fill": "surface",
+            "typography": {
+              "weight": 400,
+              "lineHeight": 1.4
+            }
           },
           "invalid": {
             "border": "danger"
@@ -388,7 +428,11 @@
           "default": {
             "fill": "dialogFill",
             "border": "dialogBorder",
-            "radius": 14
+            "radius": 14,
+            "typography": {
+              "weight": 700,
+              "lineHeight": 1.2
+            }
           }
         },
         "menu": {
@@ -401,7 +445,11 @@
           "default": {
             "fill": "empty",
             "border": "empty",
-            "radius": 6
+            "radius": 6,
+            "typography": {
+              "weight": 600,
+              "lineHeight": 1.25
+            }
           },
           "selected": {
             "text": "onAccent",

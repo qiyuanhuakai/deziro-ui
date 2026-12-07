@@ -108,8 +108,10 @@ export function ThemeRoot({
   const opaque = material === "opaque";
   const tabOpacityFactor = surfaceOpacity !== undefined && Number.isFinite(surfaceOpacity) && tokens.tabSurfaceOpacityReference
     ? Math.min(100, Math.max(0, surfaceOpacity)) / tokens.tabSurfaceOpacityReference : undefined;
+  const typography = Object.entries(theme.recipes ?? {}).map(([name, recipe]) => [name, recipe?.default?.typography]);
   const layout = JSON.stringify([theme.id, theme.mode, density, dir, tokens.fontSize, tokens.letterSpacing, tokens.controlHeight,
-    tokens.controlPadding, tokens.borderWidth, tokens.tabHeight, tokens.tabBorderWidth, tokens.fontFamilies, tokens.monospaceFontFamilies]);
+    tokens.controlPadding, tokens.borderWidth, tokens.tabHeight, tokens.tabBorderWidth, tokens.fontFamilies, tokens.monospaceFontFamilies,
+    typography]);
   const recipeTheme = theme.recipes ? {
     colors: { ...theme.colors, ...tokens }, recipes: theme.recipes,
     opaque, blur: tokens.blur, strength: tokens.blurStrength, saturation: tokens.backdropSaturation, tabOpacityFactor,

@@ -17,6 +17,14 @@ const windowTreatments = {
   Mica: [8, "blur(20px) saturate(1.4)", false, false],
   Acrylic: [8, "blur(40px) saturate(2.2)", false, false],
 };
+const fontWeights = {
+  FlatWhite: [600, 600, 700, 500],
+  "Liquid Glass": [600, 600, 700, 500],
+  "Sci-Fi": [700, 600, 700, 600],
+  Retro: [700, 700, 700, 600],
+  Mica: [600, 600, 600, 500],
+  Acrylic: [600, 600, 600, 500],
+};
 
 function rgba(color) {
   const match = color.match(/^rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?\)$/);
@@ -72,6 +80,14 @@ export async function verifyScopedContrast(page) {
   const title = dialog.getByRole("heading", { name: "Signal editor" });
   const headingColors = [];
   const measurements = [];
+  async function assertTypography(locator, weight, height, name) {
+    const font = await locator.evaluate(element => {
+      const style = getComputedStyle(element);
+      return [Number(style.fontWeight), parseFloat(style.lineHeight) / parseFloat(style.fontSize)];
+    });
+    assert.equal(font[0], weight, `${name} font weight`);
+    assert.ok(Math.abs(font[1] - height) < .01, `${name} line height ${font[1]}, expected ${height}`);
+  }
   const background = color => page.locator("body").evaluate((body, backgroundColor) => {
     body.style.backgroundColor = backgroundColor;
   }, color);
@@ -104,6 +120,10 @@ export async function verifyScopedContrast(page) {
         });
         assert.deepEqual(windowPaint, windowTreatments[theme], `${theme} ${mode} window geometry and paint`);
         await textContrast(windowSurface, "window text", theme, mode);
+        const [actionWeight, tabWeight, titleWeight, optionWeight] = fontWeights[theme];
+        await assertTypography(trigger, actionWeight, 1.25, `${theme} ${mode} primary button`);
+        await assertTypography(overview, tabWeight, 1.25, `${theme} ${mode} tab`);
+        await assertTypography(field, 400, 1.4, `${theme} ${mode} field`);
         await page.mouse.move(0, 0);
         await textContrast(trigger, "primary button", theme, mode);
         await trigger.hover();
@@ -150,9 +170,11 @@ export async function verifyScopedContrast(page) {
           ratio: Math.min(...surrounding.map(sample => contrast(rgba(focus.outlineColor), sample))) });
         await editor.click();
         await dialog.waitFor();
+        await assertTypography(title, titleWeight, 1.2, `${theme} ${mode} dialog title`);
         await textContrast(title, "dialog title", theme, mode);
         await dialog.getByRole("button", { name: "Track direction", exact: true }).click();
         const list = dialog.getByRole("listbox", { name: "Track direction" });
+        await assertTypography(list.getByRole("option", { selected: true }), optionWeight, 1.25, `${theme} ${mode} option`);
         await textContrast(list.getByRole("option", { selected: true }), "selected menu item", theme, mode);
         await textContrast(list.getByRole("option", { selected: false }), "unselected menu item", theme, mode);
         await page.keyboard.press("Escape");

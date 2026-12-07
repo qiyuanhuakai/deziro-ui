@@ -74,6 +74,15 @@
       "uniqueItems": true,
       "items": { "type": "string", "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} ._'-]{0,95}$" }
     },
+    "typography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["weight", "lineHeight"],
+      "properties": {
+        "weight": { "type": "integer", "minimum": 100, "maximum": 900, "multipleOf": 100 },
+        "lineHeight": { "type": "number", "minimum": 1, "maximum": 2 }
+      }
+    },
     "tokens": {
       "type": "object",
       "additionalProperties": false,
@@ -84,6 +93,12 @@
         "letterSpacing": { "type": "number", "minimum": 0, "maximum": 4 },
         "fontFamilies": { "$ref": "#/definitions/fontStack" },
         "monospaceFontFamilies": { "$ref": "#/definitions/fontStack" },
+        "typography": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/definitions/tokenName" },
+          "maxProperties": 16,
+          "additionalProperties": { "$ref": "#/definitions/typography" }
+        },
         "colors": {
           "type": "object",
           "propertyNames": { "$ref": "#/definitions/tokenName" },
@@ -138,6 +153,7 @@
         "text": { "$ref": "#/definitions/tokenName" },
         "border": { "$ref": "#/definitions/tokenName" },
         "radius": { "$ref": "#/definitions/tokenName" },
+        "typography": { "$ref": "#/definitions/tokenName" },
         "backdropBlur": { "$ref": "#/definitions/tokenName" },
         "backdropSaturation": { "type": "number", "minimum": 0, "maximum": 3 },
         "opaqueFill": { "$ref": "#/definitions/tokenName" }

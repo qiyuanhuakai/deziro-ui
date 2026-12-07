@@ -146,15 +146,33 @@ an opaque color. Reducible backdrops use that color when the host selects
 an opaque appearance or the OS requests reduced transparency. The React
 renderer also uses it when backdrop filters are unavailable. Forced colors
 use the browser's Canvas and CanvasText. In Native, scoped controls respond
-to MyGO's live high-contrast and text-scale signals. Native transitions are
-governed by MyGO's window-level reduce-motion preference. The engine offers
-that setting for the entire window.
+to MyGO's live high-contrast and text-scale signals.
+
+Native `RadialMenuWithReducedMotion` and `PickerStyle.WithReducedMotion`
+apply to one pattern instance. They settle the library's radial highlight
+and picker row color changes immediately while neighboring patterns keep
+their transitions. Both patterns also follow the live desktop reduce-motion
+preference. The local options affect only these library-owned transitions.
+MyGO's setting for transitions supplied by the host still applies to the
+whole window, and a host can suppress an individual element transition
+with `ui.Animate(nil)`.
 
 `letterSpacing` is optional and can be overridden per mode. React inherits
 it inside the theme. Native applies it to built-in controls and exposes
 `Kit.LetterSpacing()` for host-drawn labels.
 
-Native font weights and line heights, detailed layout and the remaining
-host-specific legacy effects still need migration. See the
+Author `tokens.typography` supplies named text roles. Each value sets a
+`weight` in steps of 100 from 100 through 900 and a unitless `lineHeight`
+from 1 through 2. A mode can replace a complete role. A recipe references
+the role in its default paint, keeping text geometry stable while it changes
+interactive state. Both renderers apply those metrics to action and tab
+labels, field values, choice labels, and dialog titles. In a React
+`DialogView`, a title uses this treatment when it is an `h2` directly
+inside the standard dialog content element. Host-rendered card and window
+content own their typography and layout. An omitted role preserves the
+renderer or consumer's existing defaults.
+
+The separate legacy CSS and sampled Native widget catalog still supply
+detailed layout and product-specific effects. See the
 [architecture specification](specs/general-purpose-multitheme-library.md)
 for the six-theme migration and parity requirements.

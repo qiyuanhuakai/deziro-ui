@@ -45,6 +45,15 @@ type radialSector struct {
 // RadialMenu lays out two bands of clipped button sectors. The caller supplies
 // the items and actions and chooses whether the ring sits against a surface edge.
 func RadialMenu(options RadialMenuOptions) {
+	radialMenu(options, false)
+}
+
+// RadialMenuWithReducedMotion applies highlight colors immediately in this menu.
+func RadialMenuWithReducedMotion(options RadialMenuOptions) {
+	radialMenu(options, true)
+}
+
+func radialMenu(options RadialMenuOptions, reduceMotion bool) {
 	ring := ui.Box().Style(style.Width(style.Percent(100)), style.Grow(1), style.MinHeight(0), style.Overflow(style.Clip))
 	if options.Label != "" {
 		ring.Role(ui.RoleGroup).Label(options.Label)
@@ -55,15 +64,16 @@ func RadialMenu(options RadialMenuOptions) {
 			ui.Dynamic(func() {
 				bounds := size.Get()
 				if bounds.Width > 0 && bounds.Height > 0 {
-					drawRadialBand(options.Dock, bounds, options.Fill, band, index == 1)
+					drawRadialBand(options, bounds, band, index == 1, reduceMotion)
 				}
 			})
 		}
 	})
 }
 
-func drawRadialBand(dock RadialDock, size ui.Size, tint style.Color, band RadialBand, outer bool) {
+func drawRadialBand(options RadialMenuOptions, size ui.Size, band RadialBand, outer, reduceMotion bool) {
 	context := ui.Current()
+	dock, tint := options.Dock, options.Fill
 	var items []RadialItem
 	if band.Items != nil {
 		items = band.Items()
@@ -89,7 +99,7 @@ func drawRadialBand(dock RadialDock, size ui.Size, tint style.Color, band Radial
 				item.Select()
 			}
 		})
-		fill := ui.AnimateColorTo(func() style.Color {
+		target := func() style.Color {
 			if active() {
 				return style.Palette.Accent
 			}
@@ -97,7 +107,21 @@ func drawRadialBand(dock RadialDock, size ui.Size, tint style.Color, band Radial
 				return style.Palette.SurfaceHover
 			}
 			return tint
-		}, ui.Animation{Duration: 140 * time.Millisecond})
+		}
+		fill := ui.NewAnimatedColor(ui.Untrack(target), ui.Animation{Duration: 140 * time.Millisecond})
+		type highlight struct {
+			color  style.Color
+			reduce bool
+		}
+		ui.Watch(func() highlight {
+			return highlight{target(), reduceMotion || context.Preferences().ReduceMotion}
+		}, func(now, _ highlight) {
+			if now.reduce {
+				fill.Jump(now.color)
+			} else {
+				fill.Set(now.color)
+			}
+		})
 		ui.Watch(fill.Get, func(_, _ style.Color) { button.Repaint() })
 		text := func() style.Color {
 			if active() {

@@ -76,6 +76,16 @@ func (k Kit) LetterSpacing() float32 {
 	return 0
 }
 
+func (k Kit) textStyle(component string) style.Attr {
+	spacing := style.LetterSpacing(k.LetterSpacing())
+	if k.recipes != nil {
+		if typography := k.recipes.components[component]["default"].Typography; typography != nil {
+			return style.Of(spacing, style.FontWeight(style.Weight(typography.Weight)), style.LineHeight(typography.LineHeight))
+		}
+	}
+	return spacing
+}
+
 // WithInterfaceFont applies a host-selected font to this kit's UI labels.
 func (k Kit) WithInterfaceFont(family string) Kit {
 	k.interfaceFont = strings.TrimSpace(family)
@@ -189,12 +199,19 @@ func (k Kit) styleButtonPart(c *ui.Context, button ui.Element, options ButtonOpt
 					}))
 			}))
 	button.Children(func() {
+		component := "button"
+		if options.Primary {
+			component = "primaryButton"
+		}
+		if tab && k.recipes != nil && k.recipes.components["tab"] != nil {
+			component = "tab"
+		}
 		label := ui.Text(func() string {
 			if options.visualLabel != nil {
 				return options.visualLabel()
 			}
 			return options.Label
-		}).Style(style.LetterSpacing(k.LetterSpacing())).PassThrough(true)
+		}).Style(k.textStyle(component)).PassThrough(true)
 		if tab {
 			label.Style(style.Font(func() string { return k.Theme(c).Font }))
 		}
@@ -276,7 +293,7 @@ func (k Kit) Field(c *ui.Context, value *ui.Signal[string], options FieldOptions
 
 func (k Kit) paintField(c *ui.Context, field ui.Element, options FieldOptions) ui.Element {
 	height, padding := k.controlDimensions()
-	return field.DimDisabled(false).FocusRing(true).Style(style.Height(height), style.PaddingX(padding), style.LetterSpacing(k.LetterSpacing()),
+	return field.DimDisabled(false).FocusRing(true).Style(style.Height(height), style.PaddingX(padding), k.textStyle("field"),
 		style.Dynamic(func() style.Attr {
 			palette := k.Theme(c)
 			contrast := k.recipes != nil && c.Preferences().HighContrast

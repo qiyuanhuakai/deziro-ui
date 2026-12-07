@@ -2,11 +2,19 @@
   "format": "deziro-theme",
   "schemaVersion": 1,
   "id": "scifi",
-  "revision": "scoped-3",
+  "revision": "scoped-4",
   "name": "Sci-Fi",
   "author": "qiyuanhuakai",
   "license": "GPL-3.0-or-later",
   "tokens": {
+    "typography": {
+      "action": {"weight": 600, "lineHeight": 1.25},
+      "primaryAction": {"weight": 700, "lineHeight": 1.25},
+      "tab": {"weight": 600, "lineHeight": 1.25},
+      "fieldValue": {"weight": 400, "lineHeight": 1.4},
+      "option": {"weight": 600, "lineHeight": 1.25},
+      "dialogTitle": {"weight": 700, "lineHeight": 1.2}
+    },
     "letterSpacing": 0.26,
     "fontFamilies": ["Orbitron", "Rajdhani", "Segoe UI Variable Text", "Segoe UI", "Noto Sans", "Noto Sans CJK SC", "sans-serif"],
     "monospaceFontFamilies": ["JetBrains Mono", "Cascadia Code", "Noto Sans Mono", "Consolas", "monospace"],
@@ -112,7 +120,7 @@
       "default": {"gradient": {"from": "windowFrom", "to": "windowTo", "angle": 165}, "shadow": {"x": 0, "y": 14, "blur": 32, "color": "windowShadow"}, "radius": "windowCorner", "backdropBlur": "windowBlur", "opaqueFill": "background"}
     },
     "button": {
-      "default": { "fill": "buttonFill", "border": "buttonBorder" },
+      "default": { "typography": "action", "fill": "buttonFill", "border": "buttonBorder" },
       "hover": { "fill": "hoverFill", "border": "hoverBorder" },
       "pressed": {
         "gradient": { "from": "primaryFrom", "to": "primaryTo", "angle": 135 },
@@ -121,7 +129,7 @@
       "disabled": { "fill": "disabledFill", "text": "muted" }
     },
     "primaryButton": {
-      "default": {
+      "default": { "typography": "primaryAction",
         "gradient": { "from": "primaryFrom", "to": "primaryTo", "angle": 135 },
         "border": "primaryBorder", "text": "onAccent"
       },
@@ -129,24 +137,24 @@
       "disabled": { "fill": "disabledFill", "border": "buttonBorder", "text": "muted" }
     },
     "tab": {
-      "default": { "fill": "tabSurface", "text": "tabInk", "border": "tabBorder", "radius": "tabCorner" },
+      "default": { "typography": "tab", "fill": "tabSurface", "text": "tabInk", "border": "tabBorder", "radius": "tabCorner" },
       "selected": { "fill": "tabSelected", "text": "tabSelectedInk", "border": "tabSelectedBorder" },
       "hover": { "border": "focus" },
       "pressed": { "border": "tabSelectedBorder" },
       "disabled": { "fill": "tabSurface", "text": "muted", "border": "tabBorder" }
     },
     "field": {
-      "default": { "fill": "surface" },
+      "default": { "typography": "fieldValue", "fill": "surface" },
       "invalid": { "border": "danger" }
     },
     "dialog": {
-      "default": { "fill": "dialogFill", "border": "dialogBorder", "radius": "panelCorner" }
+      "default": { "typography": "dialogTitle", "fill": "dialogFill", "border": "dialogBorder", "radius": "panelCorner" }
     },
     "menu": {
       "default": { "fill": "popup", "border": "menuBorder" }
     },
     "menuItem": {
-      "default": { "fill": "empty", "border": "empty", "radius": "optionCorner" },
+      "default": { "typography": "option", "fill": "empty", "border": "empty", "radius": "optionCorner" },
       "hover": { "fill": "selected", "text": "text" },
       "selected": { "gradient": { "from": "optionFrom", "to": "optionTo", "angle": 135 }, "text": "onAccent" }
     },

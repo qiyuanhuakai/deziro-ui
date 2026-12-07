@@ -9,6 +9,7 @@ type Paint = Partial<Record<typeof parts[number], string>> & {
   backdropBlur?: number;
   backdropSaturation?: number;
   opaqueFill?: string;
+  typography?: { weight: number; lineHeight: number };
 };
 type ComponentRecipe = Partial<Record<typeof states[number], Paint>>;
 type RecipeComponent = "button" | "primaryButton" | "tab" | "field" | "dialog" | "menu" | "menuItem" | "card" | "window";
@@ -41,6 +42,17 @@ export function useRecipeStyle(component: RecipeComponent, fallback?: RecipeComp
   const radius = recipe.default?.radius;
   if (typeof radius === "number" && radius >= 0 && radius <= 64) {
     style.borderRadius = `${radius}px`;
+  }
+  const typography = recipe.default?.typography;
+  if (typography && typography.weight % 100 === 0 && typography.weight >= 100 && typography.weight <= 900 &&
+      typography.lineHeight >= 1 && typography.lineHeight <= 2) {
+    if (component === "dialog") {
+      style["--deziro-dialog-title-weight"] = String(typography.weight);
+      style["--deziro-dialog-title-line-height"] = String(typography.lineHeight);
+    } else {
+      style.fontWeight = String(typography.weight);
+      style.lineHeight = String(typography.lineHeight);
+    }
   }
   const saturation = recipe.default?.backdropSaturation;
   const blur = recipe.default?.backdropBlur ?? (saturation !== undefined ? theme.blur : undefined);

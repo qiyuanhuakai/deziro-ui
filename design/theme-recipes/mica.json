@@ -2,11 +2,19 @@
   "format": "deziro-theme",
   "schemaVersion": 1,
   "id": "mica",
-  "revision": "scoped-3",
+  "revision": "scoped-4",
   "name": "Mica",
   "author": "DezirClip contributors, derived from tiez-clipboard",
   "license": "GPL-3.0-only",
   "tokens": {
+    "typography": {
+      "action": {"weight": 500, "lineHeight": 1.25},
+      "primaryAction": {"weight": 600, "lineHeight": 1.25},
+      "tab": {"weight": 600, "lineHeight": 1.25},
+      "fieldValue": {"weight": 400, "lineHeight": 1.4},
+      "option": {"weight": 500, "lineHeight": 1.25},
+      "dialogTitle": {"weight": 600, "lineHeight": 1.2}
+    },
     "fontFamilies": ["Segoe UI Variable Text", "Segoe UI", "Inter", "Noto Sans", "Noto Sans CJK SC", "Microsoft YaHei", "sans-serif"],
     "monospaceFontFamilies": ["Cascadia Code", "Cascadia Mono", "JetBrains Mono", "Noto Sans Mono", "Consolas", "monospace"],
     "colors": {
@@ -117,7 +125,7 @@
       "default": {"fill": "windowTint", "radius": "windowCorner", "backdropBlur": "windowBlur", "opaqueFill": "background", "backdropSaturation": 1.4}
     },
     "button": {
-      "default": {
+      "default": { "typography": "action",
         "fill": "button",
         "border": "controlBorder",
         "shadow": {
@@ -156,7 +164,7 @@
       }
     },
     "primaryButton": {
-      "default": {
+      "default": { "typography": "primaryAction",
         "fill": "accent",
         "text": "onAccent",
         "border": "empty"
@@ -173,14 +181,14 @@
       }
     },
     "tab": {
-      "default": { "fill": "tabSurface", "text": "tabInk", "border": "tabBorder", "radius": "tabCorner" },
+      "default": { "typography": "tab", "fill": "tabSurface", "text": "tabInk", "border": "tabBorder", "radius": "tabCorner" },
       "selected": { "fill": "tabSelected", "text": "tabSelectedInk", "border": "tabSelectedBorder" },
       "hover": { "border": "focus" },
       "pressed": { "border": "tabSelectedBorder" },
       "disabled": { "fill": "tabSurface", "text": "muted", "border": "tabBorder" }
     },
     "field": {
-      "default": {
+      "default": { "typography": "fieldValue",
         "border": "controlBorder",
         "radius": "fieldCorner"
       },
@@ -192,7 +200,7 @@
       }
     },
     "dialog": {
-      "default": {
+      "default": { "typography": "dialogTitle",
         "fill": "dialog",
         "border": "dialogBorder",
         "radius": "panelCorner",
@@ -218,7 +226,7 @@
       }
     },
     "menuItem": {
-      "default": {
+      "default": { "typography": "option",
         "fill": "empty",
         "border": "empty",
         "radius": "optionCorner"

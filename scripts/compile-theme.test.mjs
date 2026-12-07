@@ -61,6 +61,10 @@ test("schema errors reject the whole document", () => {
     [source => { source.recipes.window = { default: { opaqueFill: "missing" } }; }, /opaqueFill must reference an opaque color/],
     [source => { source.tokens.colors.badFallback = "#ffffff88"; source.recipes.window = { default: { opaqueFill: "badFallback" } }; }, /opaqueFill must reference an opaque color/],
     [source => { source.recipes.card.default.opaqueFill = "accent"; }, /card does not support opaqueFill/],
+    [source => { source.tokens.typography = { action: { weight: 425, lineHeight: 1.2 } }; }, /typography\/action\/weight/],
+    [source => { source.tokens.typography = { action: { weight: 600, lineHeight: 3 } }; }, /typography\/action\/lineHeight/],
+    [source => { source.recipes.field.default = { typography: "missing" }; }, /unknown typography role/],
+    [source => { source.recipes.card.default.typography = "action"; }, /has no library-owned text role|does not have a library-owned text role/],
     [source => { source.recipes.button = { default: { shadow: {x: 3, y: 3, blur: -1, color: "text"} } }; }, /shadow\/blur/],
     [source => { source.recipes.card.default.shadow = {x: 3, y: 3, blur: 0, color: "missing"}; }, /shadow uses unknown color/],
     [source => { source.recipes.primaryButton.default = { gradient: { from: "missing", to: "focus", angle: 135 } }; }, /gradient uses unknown color/],
@@ -71,6 +75,16 @@ test("schema errors reject the whole document", () => {
     edit(source);
     assert.throws(() => compileTheme(source), error);
   }
+});
+
+test("typography resolves the component role after mode overrides", () => {
+  const source = structuredClone(fixture);
+  source.tokens.typography = { action: { weight: 600, lineHeight: 1.25 } };
+  source.modes.dark.typography = { action: { weight: 700, lineHeight: 1.4 } };
+  source.recipes.primaryButton.default.typography = "action";
+  const { modes } = compileTheme(source);
+  assert.deepEqual(modes.light.recipes.primaryButton.default.typography, { weight: 600, lineHeight: 1.25 });
+  assert.deepEqual(modes.dark.recipes.primaryButton.default.typography, { weight: 700, lineHeight: 1.4 });
 });
 
 test("backdrop strength inherits and can be turned off in one mode", () => {

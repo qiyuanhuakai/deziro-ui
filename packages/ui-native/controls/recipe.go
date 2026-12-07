@@ -21,6 +21,12 @@ type paintRoles struct {
 	BackdropBlur       *float32
 	BackdropSaturation *float32
 	OpaqueFill         string
+	Typography         *typographyRoles
+}
+
+type typographyRoles struct {
+	Weight     int
+	LineHeight float32
 }
 
 type gradientRoles struct {
@@ -245,6 +251,17 @@ func (m compiledMode) kit() (Kit, error) {
 			}
 			if roles.OpaqueFill != "" && (state != "default" || !material || colors[roles.OpaqueFill].A != 255) {
 				return Kit{}, fmt.Errorf("invalid opaque fill in %s.%s", component, state)
+			}
+			if text := roles.Typography; text != nil {
+				switch component {
+				case "button", "primaryButton", "tab", "field", "dialog", "menuItem":
+				default:
+					return Kit{}, fmt.Errorf("%s has no library-owned text role", component)
+				}
+				if state != "default" || text.Weight < 100 || text.Weight > 900 || text.Weight%100 != 0 ||
+					text.LineHeight < 1 || text.LineHeight > 2 {
+					return Kit{}, fmt.Errorf("invalid typography in %s.%s", component, state)
+				}
 			}
 		}
 	}

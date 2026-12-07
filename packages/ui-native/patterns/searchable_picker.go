@@ -13,6 +13,12 @@ type PickerStyle struct {
 	Transition time.Duration
 }
 
+// WithReducedMotion returns a style whose picker rows change color immediately.
+func (appearance PickerStyle) WithReducedMotion() PickerStyle {
+	appearance.Transition = 0
+	return appearance
+}
+
 type PickerItem struct {
 	Label, Detail string
 }
@@ -58,7 +64,14 @@ func PickerRow(item PickerItem, selected func() bool, appearance PickerStyle) ui
 		style.Hover(style.Background(appearance.Selection)),
 	)
 	if appearance.Transition > 0 {
-		row.Style(ui.Animate(&ui.Transition{Colors: true, Animation: ui.Animation{Duration: appearance.Transition}}))
+		context := ui.Current()
+		transition := ui.Transition{Colors: true, Animation: ui.Animation{Duration: appearance.Transition}}
+		row.Style(style.Dynamic(func() style.Attr {
+			if context.Preferences().ReduceMotion {
+				return ui.Animate(nil)
+			}
+			return ui.Animate(&transition)
+		}))
 	}
 	return row.Children(func() {
 		ui.Text(item.Label).Style(style.FontSize(13), style.TextColor(style.Palette.Text), style.SingleLine(true))

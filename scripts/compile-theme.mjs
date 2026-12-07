@@ -14,6 +14,7 @@ const paintParts = ["fill", "text", "border"];
 const states = ["default", "selected", "hover", "pressed", "invalid", "disabled"];
 const components = ["button", "primaryButton", "tab", "field", "dialog", "menu", "menuItem", "card", "window"];
 const materialComponents = new Set(["dialog", "menu", "window"]);
+const textComponents = new Set(["button", "primaryButton", "tab", "field", "dialog", "menuItem"]);
 const gradientComponents = new Set(["button", "primaryButton", "tab", "menuItem", "card", "window"]);
 
 function resolveTokens(entries, required, mode, type, readValue) {
@@ -42,6 +43,7 @@ export function compileTheme(source) {
   const compiled = { format: "deziro-compiled-theme", schemaVersion: 1, id, revision, name, author, license, modes: {} };
   for (const mode of ["light", "dark"]) {
     const overrides = modes[mode];
+    const typography = { ...tokens.typography, ...overrides.typography };
     const colors = resolveTokens({ ...tokens.colors, ...overrides.colors }, coreColors, mode, "color", color => color.toLowerCase());
     const popupFallback = colors.popupFallback ?? colors.surface;
     if (popupFallback.length === 9 && !popupFallback.endsWith("ff")) {
@@ -111,6 +113,13 @@ export function compileTheme(source) {
         if (authored.backdropSaturation !== undefined) {
           if (!materialComponents.has(component)) throw new Error(`${mode} ${component} does not support backdrop saturation`);
           paint.backdropSaturation = authored.backdropSaturation;
+        }
+        if (authored.typography !== undefined) {
+          if (!textComponents.has(component)) throw new Error(`${mode} ${component} does not have a library-owned text role`);
+          if (!Object.hasOwn(typography, authored.typography)) {
+            throw new Error(`${mode} ${component}.${state} uses unknown typography role ${JSON.stringify(authored.typography)}`);
+          }
+          paint.typography = typography[authored.typography];
         }
         recipe[state] = paint;
       }

@@ -2,11 +2,19 @@
   "format": "deziro-theme",
   "schemaVersion": 1,
   "id": "retro",
-  "revision": "scoped-3",
+  "revision": "scoped-4",
   "name": "Retro",
   "author": "DezirClip contributors, derived from tiez-clipboard",
   "license": "GPL-3.0-only",
   "tokens": {
+    "typography": {
+      "action": {"weight": 700, "lineHeight": 1.25},
+      "primaryAction": {"weight": 700, "lineHeight": 1.25},
+      "tab": {"weight": 700, "lineHeight": 1.25},
+      "fieldValue": {"weight": 400, "lineHeight": 1.4},
+      "option": {"weight": 600, "lineHeight": 1.25},
+      "dialogTitle": {"weight": 700, "lineHeight": 1.2}
+    },
     "fontFamilies": ["Cascadia Mono", "JetBrains Mono", "Noto Sans Mono", "Courier New", "Courier", "monospace", "sans-serif"],
     "monospaceFontFamilies": ["Cascadia Mono", "JetBrains Mono", "Noto Sans Mono", "Consolas", "Courier New", "monospace"],
     "colors": {
@@ -101,7 +109,7 @@
       "default": {"fill": "background", "shadow": {"x": 4, "y": 4, "blur": 0, "color": "shadow"}, "radius": "windowCorner", "backdropBlur": "windowBlur", "opaqueFill": "background"}
     },
     "button": {
-      "default": {
+      "default": { "typography": "action",
         "fill": "button",
         "shadow": {
           "x": 3,
@@ -139,7 +147,7 @@
       }
     },
     "primaryButton": {
-      "default": {
+      "default": { "typography": "primaryAction",
         "fill": "accent",
         "text": "onAccent",
         "border": "border",
@@ -179,7 +187,7 @@
       }
     },
     "tab": {
-      "default": {
+      "default": { "typography": "tab",
         "fill": "tabSurface", "text": "tabInk", "border": "tabBorder", "radius": "tabCorner",
         "shadow": { "x": 2, "y": 2, "blur": 0, "color": "shadow" }
       },
@@ -192,7 +200,7 @@
       "disabled": { "fill": "tabSurface", "text": "muted", "border": "tabBorder" }
     },
     "field": {
-      "default": {
+      "default": { "typography": "fieldValue",
         "radius": "fieldCorner"
       },
       "invalid": {
@@ -203,7 +211,7 @@
       }
     },
     "dialog": {
-      "default": {
+      "default": { "typography": "dialogTitle",
         "fill": "dialog",
         "border": "dialogBorder",
         "radius": "dialogCorner",
@@ -228,7 +236,7 @@
       }
     },
     "menuItem": {
-      "default": {
+      "default": { "typography": "option",
         "fill": "empty",
         "border": "empty"
       },

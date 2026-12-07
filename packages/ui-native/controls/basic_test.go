@@ -106,6 +106,76 @@ func TestWindowSurfaceFollowsPreferencesWithoutReplacingFocusedInput(t *testing.
 	check(ui.Preferences{}, initial)
 }
 
+func TestAuthoredWeightAndLineHeightReachText(t *testing.T) {
+	kit := func(weight int, lineHeight float32) Kit {
+		appearance := ui.LightTheme()
+		appearance.Font = "Arial, DejaVu Sans, sans-serif"
+		appearance.FontSize = 16
+		appearance.Surface, appearance.Text = style.Hex("#ffffff"), style.Hex("#000000")
+		font := &typographyRoles{Weight: weight, LineHeight: lineHeight}
+		return Kit{appearance: appearance, recipes: &recipeBook{
+			components: map[string]map[string]paintRoles{
+				"button": {"default": {Typography: font}},
+				"dialog": {"default": {Typography: font}},
+			},
+			borderWidth: 1, controlHeight: 39, controlPadding: 6,
+		}}
+	}
+	regular, bold := kit(400, 1), kit(700, 1.8)
+	view := ui.NewTester(func() {
+		c := ui.Current()
+		ui.Row().Style(style.Gap(4)).Children(func() {
+			for _, test := range []struct {
+				label string
+				kit   Kit
+			}{{"Regular", regular}, {"Bold", bold}} {
+				test.kit.Scope(c).Children(func() {
+					test.kit.Button(c, ButtonOptions{Label: test.label, visualLabel: func() string { return "Theme" }}).
+						Style(style.Width(125))
+				})
+			}
+		})
+	}, 280, 60)
+	image := view.Image()
+	ink := func(label string) int {
+		t.Helper()
+		bounds, found := view.Find(label)
+		if !found {
+			t.Fatalf("missing %s button", label)
+		}
+		count := 0
+		for y := int(bounds.Y) + 4; y < int(bounds.Y+bounds.H)-4; y++ {
+			for x := int(bounds.X) + 4; x < int(bounds.X+bounds.W)-4; x++ {
+				pixel := image.RGBAAt(x, y)
+				if pixel.R < 128 && pixel.G < 128 && pixel.B < 128 {
+					count++
+				}
+			}
+		}
+		return count
+	}
+	if normal, strong := ink("Regular"), ink("Bold"); normal == 0 || strong <= normal {
+		t.Fatalf("authored button weight painted %d regular and %d bold ink pixels", normal, strong)
+	}
+	const title = "Project settings\nReview preferences"
+	measure := func(kit Kit) float32 {
+		t.Helper()
+		open := ui.NewSignal(true)
+		view := ui.NewTester(func() {
+			c := ui.Current()
+			kit.Scope(c).Children(func() { kit.Dialog(c, open, title, func() {}) })
+		}, 350, 200)
+		bounds, found := view.Find(title)
+		if !found {
+			t.Fatal("missing dialog title")
+		}
+		return bounds.H
+	}
+	if short, tall := measure(regular), measure(bold); tall <= short+8 {
+		t.Fatalf("authored line height laid out headings at %v and %v DIP", short, tall)
+	}
+}
+
 func TestTabsRetainTriggersAndRestoreFocus(t *testing.T) {
 	selected := ui.NewSignal("emoji")
 	var picks []string

@@ -2,7 +2,7 @@
   "format": "deziro-compiled-theme",
   "schemaVersion": 1,
   "id": "acrylic",
-  "revision": "scoped-3",
+  "revision": "scoped-4",
   "name": "Acrylic",
   "author": "DezirClip contributors, derived from tiez-clipboard",
   "license": "GPL-3.0-only",
@@ -101,6 +101,10 @@
               "y": 2,
               "blur": 4,
               "color": "buttonShadow"
+            },
+            "typography": {
+              "weight": 500,
+              "lineHeight": 1.25
             }
           },
           "hover": {
@@ -135,7 +139,11 @@
           "default": {
             "fill": "accent",
             "text": "onAccent",
-            "border": "empty"
+            "border": "empty",
+            "typography": {
+              "weight": 600,
+              "lineHeight": 1.25
+            }
           },
           "hover": {
             "fill": "accentHover"
@@ -153,7 +161,11 @@
             "fill": "tabSurface",
             "text": "tabInk",
             "border": "tabBorder",
-            "radius": 6
+            "radius": 6,
+            "typography": {
+              "weight": 600,
+              "lineHeight": 1.25
+            }
           },
           "selected": {
             "fill": "tabSelected",
@@ -175,7 +187,11 @@
         "field": {
           "default": {
             "border": "controlBorder",
-            "radius": 8
+            "radius": 8,
+            "typography": {
+              "weight": 400,
+              "lineHeight": 1.4
+            }
           },
           "invalid": {
             "border": "danger"
@@ -194,6 +210,10 @@
               "y": 8,
               "blur": 32,
               "color": "dialogShadow"
+            },
+            "typography": {
+              "weight": 600,
+              "lineHeight": 1.2
             }
           }
         },
@@ -214,7 +234,11 @@
           "default": {
             "fill": "empty",
             "border": "empty",
-            "radius": 6
+            "radius": 6,
+            "typography": {
+              "weight": 500,
+              "lineHeight": 1.25
+            }
           },
           "selected": {
             "fill": "selected"
@@ -350,6 +374,10 @@
               "y": 2,
               "blur": 4,
               "color": "buttonShadow"
+            },
+            "typography": {
+              "weight": 500,
+              "lineHeight": 1.25
             }
           },
           "hover": {
@@ -384,7 +412,11 @@
           "default": {
             "fill": "accent",
             "text": "onAccent",
-            "border": "empty"
+            "border": "empty",
+            "typography": {
+              "weight": 600,
+              "lineHeight": 1.25
+            }
           },
           "hover": {
             "fill": "accentHover"
@@ -402,7 +434,11 @@
             "fill": "tabSurface",
             "text": "tabInk",
             "border": "tabBorder",
-            "radius": 6
+            "radius": 6,
+            "typography": {
+              "weight": 600,
+              "lineHeight": 1.25
+            }
           },
           "selected": {
             "fill": "tabSelected",
@@ -424,7 +460,11 @@
         "field": {
           "default": {
             "border": "controlBorder",
-            "radius": 8
+            "radius": 8,
+            "typography": {
+              "weight": 400,
+              "lineHeight": 1.4
+            }
           },
           "invalid": {
             "border": "danger"
@@ -443,6 +483,10 @@
               "y": 8,
               "blur": 32,
               "color": "dialogShadow"
+            },
+            "typography": {
+              "weight": 600,
+              "lineHeight": 1.2
             }
           }
         },
@@ -463,7 +507,11 @@
           "default": {
             "fill": "empty",
             "border": "empty",
-            "radius": 6
+            "radius": 6,
+            "typography": {
+              "weight": 500,
+              "lineHeight": 1.25
+            }
           },
           "selected": {
             "fill": "selected"

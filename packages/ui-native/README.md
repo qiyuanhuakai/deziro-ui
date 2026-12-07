@@ -7,6 +7,9 @@ once, bind editable values through `ui.Signal`, and register callbacks
 such as `OnClick` or `OnChange` on the returned elements. NewKit accepts
 a caller-supplied palette and widget styles.
 
+If you use v0.5, follow the [v0.6.1 migration guide](../../docs/mygo-native-migration.md)
+for the Go module upgrade, view changes, and retained input and settings examples.
+
 ```go
 name := ui.NewSignal("Project")
 view := func() {

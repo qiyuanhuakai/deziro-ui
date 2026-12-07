@@ -23,6 +23,8 @@ test("each mode resolves late aliases from its own token overrides", () => {
   assert.equal(modes.dark.tokens.tabBorderWidth, 1);
   assert.equal(modes.light.recipes.tab.selected.fill, "menuSelected");
   assert.equal(modes.dark.recipes.tab.default.radius, 10);
+  assert.deepEqual(modes.light.tokens.fontFamilies, ["Segoe UI", "Noto Sans", "sans-serif"]);
+  assert.deepEqual(modes.dark.tokens.fontFamilies, ["Consolas", "Noto Sans Mono", "monospace"]);
   const reordered = structuredClone(fixture);
   reordered.tokens.colors = Object.fromEntries(Object.entries(reordered.tokens.colors).reverse());
   assert.equal(JSON.stringify(compileTheme(reordered)), JSON.stringify(compileTheme(fixture)));
@@ -34,6 +36,10 @@ test("schema errors reject the whole document", () => {
     [source => { source.tokens.lengths.corner.unit = "px"; }, /tokens\/lengths\/corner/],
     [source => { source.tokens.lengths.borderWidth.value = -1; }, /borderWidth/],
     [source => { source.tokens.lengths.fontSize = { value: 6, unit: "dip" }; }, /fontSize must be between/],
+    [source => { source.tokens.fontFamilies = []; }, /fontFamilies/],
+    [source => { source.tokens.fontFamilies = ["Segoe UI", "Segoe UI"]; }, /fontFamilies/],
+    [source => { source.tokens.fontFamilies = ["url(https://example.test/font.woff)"]; }, /fontFamilies/],
+    [source => { source.modes.light.fontFamilies = ["Segoe UI "]; }, /fontFamilies must contain trimmed names/],
     [source => { source.tokens.lengths.tabHeight.value = 23; }, /tabHeight must be between/],
     [source => { source.tokens.lengths.tabBorderWidth.value = 9; }, /tabBorderWidth must be between/],
     [source => { source.tokens.blurStrength = 1.1; }, /blurStrength/],

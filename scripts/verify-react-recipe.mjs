@@ -205,6 +205,8 @@ export async function verifyReactRecipe(page) {
   const search = form.getByRole("textbox", { name: "Find a signal" });
   const card = form.getByRole("article", { name: "Signal card" });
   const style = (target, property) => target.evaluate((element, name) => getComputedStyle(element).getPropertyValue(name), property);
+  const fonts = async target => (await style(target, "font-family"))
+    .split(",").map(family => family.trim().replace(/^['"]|['"]$/g, ""));
   const translucent = async (target, expected, alpha = 230 / 255) => {
     const actual = (await style(target, "background-color")).match(/^rgba\((\d+), (\d+), (\d+), ([\d.]+)\)$/);
     assert.ok(actual, "expected a translucent CSS color");
@@ -215,6 +217,8 @@ export async function verifyReactRecipe(page) {
   assert.equal(await style(card, "background-color"), "rgb(230, 240, 162)");
   assert.equal(await style(trigger, "border-width"), "2px");
   assert.equal(await style(trigger, "border-radius"), "3px");
+  assert.deepEqual(await fonts(trigger), ["Segoe UI", "Noto Sans", "sans-serif"]);
+  assert.deepEqual(await fonts(field), await fonts(trigger));
   await verifyAuthoredTabs(page, form, style);
   await trigger.hover();
   assert.equal(await style(trigger, "background-color"), "rgb(52, 109, 85)");
@@ -237,11 +241,13 @@ export async function verifyReactRecipe(page) {
   assert.equal(await style(field, "border-top-color"), "rgb(255, 160, 174)");
   assert.equal(await style(search, "border-radius"), await style(field, "border-radius"));
   assert.equal(await style(card, "background-color"), "rgb(55, 66, 49)");
+  assert.deepEqual(await fonts(trigger), ["Consolas", "Noto Sans Mono", "monospace"]);
 
   const editor = page.getByRole("button", { name: "Open signal editor" });
   await editor.click();
   const dialog = page.getByRole("dialog", { name: "Signal editor" });
   await dialog.waitFor();
+  assert.deepEqual(await fonts(dialog), await fonts(trigger));
   await translucent(dialog, [78, 54, 39]);
   assert.equal(await style(dialog, "backdrop-filter"), "blur(8px)");
   const direction = dialog.getByRole("button", { name: "Track direction" });

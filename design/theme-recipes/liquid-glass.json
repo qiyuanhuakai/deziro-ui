@@ -2,11 +2,12 @@
   "format": "deziro-theme",
   "schemaVersion": 1,
   "id": "liquid-glass",
-  "revision": "scoped-1",
+  "revision": "scoped-2",
   "name": "Liquid Glass",
   "author": "qiyuanhuakai",
   "license": "GPL-3.0-or-later",
   "tokens": {
+    "fontFamilies": ["SF Pro Text", "SF Pro Display", "PingFang SC", "Segoe UI Variable Text", "Segoe UI", "Noto Sans", "Noto Sans CJK SC", "sans-serif"],
     "blurStrength": 0.14,
     "tabSurfaceOpacityReference": 65,
     "colors": {

@@ -2,7 +2,7 @@
   "format": "deziro-compiled-theme",
   "schemaVersion": 1,
   "id": "mica",
-  "revision": "scoped-1",
+  "revision": "scoped-2",
   "name": "Mica",
   "author": "DezirClip contributors, derived from tiez-clipboard",
   "license": "GPL-3.0-only",
@@ -32,7 +32,16 @@
         "fontSize": 14,
         "tabHeight": 29,
         "tabBorderWidth": 1,
-        "popupFallback": "#ffffff"
+        "popupFallback": "#ffffff",
+        "fontFamilies": [
+          "Segoe UI Variable Text",
+          "Segoe UI",
+          "Inter",
+          "Noto Sans",
+          "Noto Sans CJK SC",
+          "Microsoft YaHei",
+          "sans-serif"
+        ]
       },
       "colors": {
         "accent": "#356ac8",
@@ -254,7 +263,16 @@
         "tabHeight": 29,
         "tabBorderWidth": 1,
         "popupFallback": "#191919",
-        "backdropSaturation": 1.5
+        "backdropSaturation": 1.5,
+        "fontFamilies": [
+          "Segoe UI Variable Text",
+          "Segoe UI",
+          "Inter",
+          "Noto Sans",
+          "Noto Sans CJK SC",
+          "Microsoft YaHei",
+          "sans-serif"
+        ]
       },
       "colors": {
         "accent": "#5c91ef",

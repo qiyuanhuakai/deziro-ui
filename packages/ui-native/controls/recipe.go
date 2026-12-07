@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io"
 	"regexp"
+	"strings"
 
 	"github.com/egoist/mygo/ui"
 )
@@ -85,6 +86,7 @@ type compiledMode struct {
 		BlurStrength                              *float32
 		BackdropSaturation                        *float32
 		ControlHeight, ControlPadding, FontSize   *float32
+		FontFamilies                              json.RawMessage
 		TabHeight, TabBorderWidth                 *float32
 		TabSurfaceOpacityReference                *int
 	}
@@ -92,6 +94,7 @@ type compiledMode struct {
 }
 
 var recipeColor = regexp.MustCompile(`^#[[:xdigit:]]{6}([[:xdigit:]]{2})?$`)
+var recipeFontFamily = regexp.MustCompile(`^[\p{L}\p{N}][\p{L}\p{N} ._'-]{0,95}$`)
 
 // ReadCompiledTheme resolves both modes before returning a theme for use.
 func ReadCompiledTheme(input io.Reader) (CompiledTheme, error) {
@@ -214,6 +217,20 @@ func (m compiledMode) kit() (Kit, error) {
 	appearance.Selection, appearance.Border, appearance.Focus = colors["selected"], colors["border"], colors["focus"]
 	appearance.Success, appearance.Warning, appearance.Danger = colors["success"], colors["warning"], colors["danger"]
 	appearance.Radius = *t.Radius
+	if t.FontFamilies != nil {
+		var families []string
+		if err := json.Unmarshal(t.FontFamilies, &families); err != nil || len(families) < 1 || len(families) > 8 {
+			return Kit{}, fmt.Errorf("fontFamilies must contain one to eight names")
+		}
+		seen := make(map[string]bool, len(families))
+		for _, family := range families {
+			if seen[family] || !recipeFontFamily.MatchString(family) || strings.TrimSpace(family) != family {
+				return Kit{}, fmt.Errorf("invalid font family %q", family)
+			}
+			seen[family] = true
+		}
+		appearance.Font = strings.Join(families, ", ")
+	}
 	book := recipeBook{
 		colors: colors, components: m.Recipes, borderWidth: *t.BorderWidth, blur: *t.Blur,
 		blurStrength: 1, backdropSaturation: 1, controlHeight: 34, controlPadding: 12,

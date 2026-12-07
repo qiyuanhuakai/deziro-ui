@@ -113,6 +113,13 @@ export function compileTheme(source) {
     if (blurStrength !== undefined) resolvedTokens.blurStrength = blurStrength;
     const saturation = overrides.backdropSaturation ?? tokens.backdropSaturation;
     if (saturation !== undefined) resolvedTokens.backdropSaturation = saturation;
+    const families = overrides.fontFamilies ?? tokens.fontFamilies;
+    if (families !== undefined) {
+      if (families.some(family => family !== family.trim())) {
+        throw new Error(`${mode} fontFamilies must contain trimmed names`);
+      }
+      resolvedTokens.fontFamilies = [...families];
+    }
     const tabOpacity = overrides.tabSurfaceOpacityReference ?? tokens.tabSurfaceOpacityReference;
     if (tabOpacity !== undefined) {
       if (!resolvedRecipes.tab?.default?.fill) throw new Error(`${mode} tab opacity requires a solid default tab fill`);

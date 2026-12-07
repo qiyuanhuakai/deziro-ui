@@ -2,7 +2,7 @@
   "format": "deziro-compiled-theme",
   "schemaVersion": 1,
   "id": "macos",
-  "revision": "scoped-2",
+  "revision": "scoped-3",
   "name": "FlatWhite",
   "author": "qiyuanhuakai",
   "license": "GPL-3.0-or-later",
@@ -32,7 +32,17 @@
         "fontSize": 13,
         "tabHeight": 31,
         "tabBorderWidth": 2,
-        "popupFallback": "#ffffff"
+        "popupFallback": "#ffffff",
+        "fontFamilies": [
+          "SF Pro Text",
+          "SF Pro Display",
+          "PingFang SC",
+          "Segoe UI Variable Text",
+          "Segoe UI",
+          "Noto Sans",
+          "Noto Sans CJK SC",
+          "sans-serif"
+        ]
       },
       "colors": {
         "accent": "#006bd6",
@@ -184,7 +194,17 @@
         "fontSize": 13,
         "tabHeight": 31,
         "tabBorderWidth": 2,
-        "popupFallback": "#303036"
+        "popupFallback": "#303036",
+        "fontFamilies": [
+          "SF Pro Text",
+          "SF Pro Display",
+          "PingFang SC",
+          "Segoe UI Variable Text",
+          "Segoe UI",
+          "Noto Sans",
+          "Noto Sans CJK SC",
+          "sans-serif"
+        ]
       },
       "colors": {
         "accent": "#66acff",

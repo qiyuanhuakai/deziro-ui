@@ -22,6 +22,7 @@ export interface ThemeTokens {
   controlHeight?: number;
   controlPadding?: number;
   fontSize?: number;
+  fontFamilies?: readonly string[];
   tabHeight?: number;
   tabBorderWidth?: number;
   tabSurfaceOpacityReference?: number;
@@ -41,6 +42,7 @@ export interface ResolvedTheme {
 const OverlayContext = createContext<HTMLElement | null>(null);
 const MotionContext = createContext<"system" | "reduce">("system");
 const ThemeLayoutContext = createContext("");
+const genericFontFamilies = new Set(["sans-serif", "serif", "monospace", "system-ui", "cursive", "fantasy"]);
 
 export function useThemeMotion() {
   return useContext(MotionContext);
@@ -92,7 +94,7 @@ export function ThemeRoot({
   const tabOpacityFactor = surfaceOpacity !== undefined && Number.isFinite(surfaceOpacity) && tokens.tabSurfaceOpacityReference
     ? Math.min(100, Math.max(0, surfaceOpacity)) / tokens.tabSurfaceOpacityReference : undefined;
   const layout = JSON.stringify([theme.id, theme.mode, density, dir, tokens.fontSize, tokens.controlHeight,
-    tokens.controlPadding, tokens.borderWidth, tokens.tabHeight, tokens.tabBorderWidth]);
+    tokens.controlPadding, tokens.borderWidth, tokens.tabHeight, tokens.tabBorderWidth, tokens.fontFamilies]);
   const recipeTheme = theme.recipes ? {
     colors: { ...theme.colors, ...tokens }, recipes: theme.recipes,
     opaque, strength: tokens.blurStrength, saturation: tokens.backdropSaturation, tabOpacityFactor,
@@ -100,6 +102,8 @@ export function ThemeRoot({
   const style = {
     colorScheme: theme.mode,
     fontSize: tokens.fontSize === undefined ? undefined : `${tokens.fontSize}px`,
+    fontFamily: tokens.fontFamilies?.map(family => genericFontFamilies.has(family.toLowerCase())
+      ? family : JSON.stringify(family)).join(", "),
     "--deziro-background": tokens.background,
     "--deziro-surface": tokens.surface,
     "--deziro-popup": tokens.popup,

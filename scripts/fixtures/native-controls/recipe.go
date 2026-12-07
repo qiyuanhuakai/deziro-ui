@@ -7,6 +7,7 @@ import (
 	"image/color"
 	"math"
 	"os"
+	"strings"
 
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
@@ -27,6 +28,27 @@ func verifyRecipe() {
 	bad := bytes.Replace(data, []byte(`"border":"danger"`), []byte(`"border":"missingColor"`), 1)
 	if _, err := controls.ReadCompiledTheme(bytes.NewReader(bad)); err == nil {
 		panic("broken recipe reference was accepted")
+	}
+	var compiled map[string]json.RawMessage
+	if err := json.Unmarshal(data, &compiled); err != nil {
+		panic(err)
+	}
+	var modes map[string]map[string]json.RawMessage
+	if err := json.Unmarshal(compiled["modes"], &modes); err != nil {
+		panic(err)
+	}
+	var tokens map[string]json.RawMessage
+	if err := json.Unmarshal(modes["light"]["tokens"], &tokens); err != nil {
+		panic(err)
+	}
+	for _, invalid := range []string{`null`, `[]`, `["Noto Sans", "Noto Sans"]`, `["Noto Sans, monospace"]`} {
+		tokens["fontFamilies"] = json.RawMessage(invalid)
+		modes["light"]["tokens"], _ = json.Marshal(tokens)
+		compiled["modes"], _ = json.Marshal(modes)
+		encoded, _ := json.Marshal(compiled)
+		if _, err := controls.ReadCompiledTheme(bytes.NewReader(encoded)); err == nil {
+			panic("invalid font stack was accepted: " + invalid)
+		}
 	}
 	kit, err := recipe.Kit("light")
 	if err != nil {
@@ -94,8 +116,11 @@ func verifyTabRecipes() {
 		type rule struct{ Fill, Border string }
 		var descriptor struct {
 			Modes map[string]struct {
-				Colors  map[string]string
-				Tokens  struct{ TabHeight, TabBorderWidth float32 }
+				Colors map[string]string
+				Tokens struct {
+					TabHeight, TabBorderWidth float32
+					FontFamilies              []string
+				}
 				Recipes struct{ Tab map[string]rule }
 			}
 		}
@@ -120,7 +145,13 @@ func verifyTabRecipes() {
 			selection := "overview"
 			surfaceOpacity := 65
 			view := ui.NewTester(func(c *ui.Context) {
+				outerFont := c.Theme().Font
 				kit.Scope(c).Background(canvas).Padding(10).Children(func() {
+					font := c.Theme().Font
+					wantFont := strings.Join(recipe.Tokens.FontFamilies, ", ")
+					if wantFont == "" || font != wantFont {
+						panic(fmt.Sprintf("%s %s scope font %q, expected %q", id, mode, font, wantFont))
+					}
 					options := controls.TabsOptions{Label: "Signal views", Value: selection, OnChange: func(next string) {
 						selection = next
 					}, Tabs: []controls.TabOption{
@@ -133,6 +164,9 @@ func verifyTabRecipes() {
 						kit.Tabs(c, options)
 					}
 				})
+				if c.Theme().Font != outerFont {
+					panic("recipe font escaped its Native scope")
+				}
 			}, 320, 100)
 			read := func(label string) ui.Rect {
 				bounds, visible := view.Find(label)

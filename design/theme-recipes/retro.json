@@ -2,11 +2,12 @@
   "format": "deziro-theme",
   "schemaVersion": 1,
   "id": "retro",
-  "revision": "scoped-1",
+  "revision": "scoped-2",
   "name": "Retro",
   "author": "DezirClip contributors, derived from tiez-clipboard",
   "license": "GPL-3.0-only",
   "tokens": {
+    "fontFamilies": ["Cascadia Mono", "JetBrains Mono", "Noto Sans Mono", "Courier New", "Courier", "monospace", "sans-serif"],
     "colors": {
       "background": "#e8e8e8",
       "surface": "#ffffff",

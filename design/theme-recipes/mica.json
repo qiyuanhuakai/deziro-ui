@@ -2,11 +2,12 @@
   "format": "deziro-theme",
   "schemaVersion": 1,
   "id": "mica",
-  "revision": "scoped-1",
+  "revision": "scoped-2",
   "name": "Mica",
   "author": "DezirClip contributors, derived from tiez-clipboard",
   "license": "GPL-3.0-only",
   "tokens": {
+    "fontFamilies": ["Segoe UI Variable Text", "Segoe UI", "Inter", "Noto Sans", "Noto Sans CJK SC", "Microsoft YaHei", "sans-serif"],
     "colors": {
       "background": "#fcfcfc",
       "surface": "#ffffffbf",

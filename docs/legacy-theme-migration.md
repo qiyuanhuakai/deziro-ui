@@ -111,8 +111,14 @@ When a theme sets `tabSurfaceOpacityReference`, the host's surface opacity
 scales the default fill's alpha relative to that percentage. Liquid Glass
 uses a reference of 65. The separate selected paint keeps its own alpha.
 React passes the setting to `ThemeRoot` and Native uses `Kit.WithSurfaceOpacity`.
-Full theme migration still includes typography, detailed layout, window
-materials and the rest of the supported controls. DezirClip loads its
-existing CSS and preset catalog through the legacy product paths today. See the
+All six author descriptors carry their interface font stacks in `fontFamilies`.
+Use one to eight local family names or generic fallbacks, in display order.
+Each mode can supply its own stack. A change to the stack updates the React
+layout identity so that virtual lists can restore their reading position. Native
+uses the same order within the themed scope. Both renderers resolve fonts from
+the host environment.
+
+Full theme migration still includes monospace roles, weights, line height,
+detailed layout, window materials and additional controls. See the
 [architecture specification](specs/general-purpose-multitheme-library.md)
 for the six-theme migration and parity requirements.

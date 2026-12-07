@@ -2,11 +2,12 @@
   "format": "deziro-theme",
   "schemaVersion": 1,
   "id": "scifi",
-  "revision": "scoped-1",
+  "revision": "scoped-2",
   "name": "Sci-Fi",
   "author": "qiyuanhuakai",
   "license": "GPL-3.0-or-later",
   "tokens": {
+    "fontFamilies": ["Orbitron", "Rajdhani", "Segoe UI Variable Text", "Segoe UI", "Noto Sans", "Noto Sans CJK SC", "sans-serif"],
     "colors": {
       "background": "#f5faff",
       "surface": "#ffffffda",

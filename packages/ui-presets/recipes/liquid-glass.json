@@ -2,7 +2,7 @@
   "format": "deziro-compiled-theme",
   "schemaVersion": 1,
   "id": "liquid-glass",
-  "revision": "scoped-1",
+  "revision": "scoped-2",
   "name": "Liquid Glass",
   "author": "qiyuanhuakai",
   "license": "GPL-3.0-or-later",
@@ -34,6 +34,16 @@
         "tabBorderWidth": 2,
         "popupFallback": "#ffffff",
         "blurStrength": 0.14,
+        "fontFamilies": [
+          "SF Pro Text",
+          "SF Pro Display",
+          "PingFang SC",
+          "Segoe UI Variable Text",
+          "Segoe UI",
+          "Noto Sans",
+          "Noto Sans CJK SC",
+          "sans-serif"
+        ],
         "tabSurfaceOpacityReference": 65
       },
       "colors": {
@@ -190,6 +200,16 @@
         "tabBorderWidth": 2,
         "popupFallback": "#27334b",
         "blurStrength": 0.14,
+        "fontFamilies": [
+          "SF Pro Text",
+          "SF Pro Display",
+          "PingFang SC",
+          "Segoe UI Variable Text",
+          "Segoe UI",
+          "Noto Sans",
+          "Noto Sans CJK SC",
+          "sans-serif"
+        ],
         "tabSurfaceOpacityReference": 65
       },
       "colors": {

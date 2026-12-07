@@ -73,6 +73,14 @@
         "blurStrength": { "type": "number", "minimum": 0, "maximum": 1 },
         "backdropSaturation": { "type": "number", "minimum": 0, "maximum": 3 },
         "tabSurfaceOpacityReference": { "type": "integer", "minimum": 1, "maximum": 100 },
+        "fontFamilies": {
+          "type": "array",
+          "description": "Ordered installed UI font families and generic fallbacks.",
+          "minItems": 1,
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[\\p{L}\\p{N}][\\p{L}\\p{N} ._'-]{0,95}$" }
+        },
         "colors": {
           "type": "object",
           "propertyNames": { "$ref": "#/definitions/tokenName" },

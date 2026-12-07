@@ -7,6 +7,7 @@
   "author": "Deziro UI independent consumer fixture",
   "license": "MIT",
   "tokens": {
+    "fontFamilies": ["Segoe UI", "Noto Sans", "sans-serif"],
     "colors": {
       "background": "#eaf0ed",
       "surface": "#f7fbf8",
@@ -45,6 +46,7 @@
   "modes": {
     "light": {},
     "dark": {
+      "fontFamilies": ["Consolas", "Noto Sans Mono", "monospace"],
       "colors": {
         "background": "#101a16",
         "surface": "#1e2c26",

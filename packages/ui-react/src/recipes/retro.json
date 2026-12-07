@@ -2,7 +2,7 @@
   "format": "deziro-compiled-theme",
   "schemaVersion": 1,
   "id": "retro",
-  "revision": "scoped-1",
+  "revision": "scoped-2",
   "name": "Retro",
   "author": "DezirClip contributors, derived from tiez-clipboard",
   "license": "GPL-3.0-only",
@@ -32,7 +32,16 @@
         "fontSize": 14,
         "tabHeight": 29,
         "tabBorderWidth": 2,
-        "popupFallback": "#ffffff"
+        "popupFallback": "#ffffff",
+        "fontFamilies": [
+          "Cascadia Mono",
+          "JetBrains Mono",
+          "Noto Sans Mono",
+          "Courier New",
+          "Courier",
+          "monospace",
+          "sans-serif"
+        ]
       },
       "colors": {
         "accent": "#356ac8",
@@ -276,7 +285,16 @@
         "fontSize": 14,
         "tabHeight": 29,
         "tabBorderWidth": 2,
-        "popupFallback": "#1f1f1f"
+        "popupFallback": "#1f1f1f",
+        "fontFamilies": [
+          "Cascadia Mono",
+          "JetBrains Mono",
+          "Noto Sans Mono",
+          "Courier New",
+          "Courier",
+          "monospace",
+          "sans-serif"
+        ]
       },
       "colors": {
         "accent": "#759eff",

@@ -33,8 +33,8 @@ func (k Kit) Select(c *ui.Context, selected *ui.Signal[string], label string, op
 	rest, hover, focus := k.style("select"), k.style("selectHover"), k.style("selectFocus")
 	disabledStyle := k.style("selectDisabled")
 	paint(trigger, rest).Style(s.Width(rest.Width), s.MaxWidth(s.Percent(100)), s.Height(rest.Height),
-		s.Cursor(s.CursorPointer), s.Hover(widgetPaint(hover)), s.Focused(widgetPaint(focus)),
-		s.Disabled(widgetPaint(disabledStyle), s.Cursor(s.CursorDefault)))
+		s.Cursor(s.CursorPointer), widgetStatePaint(s.Hover, hover), widgetStatePaint(s.Focused, focus),
+		widgetStatePaint(s.Disabled, disabledStyle, s.Cursor(s.CursorDefault)))
 	k.animatePaint(trigger, rest)
 	trigger.Children(func() {
 		appearance := rest
@@ -53,8 +53,8 @@ func (k Kit) Select(c *ui.Context, selected *ui.Signal[string], label string, op
 				hot.Fill = chosen.Fill
 				item := parts.Item(option.Value).Key(option.Value).Label(option.Label).Disabled(option.Disabled).
 					DimDisabled(false).Style(s.Cursor(s.CursorPointer))
-				paint(item, rest).Style(s.Height(rest.Height), s.Hover(widgetPaint(hot)), s.Focused(widgetPaint(hot)),
-					s.Checked(widgetPaint(chosen)), s.Disabled(widgetPaint(k.style("selectOptionDisabled")), s.Cursor(s.CursorDefault)))
+				paint(item, rest).Style(s.Height(rest.Height), widgetStatePaint(s.Hover, hot), widgetStatePaint(s.Focused, hot),
+					widgetStatePaint(s.Checked, chosen), widgetStatePaint(s.Disabled, k.style("selectOptionDisabled"), s.Cursor(s.CursorDefault)))
 				k.animatePaint(item, rest)
 				item.Children(func() {
 					styledText(ui.Text(option.Label), rest).Style(s.TextColor(func() s.Color {
@@ -111,7 +111,7 @@ func (k Kit) Filters(c *ui.Context, options []FilterOption, active *ui.Set[strin
 			}
 			selected := k.style("filterSelected")
 			k.button(c, label, "filter").Checked(func() bool { return active.Has(option.ID) }).
-				Style(s.Checked(widgetPaint(selected), s.Height(selected.Height))).
+				Style(widgetStatePaint(s.Checked, selected, s.Height(selected.Height))).
 				OnClick(func() { active.Toggle(option.ID) })
 		}
 		k.button(c, clearLabel, "filterAction").OnClick(func() { active.Clear() })

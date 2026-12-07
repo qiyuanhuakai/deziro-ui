@@ -7,9 +7,9 @@ import (
 )
 
 type MenuAction struct {
-	Label    string
-	Disabled bool
-	Run      func()
+	Label       string
+	Disabled    bool
+	Run         func()
 	Children    []MenuAction
 	ChildrenFor func() []MenuAction
 }
@@ -110,7 +110,7 @@ func (k Kit) paintContextMenuItem(c *ui.Context, item ui.Element, action menutre
 	normal, active := k.style(widget), k.style(widget+"Active")
 	item.Style(s.Width(s.Percent(100)), s.MinHeight(normal.Height), s.Align(s.Center), s.Gap(4), s.Cursor(actionCursor(action.Unavailable())))
 	k.animatePaint(item, normal)
-	paint(item, normal).Style(s.Focused(widgetPaint(active)), s.Hover(widgetPaint(active))).Children(func() {
+	paint(item, normal).Style(widgetStatePaint(s.Focused, active), widgetStatePaint(s.Hover, active)).Children(func() {
 		color := func() s.Color {
 			if action.Unavailable() {
 				return s.Palette.TextMuted

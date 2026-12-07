@@ -220,11 +220,11 @@ func (k Kit) EmojiAddTile(c *ui.Context, label string, width float32, disabled f
 	var button ui.Element
 	k.emojiFavoriteFrame(c, width, func(_ ui.Element, cell float32) {
 		style := k.style("emojiAddTile")
-		hover := widgetPaint(k.style("emojiAddTileHover"))
+		hover := k.style("emojiAddTileHover")
 		button = ui.ButtonBase().Label(label).Tooltip(label).
 			Disabled(func() bool { return disabled != nil && disabled() }).
 			Style(s.Width(cell), s.Height(cell), s.Align(s.Center), s.Justify(s.Center),
-				s.Hover(hover), s.FocusVisible(hover), s.Disabled(widgetPaint(style), s.Cursor(s.CursorDefault)),
+				widgetStatePaint(s.Hover, hover), widgetStatePaint(s.FocusVisible, hover), widgetStatePaint(s.Disabled, style, s.Cursor(s.CursorDefault)),
 				s.Cursor(s.CursorPointer))
 		paint(button, k.animatePaint(button, style)).Children(func() {
 			ui.Column().Style(s.Gap(style.RowGap), s.Align(s.Center)).Children(func() {

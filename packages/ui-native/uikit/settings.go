@@ -44,7 +44,7 @@ func (k Kit) SettingsDataPath(c *ui.Context, label string, path func() string, a
 			}
 		})
 		normal, hover := k.style("settingsDataPath"), k.style("settingsDataPathHover")
-		field := ui.Text(path).Style(s.Width(s.Fill), s.MinWidth(0), s.SingleLine(true), s.Hover(widgetPaint(hover), widgetText(hover)))
+		field := ui.Text(path).Style(s.Width(s.Fill), s.MinWidth(0), s.SingleLine(true), widgetStatePaint(s.Hover, hover, widgetText(hover)))
 		paint(styledText(field, normal), k.animatePaint(field, normal)).TooltipTruncated()
 	})
 }
@@ -57,10 +57,10 @@ func (k Kit) SettingsDataActions(_ *ui.Context, content func()) {
 
 func (k Kit) SettingsDataAction(c *ui.Context, label, action string, disabled bool) ui.Element {
 	style := k.style("settingsDataAction")
-	hover := widgetPaint(k.style("settingsDataActionHover"))
+	hover := k.style("settingsDataActionHover")
 	button := ui.ButtonBase().Label(label).Disabled(disabled).FocusRing(true).
 		Style(s.Height(style.Height), s.Align(s.Center), s.Gap(style.ColumnGap), s.Cursor(actionCursor(disabled)),
-			s.Hover(hover), s.FocusVisible(hover), s.Disabled(widgetPaint(style)))
+			widgetStatePaint(s.Hover, hover), widgetStatePaint(s.FocusVisible, hover), widgetStatePaint(s.Disabled, style))
 	style = k.animatePaint(button, style)
 	paint(button, style).Children(func() {
 		var symbol *ui.SVG

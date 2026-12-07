@@ -11,15 +11,16 @@ import (
 )
 
 type Kit struct {
-	surfaceOpacity *int
-	Mode           string
-	tokens         *theme.Tokens
-	widgets        map[string]theme.WidgetStyle
-	interfaceFont  string
-	monospaceFont  string
-	hotkeyPlatform string
-	floatingTheme  string
-	backdropPower  float64
+	surfaceOpacity       *int
+	surfaceOpacityReader func() int
+	Mode                 string
+	tokens               *theme.Tokens
+	widgets              map[string]theme.WidgetStyle
+	interfaceFont        string
+	monospaceFont        string
+	hotkeyPlatform       string
+	floatingTheme        string
+	backdropPower        float64
 }
 
 // NewKit sets a palette and a catalog of widget styles supplied by the caller.
@@ -94,7 +95,9 @@ func (k Kit) style(widget string) theme.WidgetStyle {
 	if !catalog {
 		style = DefaultWidgetStyle(widget, k.palette())
 	}
-	if k.surfaceOpacity != nil && *k.surfaceOpacity != 65 {
+	if k.surfaceOpacityReader != nil && (style.FillRange != nil || style.BorderRange != nil) {
+		style = style.WithMaterialOpacity(k.surfaceOpacityReader)
+	} else if k.surfaceOpacity != nil && *k.surfaceOpacity != 65 {
 		style.Fill = materialColor(style.Fill, style.FillRange, *k.surfaceOpacity)
 		style.Border = materialColor(style.Border, style.BorderRange, *k.surfaceOpacity)
 	}
@@ -111,7 +114,14 @@ func (k Kit) style(widget string) theme.WidgetStyle {
 // WithSurfaceOpacity adapts CSS-derived materials to the current window opacity.
 func (k Kit) WithSurfaceOpacity(percent int) Kit {
 	percent = min(100, max(0, percent))
-	k.surfaceOpacity = &percent
+	k.surfaceOpacity, k.surfaceOpacityReader = &percent, nil
+	return k
+}
+
+// WithSurfaceOpacityReader binds CSS-derived material colors to live window opacity.
+// Controls retain their state while the reader changes their fill and border paint.
+func (k Kit) WithSurfaceOpacityReader(read func() int) Kit {
+	k.surfaceOpacity, k.surfaceOpacityReader = nil, read
 	return k
 }
 
@@ -157,21 +167,63 @@ func styleColor(rgba [4]uint8) s.Color {
 	return s.RGBA(rgba[0], rgba[1], rgba[2], float32(rgba[3])/255)
 }
 
+func materialPaintColor(base [4]uint8, values *theme.ColorRange, read func() int) func() s.Color {
+	if values == nil || read == nil {
+		return nil
+	}
+	return func() s.Color {
+		percent := min(100, max(0, read()))
+		if percent == 65 {
+			return styleColor(base)
+		}
+		return styleColor(materialColor(base, values, percent))
+	}
+}
+
 func paint(element ui.Element, style theme.WidgetStyle) ui.Element {
-	element.Style(widgetPaint(style))
+	element.Style(boundWidgetPaint(style, nil))
 	if style.BackdropBlur > 0 {
 		strength := float32(1)
 		if style.BackdropBlurOpacity != nil {
 			strength = *style.BackdropBlurOpacity
 		}
-		element.Material(glassMaterial{
+		material := glassMaterial{
 			radius: style.BackdropBlur, strength: strength, tint: styleColor(style.Fill), gradient: style.Gradient,
-		})
+		}
+		if tint := materialPaintColor(style.Fill, style.FillRange, style.MaterialOpacity()); tint != nil && material.gradient == nil {
+			ui.Effect(func() {
+				material.tint = tint()
+				element.Material(material)
+			})
+		} else {
+			element.Material(material)
+		}
 	}
 	return element
 }
 
+func boundWidgetPaint(style theme.WidgetStyle, state func(s.Attr) s.Attr) s.Attr {
+	paint := func(style theme.WidgetStyle) s.Attr {
+		attrs := widgetPaint(style)
+		if state != nil {
+			return state(attrs)
+		}
+		return attrs
+	}
+	if read := style.MaterialOpacity(); read != nil {
+		return s.Dynamic(func() s.Attr { return paint(style) })
+	}
+	return paint(style)
+}
+
+func widgetStatePaint(state func(...s.Attr) s.Attr, style theme.WidgetStyle, extras ...s.Attr) s.Attr {
+	return boundWidgetPaint(style, func(paint s.Attr) s.Attr {
+		return state(paint, s.Of(extras...))
+	})
+}
+
 func widgetPaint(style theme.WidgetStyle) s.Attr {
+	style = liveMaterialStyle(style)
 	borderWidth, border := style.BorderWidth, style.Border
 	if outline := style.Outline; outline != nil && style.BorderWidths == nil && outline.Width > borderWidth {
 		// A CSS inset outline covers the outer edge without adding to the box size.
@@ -209,6 +261,16 @@ func widgetPaint(style theme.WidgetStyle) s.Attr {
 		attrs = append(attrs, s.Shadow(shadows))
 	}
 	return s.Of(attrs...)
+}
+
+func liveMaterialStyle(style theme.WidgetStyle) theme.WidgetStyle {
+	if read := style.MaterialOpacity(); read != nil {
+		if percent := min(100, max(0, read())); percent != 65 {
+			style.Fill = materialColor(style.Fill, style.FillRange, percent)
+			style.Border = materialColor(style.Border, style.BorderRange, percent)
+		}
+	}
+	return style
 }
 
 func paintTextField(element ui.Element, style theme.WidgetStyle) ui.Element {
@@ -259,6 +321,7 @@ func (k Kit) paintButton(c *ui.Context, button ui.Element, label, widget string)
 func (k Kit) interactive(c *ui.Context, control ui.Element, style theme.WidgetStyle, active bool) theme.WidgetStyle {
 	control.Style(s.Dynamic(func() s.Attr {
 		palette := c.Theme()
+		style := liveMaterialStyle(style)
 		tint := func(strength float32) s.Attr {
 			fill := styleColor(style.Fill)
 			if fill.A == 0 {
@@ -282,10 +345,10 @@ func (k Kit) interactive(c *ui.Context, control ui.Element, style theme.WidgetSt
 
 func (k Kit) buttonInteraction(button ui.Element, widget string, style theme.WidgetStyle) theme.WidgetStyle {
 	if _, ok := k.widgets[widget+"Hover"]; ok {
-		button.Style(s.Hover(widgetPaint(k.style(widget + "Hover"))))
+		button.Style(widgetStatePaint(s.Hover, k.style(widget+"Hover")))
 	}
 	if _, ok := k.widgets[widget+"Pressed"]; ok {
-		button.Style(s.Pressed(widgetPaint(k.style(widget + "Pressed"))))
+		button.Style(widgetStatePaint(s.Pressed, k.style(widget+"Pressed")))
 	}
 	return k.animatePaint(button, style)
 }

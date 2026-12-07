@@ -51,10 +51,10 @@ type TagBatchToolbarOptions struct {
 func (k Kit) TagBatchToolbar(c *ui.Context, options TagBatchToolbarOptions) {
 	k.SelectionToolbar(c, controls.BatchToolbarOptions{
 		SelectLabel: options.SelectLabel, CountLabel: func() string { return options.CountLabel }, ActionLabel: options.DeleteLabel,
-		AllSelected:     func() bool { return options.AllSelected },
-		SelectDisabled:  func() bool { return options.SelectDisabled },
-		ActionDisabled:  func() bool { return options.DeleteDisabled },
-		OnSelect: options.OnSelect, OnAction: options.OnDelete,
+		AllSelected:    func() bool { return options.AllSelected },
+		SelectDisabled: func() bool { return options.SelectDisabled },
+		ActionDisabled: func() bool { return options.DeleteDisabled },
+		OnSelect:       options.OnSelect, OnAction: options.OnDelete,
 	})
 }
 
@@ -121,7 +121,7 @@ func (k Kit) SelectableItemCard(c *ui.Context, options ItemCardOptions, selectio
 		PaintCheckbox: func(box ui.Element, checked func() bool) {
 			checkedStyle := k.style("tagHistorySelectionChecked")
 			paint(box, k.animatePaint(box, check)).Style(s.Hover(s.BorderColor(styleColor(checkedStyle.Border))),
-				s.Checked(widgetPaint(checkedStyle))).Children(func() {
+				widgetStatePaint(s.Checked, checkedStyle)).Children(func() {
 				ui.Show(checked, func() {
 					ui.Icon(tagSelectionCheck).Style(s.Width(11), s.Height(11), s.TextColor(styleColor(checkedStyle.Text))).PassThrough(true)
 				})

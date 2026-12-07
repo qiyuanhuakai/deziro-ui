@@ -65,8 +65,8 @@ func (k Kit) searchSelect(c *ui.Context, options SearchSelectOptions, height, ma
 		}
 		field := input.Element.Label(options.Label).Disabled(disabled).FocusRing(false)
 		paint(field, k.animatePaint(field, base)).Style(s.Width(s.Percent(100)), s.Height(s.Percent(100)),
-			s.PaddingStart(9), s.PaddingEnd(end), s.Focused(widgetPaint(focused)), s.Hover(widgetPaint(hover)),
-			s.Disabled(widgetPaint(k.style("selectDisabled"))),
+			s.PaddingStart(9), s.PaddingEnd(end), widgetStatePaint(s.Focused, focused), widgetStatePaint(s.Hover, hover),
+			widgetStatePaint(s.Disabled, k.style("selectDisabled")),
 			s.Cursor(func() s.CursorShape {
 				if parts.Open() && !disabled() {
 					return s.CursorText
@@ -165,7 +165,7 @@ func (k Kit) searchSelect(c *ui.Context, options SearchSelectOptions, height, ma
 							highlight := k.style("selectOptionFocused")
 							row = parts.Item(choice.Label).Label(choice.Label).
 								AccessSelected(selected).Style(s.Cursor(s.CursorPointer),
-								s.Checked(widgetPaint(highlight)), s.Hover(widgetPaint(highlight))).
+								widgetStatePaint(s.Checked, highlight), widgetStatePaint(s.Hover, highlight)).
 								OnClick(func() { commit(choice.Value) })
 							row.Style(s.Dynamic(func() s.Attr {
 								if selected() {

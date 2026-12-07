@@ -86,24 +86,24 @@ func (k Kit) headerToolbar(c *ui.Context, options HeaderChrome, style theme.Widg
 	}
 	top := k.style("headerTop")
 	paint(ui.Row().Style(s.Width(s.Percent(100)), s.Height(top.Height), s.Gap(8), s.Align(s.Center)), top).Children(func() {
-			if options.Back != nil {
-				k.headerAction(c, *options.Back, limit)
-			}
-			title := k.style("headerTitle")
-			dragArea := ui.Row().Style(s.Grow(1), s.MinWidth(0), s.Height(s.Percent(100)), s.Align(s.Center))
-			if options.Draggable {
-				dragArea.DragWindow().Style(s.Cursor(s.CursorGrab))
-			}
-			dragArea.Children(func() {
-				paint(ui.Box().PassThrough(true), title).Children(func() {
-					text(c, options.Title, title).Style(s.MaxWidth(320), s.SingleLine(true)).PassThrough(true)
-				})
+		if options.Back != nil {
+			k.headerAction(c, *options.Back, limit)
+		}
+		title := k.style("headerTitle")
+		dragArea := ui.Row().Style(s.Grow(1), s.MinWidth(0), s.Height(s.Percent(100)), s.Align(s.Center))
+		if options.Draggable {
+			dragArea.DragWindow().Style(s.Cursor(s.CursorGrab))
+		}
+		dragArea.Children(func() {
+			paint(ui.Box().PassThrough(true), title).Children(func() {
+				text(c, options.Title, title).Style(s.MaxWidth(320), s.SingleLine(true)).PassThrough(true)
 			})
-			ui.Row().Style(s.Gap(4), s.Align(s.Center)).Children(func() {
-				for _, action := range options.Actions {
-					k.headerAction(c, action, limit)
-				}
-			})
+		})
+		ui.Row().Style(s.Gap(4), s.Align(s.Center)).Children(func() {
+			for _, action := range options.Actions {
+				k.headerAction(c, action, limit)
+			}
+		})
 	})
 }
 
@@ -152,7 +152,7 @@ func (k Kit) ScrollToTopButton(_ *ui.Context, label string) ui.Element {
 	button := ui.ButtonBase().Style(s.Width(style.Width), s.Height(style.Height), s.Cursor(s.CursorPointer)).
 		Label(label).Tooltip(label).FocusRing(true)
 	style = k.animatePaint(button, style)
-	return paint(button, style).Style(s.Hover(widgetPaint(hover)), s.FocusVisible(widgetPaint(hover))).Draw(func(p *ui.Painter, bounds ui.Rect) {
+	return paint(button, style).Style(widgetStatePaint(s.Hover, hover), widgetStatePaint(s.FocusVisible, hover)).Draw(func(p *ui.Painter, bounds ui.Rect) {
 		x, y := bounds.X+bounds.W/2, bounds.Y+bounds.H/2
 		ink := styleColor(style.Text)
 		if p.Hovered() || button.FocusVisible() {

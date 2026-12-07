@@ -74,7 +74,7 @@ func (k Kit) TagSuggestions(c *ui.Context, anchor ui.Element, open *ui.Signal[bo
 							return widgetPaint(active)
 						}
 						return widgetPaint(style)
-					}), s.Hover(widgetPaint(active)), s.FocusVisible(widgetPaint(active))).Children(func() {
+					}), widgetStatePaint(s.Hover, active), widgetStatePaint(s.FocusVisible, active)).Children(func() {
 					dot := k.style("tagSuggestionDot")
 					paint(ui.Box().Style(s.Width(dot.Width), s.Height(dot.Height), s.Shrink(0)), dot).
 						Style(s.Background(func() s.Color {

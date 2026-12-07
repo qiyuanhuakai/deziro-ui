@@ -74,7 +74,7 @@ func (k Kit) searchModeButton(c *ui.Context, mode SearchMode, selected func() bo
 	style := k.style("searchMode")
 	active := k.style("searchModeSelected")
 	button := paint(ui.ButtonBase().Label(mode.Label).Checked(selected).Style(s.Height(style.Height), s.Cursor(s.CursorPointer)), style).
-		Style(s.Checked(widgetPaint(active)))
+		Style(widgetStatePaint(s.Checked, active))
 	glyph := mode.Label
 	switch mode.ID {
 	case "fuzzy":

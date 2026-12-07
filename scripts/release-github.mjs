@@ -13,6 +13,8 @@ export async function github(path, { method = "GET", accept = "application/vnd.g
     Accept: accept,
     "X-GitHub-Api-Version": "2022-11-28",
     "User-Agent": "deziro-ui-release",
+    // Release steps can spend minutes verifying Go modules between API requests.
+    Connection: "close",
   };
   if (process.env.GH_TOKEN) headers.Authorization = "Bearer " + process.env.GH_TOKEN;
   if (body !== undefined) headers["Content-Type"] = contentType;

@@ -30,7 +30,7 @@ func (k Kit) UpdateAction(c *ui.Context, action UpdateAction, label string, disa
 		style = k.style("updateActionDisabled")
 	} else {
 		hover := k.style("updateActionHover")
-		button.Style(s.Hover(widgetPaint(hover), s.TextColor(styleColor(hover.Text))))
+		button.Style(widgetStatePaint(s.Hover, hover, s.TextColor(styleColor(hover.Text))))
 	}
 	paint(button.Style(s.Height(style.Height), s.Gap(style.ColumnGap)), k.animatePaint(button, style)).Children(func() {
 		if symbol := updateActionIcons[action]; symbol != nil {

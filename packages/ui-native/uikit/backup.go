@@ -98,7 +98,7 @@ func (k Kit) BackupReplaceConfirmation(c *ui.Context, checked *ui.Signal[bool], 
 	row := ui.CheckboxBase(checked).Label(label).Disabled(disabled).FocusRing(true).
 		Style(style.Width(style.Fill), style.Align(style.Center), style.Cursor(actionCursor(disabled)),
 			style.MinHeight(rest.MinHeight), style.MarginBottom(rest.MarginBottom), style.Gap(rest.ColumnGap),
-			style.Checked(widgetPaint(selected)))
+			widgetStatePaint(style.Checked, selected))
 	paint(row, rest)
 	k.animatePaint(row, rest)
 	row.Children(func() {
@@ -213,7 +213,7 @@ func (k Kit) paintBackupButton(c *ui.Context, button ui.Element, widget, label s
 	// The native disabled state already dims the entire control.
 	disabled.Opacity = 1
 	paint(button, rest).Style(style.Height(rest.Height), style.Align(style.Center), style.Cursor(style.CursorPointer),
-		style.Hover(widgetPaint(hover)), style.Disabled(widgetPaint(disabled), style.Cursor(style.CursorDefault)))
+		widgetStatePaint(style.Hover, hover), widgetStatePaint(style.Disabled, disabled, style.Cursor(style.CursorDefault)))
 	k.animatePaint(button, rest)
 	button.Children(func() {
 		text(c, label, rest).PassThrough(true)

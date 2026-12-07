@@ -111,7 +111,7 @@ func (k Kit) settingsHelpButton(_ *ui.Context, label string, open *ui.Signal[boo
 	normal, hover := k.style("help"), k.style("helpActive")
 	control := ui.ButtonBase().Label(label).Expanded(open).FocusRing(true).
 		Style(s.NoShrink(true), s.Cursor(s.CursorPointer), s.Width(normal.Width), s.Height(normal.Height),
-			s.AlignSelf(s.Start), s.Align(s.Center), s.Justify(s.Center), s.Hover(widgetPaint(hover))).
+			s.AlignSelf(s.Start), s.Align(s.Center), s.Justify(s.Center), widgetStatePaint(s.Hover, hover)).
 		OnClick(func() { open.Set(!open.Peek()) })
 	paint(control, normal).Children(func() {
 		ui.Icon(circleHelp).Style(s.Width(15), s.Height(15), s.TextColor(styleColor(normal.Text))).PassThrough(true)

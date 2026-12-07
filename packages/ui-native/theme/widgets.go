@@ -79,7 +79,18 @@ type WidgetStyle struct {
 	// A nil opacity preserves the full blur used by older theme data.
 	BackdropBlurOpacity *float32
 	Enter               *WidgetEntrance
+	materialOpacity     func() int
 }
+
+// WithMaterialOpacity associates a rendered style with the current window opacity.
+// The binding belongs to this copy of the style and leaves the shared catalog intact.
+func (style WidgetStyle) WithMaterialOpacity(read func() int) WidgetStyle {
+	style.materialOpacity = read
+	return style
+}
+
+// MaterialOpacity returns the live opacity reader, if one is bound.
+func (style WidgetStyle) MaterialOpacity() func() int { return style.materialOpacity }
 
 // WidgetEntrance is the opening frame and timing of the WebView component.
 type WidgetEntrance struct {

@@ -143,8 +143,8 @@ func (k Kit) settingsAction(c *ui.Context, label string, disabled func() bool, h
 	normal, hover, muted := skin("updateAction"), skin("updateActionHover"), skin("updateActionDisabled")
 	// ButtonBase already dims disabled controls.
 	muted.Opacity = 1
-	button.Style(s.Height(normal.Height), s.Gap(normal.ColumnGap), s.Hover(widgetPaint(hover)),
-		s.Disabled(widgetPaint(muted), s.Cursor(s.CursorDefault)))
+	button.Style(s.Height(normal.Height), s.Gap(normal.ColumnGap), widgetStatePaint(s.Hover, hover),
+		widgetStatePaint(s.Disabled, muted, s.Cursor(s.CursorDefault)))
 	paint(button, k.animatePaint(button, normal)).Children(func() {
 		if glyph != nil {
 			ui.Icon(glyph).Style(s.Width(14), s.Height(14), s.TextColor(styleColor(normal.Text)), s.NoShrink(true)).PassThrough(true)

@@ -124,8 +124,18 @@ For interrupted publication, reuse the same source, version and Verify
 attempt while the original artifacts are retained. Matching tags and
 validated assets are reused. Conflicting identities, expired verification
 artifacts or altered contents cause a failure before publication. A failure
-after the Release becomes public can be rerun with the same verified inputs to
-repeat public readback and the consumer test.
+after the Release becomes public can also be checked without publishing again.
+Dispatch **Release library** with `operation=verify-public`, the original
+version and source SHA, and the original publication run ID and attempt.
+The read-only job verifies the frozen archive against the original Actions
+artifact digest, checks all three published tags, and compares the public
+release and asset IDs and downloaded bytes with the original publication
+receipt. If GitHub restricts anonymous access to release metadata with HTTP
+403 or 429, the job retries only that metadata request with its read token.
+Both assets are still downloaded without credentials and the React consumer
+runs from the original source checkout. The new
+`library-public-readback-<attempt>` artifact contains the resulting receipt
+and the original publication's identity.
 
 ## Scoped theme trial
 
@@ -283,7 +293,13 @@ still point at v0.4.1. [Scoped PR](https://github.com/qiyuanhuakai/deziro-ui/pul
 | G3 | The scoped Button, Field, Slider, Dialog, Card, Select, nested menus, tabs, disclosure and virtual lists are exercised. Real backup forms expose field errors on Windows UI Automation and X11 AT-SPI. Other live control paths, screen readers and native IME still need validation. |
 | G4 | Six packaged light/dark recipes and separate author examples work in both renderers. The six interface font stacks are compiled from the author descriptors. Browser checks cover fonts in controls and a dialog. The Native fixture checks font order and restores the outer font when leaving a scope. The legacy CSS review preserves the source and reports unsupported rules. Detailed typography, component and shell migration remain open. [Font verification run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47729790732) |
 | G5 | DezirClip owns Native and Web clipboard attachment parsing. Web history and floating previews use the structured `AttachmentGallery`. The independent blueprint library rendered named files and an image from the packed package. DezirClip exercised actual file previews in Windows WebView2, X11 WebKitGTK and private Sway, including pinning in Sway. Actual X11 product builds compare clear-history confirmation and two backup dialogs against v0.4.1. The region selection window uses a scoped document for its six built-in themes. Its custom CSS route and capture lifecycle were exercised in Windows WebView2, X11 WebKitGTK and private Sway. Windows WebView2 also exercised history card submenus and QR generation. Other product windows and the release candidate still need acceptance. [Attachment verification](https://github.com/qiyuanhuakai/dezirclip/blob/8cf79d42effaa883a79b15373c384031ace304bb/docs/architecture-remaining-work.md#g5-tauri-历史卡片与浮窗的附件) · [Region verification](https://github.com/qiyuanhuakai/dezirclip/blob/be57c7ce0b69c36bc500f9e5e347a7a25e1ac55e/docs/architecture-remaining-work.md#g5-截图选择器局部主题) |
-| G6 | The v0.5.0 release used the first main Verify attempt for commit `7eaf4ef`. Windows and Ubuntu passed and retained their tested archives. All three tags resolve to that source. Both official Go modules passed external consumption without replacements. The public React archive passed installation, type checking, production build and browser checks. [Verify](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47746123402) · [Release verification](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47746846529/attempts/2) · [Public release](https://github.com/qiyuanhuakai/deziro-ui/releases/tag/v0.5.0) |
+| G6 | The v0.6.1 release used the first main Verify attempt for commit `aabc10283d3a16018782871d1ee237e3fb4acc0f`. Windows and Ubuntu passed and retained their tested archives. The top-level, Native and Presets tags all resolve to that source. Both official Go modules passed external consumption without replacements. Release attempt 2 published the asset and froze its receipt, but the anonymous release-metadata request returned HTTP 403. The public React archive has SHA-256 `b358a3a2afe668f57e15be53fb1bfb2580a32dde32948e0f6a3812df14bfd997`. [Verify](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47789498503) · [Original publication](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47790064557/attempts/2) · [Public release](https://github.com/qiyuanhuakai/deziro-ui/releases/tag/v0.6.1) |
+
+The readback recovery command passed locally on Windows with Edge for
+v0.6.1. It recovered publication artifact `16048030332`, confirmed release
+`472060196` and both asset IDs, and verified the anonymous downloads against the
+frozen bytes. The public archive passed external installation, type checking,
+production build and browser interactions using the original source checkout.
 | G7 | The first scoped release is published with its compatibility entry points. The remaining live-platform checks, matched runtime benchmarks and retirement of compatibility entry points keep G7 open. |
 
 ### Renderer capabilities exercised for v0.5.0

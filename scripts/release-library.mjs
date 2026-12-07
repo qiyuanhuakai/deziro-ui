@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
-import { candidateManifest, freezeCandidate, loadCandidate } from "./release-verification.mjs";
+import { candidateManifest, freezeCandidate, loadCandidate, restorePublicationEvidence } from "./release-verification.mjs";
 import { expectResponse, github, githubJson, githubPages, githubRepoPath, repository, sha256 } from "./release-github.mjs";
 import { verifyReleaseIdentity } from "./verify-release-identity.mjs";
 
@@ -162,25 +162,32 @@ function publishingIO(version, source, dir, files) {
   };
 }
 
-async function fetchPublic(url) {
+async function fetchPublic(url, readRestrictedMetadata) {
   for (const wait of [0, 3000, 8000, 15000]) {
     if (wait) await delay(wait);
     const response = await fetch(url, { signal: AbortSignal.timeout(30000) });
     if (response.ok) return response;
+    await response.body?.cancel();
+    if ([403, 429].includes(response.status) && readRestrictedMetadata) {
+      return readRestrictedMetadata();
+    }
     if (![404, 429, 500, 502, 503, 504].includes(response.status)) {
       throw Error("Public download returned HTTP " + response.status + " from " + url);
     }
-    await response.body?.cancel();
   }
   throw Error("Public download could not be read after bounded retries: " + url);
 }
 
-async function publicVerification(candidate, files, publication, location) {
-  const { version, source } = candidate;
-  const response = await fetchPublic("https://api.github.com" + releasesPath + "/tags/" + version);
+export async function readPublicRelease(candidate, files, publication) {
+  const { version } = candidate;
+  const metadataPath = releasesPath + "/tags/" + encodeURIComponent(version);
+  let metadataAccess = "anonymous";
+  const readRestrictedMetadata = process.env.GH_TOKEN ? async () => {
+    metadataAccess = "authenticated";
+    return expectResponse(await github(metadataPath), "Read release metadata " + version);
+  } : undefined;
+  const response = await fetchPublic("https://api.github.com" + metadataPath, readRestrictedMetadata);
   const release = await response.json();
-  const dir = join(location, "public");
-  mkdirSync(dir, { recursive: true });
   let archive;
   const assets = await verifyPublicCandidate(candidate, files, publication, release, async asset => {
     const url = "https://github.com/" + repository + "/releases/download/" + version + "/" + asset.name;
@@ -190,37 +197,56 @@ async function publicVerification(candidate, files, publication, location) {
     if (asset.name === candidate.react.archive) archive = bytes;
     return bytes;
   });
+  return { release: release.id, assets, archive, metadataAccess };
+}
 
+async function publicVerification(candidate, files, publication, location, checkoutRoot = root) {
+  const { release, assets, archive, metadataAccess } = await readPublicRelease(candidate, files, publication);
+  const dir = join(location, "public");
+  mkdirSync(dir, { recursive: true });
   const path = join(dir, candidate.react.archive);
   writeFileSync(path, archive);
-  execFileSync(process.execPath, [join(root, "scripts/verify-react-consumer.mjs"), "--archive", path],
-    { cwd: root, stdio: "inherit", timeout: 300000 });
-  return { version, source, release: release.id, assets, reactConsumer: "passed" };
+  const env = { ...process.env };
+  delete env.GH_TOKEN;
+  delete env.GITHUB_TOKEN;
+  execFileSync(process.execPath, [join(checkoutRoot, "scripts/verify-react-consumer.mjs"), "--archive", path],
+    { cwd: checkoutRoot, env, stdio: "inherit", timeout: 300000 });
+  return { version: candidate.version, source: candidate.source, release, assets, metadataAccess, reactConsumer: "passed" };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const [mode, version, source, destination, branch, run, attempt, ...extra] = process.argv.slice(2);
-  assert.ok(["freeze", "publish", "verify-public"].includes(mode) && version && source && destination && !extra.length,
-    "Usage: node scripts/release-library.mjs <freeze|publish|verify-public> <version> <source> <dir> [<branch> <run> <attempt>]");
+  const [mode, version, source, destination, branch, run, attempt, candidateRoot, ...extra] = process.argv.slice(2);
+  assert.ok(["freeze", "publish", "verify-public", "recover-public"].includes(mode) && version && source && destination && !extra.length,
+    "Usage: node scripts/release-library.mjs <freeze|publish|verify-public|recover-public> <version> <source> <dir> [<branch> <run> <attempt> [<candidate checkout>]]");
   assert.equal(process.env.GITHUB_REPOSITORY, repository, "Library release must run in its source repository");
   const location = resolve(destination);
   if (mode === "freeze") {
-    assert.ok(branch && run && attempt, "Expected branch, Verify run ID and attempt");
+    assert.ok(branch && run && attempt && !candidateRoot, "Expected branch, Verify run ID and attempt");
     const frozen = await freezeCandidate(version, source, location, branch, run, attempt);
     console.log("Frozen React package " + frozen.react.archive + " sha256:" + frozen.react.sha256);
   } else {
-    assert.ok(!branch && !run && !attempt, "Use the selected candidate receipt");
-    const { dir, candidate } = loadCandidate(version, source, location);
+    let origin;
+    let checkoutRoot;
+    if (mode === "recover-public") {
+      assert.ok(branch && run && attempt && candidateRoot, "Expected branch, publication run ID, attempt and candidate checkout");
+      checkoutRoot = resolve(candidateRoot);
+      origin = await restorePublicationEvidence(version, location, branch, run, attempt);
+    } else {
+      assert.ok(!branch && !run && !attempt && !candidateRoot, "Use the selected candidate receipt");
+    }
+    const { dir, candidate } = loadCandidate(version, source, location, {
+      requireTags: mode !== "publish", checkoutRoot,
+    });
     const files = expectedAssets(dir, candidate);
     const receipt = join(location, receiptName);
     if (mode === "publish") {
       const record = await publishCandidate(candidate, files, publishingIO(version, source, dir, files));
       writeFileSync(receipt, JSON.stringify({ version, source, ...record }, null, 2) + "\n");
     } else {
-      verifyReleaseIdentity(version, source, dir, true);
       const record = JSON.parse(readFileSync(receipt, "utf8"));
       assert.deepEqual([record.version, record.source], [version, source], "Wrong publication receipt");
-      const result = await publicVerification(candidate, files, record, location);
+      const result = await publicVerification(candidate, files, record, location, checkoutRoot);
+      if (origin) result.publicationEvidence = origin;
       writeFileSync(join(location, "public-verification.json"), JSON.stringify(result, null, 2) + "\n");
     }
   }

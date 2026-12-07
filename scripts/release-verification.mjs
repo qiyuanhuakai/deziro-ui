@@ -7,7 +7,10 @@ import { revisionPattern, verifyReleaseIdentity, versionPattern } from "./verify
 
 export const candidateManifest = "release-candidate.json";
 const workflow = ".github/workflows/verify.yml";
+const releaseWorkflow = ".github/workflows/release.yml";
 const requiredSteps = ["Verify legacy consumers", "Verify independent consumers", "Preserve the tested React package"];
+const publicationSteps = ["Freeze the package from the selected Verify attempt",
+  "Verify remote modules and publish the checked draft", "Preserve publication evidence"];
 const targets = [
   ["Linux", "Legacy consumers (ubuntu-24.04)"],
   ["Windows", "Legacy consumers (windows-latest)"],
@@ -48,22 +51,30 @@ export function verificationEvidence(expected, run, jobs, artifacts) {
   });
 }
 
+async function downloadEvidence(proof, archive) {
+  const response = await expectResponse(await github(githubRepoPath + "/actions/artifacts/" + proof.artifact + "/zip",
+    { followDownload: true }), "Download evidence artifact " + proof.artifact);
+  const zip = Buffer.from(await response.arrayBuffer());
+  assert.equal("sha256:" + sha256(zip), proof.artifactDigest, "The evidence ZIP differs from GitHub's digest");
+  writeFileSync(archive, zip);
+  return execFileSync("unzip", ["-Z", "-1", archive], { encoding: "utf8" }).trim().split(/\r?\n/).sort();
+}
+
+function extractEvidence(archive, dir, filenames) {
+  for (const filename of filenames) {
+    const bytes = execFileSync("unzip", ["-p", archive, filename], { maxBuffer: 8 * 1024 * 1024 });
+    writeFileSync(join(dir, filename), bytes, { flag: "wx" });
+  }
+}
+
 async function readVerifiedPackage(location, version, source, attempt, runId, proof) {
   const dir = join(location, proof.os);
   mkdirSync(dir);
   const archive = join(dir, "verified.zip");
-  const response = await expectResponse(await github(githubRepoPath + "/actions/artifacts/" + proof.artifact + "/zip",
-    { followDownload: true }), "Download Verify artifact " + proof.artifact);
-  const zip = Buffer.from(await response.arrayBuffer());
-  assert.equal("sha256:" + sha256(zip), proof.artifactDigest, "The Verify artifact ZIP differs from GitHub's digest");
-  writeFileSync(archive, zip);
+  const members = await downloadEvidence(proof, archive);
   const filenames = ["deziro-ui-react-" + version.slice(1) + ".tgz", "react-consumer.json"];
-  const members = execFileSync("unzip", ["-Z", "-1", archive], { encoding: "utf8" }).trim().split("\n").sort();
   assert.deepEqual(members, filenames, "Unexpected Verify artifact members");
-  for (const filename of filenames) {
-    const bytes = execFileSync("unzip", ["-p", archive, filename], { maxBuffer: 8 * 1024 * 1024 });
-    writeFileSync(join(dir, filename), bytes);
-  }
+  extractEvidence(archive, dir, filenames);
   const verified = verifyReleaseIdentity(version, source, dir);
   assert.deepEqual(verified.react.verification, { run: runId, attempt, os: proof.os },
     "Package receipt names a different verification job");
@@ -102,9 +113,62 @@ export async function freezeCandidate(version, source, location, branch, runId, 
   return frozen;
 }
 
-export function loadCandidate(version, source, location) {
+export function publicationEvidence({ branch, runId, attempt }, run, jobs, artifacts) {
+  assert.deepEqual(
+    [run.head_branch, run.event, run.path, run.head_repository?.full_name,
+      String(run.id), String(run.run_attempt), run.status],
+    [branch, "workflow_dispatch", releaseWorkflow, repository, runId, attempt, "completed"],
+    "Expected a completed Release library attempt on the default branch",
+  );
+  assert.match(run.head_sha ?? "", revisionPattern);
+  const matchingJobs = jobs.filter(job => job.name === "Publish verified library assets");
+  assert.equal(matchingJobs.length, 1, "Missing or duplicate publication job");
+  const [job] = matchingJobs;
+  assert.deepEqual([job.head_sha, String(job.run_attempt), job.status],
+    [run.head_sha, attempt, "completed"], "Publication job names a different source or attempt");
+  for (const name of publicationSteps) {
+    const matchingSteps = job.steps.filter(step => step.name === name);
+    assert.equal(matchingSteps.length, 1, "Missing or duplicate publication step: " + name);
+    const [step] = matchingSteps;
+    assert.deepEqual([step.status, step.conclusion], ["completed", "success"],
+      "Required publication step did not pass: " + name);
+  }
+  const matchingArtifacts = artifacts.filter(artifact => artifact.name === "library-release-evidence-" + attempt);
+  assert.equal(matchingArtifacts.length, 1, "Missing or duplicate publication evidence artifact");
+  const [artifact] = matchingArtifacts;
+  assert.equal(artifact.expired, false, "Publication evidence artifact has expired");
+  assert.ok(Number.isSafeInteger(artifact.id) && artifact.id > 0, "Invalid publication evidence artifact ID");
+  assert.match(artifact.digest ?? "", /^sha256:[0-9a-f]{64}$/, "Missing publication evidence artifact digest");
+  return { run: runId, attempt, artifact: artifact.id, artifactDigest: artifact.digest };
+}
+
+export async function restorePublicationEvidence(version, location, branch, runId, attempt) {
+  assert.match(version, versionPattern);
+  assert.match(runId, /^[1-9][0-9]*$/, "Expected a publication run ID");
+  assert.match(attempt, /^[1-9][0-9]*$/, "Expected a publication attempt");
+  const runPath = githubRepoPath + "/actions/runs/" + runId;
+  const attemptPath = runPath + "/attempts/" + attempt;
+  const [run, jobs, artifacts] = await Promise.all([
+    githubJson(attemptPath), githubPages(attemptPath + "/jobs", "jobs"),
+    githubPages(runPath + "/artifacts", "artifacts"),
+  ]);
+  const proof = publicationEvidence({ branch, runId, attempt }, run, jobs, artifacts);
+  mkdirSync(location);
+  mkdirSync(join(location, "Linux"));
+  const archive = join(location, "publication-evidence.zip");
+  const members = await downloadEvidence(proof, archive);
+  const required = ["Linux/deziro-ui-react-" + version.slice(1) + ".tgz", "Linux/react-consumer.json",
+    "Linux/" + candidateManifest, "publication.json"].sort();
+  assert.deepEqual(members.filter(name => name !== "public-verification.json"), required,
+    "Unexpected publication evidence artifact members");
+  assert.ok(members.length <= required.length + 1, "Duplicate public verification receipt");
+  extractEvidence(archive, location, required);
+  return proof;
+}
+
+export function loadCandidate(version, source, location, { requireTags = false, checkoutRoot } = {}) {
   const dir = join(location, "Linux");
-  const verified = verifyReleaseIdentity(version, source, dir);
+  const verified = verifyReleaseIdentity(version, source, dir, requireTags, checkoutRoot);
   const candidate = JSON.parse(readFileSync(join(dir, candidateManifest), "utf8"));
   assert.deepEqual([candidate.schema, candidate.version, candidate.source], [1, version, source]);
   assert.deepEqual(candidate.tags, verified.tags.map(tag => tag.name));

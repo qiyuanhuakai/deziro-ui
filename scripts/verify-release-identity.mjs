@@ -34,19 +34,19 @@ function run(command, args, cwd = root) {
   return execFileSync(command, args, { cwd, encoding: "utf8" }).trim();
 }
 
-export function verifyReleaseIdentity(version, source, dir, requireTags = false) {
+export function verifyReleaseIdentity(version, source, dir, requireTags = false, checkoutRoot = root) {
   assert.match(version, versionPattern, use);
   assert.match(source, revisionPattern, use);
-  assert.equal(run("git", ["rev-parse", "HEAD"]), source, "Check out the exact candidate source");
-  assert.equal(run("git", ["status", "--porcelain", "--untracked-files=no"]), "",
+  assert.equal(run("git", ["rev-parse", "HEAD"], checkoutRoot), source, "Check out the exact candidate source");
+  assert.equal(run("git", ["status", "--porcelain", "--untracked-files=no"], checkoutRoot), "",
     "Commit all tracked changes before verifying release identity");
-  const checkout = JSON.parse(readFileSync(join(root, "packages/ui-react/package.json"), "utf8"));
+  const checkout = JSON.parse(readFileSync(join(checkoutRoot, "packages/ui-react/package.json"), "utf8"));
   assert.equal(`v${checkout.version}`, version, "React package version differs from the release version");
   const presets = JSON.parse(run(process.env.DEZIRO_GO ?? "go", ["mod", "edit", "-json"],
-    join(root, "packages/ui-presets")));
+    join(checkoutRoot, "packages/ui-presets")));
   assert.equal(presets.Require.find(entry => entry.Path === nativeModule)?.Version, version,
     "The presets module must require the matching Native module version");
-  const tags = releaseTags(version, source, run("git", ["ls-remote", "--tags", "origin"]), requireTags);
+  const tags = releaseTags(version, source, run("git", ["ls-remote", "--tags", "origin"], checkoutRoot), requireTags);
 
   const receipt = JSON.parse(readFileSync(join(dir, "react-consumer.json"), "utf8"));
   assert.equal(receipt.source, source, "React package receipt belongs to another source revision");

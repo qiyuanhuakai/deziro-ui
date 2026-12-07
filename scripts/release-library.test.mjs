@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { publishCandidate, verifyPublicCandidate } from "./release-library.mjs";
-import { candidateManifest, verificationEvidence } from "./release-verification.mjs";
+import { publishCandidate, readPublicRelease, verifyPublicCandidate } from "./release-library.mjs";
+import { candidateManifest, publicationEvidence, verificationEvidence } from "./release-verification.mjs";
 import { github, repository, sha256 } from "./release-github.mjs";
 
 const version = "v0.4.2-alpha.1";
@@ -32,7 +32,8 @@ function fixture() {
     upload: async (_id, file) => {
       calls.push("upload-" + file.name);
       const id = assets.length + 20;
-      assets.push({ id, name: file.name, size: file.bytes, digest: "sha256:" + file.sha256, state: "uploaded" });
+      assets.push({ id, name: file.name, size: file.bytes, digest: "sha256:" + file.sha256, state: "uploaded",
+        browser_download_url: "https://github.com/" + repository + "/releases/download/" + version + "/" + file.name });
       bytes.set(id, inputFiles.get(file.name));
     },
     publish: async () => {
@@ -130,6 +131,48 @@ test("rejects a conflicting draft asset, public content drift and replacement as
     /Expected a public release/);
 });
 
+test("a restricted anonymous GitHub API request falls back to authenticated metadata only", async t => {
+  const f = fixture();
+  const publication = await publishCandidate(candidate, files, f.io);
+  const release = { ...f.io.find(), assets: f.assets };
+  const publicCandidate = { ...candidate, react: { archive } };
+  const token = process.env.GH_TOKEN;
+  process.env.GH_TOKEN = "test-metadata-token";
+  t.after(() => {
+    if (token === undefined) delete process.env.GH_TOKEN;
+    else process.env.GH_TOKEN = token;
+  });
+  const metadata = "https://api.github.com/repos/" + repository + "/releases/tags/" + version;
+  const download = "https://github.com/" + repository + "/releases/download/" + version + "/";
+  for (const status of [200, 403, 429]) {
+    const requests = [];
+    const fetch = t.mock.method(globalThis, "fetch", async (url, options) => {
+      const request = { url: String(url), token: options.headers?.Authorization };
+      requests.push(request);
+      if (request.url === metadata) {
+        if (status !== 200 && !request.token) return new Response("Restricted", { status });
+        return Response.json(release);
+      }
+      assert.ok(request.url.startsWith(download));
+      return new Response(inputFiles.get(request.url.slice(download.length)));
+    });
+    const result = await readPublicRelease(publicCandidate, files, publication);
+    assert.equal(result.metadataAccess, status === 200 ? "anonymous" : "authenticated");
+    assert.deepEqual(result.archive, inputFiles.get(archive));
+    assert.deepEqual(result.assets, publication.assets);
+    assert.deepEqual(requests, [
+      { url: metadata, token: undefined },
+      ...(status === 200 ? [] : [{ url: metadata, token: "Bearer test-metadata-token" }]),
+      ...files.map(({ name }) => ({ url: download + name, token: undefined })),
+    ]);
+    fetch.mock.restore();
+  }
+
+  t.mock.method(globalThis, "fetch", async url =>
+    String(url) === metadata ? Response.json(release) : new Response("Forbidden", { status: 403 }));
+  await assert.rejects(readPublicRelease(publicCandidate, files, publication), /Public download returned HTTP 403/);
+});
+
 function verifyFixture() {
   const expected = { source, branch: "main", runId: "10", attempt: "2" };
   const run = {
@@ -166,4 +209,37 @@ test("selects exactly the two default-branch Verify artifacts from the pinned at
   jobs[0].steps.pop();
   step.conclusion = "success";
   assert.throws(() => verificationEvidence(expected, run, jobs, artifacts), /Missing or duplicate required step/);
+});
+
+test("recovers only the exact publication attempt with all freeze and publish evidence", () => {
+  const { expected, run } = verifyFixture();
+  Object.assign(run, { event: "workflow_dispatch", path: ".github/workflows/release.yml", conclusion: "failure" });
+  const job = {
+    name: "Publish verified library assets",
+    head_sha: source,
+    run_attempt: 2,
+    status: "completed",
+    steps: [
+      ["Freeze the package from the selected Verify attempt", "success"],
+      ["Verify remote modules and publish the checked draft", "success"],
+      ["Verify the public downloads and run the React consumer", "failure"],
+      ["Preserve publication evidence", "success"],
+    ].map(([name, conclusion]) => ({ name, status: "completed", conclusion })),
+  };
+  const artifact = {
+    name: "library-release-evidence-2", id: 36, expired: false, digest: "sha256:" + "e".repeat(64),
+  };
+  assert.deepEqual(publicationEvidence(expected, run, [job], [artifact]), {
+    run: "10", attempt: "2", artifact: 36, artifactDigest: artifact.digest,
+  });
+  assert.throws(() => publicationEvidence(expected, { ...run, run_attempt: 3 }, [job], [artifact]),
+    /Expected a completed Release library attempt/);
+  assert.throws(() => publicationEvidence(expected, run, [{ ...job, head_sha: "b".repeat(40) }], [artifact]),
+    /Publication job names a different source/);
+  assert.throws(() => publicationEvidence(expected, run, [job], [{ ...artifact, expired: true }]),
+    /Publication evidence artifact has expired/);
+  assert.throws(() => publicationEvidence(expected, run, [job], [{ ...artifact, digest: undefined }]),
+    /Missing publication evidence artifact digest/);
+  job.steps[1].conclusion = "failure";
+  assert.throws(() => publicationEvidence(expected, run, [job], [artifact]), /Required publication step did not pass/);
 });

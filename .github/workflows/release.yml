@@ -2,6 +2,13 @@ name: Release library
 on:
   workflow_dispatch:
     inputs:
+      operation:
+        description: Publish a candidate or verify an already public release
+        type: choice
+        default: publish
+        options:
+          - publish
+          - verify-public
       version:
         description: Library tag including the v prefix
         type: string
@@ -13,11 +20,17 @@ on:
       verification_run:
         description: Verify workflow run ID for that default-branch push
         type: string
-        required: true
       verification_attempt:
         description: Verify attempt with both platform jobs
         type: string
         required: true
+        default: '1'
+      publication_run:
+        description: Original Release library run ID for public verification
+        type: string
+      publication_attempt:
+        description: Original Release library attempt for public verification
+        type: string
         default: '1'
 
 permissions: {}
@@ -29,7 +42,7 @@ concurrency:
 jobs:
   release:
     name: Publish verified library assets
-    if: github.repository == 'qiyuanhuakai/deziro-ui' && github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
+    if: inputs.operation == 'publish' && github.repository == 'qiyuanhuakai/deziro-ui' && github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
     permissions:
       actions: read
       contents: write
@@ -80,6 +93,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: pnpm run release:library publish "$LIBRARY_VERSION" "$LIBRARY_SOURCE" "$LIBRARY_EVIDENCE"
       - name: Verify the public downloads and run the React consumer
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: pnpm run release:library verify-public "$LIBRARY_VERSION" "$LIBRARY_SOURCE" "$LIBRARY_EVIDENCE"
       - name: Preserve publication evidence
         if: always() && steps.freeze.outcome == 'success'
@@ -92,5 +107,71 @@ jobs:
             ${{ env.LIBRARY_EVIDENCE }}/Linux/release-candidate.json
             ${{ env.LIBRARY_EVIDENCE }}/publication.json
             ${{ env.LIBRARY_EVIDENCE }}/public-verification.json
+          if-no-files-found: error
+          retention-days: 30
+
+  public-readback:
+    name: Verify an existing public library release
+    if: inputs.operation == 'verify-public' && github.repository == 'qiyuanhuakai/deziro-ui' && github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
+    permissions:
+      actions: read
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      LIBRARY_VERSION: ${{ inputs.version }}
+      LIBRARY_SOURCE: ${{ inputs.source }}
+      LIBRARY_PUBLICATION_RUN: ${{ inputs.publication_run }}
+      LIBRARY_PUBLICATION_ATTEMPT: ${{ inputs.publication_attempt }}
+      LIBRARY_DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+      GIT_TERMINAL_PROMPT: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: release-tooling
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify candidate source belongs to the triggering default branch
+        shell: bash
+        run: |
+          [[ "$LIBRARY_SOURCE" =~ ^[a-f0-9]{40}$ ]]
+          git -C release-tooling merge-base --is-ancestor "$LIBRARY_SOURCE" "$GITHUB_SHA"
+          echo "LIBRARY_EVIDENCE=$RUNNER_TEMP/deziro-readback" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source }}
+          path: candidate
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: candidate/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: candidate/pnpm-lock.yaml
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: candidate/packages/ui-native/go.mod
+          cache: false
+      - run: pnpm install --frozen-lockfile
+        working-directory: candidate
+      - name: Prepare browser for the public-package check
+        run: pnpm exec playwright install --with-deps chromium
+        working-directory: candidate
+      - name: Verify the original evidence and public downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: release-tooling
+        run: >-
+          pnpm run release:library
+          recover-public "$LIBRARY_VERSION" "$LIBRARY_SOURCE" "$LIBRARY_EVIDENCE"
+          "$LIBRARY_DEFAULT_BRANCH" "$LIBRARY_PUBLICATION_RUN" "$LIBRARY_PUBLICATION_ATTEMPT" "$GITHUB_WORKSPACE/candidate"
+      - name: Preserve the public verification receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: library-public-readback-${{ github.run_attempt }}
+          path: ${{ env.LIBRARY_EVIDENCE }}/public-verification.json
           if-no-files-found: error
           retention-days: 30

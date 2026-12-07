@@ -8,6 +8,7 @@
   "license": "MIT",
   "tokens": {
     "fontFamilies": ["Segoe UI", "Noto Sans", "sans-serif"],
+    "monospaceFontFamilies": ["Cascadia Mono", "monospace"],
     "colors": {
       "background": "#eaf0ed",
       "surface": "#f7fbf8",
@@ -47,6 +48,7 @@
     "light": {},
     "dark": {
       "fontFamilies": ["Consolas", "Noto Sans Mono", "monospace"],
+      "monospaceFontFamilies": ["Courier New", "monospace"],
       "colors": {
         "background": "#101a16",
         "surface": "#1e2c26",

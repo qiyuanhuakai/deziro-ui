@@ -75,6 +75,10 @@
   min-inline-size: 0;
 }
 
+.deziro-monospace {
+  font-family: var(--deziro-font-monospace, monospace);
+}
+
 .deziro-button[data-tone="primary"] {
   --deziro-rest-fill: var(--deziro-accent, #1757c2);
   --deziro-rest-text: var(--deziro-on-accent, #fff);

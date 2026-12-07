@@ -113,12 +113,13 @@ export function compileTheme(source) {
     if (blurStrength !== undefined) resolvedTokens.blurStrength = blurStrength;
     const saturation = overrides.backdropSaturation ?? tokens.backdropSaturation;
     if (saturation !== undefined) resolvedTokens.backdropSaturation = saturation;
-    const families = overrides.fontFamilies ?? tokens.fontFamilies;
-    if (families !== undefined) {
+    for (const role of ["fontFamilies", "monospaceFontFamilies"]) {
+      const families = overrides[role] ?? tokens[role];
+      if (families === undefined) continue;
       if (families.some(family => family !== family.trim())) {
-        throw new Error(`${mode} fontFamilies must contain trimmed names`);
+        throw new Error(`${mode} ${role} must contain trimmed names`);
       }
-      resolvedTokens.fontFamilies = [...families];
+      resolvedTokens[role] = [...families];
     }
     const tabOpacity = overrides.tabSurfaceOpacityReference ?? tokens.tabSurfaceOpacityReference;
     if (tabOpacity !== undefined) {

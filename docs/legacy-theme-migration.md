@@ -121,7 +121,15 @@ The host can apply a selected interface font through
 `--deziro-font-family-override` in React or `Kit.WithInterfaceFont` in Native.
 Clearing the override restores the recipe stack.
 
-Full theme migration still includes monospace roles, weights, line height,
+Use `monospaceFontFamilies` for the separate fixed-width text role. It resolves
+by mode and shares the same ordered-name validation. React fields opt in with
+`monospace`, and other scoped text can use the `deziro-monospace` class.
+Native fields opt in with `FieldOptions.Monospace`, and other controls can read
+`Kit.MonospaceFont()`. The host can set `--deziro-font-monospace-override` or
+`Kit.WithMonospaceFont` independently. Themes without this role use the
+renderer’s generic monospace family.
+
+Full theme migration still includes weights, line height,
 detailed layout, window materials and additional controls. See the
 [architecture specification](specs/general-purpose-multitheme-library.md)
 for the six-theme migration and parity requirements.

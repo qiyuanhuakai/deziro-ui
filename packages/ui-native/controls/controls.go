@@ -11,6 +11,8 @@ import (
 type Kit struct {
 	appearance        *ui.Theme
 	interfaceFont     string
+	monospaceFont     string
+	monospaceOverride string
 	recipes           *recipeBook
 	opaqueOverlays    bool
 	compact           bool
@@ -46,6 +48,23 @@ func (k Kit) Theme(c *ui.Context) *ui.Theme {
 func (k Kit) WithInterfaceFont(family string) Kit {
 	k.interfaceFont = strings.TrimSpace(family)
 	return k
+}
+
+// WithMonospaceFont applies a host-selected font to this kit's monospace controls.
+func (k Kit) WithMonospaceFont(family string) Kit {
+	k.monospaceOverride = strings.TrimSpace(family)
+	return k
+}
+
+// MonospaceFont returns the resolved family stack for code and fixed-width text.
+func (k Kit) MonospaceFont() string {
+	if k.monospaceOverride != "" {
+		return k.monospaceOverride
+	}
+	if k.monospaceFont != "" {
+		return k.monospaceFont
+	}
+	return "monospace"
 }
 
 // WithCompactControls applies the compact size to buttons and fields in this Kit.
@@ -183,11 +202,15 @@ type FieldOptions struct {
 	Disabled    bool
 	ReadOnly    bool
 	Invalid     bool
+	Monospace   bool
 }
 
 func (k Kit) Field(c *ui.Context, value *string, options FieldOptions) ui.Element {
 	field := ui.TextInputBase(c, value).Label(options.Label).Placeholder(options.Placeholder).Disabled(options.Disabled).
 		ReadOnly(options.ReadOnly).Description(options.Description).Error(options.Error).Invalid(options.Invalid || options.Error != "")
+	if options.Monospace {
+		field.Font(k.MonospaceFont())
+	}
 	return k.paintField(c, field, options)
 }
 

@@ -41,6 +41,14 @@
           "Noto Sans CJK SC",
           "Microsoft YaHei",
           "sans-serif"
+        ],
+        "monospaceFontFamilies": [
+          "Cascadia Code",
+          "Cascadia Mono",
+          "JetBrains Mono",
+          "Noto Sans Mono",
+          "Consolas",
+          "monospace"
         ]
       },
       "colors": {
@@ -272,6 +280,14 @@
           "Noto Sans CJK SC",
           "Microsoft YaHei",
           "sans-serif"
+        ],
+        "monospaceFontFamilies": [
+          "Cascadia Code",
+          "Cascadia Mono",
+          "JetBrains Mono",
+          "Noto Sans Mono",
+          "Consolas",
+          "monospace"
         ]
       },
       "colors": {

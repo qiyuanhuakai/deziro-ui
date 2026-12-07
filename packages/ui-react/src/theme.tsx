@@ -23,6 +23,7 @@ export interface ThemeTokens {
   controlPadding?: number;
   fontSize?: number;
   fontFamilies?: readonly string[];
+  monospaceFontFamilies?: readonly string[];
   tabHeight?: number;
   tabBorderWidth?: number;
   tabSurfaceOpacityReference?: number;
@@ -43,6 +44,11 @@ const OverlayContext = createContext<HTMLElement | null>(null);
 const MotionContext = createContext<"system" | "reduce">("system");
 const ThemeLayoutContext = createContext("");
 const genericFontFamilies = new Set(["sans-serif", "serif", "monospace", "system-ui", "cursive", "fantasy"]);
+
+function fontStack(families?: readonly string[]) {
+  return families?.map(name => genericFontFamilies.has(name.toLowerCase())
+    ? name : JSON.stringify(name)).join(", ");
+}
 
 export function useThemeMotion() {
   return useContext(MotionContext);
@@ -94,17 +100,17 @@ export function ThemeRoot({
   const tabOpacityFactor = surfaceOpacity !== undefined && Number.isFinite(surfaceOpacity) && tokens.tabSurfaceOpacityReference
     ? Math.min(100, Math.max(0, surfaceOpacity)) / tokens.tabSurfaceOpacityReference : undefined;
   const layout = JSON.stringify([theme.id, theme.mode, density, dir, tokens.fontSize, tokens.controlHeight,
-    tokens.controlPadding, tokens.borderWidth, tokens.tabHeight, tokens.tabBorderWidth, tokens.fontFamilies]);
+    tokens.controlPadding, tokens.borderWidth, tokens.tabHeight, tokens.tabBorderWidth, tokens.fontFamilies, tokens.monospaceFontFamilies]);
   const recipeTheme = theme.recipes ? {
     colors: { ...theme.colors, ...tokens }, recipes: theme.recipes,
     opaque, strength: tokens.blurStrength, saturation: tokens.backdropSaturation, tabOpacityFactor,
   } : null;
-  const family = tokens.fontFamilies?.map(name => genericFontFamilies.has(name.toLowerCase())
-    ? name : JSON.stringify(name)).join(", ");
+  const family = fontStack(tokens.fontFamilies);
   const style = {
     colorScheme: theme.mode,
     fontSize: tokens.fontSize === undefined ? undefined : `${tokens.fontSize}px`,
     fontFamily: family ? `var(--deziro-font-family-override, ${family})` : undefined,
+    "--deziro-font-monospace": `var(--deziro-font-monospace-override, ${fontStack(tokens.monospaceFontFamilies) || "monospace"})`,
     "--deziro-background": tokens.background,
     "--deziro-surface": tokens.surface,
     "--deziro-popup": tokens.popup,

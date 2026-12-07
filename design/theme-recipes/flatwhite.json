@@ -8,6 +8,7 @@
   "license": "GPL-3.0-or-later",
   "tokens": {
     "fontFamilies": ["SF Pro Text", "SF Pro Display", "PingFang SC", "Segoe UI Variable Text", "Segoe UI", "Noto Sans", "Noto Sans CJK SC", "sans-serif"],
+    "monospaceFontFamilies": ["SF Mono", "Cascadia Code", "JetBrains Mono", "Noto Sans Mono", "Consolas", "monospace"],
     "colors": {
       "background": "#f5f6f8",
       "surface": "#ffffffc7",

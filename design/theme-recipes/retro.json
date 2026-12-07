@@ -8,6 +8,7 @@
   "license": "GPL-3.0-only",
   "tokens": {
     "fontFamilies": ["Cascadia Mono", "JetBrains Mono", "Noto Sans Mono", "Courier New", "Courier", "monospace", "sans-serif"],
+    "monospaceFontFamilies": ["Cascadia Mono", "JetBrains Mono", "Noto Sans Mono", "Consolas", "Courier New", "monospace"],
     "colors": {
       "background": "#e8e8e8",
       "surface": "#ffffff",

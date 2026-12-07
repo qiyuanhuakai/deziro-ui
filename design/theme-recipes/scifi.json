@@ -8,6 +8,7 @@
   "license": "GPL-3.0-or-later",
   "tokens": {
     "fontFamilies": ["Orbitron", "Rajdhani", "Segoe UI Variable Text", "Segoe UI", "Noto Sans", "Noto Sans CJK SC", "sans-serif"],
+    "monospaceFontFamilies": ["JetBrains Mono", "Cascadia Code", "Noto Sans Mono", "Consolas", "monospace"],
     "colors": {
       "background": "#f5faff",
       "surface": "#ffffffda",

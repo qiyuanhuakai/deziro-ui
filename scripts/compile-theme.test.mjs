@@ -25,6 +25,8 @@ test("each mode resolves late aliases from its own token overrides", () => {
   assert.equal(modes.dark.recipes.tab.default.radius, 10);
   assert.deepEqual(modes.light.tokens.fontFamilies, ["Segoe UI", "Noto Sans", "sans-serif"]);
   assert.deepEqual(modes.dark.tokens.fontFamilies, ["Consolas", "Noto Sans Mono", "monospace"]);
+  assert.deepEqual(modes.light.tokens.monospaceFontFamilies, ["Cascadia Mono", "monospace"]);
+  assert.deepEqual(modes.dark.tokens.monospaceFontFamilies, ["Courier New", "monospace"]);
   const reordered = structuredClone(fixture);
   reordered.tokens.colors = Object.fromEntries(Object.entries(reordered.tokens.colors).reverse());
   assert.equal(JSON.stringify(compileTheme(reordered)), JSON.stringify(compileTheme(fixture)));
@@ -40,6 +42,8 @@ test("schema errors reject the whole document", () => {
     [source => { source.tokens.fontFamilies = ["Segoe UI", "Segoe UI"]; }, /fontFamilies/],
     [source => { source.tokens.fontFamilies = ["url(https://example.test/font.woff)"]; }, /fontFamilies/],
     [source => { source.modes.light.fontFamilies = ["Segoe UI "]; }, /fontFamilies must contain trimmed names/],
+    [source => { source.modes.dark.monospaceFontFamilies = ["Courier New "]; }, /monospaceFontFamilies must contain trimmed names/],
+    [source => { source.tokens.monospaceFontFamilies = ["url(file:///test)"]; }, /monospaceFontFamilies/],
     [source => { source.tokens.lengths.tabHeight.value = 23; }, /tabHeight must be between/],
     [source => { source.tokens.lengths.tabBorderWidth.value = 9; }, /tabBorderWidth must be between/],
     [source => { source.tokens.blurStrength = 1.1; }, /blurStrength/],

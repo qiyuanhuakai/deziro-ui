@@ -172,6 +172,7 @@ function RecipeTools() {
         <Button tone="primary">Apply signal</Button>
         <Button tone="primary" disabled>Signal offline</Button>
         <Field label="Track number" aria-invalid="true" />
+        <Field label="Signal code" monospace defaultValue="SW-12" />
         <SearchField label="Find a signal" query={query} onQueryChange={setQuery} />
       </Card>
       <Tabs label="Signal views" value={tab} onChange={setTab} tabs={[

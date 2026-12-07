@@ -202,6 +202,7 @@ export async function verifyReactRecipe(page) {
   const trigger = form.getByRole("button", { name: "Apply signal" });
   const disabled = form.getByRole("button", { name: "Signal offline" });
   const field = form.getByRole("textbox", { name: "Track number" });
+  const code = form.getByRole("textbox", { name: "Signal code" });
   const search = form.getByRole("textbox", { name: "Find a signal" });
   const card = form.getByRole("article", { name: "Signal card" });
   const style = (target, property) => target.evaluate((element, name) => getComputedStyle(element).getPropertyValue(name), property);
@@ -219,10 +220,19 @@ export async function verifyReactRecipe(page) {
   assert.equal(await style(trigger, "border-radius"), "3px");
   assert.deepEqual(await fonts(trigger), ["Segoe UI", "Noto Sans", "sans-serif"]);
   assert.deepEqual(await fonts(field), await fonts(trigger));
+  assert.deepEqual(await fonts(code), ["Cascadia Mono", "monospace"]);
   await form.evaluate(element => element.parentElement.style.setProperty("--deziro-font-family-override", "Georgia, serif"));
   assert.deepEqual(await fonts(trigger), ["Georgia", "serif"]);
   assert.deepEqual(await fonts(field), await fonts(trigger));
-  await form.evaluate(element => element.parentElement.style.removeProperty("--deziro-font-family-override"));
+  assert.deepEqual(await fonts(code), ["Cascadia Mono", "monospace"]);
+  await form.evaluate(element => element.parentElement.style.setProperty("--deziro-font-monospace-override", '"Courier New", monospace'));
+  assert.deepEqual(await fonts(code), ["Courier New", "monospace"]);
+  assert.deepEqual(await fonts(field), ["Georgia", "serif"]);
+  await form.evaluate(element => {
+    element.parentElement.style.removeProperty("--deziro-font-family-override");
+    element.parentElement.style.removeProperty("--deziro-font-monospace-override");
+  });
+  assert.deepEqual(await fonts(code), ["Cascadia Mono", "monospace"]);
   assert.deepEqual(await fonts(trigger), ["Segoe UI", "Noto Sans", "sans-serif"]);
   await verifyAuthoredTabs(page, form, style);
   await trigger.hover();
@@ -247,6 +257,7 @@ export async function verifyReactRecipe(page) {
   assert.equal(await style(search, "border-radius"), await style(field, "border-radius"));
   assert.equal(await style(card, "background-color"), "rgb(55, 66, 49)");
   assert.deepEqual(await fonts(trigger), ["Consolas", "Noto Sans Mono", "monospace"]);
+  assert.deepEqual(await fonts(code), ["Courier New", "monospace"]);
 
   const editor = page.getByRole("button", { name: "Open signal editor" });
   await editor.click();
@@ -275,6 +286,7 @@ export async function verifyReactRecipe(page) {
   assert.equal(await editor.evaluate(element => element === document.activeElement), true);
 
   await form.getByRole("button", { name: "Use plain theme" }).click();
+  assert.deepEqual(await fonts(code), ["monospace"]);
   assert.equal(await style(card, "background-color"), "rgb(28, 41, 51)");
   assert.equal(await style(card, "border-width"), "0px");
   assert.equal(await style(card, "border-radius"), "0px");

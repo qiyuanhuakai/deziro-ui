@@ -41,6 +41,14 @@
           "Courier",
           "monospace",
           "sans-serif"
+        ],
+        "monospaceFontFamilies": [
+          "Cascadia Mono",
+          "JetBrains Mono",
+          "Noto Sans Mono",
+          "Consolas",
+          "Courier New",
+          "monospace"
         ]
       },
       "colors": {
@@ -294,6 +302,14 @@
           "Courier",
           "monospace",
           "sans-serif"
+        ],
+        "monospaceFontFamilies": [
+          "Cascadia Mono",
+          "JetBrains Mono",
+          "Noto Sans Mono",
+          "Consolas",
+          "Courier New",
+          "monospace"
         ]
       },
       "colors": {

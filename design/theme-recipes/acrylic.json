@@ -8,6 +8,7 @@
   "license": "GPL-3.0-only",
   "tokens": {
     "fontFamilies": ["Segoe UI Variable Text", "Segoe UI", "Inter", "Noto Sans", "Noto Sans CJK SC", "Microsoft YaHei", "sans-serif"],
+    "monospaceFontFamilies": ["Cascadia Code", "Cascadia Mono", "JetBrains Mono", "Noto Sans Mono", "Consolas", "monospace"],
     "colors": {
       "background": "#f6f8fd",
       "surface": "#ffffffa6",

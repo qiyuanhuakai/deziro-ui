@@ -86,7 +86,7 @@ type compiledMode struct {
 		BlurStrength                              *float32
 		BackdropSaturation                        *float32
 		ControlHeight, ControlPadding, FontSize   *float32
-		FontFamilies                              json.RawMessage
+		FontFamilies, MonospaceFontFamilies       json.RawMessage
 		TabHeight, TabBorderWidth                 *float32
 		TabSurfaceOpacityReference                *int
 	}
@@ -95,6 +95,24 @@ type compiledMode struct {
 
 var recipeColor = regexp.MustCompile(`^#[[:xdigit:]]{6}([[:xdigit:]]{2})?$`)
 var recipeFontFamily = regexp.MustCompile(`^[\p{L}\p{N}][\p{L}\p{N} ._'-]{0,95}$`)
+
+func readFontStack(field string, raw json.RawMessage) (string, error) {
+	if raw == nil {
+		return "", nil
+	}
+	var families []string
+	if err := json.Unmarshal(raw, &families); err != nil || len(families) < 1 || len(families) > 8 {
+		return "", fmt.Errorf("%s must contain one to eight names", field)
+	}
+	seen := make(map[string]bool, len(families))
+	for _, family := range families {
+		if seen[family] || !recipeFontFamily.MatchString(family) || strings.TrimSpace(family) != family {
+			return "", fmt.Errorf("invalid %s family %q", field, family)
+		}
+		seen[family] = true
+	}
+	return strings.Join(families, ", "), nil
+}
 
 // ReadCompiledTheme resolves both modes before returning a theme for use.
 func ReadCompiledTheme(input io.Reader) (CompiledTheme, error) {
@@ -217,19 +235,16 @@ func (m compiledMode) kit() (Kit, error) {
 	appearance.Selection, appearance.Border, appearance.Focus = colors["selected"], colors["border"], colors["focus"]
 	appearance.Success, appearance.Warning, appearance.Danger = colors["success"], colors["warning"], colors["danger"]
 	appearance.Radius = *t.Radius
-	if t.FontFamilies != nil {
-		var families []string
-		if err := json.Unmarshal(t.FontFamilies, &families); err != nil || len(families) < 1 || len(families) > 8 {
-			return Kit{}, fmt.Errorf("fontFamilies must contain one to eight names")
-		}
-		seen := make(map[string]bool, len(families))
-		for _, family := range families {
-			if seen[family] || !recipeFontFamily.MatchString(family) || strings.TrimSpace(family) != family {
-				return Kit{}, fmt.Errorf("invalid font family %q", family)
-			}
-			seen[family] = true
-		}
-		appearance.Font = strings.Join(families, ", ")
+	family, err := readFontStack("fontFamilies", t.FontFamilies)
+	if err != nil {
+		return Kit{}, err
+	}
+	if family != "" {
+		appearance.Font = family
+	}
+	monospace, err := readFontStack("monospaceFontFamilies", t.MonospaceFontFamilies)
+	if err != nil {
+		return Kit{}, err
 	}
 	book := recipeBook{
 		colors: colors, components: m.Recipes, borderWidth: *t.BorderWidth, blur: *t.Blur,
@@ -285,7 +300,7 @@ func (m compiledMode) kit() (Kit, error) {
 		return Kit{}, fmt.Errorf("popup fallback color must be opaque")
 	}
 	book.popupFallback = fallback
-	return Kit{appearance: appearance, recipes: &book}, nil
+	return Kit{appearance: appearance, monospaceFont: monospace, recipes: &book}, nil
 }
 
 func (k Kit) componentRadius(component string, fallback float32) float32 {

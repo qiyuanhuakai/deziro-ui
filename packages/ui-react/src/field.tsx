@@ -5,6 +5,7 @@ export type FieldProps = ComponentPropsWithRef<"input"> & {
   label: ReactNode;
   description?: ReactNode;
   error?: ReactNode;
+  monospace?: boolean;
 };
 
 type FieldClasses = {
@@ -24,7 +25,7 @@ const coreClasses: FieldClasses = {
 };
 
 export function FieldView({
-  classes, action, label, description, error, id, className,
+  classes, action, label, description, error, id, className, monospace,
   "aria-describedby": describedBy, "aria-errormessage": errorMessage, "aria-invalid": invalid, ...props
 }: FieldProps & { classes: FieldClasses; action?: ReactNode }) {
   const generatedId = useId();
@@ -32,7 +33,7 @@ export function FieldView({
   const descriptionId = description != null ? `${generatedId}-description` : undefined;
   const errorId = error || error === 0 ? `${generatedId}-error` : undefined;
   const input = <input {...props} id={inputId}
-    className={[classes.input, className].filter(Boolean).join(" ")}
+    className={[classes.input, monospace && "deziro-monospace", className].filter(Boolean).join(" ")}
     aria-invalid={errorId ? true : invalid}
     aria-describedby={[describedBy, descriptionId, errorId].filter(Boolean).join(" ") || undefined}
     aria-errormessage={[errorMessage, errorId].filter(Boolean).join(" ") || undefined} />;

@@ -41,23 +41,36 @@ func verifyRecipe() {
 	if err := json.Unmarshal(modes["light"]["tokens"], &tokens); err != nil {
 		panic(err)
 	}
-	for _, invalid := range []string{`null`, `[]`, `["Noto Sans", "Noto Sans"]`, `["Noto Sans, monospace"]`} {
-		tokens["fontFamilies"] = json.RawMessage(invalid)
-		modes["light"]["tokens"], _ = json.Marshal(tokens)
-		compiled["modes"], _ = json.Marshal(modes)
-		encoded, _ := json.Marshal(compiled)
-		if _, err := controls.ReadCompiledTheme(bytes.NewReader(encoded)); err == nil {
-			panic("invalid font stack was accepted: " + invalid)
+	for _, field := range []string{"fontFamilies", "monospaceFontFamilies"} {
+		original := tokens[field]
+		for _, invalid := range []string{`null`, `[]`, `["Noto Sans", "Noto Sans"]`, `["Noto Sans, monospace"]`} {
+			tokens[field] = json.RawMessage(invalid)
+			modes["light"]["tokens"], _ = json.Marshal(tokens)
+			compiled["modes"], _ = json.Marshal(modes)
+			encoded, _ := json.Marshal(compiled)
+			if _, err := controls.ReadCompiledTheme(bytes.NewReader(encoded)); err == nil || !strings.Contains(err.Error(), field) {
+				panic("invalid " + field + " stack was accepted: " + invalid)
+			}
 		}
+		tokens[field] = original
 	}
 	kit, err := recipe.Kit("light")
 	if err != nil {
 		panic(err)
 	}
 	override := kit.WithInterfaceFont(" Georgia ")
+	const authoredMono = "Cascadia Mono, monospace"
+	if kit.MonospaceFont() != authoredMono || override.MonospaceFont() != authoredMono {
+		panic("the interface font changed fixed-width text")
+	}
+	mono := override.WithMonospaceFont(" Courier Prime ")
+	if mono.MonospaceFont() != "Courier Prime" || mono.WithMonospaceFont("").MonospaceFont() != authoredMono ||
+		(controls.Kit{}).MonospaceFont() != "monospace" {
+		panic("the Native monospace override did not preserve the recipe and fallback")
+	}
 	ui.NewTester(func(c *ui.Context) {
 		outer := c.Theme().Font
-		override.Scope(c).Children(func() {
+		mono.Scope(c).Children(func() {
 			if c.Theme().Font != "Georgia" {
 				panic("the host font did not override the Native theme")
 			}
@@ -71,7 +84,7 @@ func verifyRecipe() {
 	view := ui.NewTester(func(c *ui.Context) {
 		kit.Scope(c).Children(func() {
 			kit.Button(c, controls.ButtonOptions{Label: "Apply signal", Primary: true})
-			kit.Field(c, &trackNumber, controls.FieldOptions{Label: "Track number", Invalid: true})
+			kit.Field(c, &trackNumber, controls.FieldOptions{Label: "Track number", Invalid: true, Monospace: true})
 		})
 	}, 260, 140)
 	rect, visible := view.Find("Apply signal")
@@ -94,6 +107,9 @@ func verifyRecipe() {
 	kit, err = recipe.Kit("dark")
 	if err != nil {
 		panic(err)
+	}
+	if kit.MonospaceFont() != "Courier New, monospace" {
+		panic("the dark mode did not apply the authored monospace stack")
 	}
 	view.Frame()
 	check(color.RGBA{237, 189, 120, 255})
@@ -131,8 +147,8 @@ func verifyTabRecipes() {
 			Modes map[string]struct {
 				Colors map[string]string
 				Tokens struct {
-					TabHeight, TabBorderWidth float32
-					FontFamilies              []string
+					TabHeight, TabBorderWidth           float32
+					FontFamilies, MonospaceFontFamilies []string
 				}
 				Recipes struct{ Tab map[string]rule }
 			}
@@ -143,6 +159,10 @@ func verifyTabRecipes() {
 		for _, mode := range []string{"light", "dark"} {
 			recipe := descriptor.Modes[mode]
 			kit := builtinKit(data, mode)
+			wantMono := strings.Join(recipe.Tokens.MonospaceFontFamilies, ", ")
+			if wantMono == "" || kit.MonospaceFont() != wantMono {
+				panic(fmt.Sprintf("%s %s monospace font %q, expected %q", id, mode, kit.MonospaceFont(), wantMono))
+			}
 			canvas := ui.Hex(recipe.Colors["background"])
 			if canvas.A != 255 {
 				panic("Tab recipe test requires an opaque canvas")

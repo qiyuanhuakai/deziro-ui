@@ -41,6 +41,13 @@
           "Noto Sans",
           "Noto Sans CJK SC",
           "sans-serif"
+        ],
+        "monospaceFontFamilies": [
+          "JetBrains Mono",
+          "Cascadia Code",
+          "Noto Sans Mono",
+          "Consolas",
+          "monospace"
         ]
       },
       "colors": {
@@ -230,6 +237,13 @@
           "Noto Sans",
           "Noto Sans CJK SC",
           "sans-serif"
+        ],
+        "monospaceFontFamilies": [
+          "JetBrains Mono",
+          "Cascadia Code",
+          "Noto Sans Mono",
+          "Consolas",
+          "monospace"
         ]
       },
       "colors": {

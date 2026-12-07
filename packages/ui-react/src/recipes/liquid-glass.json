@@ -44,6 +44,14 @@
           "Noto Sans CJK SC",
           "sans-serif"
         ],
+        "monospaceFontFamilies": [
+          "SF Mono",
+          "Cascadia Code",
+          "JetBrains Mono",
+          "Noto Sans Mono",
+          "Consolas",
+          "monospace"
+        ],
         "tabSurfaceOpacityReference": 65
       },
       "colors": {
@@ -209,6 +217,14 @@
           "Noto Sans",
           "Noto Sans CJK SC",
           "sans-serif"
+        ],
+        "monospaceFontFamilies": [
+          "SF Mono",
+          "Cascadia Code",
+          "JetBrains Mono",
+          "Noto Sans Mono",
+          "Consolas",
+          "monospace"
         ],
         "tabSurfaceOpacityReference": 65
       },

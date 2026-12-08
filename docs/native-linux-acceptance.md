@@ -83,4 +83,26 @@ Send `theme` while the panel is open. The field retains focus and pressing
 The same run verified the nested menu, dialog and Escape focus return.
 The fixture binary SHA-256 was
 `63db8af15def8c14803731147d7ef3bffd85546615f1a0641d1157bf8662991b`.
-Wayland has a separate IBus candidate panel acceptance case.
+## IBus Pinyin on Wayland
+
+The same published modules passed on Sway 1.9 with a private headless output,
+XWayland disabled and `DISPLAY` unset. Sway reported the fixture as
+`xdg_shell`. It used GTK 4.14.5, the IBus 1.5.29 GTK panel and `ibus-libpinyin`
+1.15.7-1build2. The session bus, `HOME`, and XDG configuration, data, cache
+and runtime directories were assigned to the private profile before starting
+the desktop and its services. The fixture binary SHA-256 was
+`03683cbac11353c16beaf1e62b84c4a0e34af6cdd0fc0f3535b122bb4db3b06c`.
+
+Start IBus with its configuration component and GTK panel enabled, select
+`libpinyin`, and launch the fixture with `GDK_BACKEND=wayland` and
+`GTK_IM_MODULE=ibus`. Type the complete `nihao` preedit through one Wayland
+keyboard connection. Send `theme` while the GTK panel is showing its
+candidates, and then press `1` through the same connection. Using a new
+virtual keyboard connection for each letter disrupted composition in this
+fixture.
+
+AT-SPI reported `你好`, `你好吗`, `你`, `尼` and `呢` in the GTK panel. The
+first candidate remained showing when the scope switched from dark to light,
+and focus stayed in **Filter records**. Pressing `1` committed `你好` to the
+fixture signal and AT-SPI text. The same run exercised the nested menu and
+dialog and confirmed Escape returned focus to **Actions**.

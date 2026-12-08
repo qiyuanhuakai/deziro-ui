@@ -68,6 +68,21 @@ fragment across these paths remains to be verified. The helper records the
 reader's actual recap and the independent focus events for that investigation.
 [MyGO Windows provider](https://github.com/egoist/mygo/blob/v1.0.0-beta.2/internal/windows/surface_access.go)
 
+An isolated follow-up built two temporary copies of MyGO `v1.0.0-beta.2`
+against published Native `v0.6.2` on Windows Server 2025 x64. The copies
+differed only in whether the provider sent the client WinEvent after the
+fragment's UI Automation notification. The provider trace recorded that
+difference. Both copies returned `S_OK` for both button notifications, and
+the independent listener received one focus event per button in each run.
+
+The speech comparison was inconclusive. Neither recap contained the Native
+button labels or the stock WinForms button label, although the WinForms button
+held native keyboard focus in both jobs. Only the fragment-only run recapped
+the fixture title. The earlier title, edit and stock-button speech receipts
+above remain independent evidence. The experimental change stayed in the
+isolated fixture, with no product patch or dependency change.
+[Differential workflow and receipts](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47989930410)
+
 Linux verification includes real GTK preedit and AT-SPI on X11, visible IBus
 Pinyin candidates on pure Wayland Sway, and spoken Orca output from pure
 GNOME Wayland. [Linux Native acceptance record](native-linux-acceptance.md)

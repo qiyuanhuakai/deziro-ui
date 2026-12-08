@@ -100,7 +100,13 @@ selection and list virtualization with the compatibility view. In the
 production test, End scrolls through twelve tags and Enter applies the
 last tag while retaining input focus. The compatibility renderer matched
 the preceding source in 84 built-in and fallback PNG and inspection
-pairs plus six stored-CSS pairs.
+pairs plus six stored-CSS pairs. An isolated Linux x64 X11 check used
+the same source change and the published beta.3 CLI and Service.
+With an imported CSS theme and with a reviewed portable theme, real
+typing showed both matching tags. Arrow Down, End and Enter selected
+`tag:workshop`, dismissed the popup and restored the same editor focus.
+The archive `native-tag-suggestions-x11-receipt.tar.gz` has SHA-256
+`7b5be25416ffaac593c1fbe26c0afe89f9e5ba516d1bbeccc4e1982ed102d8a7`.
 
 DezirClip `a1f3c094` also uses the retained field and picker controls in
 list-style Quick Paste for a reviewed portable theme. A patched Linux
@@ -127,6 +133,15 @@ regression delays the custom theme catalog while showing a notice.
 Notifications use the built-in fallback until the catalog resolves and
 then apply the portable theme without requesting legacy notification
 styles. A confirmed version 1 theme still loads them on demand.
+The full production smoke passed on a fresh Tauri Web build of integrated
+DezirClip `5aa9b18b`, using the independent consumer archive from SDK
+`e90d2a2`. The MyGo Web build passed using the same archive. Its SHA-256
+is `597b840fe56ff4c231b290e10772f4e4c0071191ebc26495ca80b35ede244f3b`.
+
+The combined SDK candidate at `9c8ac3d` also passed the legacy suite and
+independent packed React and Go consumers in the hosted Ubuntu and Windows
+jobs. This is source verification for the follow-on SDK changes.
+[Combined candidate Verify run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47997723343)
 
 ### Published DezirClip preview
 

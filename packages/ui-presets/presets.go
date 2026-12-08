@@ -1,4 +1,4 @@
-// Package presets provides the GPL theme catalogs sampled from the Web UI.
+// Package presets provides the GPL built-in theme catalogs.
 package presets
 
 import (
@@ -19,6 +19,9 @@ var paletteJSON []byte
 //go:embed builtin-widget-styles.json
 var widgetJSON []byte
 
+//go:embed builtin-search-appearance.json
+var searchJSON []byte
+
 type palette struct {
 	theme.Tokens
 	SurfaceTint             string
@@ -26,7 +29,27 @@ type palette struct {
 }
 
 var palettes = decode[palette](paletteJSON)
-var widgets = decode[map[string]theme.WidgetStyle](widgetJSON)
+var widgets = builtinWidgets()
+
+func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
+	catalog := decode[map[string]theme.WidgetStyle](widgetJSON)
+	search := decode[map[string]theme.WidgetStyle](searchJSON)
+	for name, modes := range search {
+		for mode, styles := range modes {
+			builtin := catalog[name][mode]
+			if builtin == nil {
+				panic(fmt.Errorf("missing widget catalog for theme %s/%s", name, mode))
+			}
+			for key, style := range styles {
+				if _, exists := builtin[key]; exists {
+					panic(fmt.Errorf("duplicate %s appearance for theme %s/%s", key, name, mode))
+				}
+				builtin[key] = style
+			}
+		}
+	}
+	return catalog
+}
 
 func decode[T any](data []byte) map[string]map[string]T {
 	var result map[string]map[string]T

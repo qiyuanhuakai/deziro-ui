@@ -126,16 +126,7 @@ const samples = [
   }],
   ["tag-search", "default", {
     tagPickerTrigger: [".tag-manager-picker-trigger", ".tag-manager-picker-trigger > span"],
-    tagSearchInput: [".tag-manager-search .search-input"],
-    tagSearchInputPlaceholder: [".tag-manager-search .search-input", null, "::placeholder"],
-    tagSearchInputIcon: [".tag-manager-search .search-icon"],
     tagSearchClear: [".tag-manager-clear"], tagSearchClearIcon: [".tag-manager-clear svg"],
-    tagRailSearchInput: [".tag-manager-rail-search .search-input"],
-    tagRailSearchInputPlaceholder: [".tag-manager-rail-search .search-input", null, "::placeholder"],
-    tagRailSearchInputIcon: [".tag-manager-rail-search .search-icon"],
-    tagPickerSearchInput: [".tag-manager-picker-search .search-input"],
-    tagPickerSearchInputPlaceholder: [".tag-manager-picker-search .search-input", null, "::placeholder"],
-    tagPickerSearchInputIcon: [".tag-manager-picker-search .search-icon"],
   }],
   ["text-fields", "default", {
     textField: ["input.deziro-text-field:not(.numeric-input)"], numberField: [".numeric-input"],
@@ -199,11 +190,6 @@ const samples = [
   }],
   ["hotkey-binding", "recording", { hotkeyCapRecording: [".key-cap"] }],
   ["hotkey-binding", "conflict", { hotkeyError: [".hotkey-recording-error"] }],
-  ["character-search", "default", {
-    characterInput: [".emoji-search .search-input"],
-    characterInputPlaceholder: [".emoji-search .search-input", null, "::placeholder"],
-    characterInputIcon: [".emoji-search .search-icon"],
-  }],
   ["emoji-tabs", "default", {
     emojiTab: [".emoji-tab:not(.active)"], emojiTabActive: [".emoji-tab.active"], emojiTabs: [".emoji-tabs"],
   }],
@@ -261,9 +247,6 @@ const samples = [
     headerButton: [".header-top .btn-icon"],
   }],
   ["clipboard-search", "default", {
-    headerInput: [".search-container .search-input"],
-    headerInputPlaceholder: [".search-container .search-input", null, "::placeholder"],
-    headerInputIcon: [".search-container .search-icon"],
     headerSearch: [".search-container"], headerFilters: [".clipboard-search-types"],
     headerFilter: [".clipboard-search-types .btn-icon"],
   }],

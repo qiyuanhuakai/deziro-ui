@@ -108,6 +108,14 @@ preset packages. CI verifies that both outputs match the author sources.
 Independent consumers load the React JSON export or the Go preset's embedded
 bytes, alongside fixtures that supply their own recipes to the MIT controls.
 
+Native presets use [the search appearance source](../design/native-search-appearance.json)
+for the clipboard, character, tag contents, tag rail, and tag picker search
+fields. Each mode shares its field paint across the five layouts and reads
+the interface font from the compiled theme. The compiler writes these styles
+to the GPL preset package. The browser sampler skips these fields. Imported
+CSS can still override its clipboard search field through the existing preset
+adapter. Portable themes continue to use the public field recipe.
+
 All six recipes cover the scoped Button, Field, Card, Dialog, Menu and Tabs.
 Tabs use their own `tab` recipe for the fill, text and border at rest,
 when selected, hovered or pressed, and when disabled. Set the corner radius

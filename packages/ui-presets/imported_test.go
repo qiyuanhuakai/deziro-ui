@@ -39,6 +39,12 @@ func TestImportedWidgetStyles(t *testing.T) {
 	if title.Size != 17 || title.Weight != 650 || title.LetterSpacing != .4 {
 		t.Fatalf("unexpected title text style: %+v", title)
 	}
+	search := light.widgets["headerInput"]
+	baseSearch := Select("mica", "light").widgets["headerInput"]
+	if search.CornerRadii == nil || *search.CornerRadii != [4]float32{12, 12, 4, 12} ||
+		search.Height != baseSearch.Height || search.Padding != baseSearch.Padding || baseSearch.CornerRadii != nil {
+		t.Fatalf("search override must keep the shared base geometry and leave the base intact: %+v", search)
+	}
 	card := light.widgets["historyCard"]
 	if card.Margin != [4]float32{7, 10, 7, 10} || card.CornerRadii == nil || *card.CornerRadii != [4]float32{4, 12, 12, 4} ||
 		card.BorderWidths == nil || *card.BorderWidths != [4]float32{1, 1, 1, 3} || len(card.Shadows) != 1 ||

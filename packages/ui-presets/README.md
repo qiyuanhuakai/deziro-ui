@@ -1,4 +1,4 @@
-# Deziro UI Web-derived theme presets
+# Deziro UI theme presets
 
 This module distributes the six Deziro UI themes for MyGo Native. Each
 theme supports light and dark mode.
@@ -35,9 +35,11 @@ MIT. Each theme file retains its declared GPL license.
 
 ## Legacy catalogs
 
-The top-level `presets` package provides the catalogs generated from the
-WebView CSS and the adapter for imported CSS. Existing callers can apply
-the catalog's Kit to the current MyGo UI context.
+The top-level `presets` package provides the built-in catalogs and the
+adapter for imported CSS. The Native search fields are compiled from their
+shared author description. Other legacy styles are sampled from WebView
+CSS. Existing callers can apply the catalog's Kit to the current MyGo UI
+context.
 
 ```go
 import presets "github.com/qiyuanhuakai/deziro-ui/packages/ui-presets"
@@ -47,7 +49,7 @@ kit.Apply(c)
 ```
 
 `retro`, `mica`, `acrylic`, `liquid-glass`, `macos`, and `scifi` each accept
-`light` and `dark`. The macOS, Liquid Glass, and Sci-Fi themes are original
+`light` and `dark`. FlatWhite, Liquid Glass, and Sci-Fi are original
 designs by qiyuanhuakai. The other themes build on upstream styles. Each
 generated catalog also includes shared Web control styles.
 

@@ -134,6 +134,23 @@ Notifications use the built-in fallback until the catalog resolves and
 then apply the portable theme without requesting legacy notification
 styles. A confirmed version 1 theme still loads them on demand.
 
+### Authored Native search field appearance
+
+SDK `e4f66d7` compiles the built-in clipboard, character, and three tag
+search appearances from one [Native search source](../design/native-search-appearance.json).
+The five layouts share the paint for each theme and mode. Each input
+fills the width provided by its host. The former sampled widths are
+absent from the author data. The CSS sampler no longer emits the 180
+migrated entries. A comparison against `9c8ac3d` found that the 3,876
+remaining sampled entries were identical.
+
+The software renderer produced identical PNG bytes and accessible
+input bounds, values and focus in 729 before-and-after comparisons.
+The cases covered all twelve theme modes, a font override, two sets of
+saved CSS overrides, typed and focused fields, and the authored opacity
+stops. The PNG digest manifest SHA-256 is
+`e25e50e0d960bc9e4110400d8b04b460addcd905bd44602218b78d4731e546a6`.
+
 ### Integrated follow-on verification
 
 The SDK candidate at `9c8ac3d` passed the legacy suite and independent

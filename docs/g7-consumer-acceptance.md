@@ -94,6 +94,14 @@ Tests use the production view to select a suggestion with the keyboard
 and verify that a reviewed portable field uses its authored fill while
 keeping the same filter selection and clearing behavior.
 
+DezirClip `e146134a` also applies the scoped menu and menu-item recipe to
+portable tag suggestions. The retained popup shares positioning,
+selection and list virtualization with the compatibility view. In the
+production test, End scrolls through twelve tags and Enter applies the
+last tag while retaining input focus. The compatibility renderer matched
+the preceding source in 84 built-in and fallback PNG and inspection
+pairs plus six stored-CSS pairs.
+
 DezirClip `a1f3c094` also uses the retained field and picker controls in
 list-style Quick Paste for a reviewed portable theme. A patched Linux
 x64 build of this change passed an isolated X11 exercise with the signed
@@ -114,7 +122,11 @@ The saved CSS route still uses the legacy styles. Chromium produced
 identical paint, bounds and screenshot bytes in 36 comparisons across
 six themes, both modes and three background-opacity settings. The
 production browser smoke verifies notification paint for a saved CSS
-theme and for an applied portable theme.
+theme and for an applied portable theme. A separate production
+regression delays the custom theme catalog while showing a notice.
+Notifications use the built-in fallback until the catalog resolves and
+then apply the portable theme without requesting legacy notification
+styles. A confirmed version 1 theme still loads them on demand.
 
 ### Published DezirClip preview
 

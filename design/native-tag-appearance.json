@@ -1,0 +1,1555 @@
+{
+  "common": {
+    "tagToolbar": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "radius": 0,
+      "columnGap": 2,
+      "height": 30,
+      "padding": [0, 7, 0, 3],
+      "opacity": 1
+    },
+    "tagToolbarButton": {
+      "width": 27,
+      "height": 27,
+      "padding": [0, 0, 0, 0],
+      "opacity": 1
+    },
+    "tagToolbarButtonActive": {},
+    "tagToolbarTitle": {
+      "font": "$interface",
+      "size": 12,
+      "weight": 600,
+      "uppercase": false
+    },
+    "tagToolbarTitleIcon": {
+      "width": 14,
+      "height": 14
+    },
+    "tagPickerTrigger": {
+      "padding": [3, 6, 3, 6],
+      "font": "$interface",
+      "size": 12,
+      "weight": 600,
+      "width": null,
+      "height": null
+    },
+    "tagSearchClear": {
+      "width": 23,
+      "height": 23,
+      "padding": [6, 6, 6, 6]
+    },
+    "tagSearchClearIcon": {
+      "height": 13
+    },
+    "tagBatchToolbar": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "radius": 0,
+      "columnGap": 6,
+      "rowGap": 6,
+      "padding": [0, 7, 6, 3],
+      "opacity": 1
+    },
+    "tagBatchSelect": {
+      "padding": [3, 7, 3, 7],
+      "font": "$interface",
+      "size": 12,
+      "weight": 500,
+      "uppercase": false,
+      "width": null
+    },
+    "tagBatchCount": {
+      "font": "$interface",
+      "size": 12,
+      "weight": 400
+    },
+    "tagBatchDelete": {},
+    "tagHistoryEntry": {
+      "columnGap": 7,
+      "padding": [0, 7, 4, 3]
+    },
+    "tagHistorySelection": {
+      "borderWidth": 1,
+      "radius": 3,
+      "width": 15,
+      "padding": [0, 0, 0, 0],
+      "opacity": 1
+    },
+    "tagHistorySelectionChecked": {
+      "width": null
+    },
+    "historyMetaWithoutActions": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "radius": 0,
+      "opacity": 1
+    },
+    "tagSuggestions": {
+      "borderWidth": 1,
+      "marginTop": 5,
+      "padding": [6, 6, 6, 6],
+      "opacity": 1
+    },
+    "tagSuggestionHeading": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "radius": 0,
+      "lineHeight": 1.5,
+      "padding": [3, 7, 7, 7],
+      "font": "$interface",
+      "size": 11,
+      "weight": 400,
+      "uppercase": false,
+      "opacity": 1
+    },
+    "tagSuggestionCount": {
+      "lineHeight": 1.5,
+      "font": "$interface",
+      "size": 10,
+      "weight": 400
+    },
+    "tagSuggestionRow": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "radius": 0,
+      "height": 36,
+      "padding": [1, 0, 1, 0],
+      "opacity": 1
+    },
+    "tagSuggestionOption": {
+      "fill": "#00000000",
+      "border": "#00000000",
+      "borderWidth": 1,
+      "lineHeight": 1.5,
+      "columnGap": 9,
+      "height": 34,
+      "padding": [0, 9, 0, 9],
+      "font": "$interface",
+      "size": 12,
+      "weight": 400,
+      "uppercase": false,
+      "opacity": 1
+    },
+    "tagSuggestionOptionActive": {
+      "text": null,
+      "lineHeight": null,
+      "columnGap": null,
+      "height": null,
+      "font": null,
+      "size": null,
+      "weight": null,
+      "uppercase": null
+    },
+    "tagSuggestionDot": {
+      "fill": "#ed7841",
+      "borderWidth": 0,
+      "radius": 50,
+      "width": 8,
+      "height": 8,
+      "padding": [0, 0, 0, 0],
+      "opacity": 1
+    },
+    "tagSuggestionStatus": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "radius": 0,
+      "lineHeight": 1.5,
+      "padding": [15, 8, 15, 8],
+      "font": "$interface",
+      "size": 12,
+      "weight": 400,
+      "opacity": 1
+    },
+    "tagSuggestionRetry": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "lineHeight": 1.5,
+      "padding": [5, 7, 5, 7],
+      "font": "$interface",
+      "size": 11,
+      "weight": 400,
+      "opacity": 1
+    },
+    "settingsRailItem": {
+      "font": "$interface",
+      "size": 14,
+      "uppercase": false,
+      "opacity": 1
+    },
+    "settingsRailActive": {}
+  },
+  "variants": {
+    "tagToolbarButtonActive": "tagToolbarButton",
+    "tagPickerTrigger": "tagToolbarButton",
+    "tagSearchClear": "tagToolbarButton",
+    "tagBatchSelect": "tagToolbarButton",
+    "tagBatchDelete": "tagBatchSelect",
+    "tagHistorySelectionChecked": "tagHistorySelection",
+    "tagSuggestionOptionActive": "tagSuggestionOption",
+    "settingsRailActive": "settingsRailItem"
+  },
+  "themes": {
+    "retro": {
+      "common": {
+        "tagToolbarButton": {
+          "text": "$text",
+          "border": "$border",
+          "borderWidth": 2,
+          "radius": 0
+        },
+        "tagToolbarButtonActive": {
+          "fill": "#487bdb",
+          "translateX": 2,
+          "translateY": 2,
+          "shadows": [
+            { "color": "#00000033", "x": 2, "y": 2, "blur": 0, "spread": 0, "inset": true }
+          ]
+        },
+        "tagToolbarTitle": {
+          "text": "$text"
+        },
+        "tagToolbarTitleIcon": {
+          "text": "$text"
+        },
+        "tagSearchClearIcon": {
+          "width": 7
+        },
+        "tagBatchCount": {
+          "text": "$text"
+        },
+        "tagBatchDelete": {
+          "text": "$danger"
+        },
+        "tagHistorySelectionChecked": {
+          "fill": "$accent",
+          "text": "$onAccent"
+        },
+        "historyMetaWithoutActions": {
+          "border": "#0000000d",
+          "dashed": true,
+          "borderWidths": [0, 0, 2, 0],
+          "height": 22,
+          "padding": [0, 0, 0, 0]
+        },
+        "tagSuggestions": {
+          "radius": 0
+        },
+        "tagSuggestionOption": {
+          "text": "$text",
+          "radius": 0
+        },
+        "tagSuggestionRetry": {
+          "text": "$danger",
+          "radius": 0
+        },
+        "settingsRailItem": {
+          "text": "$text",
+          "border": "$border",
+          "borderWidth": 2,
+          "radius": 4,
+          "height": 36,
+          "padding": [8, 12, 8, 12],
+          "weight": 700
+        },
+        "settingsRailActive": {
+          "fill": "$text"
+        }
+      },
+      "light": {
+        "tagToolbar": {
+          "border": "$border"
+        },
+        "tagToolbarButton": {
+          "fill": "#e0e0e0",
+          "shadows": [
+            { "color": "#373737", "x": 2, "y": 2, "blur": 0, "spread": 0 }
+          ]
+        },
+        "tagToolbarButtonActive": {
+          "text": "$onAccent"
+        },
+        "tagBatchToolbar": {
+          "border": "$border"
+        },
+        "tagHistorySelection": {
+          "fill": "$onAccent",
+          "border": "$border"
+        },
+        "tagHistorySelectionChecked": {
+          "border": "#356ac8"
+        },
+        "tagSuggestions": {
+          "fill": "$onAccent",
+          "border": "$border",
+          "shadows": [
+            { "color": "#00000033", "x": 0, "y": 16, "blur": 48, "spread": 0 }
+          ]
+        },
+        "tagSuggestionHeading": {
+          "text": "$muted",
+          "border": "#707070"
+        },
+        "tagSuggestionCount": {
+          "text": "$muted"
+        },
+        "tagSuggestionRow": {
+          "border": "$border"
+        },
+        "tagSuggestionOptionActive": {
+          "fill": "#dce6fa",
+          "border": "#3769c833"
+        },
+        "tagSuggestionDot": {
+          "border": "$border"
+        },
+        "tagSuggestionStatus": {
+          "text": "$muted",
+          "border": "#707070"
+        },
+        "tagSuggestionRetry": {
+          "border": "#c9363e"
+        },
+        "settingsRailItem": {
+          "fill": "#f3f3f3",
+          "shadows": [
+            { "color": "#373737", "x": 2, "y": 2, "blur": 0, "spread": 0 }
+          ]
+        },
+        "settingsRailActive": {
+          "text": "#e8e8e8"
+        }
+      },
+      "dark": {
+        "tagToolbar": {
+          "border": "#ededed"
+        },
+        "tagToolbarButton": {
+          "fill": "#383838",
+          "shadows": [
+            { "color": "#000000", "x": 2, "y": 2, "blur": 0, "spread": 0 }
+          ]
+        },
+        "tagToolbarButtonActive": {
+          "text": "#ffffff"
+        },
+        "tagBatchToolbar": {
+          "border": "#ededed"
+        },
+        "tagHistorySelection": {
+          "fill": "$surface",
+          "border": "#707070"
+        },
+        "tagHistorySelectionChecked": {
+          "border": "#759eff"
+        },
+        "tagSuggestions": {
+          "fill": "#303030",
+          "border": "#707070",
+          "shadows": [
+            { "color": "#00000094", "x": 0, "y": 18, "blur": 42, "spread": 0 }
+          ]
+        },
+        "tagSuggestionHeading": {
+          "text": "#b0b0b0",
+          "border": "#b0b0b0"
+        },
+        "tagSuggestionCount": {
+          "text": "#b0b0b0"
+        },
+        "tagSuggestionRow": {
+          "border": "#ededed"
+        },
+        "tagSuggestionOptionActive": {
+          "fill": "#283a5f",
+          "border": "#73a0ff33"
+        },
+        "tagSuggestionDot": {
+          "border": "#ededed"
+        },
+        "tagSuggestionStatus": {
+          "text": "#b0b0b0",
+          "border": "#b0b0b0"
+        },
+        "tagSuggestionRetry": {
+          "border": "#ff858d"
+        },
+        "settingsRailItem": {
+          "fill": "#2c2c2c",
+          "shadows": [
+            { "color": "#000000", "x": 2, "y": 2, "blur": 0, "spread": 0 }
+          ]
+        },
+        "settingsRailActive": {
+          "text": "#1f1f1f"
+        }
+      }
+    },
+    "mica": {
+      "common": {
+        "tagToolbarButton": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            { "color": "#0000000d", "x": 0, "y": 1, "blur": 2, "spread": 0 }
+          ]
+        },
+        "tagToolbarButtonActive": {
+          "fill": "#487bdb",
+          "border": "#487bdb",
+          "shadows": [
+            { "color": "#497bdb4d", "x": 0, "y": 4, "blur": 12, "spread": 0 }
+          ]
+        },
+        "tagSearchClearIcon": {
+          "width": 9
+        },
+        "tagBatchDelete": {
+          "text": "$danger"
+        },
+        "tagHistorySelectionChecked": {
+          "fill": "$accent"
+        },
+        "historyMetaWithoutActions": {
+          "border": "#8080801a",
+          "borderWidths": [0, 0, 1, 0],
+          "marginBottom": 2,
+          "height": 22,
+          "padding": [0, 0, 1, 0]
+        },
+        "tagSuggestions": {
+          "radius": 8
+        },
+        "tagSuggestionOption": {
+          "radius": 4.8
+        },
+        "tagSuggestionRetry": {
+          "text": "$danger",
+          "radius": 4.8
+        },
+        "settingsRailItem": {
+          "border": "#00000000",
+          "borderWidth": 1,
+          "radius": 8,
+          "height": 39,
+          "padding": [9, 12, 9, 12],
+          "weight": 600
+        },
+        "settingsRailActive": {
+          "border": "#487adc66",
+          "shadows": [
+            { "color": "#487bdb", "x": 3, "y": 0, "blur": 0, "spread": 0, "inset": true }
+          ]
+        }
+      },
+      "light": {
+        "tagToolbar": {
+          "border": "#373737"
+        },
+        "tagToolbarButton": {
+          "fill": "#ffffff66",
+          "border": "#82828233"
+        },
+        "tagToolbarButtonActive": {
+          "text": "$onAccent"
+        },
+        "tagToolbarTitle": {
+          "text": "$text"
+        },
+        "tagToolbarTitleIcon": {
+          "text": "$text"
+        },
+        "tagBatchToolbar": {
+          "border": "#373737"
+        },
+        "tagBatchCount": {
+          "text": "$text"
+        },
+        "tagHistorySelection": {
+          "fill": "$onAccent",
+          "border": "#9ca5b4"
+        },
+        "tagHistorySelectionChecked": {
+          "text": "$onAccent",
+          "border": "#356ac8"
+        },
+        "tagSuggestions": {
+          "fill": "#fffffff8",
+          "border": "#9ca5b4",
+          "shadows": [
+            { "color": "#00000033", "x": 0, "y": 16, "blur": 48, "spread": 0 }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#ffffffeb" },
+            { "percent": 65, "color": "#fffffff8" },
+            { "percent": 100, "color": "#ffffff" }
+          ]
+        },
+        "tagSuggestionHeading": {
+          "text": "#687080",
+          "border": "#687080"
+        },
+        "tagSuggestionCount": {
+          "text": "#687080"
+        },
+        "tagSuggestionRow": {
+          "border": "#373737"
+        },
+        "tagSuggestionOption": {
+          "text": "$text"
+        },
+        "tagSuggestionOptionActive": {
+          "fill": "#e6edfb",
+          "border": "#3769c833"
+        },
+        "tagSuggestionDot": {
+          "border": "#373737"
+        },
+        "tagSuggestionStatus": {
+          "text": "#687080",
+          "border": "#687080"
+        },
+        "tagSuggestionRetry": {
+          "border": "#c9363e"
+        },
+        "settingsRailItem": {
+          "fill": "#ffffff80",
+          "text": "$text"
+        },
+        "settingsRailActive": {
+          "fill": "#487ade2e"
+        }
+      },
+      "dark": {
+        "tagToolbar": {
+          "border": "#f6f7fb"
+        },
+        "tagToolbarButton": {
+          "fill": "#ffffff0d",
+          "border": "#ffffff1f"
+        },
+        "tagToolbarButtonActive": {
+          "text": "#ffffff"
+        },
+        "tagToolbarTitle": {
+          "text": "#f6f7fb"
+        },
+        "tagToolbarTitleIcon": {
+          "text": "#f6f7fb"
+        },
+        "tagBatchToolbar": {
+          "border": "#f6f7fb"
+        },
+        "tagBatchCount": {
+          "text": "#f6f7fb"
+        },
+        "tagHistorySelection": {
+          "fill": "#252a33",
+          "border": "#69768c"
+        },
+        "tagHistorySelectionChecked": {
+          "text": "#111827",
+          "border": "#5c91ef"
+        },
+        "tagSuggestions": {
+          "fill": "#292e38f8",
+          "border": "#69768c",
+          "shadows": [
+            { "color": "#ffffff14", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#00000075", "x": 0, "y": 22, "blur": 54, "spread": 0 }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#292e38eb" },
+            { "percent": 23, "color": "#292e37ef" },
+            { "percent": 24, "color": "#292e37ef" },
+            { "percent": 25, "color": "#292e38f0" },
+            { "percent": 33, "color": "#292d38f1" },
+            { "percent": 34, "color": "#292e38f2" },
+            { "percent": 39, "color": "#292e38f3" },
+            { "percent": 65, "color": "#292e38f8" },
+            { "percent": 100, "color": "#292e38" }
+          ]
+        },
+        "tagSuggestionHeading": {
+          "text": "#bac2d0",
+          "border": "#bac2d0"
+        },
+        "tagSuggestionCount": {
+          "text": "#bac2d0"
+        },
+        "tagSuggestionRow": {
+          "border": "#f6f7fb"
+        },
+        "tagSuggestionOption": {
+          "text": "#f6f7fb"
+        },
+        "tagSuggestionOptionActive": {
+          "fill": "#253a60",
+          "border": "#5a91f033"
+        },
+        "tagSuggestionDot": {
+          "border": "#f6f7fb"
+        },
+        "tagSuggestionStatus": {
+          "text": "#bac2d0",
+          "border": "#bac2d0"
+        },
+        "tagSuggestionRetry": {
+          "border": "#ff858d"
+        },
+        "settingsRailItem": {
+          "fill": "#1e1e1e66",
+          "text": "#f6f7fb"
+        },
+        "settingsRailActive": {
+          "fill": "#487adb47"
+        }
+      }
+    },
+    "acrylic": {
+      "common": {
+        "tagToolbarButton": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            { "color": "#0000000d", "x": 0, "y": 1, "blur": 2, "spread": 0 }
+          ]
+        },
+        "tagToolbarButtonActive": {
+          "fill": "#487bdb",
+          "border": "#487bdb",
+          "shadows": [
+            { "color": "#497bdb4d", "x": 0, "y": 4, "blur": 12, "spread": 0 }
+          ]
+        },
+        "tagSearchClearIcon": {
+          "width": 9
+        },
+        "tagBatchDelete": {
+          "text": "$danger"
+        },
+        "tagHistorySelectionChecked": {
+          "fill": "$accent"
+        },
+        "historyMetaWithoutActions": {
+          "border": "#8080801a",
+          "borderWidths": [0, 0, 1, 0],
+          "marginBottom": 2,
+          "height": 22,
+          "padding": [0, 0, 1, 0]
+        },
+        "tagSuggestions": {
+          "radius": 8
+        },
+        "tagSuggestionOption": {
+          "radius": 4.8
+        },
+        "tagSuggestionRetry": {
+          "text": "$danger",
+          "radius": 4.8
+        },
+        "settingsRailItem": {
+          "border": "#00000000",
+          "borderWidth": 1,
+          "radius": 8,
+          "height": 39,
+          "padding": [9, 12, 9, 12],
+          "weight": 600
+        },
+        "settingsRailActive": {
+          "border": "#487adc66",
+          "shadows": [
+            { "color": "#487bdb", "x": 3, "y": 0, "blur": 0, "spread": 0, "inset": true }
+          ]
+        }
+      },
+      "light": {
+        "tagToolbar": {
+          "border": "#373737"
+        },
+        "tagToolbarButton": {
+          "fill": "#ffffff52",
+          "border": "#82828233"
+        },
+        "tagToolbarButtonActive": {
+          "text": "$onAccent"
+        },
+        "tagToolbarTitle": {
+          "text": "$text"
+        },
+        "tagToolbarTitleIcon": {
+          "text": "$text"
+        },
+        "tagBatchToolbar": {
+          "border": "#373737"
+        },
+        "tagBatchCount": {
+          "text": "$text"
+        },
+        "tagHistorySelection": {
+          "fill": "$onAccent",
+          "border": "#8b9eb9"
+        },
+        "tagHistorySelectionChecked": {
+          "text": "$onAccent",
+          "border": "#356ac8"
+        },
+        "tagSuggestions": {
+          "fill": "#fffffff8",
+          "border": "#8b9eb9",
+          "shadows": [
+            { "color": "#00000033", "x": 0, "y": 16, "blur": 48, "spread": 0 }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#ffffffeb" },
+            { "percent": 65, "color": "#fffffff8" },
+            { "percent": 100, "color": "#ffffff" }
+          ]
+        },
+        "tagSuggestionHeading": {
+          "text": "#61718a",
+          "border": "#61718a"
+        },
+        "tagSuggestionCount": {
+          "text": "#61718a"
+        },
+        "tagSuggestionRow": {
+          "border": "#28364b"
+        },
+        "tagSuggestionOption": {
+          "text": "#28364b"
+        },
+        "tagSuggestionOptionActive": {
+          "fill": "#e1eafa",
+          "border": "#3769c833"
+        },
+        "tagSuggestionDot": {
+          "border": "#28364b"
+        },
+        "tagSuggestionStatus": {
+          "text": "#61718a",
+          "border": "#61718a"
+        },
+        "tagSuggestionRetry": {
+          "border": "#c9363e"
+        },
+        "settingsRailItem": {
+          "fill": "#ffffff80",
+          "text": "$text"
+        },
+        "settingsRailActive": {
+          "fill": "#487ade2e"
+        }
+      },
+      "dark": {
+        "tagToolbar": {
+          "border": "#f6f7fb"
+        },
+        "tagToolbarButton": {
+          "fill": "#ffffff0a",
+          "border": "#ffffff1f"
+        },
+        "tagToolbarButtonActive": {
+          "text": "#ffffff"
+        },
+        "tagToolbarTitle": {
+          "text": "#f6f7fb"
+        },
+        "tagToolbarTitleIcon": {
+          "text": "#f6f7fb"
+        },
+        "tagBatchToolbar": {
+          "border": "#f6f7fb"
+        },
+        "tagBatchCount": {
+          "text": "#f6f7fb"
+        },
+        "tagHistorySelection": {
+          "fill": "#232936",
+          "border": "#637894"
+        },
+        "tagHistorySelectionChecked": {
+          "text": "#111827",
+          "border": "#6aa3f5"
+        },
+        "tagSuggestions": {
+          "fill": "#252b36f8",
+          "border": "#637894",
+          "shadows": [
+            { "color": "#ffffff0f", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#00000085", "x": 0, "y": 24, "blur": 60, "spread": 0 }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#252b37eb" },
+            { "percent": 27, "color": "#252a37f0" },
+            { "percent": 28, "color": "#252a37f0" },
+            { "percent": 29, "color": "#252b37f1" },
+            { "percent": 49, "color": "#252b37f5" },
+            { "percent": 58, "color": "#252a37f6" },
+            { "percent": 59, "color": "#252b37f7" },
+            { "percent": 65, "color": "#252b36f8" },
+            { "percent": 100, "color": "#252b37" }
+          ]
+        },
+        "tagSuggestionHeading": {
+          "text": "#bac2d0",
+          "border": "#bac2d0"
+        },
+        "tagSuggestionCount": {
+          "text": "#bac2d0"
+        },
+        "tagSuggestionRow": {
+          "border": "#f6f7fb"
+        },
+        "tagSuggestionOption": {
+          "text": "#f6f7fb"
+        },
+        "tagSuggestionOptionActive": {
+          "fill": "#263d61",
+          "border": "#69a5f533"
+        },
+        "tagSuggestionDot": {
+          "border": "#f6f7fb"
+        },
+        "tagSuggestionStatus": {
+          "text": "#bac2d0",
+          "border": "#bac2d0"
+        },
+        "tagSuggestionRetry": {
+          "border": "#ff858d"
+        },
+        "settingsRailItem": {
+          "fill": "#1e1e1e66",
+          "text": "#f6f7fb"
+        },
+        "settingsRailActive": {
+          "fill": "#497bdb4d"
+        }
+      }
+    },
+    "liquid-glass": {
+      "common": {
+        "tagToolbarButton": {
+          "border": "$border",
+          "borderWidth": 2,
+          "radius": 9
+        },
+        "tagToolbarButtonActive": {
+          "translateX": 2,
+          "translateY": 2,
+          "fillOpacity": null
+        },
+        "tagSearchClearIcon": {
+          "width": 7
+        },
+        "tagBatchDelete": {
+          "text": "$danger"
+        },
+        "tagHistorySelectionChecked": {
+          "fill": "$accent"
+        },
+        "historyMetaWithoutActions": {
+          "border": "#0000000d",
+          "dashed": true,
+          "borderWidths": [0, 0, 2, 0],
+          "height": 28,
+          "padding": [0, 0, 0, 0]
+        },
+        "tagSuggestions": {
+          "radius": 10
+        },
+        "tagSuggestionOption": {
+          "text": "$text",
+          "radius": 5.4
+        },
+        "tagSuggestionRetry": {
+          "text": "$danger",
+          "radius": 5.4
+        },
+        "settingsRailItem": {
+          "borderWidth": 1,
+          "radius": 12,
+          "height": 37,
+          "padding": [8, 12, 8, 12],
+          "weight": 700
+        },
+        "settingsRailActive": {
+          "text": "#0a84ff",
+          "border": "#0b85ff75"
+        }
+      },
+      "light": {
+        "tagToolbar": {
+          "border": "#1d1d1f"
+        },
+        "tagToolbarButton": {
+          "fill": "#ffffffd9",
+          "text": "$text",
+          "shadows": [
+            { "color": "#00000008", "x": 0, "y": -1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#ffffff80", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 65, "color": "#ffffffd9" },
+            { "percent": 77, "color": "#ffffff" },
+            { "percent": 100, "color": "#ffffff" }
+          ]
+        },
+        "tagToolbarButtonActive": {
+          "fill": "#0787ff24",
+          "text": "#0a84ff",
+          "border": "#0a84ff66",
+          "shadows": [
+            { "color": "#0d80ff14", "x": 0, "y": 0, "blur": 8, "spread": 0 },
+            { "color": "#00000008", "x": 0, "y": -1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#ffffff80", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true }
+          ]
+        },
+        "tagToolbarTitle": {
+          "text": "$text"
+        },
+        "tagToolbarTitleIcon": {
+          "text": "$text"
+        },
+        "tagBatchToolbar": {
+          "border": "#1d1d1f"
+        },
+        "tagBatchCount": {
+          "text": "$text"
+        },
+        "tagHistorySelection": {
+          "fill": "$onAccent",
+          "border": "#879bbd"
+        },
+        "tagHistorySelectionChecked": {
+          "text": "$onAccent",
+          "border": "#006bd6"
+        },
+        "tagSuggestions": {
+          "fill": "#fffffff3",
+          "border": "#39394024",
+          "shadows": [
+            { "color": "#ffffff4d", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#161c3d2e", "x": 0, "y": 8, "blur": 32, "spread": 0 }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#ffffffdb" },
+            { "percent": 65, "color": "#fffffff3" },
+            { "percent": 100, "color": "#ffffff" }
+          ]
+        },
+        "tagSuggestionHeading": {
+          "text": "$muted",
+          "border": "#636366"
+        },
+        "tagSuggestionCount": {
+          "text": "$muted"
+        },
+        "tagSuggestionRow": {
+          "border": "#1d1d1f"
+        },
+        "tagSuggestionOptionActive": {
+          "fill": "#dfeeff",
+          "border": "#0069d733"
+        },
+        "tagSuggestionDot": {
+          "border": "#1d1d1f"
+        },
+        "tagSuggestionStatus": {
+          "text": "$muted",
+          "border": "#636366"
+        },
+        "tagSuggestionRetry": {
+          "border": "#cb3038"
+        },
+        "settingsRailItem": {
+          "fill": "#ffffff73",
+          "text": "$text",
+          "border": "#40404014",
+          "shadows": [
+            { "color": "#00000008", "x": 0, "y": -1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#ffffff80", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 65, "color": "#ffffff73" },
+            { "percent": 100, "color": "#ffffffb1" }
+          ]
+        },
+        "settingsRailActive": {
+          "fill": "#b6daff89",
+          "fillOpacity": [
+            { "percent": 0, "color": "#0c83ff29" },
+            { "percent": 8, "color": "#439fff35" },
+            { "percent": 14, "color": "#5fadff3e" },
+            { "percent": 15, "color": "#5daeff3f" },
+            { "percent": 18, "color": "#6db4ff44" },
+            { "percent": 36, "color": "#96c9ff5f" },
+            { "percent": 37, "color": "#96c9ff5f" },
+            { "percent": 39, "color": "#9bcbff63" },
+            { "percent": 45, "color": "#a2cfff6b" },
+            { "percent": 47, "color": "#a5d1ff6f" },
+            { "percent": 51, "color": "#a9d3ff74" },
+            { "percent": 53, "color": "#acd4ff78" },
+            { "percent": 55, "color": "#add5ff7a" },
+            { "percent": 57, "color": "#aed7ff7e" },
+            { "percent": 58, "color": "#b0d7ff7e" },
+            { "percent": 61, "color": "#b4d8ff84" },
+            { "percent": 62, "color": "#b4d8ff84" },
+            { "percent": 63, "color": "#b5dbff86" },
+            { "percent": 64, "color": "#b6daff88" },
+            { "percent": 65, "color": "#b6daff89" },
+            { "percent": 68, "color": "#b7ddff8e" },
+            { "percent": 69, "color": "#b9dbff8f" },
+            { "percent": 70, "color": "#badcff91" },
+            { "percent": 71, "color": "#b9deff92" },
+            { "percent": 72, "color": "#bbdcff93" },
+            { "percent": 78, "color": "#c0dfff9d" },
+            { "percent": 80, "color": "#c0dfff9f" },
+            { "percent": 82, "color": "#c2e0ffa3" },
+            { "percent": 86, "color": "#c4e1ffa8" },
+            { "percent": 87, "color": "#c5e3ffaa" },
+            { "percent": 91, "color": "#c6e2ffb0" },
+            { "percent": 92, "color": "#c5e4ffb1" },
+            { "percent": 94, "color": "#c8e3ffb4" },
+            { "percent": 100, "color": "#cae5ffbd" }
+          ]
+        }
+      },
+      "dark": {
+        "tagToolbar": {
+          "border": "#f5f5f7"
+        },
+        "tagToolbarButton": {
+          "fill": "#282b36eb",
+          "text": "#f5f5f7",
+          "shadows": [
+            { "color": "#00000026", "x": 0, "y": -1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#ffffff14", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 65, "color": "#282b36eb" },
+            { "percent": 71, "color": "#282b36" },
+            { "percent": 100, "color": "#282b36" }
+          ]
+        },
+        "tagToolbarButtonActive": {
+          "fill": "#0b85ff2e",
+          "text": "#4d9fff",
+          "border": "#0984ff70",
+          "shadows": [
+            { "color": "#0d80ff14", "x": 0, "y": 0, "blur": 8, "spread": 0 },
+            { "color": "#00000026", "x": 0, "y": -1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#ffffff14", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true }
+          ]
+        },
+        "tagToolbarTitle": {
+          "text": "#f5f5f7"
+        },
+        "tagToolbarTitleIcon": {
+          "text": "#f5f5f7"
+        },
+        "tagBatchToolbar": {
+          "border": "#f5f5f7"
+        },
+        "tagBatchCount": {
+          "text": "#f5f5f7"
+        },
+        "tagHistorySelection": {
+          "fill": "#27334b",
+          "border": "#7088ad"
+        },
+        "tagHistorySelectionChecked": {
+          "text": "#111827",
+          "border": "#6aafff"
+        },
+        "tagSuggestions": {
+          "fill": "#262934f3",
+          "border": "#ffffff1a",
+          "shadows": [
+            { "color": "#ffffff0a", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#00000066", "x": 0, "y": 8, "blur": 32, "spread": 0 }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#262934db" },
+            { "percent": 3, "color": "#262934dc" },
+            { "percent": 4, "color": "#262a34dd" },
+            { "percent": 21, "color": "#262834e3" },
+            { "percent": 65, "color": "#262934f3" },
+            { "percent": 100, "color": "#262934" }
+          ]
+        },
+        "tagSuggestionHeading": {
+          "text": "#bac7df",
+          "border": "#bac7df"
+        },
+        "tagSuggestionCount": {
+          "text": "#bac7df"
+        },
+        "tagSuggestionRow": {
+          "border": "#f4f7ff"
+        },
+        "tagSuggestionOptionActive": {
+          "fill": "#263e63",
+          "border": "#69afff33"
+        },
+        "tagSuggestionDot": {
+          "border": "#f4f7ff"
+        },
+        "tagSuggestionStatus": {
+          "text": "#bac7df",
+          "border": "#bac7df"
+        },
+        "tagSuggestionRetry": {
+          "border": "#ff858d"
+        },
+        "settingsRailItem": {
+          "fill": "#24263080",
+          "text": "#f5f5f7",
+          "border": "#ffffff0d",
+          "shadows": [
+            { "color": "#00000026", "x": 0, "y": -1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#ffffff14", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 65, "color": "#24263080" },
+            { "percent": 69, "color": "#24262f87" },
+            { "percent": 72, "color": "#2226318d" },
+            { "percent": 73, "color": "#2425308f" },
+            { "percent": 74, "color": "#23272f91" },
+            { "percent": 75, "color": "#23263193" },
+            { "percent": 77, "color": "#23272f97" },
+            { "percent": 80, "color": "#2425319d" },
+            { "percent": 85, "color": "#23262fa7" },
+            { "percent": 88, "color": "#232631ad" },
+            { "percent": 100, "color": "#232630c4" }
+          ]
+        },
+        "settingsRailActive": {
+          "fill": "#1c406994",
+          "fillOpacity": [
+            { "percent": 0, "color": "#0c83ff29" },
+            { "percent": 8, "color": "#0e6dcb36" },
+            { "percent": 15, "color": "#1462b141" },
+            { "percent": 28, "color": "#17529057" },
+            { "percent": 30, "color": "#174f8e5a" },
+            { "percent": 34, "color": "#184f8661" },
+            { "percent": 43, "color": "#19477c6f" },
+            { "percent": 54, "color": "#1b457282" },
+            { "percent": 57, "color": "#1a426f87" },
+            { "percent": 58, "color": "#1c416e89" },
+            { "percent": 60, "color": "#1b426b8c" },
+            { "percent": 61, "color": "#1d416c8e" },
+            { "percent": 63, "color": "#1c3f6a91" },
+            { "percent": 65, "color": "#1c406994" },
+            { "percent": 66, "color": "#1b3f6895" },
+            { "percent": 67, "color": "#1d3e6997" },
+            { "percent": 70, "color": "#1c40659c" },
+            { "percent": 71, "color": "#1d3d669e" },
+            { "percent": 74, "color": "#1e3f64a3" },
+            { "percent": 75, "color": "#1e3d64a4" },
+            { "percent": 79, "color": "#1c3c61ab" },
+            { "percent": 83, "color": "#1d3c60b2" },
+            { "percent": 84, "color": "#1c3a5fb3" },
+            { "percent": 86, "color": "#1d3b5db7" },
+            { "percent": 89, "color": "#1e3a5ebc" },
+            { "percent": 91, "color": "#1d395cbf" },
+            { "percent": 92, "color": "#1f3a5cc0" },
+            { "percent": 96, "color": "#1d385bc7" },
+            { "percent": 97, "color": "#1f395bc8" },
+            { "percent": 100, "color": "#1e395acd" }
+          ]
+        }
+      }
+    },
+    "macos": {
+      "common": {
+        "tagToolbarButton": {
+          "text": "$text",
+          "borderWidth": 2,
+          "radius": 9
+        },
+        "tagToolbarButtonActive": {
+          "translateX": 2,
+          "translateY": 2
+        },
+        "tagToolbarTitle": {
+          "text": "$text"
+        },
+        "tagToolbarTitleIcon": {
+          "text": "$text"
+        },
+        "tagSearchClearIcon": {
+          "width": 7
+        },
+        "tagBatchCount": {
+          "text": "$text"
+        },
+        "tagBatchDelete": {
+          "text": "$danger"
+        },
+        "tagHistorySelectionChecked": {
+          "fill": "$accent"
+        },
+        "historyMetaWithoutActions": {
+          "border": "#0000000d",
+          "dashed": true,
+          "borderWidths": [0, 0, 2, 0],
+          "height": 28,
+          "padding": [0, 0, 0, 0]
+        },
+        "tagSuggestions": {
+          "radius": 10
+        },
+        "tagSuggestionOption": {
+          "text": "$text",
+          "radius": 5.4
+        },
+        "tagSuggestionRetry": {
+          "text": "$danger",
+          "radius": 5.4
+        },
+        "settingsRailItem": {
+          "fill": "#00000000",
+          "text": "$text",
+          "border": "#00000000",
+          "borderWidth": 1,
+          "radius": 9,
+          "height": 37,
+          "padding": [8, 12, 8, 12],
+          "weight": 600
+        }
+      },
+      "light": {
+        "tagToolbar": {
+          "border": "#1d1d1f"
+        },
+        "tagToolbarButton": {
+          "fill": "#ffffffb3",
+          "border": "#3b3b433d"
+        },
+        "tagToolbarButtonActive": {
+          "fill": "#0a84ff",
+          "text": "$onAccent",
+          "border": "#086fe6e6",
+          "shadows": [
+            { "color": "#0c83ff42", "x": 0, "y": 4, "blur": 10, "spread": 0 }
+          ]
+        },
+        "tagBatchToolbar": {
+          "border": "#1d1d1f"
+        },
+        "tagHistorySelection": {
+          "fill": "$onAccent",
+          "border": "#9196a0"
+        },
+        "tagHistorySelectionChecked": {
+          "text": "$onAccent",
+          "border": "#006bd6"
+        },
+        "tagSuggestions": {
+          "fill": "#fffffffa",
+          "border": "#3c3c4133",
+          "shadows": [
+            { "color": "#0c131929", "x": 0, "y": 8, "blur": 20, "spread": 0 }
+          ]
+        },
+        "tagSuggestionHeading": {
+          "text": "$muted",
+          "border": "#636366"
+        },
+        "tagSuggestionCount": {
+          "text": "$muted"
+        },
+        "tagSuggestionRow": {
+          "border": "#1d1d1f"
+        },
+        "tagSuggestionOptionActive": {
+          "fill": "#dfedff",
+          "border": "#0069d733"
+        },
+        "tagSuggestionDot": {
+          "border": "#1d1d1f"
+        },
+        "tagSuggestionStatus": {
+          "text": "$muted",
+          "border": "#636366"
+        },
+        "tagSuggestionRetry": {
+          "border": "#cb3038"
+        },
+        "settingsRailActive": {
+          "fill": "#0a84ff",
+          "text": "$onAccent",
+          "shadows": [
+            { "color": "#0c83ff42", "x": 0, "y": 4, "blur": 10, "spread": 0 }
+          ]
+        }
+      },
+      "dark": {
+        "tagToolbar": {
+          "border": "#f5f5f7"
+        },
+        "tagToolbarButton": {
+          "fill": "#3d4049b8",
+          "border": "#ffffff24"
+        },
+        "tagToolbarButtonActive": {
+          "fill": "#0b85ff47",
+          "text": "#a9d7ff",
+          "border": "#6fbeff9e"
+        },
+        "tagBatchToolbar": {
+          "border": "#f5f5f7"
+        },
+        "tagHistorySelection": {
+          "fill": "#303036",
+          "border": "#787881"
+        },
+        "tagHistorySelectionChecked": {
+          "text": "#111827",
+          "border": "#66acff"
+        },
+        "tagSuggestions": {
+          "fill": "#3e404afa",
+          "border": "#ffffff24",
+          "shadows": [
+            { "color": "#00000059", "x": 0, "y": 8, "blur": 20, "spread": 0 }
+          ]
+        },
+        "tagSuggestionHeading": {
+          "text": "#b8b8bf",
+          "border": "#b8b8bf"
+        },
+        "tagSuggestionCount": {
+          "text": "#b8b8bf"
+        },
+        "tagSuggestionRow": {
+          "border": "#f5f5f7"
+        },
+        "tagSuggestionOptionActive": {
+          "fill": "#263e5d",
+          "border": "#64aaff33"
+        },
+        "tagSuggestionDot": {
+          "border": "#f5f5f7"
+        },
+        "tagSuggestionStatus": {
+          "text": "#b8b8bf",
+          "border": "#b8b8bf"
+        },
+        "tagSuggestionRetry": {
+          "border": "#ff858d"
+        },
+        "settingsRailActive": {
+          "fill": "#0b85ff47",
+          "text": "#a9d7ff"
+        }
+      }
+    },
+    "scifi": {
+      "common": {
+        "tagToolbarButton": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 9
+        },
+        "tagToolbarButtonActive": {
+          "fill": "#00000000",
+          "text": "$onAccent",
+          "translateX": 2,
+          "translateY": 2
+        },
+        "tagToolbarTitle": {
+          "text": "$text"
+        },
+        "tagToolbarTitleIcon": {
+          "text": "$text"
+        },
+        "tagSearchClearIcon": {
+          "width": 9
+        },
+        "tagBatchCount": {
+          "text": "$text"
+        },
+        "historyMetaWithoutActions": {
+          "border": "#0000000d",
+          "dashed": true,
+          "borderWidths": [0, 0, 2, 0],
+          "height": 28,
+          "padding": [0, 0, 0, 0]
+        },
+        "tagSuggestions": {
+          "radius": 9,
+          "shadows": [
+            { "color": "#00000033", "x": 0, "y": 16, "blur": 48, "spread": 0 }
+          ]
+        },
+        "tagSuggestionOption": {
+          "text": "$text",
+          "radius": 5.4
+        },
+        "tagSuggestionRetry": {
+          "radius": 5.4
+        },
+        "settingsRailItem": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 10,
+          "letterSpacing": 0.28,
+          "height": 37,
+          "padding": [8, 12, 8, 12],
+          "weight": 700
+        },
+        "settingsRailActive": {
+          "text": "$accent"
+        }
+      },
+      "light": {
+        "tagToolbar": {
+          "border": "#0a2746"
+        },
+        "tagToolbarButton": {
+          "fill": "#deefffd0",
+          "border": "#2de9b950"
+        },
+        "tagToolbarButtonActive": {
+          "border": "#90ffe1",
+          "shadows": [
+            { "color": "#2ce9b752", "x": 0, "y": 8, "blur": 18, "spread": 0 }
+          ]
+        },
+        "tagBatchToolbar": {
+          "border": "#0a2746"
+        },
+        "tagBatchDelete": {
+          "text": "#bf3548"
+        },
+        "tagHistorySelection": {
+          "fill": "#ffffff",
+          "border": "#5c9aab"
+        },
+        "tagHistorySelectionChecked": {
+          "fill": "#087d66",
+          "text": "#ffffff",
+          "border": "#087d66"
+        },
+        "tagSuggestions": {
+          "fill": "#ffffff",
+          "border": "#5c9aab"
+        },
+        "tagSuggestionHeading": {
+          "text": "#486f8f",
+          "border": "#486f8f"
+        },
+        "tagSuggestionCount": {
+          "text": "#486f8f"
+        },
+        "tagSuggestionRow": {
+          "border": "#0a2746"
+        },
+        "tagSuggestionOptionActive": {
+          "fill": "#d4f8ed",
+          "border": "#0a7d6433"
+        },
+        "tagSuggestionDot": {
+          "border": "#0a2746"
+        },
+        "tagSuggestionStatus": {
+          "text": "#486f8f",
+          "border": "#486f8f"
+        },
+        "tagSuggestionRetry": {
+          "text": "#bf3548",
+          "border": "#bf3548"
+        },
+        "settingsRailItem": {
+          "fill": "#ecf5ffb8",
+          "border": "#83ffdd25"
+        },
+        "settingsRailActive": {
+          "fill": "#2ce9b72e",
+          "border": "#2ee9b8ad",
+          "shadows": [
+            { "color": "#2ee8b942", "x": 0, "y": 0, "blur": 14, "spread": 0 }
+          ]
+        }
+      },
+      "dark": {
+        "tagToolbar": {
+          "border": "#dcfbff"
+        },
+        "tagToolbarButton": {
+          "fill": "#182750bc",
+          "border": "#2ce8ff4c"
+        },
+        "tagToolbarButtonActive": {
+          "border": "#93f6ff",
+          "shadows": [
+            { "color": "#2ce9ff52", "x": 0, "y": 8, "blur": 18, "spread": 0 }
+          ]
+        },
+        "tagBatchToolbar": {
+          "border": "#dcfbff"
+        },
+        "tagBatchDelete": {
+          "text": "#ff879d"
+        },
+        "tagHistorySelection": {
+          "fill": "#091023",
+          "border": "#5795b1"
+        },
+        "tagHistorySelectionChecked": {
+          "fill": "$accent",
+          "text": "$onAccent",
+          "border": "#2de9ff"
+        },
+        "tagSuggestions": {
+          "fill": "#182750",
+          "border": "#5795b1"
+        },
+        "tagSuggestionHeading": {
+          "text": "#8bc6df",
+          "border": "#8bc6df"
+        },
+        "tagSuggestionCount": {
+          "text": "#8bc6df"
+        },
+        "tagSuggestionRow": {
+          "border": "#dcfbff"
+        },
+        "tagSuggestionOptionActive": {
+          "fill": "#123647",
+          "border": "#2debff33"
+        },
+        "tagSuggestionDot": {
+          "border": "#dcfbff"
+        },
+        "tagSuggestionStatus": {
+          "text": "#8bc6df",
+          "border": "#8bc6df"
+        },
+        "tagSuggestionRetry": {
+          "text": "#ff879d",
+          "border": "#ff879d"
+        },
+        "settingsRailItem": {
+          "fill": "#0c1531b8",
+          "border": "#76fff51a"
+        },
+        "settingsRailActive": {
+          "fill": "#2ce9ff2e",
+          "border": "#2ee9ffad",
+          "shadows": [
+            { "color": "#2ee8ff42", "x": 0, "y": 0, "blur": 14, "spread": 0 }
+          ]
+        }
+      }
+    }
+  }
+}

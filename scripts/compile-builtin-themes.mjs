@@ -11,6 +11,7 @@ import { compileNativeMenuAppearance } from "./compile-native-menu-appearance.mj
 import { compileNativeModalAppearance } from "./compile-native-modal-appearance.mjs";
 import { compileNativeSearchAppearance } from "./compile-native-search-appearance.mjs";
 import { compileNativeSwitchAppearance } from "./compile-native-switch-appearance.mjs";
+import { compileNativeTagAppearance } from "./compile-native-tag-appearance.mjs";
 
 const args = process.argv.slice(2);
 if (args.length > 1 || (args.length === 1 && args[0] !== "--check")) {
@@ -52,6 +53,7 @@ for (const [family, compile] of [
   ["field", compileNativeFieldAppearance],
   ["modal", compileNativeModalAppearance],
   ["menu", compileNativeMenuAppearance],
+  ["tag", compileNativeTagAppearance],
 ]) {
   const source = new URL(`../design/native-${family}-appearance.json`, import.meta.url);
   const appearance = compile(JSON.parse(readFileSync(source, "utf8")), recipes);

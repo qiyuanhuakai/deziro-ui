@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-import { fillRange, rgba, shadows } from "./native-appearance.mjs";
+import { fillRange, resolveAppearanceRoles, rgba, shadows } from "./native-appearance.mjs";
 
 const roles = [
   "confirm", "confirmBackdrop", "confirmTitle", "confirmMessage", "confirmCancel", "confirmPrimary",
@@ -32,29 +32,9 @@ export function compileNativeModalAppearance({ common, variants, themes }, recip
     output[id] = {};
     for (const mode of ["light", "dark"]) {
       const layers = [common, themes[id].common, themes[id][mode]];
-      if (layers.some(layer => !layer || Object.keys(layer).some(role => !roles.includes(role)))) {
-        throw new Error(`Invalid Native modal roles for ${id}/${mode}`);
-      }
-      const resolved = new Map();
-      const resolving = new Set();
-      function resolve(role) {
-        if (resolved.has(role)) return resolved.get(role);
-        if (!roles.includes(role) || resolving.has(role)) {
-          throw new Error(`Invalid Native modal role inheritance: ${role}`);
-        }
-        resolving.add(role);
-        const parent = variants[role];
-        const style = { ...(parent ? resolve(parent) : {}) };
-        for (const layer of layers) Object.assign(style, layer[role]);
-        for (const key of Object.keys(style)) {
-          if (style[key] === null) delete style[key];
-        }
-        resolving.delete(role);
-        resolved.set(role, style);
-        return style;
-      }
+      const resolved = resolveAppearanceRoles(roles, variants, layers, `modal ${id}/${mode}`);
       const tokens = recipe.modes[mode].tokens;
-      output[id][mode] = Object.fromEntries(roles.map(role => [role, compilePaint(resolve(role), tokens)]));
+      output[id][mode] = Object.fromEntries(resolved.map(([role, style]) => [role, compilePaint(style, tokens)]));
     }
   }
   return output;

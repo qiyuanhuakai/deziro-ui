@@ -160,6 +160,13 @@ The six presets define root and submenu paint, widths, and normal and
 active rows. Menu placement, scroll limits, and focus remain part of the
 shared Native menu behavior.
 
+The [tag appearance source](../design/native-tag-appearance.json) defines
+Native tag toolbar actions, navigation picker triggers, shared rail
+choices, batch selection controls, tagged history rows and search
+suggestions. Related buttons share their appearance with per-mode
+overrides. The existing picker and list controls supply filtering,
+keyboard navigation and selection state.
+
 All six recipes cover the scoped Button, Field, Card, Dialog, Menu and Tabs.
 Tabs use their own `tab` recipe for the fill, text and border at rest,
 when selected, hovered or pressed, and when disabled. Set the corner radius

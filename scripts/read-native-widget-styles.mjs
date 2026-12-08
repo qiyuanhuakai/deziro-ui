@@ -22,15 +22,6 @@ const samples = [
   }],
   ["settings-data", "hover-path", { settingsDataPathHover: [".data-panel"] }],
   ["settings-data", "hover-action", { settingsDataActionHover: [".data-actions-row .btn-icon"] }],
-  ["tag-suggestions", "active", {
-    tagSuggestions: [".dc-tag-filter-picker"], tagSuggestionHeading: [".dc-tag-filter-heading"],
-    tagSuggestionCount: [".dc-tag-filter-heading small"], tagSuggestionRow: [".dc-tag-filter-row"],
-    tagSuggestionOption: [".dc-tag-filter-option:not(.dc-tag-filter-active)"],
-    tagSuggestionOptionActive: [".dc-tag-filter-active"], tagSuggestionDot: [".dc-tag-dot"],
-  }],
-  ["tag-suggestions", "empty", {
-    tagSuggestionStatus: [".dc-tag-filter-empty"], tagSuggestionRetry: [".dc-tag-filter-retry"],
-  }],
   ["settings-update", "installing", {
     updateVersion: [".update-version-row"], updateVersionValue: [".update-version-row strong"],
     updateProgressText: [".settings-range-header"], updateProgressTrack: [".update-progress"],
@@ -70,24 +61,6 @@ const samples = [
   ["privacy-detection", "focus", {
     privacyPatternsFieldFocus: [".privacy-patterns-input"],
   }],
-  ["tag-toolbar", "default", {
-    tagToolbar: [".tag-manager-toolbar"], tagToolbarButton: [".tag-manager-toolbar .btn-icon:not(.active)"],
-    tagToolbarButtonActive: [".tag-manager-toolbar .btn-icon.active"],
-    tagToolbarTitle: [".tag-manager-current > span"], tagToolbarTitleIcon: [".tag-manager-current > svg"],
-  }],
-  ["tag-history-entry", "default", {
-    tagHistoryEntry: [".tag-history-row"], tagHistorySelection: [".tag-history-selection:not(:checked)"],
-    tagHistorySelectionChecked: [".tag-history-selection:checked"],
-    historyMetaWithoutActions: [".tag-history-row .history-item .item-meta"],
-  }],
-  ["tag-batch-toolbar", "selected", {
-    tagBatchToolbar: [".tag-manager-batch-toolbar"], tagBatchSelect: [".tag-manager-batch-toolbar > button:first-child"],
-    tagBatchCount: [".tag-manager-batch-toolbar > span"], tagBatchDelete: [".tag-manager-batch-delete"],
-  }],
-  ["tag-search", "default", {
-    tagPickerTrigger: [".tag-manager-picker-trigger", ".tag-manager-picker-trigger > span"],
-    tagSearchClear: [".tag-manager-clear"], tagSearchClearIcon: [".tag-manager-clear svg"],
-  }],
   ["attachment-preview", "media", {
     attachmentName: [".attachment-tile figcaption"], attachmentIcon: [".attachment-tile figcaption svg"],
   }],
@@ -110,8 +83,7 @@ const samples = [
     previewToolbarActive: [".preview-toolbar-button.active"], previewToolbarActual: [".preview-toolbar-actual"],
   }],
   ["settings-rail", "default", {
-    settingsRail: [".settings-rail"], settingsRailItem: [".settings-rail-item:not(.is-active)"],
-    settingsRailActive: [".settings-rail-item.is-active"],
+    settingsRail: [".settings-rail"],
   }],
   ["settings-footer", "default", {
     settingsFooterCard: [".settings-footer-card", ".settings-footer-card-label"],
@@ -390,8 +362,8 @@ function readStyles(sample) {
         right, bottom, maxWidthPercent: style.maxWidth.endsWith("%") ? number(style.maxWidth) : 0,
       } : {}),
       ...(/^(historyTag|historyTagCompact)$/.test(id) ? { minHeight: number(style.minHeight) } : {}),
-      ...((/^historyAction(?!s|.*Icon)/.test(id) || /^(previewToolbarActive|tagToolbarButtonActive)$/.test(id)) && translateX ? { translateX } : {}),
-      ...((/^historyAction(?!.*Icon)/.test(id) || /^(previewToolbarActive|tagToolbarButtonActive)$/.test(id)) && translateY ? { translateY } : {}),
+      ...((/^historyAction(?!s|.*Icon)/.test(id) || id === "previewToolbarActive") && translateX ? { translateX } : {}),
+      ...((/^historyAction(?!.*Icon)/.test(id) || id === "previewToolbarActive") && translateY ? { translateY } : {}),
       ...(headingShift ? { translateY: headingShift } : {}),
       ...(id.endsWith("InputIcon") ? { left } : {}),
       ...(marginBottom ? { marginBottom } : {}),

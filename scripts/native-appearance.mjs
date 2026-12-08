@@ -25,3 +25,30 @@ export function shadows(layers) {
     return { color: rgba(color), values, ...(inset ? { inset } : {}) };
   });
 }
+
+export function resolveAppearanceRoles(roles, variants, layers, label) {
+  const allowed = new Set(roles);
+  if (layers.some(layer => !layer || Object.keys(layer).some(role => !allowed.has(role))) ||
+      Object.keys(variants).some(role => !allowed.has(role))) {
+    throw new Error("Invalid Native appearance roles for " + label);
+  }
+  const resolved = new Map();
+  const resolving = new Set();
+  function resolve(role) {
+    if (resolved.has(role)) return resolved.get(role);
+    if (!allowed.has(role) || resolving.has(role)) {
+      throw new Error("Invalid Native appearance role inheritance for " + label + ": " + role);
+    }
+    resolving.add(role);
+    const parent = variants[role];
+    const style = { ...(parent ? resolve(parent) : {}) };
+    for (const layer of layers) Object.assign(style, layer[role]);
+    for (const key of Object.keys(style)) {
+      if (style[key] === null) delete style[key];
+    }
+    resolving.delete(role);
+    resolved.set(role, style);
+    return style;
+  }
+  return roles.map(role => [role, resolve(role)]);
+}

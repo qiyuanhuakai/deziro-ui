@@ -273,6 +273,24 @@ dismissal included. The render manifest SHA-256 is
 The two migrations remove 276 sampled records. The other 2,664
 records match the preceding source.
 
+### Authored Native tag navigation and selection
+
+The tag appearance source defines 27 roles for toolbar and batch actions,
+picker and shared rail choices, tagged history selection and suggestions.
+The 324 migrated theme-mode records match the previous paint, geometry
+and text values read by these components. The other 2,340 sampled records
+match the preceding source.
+
+All 2,700 rendered comparisons matched pixels, accessibility trees and
+cursor shapes across the six built-in themes and saved CSS v1. The
+scenarios exercised narrow picker filtering, wide rail selection,
+disabled and focused toolbar actions, clearing a search, batch and
+individual selection, suggestion highlights and retry. DezirClip
+`3d7ff122` also passed its tag navigation, history selection and
+wide-settings tests against the candidate SDK in Windows and WSL.
+The render manifest SHA-256 is
+`f40cfc39a40b86df9eda159cbcc6b462c4a48ef82e3614abc0bfb22d05b68de7`.
+
 ### Portable Native entry editor
 
 DezirClip `3d7ff122` uses the scoped multiline field and dialog actions

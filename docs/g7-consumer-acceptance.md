@@ -133,15 +133,19 @@ regression delays the custom theme catalog while showing a notice.
 Notifications use the built-in fallback until the catalog resolves and
 then apply the portable theme without requesting legacy notification
 styles. A confirmed version 1 theme still loads them on demand.
-The full production smoke passed on a fresh Tauri Web build of integrated
-DezirClip `5aa9b18b`, using the independent consumer archive from SDK
-`e90d2a2`. The MyGo Web build passed using the same archive. Its SHA-256
-is `597b840fe56ff4c231b290e10772f4e4c0071191ebc26495ca80b35ede244f3b`.
 
-The combined SDK candidate at `9c8ac3d` also passed the legacy suite and
-independent packed React and Go consumers in the hosted Ubuntu and Windows
-jobs. This is source verification for the follow-on SDK changes.
-[Combined candidate Verify run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47997723343)
+### Integrated follow-on verification
+
+The SDK candidate at `9c8ac3d` passed the legacy suite and independent
+packed React and Go consumers in hosted Ubuntu and Windows jobs. The
+downloaded Ubuntu archive matched the verification receipt's SHA-256
+`8e13985f24fb2d0384d2c4800b1ff5bb1080d5630ebf153797b97ed96ca4d3a7`.
+The full production smoke passed after a fresh Tauri Web build of
+DezirClip `5aa9b18b` using that archive. The MyGo Web build passed with
+the same archive, and the integrated Go suite passed on Windows and
+Linux with the candidate SDK source. These are candidate checks.
+[Combined candidate Verify run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47997723343) ·
+[Tested Ubuntu artifact](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47997723343/artifacts/16140042965)
 
 ### Published DezirClip preview
 

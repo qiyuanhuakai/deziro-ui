@@ -1,0 +1,1999 @@
+{
+  "common": {
+    "updateVersion": {
+      "borderWidth": 0,
+      "radius": 0,
+      "columnGap": 8,
+      "rowGap": 8,
+      "marginBottom": 8,
+      "width": 330,
+      "marginTop": 8,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "size": 12,
+      "weight": 400,
+      "uppercase": false,
+      "opacity": 1,
+      "fill": "#00000000",
+      "font": "$interface"
+    },
+    "updateVersionValue": {
+      "borderWidth": 0,
+      "radius": 0,
+      "marginTop": 0,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "size": 12,
+      "weight": 700,
+      "uppercase": false,
+      "opacity": 1,
+      "fill": "#00000000",
+      "font": "$interface"
+    },
+    "updateProgressText": {
+      "borderWidth": 0,
+      "radius": 0,
+      "columnGap": 8,
+      "width": 330,
+      "marginTop": 0,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "size": 12,
+      "weight": 400,
+      "uppercase": false,
+      "opacity": 1,
+      "fill": "#00000000",
+      "font": "$interface"
+    },
+    "updateProgressTrack": {
+      "borderWidth": 0,
+      "radius": 999,
+      "width": 330,
+      "height": 8,
+      "marginTop": 8,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "size": 12,
+      "weight": 400,
+      "uppercase": false,
+      "opacity": 1,
+      "font": "$interface"
+    },
+    "updateProgressFill": {
+      "borderWidth": 0,
+      "radius": 999,
+      "width": 330,
+      "height": 8,
+      "marginTop": 0,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "size": 12,
+      "weight": 400,
+      "uppercase": false,
+      "opacity": 1,
+      "font": "$interface"
+    },
+    "updateProgressVerified": {
+      "borderWidth": 0,
+      "radius": 0,
+      "columnGap": 5,
+      "rowGap": 5,
+      "width": 330,
+      "marginTop": 0,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "size": 12,
+      "weight": 400,
+      "uppercase": false,
+      "opacity": 1,
+      "fill": "#00000000",
+      "font": "$interface"
+    },
+    "updateActions": {
+      "borderWidth": 0,
+      "radius": 0,
+      "columnGap": 8,
+      "rowGap": 8,
+      "marginBottom": 10,
+      "width": 330,
+      "marginTop": 10,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "size": 14,
+      "weight": 400,
+      "uppercase": false,
+      "opacity": 1,
+      "fill": "#00000000",
+      "font": "$interface"
+    },
+    "updateAction": {
+      "columnGap": 6,
+      "rowGap": 6,
+      "marginTop": 0,
+      "padding": [
+        7,
+        12,
+        7,
+        12
+      ],
+      "size": 12,
+      "weight": 600,
+      "uppercase": false,
+      "opacity": 1,
+      "font": "$interface"
+    },
+    "updateActionHover": {},
+    "updateActionDisabled": {
+      "opacity": 0.6
+    },
+    "progress": {
+      "marginTop": 0,
+      "padding": [
+        10,
+        14,
+        10,
+        14
+      ],
+      "size": 12,
+      "weight": 400,
+      "uppercase": false,
+      "opacity": 1
+    },
+    "progressMessage": {
+      "borderWidth": 0,
+      "radius": 0,
+      "marginTop": 0,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "size": 12,
+      "weight": 700,
+      "uppercase": false,
+      "opacity": 1,
+      "fill": "#00000000",
+      "font": "$interface"
+    },
+    "progressLabel": {
+      "borderWidth": 0,
+      "radius": 0,
+      "marginTop": 0,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "size": 11,
+      "weight": 600,
+      "uppercase": false,
+      "opacity": 1,
+      "fill": "#00000000",
+      "font": "$interface"
+    },
+    "progressTrack": {
+      "borderWidth": 0,
+      "height": 3,
+      "marginTop": 0,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "size": 12,
+      "weight": 400,
+      "uppercase": false,
+      "opacity": 1,
+      "font": "$interface"
+    },
+    "progressFill": {
+      "borderWidth": 0,
+      "radius": 1,
+      "height": 3,
+      "marginTop": 0,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "size": 12,
+      "weight": 400,
+      "uppercase": false,
+      "opacity": 1,
+      "font": "$interface"
+    },
+    "progressError": {
+      "border": "#dc3545"
+    },
+    "progressClose": {
+      "borderWidth": 0,
+      "lineHeight": 1,
+      "height": 16,
+      "marginTop": 0,
+      "padding": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "size": 16,
+      "weight": 400,
+      "uppercase": false,
+      "opacity": 1,
+      "fill": "#00000000",
+      "font": "$interface"
+    },
+    "progressDone": {},
+    "progressStatus": {
+      "borderWidth": 0,
+      "radius": 0,
+      "marginTop": 0,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "size": 12,
+      "weight": 900,
+      "uppercase": false,
+      "opacity": 1,
+      "fill": "#00000000",
+      "font": "$interface"
+    },
+    "toast": {
+      "borderWidth": 1,
+      "width": 200,
+      "height": 37,
+      "marginTop": 0,
+      "padding": [
+        10,
+        16,
+        10,
+        16
+      ],
+      "size": 13,
+      "weight": 700,
+      "uppercase": false,
+      "opacity": 1
+    }
+  },
+  "variants": {
+    "updateActionHover": "updateAction",
+    "updateActionDisabled": "updateAction",
+    "progressError": "progress",
+    "progressDone": "progress"
+  },
+  "themes": {
+    "retro": {
+      "common": {
+        "updateVersion": {
+          "height": 14,
+          "text": "$text"
+        },
+        "updateVersionValue": {
+          "width": 91,
+          "height": 14,
+          "text": "$text"
+        },
+        "updateProgressText": {
+          "height": 14,
+          "text": "$text"
+        },
+        "updateProgressTrack": {
+          "text": "$text"
+        },
+        "updateProgressFill": {
+          "fill": "#487bdb",
+          "text": "$text"
+        },
+        "updateProgressVerified": {
+          "height": 14
+        },
+        "updateActions": {
+          "height": 72,
+          "text": "$text"
+        },
+        "updateAction": {
+          "borderWidth": 2,
+          "radius": 0,
+          "width": 111,
+          "height": 32,
+          "border": "$border",
+          "text": "$text"
+        },
+        "progress": {
+          "borderWidth": 2,
+          "radius": 12,
+          "width": 123,
+          "height": 47,
+          "border": "$border",
+          "text": "$text",
+          "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, Courier New, monospace"
+        },
+        "progressMessage": {
+          "width": 63,
+          "height": 14,
+          "text": "$text"
+        },
+        "progressLabel": {
+          "width": 19,
+          "height": 13
+        },
+        "progressTrack": {
+          "radius": 1,
+          "width": 91,
+          "text": "$text"
+        },
+        "progressFill": {
+          "width": 54,
+          "fill": "#487bdb",
+          "text": "$text"
+        },
+        "progressError": {
+          "width": 117,
+          "height": 49,
+          "shadows": [
+            {
+              "color": "#dc3545",
+              "x": 4,
+              "y": 4,
+              "blur": 0,
+              "spread": 0
+            }
+          ]
+        },
+        "progressClose": {
+          "radius": 0,
+          "width": 13
+        },
+        "progressDone": {
+          "width": 110
+        },
+        "progressStatus": {
+          "width": 7,
+          "height": 14,
+          "border": "#487bdb",
+          "text": "#487bdb"
+        },
+        "toast": {
+          "radius": 12,
+          "border": "$border",
+          "text": "$text",
+          "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, Courier New, monospace"
+        }
+      },
+      "light": {
+        "updateVersion": {
+          "border": "$border"
+        },
+        "updateVersionValue": {
+          "border": "$border"
+        },
+        "updateProgressText": {
+          "border": "$border"
+        },
+        "updateProgressTrack": {
+          "fill": "#6e6e6e33",
+          "border": "$border"
+        },
+        "updateProgressFill": {
+          "border": "$border"
+        },
+        "updateProgressVerified": {
+          "border": "#707070",
+          "text": "#707070"
+        },
+        "updateActions": {
+          "border": "$border"
+        },
+        "updateAction": {
+          "fill": "#e0e0e0",
+          "shadows": [
+            {
+              "color": "#373737",
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0
+            }
+          ]
+        },
+        "updateActionHover": {
+          "fill": "#ffffff",
+          "shadows": [
+            {
+              "color": "#373737",
+              "x": 3,
+              "y": 3,
+              "blur": 0,
+              "spread": 0
+            }
+          ]
+        },
+        "progress": {
+          "fill": "#ffffffcc",
+          "shadows": [
+            {
+              "color": "#373737",
+              "x": 4,
+              "y": 4,
+              "blur": 0,
+              "spread": 0
+            }
+          ]
+        },
+        "progressMessage": {
+          "border": "$border"
+        },
+        "progressLabel": {
+          "border": "#707070",
+          "text": "#707070"
+        },
+        "progressTrack": {
+          "fill": "#f3f3f3",
+          "border": "$border"
+        },
+        "progressFill": {
+          "border": "$border"
+        },
+        "progressClose": {
+          "border": "#707070",
+          "text": "#707070"
+        },
+        "toast": {
+          "fill": "#ffffffcc",
+          "shadows": [
+            {
+              "color": "#00000033",
+              "x": 0,
+              "y": 16,
+              "blur": 48,
+              "spread": 0
+            }
+          ]
+        }
+      },
+      "dark": {
+        "updateVersion": {
+          "border": "#ededed"
+        },
+        "updateVersionValue": {
+          "border": "#ededed"
+        },
+        "updateProgressText": {
+          "border": "#ededed"
+        },
+        "updateProgressTrack": {
+          "fill": "#a0a0a033",
+          "border": "#ededed"
+        },
+        "updateProgressFill": {
+          "border": "#ededed"
+        },
+        "updateProgressVerified": {
+          "border": "#a0a0a0",
+          "text": "#a0a0a0"
+        },
+        "updateActions": {
+          "border": "#ededed"
+        },
+        "updateAction": {
+          "fill": "#383838",
+          "shadows": [
+            {
+              "color": "#000000",
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0
+            }
+          ]
+        },
+        "updateActionHover": {
+          "fill": "#202020",
+          "shadows": [
+            {
+              "color": "#000000",
+              "x": 3,
+              "y": 3,
+              "blur": 0,
+              "spread": 0
+            }
+          ]
+        },
+        "progress": {
+          "fill": "#171717",
+          "shadows": [
+            {
+              "color": "#000000",
+              "x": 4,
+              "y": 4,
+              "blur": 0,
+              "spread": 0
+            }
+          ]
+        },
+        "progressMessage": {
+          "border": "#ededed"
+        },
+        "progressLabel": {
+          "border": "#a0a0a0",
+          "text": "#a0a0a0"
+        },
+        "progressTrack": {
+          "fill": "#454545",
+          "border": "#ededed"
+        },
+        "progressFill": {
+          "border": "#ededed"
+        },
+        "progressClose": {
+          "border": "#a0a0a0",
+          "text": "#a0a0a0"
+        },
+        "toast": {
+          "fill": "#171717",
+          "shadows": [
+            {
+              "color": "#00000094",
+              "x": 0,
+              "y": 18,
+              "blur": 42,
+              "spread": 0
+            }
+          ]
+        }
+      }
+    },
+    "mica": {
+      "common": {
+        "updateVersion": {
+          "height": 16
+        },
+        "updateVersionValue": {
+          "width": 74,
+          "height": 16
+        },
+        "updateProgressText": {
+          "height": 16
+        },
+        "updateProgressFill": {
+          "fill": "#487bdb"
+        },
+        "updateProgressVerified": {
+          "height": 16
+        },
+        "updateActions": {
+          "height": 72
+        },
+        "updateAction": {
+          "borderWidth": 1,
+          "radius": 6,
+          "width": 105,
+          "height": 32,
+          "text": "$text",
+          "shadows": [
+            {
+              "color": "#0000000d",
+              "x": 0,
+              "y": 1,
+              "blur": 2,
+              "spread": 0
+            }
+          ]
+        },
+        "progress": {
+          "borderWidth": 2,
+          "radius": 16,
+          "width": 119,
+          "height": 49,
+          "font": "Cascadia Code, Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+        },
+        "progressMessage": {
+          "width": 57,
+          "height": 16
+        },
+        "progressLabel": {
+          "width": 22,
+          "height": 15
+        },
+        "progressTrack": {
+          "radius": 1,
+          "width": 87
+        },
+        "progressFill": {
+          "width": 52,
+          "fill": "#487bdb"
+        },
+        "progressError": {
+          "width": 112
+        },
+        "progressClose": {
+          "radius": 0,
+          "width": 15
+        },
+        "progressDone": {
+          "width": 106
+        },
+        "progressStatus": {
+          "width": 9,
+          "height": 16,
+          "border": "#487bdb",
+          "text": "#487bdb"
+        },
+        "toast": {
+          "radius": 16,
+          "font": "Cascadia Code, Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+        }
+      },
+      "light": {
+        "updateVersion": {
+          "border": "#373737",
+          "text": "$text"
+        },
+        "updateVersionValue": {
+          "border": "#373737",
+          "text": "$text"
+        },
+        "updateProgressText": {
+          "border": "#373737",
+          "text": "$text"
+        },
+        "updateProgressTrack": {
+          "fill": "#6e6e6e33",
+          "border": "#373737",
+          "text": "$text"
+        },
+        "updateProgressFill": {
+          "border": "#373737",
+          "text": "$text"
+        },
+        "updateProgressVerified": {
+          "border": "#707070",
+          "text": "#707070"
+        },
+        "updateActions": {
+          "border": "#373737",
+          "text": "$text"
+        },
+        "updateAction": {
+          "fill": "#ffffff66",
+          "border": "#82828233"
+        },
+        "updateActionHover": {
+          "fill": "#ffffffb3",
+          "border": "#80808066"
+        },
+        "progress": {
+          "fill": "#ffffffcc",
+          "border": "#00000000",
+          "text": "$text"
+        },
+        "progressMessage": {
+          "border": "#373737",
+          "text": "$text"
+        },
+        "progressLabel": {
+          "border": "#707070",
+          "text": "#707070"
+        },
+        "progressTrack": {
+          "fill": "#f3f3f3",
+          "border": "#373737",
+          "text": "$text"
+        },
+        "progressFill": {
+          "border": "#373737",
+          "text": "$text"
+        },
+        "progressClose": {
+          "border": "#707070",
+          "text": "#707070"
+        },
+        "toast": {
+          "fill": "#ffffffcc",
+          "border": "#00000000",
+          "text": "$text",
+          "shadows": [
+            {
+              "color": "#00000033",
+              "x": 0,
+              "y": 16,
+              "blur": 48,
+              "spread": 0
+            }
+          ]
+        }
+      },
+      "dark": {
+        "updateVersion": {
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "updateVersionValue": {
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "updateProgressText": {
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "updateProgressTrack": {
+          "fill": "#c8cdd733",
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "updateProgressFill": {
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "updateProgressVerified": {
+          "border": "#c7ccd8",
+          "text": "#c7ccd8"
+        },
+        "updateActions": {
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "updateAction": {
+          "fill": "#ffffff0d",
+          "border": "#ffffff1f"
+        },
+        "updateActionHover": {
+          "fill": "#ffffff1f",
+          "border": "#ffffff33"
+        },
+        "progress": {
+          "fill": "#181a20e0",
+          "border": "#ffffff24",
+          "text": "#f6f7fb"
+        },
+        "progressMessage": {
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "progressLabel": {
+          "border": "#c7ccd8",
+          "text": "#c7ccd8"
+        },
+        "progressTrack": {
+          "fill": "#ffffff1a",
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "progressFill": {
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "progressClose": {
+          "border": "#c7ccd8",
+          "text": "#c7ccd8"
+        },
+        "toast": {
+          "fill": "#181a20e0",
+          "border": "#000000",
+          "text": "#f6f7fb",
+          "shadows": [
+            {
+              "color": "#ffffff14",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#00000075",
+              "x": 0,
+              "y": 22,
+              "blur": 54,
+              "spread": 0
+            }
+          ]
+        }
+      }
+    },
+    "acrylic": {
+      "common": {
+        "updateVersion": {
+          "height": 16
+        },
+        "updateVersionValue": {
+          "width": 74,
+          "height": 16
+        },
+        "updateProgressText": {
+          "height": 16
+        },
+        "updateProgressFill": {
+          "fill": "#487bdb"
+        },
+        "updateProgressVerified": {
+          "height": 16
+        },
+        "updateActions": {
+          "height": 72
+        },
+        "updateAction": {
+          "borderWidth": 1,
+          "radius": 6,
+          "width": 105,
+          "height": 32,
+          "text": "$text",
+          "shadows": [
+            {
+              "color": "#0000000d",
+              "x": 0,
+              "y": 1,
+              "blur": 2,
+              "spread": 0
+            }
+          ]
+        },
+        "progress": {
+          "borderWidth": 2,
+          "radius": 16,
+          "width": 119,
+          "height": 49,
+          "font": "Cascadia Code, Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+        },
+        "progressMessage": {
+          "width": 57,
+          "height": 16
+        },
+        "progressLabel": {
+          "width": 22,
+          "height": 15
+        },
+        "progressTrack": {
+          "radius": 1,
+          "width": 87
+        },
+        "progressFill": {
+          "width": 52,
+          "fill": "#487bdb"
+        },
+        "progressError": {
+          "width": 112
+        },
+        "progressClose": {
+          "radius": 0,
+          "width": 15
+        },
+        "progressDone": {
+          "width": 106
+        },
+        "progressStatus": {
+          "width": 9,
+          "height": 16,
+          "border": "#487bdb",
+          "text": "#487bdb"
+        },
+        "toast": {
+          "radius": 16,
+          "font": "Cascadia Code, Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+        }
+      },
+      "light": {
+        "updateVersion": {
+          "border": "#373737",
+          "text": "$text"
+        },
+        "updateVersionValue": {
+          "border": "#373737",
+          "text": "$text"
+        },
+        "updateProgressText": {
+          "border": "#373737",
+          "text": "$text"
+        },
+        "updateProgressTrack": {
+          "fill": "#6e6e6e33",
+          "border": "#373737",
+          "text": "$text"
+        },
+        "updateProgressFill": {
+          "border": "#373737",
+          "text": "$text"
+        },
+        "updateProgressVerified": {
+          "border": "#707070",
+          "text": "#707070"
+        },
+        "updateActions": {
+          "border": "#373737",
+          "text": "$text"
+        },
+        "updateAction": {
+          "fill": "#ffffff52",
+          "border": "#82828233"
+        },
+        "updateActionHover": {
+          "fill": "#ffffff9e",
+          "border": "#80808066"
+        },
+        "progress": {
+          "fill": "#ffffffcc",
+          "border": "#00000000",
+          "text": "$text"
+        },
+        "progressMessage": {
+          "border": "#373737",
+          "text": "$text"
+        },
+        "progressLabel": {
+          "border": "#707070",
+          "text": "#707070"
+        },
+        "progressTrack": {
+          "fill": "#f3f3f3",
+          "border": "#373737",
+          "text": "$text"
+        },
+        "progressFill": {
+          "border": "#373737",
+          "text": "$text"
+        },
+        "progressClose": {
+          "border": "#707070",
+          "text": "#707070"
+        },
+        "toast": {
+          "fill": "#ffffffcc",
+          "border": "#00000000",
+          "text": "$text",
+          "shadows": [
+            {
+              "color": "#00000033",
+              "x": 0,
+              "y": 16,
+              "blur": 48,
+              "spread": 0
+            }
+          ]
+        }
+      },
+      "dark": {
+        "updateVersion": {
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "updateVersionValue": {
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "updateProgressText": {
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "updateProgressTrack": {
+          "fill": "#c8cdd733",
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "updateProgressFill": {
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "updateProgressVerified": {
+          "border": "#c7ccd8",
+          "text": "#c7ccd8"
+        },
+        "updateActions": {
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "updateAction": {
+          "fill": "#ffffff0a",
+          "border": "#ffffff1f"
+        },
+        "updateActionHover": {
+          "fill": "#ffffff1a",
+          "border": "#ffffff33"
+        },
+        "progress": {
+          "fill": "#14161cd1",
+          "border": "#ffffff21",
+          "text": "#f6f7fb"
+        },
+        "progressMessage": {
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "progressLabel": {
+          "border": "#c7ccd8",
+          "text": "#c7ccd8"
+        },
+        "progressTrack": {
+          "fill": "#ffffff17",
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "progressFill": {
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "progressClose": {
+          "border": "#c7ccd8",
+          "text": "#c7ccd8"
+        },
+        "toast": {
+          "fill": "#14161cd1",
+          "border": "#000000",
+          "text": "#f6f7fb",
+          "shadows": [
+            {
+              "color": "#ffffff0f",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#00000085",
+              "x": 0,
+              "y": 24,
+              "blur": 60,
+              "spread": 0
+            }
+          ]
+        }
+      }
+    },
+    "liquid-glass": {
+      "common": {
+        "updateVersion": {
+          "height": 16
+        },
+        "updateVersionValue": {
+          "width": 74,
+          "height": 16
+        },
+        "updateProgressText": {
+          "height": 16
+        },
+        "updateProgressFill": {
+          "fill": "#0a84ff"
+        },
+        "updateProgressVerified": {
+          "height": 16
+        },
+        "updateActions": {
+          "height": 76
+        },
+        "updateAction": {
+          "borderWidth": 2,
+          "radius": 9,
+          "width": 107,
+          "height": 34,
+          "border": "$border"
+        },
+        "updateActionHover": {
+          "fillOpacity": null
+        },
+        "progress": {
+          "borderWidth": 1,
+          "backdropBlur": 0.8,
+          "backdropBlurOpacity": 0.14,
+          "radius": 14,
+          "width": 117,
+          "height": 47,
+          "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+        },
+        "progressMessage": {
+          "width": 57,
+          "height": 16
+        },
+        "progressLabel": {
+          "width": 22,
+          "height": 15
+        },
+        "progressTrack": {
+          "radius": 999,
+          "width": 87
+        },
+        "progressFill": {
+          "width": 52,
+          "fill": "#0a84ff"
+        },
+        "progressError": {
+          "width": 110
+        },
+        "progressClose": {
+          "radius": 6,
+          "width": 15
+        },
+        "progressDone": {
+          "width": 104
+        },
+        "progressStatus": {
+          "width": 9,
+          "height": 16,
+          "border": "#0a84ff",
+          "text": "#0a84ff"
+        },
+        "toast": {
+          "backdropBlur": 0.8,
+          "backdropBlurOpacity": 0.14,
+          "radius": 14,
+          "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+        }
+      },
+      "light": {
+        "updateVersion": {
+          "border": "#1d1d1f",
+          "text": "$text"
+        },
+        "updateVersionValue": {
+          "border": "#1d1d1f",
+          "text": "$text"
+        },
+        "updateProgressText": {
+          "border": "#1d1d1f",
+          "text": "$text"
+        },
+        "updateProgressTrack": {
+          "fill": "#64646433",
+          "border": "#1d1d1f",
+          "text": "$text"
+        },
+        "updateProgressFill": {
+          "border": "#1d1d1f",
+          "text": "$text"
+        },
+        "updateProgressVerified": {
+          "border": "#636366",
+          "text": "#636366"
+        },
+        "updateActions": {
+          "border": "#1d1d1f",
+          "text": "$text"
+        },
+        "updateAction": {
+          "fill": "#ffffffd9",
+          "text": "$text",
+          "shadows": [
+            {
+              "color": "#00000008",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff80",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            }
+          ],
+          "fillOpacity": [
+            {
+              "percent": 0,
+              "color": "#00000000"
+            },
+            {
+              "percent": 65,
+              "color": "#ffffffd9"
+            },
+            {
+              "percent": 77,
+              "color": "#ffffff"
+            },
+            {
+              "percent": 100,
+              "color": "#ffffff"
+            }
+          ]
+        },
+        "updateActionHover": {
+          "fill": "#0000000a",
+          "border": "#3d3d432e"
+        },
+        "progress": {
+          "fill": "#ffffffb7",
+          "border": "#3b3b451a",
+          "text": "$text",
+          "shadows": [
+            {
+              "color": "#14273b0d",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffffb3",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#151c3924",
+              "x": 0,
+              "y": 8,
+              "blur": 28,
+              "spread": 0
+            }
+          ],
+          "fillOpacity": [
+            {
+              "percent": 0,
+              "color": "#ffffff9e"
+            },
+            {
+              "percent": 65,
+              "color": "#ffffffb7"
+            },
+            {
+              "percent": 100,
+              "color": "#ffffffc5"
+            }
+          ]
+        },
+        "progressMessage": {
+          "border": "#1d1d1f",
+          "text": "$text"
+        },
+        "progressLabel": {
+          "border": "#1d1d1f",
+          "text": "$text"
+        },
+        "progressTrack": {
+          "fill": "#78788024",
+          "border": "#1d1d1f",
+          "text": "$text"
+        },
+        "progressFill": {
+          "border": "#1d1d1f",
+          "text": "$text"
+        },
+        "progressClose": {
+          "border": "#1d1d1f",
+          "text": "$text"
+        },
+        "toast": {
+          "fill": "#ffffffb7",
+          "border": "#3b3b451a",
+          "text": "$text",
+          "shadows": [
+            {
+              "color": "#14273b0d",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffffb3",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#151c3924",
+              "x": 0,
+              "y": 8,
+              "blur": 28,
+              "spread": 0
+            }
+          ],
+          "fillOpacity": [
+            {
+              "percent": 0,
+              "color": "#ffffff9e"
+            },
+            {
+              "percent": 65,
+              "color": "#ffffffb7"
+            },
+            {
+              "percent": 100,
+              "color": "#ffffffc5"
+            }
+          ]
+        }
+      },
+      "dark": {
+        "updateVersion": {
+          "border": "#f5f5f7",
+          "text": "#f5f5f7"
+        },
+        "updateVersionValue": {
+          "border": "#f5f5f7",
+          "text": "#f5f5f7"
+        },
+        "updateProgressText": {
+          "border": "#f5f5f7",
+          "text": "#f5f5f7"
+        },
+        "updateProgressTrack": {
+          "fill": "#a0a0a533",
+          "border": "#f5f5f7",
+          "text": "#f5f5f7"
+        },
+        "updateProgressFill": {
+          "border": "#f5f5f7",
+          "text": "#f5f5f7"
+        },
+        "updateProgressVerified": {
+          "border": "#a1a1a6",
+          "text": "#a1a1a6"
+        },
+        "updateActions": {
+          "border": "#f5f5f7",
+          "text": "#f5f5f7"
+        },
+        "updateAction": {
+          "fill": "#282b36eb",
+          "text": "#f5f5f7",
+          "shadows": [
+            {
+              "color": "#00000026",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff14",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            }
+          ],
+          "fillOpacity": [
+            {
+              "percent": 0,
+              "color": "#00000000"
+            },
+            {
+              "percent": 65,
+              "color": "#282b36eb"
+            },
+            {
+              "percent": 71,
+              "color": "#282b36"
+            },
+            {
+              "percent": 100,
+              "color": "#282b36"
+            }
+          ]
+        },
+        "updateActionHover": {
+          "fill": "#ffffff0f",
+          "border": "#ffffff24"
+        },
+        "progress": {
+          "fill": "#222630cb",
+          "border": "#ffffff12",
+          "text": "#f5f5f7",
+          "shadows": [
+            {
+              "color": "#00000033",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff1a",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#00000052",
+              "x": 0,
+              "y": 8,
+              "blur": 28,
+              "spread": 0
+            }
+          ],
+          "fillOpacity": [
+            {
+              "percent": 0,
+              "color": "#232531b8"
+            },
+            {
+              "percent": 23,
+              "color": "#212530bf"
+            },
+            {
+              "percent": 26,
+              "color": "#232530c0"
+            },
+            {
+              "percent": 64,
+              "color": "#222430cb"
+            },
+            {
+              "percent": 65,
+              "color": "#222630cb"
+            },
+            {
+              "percent": 84,
+              "color": "#222530d1"
+            },
+            {
+              "percent": 85,
+              "color": "#222431d2"
+            },
+            {
+              "percent": 100,
+              "color": "#232530d6"
+            }
+          ]
+        },
+        "progressMessage": {
+          "border": "#f5f5f7",
+          "text": "#f5f5f7"
+        },
+        "progressLabel": {
+          "border": "#f5f5f7",
+          "text": "#f5f5f7"
+        },
+        "progressTrack": {
+          "fill": "#7a7a802e",
+          "border": "#f5f5f7",
+          "text": "#f5f5f7"
+        },
+        "progressFill": {
+          "border": "#f5f5f7",
+          "text": "#f5f5f7"
+        },
+        "progressClose": {
+          "border": "#f5f5f7",
+          "text": "#f5f5f7"
+        },
+        "toast": {
+          "fill": "#222630cb",
+          "border": "#ffffff12",
+          "text": "#f5f5f7",
+          "shadows": [
+            {
+              "color": "#00000033",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff1a",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#00000052",
+              "x": 0,
+              "y": 8,
+              "blur": 28,
+              "spread": 0
+            }
+          ],
+          "fillOpacity": [
+            {
+              "percent": 0,
+              "color": "#232531b8"
+            },
+            {
+              "percent": 23,
+              "color": "#212530bf"
+            },
+            {
+              "percent": 26,
+              "color": "#232530c0"
+            },
+            {
+              "percent": 64,
+              "color": "#222430cb"
+            },
+            {
+              "percent": 65,
+              "color": "#222630cb"
+            },
+            {
+              "percent": 84,
+              "color": "#222530d1"
+            },
+            {
+              "percent": 85,
+              "color": "#222431d2"
+            },
+            {
+              "percent": 100,
+              "color": "#232530d6"
+            }
+          ]
+        }
+      }
+    },
+    "macos": {
+      "common": {
+        "updateVersion": {
+          "height": 16,
+          "text": "$text"
+        },
+        "updateVersionValue": {
+          "width": 74,
+          "height": 16,
+          "text": "$text"
+        },
+        "updateProgressText": {
+          "height": 16,
+          "text": "$text"
+        },
+        "updateProgressTrack": {
+          "text": "$text"
+        },
+        "updateProgressFill": {
+          "fill": "#0a84ff",
+          "text": "$text"
+        },
+        "updateProgressVerified": {
+          "height": 16
+        },
+        "updateActions": {
+          "height": 76,
+          "text": "$text"
+        },
+        "updateAction": {
+          "borderWidth": 2,
+          "radius": 9,
+          "width": 107,
+          "height": 34,
+          "text": "$text"
+        },
+        "progress": {
+          "borderWidth": 2,
+          "radius": 12,
+          "width": 119,
+          "height": 49,
+          "text": "$text",
+          "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+        },
+        "progressMessage": {
+          "width": 57,
+          "height": 16,
+          "text": "$text"
+        },
+        "progressLabel": {
+          "width": 22,
+          "height": 15
+        },
+        "progressTrack": {
+          "radius": 1,
+          "width": 87,
+          "fill": "#ffffffa3",
+          "text": "$text"
+        },
+        "progressFill": {
+          "width": 52,
+          "fill": "#0a84ff",
+          "text": "$text"
+        },
+        "progressError": {
+          "width": 112
+        },
+        "progressClose": {
+          "radius": 0,
+          "width": 15
+        },
+        "progressDone": {
+          "width": 106
+        },
+        "progressStatus": {
+          "width": 9,
+          "height": 16,
+          "border": "#0a84ff",
+          "text": "#0a84ff"
+        },
+        "toast": {
+          "radius": 12,
+          "text": "$text",
+          "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace",
+          "shadows": [
+            {
+              "color": "#00000033",
+              "x": 0,
+              "y": 16,
+              "blur": 48,
+              "spread": 0
+            }
+          ]
+        }
+      },
+      "light": {
+        "updateVersion": {
+          "border": "#1d1d1f"
+        },
+        "updateVersionValue": {
+          "border": "#1d1d1f"
+        },
+        "updateProgressText": {
+          "border": "#1d1d1f"
+        },
+        "updateProgressTrack": {
+          "fill": "#64646433",
+          "border": "#1d1d1f"
+        },
+        "updateProgressFill": {
+          "border": "#1d1d1f"
+        },
+        "updateProgressVerified": {
+          "border": "#636366",
+          "text": "#636366"
+        },
+        "updateActions": {
+          "border": "#1d1d1f"
+        },
+        "updateAction": {
+          "fill": "#ffffffb3",
+          "border": "#3b3b433d"
+        },
+        "updateActionHover": {
+          "fill": "#0d80ff14",
+          "border": "#0886ff3d"
+        },
+        "progress": {
+          "fill": "#ffffffe0",
+          "border": "#3b3b433d"
+        },
+        "progressMessage": {
+          "border": "#1d1d1f"
+        },
+        "progressLabel": {
+          "border": "#636366",
+          "text": "#636366"
+        },
+        "progressTrack": {
+          "border": "#1d1d1f"
+        },
+        "progressFill": {
+          "border": "#1d1d1f"
+        },
+        "progressClose": {
+          "border": "#636366",
+          "text": "#636366"
+        },
+        "toast": {
+          "fill": "#ffffffe0",
+          "border": "#3b3b433d"
+        }
+      },
+      "dark": {
+        "updateVersion": {
+          "border": "#f5f5f7"
+        },
+        "updateVersionValue": {
+          "border": "#f5f5f7"
+        },
+        "updateProgressText": {
+          "border": "#f5f5f7"
+        },
+        "updateProgressTrack": {
+          "fill": "#aaaab433",
+          "border": "#f5f5f7"
+        },
+        "updateProgressFill": {
+          "border": "#f5f5f7"
+        },
+        "updateProgressVerified": {
+          "border": "#a8abb4",
+          "text": "#a8abb4"
+        },
+        "updateActions": {
+          "border": "#f5f5f7"
+        },
+        "updateAction": {
+          "fill": "#3d4049b8",
+          "border": "#ffffff24"
+        },
+        "updateActionHover": {
+          "fill": "#565963e6",
+          "border": "#70bfff80"
+        },
+        "progress": {
+          "fill": "#2c2e36cc",
+          "border": "#ffffff24"
+        },
+        "progressMessage": {
+          "border": "#f5f5f7"
+        },
+        "progressLabel": {
+          "border": "#a8abb4",
+          "text": "#a8abb4"
+        },
+        "progressTrack": {
+          "border": "#f5f5f7"
+        },
+        "progressFill": {
+          "border": "#f5f5f7"
+        },
+        "progressClose": {
+          "border": "#a8abb4",
+          "text": "#a8abb4"
+        },
+        "toast": {
+          "fill": "#2c2e36cc",
+          "border": "#000000"
+        }
+      }
+    },
+    "scifi": {
+      "common": {
+        "updateVersion": {
+          "height": 16,
+          "text": "$text"
+        },
+        "updateVersionValue": {
+          "width": 74,
+          "height": 16,
+          "text": "$text"
+        },
+        "updateProgressText": {
+          "height": 16,
+          "text": "$text"
+        },
+        "updateProgressTrack": {
+          "text": "$text"
+        },
+        "updateProgressFill": {
+          "text": "$text"
+        },
+        "updateProgressVerified": {
+          "height": 16
+        },
+        "updateActions": {
+          "height": 72,
+          "text": "$text"
+        },
+        "updateAction": {
+          "borderWidth": 1,
+          "radius": 9,
+          "width": 105,
+          "height": 32,
+          "text": "$text"
+        },
+        "progress": {
+          "borderWidth": 2,
+          "radius": 12,
+          "width": 119,
+          "height": 49,
+          "text": "$text",
+          "font": "JetBrains Mono, Cascadia Code, Noto Sans Mono, Consolas, monospace"
+        },
+        "progressMessage": {
+          "width": 57,
+          "height": 16,
+          "text": "$text"
+        },
+        "progressLabel": {
+          "width": 22,
+          "height": 15
+        },
+        "progressTrack": {
+          "radius": 1,
+          "width": 87,
+          "text": "$text"
+        },
+        "progressFill": {
+          "width": 52,
+          "text": "$text"
+        },
+        "progressError": {
+          "width": 112
+        },
+        "progressClose": {
+          "radius": 0,
+          "width": 15
+        },
+        "progressDone": {
+          "width": 106
+        },
+        "progressStatus": {
+          "width": 9,
+          "height": 16
+        },
+        "toast": {
+          "radius": 12,
+          "text": "$text",
+          "font": "JetBrains Mono, Cascadia Code, Noto Sans Mono, Consolas, monospace",
+          "shadows": [
+            {
+              "color": "#00000033",
+              "x": 0,
+              "y": 16,
+              "blur": 48,
+              "spread": 0
+            }
+          ]
+        }
+      },
+      "light": {
+        "updateVersion": {
+          "border": "#0a2746"
+        },
+        "updateVersionValue": {
+          "border": "#0a2746"
+        },
+        "updateProgressText": {
+          "border": "#0a2746"
+        },
+        "updateProgressTrack": {
+          "fill": "#416e9633",
+          "border": "#0a2746"
+        },
+        "updateProgressFill": {
+          "fill": "#2de9b8",
+          "border": "#0a2746"
+        },
+        "updateProgressVerified": {
+          "border": "#3f6d95",
+          "text": "#3f6d95"
+        },
+        "updateActions": {
+          "border": "#0a2746"
+        },
+        "updateAction": {
+          "fill": "#deefffd0",
+          "border": "#2de9b950"
+        },
+        "updateActionHover": {
+          "fill": "#ffffffcb",
+          "border": "#80ffdc48"
+        },
+        "progress": {
+          "fill": "#ffffffcc",
+          "border": "#2de8b966"
+        },
+        "progressMessage": {
+          "border": "#0a2746"
+        },
+        "progressLabel": {
+          "border": "#3f6d95",
+          "text": "#3f6d95"
+        },
+        "progressTrack": {
+          "fill": "#80ffdb5c",
+          "border": "#0a2746"
+        },
+        "progressFill": {
+          "fill": "#2de9b8",
+          "border": "#0a2746"
+        },
+        "progressClose": {
+          "border": "#3f6d95",
+          "text": "#3f6d95"
+        },
+        "progressStatus": {
+          "border": "#2de9b8",
+          "text": "#2de9b8"
+        },
+        "toast": {
+          "fill": "#ffffffcc",
+          "border": "#2de8b966"
+        }
+      },
+      "dark": {
+        "updateVersion": {
+          "border": "#dcfbff"
+        },
+        "updateVersionValue": {
+          "border": "#dcfbff"
+        },
+        "updateProgressText": {
+          "border": "#dcfbff"
+        },
+        "updateProgressTrack": {
+          "fill": "#7dc3e133",
+          "border": "#dcfbff"
+        },
+        "updateProgressFill": {
+          "fill": "#2de9ff",
+          "border": "#dcfbff"
+        },
+        "updateProgressVerified": {
+          "border": "#7fc5df",
+          "text": "#7fc5df"
+        },
+        "updateActions": {
+          "border": "#dcfbff"
+        },
+        "updateAction": {
+          "fill": "#182750bc",
+          "border": "#2ce8ff4c"
+        },
+        "updateActionHover": {
+          "fill": "#091022c1",
+          "border": "#75fff532"
+        },
+        "progress": {
+          "fill": "#1e1e1ecc",
+          "border": "#2deaff61"
+        },
+        "progressMessage": {
+          "border": "#dcfbff"
+        },
+        "progressLabel": {
+          "border": "#7fc5df",
+          "text": "#7fc5df"
+        },
+        "progressTrack": {
+          "fill": "#78fff740",
+          "border": "#dcfbff"
+        },
+        "progressFill": {
+          "fill": "#2de9ff",
+          "border": "#dcfbff"
+        },
+        "progressClose": {
+          "border": "#7fc5df",
+          "text": "#7fc5df"
+        },
+        "progressStatus": {
+          "border": "#2de9ff",
+          "text": "#2de9ff"
+        },
+        "toast": {
+          "fill": "#1e1e1ecc",
+          "border": "#000000"
+        }
+      }
+    }
+  }
+}

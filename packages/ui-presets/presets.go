@@ -64,6 +64,9 @@ var mediaJSON []byte
 //go:embed builtin-select-appearance.json
 var selectJSON []byte
 
+//go:embed builtin-feedback-appearance.json
+var feedbackJSON []byte
+
 type palette struct {
 	theme.Tokens
 	SurfaceTint             string
@@ -78,7 +81,7 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 	for _, authored := range [][]byte{
 		searchJSON, backupJSON, headerJSON, switchJSON, cardJSON, cardActionsJSON,
 		characterJSON, fieldJSON, modalJSON, menuJSON, tagJSON, previewJSON,
-		settingsJSON, mediaJSON, selectJSON,
+		settingsJSON, mediaJSON, selectJSON, feedbackJSON,
 	} {
 		for name, modes := range decode[map[string]theme.WidgetStyle](authored) {
 			for mode, styles := range modes {

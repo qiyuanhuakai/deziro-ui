@@ -1,13 +1,5 @@
 const samples = [
   ["surface-opacity", "65", { windowContent: [".main-content"] }],
-  ["settings-update", "installing", {
-    updateVersion: [".update-version-row"], updateVersionValue: [".update-version-row strong"],
-    updateProgressText: [".settings-range-header"], updateProgressTrack: [".update-progress"],
-    updateProgressFill: [".update-progress-fill"], updateProgressVerified: [".update-verified"],
-  }],
-  ["settings-update-actions", "default", { updateActions: [".update-actions"], updateAction: [".update-actions button"] }],
-  ["settings-update-actions", "hover", { updateActionHover: [".update-actions button"] }],
-  ["settings-update-actions", "busy", { updateActionDisabled: [".update-actions button"] }],
   ["hotkey-list", "multiple", {
     hotkeyEditor: [".hotkey-list-editor"],
     hotkeyEditorHeader: [".hotkey-list-editor > .hotkey-recorder", ".hotkey-list-editor .item-label"],
@@ -96,14 +88,6 @@ const samples = [
   ["disclosure", "expanded", { disclosureContent: [".settings-disclosure > div:not([hidden])"] }],
   ["help", "default", { help: [".setting-help-button"] }],
   ["help", "expanded", { helpText: [".setting-help-text"], helpActive: [".setting-help-button"] }],
-  ["progress", "default", {
-    progress: [".progress-toast"], progressMessage: [".progress-toast-message"],
-    progressLabel: [".progress-toast-percent"], progressTrack: [".progress-toast-bar-track"],
-    progressFill: [".progress-toast-bar-fill"],
-  }],
-  ["progress", "error", { progressError: [".progress-toast--error"], progressClose: [".progress-toast-close"] }],
-  ["progress", "done", { progressDone: [".progress-toast--done"], progressStatus: [".progress-toast-status"] }],
-  ["toast", "default", { toast: [".toast-item"] }],
 ];
 
 // Chromium returns the input's style for its internal range pseudo-elements.
@@ -347,7 +331,6 @@ export async function readNativeWidgetStyles(page, url, theme, mode) {
     await page.locator("main[data-fixture]").waitFor();
     await page.evaluate(() => document.fonts.ready);
     await page.mouse.move(450, 390);
-    if (fixture === "settings-update-actions" && state === "hover") await page.getByRole("button", { name: "Check now" }).hover();
     if (fixture === "history-ocr" && state === "expanded") {
       await page.getByTestId("ocr-toggle").click();
       await page.getByTestId("ocr-text").waitFor();
@@ -355,9 +338,6 @@ export async function readNativeWidgetStyles(page, url, theme, mode) {
     }
     if (fixture === "scroll-to-top" && state === "hover") {
       await page.getByRole("button", { name: "Scroll to top" }).hover();
-    }
-    if (fixture === "toast") {
-      await page.waitForFunction(() => getComputedStyle(document.querySelector(".toast-item")).opacity === "1");
     }
     await page.addStyleTag({ content: "*, *::before, *::after { transition: none !important; animation: none !important; }" });
     if (fixture === "clipboard-search" && state === "selected") {

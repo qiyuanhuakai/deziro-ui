@@ -137,3 +137,29 @@ Sway showed the five Pinyin candidates, retained preedit and focus through
 the theme change, and committed `你好`. The same Sway run exercised the
 nested menu and dialog and verified focus restoration. The fixture SHA-256
 was `cefdf66f459226ae6dffda39ec5d2316901b1b8803bf4e1edfaf7a6dee1634fc`.
+
+## Direct AT-SPI editing probe
+
+An isolated Sway session on GTK 4.14.5 compared DezirClip's existing
+`mygo-v1.0.0-beta.2-native-v4` toolkit stack to a temporary copy with an
+accessibility-only `GtkEntry` for eligible single-line fields. Both consumers
+used the published Native and Presets `v0.6.2` modules. The baseline field
+exposed `Accessible`, `Component` and `Text`. The candidate exposed a single
+field with the same label and added `EditableText`.
+
+Real AT-SPI calls set `你好😀`, inserted `界`, and removed the final two
+characters. AT-SPI Text and the app signal agreed after each call and after
+a theme change. Direct setting of the read-only field returned false. The
+password field remained masked and the multiline field retained its virtual
+reading path. The same candidate field kept its keyboard focus and selection
+behavior, and a real GTK compose sequence committed `你` through another theme
+change. The acceptance log SHA-256 was
+`eaac8ec5ca01d693663ecaa1257f337519ecd2707b31eb163a135a85b6221222`.
+
+The prototype remains isolated. GTK exposes `EditableText` through widget
+capabilities. Its `PasteText` handler starts an asynchronous clipboard read
+with a borrowed widget pointer and supplies no cancellation to the virtual
+provider. MyGO can retire the detached widget while that read is pending.
+Safe release of this approach requires a GTK lifetime guarantee for the
+pending operation or a public editable interface for virtual accessibles.
+[GTK 4.14.5 AT-SPI editable-text dispatcher](https://github.com/GNOME/gtk/blob/4.14.5/gtk/a11y/gtkatspieditabletext.c#L143-L162)

@@ -2,6 +2,7 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { compileTheme } from "./compile-theme.mjs";
 import { compileNativeBackupAppearance } from "./compile-native-backup-appearance.mjs";
+import { compileNativeHeaderAppearance } from "./compile-native-header-appearance.mjs";
 import { compileNativeSearchAppearance } from "./compile-native-search-appearance.mjs";
 
 const args = process.argv.slice(2);
@@ -23,7 +24,11 @@ for (const name of readdirSync(source).filter(name => name.endsWith(".json")).so
 }
 if (recipes.size === 0) throw new Error("No builtin theme descriptors found");
 
-for (const [family, compile] of [["search", compileNativeSearchAppearance], ["backup", compileNativeBackupAppearance]]) {
+for (const [family, compile] of [
+  ["search", compileNativeSearchAppearance],
+  ["backup", compileNativeBackupAppearance],
+  ["header", compileNativeHeaderAppearance],
+]) {
   const source = new URL(`../design/native-${family}-appearance.json`, import.meta.url);
   const appearance = compile(JSON.parse(readFileSync(source, "utf8")), recipes);
   const output = new URL(`../packages/ui-presets/builtin-${family}-appearance.json`, import.meta.url);

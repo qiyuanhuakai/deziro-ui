@@ -123,6 +123,13 @@ and disabled styles inherit their base control. The dialog width cap, preview
 height cap, and control heights describe layout. The sampler no longer
 records gallery sizes for these controls.
 
+Native presets compile the window header, toolbar row, title and action
+button states from [the header appearance source](../design/native-header-appearance.json).
+Each theme defines shared geometry and per-mode paint. Button states
+inherit geometry and reuse the active and hover paints where applicable.
+The imported CSS adapter uses the same catalog for its supported
+`header` and `.header-title` overrides.
+
 All six recipes cover the scoped Button, Field, Card, Dialog, Menu and Tabs.
 Tabs use their own `tab` recipe for the fill, text and border at rest,
 when selected, hovered or pressed, and when disabled. Set the corner radius

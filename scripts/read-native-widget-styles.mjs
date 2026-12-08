@@ -213,16 +213,11 @@ const samples = [
   ["history-card", "compact-active-hover", { historyActionCompactActiveHover: [".item-actions .btn-icon.active"] }],
   ["history-card", "compact-action-pressed", { historyActionCompactPressed: [".item-actions .btn-icon"] }],
   ["history-card", "compact-active-pressed", { historyActionCompactActivePressed: [".item-actions .btn-icon.active"] }],
-  ["app-header", "default", {
-    header: ["header"], headerTop: [".header-top"], headerTitle: [".header-title"],
-    headerButton: [".header-top .btn-icon"],
-  }],
   ["clipboard-search", "default", {
     headerSearch: [".search-container"], headerFilters: [".clipboard-search-types"],
     headerFilter: [".clipboard-search-types .btn-icon"],
   }],
   ["clipboard-search", "selected", { headerFilterSelected: [".clipboard-search-types .btn-icon.active"] }],
-  ["app-header", "pinned", { headerButtonActive: [".header-top .btn-icon.active"] }],
   ["select", "default", {
     select: [".dezirclip-select__control", ".dezirclip-select__single-value"],
     selectIndicator: [".dezirclip-select__dropdown-indicator"],

@@ -394,12 +394,13 @@ try {
         $checks.windows_virtual_action = $speech -match '(?i)(?<!\p{L})Windows\s+virtual\s+action(?!\p{L})'
         $checks.recap_text_length = $speech.Length
         return $checks.windows_standard_before -and $checks.windows_standard_after -and
-            $checks.windows_virtual_action -and $checks.composition_target -and $checks.open_confirmation
+            $checks.windows_virtual_action -and $checks.composition_target -and
+            $checks.open_confirmation -and $checks.reference_action
     } -AllowTimeout | Out-Null
     if (-not ($checks.windows_standard_before -and $checks.windows_standard_after -and $checks.windows_virtual_action)) {
         throw 'Inconclusive Narrator comparison: stock speech controls were incomplete'
     }
-    if (-not ($checks.composition_target -and $checks.open_confirmation)) {
+    if (-not ($checks.composition_target -and $checks.open_confirmation -and $checks.reference_action)) {
         $result = 'missing_native_speech'
         throw 'Narrator spoke all stock controls but omitted an expected Native control label'
     }

@@ -1,10 +1,9 @@
 package uikit
 
 import (
-	"math"
-
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 )
 
 type SettingsFieldOptions struct {
@@ -73,31 +72,7 @@ func (k Kit) settingsFieldLabel(c *ui.Context, label, helpLabel, description str
 
 // SettingsNumberField selects the value on focus and commits on Enter or blur.
 func (k Kit) SettingsNumberField(c *ui.Context, value *ui.Signal[string], label string, readOnly func() bool, onCommit func(string)) *ui.TextInputElement {
-	locked := func() bool { return readOnly != nil && readOnly() }
-	input := k.NumberField(c, value, label).ReadOnly(locked)
-	committed := false
-	var last string
-	commit := func() {
-		current := value.Peek()
-		if onCommit != nil && !locked() && (!committed || current != last) {
-			last, committed = current, true
-			onCommit(current)
-		}
-	}
-	input.OnSubmit(commit)
-	input.OnFocus(func(focused bool) {
-		if !focused {
-			commit()
-			return
-		}
-		committed = false
-		c.Post(func() {
-			if input.Focused() && !locked() {
-				input.SetTextSelection(0, math.MaxInt)
-			}
-		})
-	})
-	return input
+	return controls.BindFieldCommit(c, k.NumberField(c, value, label), value, readOnly, onCommit)
 }
 
 func (k Kit) SettingHelp(c *ui.Context, label string, open *ui.Signal[bool], help string) {

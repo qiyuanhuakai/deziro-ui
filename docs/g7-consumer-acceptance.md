@@ -291,6 +291,24 @@ wide-settings tests against the candidate SDK in Windows and WSL.
 The render manifest SHA-256 is
 `f40cfc39a40b86df9eda159cbcc6b462c4a48ef82e3614abc0bfb22d05b68de7`.
 
+### Authored Native settings surfaces
+
+The settings appearance source defines 35 roles for section cards,
+field layout and labels, data actions, disclosures, choice cards, and
+update-channel segments. It moves 420 theme-mode records out of the
+sampler. The 1,920 other records in the settings migration baseline
+retain their existing sampled values.
+
+The 4,212 before-and-after frames matched pixels, accessibility trees
+and cursor shapes. The test exercised keyboard expansion, in-flight
+section animation, help and disclosure, selection, disabled controls,
+data actions and footer links on wide and narrow layouts. It covered
+all built-in modes, saved CSS v1, font overrides and three opacity
+settings. DezirClip `3d7ff122` also passed its settings, appearance,
+update and backup tests against this SDK candidate on Windows and WSL.
+The render manifest SHA-256 is
+`9b4846c1236165ed6855f188a8dc0f2f022d21e405afb570b4a544629eb8b089`.
+
 ### Portable Native entry editor
 
 DezirClip `3d7ff122` uses the scoped multiline field and dialog actions

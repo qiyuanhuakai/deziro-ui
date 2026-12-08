@@ -167,6 +167,11 @@ suggestions. Related buttons share their appearance with per-mode
 overrides. The existing picker and list controls supply filtering,
 keyboard navigation and selection state.
 
+The [settings appearance source](../design/native-settings-appearance.json)
+defines Native section cards and entrances, choice cards and segments,
+field spacing and labels, disclosure controls, and data and footer actions.
+The settings host supplies the width, selected values and available sections.
+
 All six recipes cover the scoped Button, Field, Card, Dialog, Menu and Tabs.
 Tabs use their own `tab` recipe for the fill, text and border at rest,
 when selected, hovered or pressed, and when disabled. Set the corner radius

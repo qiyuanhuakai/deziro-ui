@@ -1,27 +1,5 @@
 const samples = [
   ["surface-opacity", "65", { windowContent: [".main-content"] }],
-  ["settings-section-card", "default", {
-    settingsGroup: [".settings-group"], settingsGroupHeader: [".group-header", ".group-header h3"],
-    settingsGroupChevron: [".group-header svg"],
-  }],
-  ["settings-section-card", "expanded", {
-    settingsGroupOpen: [".settings-group"], settingsGroupHeaderOpen: [".group-header", ".group-header h3"],
-    settingsGroupContent: [".group-content"],
-  }],
-  ["settings-choices", "default", {
-    settingsChoiceCards: [".settings-choice-cards"], settingsChoiceCard: [".settings-choice-card:not(.active)"],
-    settingsChoiceCardActive: [".settings-choice-card.active"], settingsSegments: [".segmented-control"],
-    settingsSegment: [".segment-btn:not(.active)"], settingsSegmentActive: [".segment-btn.active"],
-  }],
-  ["settings-choices", "hover-card", { settingsChoiceCardHover: [".settings-choice-card:not(.active)"] }],
-  ["settings-choices", "hover-segment", { settingsSegmentHover: [".segment-btn:not(.active)"] }],
-  ["settings-data", "default", {
-    settingsDataPath: [".data-panel"], settingsDataAction: [".data-actions-row .btn-icon"],
-    settingsDataLabel: [".data-path-label"], settingsDataHeader: [".data-path-header"],
-    settingsDataBlock: [".showcase-fields .setting-item"], settingsDataActions: [".data-actions-row"],
-  }],
-  ["settings-data", "hover-path", { settingsDataPathHover: [".data-panel"] }],
-  ["settings-data", "hover-action", { settingsDataActionHover: [".data-actions-row .btn-icon"] }],
   ["settings-update", "installing", {
     updateVersion: [".update-version-row"], updateVersionValue: [".update-version-row strong"],
     updateProgressText: [".settings-range-header"], updateProgressTrack: [".update-progress"],
@@ -34,10 +12,6 @@ const samples = [
     hotkeyEditor: [".hotkey-list-editor"],
     hotkeyEditorHeader: [".hotkey-list-editor > .hotkey-recorder", ".hotkey-list-editor .item-label"],
     hotkeyRemove: [".hotkey-list .btn-icon"],
-  }],
-  ["settings-remove", "default", {
-    settingsRemove: [".settings-remove:not(.settings-remove-icon)"],
-    settingsRemoveIcon: [".settings-remove-icon"],
   }],
   ["privacy-rules", "default", {
     privacyRulesHeading: [".privacy-rule-manager .settings-section-title"],
@@ -73,18 +47,8 @@ const samples = [
   ["history-image", "compact-unavailable", { attachmentImageCompactUnavailable: [".image-preview-unavailable"] }],
   ["history-image", "missing", { attachmentImageMissing: [".history-image-missing"] }],
   ["history-image", "compact-missing", { attachmentImageCompactMissing: [".history-image-missing"] }],
-  ["settings-rail", "default", {
-    settingsRail: [".settings-rail"],
-  }],
-  ["settings-footer", "default", {
-    settingsFooterCard: [".settings-footer-card", ".settings-footer-card-label"],
-    settingsFooterVersion: [".settings-footer-version"], settingsFooterLink: [".settings-footer-link"],
-  }],
   ["scroll-to-top", "default", { scrollToTop: [".scroll-top-button"] }],
   ["scroll-to-top", "hover", { scrollToTopHover: [".scroll-top-button"] }],
-  ["settings-toggle", "default", {
-    settingsLabel: [".setting-item .item-label"], settingsToggleRow: [".setting-item"],
-  }],
   ["settings-slider", "keyboard", { settingsRangeFocus: [".settings-view input[type=range]"] }],
   ["settings-slider", "default", {
     settingsRangeTrack: ["[data-slider-sample=track]"], settingsRangeThumb: ["[data-slider-sample=thumb]"],
@@ -179,16 +143,9 @@ const samples = [
   ["highlight", "default", { mark: [".match-highlight mark"], match: [".match-highlight"] }],
   ["search-history", "default", { history: [".search-history"], historyItem: [".search-history__item"], historyIcon: [".search-history__icon"] }],
   ["search-history", "empty", { historyEmpty: [".search-history__empty"] }],
-  ["disclosure", "default", {
-    disclosure: [".settings-disclosure-toggle", ".settings-disclosure-toggle .item-label"],
-    disclosureChevron: [".settings-disclosure-chevron"],
-  }],
   ["disclosure", "expanded", { disclosureContent: [".settings-disclosure > div:not([hidden])"] }],
   ["help", "default", { help: [".setting-help-button"] }],
   ["help", "expanded", { helpText: [".setting-help-text"], helpActive: [".setting-help-button"] }],
-  ["settings-toggle-help", "expanded", {
-    settingsFieldHelpText: [".setting-item .setting-help-text"],
-  }],
   ["progress", "default", {
     progress: [".progress-toast"], progressMessage: [".progress-toast-message"],
     progressLabel: [".progress-toast-percent"], progressTrack: [".progress-toast-bar-track"],
@@ -292,9 +249,7 @@ function readStyles(sample) {
     const borderSide = sides[borderWidths.findIndex(width => width > 0)] ?? "Top";
     const outlineWidth = style.outlineStyle === "solid" ? number(style.outlineWidth) : 0;
     const backgroundImage = style.backgroundImage.replace(/(?:, none)+$/, "");
-    const gradient = backgroundImage.match(/^linear-gradient\(([\d.]+)deg, (rgba?\([^)]*\)) 0%, (rgba?\([^)]*\)) 100%\)$/)
-      ?? (id.startsWith("settingsChoiceCard") && backgroundImage.match(
-        /^linear-gradient\((?:([\d.]+)deg, )?((?:rgba?|color|oklch)\([^)]*\))(?: 0%)?, ((?:rgba?|color|oklch)\([^)]*\))(?: 100%)?\)$/));
+    const gradient = backgroundImage.match(/^linear-gradient\(([\d.]+)deg, (rgba?\([^)]*\)) 0%, (rgba?\([^)]*\)) 100%\)$/);
     // Some glass surfaces layer a uniform tint over their background color.
     const tint = backgroundImage.match(/^linear-gradient\((rgba?\([^)]*\)), \1\)$/)?.[1];
     const letterSpacing = number(text.letterSpacing);
@@ -309,8 +264,6 @@ function readStyles(sample) {
     const transform = style.transform !== "none" ? new DOMMatrixReadOnly(style.transform) : null;
     const translateX = number(transform?.m41);
     const translateY = number(transform?.m42);
-    const headingShift = id.startsWith("settingsGroupHeader")
-      ? (number(text.paddingTop) - number(text.paddingBottom)) / 2 : 0;
     const marginBottom = number(style.marginBottom);
     const glassFilter = style.backdropFilter.match(/^blur\(([\d.]+)px\) opacity\(([\d.]+)\)$/);
     const backdropBlur = number(glassFilter?.[1]);
@@ -343,7 +296,6 @@ function readStyles(sample) {
       ...(id === "historyCode" ? { usesMonoFont } : {}),
       ...(id.startsWith("historyRichContent") ? { maxHeight: number(style.maxHeight) } : {}),
       ...(id === "historyOCRContent" ? { maxHeight: number(style.maxHeight), usesMonoFont: true } : {}),
-      ...(/^settingsDataPath(Focus|Hover)?$/.test(id) ? { usesMonoFont: true } : {}),
       ...(id.startsWith("privacyPatternsField") ? { minHeight: number(style.minHeight) } : {}),
       ...(columnGap ? { columnGap } : {}),
       ...(rowGap ? { rowGap } : {}),
@@ -355,11 +307,9 @@ function readStyles(sample) {
       ...(/^(historyTag|historyTagCompact)$/.test(id) ? { minHeight: number(style.minHeight) } : {}),
       ...(/^historyAction(?!s|.*Icon)/.test(id) && translateX ? { translateX } : {}),
       ...(/^historyAction(?!.*Icon)/.test(id) && translateY ? { translateY } : {}),
-      ...(headingShift ? { translateY: headingShift } : {}),
       ...(id.endsWith("InputIcon") ? { left } : {}),
       ...(marginBottom ? { marginBottom } : {}),
-      ...(id.startsWith("hotkey") || id === "settingsDataActions" ||
-        id === "privacyDetectionOptions"
+      ...(id.startsWith("hotkey") || id === "privacyDetectionOptions"
         ? { margin: sides.map(side => number(style["margin" + side])) } : {}),
       width: pseudo && pseudo !== "::backdrop" ? number(style.width) : element.offsetWidth ?? bounds.width,
       height: pseudo && pseudo !== "::backdrop" ? number(style.height) : element.offsetHeight ?? bounds.height,
@@ -459,11 +409,6 @@ export async function readNativeWidgetStyles(page, url, theme, mode) {
     await page.locator("main[data-fixture]").waitFor();
     await page.evaluate(() => document.fonts.ready);
     await page.mouse.move(450, 390);
-    if (fixture === "settings-choices" && state.startsWith("hover-")) {
-      await page.getByRole("button", { name: state === "hover-card" ? "System" : "Stable", exact: true }).hover();
-    }
-    if (fixture === "settings-data" && state === "hover-path") await page.locator(".data-panel").hover();
-    if (fixture === "settings-data" && state === "hover-action") await page.locator(".data-actions-row .btn-icon").first().hover();
     if (fixture === "settings-update-actions" && state === "hover") await page.getByRole("button", { name: "Check now" }).hover();
     const pressHistoryAction = fixture === "history-card" && state.endsWith("pressed");
     if (fixture === "history-card" && (state.endsWith("hover") || pressHistoryAction)) {
@@ -512,9 +457,6 @@ export async function readNativeWidgetStyles(page, url, theme, mode) {
     }
     if (fixture === "help" && state === "expanded") {
       await page.getByRole("button", { name: "Setting help: Software updates" }).click();
-    }
-    if (fixture === "settings-toggle-help") {
-      await page.getByRole("button", { name: "Setting help: Move pasted entries to top" }).click();
     }
     await page.evaluate(async () => {
       await new Promise(resolve => requestAnimationFrame(resolve));

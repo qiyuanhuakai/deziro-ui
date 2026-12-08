@@ -52,6 +52,9 @@ var tagJSON []byte
 //go:embed builtin-preview-appearance.json
 var previewJSON []byte
 
+//go:embed builtin-settings-appearance.json
+var settingsJSON []byte
+
 type palette struct {
 	theme.Tokens
 	SurfaceTint             string
@@ -63,7 +66,10 @@ var widgets = builtinWidgets()
 
 func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 	catalog := decode[map[string]theme.WidgetStyle](widgetJSON)
-	for _, authored := range [][]byte{searchJSON, backupJSON, headerJSON, switchJSON, cardJSON, characterJSON, fieldJSON, modalJSON, menuJSON, tagJSON, previewJSON} {
+	for _, authored := range [][]byte{
+		searchJSON, backupJSON, headerJSON, switchJSON, cardJSON, characterJSON,
+		fieldJSON, modalJSON, menuJSON, tagJSON, previewJSON, settingsJSON,
+	} {
 		for name, modes := range decode[map[string]theme.WidgetStyle](authored) {
 			for mode, styles := range modes {
 				builtin := catalog[name][mode]

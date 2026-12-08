@@ -1,0 +1,2499 @@
+{
+  "common": {
+    "settingsGroup": {
+      "marginTop": 0,
+      "padding": [0, 0, 0, 0],
+      "opacity": 1
+    },
+    "settingsGroupOpen": {},
+    "settingsGroupHeader": {
+      "font": "$interface",
+      "weight": 700,
+      "uppercase": false,
+      "opacity": 1
+    },
+    "settingsGroupHeaderOpen": {},
+    "settingsGroupChevron": {},
+    "settingsGroupContent": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "radius": 0,
+      "opacity": 1
+    },
+    "settingsChoiceCards": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "radius": 0,
+      "columnGap": 8,
+      "padding": [0, 0, 0, 0],
+      "opacity": 1
+    },
+    "settingsChoiceCard": {
+      "height": 36,
+      "padding": [6, 6, 6, 6],
+      "font": "$interface",
+      "size": 12,
+      "weight": 700,
+      "uppercase": false,
+      "opacity": 1
+    },
+    "settingsChoiceCardHover": {
+      "height": null,
+      "font": null,
+      "size": null,
+      "weight": null,
+      "uppercase": null
+    },
+    "settingsChoiceCardActive": {},
+    "settingsSegments": {
+      "borderWidth": 1,
+      "columnGap": 2,
+      "opacity": 1
+    },
+    "settingsSegment": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "padding": [6, 12, 6, 12],
+      "font": "$interface",
+      "opacity": 1
+    },
+    "settingsSegmentHover": {
+      "height": null,
+      "font": null,
+      "size": null,
+      "weight": null,
+      "uppercase": null
+    },
+    "settingsSegmentActive": {},
+    "settingsLabel": {
+      "font": "$interface",
+      "size": 14,
+      "uppercase": false
+    },
+    "settingsToggleRow": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "radius": 0,
+      "borderWidths": [0, 0, 2, 0],
+      "padding": [6, 0, 6, 0],
+      "size": 16,
+      "opacity": 1
+    },
+    "settingsFieldHelpText": {
+      "lineHeight": 1.5,
+      "font": "$interface",
+      "size": 12,
+      "uppercase": false
+    },
+    "settingsRail": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "radius": 0,
+      "width": 160,
+      "padding": [0, 0, 0, 0],
+      "opacity": 1
+    },
+    "settingsDataBlock": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "radius": 0,
+      "rowGap": 6,
+      "padding": [6, 0, 0, 0],
+      "opacity": 1
+    },
+    "settingsDataHeader": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "radius": 0,
+      "marginBottom": 8,
+      "padding": [0, 0, 0, 0],
+      "opacity": 1
+    },
+    "settingsDataLabel": {
+      "font": "$interface",
+      "size": 14,
+      "uppercase": true
+    },
+    "settingsDataPath": {
+      "usesMonoFont": true,
+      "padding": [8, 12, 8, 12],
+      "size": 12,
+      "uppercase": false,
+      "opacity": 1
+    },
+    "settingsDataPathHover": {},
+    "settingsDataActions": {
+      "fill": "#00000000",
+      "borderWidth": 2,
+      "radius": 0,
+      "borderWidths": [2, 0, 0, 0],
+      "columnGap": 8,
+      "margin": [12, 0, 0, 0],
+      "padding": [12, 0, 0, 0],
+      "opacity": 1
+    },
+    "settingsDataAction": {
+      "font": "$interface",
+      "opacity": 1
+    },
+    "settingsDataActionHover": {
+      "text": null,
+      "columnGap": null,
+      "height": null,
+      "font": null,
+      "size": null,
+      "weight": null,
+      "uppercase": null
+    },
+    "settingsRemove": {
+      "text": "#dc3545",
+      "height": 28,
+      "padding": [7, 12, 7, 12],
+      "font": "$interface",
+      "size": 12,
+      "weight": 600,
+      "uppercase": false,
+      "opacity": 1
+    },
+    "settingsRemoveIcon": {
+      "width": 28,
+      "padding": [0, 0, 0, 0],
+      "font": null,
+      "size": null,
+      "weight": null,
+      "uppercase": null
+    },
+    "settingsFooterCard": {
+      "padding": [10, 16, 10, 16],
+      "font": "$interface",
+      "size": 13,
+      "weight": 600,
+      "uppercase": false,
+      "opacity": 1
+    },
+    "settingsFooterCardHover": {
+      "text": null,
+      "height": null,
+      "font": null,
+      "size": null,
+      "weight": null,
+      "uppercase": null
+    },
+    "settingsFooterVersion": {
+      "letterSpacing": 0.5,
+      "font": "$interface",
+      "size": 13,
+      "weight": 600,
+      "uppercase": false
+    },
+    "settingsFooterLink": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "radius": 0,
+      "padding": [2, 4, 2, 4],
+      "font": "$interface",
+      "size": 11,
+      "weight": 600,
+      "uppercase": false,
+      "opacity": 0.7
+    },
+    "settingsFooterLinkHover": {
+      "opacity": 1,
+      "text": null,
+      "height": null,
+      "font": null,
+      "size": null,
+      "weight": null,
+      "uppercase": null
+    },
+    "disclosure": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "radius": 0,
+      "height": 36,
+      "padding": [6, 0, 6, 0],
+      "font": "$interface",
+      "size": 14,
+      "weight": 700,
+      "uppercase": false,
+      "opacity": 1
+    },
+    "disclosureChevron": {
+      "width": 24,
+      "height": 24,
+      "padding": [3, 3, 3, 3],
+      "opacity": 1
+    }
+  },
+  "variants": {
+    "settingsGroupOpen": "settingsGroup",
+    "settingsGroupHeaderOpen": "settingsGroupHeader",
+    "settingsChoiceCardHover": "settingsChoiceCard",
+    "settingsChoiceCardActive": "settingsChoiceCard",
+    "settingsSegmentHover": "settingsSegment",
+    "settingsSegmentActive": "settingsSegment",
+    "settingsDataPathHover": "settingsDataPath",
+    "settingsDataActionHover": "settingsDataAction",
+    "settingsRemoveIcon": "settingsRemove",
+    "settingsFooterCardHover": "settingsFooterCard",
+    "settingsFooterLinkHover": "settingsFooterLink"
+  },
+  "themes": {
+    "retro": {
+      "common": {
+        "settingsGroup": {
+          "border": "$border",
+          "borderWidth": 2,
+          "radius": 4
+        },
+        "settingsGroupOpen": {
+          "padding": [12, 12, 12, 12]
+        },
+        "settingsGroupHeader": {
+          "text": "$text",
+          "borderWidth": 0,
+          "radius": 0,
+          "height": 40,
+          "padding": [12, 12, 12, 12],
+          "size": 14
+        },
+        "settingsGroupChevron": {
+          "text": "$text",
+          "opacity": 1
+        },
+        "settingsGroupContent": {
+          "padding": [0, 0, 0, 0]
+        },
+        "settingsChoiceCard": {
+          "text": "$text",
+          "border": "$border",
+          "borderWidth": 2,
+          "radius": 0
+        },
+        "settingsChoiceCardActive": {
+          "fill": "#487bdb",
+          "shadows": [
+            { "color": "#00000033", "x": 2, "y": 2, "blur": 0, "spread": 0, "inset": true }
+          ]
+        },
+        "settingsSegments": {
+          "border": "$border",
+          "radius": 0,
+          "padding": [2, 2, 2, 2]
+        },
+        "settingsSegment": {
+          "radius": 0,
+          "height": 25,
+          "size": 11,
+          "weight": 800,
+          "uppercase": true
+        },
+        "settingsSegmentHover": {
+          "fill": "#0000000d",
+          "text": "$text"
+        },
+        "settingsSegmentActive": {
+          "fill": "#487bdb",
+          "border": "#ffffff"
+        },
+        "settingsLabel": {
+          "text": "$text",
+          "weight": 700
+        },
+        "settingsToggleRow": {
+          "border": "#0000000d",
+          "height": 46
+        },
+        "settingsFieldHelpText": {
+          "weight": 400
+        },
+        "settingsDataLabel": {
+          "text": "$text",
+          "weight": 700
+        },
+        "settingsDataPath": {
+          "text": "$text",
+          "border": "$border",
+          "borderWidth": 2,
+          "radius": 0,
+          "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, Courier New, monospace",
+          "weight": 700,
+          "shadows": [
+            { "color": "#0000000d", "x": 3, "y": 3, "blur": 0, "spread": 0, "inset": true }
+          ]
+        },
+        "settingsDataAction": {
+          "text": "$text",
+          "border": "$border",
+          "borderWidth": 2,
+          "radius": 0,
+          "columnGap": 4,
+          "height": 24,
+          "padding": [4, 12, 4, 12],
+          "size": 10,
+          "weight": 400,
+          "uppercase": true
+        },
+        "settingsRemove": {
+          "border": "$border",
+          "borderWidth": 2,
+          "radius": 0
+        },
+        "settingsFooterCard": {
+          "text": "$text",
+          "border": "$border",
+          "borderWidth": 2,
+          "radius": 4,
+          "height": 40
+        },
+        "settingsFooterLink": {
+          "text": "#487bdb",
+          "border": "#487bdb",
+          "height": 17
+        },
+        "disclosure": {
+          "text": "$text"
+        },
+        "disclosureChevron": {
+          "text": "$text",
+          "border": "$border",
+          "borderWidth": 2,
+          "radius": 0
+        }
+      },
+      "light": {
+        "settingsGroup": {
+          "fill": "#f3f3f3",
+          "shadows": [
+            { "color": "#373737", "x": 2, "y": 2, "blur": 0, "spread": 0 }
+          ]
+        },
+        "settingsGroupHeader": {
+          "fill": "#e0e0e0",
+          "border": "$border"
+        },
+        "settingsGroupContent": {
+          "border": "$border"
+        },
+        "settingsChoiceCards": {
+          "border": "$border"
+        },
+        "settingsChoiceCard": {
+          "fill": "#e0e0e0",
+          "shadows": [
+            { "color": "#373737", "x": 2, "y": 2, "blur": 0, "spread": 0 }
+          ]
+        },
+        "settingsChoiceCardHover": {
+          "fill": "$onAccent",
+          "shadows": [
+            { "color": "#373737", "x": 3, "y": 3, "blur": 0, "spread": 0 }
+          ]
+        },
+        "settingsChoiceCardActive": {
+          "text": "$onAccent"
+        },
+        "settingsSegments": {
+          "fill": "#00000000"
+        },
+        "settingsSegment": {
+          "text": "$muted",
+          "border": "#707070"
+        },
+        "settingsSegmentHover": {
+          "border": "$border"
+        },
+        "settingsSegmentActive": {
+          "text": "$onAccent"
+        },
+        "settingsFieldHelpText": {
+          "text": "$muted"
+        },
+        "settingsRail": {
+          "border": "$border"
+        },
+        "settingsDataBlock": {
+          "border": "$border"
+        },
+        "settingsDataHeader": {
+          "border": "$border"
+        },
+        "settingsDataPath": {
+          "fill": "#dcdcdc"
+        },
+        "settingsDataPathHover": {
+          "fill": "#f3f3f3"
+        },
+        "settingsDataActions": {
+          "border": "#f3f3f3"
+        },
+        "settingsDataAction": {
+          "fill": "#e0e0e0",
+          "shadows": [
+            { "color": "#373737", "x": 2, "y": 2, "blur": 0, "spread": 0 }
+          ]
+        },
+        "settingsDataActionHover": {
+          "fill": "$onAccent",
+          "shadows": [
+            { "color": "#373737", "x": 3, "y": 3, "blur": 0, "spread": 0 }
+          ]
+        },
+        "settingsRemove": {
+          "fill": "#e0e0e0",
+          "shadows": [
+            { "color": "#373737", "x": 2, "y": 2, "blur": 0, "spread": 0 }
+          ]
+        },
+        "settingsFooterCard": {
+          "fill": "#f3f3f3",
+          "shadows": [
+            { "color": "#373737", "x": 2, "y": 2, "blur": 0, "spread": 0 }
+          ]
+        },
+        "settingsFooterVersion": {
+          "text": "$muted"
+        },
+        "disclosure": {
+          "border": "$border"
+        },
+        "disclosureChevron": {
+          "fill": "#e0e0e0",
+          "shadows": [
+            { "color": "#373737", "x": 2, "y": 2, "blur": 0, "spread": 0 }
+          ]
+        }
+      },
+      "dark": {
+        "settingsGroup": {
+          "fill": "#2c2c2c",
+          "shadows": [
+            { "color": "#000000", "x": 2, "y": 2, "blur": 0, "spread": 0 }
+          ]
+        },
+        "settingsGroupHeader": {
+          "fill": "#383838",
+          "border": "#ededed"
+        },
+        "settingsGroupContent": {
+          "border": "#ededed"
+        },
+        "settingsChoiceCards": {
+          "border": "#ededed"
+        },
+        "settingsChoiceCard": {
+          "fill": "#383838",
+          "shadows": [
+            { "color": "#000000", "x": 2, "y": 2, "blur": 0, "spread": 0 }
+          ]
+        },
+        "settingsChoiceCardHover": {
+          "fill": "$surface",
+          "shadows": [
+            { "color": "#000000", "x": 3, "y": 3, "blur": 0, "spread": 0 }
+          ]
+        },
+        "settingsChoiceCardActive": {
+          "text": "#ffffff"
+        },
+        "settingsSegments": {
+          "fill": "#00000033",
+          "shadows": [
+            { "color": "#00000066", "x": 2, "y": 2, "blur": 4, "spread": 0, "inset": true }
+          ]
+        },
+        "settingsSegment": {
+          "text": "#a0a0a0",
+          "border": "#a0a0a0"
+        },
+        "settingsSegmentHover": {
+          "border": "#ededed"
+        },
+        "settingsSegmentActive": {
+          "text": "#ffffff"
+        },
+        "settingsFieldHelpText": {
+          "text": "#a0a0a0"
+        },
+        "settingsRail": {
+          "border": "#ededed"
+        },
+        "settingsDataBlock": {
+          "border": "#ededed"
+        },
+        "settingsDataHeader": {
+          "border": "#ededed"
+        },
+        "settingsDataPath": {
+          "fill": "#181818"
+        },
+        "settingsDataPathHover": {
+          "fill": "#2c2c2c"
+        },
+        "settingsDataActions": {
+          "border": "#454545"
+        },
+        "settingsDataAction": {
+          "fill": "#383838",
+          "shadows": [
+            { "color": "#000000", "x": 2, "y": 2, "blur": 0, "spread": 0 }
+          ]
+        },
+        "settingsDataActionHover": {
+          "fill": "$surface",
+          "shadows": [
+            { "color": "#000000", "x": 3, "y": 3, "blur": 0, "spread": 0 }
+          ]
+        },
+        "settingsRemove": {
+          "fill": "#383838",
+          "shadows": [
+            { "color": "#000000", "x": 2, "y": 2, "blur": 0, "spread": 0 }
+          ]
+        },
+        "settingsFooterCard": {
+          "fill": "#2c2c2c",
+          "shadows": [
+            { "color": "#000000", "x": 2, "y": 2, "blur": 0, "spread": 0 }
+          ]
+        },
+        "settingsFooterVersion": {
+          "text": "#a0a0a0"
+        },
+        "disclosure": {
+          "border": "#ededed"
+        },
+        "disclosureChevron": {
+          "fill": "#383838",
+          "shadows": [
+            { "color": "#000000", "x": 2, "y": 2, "blur": 0, "spread": 0 }
+          ]
+        }
+      }
+    },
+    "mica": {
+      "common": {
+        "settingsGroup": {
+          "radius": 12,
+          "marginBottom": 12
+        },
+        "settingsGroupOpen": {
+          "padding": [12, 12, 12, 12]
+        },
+        "settingsGroupHeader": {
+          "fill": "#00000000",
+          "borderWidth": 0,
+          "radius": 0,
+          "translateY": -6,
+          "height": 56,
+          "padding": [12, 16, 12, 16],
+          "size": 15
+        },
+        "settingsGroupHeaderOpen": {
+          "borderWidths": [0, 0, 1, 0],
+          "height": 57
+        },
+        "settingsGroupChevron": {
+          "opacity": 0.7
+        },
+        "settingsGroupContent": {
+          "padding": [4, 16, 16, 16]
+        },
+        "settingsChoiceCard": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            { "color": "#0000000d", "x": 0, "y": 1, "blur": 2, "spread": 0 }
+          ]
+        },
+        "settingsChoiceCardActive": {
+          "fill": "#487bdb",
+          "border": "#487bdb",
+          "shadows": [
+            { "color": "#497bdb4d", "x": 0, "y": 4, "blur": 12, "spread": 0 }
+          ]
+        },
+        "settingsSegments": {
+          "fill": "#80808014",
+          "border": "#8080801a",
+          "radius": 8,
+          "padding": [3, 3, 3, 3]
+        },
+        "settingsSegment": {
+          "radius": 6,
+          "height": 29,
+          "size": 13,
+          "weight": 500,
+          "uppercase": false
+        },
+        "settingsSegmentHover": {
+          "fill": "#ffffff1a"
+        },
+        "settingsLabel": {
+          "weight": 500
+        },
+        "settingsToggleRow": {
+          "height": 36
+        },
+        "settingsFieldHelpText": {
+          "weight": 500
+        },
+        "settingsDataLabel": {
+          "weight": 500
+        },
+        "settingsDataPath": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 8,
+          "font": "Cascadia Code, Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, monospace",
+          "weight": 500
+        },
+        "settingsDataAction": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 6,
+          "columnGap": 4,
+          "height": 24,
+          "padding": [4, 12, 4, 12],
+          "size": 10,
+          "weight": 400,
+          "uppercase": true,
+          "shadows": [
+            { "color": "#0000000d", "x": 0, "y": 1, "blur": 2, "spread": 0 }
+          ]
+        },
+        "settingsRemove": {
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            { "color": "#0000000d", "x": 0, "y": 1, "blur": 2, "spread": 0 }
+          ]
+        },
+        "settingsFooterCard": {
+          "radius": 12
+        },
+        "settingsFooterLink": {
+          "text": "#487bdb",
+          "border": "#487bdb",
+          "height": 19
+        },
+        "disclosureChevron": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            { "color": "#0000000d", "x": 0, "y": 1, "blur": 2, "spread": 0 }
+          ]
+        }
+      },
+      "light": {
+        "settingsGroup": {
+          "fill": "#ffffff40",
+          "border": "#373737",
+          "borderWidth": 0,
+          "shadows": [
+            { "color": "#00000008", "x": 0, "y": 4, "blur": 12, "spread": 0 }
+          ]
+        },
+        "settingsGroupHeader": {
+          "text": "$text",
+          "border": "#373737"
+        },
+        "settingsGroupHeaderOpen": {
+          "border": "#0000000d"
+        },
+        "settingsGroupChevron": {
+          "text": "#707070"
+        },
+        "settingsGroupContent": {
+          "border": "#373737"
+        },
+        "settingsChoiceCards": {
+          "border": "#373737"
+        },
+        "settingsChoiceCard": {
+          "fill": "#ffffff66",
+          "border": "#82828233"
+        },
+        "settingsChoiceCardHover": {
+          "fill": "#ffffffb3",
+          "border": "#80808066"
+        },
+        "settingsChoiceCardActive": {
+          "text": "$onAccent"
+        },
+        "settingsSegment": {
+          "text": "#707070",
+          "border": "#707070"
+        },
+        "settingsSegmentHover": {
+          "text": "$text",
+          "border": "#373737"
+        },
+        "settingsSegmentActive": {
+          "fill": "#ffffffcc",
+          "text": "#000000",
+          "border": "#000000",
+          "shadows": [
+            { "color": "#0000001a", "x": 0, "y": 2, "blur": 4, "spread": 0 }
+          ]
+        },
+        "settingsLabel": {
+          "text": "$text"
+        },
+        "settingsToggleRow": {
+          "border": "#0000000d"
+        },
+        "settingsFieldHelpText": {
+          "text": "$text"
+        },
+        "settingsRail": {
+          "border": "#373737"
+        },
+        "settingsDataBlock": {
+          "border": "#373737"
+        },
+        "settingsDataHeader": {
+          "border": "#373737"
+        },
+        "settingsDataLabel": {
+          "text": "$text"
+        },
+        "settingsDataPath": {
+          "fill": "#ffffff33",
+          "border": "#82828233"
+        },
+        "settingsDataActions": {
+          "border": "#f3f3f3"
+        },
+        "settingsDataAction": {
+          "fill": "#ffffff66",
+          "border": "#82828233"
+        },
+        "settingsDataActionHover": {
+          "fill": "#ffffffb3",
+          "border": "#80808066"
+        },
+        "settingsRemove": {
+          "fill": "#ffffff66",
+          "border": "#82828233"
+        },
+        "settingsFooterCard": {
+          "fill": "#ffffff40",
+          "text": "$text",
+          "border": "#373737",
+          "borderWidth": 0,
+          "height": 37,
+          "shadows": [
+            { "color": "#00000008", "x": 0, "y": 4, "blur": 12, "spread": 0 }
+          ]
+        },
+        "settingsFooterVersion": {
+          "text": "#707070"
+        },
+        "disclosure": {
+          "text": "$text",
+          "border": "#373737"
+        },
+        "disclosureChevron": {
+          "fill": "#ffffff66",
+          "border": "#82828233"
+        }
+      },
+      "dark": {
+        "settingsGroup": {
+          "fill": "#00000000",
+          "border": "#ffffff14",
+          "borderWidth": 1,
+          "gradient": {
+            "angle": 145,
+            "from": "#242424",
+            "to": "#1e1e1e"
+          },
+          "shadows": [
+            { "color": "#00000066", "x": 0, "y": 8, "blur": 32, "spread": 0 }
+          ]
+        },
+        "settingsGroupHeader": {
+          "text": "#f6f7fb",
+          "border": "#f6f7fb"
+        },
+        "settingsGroupHeaderOpen": {
+          "border": "#ffffff0d"
+        },
+        "settingsGroupChevron": {
+          "text": "#c7ccd8"
+        },
+        "settingsGroupContent": {
+          "border": "#f6f7fb"
+        },
+        "settingsChoiceCards": {
+          "border": "#f6f7fb"
+        },
+        "settingsChoiceCard": {
+          "fill": "#ffffff0d",
+          "border": "#ffffff1f"
+        },
+        "settingsChoiceCardHover": {
+          "fill": "#ffffff1f",
+          "border": "#ffffff33"
+        },
+        "settingsChoiceCardActive": {
+          "text": "#ffffff"
+        },
+        "settingsSegment": {
+          "text": "#c7ccd8",
+          "border": "#c7ccd8"
+        },
+        "settingsSegmentHover": {
+          "text": "#f6f7fb",
+          "border": "#f6f7fb"
+        },
+        "settingsSegmentActive": {
+          "fill": "#ffffff26",
+          "text": "#ffffff",
+          "border": "#ffffff",
+          "shadows": [
+            { "color": "#00000033", "x": 0, "y": 2, "blur": 8, "spread": 0 }
+          ]
+        },
+        "settingsLabel": {
+          "text": "#f6f7fb"
+        },
+        "settingsToggleRow": {
+          "border": "#ffffff0d"
+        },
+        "settingsFieldHelpText": {
+          "text": "#f6f7fb"
+        },
+        "settingsRail": {
+          "border": "#f6f7fb"
+        },
+        "settingsDataBlock": {
+          "border": "#f6f7fb"
+        },
+        "settingsDataHeader": {
+          "border": "#f6f7fb"
+        },
+        "settingsDataLabel": {
+          "text": "#f6f7fb"
+        },
+        "settingsDataPath": {
+          "fill": "#ffffff0d",
+          "border": "#ffffff1a"
+        },
+        "settingsDataActions": {
+          "border": "#ffffff1a"
+        },
+        "settingsDataAction": {
+          "fill": "#ffffff0d",
+          "border": "#ffffff1f"
+        },
+        "settingsDataActionHover": {
+          "fill": "#ffffff1f",
+          "border": "#ffffff33"
+        },
+        "settingsRemove": {
+          "fill": "#ffffff0d",
+          "border": "#ffffff1f"
+        },
+        "settingsFooterCard": {
+          "fill": "#00000000",
+          "text": "#f6f7fb",
+          "border": "#ffffff14",
+          "borderWidth": 1,
+          "gradient": {
+            "angle": 145,
+            "from": "#242424",
+            "to": "#1e1e1e"
+          },
+          "height": 39,
+          "shadows": [
+            { "color": "#00000066", "x": 0, "y": 8, "blur": 32, "spread": 0 }
+          ]
+        },
+        "settingsFooterVersion": {
+          "text": "#c7ccd8"
+        },
+        "disclosure": {
+          "text": "#f6f7fb",
+          "border": "#f6f7fb"
+        },
+        "disclosureChevron": {
+          "fill": "#ffffff0d",
+          "border": "#ffffff1f"
+        }
+      }
+    },
+    "acrylic": {
+      "common": {
+        "settingsGroup": {
+          "radius": 12,
+          "marginBottom": 12
+        },
+        "settingsGroupOpen": {
+          "padding": [12, 12, 12, 12]
+        },
+        "settingsGroupHeader": {
+          "fill": "#00000000",
+          "borderWidth": 0,
+          "radius": 0,
+          "translateY": -6,
+          "height": 56,
+          "padding": [12, 16, 12, 16],
+          "size": 15
+        },
+        "settingsGroupHeaderOpen": {
+          "borderWidths": [0, 0, 1, 0],
+          "height": 57
+        },
+        "settingsGroupChevron": {
+          "opacity": 0.7
+        },
+        "settingsGroupContent": {
+          "padding": [4, 16, 16, 16]
+        },
+        "settingsChoiceCard": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            { "color": "#0000000d", "x": 0, "y": 1, "blur": 2, "spread": 0 }
+          ]
+        },
+        "settingsChoiceCardActive": {
+          "fill": "#487bdb",
+          "border": "#487bdb",
+          "shadows": [
+            { "color": "#497bdb4d", "x": 0, "y": 4, "blur": 12, "spread": 0 }
+          ]
+        },
+        "settingsSegments": {
+          "fill": "#80808014",
+          "border": "#8080801a",
+          "radius": 8,
+          "padding": [3, 3, 3, 3]
+        },
+        "settingsSegment": {
+          "radius": 6,
+          "height": 29,
+          "size": 13,
+          "weight": 500,
+          "uppercase": false
+        },
+        "settingsSegmentHover": {
+          "fill": "#ffffff1a"
+        },
+        "settingsLabel": {
+          "weight": 500
+        },
+        "settingsToggleRow": {
+          "height": 36
+        },
+        "settingsFieldHelpText": {
+          "weight": 500
+        },
+        "settingsDataLabel": {
+          "weight": 500
+        },
+        "settingsDataPath": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 8,
+          "font": "Cascadia Code, Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, monospace",
+          "weight": 500
+        },
+        "settingsDataAction": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 6,
+          "columnGap": 4,
+          "height": 24,
+          "padding": [4, 12, 4, 12],
+          "size": 10,
+          "weight": 400,
+          "uppercase": true,
+          "shadows": [
+            { "color": "#0000000d", "x": 0, "y": 1, "blur": 2, "spread": 0 }
+          ]
+        },
+        "settingsRemove": {
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            { "color": "#0000000d", "x": 0, "y": 1, "blur": 2, "spread": 0 }
+          ]
+        },
+        "settingsFooterCard": {
+          "radius": 12
+        },
+        "settingsFooterLink": {
+          "text": "#487bdb",
+          "border": "#487bdb",
+          "height": 19
+        },
+        "disclosureChevron": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            { "color": "#0000000d", "x": 0, "y": 1, "blur": 2, "spread": 0 }
+          ]
+        }
+      },
+      "light": {
+        "settingsGroup": {
+          "fill": "#ffffff2e",
+          "border": "#373737",
+          "borderWidth": 0,
+          "shadows": [
+            { "color": "#00000008", "x": 0, "y": 4, "blur": 12, "spread": 0 }
+          ]
+        },
+        "settingsGroupHeader": {
+          "text": "$text",
+          "border": "#373737"
+        },
+        "settingsGroupHeaderOpen": {
+          "border": "#0000000d"
+        },
+        "settingsGroupChevron": {
+          "text": "#707070"
+        },
+        "settingsGroupContent": {
+          "border": "#373737"
+        },
+        "settingsChoiceCards": {
+          "border": "#373737"
+        },
+        "settingsChoiceCard": {
+          "fill": "#ffffff52",
+          "border": "#82828233"
+        },
+        "settingsChoiceCardHover": {
+          "fill": "#ffffff9e",
+          "border": "#80808066"
+        },
+        "settingsChoiceCardActive": {
+          "text": "$onAccent"
+        },
+        "settingsSegment": {
+          "text": "#707070",
+          "border": "#707070"
+        },
+        "settingsSegmentHover": {
+          "text": "$text",
+          "border": "#373737"
+        },
+        "settingsSegmentActive": {
+          "fill": "#ffffffcc",
+          "text": "#000000",
+          "border": "#000000",
+          "shadows": [
+            { "color": "#0000001a", "x": 0, "y": 2, "blur": 4, "spread": 0 }
+          ]
+        },
+        "settingsLabel": {
+          "text": "$text"
+        },
+        "settingsToggleRow": {
+          "border": "#0000000d"
+        },
+        "settingsFieldHelpText": {
+          "text": "$text"
+        },
+        "settingsRail": {
+          "border": "#373737"
+        },
+        "settingsDataBlock": {
+          "border": "#373737"
+        },
+        "settingsDataHeader": {
+          "border": "#373737"
+        },
+        "settingsDataLabel": {
+          "text": "$text"
+        },
+        "settingsDataPath": {
+          "fill": "#ffffff24",
+          "border": "#82828233"
+        },
+        "settingsDataActions": {
+          "border": "#f3f3f3"
+        },
+        "settingsDataAction": {
+          "fill": "#ffffff52",
+          "border": "#82828233"
+        },
+        "settingsDataActionHover": {
+          "fill": "#ffffff9e",
+          "border": "#80808066"
+        },
+        "settingsRemove": {
+          "fill": "#ffffff52",
+          "border": "#82828233"
+        },
+        "settingsFooterCard": {
+          "fill": "#ffffff2e",
+          "text": "$text",
+          "border": "#373737",
+          "borderWidth": 0,
+          "height": 37,
+          "shadows": [
+            { "color": "#00000008", "x": 0, "y": 4, "blur": 12, "spread": 0 }
+          ]
+        },
+        "settingsFooterVersion": {
+          "text": "#707070"
+        },
+        "disclosure": {
+          "text": "$text",
+          "border": "#373737"
+        },
+        "disclosureChevron": {
+          "fill": "#ffffff52",
+          "border": "#82828233"
+        }
+      },
+      "dark": {
+        "settingsGroup": {
+          "fill": "#00000000",
+          "border": "#ffffff14",
+          "borderWidth": 1,
+          "gradient": {
+            "angle": 145,
+            "from": "#2a2a2a",
+            "to": "#222222"
+          },
+          "shadows": [
+            { "color": "#00000066", "x": 0, "y": 8, "blur": 32, "spread": 0 }
+          ]
+        },
+        "settingsGroupHeader": {
+          "text": "#f6f7fb",
+          "border": "#f6f7fb"
+        },
+        "settingsGroupHeaderOpen": {
+          "border": "#ffffff0d"
+        },
+        "settingsGroupChevron": {
+          "text": "#c7ccd8"
+        },
+        "settingsGroupContent": {
+          "border": "#f6f7fb"
+        },
+        "settingsChoiceCards": {
+          "border": "#f6f7fb"
+        },
+        "settingsChoiceCard": {
+          "fill": "#ffffff0a",
+          "border": "#ffffff1f"
+        },
+        "settingsChoiceCardHover": {
+          "fill": "#ffffff1a",
+          "border": "#ffffff33"
+        },
+        "settingsChoiceCardActive": {
+          "text": "#ffffff"
+        },
+        "settingsSegment": {
+          "text": "#c7ccd8",
+          "border": "#c7ccd8"
+        },
+        "settingsSegmentHover": {
+          "text": "#f6f7fb",
+          "border": "#f6f7fb"
+        },
+        "settingsSegmentActive": {
+          "fill": "#ffffff26",
+          "text": "#ffffff",
+          "border": "#ffffff",
+          "shadows": [
+            { "color": "#00000033", "x": 0, "y": 2, "blur": 8, "spread": 0 }
+          ]
+        },
+        "settingsLabel": {
+          "text": "#f6f7fb"
+        },
+        "settingsToggleRow": {
+          "border": "#ffffff0d"
+        },
+        "settingsFieldHelpText": {
+          "text": "#f6f7fb"
+        },
+        "settingsRail": {
+          "border": "#f6f7fb"
+        },
+        "settingsDataBlock": {
+          "border": "#f6f7fb"
+        },
+        "settingsDataHeader": {
+          "border": "#f6f7fb"
+        },
+        "settingsDataLabel": {
+          "text": "#f6f7fb"
+        },
+        "settingsDataPath": {
+          "fill": "#ffffff0a",
+          "border": "#ffffff1a"
+        },
+        "settingsDataActions": {
+          "border": "#ffffff17"
+        },
+        "settingsDataAction": {
+          "fill": "#ffffff0a",
+          "border": "#ffffff1f"
+        },
+        "settingsDataActionHover": {
+          "fill": "#ffffff1a",
+          "border": "#ffffff33"
+        },
+        "settingsRemove": {
+          "fill": "#ffffff0a",
+          "border": "#ffffff1f"
+        },
+        "settingsFooterCard": {
+          "fill": "#00000000",
+          "text": "#f6f7fb",
+          "border": "#ffffff14",
+          "borderWidth": 1,
+          "gradient": {
+            "angle": 145,
+            "from": "#2a2a2a",
+            "to": "#222222"
+          },
+          "height": 39,
+          "shadows": [
+            { "color": "#00000066", "x": 0, "y": 8, "blur": 32, "spread": 0 }
+          ]
+        },
+        "settingsFooterVersion": {
+          "text": "#c7ccd8"
+        },
+        "disclosure": {
+          "text": "#f6f7fb",
+          "border": "#f6f7fb"
+        },
+        "disclosureChevron": {
+          "fill": "#ffffff0a",
+          "border": "#ffffff1f"
+        }
+      }
+    },
+    "liquid-glass": {
+      "common": {
+        "settingsGroup": {
+          "borderWidth": 1,
+          "radius": 14
+        },
+        "settingsGroupOpen": {
+          "padding": [12, 12, 12, 12]
+        },
+        "settingsGroupHeader": {
+          "borderWidth": 1,
+          "radius": 12,
+          "lineHeight": 1.357,
+          "height": 41,
+          "padding": [10, 12, 10, 12],
+          "size": 14
+        },
+        "settingsGroupHeaderOpen": {
+          "fill": "#00000000",
+          "borderWidth": 0,
+          "radius": 14,
+          "borderWidths": [0, 0, 1, 0],
+          "height": 44,
+          "padding": [14, 16, 10, 16],
+          "fillOpacity": null
+        },
+        "settingsGroupChevron": {
+          "opacity": 1
+        },
+        "settingsGroupContent": {
+          "padding": [8, 14, 12, 14],
+          "enter": {
+            "durationMs": 180,
+            "y": -2,
+            "scaleY": 1,
+            "opacity": 0,
+            "ease": [0.22, 1, 0.36, 1]
+          }
+        },
+        "settingsChoiceCard": {
+          "border": "$border",
+          "borderWidth": 2,
+          "radius": 9
+        },
+        "settingsChoiceCardHover": {
+          "fillOpacity": null
+        },
+        "settingsChoiceCardActive": {
+          "fillOpacity": null
+        },
+        "settingsSegments": {
+          "radius": 9,
+          "padding": [2, 2, 2, 2]
+        },
+        "settingsSegment": {
+          "radius": 7,
+          "height": 27,
+          "size": 11,
+          "weight": 500,
+          "uppercase": false
+        },
+        "settingsSegmentActive": {
+          "fill": "#0071e3",
+          "text": "$onAccent",
+          "border": "#ffffff",
+          "shadows": [
+            { "color": "#161c3d2e", "x": 0, "y": 1, "blur": 3, "spread": 0 }
+          ]
+        },
+        "settingsLabel": {
+          "weight": 700
+        },
+        "settingsToggleRow": {
+          "border": "#0000000d",
+          "height": 36
+        },
+        "settingsFieldHelpText": {
+          "weight": 400
+        },
+        "settingsDataLabel": {
+          "weight": 700
+        },
+        "settingsDataPath": {
+          "borderWidth": 1,
+          "radius": 10,
+          "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace",
+          "weight": 700
+        },
+        "settingsDataAction": {
+          "border": "$border",
+          "borderWidth": 1,
+          "radius": 10,
+          "columnGap": 6,
+          "height": 26,
+          "padding": [4, 10, 4, 10],
+          "size": 11,
+          "weight": 600,
+          "uppercase": false
+        },
+        "settingsRemove": {
+          "border": "$border",
+          "borderWidth": 2,
+          "radius": 9
+        },
+        "settingsFooterCard": {
+          "borderWidth": 1,
+          "radius": 14,
+          "height": 39
+        },
+        "settingsFooterLink": {
+          "text": "#0a84ff",
+          "border": "#0a84ff",
+          "height": 19
+        },
+        "disclosureChevron": {
+          "border": "$border",
+          "borderWidth": 2,
+          "radius": 9
+        }
+      },
+      "light": {
+        "settingsGroup": {
+          "fill": "#ffffff80",
+          "border": "#3b3b451a",
+          "shadows": [
+            { "color": "#ffffff66", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#14273b0d", "x": 0, "y": 2, "blur": 10, "spread": 0 }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 65, "color": "#ffffff80" },
+            { "percent": 100, "color": "#ffffffc4" }
+          ]
+        },
+        "settingsGroupHeader": {
+          "fill": "#ffffff73",
+          "text": "$text",
+          "border": "#40404014",
+          "shadows": [
+            { "color": "#00000008", "x": 0, "y": -1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#ffffff80", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 65, "color": "#ffffff73" },
+            { "percent": 100, "color": "#ffffffb1" }
+          ]
+        },
+        "settingsGroupChevron": {
+          "text": "$text"
+        },
+        "settingsGroupContent": {
+          "border": "#1d1d1f"
+        },
+        "settingsChoiceCards": {
+          "border": "#1d1d1f"
+        },
+        "settingsChoiceCard": {
+          "fill": "#ffffffd9",
+          "text": "$text",
+          "shadows": [
+            { "color": "#00000008", "x": 0, "y": -1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#ffffff80", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 65, "color": "#ffffffd9" },
+            { "percent": 77, "color": "#ffffff" },
+            { "percent": 100, "color": "#ffffff" }
+          ]
+        },
+        "settingsChoiceCardHover": {
+          "fill": "#0000000a",
+          "border": "#3d3d432e"
+        },
+        "settingsChoiceCardActive": {
+          "fill": "#0787ff24",
+          "text": "#0a84ff",
+          "border": "#0a84ff66",
+          "shadows": [
+            { "color": "#0d80ff14", "x": 0, "y": 0, "blur": 8, "spread": 0 },
+            { "color": "#00000008", "x": 0, "y": -1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#ffffff80", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true }
+          ]
+        },
+        "settingsSegments": {
+          "fill": "#78788024",
+          "border": "#40404014",
+          "shadows": [
+            { "color": "#1a1a330a", "x": 0, "y": 1, "blur": 2, "spread": 0, "inset": true }
+          ]
+        },
+        "settingsSegment": {
+          "text": "$muted",
+          "border": "#636366"
+        },
+        "settingsSegmentHover": {
+          "fill": "#0000000a",
+          "text": "$text",
+          "border": "#1d1d1f"
+        },
+        "settingsLabel": {
+          "text": "$text"
+        },
+        "settingsFieldHelpText": {
+          "text": "$muted"
+        },
+        "settingsRail": {
+          "border": "#1d1d1f"
+        },
+        "settingsDataBlock": {
+          "border": "#1d1d1f"
+        },
+        "settingsDataHeader": {
+          "border": "#1d1d1f"
+        },
+        "settingsDataLabel": {
+          "text": "$text"
+        },
+        "settingsDataPath": {
+          "fill": "#ffffff47",
+          "text": "$text",
+          "border": "#40404014",
+          "shadows": [
+            { "color": "#1a1a330a", "x": 0, "y": 1, "blur": 2, "spread": 0, "inset": true }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 65, "color": "#ffffff47" },
+            { "percent": 100, "color": "#ffffff6e" }
+          ]
+        },
+        "settingsDataActions": {
+          "border": "#ffffff80"
+        },
+        "settingsDataAction": {
+          "fill": "#ffffff8c",
+          "text": "$text",
+          "shadows": [
+            { "color": "#00000008", "x": 0, "y": -1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#ffffff80", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 65, "color": "#ffffff8c" },
+            { "percent": 100, "color": "#ffffffd8" }
+          ]
+        },
+        "settingsDataActionHover": {
+          "fill": "#ffffff98",
+          "border": "#3c3c4133",
+          "fillOpacity": [
+            { "percent": 0, "color": "#ffffff2f" },
+            { "percent": 65, "color": "#ffffff98" },
+            { "percent": 100, "color": "#ffffffd1" }
+          ]
+        },
+        "settingsRemove": {
+          "fill": "#ffffffd9",
+          "shadows": [
+            { "color": "#00000008", "x": 0, "y": -1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#ffffff80", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 65, "color": "#ffffffd9" },
+            { "percent": 77, "color": "#ffffff" },
+            { "percent": 100, "color": "#ffffff" }
+          ]
+        },
+        "settingsFooterCard": {
+          "fill": "#ffffff80",
+          "text": "$text",
+          "border": "#3b3b451a",
+          "shadows": [
+            { "color": "#ffffff66", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#14273b0d", "x": 0, "y": 2, "blur": 10, "spread": 0 }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 65, "color": "#ffffff80" },
+            { "percent": 100, "color": "#ffffffc4" }
+          ]
+        },
+        "settingsFooterVersion": {
+          "text": "$muted"
+        },
+        "disclosure": {
+          "text": "$text",
+          "border": "#1d1d1f"
+        },
+        "disclosureChevron": {
+          "fill": "#ffffffd9",
+          "text": "$text",
+          "shadows": [
+            { "color": "#00000008", "x": 0, "y": -1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#ffffff80", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 65, "color": "#ffffffd9" },
+            { "percent": 77, "color": "#ffffff" },
+            { "percent": 100, "color": "#ffffff" }
+          ]
+        }
+      },
+      "dark": {
+        "settingsGroup": {
+          "fill": "#1d212ac7",
+          "border": "#ffffff0f",
+          "shadows": [
+            { "color": "#ffffff0a", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#0000002e", "x": 0, "y": 2, "blur": 10, "spread": 0 }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 40, "color": "#1d212a7a" },
+            { "percent": 46, "color": "#1f212a8d" },
+            { "percent": 48, "color": "#1d212a93" },
+            { "percent": 49, "color": "#1f202a96" },
+            { "percent": 52, "color": "#1e222a9f" },
+            { "percent": 54, "color": "#1d202aa5" },
+            { "percent": 57, "color": "#1d222aae" },
+            { "percent": 59, "color": "#1e202ab5" },
+            { "percent": 65, "color": "#1d212ac7" },
+            { "percent": 71, "color": "#1f212ad9" },
+            { "percent": 83, "color": "#1e212afe" },
+            { "percent": 100, "color": "#1e212a" }
+          ]
+        },
+        "settingsGroupHeader": {
+          "fill": "#24263080",
+          "text": "#f5f5f7",
+          "border": "#ffffff0d",
+          "shadows": [
+            { "color": "#00000026", "x": 0, "y": -1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#ffffff14", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 65, "color": "#24263080" },
+            { "percent": 69, "color": "#24262f87" },
+            { "percent": 72, "color": "#2226318d" },
+            { "percent": 73, "color": "#2425308f" },
+            { "percent": 74, "color": "#23272f91" },
+            { "percent": 75, "color": "#23263193" },
+            { "percent": 77, "color": "#23272f97" },
+            { "percent": 80, "color": "#2425319d" },
+            { "percent": 85, "color": "#23262fa7" },
+            { "percent": 88, "color": "#232631ad" },
+            { "percent": 100, "color": "#232630c4" }
+          ]
+        },
+        "settingsGroupHeaderOpen": {
+          "border": "#ffffff0f"
+        },
+        "settingsGroupChevron": {
+          "text": "#f5f5f7"
+        },
+        "settingsGroupContent": {
+          "border": "#f5f5f7"
+        },
+        "settingsChoiceCards": {
+          "border": "#f5f5f7"
+        },
+        "settingsChoiceCard": {
+          "fill": "#282b36eb",
+          "text": "#f5f5f7",
+          "shadows": [
+            { "color": "#00000026", "x": 0, "y": -1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#ffffff14", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 65, "color": "#282b36eb" },
+            { "percent": 71, "color": "#282b36" },
+            { "percent": 100, "color": "#282b36" }
+          ]
+        },
+        "settingsChoiceCardHover": {
+          "fill": "#ffffff0f",
+          "border": "#ffffff24"
+        },
+        "settingsChoiceCardActive": {
+          "fill": "#0b85ff2e",
+          "text": "#4d9fff",
+          "border": "#0984ff70",
+          "shadows": [
+            { "color": "#0d80ff14", "x": 0, "y": 0, "blur": 8, "spread": 0 },
+            { "color": "#00000026", "x": 0, "y": -1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#ffffff14", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true }
+          ]
+        },
+        "settingsSegments": {
+          "fill": "#7a7a802e",
+          "border": "#ffffff0f",
+          "shadows": [
+            { "color": "#0000001f", "x": 0, "y": 1, "blur": 2, "spread": 0, "inset": true }
+          ]
+        },
+        "settingsSegment": {
+          "text": "#a1a1a6",
+          "border": "#a1a1a6"
+        },
+        "settingsSegmentHover": {
+          "fill": "#ffffff0f",
+          "text": "#f5f5f7",
+          "border": "#f5f5f7"
+        },
+        "settingsLabel": {
+          "text": "#f5f5f7"
+        },
+        "settingsFieldHelpText": {
+          "text": "#a1a1a6"
+        },
+        "settingsRail": {
+          "border": "#f5f5f7"
+        },
+        "settingsDataBlock": {
+          "border": "#f5f5f7"
+        },
+        "settingsDataHeader": {
+          "border": "#f5f5f7"
+        },
+        "settingsDataLabel": {
+          "text": "#f5f5f7"
+        },
+        "settingsDataPath": {
+          "fill": "#1a1c26c7",
+          "text": "#f5f5f7",
+          "border": "#ffffff0f",
+          "shadows": [
+            { "color": "#0000001f", "x": 0, "y": 1, "blur": 2, "spread": 0, "inset": true }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 41, "color": "#181d277d" },
+            { "percent": 43, "color": "#191b2784" },
+            { "percent": 45, "color": "#1a1c278a" },
+            { "percent": 48, "color": "#181c2693" },
+            { "percent": 49, "color": "#1a1b2596" },
+            { "percent": 54, "color": "#191c27a5" },
+            { "percent": 58, "color": "#181b25b1" },
+            { "percent": 61, "color": "#191d26bb" },
+            { "percent": 65, "color": "#1a1c26c7" },
+            { "percent": 83, "color": "#191c26fe" },
+            { "percent": 100, "color": "#191c26" }
+          ]
+        },
+        "settingsDataActions": {
+          "border": "#ffffff0f"
+        },
+        "settingsDataAction": {
+          "fill": "#2e303ae0",
+          "text": "#f5f5f7",
+          "shadows": [
+            { "color": "#00000026", "x": 0, "y": -1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#ffffff14", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 32, "color": "#2c313a6e" },
+            { "percent": 37, "color": "#2e303a80" },
+            { "percent": 45, "color": "#2c303a9b" },
+            { "percent": 47, "color": "#2e2f3aa2" },
+            { "percent": 50, "color": "#2e3139ad" },
+            { "percent": 53, "color": "#2d2f3bb7" },
+            { "percent": 59, "color": "#2d2f39cc" },
+            { "percent": 65, "color": "#2e303ae0" },
+            { "percent": 68, "color": "#2c303aeb" },
+            { "percent": 74, "color": "#2d303a" },
+            { "percent": 100, "color": "#2d303a" }
+          ]
+        },
+        "settingsDataActionHover": {
+          "fill": "#323640db",
+          "border": "#ffffff29",
+          "fillOpacity": [
+            { "percent": 0, "color": "#46465533" },
+            { "percent": 8, "color": "#3c404a48" },
+            { "percent": 11, "color": "#3d404d50" },
+            { "percent": 17, "color": "#383e485f" },
+            { "percent": 19, "color": "#3a3d4765" },
+            { "percent": 23, "color": "#383a466e" },
+            { "percent": 26, "color": "#383a4577" },
+            { "percent": 28, "color": "#353a467c" },
+            { "percent": 30, "color": "#35394381" },
+            { "percent": 31, "color": "#37384483" },
+            { "percent": 32, "color": "#363a4385" },
+            { "percent": 33, "color": "#36384388" },
+            { "percent": 35, "color": "#3639428e" },
+            { "percent": 37, "color": "#36384493" },
+            { "percent": 41, "color": "#3437439d" },
+            { "percent": 42, "color": "#353841a0" },
+            { "percent": 43, "color": "#343942a2" },
+            { "percent": 51, "color": "#343641b7" },
+            { "percent": 53, "color": "#343841bc" },
+            { "percent": 54, "color": "#333541bf" },
+            { "percent": 58, "color": "#333741c9" },
+            { "percent": 61, "color": "#33363fd1" },
+            { "percent": 65, "color": "#323640db" },
+            { "percent": 73, "color": "#323540f0" },
+            { "percent": 74, "color": "#32353ff2" },
+            { "percent": 100, "color": "#32353ff2" }
+          ]
+        },
+        "settingsRemove": {
+          "fill": "#282b36eb",
+          "shadows": [
+            { "color": "#00000026", "x": 0, "y": -1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#ffffff14", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 65, "color": "#282b36eb" },
+            { "percent": 71, "color": "#282b36" },
+            { "percent": 100, "color": "#282b36" }
+          ]
+        },
+        "settingsFooterCard": {
+          "fill": "#1d212ac7",
+          "text": "#f5f5f7",
+          "border": "#ffffff0f",
+          "shadows": [
+            { "color": "#ffffff0a", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#0000002e", "x": 0, "y": 2, "blur": 10, "spread": 0 }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 40, "color": "#1d212a7a" },
+            { "percent": 46, "color": "#1f212a8d" },
+            { "percent": 48, "color": "#1d212a93" },
+            { "percent": 49, "color": "#1f202a96" },
+            { "percent": 52, "color": "#1e222a9f" },
+            { "percent": 54, "color": "#1d202aa5" },
+            { "percent": 57, "color": "#1d222aae" },
+            { "percent": 59, "color": "#1e202ab5" },
+            { "percent": 65, "color": "#1d212ac7" },
+            { "percent": 71, "color": "#1f212ad9" },
+            { "percent": 83, "color": "#1e212afe" },
+            { "percent": 100, "color": "#1e212a" }
+          ]
+        },
+        "settingsFooterVersion": {
+          "text": "#a1a1a6"
+        },
+        "disclosure": {
+          "text": "#f5f5f7",
+          "border": "#f5f5f7"
+        },
+        "disclosureChevron": {
+          "fill": "#282b36eb",
+          "text": "#f5f5f7",
+          "shadows": [
+            { "color": "#00000026", "x": 0, "y": -1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#ffffff14", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 65, "color": "#282b36eb" },
+            { "percent": 71, "color": "#282b36" },
+            { "percent": 100, "color": "#282b36" }
+          ]
+        }
+      }
+    },
+    "macos": {
+      "common": {
+        "settingsGroup": {
+          "borderWidth": 1,
+          "radius": 14
+        },
+        "settingsGroupOpen": {
+          "padding": [12, 12, 12, 12]
+        },
+        "settingsGroupHeader": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 12,
+          "lineHeight": 1.357,
+          "height": 41,
+          "padding": [10, 12, 10, 12],
+          "size": 14
+        },
+        "settingsGroupHeaderOpen": {
+          "fill": "#00000000",
+          "borderWidth": 0,
+          "radius": 14,
+          "borderWidths": [0, 0, 1, 0],
+          "height": 44,
+          "padding": [14, 16, 10, 16]
+        },
+        "settingsGroupChevron": {
+          "text": "$text",
+          "opacity": 1
+        },
+        "settingsGroupContent": {
+          "padding": [8, 14, 12, 14],
+          "enter": {
+            "durationMs": 180,
+            "y": -2,
+            "scaleY": 1,
+            "opacity": 0,
+            "ease": [0.22, 1, 0.36, 1]
+          }
+        },
+        "settingsChoiceCard": {
+          "text": "$text",
+          "borderWidth": 2,
+          "radius": 9
+        },
+        "settingsSegments": {
+          "radius": 11,
+          "padding": [2, 2, 2, 2]
+        },
+        "settingsSegment": {
+          "radius": 8,
+          "height": 28,
+          "size": 12,
+          "weight": 600,
+          "uppercase": false
+        },
+        "settingsSegmentHover": {
+          "text": "$text"
+        },
+        "settingsLabel": {
+          "text": "$text",
+          "weight": 700
+        },
+        "settingsToggleRow": {
+          "border": "#0000000d",
+          "height": 36
+        },
+        "settingsFieldHelpText": {
+          "weight": 400
+        },
+        "settingsDataLabel": {
+          "text": "$text",
+          "weight": 700
+        },
+        "settingsDataPath": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 10,
+          "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace",
+          "weight": 700
+        },
+        "settingsDataActions": {
+          "border": "#ffffffa3"
+        },
+        "settingsDataAction": {
+          "fill": "$surface",
+          "text": "$text",
+          "border": "$border",
+          "borderWidth": 1,
+          "radius": 8,
+          "columnGap": 6,
+          "height": 26,
+          "padding": [4, 10, 4, 10],
+          "size": 11,
+          "weight": 600,
+          "uppercase": false
+        },
+        "settingsRemove": {
+          "borderWidth": 2,
+          "radius": 9
+        },
+        "settingsFooterCard": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 14,
+          "height": 39
+        },
+        "settingsFooterLink": {
+          "text": "#0a84ff",
+          "border": "#0a84ff",
+          "height": 19
+        },
+        "disclosure": {
+          "text": "$text"
+        },
+        "disclosureChevron": {
+          "text": "$text",
+          "borderWidth": 2,
+          "radius": 9
+        }
+      },
+      "light": {
+        "settingsGroup": {
+          "fill": "#ffffff9e",
+          "border": "#3e3e4429",
+          "shadows": [
+            { "color": "#0d1a2614", "x": 0, "y": 6, "blur": 18, "spread": 0 }
+          ]
+        },
+        "settingsGroupHeader": {
+          "fill": "#ffffffad",
+          "border": "#39394024"
+        },
+        "settingsGroupHeaderOpen": {
+          "border": "#3a3a421f"
+        },
+        "settingsGroupContent": {
+          "border": "#1d1d1f"
+        },
+        "settingsChoiceCards": {
+          "border": "#1d1d1f"
+        },
+        "settingsChoiceCard": {
+          "fill": "#ffffffb3",
+          "border": "#3b3b433d"
+        },
+        "settingsChoiceCardHover": {
+          "fill": "#0d80ff14",
+          "border": "#0886ff3d"
+        },
+        "settingsChoiceCardActive": {
+          "fill": "#0a84ff",
+          "text": "$onAccent",
+          "border": "#086fe6e6",
+          "shadows": [
+            { "color": "#0c83ff42", "x": 0, "y": 4, "blur": 10, "spread": 0 }
+          ]
+        },
+        "settingsSegments": {
+          "fill": "#eef1f5",
+          "border": "#d3d6dd"
+        },
+        "settingsSegment": {
+          "text": "$muted",
+          "border": "#636366"
+        },
+        "settingsSegmentHover": {
+          "fill": "#e7ebf1",
+          "border": "#1d1d1f"
+        },
+        "settingsSegmentActive": {
+          "fill": "#0a84ff",
+          "text": "$onAccent",
+          "border": "#ffffff",
+          "shadows": [
+            { "color": "#0c83ff42", "x": 0, "y": 4, "blur": 10, "spread": 0 }
+          ]
+        },
+        "settingsFieldHelpText": {
+          "text": "$muted"
+        },
+        "settingsRail": {
+          "border": "#1d1d1f"
+        },
+        "settingsDataBlock": {
+          "border": "#1d1d1f"
+        },
+        "settingsDataHeader": {
+          "border": "#1d1d1f"
+        },
+        "settingsDataPath": {
+          "fill": "#ffffffd1",
+          "border": "#3c3c4133",
+          "shadows": [
+            { "color": "#ffffffcc", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true }
+          ]
+        },
+        "settingsDataActionHover": {
+          "fill": "#fffffff2",
+          "border": "#0983ff52"
+        },
+        "settingsRemove": {
+          "fill": "#ffffffb3",
+          "border": "#3b3b433d"
+        },
+        "settingsFooterCard": {
+          "fill": "#ffffff9e",
+          "border": "#3e3e4429",
+          "shadows": [
+            { "color": "#0d1a2614", "x": 0, "y": 6, "blur": 18, "spread": 0 }
+          ]
+        },
+        "settingsFooterVersion": {
+          "text": "$muted"
+        },
+        "disclosure": {
+          "border": "#1d1d1f"
+        },
+        "disclosureChevron": {
+          "fill": "#ffffffb3",
+          "border": "#3b3b433d"
+        }
+      },
+      "dark": {
+        "settingsGroup": {
+          "fill": "#30323a99",
+          "border": "#ffffff1f",
+          "shadows": [
+            { "color": "#00000038", "x": 0, "y": 8, "blur": 22, "spread": 0 }
+          ]
+        },
+        "settingsGroupHeader": {
+          "fill": "#484a56c7",
+          "border": "#ffffff1f"
+        },
+        "settingsGroupHeaderOpen": {
+          "border": "$border"
+        },
+        "settingsGroupContent": {
+          "border": "#f5f5f7"
+        },
+        "settingsChoiceCards": {
+          "border": "#f5f5f7"
+        },
+        "settingsChoiceCard": {
+          "fill": "#3d4049b8",
+          "border": "#ffffff24"
+        },
+        "settingsChoiceCardHover": {
+          "fill": "#565963e6",
+          "border": "#70bfff80"
+        },
+        "settingsChoiceCardActive": {
+          "fill": "#0b85ff47",
+          "text": "#a9d7ff",
+          "border": "#6fbeff9e"
+        },
+        "settingsSegments": {
+          "fill": "#29292e",
+          "border": "#4f4f57",
+          "shadows": [
+            { "color": "#00000066", "x": 2, "y": 2, "blur": 4, "spread": 0, "inset": true }
+          ]
+        },
+        "settingsSegment": {
+          "text": "#a8abb4",
+          "border": "#a8abb4"
+        },
+        "settingsSegmentHover": {
+          "fill": "#414148",
+          "border": "#f5f5f7"
+        },
+        "settingsSegmentActive": {
+          "fill": "#0b85ff47",
+          "text": "#a9d7ff",
+          "border": "#a9d7ff"
+        },
+        "settingsFieldHelpText": {
+          "text": "#a8abb4"
+        },
+        "settingsRail": {
+          "border": "#f5f5f7"
+        },
+        "settingsDataBlock": {
+          "border": "#f5f5f7"
+        },
+        "settingsDataHeader": {
+          "border": "#f5f5f7"
+        },
+        "settingsDataPath": {
+          "fill": "#ffffff0d",
+          "border": "#ffffff1a"
+        },
+        "settingsDataActionHover": {
+          "fill": "#565963e6",
+          "border": "#70bfff80"
+        },
+        "settingsRemove": {
+          "fill": "#3d4049b8",
+          "border": "#ffffff24"
+        },
+        "settingsFooterCard": {
+          "fill": "#30323a99",
+          "border": "#ffffff1f",
+          "shadows": [
+            { "color": "#00000038", "x": 0, "y": 8, "blur": 22, "spread": 0 }
+          ]
+        },
+        "settingsFooterVersion": {
+          "text": "#a8abb4"
+        },
+        "disclosure": {
+          "border": "#f5f5f7"
+        },
+        "disclosureChevron": {
+          "fill": "#3d4049b8",
+          "border": "#ffffff24"
+        }
+      }
+    },
+    "scifi": {
+      "common": {
+        "settingsGroup": {
+          "borderWidth": 1,
+          "radius": 14
+        },
+        "settingsGroupHeader": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 12,
+          "letterSpacing": 0.28,
+          "lineHeight": 1.357,
+          "height": 41,
+          "padding": [10, 12, 10, 12],
+          "size": 14
+        },
+        "settingsGroupHeaderOpen": {
+          "borderWidth": 0,
+          "radius": 0,
+          "borderWidths": [0, 0, 1, 0],
+          "height": 40
+        },
+        "settingsGroupChevron": {
+          "text": "$text",
+          "opacity": 1
+        },
+        "settingsGroupContent": {
+          "padding": [8, 14, 12, 14],
+          "enter": {
+            "durationMs": 200,
+            "y": -6,
+            "scaleY": 0.9599999785423279,
+            "opacity": 0,
+            "ease": [0.22, 1, 0.36, 1]
+          }
+        },
+        "settingsChoiceCard": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 9
+        },
+        "settingsChoiceCardActive": {
+          "fill": "#00000000",
+          "text": "$onAccent"
+        },
+        "settingsSegments": {
+          "radius": 9,
+          "padding": [2, 2, 2, 2]
+        },
+        "settingsSegment": {
+          "text": "$muted",
+          "radius": 6,
+          "height": 27,
+          "size": 11,
+          "weight": 800,
+          "uppercase": true
+        },
+        "settingsSegmentHover": {
+          "fill": "#0000000d",
+          "text": "$text"
+        },
+        "settingsSegmentActive": {
+          "fill": "$accent",
+          "text": "#ffffff",
+          "border": "#ffffff"
+        },
+        "settingsLabel": {
+          "text": "$text",
+          "weight": 700
+        },
+        "settingsToggleRow": {
+          "border": "#0000000d",
+          "height": 44
+        },
+        "settingsFieldHelpText": {
+          "text": "$muted",
+          "weight": 400
+        },
+        "settingsDataLabel": {
+          "text": "$text",
+          "weight": 700
+        },
+        "settingsDataPath": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 10,
+          "font": "JetBrains Mono, Cascadia Code, Noto Sans Mono, Consolas, monospace",
+          "weight": 700
+        },
+        "settingsDataAction": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 9,
+          "columnGap": 4,
+          "height": 24,
+          "padding": [4, 12, 4, 12],
+          "size": 10,
+          "weight": 400,
+          "uppercase": true
+        },
+        "settingsRemove": {
+          "borderWidth": 1,
+          "radius": 9
+        },
+        "settingsFooterCard": {
+          "text": "$text",
+          "borderWidth": 2,
+          "radius": 14,
+          "height": 41
+        },
+        "settingsFooterVersion": {
+          "text": "$muted"
+        },
+        "settingsFooterLink": {
+          "text": "$accent",
+          "height": 19
+        },
+        "disclosure": {
+          "text": "$text"
+        },
+        "disclosureChevron": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 9
+        }
+      },
+      "light": {
+        "settingsGroup": {
+          "fill": "#edf8ffbc",
+          "border": "#2deab949",
+          "shadows": [
+            { "color": "#0cb69215", "x": 0, "y": 12, "blur": 28, "spread": 0 }
+          ]
+        },
+        "settingsGroupHeader": {
+          "fill": "#ecf5ffdb",
+          "border": "#80ffda30"
+        },
+        "settingsGroupHeaderOpen": {
+          "border": "#80ffdc2c"
+        },
+        "settingsGroupContent": {
+          "border": "#0a2746"
+        },
+        "settingsChoiceCards": {
+          "border": "#0a2746"
+        },
+        "settingsChoiceCard": {
+          "fill": "#deefffd0",
+          "border": "#2de9b950"
+        },
+        "settingsChoiceCardHover": {
+          "fill": "#ffffffcb",
+          "border": "#80ffdc48"
+        },
+        "settingsChoiceCardActive": {
+          "border": "#90ffe1",
+          "gradient": {
+            "angle": 135,
+            "from": "#3bdbc1",
+            "to": "#3fbfd2"
+          },
+          "shadows": [
+            { "color": "#2ce9b752", "x": 0, "y": 8, "blur": 18, "spread": 0 }
+          ]
+        },
+        "settingsSegments": {
+          "fill": "#00000000",
+          "border": "#2de8b966"
+        },
+        "settingsSegment": {
+          "border": "#3f6d95"
+        },
+        "settingsSegmentHover": {
+          "border": "#0a2746"
+        },
+        "settingsRail": {
+          "border": "#0a2746"
+        },
+        "settingsDataBlock": {
+          "border": "#0a2746"
+        },
+        "settingsDataHeader": {
+          "border": "#0a2746"
+        },
+        "settingsDataPath": {
+          "fill": "#ffffffcf",
+          "border": "#2ee8b74e",
+          "shadows": [
+            { "color": "#10af8f10", "x": 0, "y": 6, "blur": 18, "spread": 0 }
+          ]
+        },
+        "settingsDataActions": {
+          "border": "#80ffdb5c"
+        },
+        "settingsDataAction": {
+          "fill": "#deefffd0",
+          "border": "#2de9b950"
+        },
+        "settingsDataActionHover": {
+          "fill": "#ffffffcb",
+          "border": "#80ffdc48"
+        },
+        "settingsRemove": {
+          "fill": "#deefffd0",
+          "border": "#2de9b950"
+        },
+        "settingsFooterCard": {
+          "fill": "#edf8ffbc",
+          "border": "#2deab949",
+          "shadows": [
+            { "color": "#0cb69215", "x": 0, "y": 12, "blur": 28, "spread": 0 }
+          ]
+        },
+        "settingsFooterLink": {
+          "border": "#2de9b8"
+        },
+        "disclosure": {
+          "border": "#0a2746"
+        },
+        "disclosureChevron": {
+          "fill": "#deefffd0",
+          "border": "#2de9b950"
+        }
+      },
+      "dark": {
+        "settingsGroup": {
+          "fill": "#0e1832c6",
+          "border": "#2ce9ff46",
+          "shadows": [
+            { "color": "#10bdff1f", "x": 0, "y": 12, "blur": 28, "spread": 0 }
+          ]
+        },
+        "settingsGroupHeader": {
+          "fill": "#0d1530db",
+          "border": "#74fff721"
+        },
+        "settingsGroupHeaderOpen": {
+          "border": "#73fff71f"
+        },
+        "settingsGroupContent": {
+          "border": "#dcfbff"
+        },
+        "settingsChoiceCards": {
+          "border": "#dcfbff"
+        },
+        "settingsChoiceCard": {
+          "fill": "#182750bc",
+          "border": "#2ce8ff4c"
+        },
+        "settingsChoiceCardHover": {
+          "fill": "#091022c1",
+          "border": "#75fff532"
+        },
+        "settingsChoiceCardActive": {
+          "border": "#93f6ff",
+          "gradient": {
+            "angle": 135,
+            "from": "#3bdbff",
+            "to": "#3fbfff"
+          },
+          "shadows": [
+            { "color": "#2ce9ff52", "x": 0, "y": 8, "blur": 18, "spread": 0 }
+          ]
+        },
+        "settingsSegments": {
+          "fill": "#00000033",
+          "border": "#2deaff61",
+          "shadows": [
+            { "color": "#00000066", "x": 2, "y": 2, "blur": 4, "spread": 0, "inset": true }
+          ]
+        },
+        "settingsSegment": {
+          "border": "#7fc5df"
+        },
+        "settingsSegmentHover": {
+          "border": "#dcfbff"
+        },
+        "settingsRail": {
+          "border": "#dcfbff"
+        },
+        "settingsDataBlock": {
+          "border": "#dcfbff"
+        },
+        "settingsDataHeader": {
+          "border": "#dcfbff"
+        },
+        "settingsDataPath": {
+          "fill": "#091023c5",
+          "border": "#2deaff4a",
+          "shadows": [
+            { "color": "#0bbfff18", "x": 0, "y": 6, "blur": 18, "spread": 0 }
+          ]
+        },
+        "settingsDataActions": {
+          "border": "#78fff740"
+        },
+        "settingsDataAction": {
+          "fill": "#182750bc",
+          "border": "#2ce8ff4c"
+        },
+        "settingsDataActionHover": {
+          "fill": "#091022c1",
+          "border": "#75fff532"
+        },
+        "settingsRemove": {
+          "fill": "#182750bc",
+          "border": "#2ce8ff4c"
+        },
+        "settingsFooterCard": {
+          "fill": "#0e1832c6",
+          "border": "#2ce9ff46",
+          "shadows": [
+            { "color": "#10bdff1f", "x": 0, "y": 12, "blur": 28, "spread": 0 }
+          ]
+        },
+        "settingsFooterLink": {
+          "border": "#2de9ff"
+        },
+        "disclosure": {
+          "border": "#dcfbff"
+        },
+        "disclosureChevron": {
+          "fill": "#182750bc",
+          "border": "#2ce8ff4c"
+        }
+      }
+    }
+  }
+}

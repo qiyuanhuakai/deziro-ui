@@ -22,8 +22,9 @@ func TestBuiltinThemeCatalogs(t *testing.T) {
 				}
 				for _, widget := range []string{"select", "filter", "searchInput", "help", "disclosure", "progress", "toast", "confirm", "tag"} {
 					style := preset.widgets[widget]
-					if style.Width <= 0 || style.Height <= 0 || style.Opacity <= 0 {
-						t.Fatalf("missing computed geometry for %s: %+v", widget, style)
+					// The disclosure row fills its parent.
+					if (widget != "disclosure" && style.Width <= 0) || style.Height <= 0 || style.Opacity <= 0 {
+						t.Fatalf("missing geometry for %s: %+v", widget, style)
 					}
 				}
 			})

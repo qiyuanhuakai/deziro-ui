@@ -28,6 +28,10 @@ error with the input. The caller supplies any custom paint and action state.
 native input props and the input ref. A custom picker can pass its render
 props to it. The caller owns the query, suggestion state and adjacent action.
 
+Hosts that supply their own layout can import `@deziro/ui-react/styles/field.css`
+and add `deziro-field-paint` to their chosen inputs. The stylesheet supplies
+field paint and interaction states without loading overlays or pattern layout.
+
 Hosts migrating existing document CSS can keep the [explicit legacy
 adapter](../../docs/legacy-theme-migration.md) while replacing their
 global theme loading and product-specific components.

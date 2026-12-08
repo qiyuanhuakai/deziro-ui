@@ -69,6 +69,7 @@
       "default": "./dist/patterns.js"
     },
     "./styles/core.css": "./dist/styles/core.css",
+    "./styles/field.css": "./dist/styles/field.css",
     "./theme": {
       "types": "./dist/theme.d.ts",
       "import": "./dist/theme.js",

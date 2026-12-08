@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { constants, copyFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -452,6 +453,28 @@ try {
   await verifyReactScopes(page, server.resolvedUrls.local[0]);
   await verifyReactRecipe(page);
   await verifyScopedContrast(page);
+  await page.goto("about:blank");
+  await page.setContent(`
+    <input aria-label="Existing field" class="deziro-field-input">
+    <input aria-label="Opt-in field" class="deziro-field-input deziro-field-paint"
+      style="--deziro-recipe-default-fill: #123456; --deziro-recipe-disabled-fill: #090a0b">
+    <button class="deziro-button">Existing action</button>
+  `);
+  const optInField = page.getByRole("textbox", { name: "Opt-in field" });
+  const existing = () => page.locator("input,button").evaluateAll(nodes => [nodes[0], nodes[2]].map(node => {
+    const style = getComputedStyle(node);
+    return [style.backgroundColor, style.color, style.border, style.minHeight];
+  }));
+  const legacyPaint = await existing();
+  const resolveFromConsumer = createRequire(join(consumer, "package.json")).resolve;
+  await page.addStyleTag({ path: resolveFromConsumer("@deziro/ui-react/styles/field.css") });
+  assert.deepEqual(await existing(), legacyPaint);
+  assert.equal(await optInField.evaluate(node => getComputedStyle(node).backgroundColor), "rgb(18, 52, 86)");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  assert.equal(await optInField.evaluate(node => node.matches(":focus-visible") && getComputedStyle(node).outlineWidth === "2px"), true);
+  await optInField.evaluate(node => { node.disabled = true; });
+  assert.equal(await optInField.evaluate(node => getComputedStyle(node).backgroundColor), "rgb(9, 10, 11)");
   assert.deepEqual(errors, []);
   console.log("Verified packed React controls, stylesheet, legacy fields and dialogs in an independent project");
 } finally {

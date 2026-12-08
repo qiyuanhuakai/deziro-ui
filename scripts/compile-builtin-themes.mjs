@@ -13,9 +13,9 @@ import { compileNativeMenuAppearance } from "./compile-native-menu-appearance.mj
 import { compileNativeModalAppearance } from "./compile-native-modal-appearance.mjs";
 import { compileNativePreviewAppearance } from "./compile-native-preview-appearance.mjs";
 import { compileNativeSearchAppearance } from "./compile-native-search-appearance.mjs";
-import { compileNativeSettingsAppearance } from "./compile-native-settings-appearance.mjs";
 import { compileNativeSwitchAppearance } from "./compile-native-switch-appearance.mjs";
 import { compileNativeTagAppearance } from "./compile-native-tag-appearance.mjs";
+import { compileLayeredNativeAppearance } from "./native-appearance.mjs";
 
 const args = process.argv.slice(2);
 if (args.length > 1 || (args.length === 1 && args[0] !== "--check")) {
@@ -64,11 +64,12 @@ for (const [family, compile] of [
   ["menu", compileNativeMenuAppearance],
   ["tag", compileNativeTagAppearance],
   ["preview", compileNativePreviewAppearance],
-  ["settings", compileNativeSettingsAppearance],
   ["media", compileNativeMediaAppearance],
+  ["settings", compileLayeredNativeAppearance],
+  ["select", compileLayeredNativeAppearance],
 ]) {
   const source = new URL(`../design/native-${family}-appearance.json`, import.meta.url);
-  const appearance = compile(JSON.parse(readFileSync(source, "utf8")), recipes);
+  const appearance = compile(JSON.parse(readFileSync(source, "utf8")), recipes, family);
   const output = new URL(`../packages/ui-presets/builtin-${family}-appearance.json`, import.meta.url);
   const data = JSON.stringify(appearance, null, 2)
     .replace(/\[\s+(-?\d[\d.,\s-]*)\]/g, (_, numbers) => "[" + numbers.trim().replace(/\s+/g, " ") + "]") + "\n";

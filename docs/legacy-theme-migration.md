@@ -172,6 +172,12 @@ defines Native section cards and entrances, choice cards and segments,
 field spacing and labels, disclosure controls, and data and footer actions.
 The settings host supplies the width, selected values and available sections.
 
+The [select appearance source](../design/native-select-appearance.json)
+defines Native select triggers, query typography, popup material,
+and option paint for ordinary and searchable selectors. A searchable
+selector uses its field width for the popup and keeps its committed
+value when the user edits or dismisses the query.
+
 All six recipes cover the scoped Button, Field, Card, Dialog, Menu and Tabs.
 Tabs use their own `tab` recipe for the fill, text and border at rest,
 when selected, hovered or pressed, and when disabled. Set the corner radius

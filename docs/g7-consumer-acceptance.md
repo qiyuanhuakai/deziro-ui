@@ -309,6 +309,22 @@ update and backup tests against this SDK candidate on Windows and WSL.
 The render manifest SHA-256 is
 `9b4846c1236165ed6855f188a8dc0f2f022d21e405afb570b4a544629eb8b089`.
 
+### Authored Native select controls
+
+The select source moves 12 roles for ordinary and searchable dropdowns,
+including their triggers, query text, menus, and selected and inactive
+options. Its 144 theme-mode records match the values read by the controls.
+The other 1,776 records in the select migration baseline are identical.
+
+The 4,536 rendered comparisons matched pixels, accessibility trees and
+cursor shapes across built-in themes, saved CSS, both field widths, and
+three opacity settings. They exercised disabled and focused options,
+accent-insensitive search, selection by keyboard and pointer, empty
+results, Escape, and the compatibility combo. The DezirClip `3d7ff122`
+font, application and appearance tests passed on Windows and WSL.
+The render manifest SHA-256 is
+`e4b0a85e4433c2045051aedeec35899263f6fe78b4b6e01bb47ff79fdbc5478f`.
+
 ### Portable Native entry editor
 
 DezirClip `3d7ff122` uses the scoped multiline field and dialog actions

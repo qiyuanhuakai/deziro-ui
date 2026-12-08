@@ -94,24 +94,6 @@ const samples = [
     headerFilter: [".clipboard-search-types .btn-icon"],
   }],
   ["clipboard-search", "selected", { headerFilterSelected: [".clipboard-search-types .btn-icon.active"] }],
-  ["select", "default", {
-    select: [".dezirclip-select__control", ".dezirclip-select__single-value"],
-    selectIndicator: [".dezirclip-select__dropdown-indicator"],
-  }],
-  ["select", "hover", { selectHover: [".dezirclip-select__control", ".dezirclip-select__single-value"] }],
-  ["select", "focus", { selectFocus: [".dezirclip-select__control", ".dezirclip-select__single-value"] }],
-  ["select", "disabled", { selectDisabled: [".dezirclip-select__control", ".dezirclip-select__single-value"] }],
-  ["select", "popup", {
-    selectMenu: [".dezirclip-select__menu"],
-    selectMenuList: [".dezirclip-select__menu-list"],
-    selectOption: [".dezirclip-select__option:nth-child(2)"],
-    selectSelected: [".dezirclip-select__option--is-selected"],
-    selectOptionDisabled: [".dezirclip-select__option--is-disabled"],
-  }],
-  ["search-select", "apps-filtered", {
-    selectSearchQuery: [".dezirclip-select__input"],
-    selectOptionFocused: [".dezirclip-select__option--is-focused"],
-  }],
   ["filters", "default", {
     filter: [".filter-chip:nth-child(3)"],
     filterSelected: [".filter-chip--active"],
@@ -418,18 +400,6 @@ export async function readNativeWidgetStyles(page, url, theme, mode) {
     if (fixture === "clipboard-search" && state === "selected") {
       await page.getByRole("button", { name: "图片" }).click();
       await page.mouse.move(450, 390);
-    }
-    if (fixture === "search-select") {
-      const input = page.getByRole("combobox", { name: "Images" });
-      await input.click();
-      await input.fill("viewer");
-      await page.getByRole("option", { name: "Photo Viewer", exact: true }).waitFor();
-    }
-    if (fixture === "select" && state !== "default" && state !== "disabled") {
-      const input = page.getByRole("combobox", { name: "Color mode" });
-      if (state === "hover") await input.hover();
-      if (state === "focus") await input.focus();
-      if (state === "popup") await input.click();
     }
     if (fixture === "privacy-rules" && state === "focus-exclusions") {
       await page.getByRole("textbox", { name: "Excluded applications" }).focus();

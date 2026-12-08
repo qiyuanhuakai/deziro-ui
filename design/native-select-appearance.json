@@ -1,0 +1,696 @@
+{
+  "common": {
+    "select": {
+      "width": 160,
+      "height": 34,
+      "padding": [0, 0, 0, 0],
+      "font": "$interface",
+      "size": 12,
+      "weight": 600,
+      "uppercase": false,
+      "opacity": 1
+    },
+    "selectIndicator": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "radius": 0,
+      "width": 36,
+      "height": 20,
+      "padding": [0, 8, 0, 8],
+      "opacity": 1
+    },
+    "selectHover": {
+      "border": "#b3b3b3",
+      "text": null,
+      "width": null,
+      "height": null,
+      "font": null,
+      "size": null,
+      "weight": null,
+      "uppercase": null
+    },
+    "selectFocus": {
+      "width": null,
+      "height": null,
+      "font": null,
+      "size": null,
+      "weight": null,
+      "uppercase": null
+    },
+    "selectDisabled": {
+      "width": null,
+      "height": null
+    },
+    "selectMenu": {
+      "radius": 10,
+      "width": 160,
+      "marginTop": 4,
+      "padding": [0, 0, 0, 0],
+      "opacity": 1
+    },
+    "selectMenuList": {},
+    "selectOption": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "padding": [8, 12, 8, 12],
+      "font": "$interface",
+      "size": 12,
+      "weight": 400,
+      "uppercase": false,
+      "opacity": 1
+    },
+    "selectSelected": {
+      "height": null,
+      "font": null,
+      "size": null,
+      "weight": null,
+      "uppercase": null
+    },
+    "selectOptionDisabled": {},
+    "selectSearchQuery": {
+      "font": "$interface",
+      "size": 12,
+      "uppercase": false
+    },
+    "selectOptionFocused": {
+      "text": null,
+      "height": null,
+      "font": null,
+      "size": null,
+      "weight": null,
+      "uppercase": null
+    }
+  },
+  "variants": {
+    "selectHover": "select",
+    "selectFocus": "select",
+    "selectDisabled": "select",
+    "selectSelected": "selectOption",
+    "selectOptionDisabled": "selectOption",
+    "selectOptionFocused": "selectOption"
+  },
+  "themes": {
+    "retro": {
+      "common": {
+        "select": {
+          "borderWidth": 0,
+          "radius": 0
+        },
+        "selectIndicator": {
+          "text": "$text"
+        },
+        "selectMenu": {
+          "borderWidth": 2
+        },
+        "selectMenuList": {
+          "padding": [4, 0, 4, 0]
+        },
+        "selectOption": {
+          "radius": 0,
+          "height": 30
+        },
+        "selectSelected": {
+          "fill": "#487bdb",
+          "border": "#ffffff"
+        },
+        "selectSearchQuery": {
+          "weight": 400
+        },
+        "selectOptionFocused": {
+          "border": "#ffffff"
+        }
+      },
+      "light": {
+        "select": {
+          "fill": "$onAccent",
+          "text": "$text",
+          "border": "$border"
+        },
+        "selectIndicator": {
+          "border": "$border"
+        },
+        "selectMenu": {
+          "fill": "$onAccent",
+          "border": "$border",
+          "shadows": [
+            { "color": "#1a1a1a", "x": 4, "y": 4, "blur": 0, "spread": 0 }
+          ]
+        },
+        "selectOption": {
+          "text": "$text",
+          "border": "$border"
+        },
+        "selectSelected": {
+          "text": "$onAccent"
+        },
+        "selectSearchQuery": {
+          "text": "$text"
+        },
+        "selectOptionFocused": {
+          "fill": "$text"
+        }
+      },
+      "dark": {
+        "select": {
+          "fill": "$surface",
+          "text": "#eaeaea",
+          "border": "#ededed"
+        },
+        "selectIndicator": {
+          "border": "#ededed"
+        },
+        "selectMenu": {
+          "fill": "#1f1f1f",
+          "border": "#111111",
+          "shadows": [
+            { "color": "#000000", "x": 4, "y": 4, "blur": 0, "spread": 0 }
+          ]
+        },
+        "selectOption": {
+          "text": "#eaeaea",
+          "border": "#eaeaea"
+        },
+        "selectSelected": {
+          "text": "#ffffff"
+        },
+        "selectSearchQuery": {
+          "text": "#eaeaea"
+        },
+        "selectOptionFocused": {
+          "fill": "#373737"
+        }
+      }
+    },
+    "mica": {
+      "common": {
+        "select": {
+          "border": "#82828233",
+          "borderWidth": 1,
+          "radius": 8
+        },
+        "selectFocus": {
+          "borderWidth": 0
+        },
+        "selectMenu": {
+          "borderWidth": 1
+        },
+        "selectMenuList": {
+          "padding": [4, 0, 4, 0]
+        },
+        "selectOption": {
+          "radius": 0,
+          "height": 32
+        },
+        "selectSelected": {
+          "fill": "#487bdb",
+          "border": "#ffffff"
+        },
+        "selectSearchQuery": {
+          "weight": 400
+        },
+        "selectOptionFocused": {
+          "border": "#ffffff"
+        }
+      },
+      "light": {
+        "select": {
+          "fill": "#ffffff99",
+          "text": "$text"
+        },
+        "selectIndicator": {
+          "text": "$text",
+          "border": "#373737"
+        },
+        "selectFocus": {
+          "border": "#373737"
+        },
+        "selectMenu": {
+          "fill": "#fffffff2",
+          "border": "#82828233",
+          "shadows": [
+            { "color": "#00000026", "x": 0, "y": 8, "blur": 32, "spread": 0 }
+          ]
+        },
+        "selectOption": {
+          "text": "$text",
+          "border": "#373737"
+        },
+        "selectSelected": {
+          "text": "$onAccent"
+        },
+        "selectSearchQuery": {
+          "text": "$text"
+        },
+        "selectOptionFocused": {
+          "fill": "$text"
+        }
+      },
+      "dark": {
+        "select": {
+          "fill": "#1d1d1dbf",
+          "text": "#eaeaea"
+        },
+        "selectIndicator": {
+          "text": "#f6f7fb",
+          "border": "#f6f7fb"
+        },
+        "selectFocus": {
+          "border": "#f6f7fb"
+        },
+        "selectMenu": {
+          "fill": "#191919f2",
+          "border": "#ffffff1f",
+          "shadows": [
+            { "color": "#00000073", "x": 0, "y": 8, "blur": 32, "spread": 0 }
+          ]
+        },
+        "selectOption": {
+          "text": "#eaeaea",
+          "border": "#eaeaea"
+        },
+        "selectSelected": {
+          "text": "#ffffff"
+        },
+        "selectSearchQuery": {
+          "text": "#eaeaea"
+        },
+        "selectOptionFocused": {
+          "fill": "#373737"
+        }
+      }
+    },
+    "acrylic": {
+      "common": {
+        "select": {
+          "border": "#82828233",
+          "borderWidth": 1,
+          "radius": 8
+        },
+        "selectFocus": {
+          "borderWidth": 0
+        },
+        "selectMenu": {
+          "borderWidth": 1
+        },
+        "selectMenuList": {
+          "padding": [4, 0, 4, 0]
+        },
+        "selectOption": {
+          "radius": 0,
+          "height": 32
+        },
+        "selectSelected": {
+          "fill": "#487bdb",
+          "border": "#ffffff"
+        },
+        "selectSearchQuery": {
+          "weight": 400
+        },
+        "selectOptionFocused": {
+          "border": "#ffffff"
+        }
+      },
+      "light": {
+        "select": {
+          "fill": "#ffffff99",
+          "text": "$text"
+        },
+        "selectIndicator": {
+          "text": "$text",
+          "border": "#373737"
+        },
+        "selectFocus": {
+          "border": "#373737"
+        },
+        "selectMenu": {
+          "fill": "#fffffff2",
+          "border": "#82828233",
+          "shadows": [
+            { "color": "#00000026", "x": 0, "y": 8, "blur": 32, "spread": 0 }
+          ]
+        },
+        "selectOption": {
+          "text": "$text",
+          "border": "#373737"
+        },
+        "selectSelected": {
+          "text": "$onAccent"
+        },
+        "selectSearchQuery": {
+          "text": "$text"
+        },
+        "selectOptionFocused": {
+          "fill": "$text"
+        }
+      },
+      "dark": {
+        "select": {
+          "fill": "#1d1d1dbf",
+          "text": "#eaeaea"
+        },
+        "selectIndicator": {
+          "text": "#f6f7fb",
+          "border": "#f6f7fb"
+        },
+        "selectFocus": {
+          "border": "#f6f7fb"
+        },
+        "selectMenu": {
+          "fill": "#191919f2",
+          "border": "#ffffff1f",
+          "shadows": [
+            { "color": "#00000073", "x": 0, "y": 8, "blur": 32, "spread": 0 }
+          ]
+        },
+        "selectOption": {
+          "text": "#eaeaea",
+          "border": "#eaeaea"
+        },
+        "selectSelected": {
+          "text": "#ffffff"
+        },
+        "selectSearchQuery": {
+          "text": "#eaeaea"
+        },
+        "selectOptionFocused": {
+          "fill": "#373737"
+        }
+      }
+    },
+    "liquid-glass": {
+      "common": {
+        "select": {
+          "border": "$border",
+          "borderWidth": 1,
+          "radius": 10
+        },
+        "selectMenu": {
+          "borderWidth": 1,
+          "backdropBlur": 0.8,
+          "backdropBlurOpacity": 0.14
+        },
+        "selectMenuList": {
+          "padding": [4, 4, 4, 4]
+        },
+        "selectOption": {
+          "radius": 6,
+          "height": 32
+        },
+        "selectSearchQuery": {
+          "weight": 500
+        }
+      },
+      "light": {
+        "select": {
+          "fill": "#ffffff8c",
+          "text": "$text",
+          "shadows": [
+            { "color": "#ffffff4d", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#1a1a330a", "x": 0, "y": 1, "blur": 2, "spread": 0, "inset": true }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 65, "color": "#ffffff8c" },
+            { "percent": 100, "color": "#ffffffd8" }
+          ]
+        },
+        "selectIndicator": {
+          "text": "$muted",
+          "border": "#636366"
+        },
+        "selectFocus": {
+          "border": "#1d1d1f",
+          "shadows": [
+            { "color": "#0c83ff29", "x": 0, "y": 0, "blur": 0, "spread": 3 }
+          ]
+        },
+        "selectMenu": {
+          "fill": "#fffffff3",
+          "border": "#39394024",
+          "shadows": [
+            { "color": "#ffffff4d", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#161c3d2e", "x": 0, "y": 8, "blur": 32, "spread": 0 }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#ffffffdb" },
+            { "percent": 65, "color": "#fffffff3" },
+            { "percent": 100, "color": "#ffffff" }
+          ]
+        },
+        "selectOption": {
+          "text": "$text",
+          "border": "#1d1d1f"
+        },
+        "selectSelected": {
+          "fill": "#0b85ff2e"
+        },
+        "selectSearchQuery": {
+          "text": "$text"
+        },
+        "selectOptionFocused": {
+          "fill": "#0a80ff1a"
+        }
+      },
+      "dark": {
+        "select": {
+          "fill": "#2c313ab8",
+          "text": "#f5f5f7",
+          "shadows": [
+            { "color": "#ffffff08", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#0000001f", "x": 0, "y": 1, "blur": 2, "spread": 0, "inset": true }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 37, "color": "#2e313a69" },
+            { "percent": 44, "color": "#2d2f3a7c" },
+            { "percent": 48, "color": "#2d313a88" },
+            { "percent": 61, "color": "#2c2f3aac" },
+            { "percent": 65, "color": "#2c313ab8" },
+            { "percent": 76, "color": "#2d2f3ad7" },
+            { "percent": 80, "color": "#2d313ae2" },
+            { "percent": 90, "color": "#2d303afe" },
+            { "percent": 100, "color": "#2d303a" }
+          ]
+        },
+        "selectIndicator": {
+          "text": "#a1a1a6",
+          "border": "#a1a1a6"
+        },
+        "selectFocus": {
+          "border": "#f5f5f7",
+          "shadows": [
+            { "color": "#0a82ff33", "x": 0, "y": 0, "blur": 0, "spread": 3 }
+          ]
+        },
+        "selectMenu": {
+          "fill": "#262934f3",
+          "border": "#ffffff1a",
+          "shadows": [
+            { "color": "#ffffff0a", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#00000066", "x": 0, "y": 8, "blur": 32, "spread": 0 }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#262934db" },
+            { "percent": 3, "color": "#262934dc" },
+            { "percent": 4, "color": "#262a34dd" },
+            { "percent": 21, "color": "#262834e3" },
+            { "percent": 65, "color": "#262934f3" },
+            { "percent": 100, "color": "#262934" }
+          ]
+        },
+        "selectOption": {
+          "text": "#f5f5f7",
+          "border": "#f5f5f7"
+        },
+        "selectSelected": {
+          "fill": "#0a84ff4d"
+        },
+        "selectSearchQuery": {
+          "text": "#f5f5f7"
+        },
+        "selectOptionFocused": {
+          "fill": "#0b85ff2e"
+        }
+      }
+    },
+    "macos": {
+      "common": {
+        "select": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 10
+        },
+        "selectFocus": {
+          "border": "#0a84ff99",
+          "shadows": [
+            { "color": "#0a82ff33", "x": 0, "y": 0, "blur": 0, "spread": 3 }
+          ]
+        },
+        "selectMenu": {
+          "borderWidth": 1
+        },
+        "selectMenuList": {
+          "padding": [4, 0, 4, 0]
+        },
+        "selectOption": {
+          "text": "$text",
+          "radius": 0,
+          "height": 32
+        },
+        "selectSelected": {
+          "fill": "#0984ff57"
+        },
+        "selectSearchQuery": {
+          "text": "$text",
+          "weight": 400
+        }
+      },
+      "light": {
+        "select": {
+          "fill": "#ffffffe6",
+          "border": "#3b3b433d"
+        },
+        "selectIndicator": {
+          "text": "#323a45",
+          "border": "#323a45"
+        },
+        "selectMenu": {
+          "fill": "#fffffffa",
+          "border": "#3c3c4133",
+          "shadows": [
+            { "color": "#0c131929", "x": 0, "y": 8, "blur": 20, "spread": 0 }
+          ]
+        },
+        "selectOption": {
+          "border": "#1d1d1f"
+        },
+        "selectOptionFocused": {
+          "fill": "#0884ff1f"
+        }
+      },
+      "dark": {
+        "select": {
+          "fill": "#3a3c44b3",
+          "border": "#ffffff29"
+        },
+        "selectIndicator": {
+          "text": "$text",
+          "border": "#f5f5f7"
+        },
+        "selectMenu": {
+          "fill": "#3e404afa",
+          "border": "#ffffff24",
+          "shadows": [
+            { "color": "#00000059", "x": 0, "y": 8, "blur": 20, "spread": 0 }
+          ]
+        },
+        "selectOption": {
+          "border": "#f5f5f7"
+        },
+        "selectOptionFocused": {
+          "fill": "#ffffff14"
+        }
+      }
+    },
+    "scifi": {
+      "common": {
+        "select": {
+          "borderWidth": 1,
+          "radius": 10
+        },
+        "selectMenu": {
+          "borderWidth": 1
+        },
+        "selectMenuList": {
+          "padding": [4, 0, 4, 0]
+        },
+        "selectOption": {
+          "radius": 0,
+          "height": 32
+        },
+        "selectSelected": {
+          "text": "#ffffff",
+          "border": "#ffffff"
+        },
+        "selectSearchQuery": {
+          "weight": 400
+        }
+      },
+      "light": {
+        "select": {
+          "fill": "#fcfffff5",
+          "text": "#0b2947",
+          "border": "#2deab86b"
+        },
+        "selectIndicator": {
+          "text": "#19ba91eb",
+          "border": "#19ba91eb"
+        },
+        "selectFocus": {
+          "border": "#2de9b8d1",
+          "shadows": [
+            { "color": "#37f9c82e", "x": 0, "y": 0, "blur": 14, "spread": 0 },
+            { "color": "#2debb933", "x": 0, "y": 0, "blur": 0, "spread": 2 }
+          ]
+        },
+        "selectMenu": {
+          "fill": "#fafdfffa",
+          "border": "#53e7c16b",
+          "shadows": [
+            { "color": "#3ef3c729", "x": 0, "y": 0, "blur": 14, "spread": 0 },
+            { "color": "#139b7c29", "x": 0, "y": 14, "blur": 28, "spread": 0 }
+          ]
+        },
+        "selectOption": {
+          "text": "#0b2947",
+          "border": "#0b2947"
+        },
+        "selectSearchQuery": {
+          "text": "#0b2947"
+        },
+        "selectOptionFocused": {
+          "fill": "#2aeab824"
+        }
+      },
+      "dark": {
+        "select": {
+          "fill": "#081023d4",
+          "text": "$text",
+          "border": "#2de9ff50"
+        },
+        "selectIndicator": {
+          "text": "#68efff",
+          "border": "#68efff"
+        },
+        "selectFocus": {
+          "border": "#5feeff",
+          "shadows": [
+            { "color": "#2ee8ff38", "x": 0, "y": 0, "blur": 18, "spread": 0 },
+            { "color": "#2eeaff3d", "x": 0, "y": 0, "blur": 0, "spread": 2 }
+          ]
+        },
+        "selectMenu": {
+          "fill": "#0e1832dd",
+          "border": "#74fff42e",
+          "shadows": [
+            { "color": "#2ce6ff29", "x": 0, "y": 0, "blur": 18, "spread": 0 },
+            { "color": "#0fbdff23", "x": 0, "y": 16, "blur": 32, "spread": 0 }
+          ]
+        },
+        "selectOption": {
+          "text": "$text",
+          "border": "#dcfbff"
+        },
+        "selectSelected": {
+          "fill": "#48a7ff"
+        },
+        "selectSearchQuery": {
+          "text": "$text"
+        },
+        "selectOptionFocused": {
+          "fill": "#163e59e4"
+        }
+      }
+    }
+  }
+}

@@ -221,6 +221,75 @@ function Confirm-KeyboardFocus($Element, [IntPtr]$Handle, [string]$Label) {
     "Keyboard focus verified for '$Label'."
 }
 
+function Get-ButtonSemantics($Element, $Owned) {
+    $result = [ordered]@{ status = 'focus-changed' }
+    try {
+        $owner = $Owned.window.Current.ProcessId
+        $state = $Element.Current
+        $runtimeId = @($Element.GetRuntimeId())
+        $focused = [Windows.Automation.AutomationElement]::FocusedElement
+        if ($state.ProcessId -ne $owner -or [NarratorKeys]::GetForegroundWindow() -ne $Owned.handle -or
+            -not $focused -or ($focused.GetRuntimeId() -join ',') -ne ($runtimeId -join ',')) {
+            return $result
+        }
+
+        $bounds = $state.BoundingRectangle
+        $rectangle = $null
+        if (-not $bounds.IsEmpty) {
+            $rectangle = [ordered]@{ x = $bounds.X; y = $bounds.Y; width = $bounds.Width; height = $bounds.Height }
+        }
+        $patterns = @($Element.GetSupportedPatterns() | Sort-Object Id | ForEach-Object {
+            [ordered]@{ id = $_.Id; name = $_.ProgrammaticName }
+        })
+        $result = [ordered]@{
+            status = 'captured'
+            process_id = $owner
+            window_handle = $Owned.handle.ToInt64()
+            runtime_id = $runtimeId
+            focused_runtime_id = @($focused.GetRuntimeId())
+            native_window_handle = $state.NativeWindowHandle
+            name = $state.Name
+            class_name = $state.ClassName
+            framework_id = $state.FrameworkId
+            automation_id = $state.AutomationId
+            control_type = $state.ControlType.ProgrammaticName
+            is_enabled = $state.IsEnabled
+            is_keyboard_focusable = $state.IsKeyboardFocusable
+            has_keyboard_focus = $state.HasKeyboardFocus
+            is_control_element = $state.IsControlElement
+            is_content_element = $state.IsContentElement
+            is_offscreen = $state.IsOffscreen
+            bounds = $rectangle
+            managed_patterns = $patterns
+            raw_ancestors = @()
+        }
+
+        $walker = [Windows.Automation.TreeWalker]::RawViewWalker
+        $node = $Element
+        for ($depth = 0; $depth -lt 6; $depth++) {
+            $node = $walker.GetParent($node)
+            if (-not $node -or $node.Current.ProcessId -ne $owner) { break }
+            $ancestor = $node.Current
+            $result.raw_ancestors += [ordered]@{
+                runtime_id = @($node.GetRuntimeId())
+                native_window_handle = $ancestor.NativeWindowHandle
+                name = $ancestor.Name
+                class_name = $ancestor.ClassName
+                framework_id = $ancestor.FrameworkId
+                control_type = $ancestor.ControlType.ProgrammaticName
+                is_control_element = $ancestor.IsControlElement
+                is_content_element = $ancestor.IsContentElement
+                is_offscreen = $ancestor.IsOffscreen
+            }
+            if ($ancestor.NativeWindowHandle -eq $Owned.handle.ToInt64()) { break }
+        }
+    } catch {
+        $result.status = 'uia-error'
+        $result.error_type = $_.Exception.GetType().FullName
+    }
+    return $result
+}
+
 function Speak-FocusedControl {
     # Narrator+[ synchronizes its reader cursor to the system focus.
     [NarratorKeys]::Chord([byte[]]@(0x2D, 0xDB))
@@ -296,6 +365,7 @@ function Speak-StockWpf {
         invoke_pattern = $true
     }
     Speak-FocusedControl
+    $buttonSemantics[$label] = Get-ButtonSemantics $button $reference
 }
 
 function Read-Recap($Window, [int]$NarratorProcessId) {
@@ -321,6 +391,7 @@ $references = [Collections.Generic.List[Diagnostics.Process]]::new()
 $witness = $null
 $labels = @('Composition target', 'Open confirmation', 'Reference action')
 $focusChecks = [ordered]@{}
+$buttonSemantics = [ordered]@{}
 $checks = [ordered]@{
     own_window_title = $false; composition_target = $false; open_confirmation = $false
     reference_action = $false; windows_standard_before = $false; windows_standard_after = $false
@@ -372,6 +443,9 @@ try {
             focused_runtime_id = @([Windows.Automation.AutomationElement]::FocusedElement.GetRuntimeId())
         }
         Speak-FocusedControl
+        if ($label -ne 'Composition target') {
+            $buttonSemantics[$label] = Get-ButtonSemantics $element $owned
+        }
     }
 
     $referenceHandle = Speak-StockWinForms 'After'
@@ -426,6 +500,7 @@ try {
         $witness.Dispose()
     }
     $focusChecks | ConvertTo-Json -Depth 4 | Set-Content -Encoding UTF8 -LiteralPath (Join-Path $directory 'focus-checks.json')
+    $buttonSemantics | ConvertTo-Json -Depth 8 | Set-Content -Encoding UTF8 -LiteralPath (Join-Path $directory 'button-semantics.json')
     if ($fixture -and -not $fixture.HasExited) { Stop-Process -Id $fixture.Id -ErrorAction SilentlyContinue }
     foreach ($referenceProcess in $references) {
         if (-not $referenceProcess.HasExited) { Stop-Process -Id $referenceProcess.Id -ErrorAction SilentlyContinue }

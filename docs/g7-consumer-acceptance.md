@@ -443,6 +443,43 @@ theme/mode variants byte-for-byte to the previous shipped data. Verification
 now uses the common compiler without launching the Web showcase to build
 Native preset data.
 
+### Native history menus on X11
+
+DezirClip `030af68d` built against SDK `ba9a70d` opened a reviewed
+portable history menu with physical X11 pointer input. Keyboard navigation
+opened Privacy and Text transformations beside the root. The published
+beta.3 Service supplied the transformation actions, including To
+Uppercase. Escape restored the focus of each parent menu and then the
+main window. The isolated acceptance used the production MyGO
+`mygo-v1.0.0-beta.2-native-v4` toolkit stack. Its log SHA-256 is
+`c89b315b5010c320e2822bc2e5c0989557a84a98f091f8ffb78987a804b07a9a`.
+
+### Standalone browser windows
+
+DezirClip `030af68d` uses a metadata-only SDK entry for built-in theme IDs.
+Eight built-in and portable Quick Paste, region, hover-preview and
+pinned-preview cases made no request for the old loader or full per-theme
+CSS. Three saved CSS cases retained their compatibility requests and paint.
+All 59 computed paint and geometry checks matched. Fifty-six screenshots
+were pixel-identical. Repeated baseline renders also varied slightly in
+three Quick Paste images with blended colors. The request and appearance
+receipt SHA-256 is
+`6ad42c6e8dae1cf3d6e747db43f2b1375adce715e0f41d58e74581059e1c8be1`.
+
+### Main Web palette and settings appearance
+
+The scoped opt-in palette supplies regular Tauri's semantic paint and
+document font stacks. Across 48 History, Tags, Characters and Settings
+cases, 288 sampled elements retained their computed paint and geometry
+when the full theme stylesheet was blocked. Before the migration, the
+block affected 86 sampled elements. Forty-three normal-render screenshot
+pairs matched exactly. Five pairs with characters showed raster
+variations while the recorded geometry, font and paint matched. The
+matrix SHA-256 is
+`944f15a8fb2f27990ed27a51e3aa154e857e91e4bbc78a92c20498d06a68ab43`.
+The regular window still loads the compatibility theme styles used by
+other components and window materials.
+
 ### Integrated follow-on verification
 
 The SDK candidate at `9c8ac3d` passed the legacy suite and independent
@@ -459,6 +496,15 @@ Linux with the candidate SDK source. These are candidate checks.
 The later candidate at `0a13442` passed the same hosted profile in Ubuntu
 and Windows after integrating the authored fields and dialogs.
 [Hosted fields and dialog verification](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48016472680)
+
+The fully authored Native catalog and standalone Web host change at
+`ba9a70d` passed hosted Ubuntu and Windows verification. The downloaded
+Ubuntu React archive's SHA-256 matched its receipt
+`3103f76509c21eb632f802717be4d53d1f5dc7b4e3dc84b4eec1ae2f16042616`.
+A fresh Tauri build, full production browser smoke, and MyGo Web build
+passed with that exact archive.
+[Hosted integrated verification](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48031529929) ·
+[Verified Linux package](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48031529929/artifacts/16152964293)
 
 ### Published DezirClip preview
 

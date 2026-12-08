@@ -25,13 +25,17 @@ The published DezirClip `v0.3.0-beta.1` at `f388d5da` pins the `v0.5.0`
 React, Go Native and Go Presets packages. DezirClip `9235558e` pins all
 three `v0.6.1` packages. Its non-test React sources import 26 distinct
 `/components/*` paths in 56 statements. Its non-test Go sources contain 53
-files importing `ui-native/uikit`. GitHub code searches for the public React
-package and Native compatibility package returned no additional repository
-hits. These searches supplement the tracked consumer list.
+files importing `ui-native/uikit`. The published beta.3 source at
+`328d7c1a` has 13 non-test React files with `/components/*` imports and 54
+non-test Go files with `uikit` imports, including gallery fixtures. GitHub
+code searches for the public React package and Native compatibility package
+returned no additional repository hits. These searches supplement the
+tracked consumer list.
 [Published product](https://github.com/qiyuanhuakai/dezirclip/releases/tag/v0.3.0-beta.1) ·
-[Reviewed product source](https://github.com/qiyuanhuakai/dezirclip/tree/9235558edc5c7e8bc05aa2c0e87bcd1ea4851bef)
+[v0.6.1 consumer source](https://github.com/qiyuanhuakai/dezirclip/tree/9235558edc5c7e8bc05aa2c0e87bcd1ea4851bef) ·
+[Beta.3 consumer source](https://github.com/qiyuanhuakai/dezirclip/tree/328d7c1afeb31fd94b1fc11a5382a26042226fa7)
 
-| Compatibility path | Current consumers | Replacement |
+| Compatibility path | Consumers in the v0.6.1 audit | Replacement |
 | --- | --- | --- |
 | React `/components/*` | Settings call Field, Toggle, SectionCard, Slider, Choices, Disclosure, Help, Rail, Footer, Update, Capture, Data, Backup, HotkeyBinding and RemoveButton. The history and preview paths still use MatchHighlight, PreviewImage, PreviewText, PreviewToolbar, ScrollToTopButton, VideoPlayer and WheelHotZone. Tag and character views use TagToolbar, TagSuggestions, EmojiPicker and EmojiFavoriteTiles. TextField is shared across settings forms. | Use scoped fields, toggles, sliders, choices, disclosure, dialog and viewer actions. Keep product operations, settings layout and media lifecycle in the host. |
 | React `/styles/*`, `loadBuiltinTheme` and `/native-appearance` | Main, preview, settings, capture and quick-paste documents use component CSS and the explicit legacy theme loader. The WebView computes material input for the native surface through the old appearance entry. | Put product window geometry in product CSS and use scoped recipe paint. Keep their global stylesheet isolated for saved CSS themes. |
@@ -78,6 +82,39 @@ geometry, text inspection and PNG bytes matched in 112 cases, covering
 the six built-ins and the unknown-theme fallback, both modes and four
 gallery fixtures in the two repositories. The deprecated
 `Preset.ShowcasePadding` method remains callable for older consumers.
+
+### Native search and Quick Paste
+
+DezirClip `a9cbb9cb` composes the clipboard query field and filter group
+with the retained controls added in SDK `63dc28d`. The product owns the
+bound query, tag grammar, focus transitions and history actions. The
+software-rendered search and header fixtures matched the previous SDK in
+60 cases covering six presets, two modes and five interaction states.
+Tests use the production view to select a suggestion with the keyboard
+and verify that a reviewed portable field uses its authored fill while
+keeping the same filter selection and clearing behavior.
+
+DezirClip `a1f3c094` also uses the retained field and picker controls in
+list-style Quick Paste for a reviewed portable theme. A patched Linux
+x64 build of this change passed an isolated X11 exercise with the signed
+beta.3 Linux x64 package's CLI and Service. In both a saved CSS theme and
+a reviewed FlatWhite-derived recipe, a physical hotkey opened Quick
+Paste, real typing filtered the entries, Arrow Down kept focus in the
+query and Enter or a pointer click pasted the expected item into the
+original editor. The main window remained hidden. The acceptance archive
+`native-quickpaste-x11-receipt.tar.gz` has SHA-256
+`553599d8302e3834f33cd8a58dd24d68529df4a107c7d87626cc34fb91281973`.
+
+### Authored desktop notification paint
+
+SDK `e90d2a2` stores Tauri notification colors in all six theme author
+descriptions. DezirClip `26a799bb` projects those values into the
+notifications and reads authored overrides for reviewed portable themes.
+The saved CSS route still uses the legacy styles. Chromium produced
+identical paint, bounds and screenshot bytes in 36 comparisons across
+six themes, both modes and three background-opacity settings. The
+production browser smoke verifies notification paint for a saved CSS
+theme and for an applied portable theme.
 
 ### Published DezirClip preview
 

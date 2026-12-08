@@ -52,9 +52,12 @@ schedule of the consumers that own the surrounding behavior.
 ### Retirement status
 
 The React and Native source manifests in [DezirClip's v0.6.1 migration](https://github.com/qiyuanhuakai/dezirclip/commit/6de405bb138c618155a4bdd96d6f6d3a59c4c87c)
-pin the released packages. The shipped [DezirClip v0.3.0-beta.1](https://github.com/qiyuanhuakai/dezirclip/releases/tag/v0.3.0-beta.1)
-pins library `v0.5.0` and remains a compatibility consumer. The newer source
-also uses `/components/*`, explicit legacy styles and `uikit` in live views.
+pin the released packages. [DezirClip v0.3.0-beta.3](https://github.com/qiyuanhuakai/dezirclip/releases/tag/v0.3.0-beta.3)
+pins the released React, Native and Presets `v0.6.2` packages. It still
+uses `/components/*`, explicit legacy styles and `uikit` in production
+views. The follow-on source removes the React `/components/*` imports.
+The remaining compatibility dependencies and migrated scenes are tracked
+in the [consumer evidence](g7-consumer-acceptance.md#known-consumers).
 The component owners above can use the [React](../packages/ui-react/README.md)
 and [Native](../packages/ui-native/README.md) consumer examples and the
 [published package verification](verification.md#release-package-verification) to review

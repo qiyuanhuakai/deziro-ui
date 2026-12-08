@@ -2,6 +2,7 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { compileTheme } from "./compile-theme.mjs";
 import { compileWebMenuAppearance } from "./compile-web-menu-appearance.mjs";
+import { compileWebSelectAppearance } from "./compile-web-select-appearance.mjs";
 import { compileNativeBackupAppearance } from "./compile-native-backup-appearance.mjs";
 import { compileNativeCardAppearance } from "./compile-native-card-appearance.mjs";
 import { compileNativeCharacterAppearance } from "./compile-native-character-appearance.mjs";
@@ -33,15 +34,20 @@ for (const name of readdirSync(source).filter(name => name.endsWith(".json")).so
 }
 if (recipes.size === 0) throw new Error("No builtin theme descriptors found");
 
-const menuSource = new URL("../design/web-menu-appearance.json", import.meta.url);
-const menuOutput = new URL("../packages/ui-react/src/styles/preset-menu.css", import.meta.url);
-const menuData = compileWebMenuAppearance(JSON.parse(readFileSync(menuSource, "utf8")), recipes);
-if (check) {
-  if (readFileSync(menuOutput, "utf8") !== menuData) {
-    throw new Error(`Compiled Web menu appearance has drifted: ${menuOutput}`);
+for (const [family, compile] of [
+  ["menu", compileWebMenuAppearance],
+  ["select", compileWebSelectAppearance],
+]) {
+  const source = new URL(`../design/web-${family}-appearance.json`, import.meta.url);
+  const output = new URL(`../packages/ui-react/src/styles/preset-${family}.css`, import.meta.url);
+  const data = compile(JSON.parse(readFileSync(source, "utf8")), recipes);
+  if (check) {
+    if (readFileSync(output, "utf8") !== data) {
+      throw new Error(`Compiled Web ${family} appearance has drifted: ${output}`);
+    }
+  } else {
+    writeFileSync(output, data, "utf8");
   }
-} else {
-  writeFileSync(menuOutput, menuData, "utf8");
 }
 
 for (const [family, compile] of [

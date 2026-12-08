@@ -75,6 +75,15 @@ focus to the button after selection or Escape. A desktop settings form can
 opt in to its select variables with `appearance="desktop"` and
 `styles/components/desktop-select.css` from the package's styles export.
 
+Import `@deziro/ui-react/styles/preset-select.css` and set
+`data-deziro-preset-select` to a built-in recipe ID and `data-mode` to
+`light` or `dark` on the view containing the controls and their overlay
+host. The [authored select palette](../../design/web-select-appearance.json)
+supplies paint for both `Select` and searchable `ComboBox`. Use
+`--deziro-select-text`, `--deziro-select-muted`, `--deziro-select-accent`
+and `--deziro-select-opacity` to bind the palette to host appearance tokens.
+Opacity is a fraction from zero to one.
+
 `ComboBox` from the same entry accepts a label, a value, and searchable
 options. It matches each option's label and value with the packaged fuzzy
 index, which is created on the first search. An option can set `fontFamily`

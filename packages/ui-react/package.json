@@ -71,6 +71,7 @@
     "./styles/core.css": "./dist/styles/core.css",
     "./styles/field.css": "./dist/styles/field.css",
     "./styles/preset-menu.css": "./dist/styles/preset-menu.css",
+    "./styles/preset-select.css": "./dist/styles/preset-select.css",
     "./theme": {
       "types": "./dist/theme.d.ts",
       "import": "./dist/theme.js",

@@ -14,6 +14,11 @@ replacement examples pass. [v0.5.0 guide](https://github.com/qiyuanhuakai/deziro
 [v0.6.0 guide](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.6.0/docs/library-inventory.md#public-entry-points-and-migration) ·
 [Retirement policy](specs/general-purpose-multitheme-library.md#8-兼容与版本政策)
 
+DezirClip pins public `v0.6.2` in the current preview source. The preview
+keeps the public compatibility entries and saved CSS theme adapter.
+The library retirement requires its own migration proof and release.
+Performance comparison is outside this preview's acceptance scope.
+
 ## Known consumers
 
 The published DezirClip `v0.3.0-beta.1` at `f388d5da` pins the `v0.5.0`
@@ -198,6 +203,13 @@ Go package test suites passed with formal `v0.6.2`. The diagnostic
 archive `g7-9235-query-clear-diagnostic.tar.gz` retains the ninth
 launch and its scroll-up recovery. Its SHA-256 is
 `e2b927c30b6d519cd1ab57e1ec667ae8fe017df4d0651bdfc2bee5e190c24d2b`.
+
+The standard Linux x64 build of `4fd3e44b`, with published Native and
+Presets `v0.6.2`, also passed three isolated X11 functional runs. Each
+run used physical keyboard input to clear the search for row 82 and
+recovered the newest row 112 in the original window. The build identity,
+proof and logs are in `g7-4fd3-query-clear-live.tar.gz`, SHA-256
+`57a6eb909906a3ac78f1e73c68f97f6d3f65891c17b0c97501ff70bfc8eaac66`.
 
 ## Scoped Web bundle
 

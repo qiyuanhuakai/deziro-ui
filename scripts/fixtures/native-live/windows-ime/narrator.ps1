@@ -26,6 +26,15 @@ public static class NarratorKeys {
     [DllImport("user32.dll")] public static extern bool ShowWindowAsync(IntPtr hwnd, int command);
     [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(IntPtr hwnd, out uint pid);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetWindowText(IntPtr hwnd, StringBuilder title, int capacity);
+    [StructLayout(LayoutKind.Sequential)] private struct Rect { public int Left, Top, Right, Bottom; }
+    [StructLayout(LayoutKind.Sequential)] private struct Point { public int X, Y; }
+    [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr hwnd, out Rect rect);
+    [DllImport("user32.dll")] private static extern bool SetWindowPos(IntPtr hwnd, IntPtr after, int x, int y, int w, int h, uint flags);
+    [DllImport("user32.dll")] private static extern IntPtr WindowFromPoint(Point point);
+    [DllImport("user32.dll")] private static extern IntPtr GetAncestor(IntPtr hwnd, uint flags);
+    [DllImport("user32.dll")] private static extern bool SetCursorPos(int x, int y);
+    [DllImport("user32.dll")] private static extern bool GetCursorPos(out Point point);
+    [DllImport("user32.dll")] private static extern void mouse_event(uint flags, uint x, uint y, uint data, UIntPtr extra);
     private delegate bool EnumProc(IntPtr hwnd, IntPtr data);
     [DllImport("user32.dll")] private static extern bool EnumWindows(EnumProc callback, IntPtr data);
     [DllImport("user32.dll")] private static extern void keybd_event(byte key, byte scan, uint flags, UIntPtr extra);
@@ -45,6 +54,28 @@ public static class NarratorKeys {
             return false;
         }, IntPtr.Zero);
         return found;
+    }
+
+    public static bool ClickFixtureCaption(IntPtr hwnd, uint processId) {
+        uint owner;
+        GetWindowThreadProcessId(hwnd, out owner);
+        if (owner != processId || hwnd != FindFixtureWindow(processId)) return false;
+        const uint KeepBoundsAndActivation = 0x53; // NOACTIVATE, SHOWWINDOW, NOMOVE, NOSIZE
+        if (!SetWindowPos(hwnd, new IntPtr(-1), 0, 0, 0, 0, KeepBoundsAndActivation)) return false;
+        try {
+            Rect window;
+            if (!GetWindowRect(hwnd, out window) || window.Right - window.Left < 180 || window.Bottom - window.Top < 50) return false;
+            var caption = new Point { X = window.Left + 88, Y = window.Top + 18 };
+            if (!SetCursorPos(caption.X, caption.Y)) return false;
+            Point cursor;
+            if (!GetCursorPos(out cursor) || cursor.X != caption.X || cursor.Y != caption.Y ||
+                GetAncestor(WindowFromPoint(cursor), 2) != hwnd) return false;
+            mouse_event(0x02, 0, 0, 0, UIntPtr.Zero);
+            mouse_event(0x04, 0, 0, 0, UIntPtr.Zero);
+            return true;
+        } finally {
+            SetWindowPos(hwnd, new IntPtr(-2), 0, 0, 0, 0, KeepBoundsAndActivation);
+        }
     }
 
     public static void Chord(params byte[] keys) {
@@ -126,6 +157,10 @@ try {
 
     [void][NarratorKeys]::ShowWindowAsync($handle, 5)
     [void][NarratorKeys]::SetForegroundWindow($handle)
+    if ([NarratorKeys]::GetForegroundWindow() -ne $handle) {
+        Wait-For { [NarratorKeys]::ClickFixtureCaption($handle, [uint32]$fixture.Id) } `
+            'An owned fixture caption was not available to receive a focus click' | Out-Null
+    }
     Wait-For { [NarratorKeys]::GetForegroundWindow() -eq $handle } 'The Native fixture did not gain foreground' | Out-Null
     $window = [Windows.Automation.AutomationElement]::FromHandle($handle)
     if ($window.Current.ProcessId -ne $fixture.Id) { throw 'UI Automation returned a different fixture owner' }

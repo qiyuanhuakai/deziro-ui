@@ -1,4 +1,9 @@
 {
+  "retro": { "lightThumb": "#707070", "darkThumb": "#a0a0a0" },
+  "mica": { "lightThumb": "#707070", "darkThumb": "#c7ccd8" },
+  "acrylic": { "lightThumb": "#707070", "darkThumb": "#c7ccd8" },
+  "macos": { "lightThumb": "#636366", "darkThumb": "#a8abb4" },
+  "scifi": { "lightThumb": "#3f6d95", "darkThumb": "#7fc5df" },
   "liquid-glass": {
     "lightThumb": "#636366",
     "darkThumb": "#a1a1a6",

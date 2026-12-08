@@ -20,16 +20,16 @@ export interface TabsProps<ID extends string = string> {
   focusPanel?: boolean;
 }
 
-interface TabsPresentation<ID extends string> {
+export type TabsViewProps<ID extends string = string> = TabsProps<ID> & {
   listClassName?: string;
   panelClassName?: string;
   renderTab: (props: TriggerProps, selected: boolean) => ReactNode;
-}
+};
 
 export function TabsView<ID extends string>({
   label, tabs, value, onChange, activation = "manual", orientation = "horizontal", focusPanel = true,
   listClassName, panelClassName, renderTab,
-}: TabsProps<ID> & TabsPresentation<ID>) {
+}: TabsViewProps<ID>) {
   const id = useId();
   const [focused, setFocused] = useState<ID | null>(null);
   const controls = useRef(new Map<ID, HTMLButtonElement>());

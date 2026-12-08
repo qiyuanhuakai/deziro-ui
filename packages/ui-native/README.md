@@ -39,6 +39,10 @@ the mark and label.
 editor's height in the host layout. `kit.DialogWithClose` adds a labeled
 close action and applies the dialog's busy dismissal guard to it.
 
+`kit.Confirmation` composes a scrollable message with Cancel and Confirm.
+Cancel receives initial focus. Busy guards both actions, Close, Escape, and
+backdrop dismissal. The caller decides when a confirmed action closes.
+
 `kit.CommitField` selects the current value on focus and commits on Enter
 or blur. Bind its read-only predicate to pending saves. The caller validates,
 normalizes and persists the committed value.

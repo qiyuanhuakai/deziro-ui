@@ -44,11 +44,19 @@ func (k Kit) DialogWithOptions(c *ui.Context, open *ui.Signal[bool], options Dia
 // DialogWithClose adds a labeled close button to the dialog heading when
 // closeLabel is nonempty. Busy guards the close button and modal dismissal.
 func (k Kit) DialogWithClose(c *ui.Context, open *ui.Signal[bool], options DialogOptions, closeLabel string, body func()) {
+	k.dialog(c, open, options, closeLabel, false, body)
+}
+
+func (k Kit) dialog(c *ui.Context, open *ui.Signal[bool], options DialogOptions, closeLabel string, constrainHeight bool, body func()) {
 	DialogView(open, options, func(backdrop, panel ui.Element) {
 		backdrop.Style(style.Background(style.RGBA(0, 0, 0, 0.24)))
 		width := func() float32 { return min(448, max(0, c.Size().Get().Width-24)) }
 		k.surface(c, panel.Style(style.Width(width)), "dialog", true)
-		ui.Column().Style(style.Padding(16), style.Gap(8)).Children(func() {
+		contents := ui.Column().Style(style.Padding(16), style.Gap(8))
+		if constrainHeight {
+			contents.Style(style.MaxHeight(func() float32 { return max(0, c.Size().Get().Height-24) }))
+		}
+		contents.Children(func() {
 			if closeLabel == "" {
 				ui.Text(options.Title).Style(k.textStyle("dialog"))
 			} else {

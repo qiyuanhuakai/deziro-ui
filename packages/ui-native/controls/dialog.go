@@ -60,3 +60,35 @@ func DialogActions(options DialogActionsOptions, appearance DialogActionsAppeara
 		button("dialog-confirm", options.ConfirmLabel, true, confirmDisabled, options.OnConfirm)
 	})
 }
+
+// ConfirmationOptions describes a modal that asks the caller to accept an action.
+// The caller watches the open signal for dismissal and decides when confirmation closes it.
+type ConfirmationOptions struct {
+	DialogOptions
+	CloseLabel, Message, CancelLabel, ConfirmLabel string
+	OnConfirm                                      func()
+}
+
+// Confirmation initially focuses Cancel and keeps the actions outside the
+// scrollable message. Busy guards dismissal and both actions.
+func (k Kit) Confirmation(c *ui.Context, open *ui.Signal[bool], options ConfirmationOptions) {
+	busy := func() bool { return options.Busy != nil && options.Busy() }
+	k.dialog(c, open, options.DialogOptions, options.CloseLabel, true, func() {
+		ui.ScrollView().Style(style.Width(style.Fill), style.MinHeight(0), style.Shrink(1)).Children(func() {
+			ui.Text(options.Message).Style(style.Width(style.Fill), style.Wrap(true),
+				style.Font(func() string { return k.Theme(c).Font }),
+				style.TextColor(func() style.Color { return k.Theme(c).Text }))
+		})
+		DialogActions(DialogActionsOptions{
+			CancelLabel: options.CancelLabel, ConfirmLabel: options.ConfirmLabel,
+			FocusCancel: true,
+			OnCancel:    func() { open.Set(false) }, OnConfirm: options.OnConfirm,
+		}, DialogActionsAppearance{
+			Row: func(row ui.Element) { row.Style(style.Width(style.Fill), style.Wrap(true), style.Shrink(0)) },
+			Button: func(button ui.Element, label string, confirm bool) {
+				k.styleButton(c, button, ButtonOptions{Label: label, Primary: confirm}, false).
+					Disabled(func() bool { return busy() || confirm && options.OnConfirm == nil })
+			},
+		})
+	})
+}

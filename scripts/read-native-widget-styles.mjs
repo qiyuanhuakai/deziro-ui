@@ -35,18 +35,6 @@ const samples = [
   ["privacy-detection", "focus", {
     privacyPatternsFieldFocus: [".privacy-patterns-input"],
   }],
-  ["attachment-preview", "media", {
-    attachmentName: [".attachment-tile figcaption"], attachmentIcon: [".attachment-tile figcaption svg"],
-  }],
-  ["attachment-preview", "compact", { attachmentNameCompact: [".attachment-tile figcaption"] }],
-  ["history-image", "default", { attachmentImage: [".image-preview"] }],
-  ["history-image", "compact", { attachmentImageCompact: [".image-preview"] }],
-  ["history-image", "pending", { attachmentImagePending: [".image-preview-pending"] }],
-  ["history-image", "compact-pending", { attachmentImageCompactPending: [".image-preview-pending"] }],
-  ["history-image", "unavailable", { attachmentImageUnavailable: [".image-preview-unavailable"] }],
-  ["history-image", "compact-unavailable", { attachmentImageCompactUnavailable: [".image-preview-unavailable"] }],
-  ["history-image", "missing", { attachmentImageMissing: [".history-image-missing"] }],
-  ["history-image", "compact-missing", { attachmentImageCompactMissing: [".history-image-missing"] }],
   ["scroll-to-top", "default", { scrollToTop: [".scroll-top-button"] }],
   ["scroll-to-top", "hover", { scrollToTopHover: [".scroll-top-button"] }],
   ["settings-slider", "keyboard", { settingsRangeFocus: [".settings-view input[type=range]"] }],
@@ -284,9 +272,6 @@ function readStyles(sample) {
       ...(gradient ? { gradient: { angle: Number(gradient[1] ?? 180), from: color(gradient[2]), to: color(gradient[3]) } } : {}),
       ...(letterSpacing ? { letterSpacing } : {}),
       ...(lineHeight ? { lineHeight: Math.round(lineHeight * 1000) / 1000 } : {}),
-      ...(id.startsWith("attachmentImage") ? {
-        minWidth: number(style.minWidth), minHeight: number(style.minHeight), maxHeight: number(style.maxHeight),
-      } : {}),
       ...(historyContent ? {
         minHeightEm: Math.round(number(style.minHeight) / fontSize * 1000) / 1000,
         maxLines: number(style.webkitLineClamp),

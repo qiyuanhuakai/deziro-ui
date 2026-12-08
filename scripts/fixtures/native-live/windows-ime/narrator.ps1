@@ -1,0 +1,147 @@
+param(
+    [Parameter(Mandatory)]
+    [string]$FixtureDirectory
+)
+
+$ErrorActionPreference = 'Stop'
+if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or
+    $env:RUNNER_ARCH -ne 'ARM64' -or -not [Environment]::UserInteractive -or
+    (Get-Process -Id $PID).SessionId -eq 0) {
+    throw 'Speech acceptance requires a disposable interactive GitHub-hosted Windows 11 ARM64 runner'
+}
+
+$directory = (Resolve-Path -LiteralPath $FixtureDirectory).Path
+$systemNarrator = Join-Path $env:WINDIR 'System32\Narrator.exe'
+if (-not (Test-Path -LiteralPath $systemNarrator -PathType Leaf)) { throw 'Windows Narrator is unavailable' }
+if (Get-Process -Name Narrator -ErrorAction SilentlyContinue) { throw 'Narrator is already running' }
+
+Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+Add-Type @'
+using System;
+using System.Runtime.InteropServices;
+public static class NarratorKeys {
+    [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+    [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hwnd);
+    [DllImport("user32.dll")] private static extern void keybd_event(byte key, byte scan, uint flags, UIntPtr extra);
+
+    public static void Chord(params byte[] keys) {
+        for (int i = 0; i < keys.Length; ++i) Press(keys[i], false);
+        for (int i = keys.Length - 1; i >= 0; --i) Press(keys[i], true);
+    }
+
+    private static void Press(byte key, bool release) {
+        uint flags = release ? 2u : 0u;
+        if (key == 0x2D || key == 0x5B) flags |= 1u;
+        keybd_event(key, 0, flags, UIntPtr.Zero);
+    }
+}
+'@
+
+function Wait-For([scriptblock]$Condition, [string]$Failure, [int]$Seconds = 12) {
+    $clock = [Diagnostics.Stopwatch]::StartNew()
+    while ($clock.Elapsed.TotalSeconds -lt $Seconds) {
+        try {
+            $result = & $Condition
+            if ($result) { return $result }
+        } catch [Windows.Automation.ElementNotAvailableException] {
+            # The owned native window may still be constructing its control tree.
+        }
+        Start-Sleep -Milliseconds 100
+    }
+    throw $Failure
+}
+
+function Owned-Windows([int]$ProcessId) {
+    $filter = [Windows.Automation.PropertyCondition]::new(
+        [Windows.Automation.AutomationElement]::ProcessIdProperty, $ProcessId)
+    [Windows.Automation.AutomationElement]::RootElement.FindAll([Windows.Automation.TreeScope]::Children, $filter)
+}
+
+function Find-Control($Window, [string]$Label) {
+    $filter = [Windows.Automation.PropertyCondition]::new(
+        [Windows.Automation.AutomationElement]::NameProperty, $Label)
+    $Window.FindFirst([Windows.Automation.TreeScope]::Descendants, $filter)
+}
+
+function Read-Recap($Window, [int]$NarratorProcessId) {
+    if ($Window.Current.ProcessId -ne $NarratorProcessId) { throw 'Speech Recap belongs to a different process' }
+    $descendants = $Window.FindAll([Windows.Automation.TreeScope]::Descendants, [Windows.Automation.Condition]::TrueCondition)
+    foreach ($element in $descendants) {
+        if ($element.Current.ProcessId -ne $NarratorProcessId) { continue }
+        $element.Current.Name
+        $pattern = $null
+        if ($element.TryGetCurrentPattern([Windows.Automation.TextPattern]::Pattern, [ref]$pattern)) {
+            $pattern.DocumentRange.GetText(16000)
+        }
+        if ($element.TryGetCurrentPattern([Windows.Automation.ValuePattern]::Pattern, [ref]$pattern)) {
+            $pattern.Current.Value
+        }
+    }
+}
+
+$narrator = $null
+$fixture = $null
+try {
+    # Use the system shortcut so Windows launches its built-in UIAccess reader.
+    [NarratorKeys]::Chord([byte[]]@(0x5B, 0x11, 0x0D))
+    $narrator = Wait-For {
+        Get-Process -Name Narrator -ErrorAction SilentlyContinue |
+            Where-Object Path -eq $systemNarrator | Select-Object -First 1
+    } 'The Windows Narrator process did not start'
+
+    $env:DZC_IME_FIXTURE_CONTROL = Join-Path $directory 'control.txt'
+    Set-Content -LiteralPath $env:DZC_IME_FIXTURE_CONTROL -Value ''
+    $fixture = Start-Process -FilePath (Join-Path $directory 'probe.exe') -PassThru -WindowStyle Hidden `
+        -RedirectStandardOutput (Join-Path $directory 'fixture.stdout') `
+        -RedirectStandardError (Join-Path $directory 'fixture.stderr')
+    $window = Wait-For {
+        $fixture.Refresh()
+        if ($fixture.HasExited) { throw 'Native fixture exited while opening its window' }
+        Owned-Windows $fixture.Id | Where-Object { $_.Current.Name -match '^Deziro .+ Windows IME Acceptance$' } |
+            Select-Object -First 1
+    } 'The owned Native fixture window was not found'
+
+    $handle = [IntPtr]$window.Current.NativeWindowHandle
+    [void][NarratorKeys]::SetForegroundWindow($handle)
+    Wait-For { [NarratorKeys]::GetForegroundWindow() -eq $handle } 'The Native fixture did not gain foreground' | Out-Null
+
+    foreach ($label in @('Composition target', 'Open confirmation')) {
+        $element = Wait-For { Find-Control $window $label } "Native control '$label' is missing"
+        $element.SetFocus()
+        Wait-For { $element.Current.HasKeyboardFocus -and [NarratorKeys]::GetForegroundWindow() -eq $handle } `
+            "Native control '$label' did not take keyboard focus" | Out-Null
+        # Narrator+Tab asks Narrator to speak the focused control.
+        [NarratorKeys]::Chord([byte[]]@(0x2D, 0x09))
+        Start-Sleep -Milliseconds 750
+    }
+
+    if ([NarratorKeys]::GetForegroundWindow() -ne $handle) { throw 'The Native fixture lost foreground' }
+    # Narrator+Alt+X opens Microsoft's spoken-text history.
+    [NarratorKeys]::Chord([byte[]]@(0x2D, 0x12, 0x58))
+    $recap = Wait-For {
+        Owned-Windows $narrator.Id | Where-Object { $_.Current.Name -eq 'Speech recap' } | Select-Object -First 1
+    } 'Windows Narrator did not expose its Speech Recap window'
+
+    $labels = @('Composition target', 'Open confirmation')
+    Wait-For {
+        $speech = (Read-Recap $recap $narrator.Id) -join "`n"
+        foreach ($label in $labels) {
+            if ($speech -notmatch "(?i)(?<!\p{L})$([regex]::Escape($label))(?!\p{L})") { return $false }
+        }
+        return $true
+    } 'Narrator Speech Recap did not contain both exact Native control labels' | Out-Null
+
+    [pscustomobject]@{
+        result = 'passed'
+        windows_build = [Environment]::OSVersion.Version.ToString()
+        narrator_version = (Get-Item -LiteralPath $systemNarrator).VersionInfo.FileVersion
+        narrator_process_id = $narrator.Id
+        recap_process_id = $recap.Current.ProcessId
+        fixture_process_id = $fixture.Id
+        spoken_labels = $labels
+    } | ConvertTo-Json | Set-Content -Encoding UTF8 -LiteralPath (Join-Path $directory 'speech-receipt.json')
+    'Windows Narrator Speech Recap contains both exact Native control labels.'
+} finally {
+    if ($fixture -and -not $fixture.HasExited) { Stop-Process -Id $fixture.Id -ErrorAction SilentlyContinue }
+    if ($narrator -and -not $narrator.HasExited) { Stop-Process -Id $narrator.Id -ErrorAction SilentlyContinue }
+}

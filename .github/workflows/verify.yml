@@ -3,12 +3,21 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Verification to run
+        type: choice
+        required: true
+        default: legacy
+        options: [legacy, windows-narrator]
 
 permissions:
   contents: read
 
 jobs:
   legacy:
+    if: github.event_name != 'workflow_dispatch' || inputs.profile == 'legacy'
     name: Legacy consumers (${{ matrix.os }})
     strategy:
       fail-fast: false
@@ -41,4 +50,47 @@ jobs:
           name: tested-react-${{ runner.os }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/tested-react/
           if-no-files-found: error
+          retention-days: 14
+
+  windows-narrator:
+    if: github.event_name == 'workflow_dispatch' && inputs.profile == 'windows-narrator'
+    name: Native Windows Narrator Speech Recap
+    runs-on: windows-11-arm
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: scripts/fixtures/native-live/windows-ime
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: scripts/fixtures/native-live/windows-ime/go.mod
+          cache-dependency-path: scripts/fixtures/native-live/windows-ime/go.sum
+      - name: Build independent Native fixture and record its module identity
+        shell: pwsh
+        env:
+          GOARCH: arm64
+          GOWORK: 'off'
+          GOTOOLCHAIN: local
+        run: |
+          $evidence = Join-Path $env:RUNNER_TEMP 'native-narrator'
+          New-Item -ItemType Directory -Path $evidence | Out-Null
+          $binary = Join-Path $evidence 'probe.exe'
+          go build -mod=readonly -trimpath -o $binary .
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          go version -m $binary | Set-Content -LiteralPath (Join-Path $evidence 'build-identity.txt')
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          (Get-FileHash -Algorithm SHA256 -LiteralPath $binary).Hash | Set-Content -LiteralPath (Join-Path $evidence 'fixture-sha256.txt')
+      - name: Read the exact labels from the built-in Narrator speech history
+        shell: pwsh
+        run: powershell -NoProfile -STA -File ./narrator.ps1 -FixtureDirectory (Join-Path $env:RUNNER_TEMP 'native-narrator')
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-narrator-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/native-narrator/*.txt
+            ${{ runner.temp }}/native-narrator/*.json
+            ${{ runner.temp }}/native-narrator/fixture.std*
+          if-no-files-found: warn
           retention-days: 14

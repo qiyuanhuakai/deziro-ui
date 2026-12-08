@@ -15,6 +15,7 @@ import { compileNativeMediaAppearance } from "./compile-native-media-appearance.
 import { compileNativeMenuAppearance } from "./compile-native-menu-appearance.mjs";
 import { compileNativeModalAppearance } from "./compile-native-modal-appearance.mjs";
 import { compileNativePreviewAppearance } from "./compile-native-preview-appearance.mjs";
+import { compileNativeSearchCompatibilityAppearance } from "./compile-native-search-compatibility-appearance.mjs";
 import { compileNativeSearchAppearance } from "./compile-native-search-appearance.mjs";
 import { compileNativeSwitchAppearance } from "./compile-native-switch-appearance.mjs";
 import { compileNativeTagAppearance } from "./compile-native-tag-appearance.mjs";
@@ -58,6 +59,7 @@ for (const [family, compile] of [
 
 for (const [family, compile] of [
   ["search", compileNativeSearchAppearance],
+  ["search-compatibility", compileNativeSearchCompatibilityAppearance],
   ["backup", compileNativeBackupAppearance],
   ["header", compileNativeHeaderAppearance],
   ["switch", compileNativeSwitchAppearance],

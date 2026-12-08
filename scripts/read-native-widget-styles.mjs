@@ -7,30 +7,6 @@ const samples = [
     settingsRangeTrack: ["[data-slider-sample=track]"], settingsRangeThumb: ["[data-slider-sample=thumb]"],
     settingsRangeFill: ["[data-slider-sample=fill]"],
   }],
-  ["clipboard-search", "default", {
-    headerSearch: [".search-container"], headerFilters: [".clipboard-search-types"],
-    headerFilter: [".clipboard-search-types .btn-icon"],
-  }],
-  ["clipboard-search", "selected", { headerFilterSelected: [".clipboard-search-types .btn-icon.active"] }],
-  ["filters", "default", {
-    filter: [".filter-chip:nth-child(3)"],
-    filterSelected: [".filter-chip--active"],
-    filterAction: [".filter-chip--action"],
-  }],
-  ["search-bar", "default", {
-    searchInput: [".search-bar__input"], searchIcon: [".search-bar__icon"],
-    searchModes: [".search-bar__mode"],
-    searchMode: [".search-bar__mode-btn:nth-child(2)"],
-    searchModeSelected: [".search-bar__mode-btn--active"],
-    searchModeIcon: [".search-bar__mode-icon"],
-    searchModeLabel: [".search-bar__mode-label"],
-  }],
-  ["search-bar", "loading", { searchSpinner: [".search-bar__spinner"] }],
-  ["search-bar", "error", { searchError: [".search-bar__error"] }],
-  ["search-bar", "filled", { searchCount: [".search-bar__count"], searchClear: [".search-bar__clear"] }],
-  ["highlight", "default", { mark: [".match-highlight mark"], match: [".match-highlight"] }],
-  ["search-history", "default", { history: [".search-history"], historyItem: [".search-history__item"], historyIcon: [".search-history__icon"] }],
-  ["search-history", "empty", { historyEmpty: [".search-history__empty"] }],
   ["disclosure", "expanded", { disclosureContent: [".settings-disclosure > div:not([hidden])"] }],
   ["help", "default", { help: [".setting-help-button"] }],
   ["help", "expanded", { helpText: [".setting-help-text"], helpActive: [".setting-help-button"] }],
@@ -252,10 +228,6 @@ export async function readNativeWidgetStyles(page, url, theme, mode) {
       await page.getByRole("button", { name: "Scroll to top" }).hover();
     }
     await page.addStyleTag({ content: "*, *::before, *::after { transition: none !important; animation: none !important; }" });
-    if (fixture === "clipboard-search" && state === "selected") {
-      await page.getByRole("button", { name: "图片" }).click();
-      await page.mouse.move(450, 390);
-    }
     if (fixture === "disclosure" && state === "expanded") {
       await page.getByRole("button", { name: "Software updates" }).click();
     }

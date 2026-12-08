@@ -22,6 +22,9 @@ var widgetJSON []byte
 //go:embed builtin-search-appearance.json
 var searchJSON []byte
 
+//go:embed builtin-search-compatibility-appearance.json
+var searchCompatibilityJSON []byte
+
 //go:embed builtin-backup-appearance.json
 var backupJSON []byte
 
@@ -88,7 +91,7 @@ var widgets = builtinWidgets()
 func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 	catalog := decode[map[string]theme.WidgetStyle](widgetJSON)
 	for _, authored := range [][]byte{
-		searchJSON, backupJSON, headerJSON, switchJSON, cardJSON, cardActionsJSON,
+		searchJSON, searchCompatibilityJSON, backupJSON, headerJSON, switchJSON, cardJSON, cardActionsJSON,
 		characterJSON, fieldJSON, modalJSON, menuJSON, tagJSON, previewJSON,
 		settingsJSON, mediaJSON, selectJSON, feedbackJSON, historyDetailsJSON, privacyJSON,
 		hotkeyJSON,

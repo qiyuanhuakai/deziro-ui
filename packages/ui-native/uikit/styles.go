@@ -129,49 +129,16 @@ func (k Kit) WithSurfaceOpacityReader(read func() int) Kit {
 }
 
 var (
-	materialColor     = widgetpaint.MaterialColor
-	styleColor        = widgetpaint.Color
-	boundWidgetPaint  = widgetpaint.Bound
-	widgetPaint       = widgetpaint.Attrs
-	liveMaterialStyle = widgetpaint.Live
-	widgetStatePaint  = widgetpaint.State
-	widgetText        = widgetpaint.Text
+	paint              = widgetpaint.Paint
+	materialPaintColor = widgetpaint.MaterialColorReader
+	materialColor      = widgetpaint.MaterialColor
+	styleColor         = widgetpaint.Color
+	boundWidgetPaint   = widgetpaint.Bound
+	widgetPaint        = widgetpaint.Attrs
+	liveMaterialStyle  = widgetpaint.Live
+	widgetStatePaint   = widgetpaint.State
+	widgetText         = widgetpaint.Text
 )
-
-func materialPaintColor(base [4]uint8, values *theme.ColorRange, read func() int) func() s.Color {
-	if values == nil || read == nil {
-		return nil
-	}
-	return func() s.Color {
-		percent := min(100, max(0, read()))
-		if percent == 65 {
-			return styleColor(base)
-		}
-		return styleColor(materialColor(base, values, percent))
-	}
-}
-
-func paint(element ui.Element, style theme.WidgetStyle) ui.Element {
-	element.Style(boundWidgetPaint(style, nil))
-	if style.BackdropBlur > 0 {
-		strength := float32(1)
-		if style.BackdropBlurOpacity != nil {
-			strength = *style.BackdropBlurOpacity
-		}
-		material := glassMaterial{
-			radius: style.BackdropBlur, strength: strength, tint: styleColor(style.Fill), gradient: style.Gradient,
-		}
-		if tint := materialPaintColor(style.Fill, style.FillRange, style.MaterialOpacity()); tint != nil && material.gradient == nil {
-			ui.Effect(func() {
-				material.tint = tint()
-				element.Material(material)
-			})
-		} else {
-			element.Material(material)
-		}
-	}
-	return element
-}
 
 func paintTextField(element ui.Element, style theme.WidgetStyle) ui.Element {
 	return paint(element, style).Style(widgetpaint.FieldPadding(style))

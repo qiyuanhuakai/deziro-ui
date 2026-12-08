@@ -14,7 +14,7 @@ function compileStyle(source) {
   };
 }
 
-export function compileNativeMenuAppearance({ common, roles, themes }, recipes) {
+export function compileNativeMenuAppearance({ common, roles, themes }, recipes, palette) {
   if (Object.keys(themes).length !== recipes.size || ![...recipes.keys()].every(id => themes[id])) {
     throw new Error("Native menu appearance must cover all built-in themes");
   }
@@ -27,9 +27,12 @@ export function compileNativeMenuAppearance({ common, roles, themes }, recipes) 
         throw new Error(`Invalid Native menu appearance for ${id}/${mode}`);
       }
       const font = recipe.modes[mode].tokens.fontFamilies.join(", ");
-      output[id][mode] = Object.fromEntries(Object.entries(roles).map(([name, base]) => [
-        name, compileStyle({ ...common, ...base, font, ...appearance[name] }),
-      ]));
+      output[id][mode] = {
+        transitionMs: palette[id][mode].TransitionMs,
+        ...Object.fromEntries(Object.entries(roles).map(([name, base]) => [
+          name, compileStyle({ ...common, ...base, font, ...appearance[name] }),
+        ])),
+      };
     }
   }
   return output;

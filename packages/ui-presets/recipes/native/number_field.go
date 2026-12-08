@@ -15,20 +15,25 @@ import (
 // owns the returned paint data.
 func NumberField(id, mode string) theme.NumberFieldAppearance {
 	catalog := fieldappearance.Catalog()
+	id, mode = builtinMode(catalog, id, mode)
+	fields := catalog[id][mode]
+	return theme.NumberFieldAppearance{
+		Normal: cloneWidgetStyle(fields.NumberField), Focused: cloneWidgetStyle(fields.NumberFieldFocus),
+		TransitionMs: fields.TransitionMs,
+	}
+}
+
+func builtinMode[T any](catalog map[string]map[string]T, id, mode string) (string, string) {
 	if catalog[id] == nil {
 		id = "mica"
 	}
 	if mode != "dark" {
 		mode = "light"
 	}
-	fields := catalog[id][mode]
-	return theme.NumberFieldAppearance{
-		Normal: cloneFieldStyle(fields.NumberField), Focused: cloneFieldStyle(fields.NumberFieldFocus),
-		TransitionMs: fields.TransitionMs,
-	}
+	return id, mode
 }
 
-func cloneFieldStyle(style theme.WidgetStyle) theme.WidgetStyle {
+func cloneWidgetStyle(style theme.WidgetStyle) theme.WidgetStyle {
 	style.BorderWidths = cloneValue(style.BorderWidths)
 	style.CornerRadii = cloneValue(style.CornerRadii)
 	style.Outline = cloneValue(style.Outline)

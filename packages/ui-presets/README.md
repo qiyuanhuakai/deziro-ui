@@ -38,6 +38,11 @@ and focus paint, pass `recipes/native.NumberField(id, mode)` as the
 `Appearance` in `controls.NumberFieldOptions`, then call
 `controls.CommitNumberField`. The host validates and saves the value.
 
+For an authored two-level context menu, return `recipes/native.ContextMenu(id, mode)`
+from `controls.ContextMenuOptions.Appearance` when calling
+`controls.AttachStyledContextMenu`. The appearance and actions resolve when
+the menu opens.
+
 ## Legacy catalogs
 
 The top-level `presets` package provides the built-in catalogs and the

@@ -36,6 +36,17 @@ type NumberFieldAppearance struct {
 	TransitionMs    int
 }
 
+// MenuLevelAppearance holds one menu panel and its resting and active rows.
+type MenuLevelAppearance struct {
+	Panel, Item, ActiveItem WidgetStyle
+}
+
+// ContextMenuAppearance holds the two menu levels and their color transition.
+type ContextMenuAppearance struct {
+	Root, Submenu MenuLevelAppearance
+	TransitionMs  int
+}
+
 type WidgetStyle struct {
 	BackdropBlur  float32
 	BorderWidths  *[4]float32

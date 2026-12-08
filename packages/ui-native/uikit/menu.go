@@ -1,9 +1,9 @@
 package uikit
 
 import (
-	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/menutree"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
 type MenuAction struct {
@@ -43,23 +43,17 @@ func (k Kit) TagToolbarMenu(c *ui.Context, state *ContextMenu, action HeaderActi
 }
 
 func (k Kit) menuPopup(c *ui.Context, menu *ui.MenuParts, actions func() []MenuAction, place ui.Placement) {
-	rootStyle, childStyle := k.style("contextMenu"), k.style("contextSubmenu")
-	menu.Popup(func(rootPanel ui.Element) {
-		fit := menutree.FitPanels(c, rootPanel, rootStyle.Width, childStyle.Width)
-		menutree.Draw(menu, rootPanel, attachedMenuActions(actions()), menutree.Skin{
-			Panel: func(panel ui.Element, submenu, sideBySide bool) {
-				appearance := rootStyle
-				if submenu {
-					appearance = childStyle
-				}
-				paint(panel, appearance)
-				fit(panel, submenu, sideBySide)
+	menutree.PaintedPopup(c, menu, place, func() theme.ContextMenuAppearance {
+		return theme.ContextMenuAppearance{
+			Root: theme.MenuLevelAppearance{
+				Panel: k.style("contextMenu"), Item: k.style("contextMenuItem"), ActiveItem: k.style("contextMenuItemActive"),
 			},
-			Item: func(row ui.Element, action menutree.Action, submenu bool) {
-				k.paintContextMenuItem(c, row, action, submenu)
+			Submenu: theme.MenuLevelAppearance{
+				Panel: k.style("contextSubmenu"), Item: k.style("contextSubmenuItem"), ActiveItem: k.style("contextSubmenuItemActive"),
 			},
-		})
-	}, place)
+			TransitionMs: k.palette().TransitionMs,
+		}
+	}, func() []menutree.Action { return attachedMenuActions(actions()) })
 }
 
 func attachedMenuActions(actions []MenuAction) []menutree.Action {
@@ -76,26 +70,4 @@ func attachedMenuActions(actions []MenuAction) []menutree.Action {
 		}
 	}
 	return rows
-}
-
-func (k Kit) paintContextMenuItem(c *ui.Context, item ui.Element, action menutree.Action, submenu bool) {
-	widget := "contextMenuItem"
-	if submenu {
-		widget = "contextSubmenuItem"
-	}
-	normal, active := k.style(widget), k.style(widget+"Active")
-	item.Style(s.Width(s.Percent(100)), s.MinHeight(normal.Height), s.Align(s.Center), s.Gap(4), s.Cursor(actionCursor(action.Unavailable())))
-	k.animatePaint(item, normal)
-	paint(item, normal).Style(widgetStatePaint(s.Focused, active), widgetStatePaint(s.Hover, active)).Children(func() {
-		color := func() s.Color {
-			if action.Unavailable() {
-				return s.Palette.TextMuted
-			}
-			return styleColor(normal.Text)
-		}
-		text(c, action.Label, normal).Style(s.Grow(1), s.MinWidth(0), s.TextColor(color)).PassThrough(true)
-		if action.Branch() {
-			ui.Icon(chevronRight).Style(s.Width(14), s.Height(14), s.Shrink(0), s.TextColor(color)).PassThrough(true)
-		}
-	})
 }

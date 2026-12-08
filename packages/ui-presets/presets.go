@@ -12,6 +12,7 @@ import (
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/uikit"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/fieldappearance"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/menuappearance"
 )
 
 //go:embed builtin-presets.json
@@ -43,9 +44,6 @@ var characterJSON []byte
 
 //go:embed builtin-modal-appearance.json
 var modalJSON []byte
-
-//go:embed builtin-menu-appearance.json
-var menuJSON []byte
 
 //go:embed builtin-tag-appearance.json
 var tagJSON []byte
@@ -115,9 +113,18 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 			})
 		}
 	}
+	for name, modes := range menuappearance.Catalog() {
+		for mode, menu := range modes {
+			add(name, mode, map[string]theme.WidgetStyle{
+				"contextMenu": menu.ContextMenu, "contextMenuItem": menu.ContextMenuItem,
+				"contextMenuItemActive": menu.ContextMenuItemActive, "contextSubmenu": menu.ContextSubmenu,
+				"contextSubmenuItem": menu.ContextSubmenuItem, "contextSubmenuItemActive": menu.ContextSubmenuItemActive,
+			})
+		}
+	}
 	for _, authored := range [][]byte{
 		searchJSON, searchCompatibilityJSON, backupJSON, headerJSON, switchJSON, cardJSON, cardActionsJSON,
-		characterJSON, modalJSON, menuJSON, tagJSON, previewJSON, settingsJSON, mediaJSON, selectJSON,
+		characterJSON, modalJSON, tagJSON, previewJSON, settingsJSON, mediaJSON, selectJSON,
 		feedbackJSON, historyDetailsJSON, privacyJSON, hotkeyJSON, supportJSON,
 	} {
 		for name, modes := range decode[map[string]theme.WidgetStyle](authored) {

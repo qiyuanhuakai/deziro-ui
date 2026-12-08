@@ -81,7 +81,7 @@ for (const [family, compile] of [
   writeAppearance(output, data);
 }
 
-for (const [family, compile] of [
+for (const [family, compile, destination] of [
   ["search", compileNativeSearchAppearance],
   ["search-compatibility", compileNativeSearchCompatibilityAppearance],
   ["backup", compileNativeBackupAppearance],
@@ -90,9 +90,9 @@ for (const [family, compile] of [
   ["card", compileNativeCardAppearance],
   ["card-actions", compileNativeCardActionsAppearance],
   ["character", compileNativeCharacterAppearance],
-  ["field", (source, recipes) => compileNativeFieldAppearance(source, recipes, palette)],
+  ["field", (source, recipes) => compileNativeFieldAppearance(source, recipes, palette), "internal/fieldappearance/appearance.json"],
   ["modal", compileNativeModalAppearance],
-  ["menu", compileNativeMenuAppearance],
+  ["menu", (source, recipes) => compileNativeMenuAppearance(source, recipes, palette), "internal/menuappearance/appearance.json"],
   ["tag", compileNativeTagAppearance],
   ["preview", compileNativePreviewAppearance],
   ["media", compileNativeMediaAppearance],
@@ -106,9 +106,7 @@ for (const [family, compile] of [
 ]) {
   const source = new URL(`../design/native-${family}-appearance.json`, import.meta.url);
   const appearance = compile(JSON.parse(readFileSync(source, "utf8")), recipes, family);
-  const output = new URL(family === "field"
-    ? "../packages/ui-presets/internal/fieldappearance/appearance.json"
-    : `../packages/ui-presets/builtin-${family}-appearance.json`, import.meta.url);
+  const output = new URL("../packages/ui-presets/" + (destination ?? `builtin-${family}-appearance.json`), import.meta.url);
   const data = JSON.stringify(appearance, null, 2)
     .replace(/\[\s+(-?\d[\d.,\s-]*)\]/g, (_, numbers) => "[" + numbers.trim().replace(/\s+/g, " ") + "]") + "\n";
   if (check) {

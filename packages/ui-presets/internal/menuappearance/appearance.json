@@ -1,6 +1,7 @@
 {
   "acrylic": {
     "light": {
+      "transitionMs": 120,
       "contextMenu": {
         "opacity": 1,
         "uppercase": false,
@@ -105,6 +106,7 @@
       }
     },
     "dark": {
+      "transitionMs": 120,
       "contextMenu": {
         "opacity": 1,
         "uppercase": false,
@@ -211,6 +213,7 @@
   },
   "macos": {
     "light": {
+      "transitionMs": 120,
       "contextMenu": {
         "opacity": 1,
         "uppercase": false,
@@ -315,6 +318,7 @@
       }
     },
     "dark": {
+      "transitionMs": 120,
       "contextMenu": {
         "opacity": 1,
         "uppercase": false,
@@ -421,6 +425,7 @@
   },
   "liquid-glass": {
     "light": {
+      "transitionMs": 120,
       "contextMenu": {
         "opacity": 1,
         "uppercase": false,
@@ -585,6 +590,7 @@
       }
     },
     "dark": {
+      "transitionMs": 120,
       "contextMenu": {
         "opacity": 1,
         "uppercase": false,
@@ -775,6 +781,7 @@
   },
   "mica": {
     "light": {
+      "transitionMs": 120,
       "contextMenu": {
         "opacity": 1,
         "uppercase": false,
@@ -879,6 +886,7 @@
       }
     },
     "dark": {
+      "transitionMs": 120,
       "contextMenu": {
         "opacity": 1,
         "uppercase": false,
@@ -985,6 +993,7 @@
   },
   "retro": {
     "light": {
+      "transitionMs": 120,
       "contextMenu": {
         "opacity": 1,
         "uppercase": false,
@@ -1089,6 +1098,7 @@
       }
     },
     "dark": {
+      "transitionMs": 120,
       "contextMenu": {
         "opacity": 1,
         "uppercase": false,
@@ -1195,6 +1205,7 @@
   },
   "scifi": {
     "light": {
+      "transitionMs": 120,
       "contextMenu": {
         "opacity": 1,
         "uppercase": false,
@@ -1307,6 +1318,7 @@
       }
     },
     "dark": {
+      "transitionMs": 120,
       "contextMenu": {
         "opacity": 1,
         "uppercase": false,

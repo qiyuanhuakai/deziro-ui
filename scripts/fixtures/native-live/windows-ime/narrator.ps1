@@ -18,11 +18,34 @@ if (Get-Process -Name Narrator -ErrorAction SilentlyContinue) { throw 'Narrator 
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
 Add-Type @'
 using System;
+using System.Text;
 using System.Runtime.InteropServices;
 public static class NarratorKeys {
     [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
     [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hwnd);
+    [DllImport("user32.dll")] public static extern bool ShowWindowAsync(IntPtr hwnd, int command);
+    [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(IntPtr hwnd, out uint pid);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetWindowText(IntPtr hwnd, StringBuilder title, int capacity);
+    private delegate bool EnumProc(IntPtr hwnd, IntPtr data);
+    [DllImport("user32.dll")] private static extern bool EnumWindows(EnumProc callback, IntPtr data);
     [DllImport("user32.dll")] private static extern void keybd_event(byte key, byte scan, uint flags, UIntPtr extra);
+
+    public static IntPtr FindFixtureWindow(uint processId) {
+        IntPtr found = IntPtr.Zero;
+        EnumWindows((hwnd, data) => {
+            uint owner;
+            GetWindowThreadProcessId(hwnd, out owner);
+            if (owner != processId) return true;
+            var title = new StringBuilder(256);
+            GetWindowText(hwnd, title, title.Capacity);
+            string name = title.ToString();
+            if (!name.StartsWith("Deziro ", StringComparison.Ordinal) ||
+                !name.EndsWith(" Windows IME Acceptance", StringComparison.Ordinal)) return true;
+            found = hwnd;
+            return false;
+        }, IntPtr.Zero);
+        return found;
+    }
 
     public static void Chord(params byte[] keys) {
         for (int i = 0; i < keys.Length; ++i) Press(keys[i], false);
@@ -94,16 +117,18 @@ try {
     $fixture = Start-Process -FilePath (Join-Path $directory 'probe.exe') -PassThru -WindowStyle Hidden `
         -RedirectStandardOutput (Join-Path $directory 'fixture.stdout') `
         -RedirectStandardError (Join-Path $directory 'fixture.stderr')
-    $window = Wait-For {
+    $handle = Wait-For {
         $fixture.Refresh()
         if ($fixture.HasExited) { throw 'Native fixture exited while opening its window' }
-        Owned-Windows $fixture.Id | Where-Object { $_.Current.Name -match '^Deziro .+ Windows IME Acceptance$' } |
-            Select-Object -First 1
+        $owned = [NarratorKeys]::FindFixtureWindow([uint32]$fixture.Id)
+        if ($owned -ne [IntPtr]::Zero) { $owned }
     } 'The owned Native fixture window was not found'
 
-    $handle = [IntPtr]$window.Current.NativeWindowHandle
+    [void][NarratorKeys]::ShowWindowAsync($handle, 5)
     [void][NarratorKeys]::SetForegroundWindow($handle)
     Wait-For { [NarratorKeys]::GetForegroundWindow() -eq $handle } 'The Native fixture did not gain foreground' | Out-Null
+    $window = [Windows.Automation.AutomationElement]::FromHandle($handle)
+    if ($window.Current.ProcessId -ne $fixture.Id) { throw 'UI Automation returned a different fixture owner' }
 
     foreach ($label in @('Composition target', 'Open confirmation')) {
         $element = Wait-For { Find-Control $window $label } "Native control '$label' is missing"
@@ -119,7 +144,8 @@ try {
     # Narrator+Alt+X opens Microsoft's spoken-text history.
     [NarratorKeys]::Chord([byte[]]@(0x2D, 0x12, 0x58))
     $recap = Wait-For {
-        Owned-Windows $narrator.Id | Where-Object { $_.Current.Name -eq 'Speech recap' } | Select-Object -First 1
+        Owned-Windows $narrator.Id | Where-Object { $_.Current.Name -match "^(?:Narrator(?:'s)? )?Speech recap$" } |
+            Select-Object -First 1
     } 'Windows Narrator did not expose its Speech Recap window'
 
     $labels = @('Composition target', 'Open confirmation')

@@ -24,6 +24,10 @@ on:
         description: Test the MSAA client-object bridge on a disposable x64 runner
         type: boolean
         default: false
+      narrator_msaa_forward:
+        description: Test forwarding the top-level MSAA client object on a disposable x64 runner
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -71,8 +75,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        provider: ${{ fromJSON(inputs.narrator_msaa_bridge && '["msaa-bridge"]' || inputs.narrator_provider_differential && '["client-event","fragment-only"]' || '["published"]') }}
-    runs-on: ${{ (inputs.narrator_provider_differential || inputs.narrator_msaa_bridge) && 'windows-2025' || inputs.narrator_runner }}
+        provider: ${{ fromJSON(inputs.narrator_msaa_forward && '["msaa-forward"]' || inputs.narrator_msaa_bridge && '["msaa-bridge"]' || inputs.narrator_provider_differential && '["client-event","fragment-only"]' || '["published"]') }}
+    runs-on: ${{ matrix.provider == 'published' && inputs.narrator_runner || 'windows-2025' }}
     timeout-minutes: 10
     defaults:
       run:
@@ -135,6 +139,33 @@ jobs:
           $receipt = Get-Content (Join-Path $evidence 'speech-receipt.json') -Raw | ConvertFrom-Json
           $focused = Get-Content (Join-Path $evidence 'focus-checks.json') -Raw | ConvertFrom-Json
           $trace = Get-Content (Join-Path $evidence 'fixture.stderr')
+          if ($env:NARRATOR_PROVIDER -eq 'msaa-forward') {
+            $semantics = Get-Content (Join-Path $evidence 'button-semantics.json') -Raw | ConvertFrom-Json
+            $forwarded = [ordered]@{}
+            foreach ($label in @('Open confirmation', 'Reference action')) {
+              $button = $semantics.$label
+              $native = $focused.$label
+              $surface = $button.surface_msaa_focus
+              $outerHandle = [int64]$button.window_handle
+              $surfaceHandle = [int64]$surface.native_window_handle -band 0xffffffffL
+              $traceLine = "narrator-provider-msaa-forward hwnd=$outerHandle surface=$surfaceHandle marshal=success"
+              $forwarded[$label] = [ordered]@{
+                outer_has_named_pushbutton = $button.msaa_focus.name -ceq $label -and $button.msaa_focus.role -eq 43
+                surface_has_named_pushbutton = $surface.focus.name -ceq $label -and $surface.focus.role -eq 43
+                exact_owned_uia_focus = $button.status -eq 'captured' -and $native.runtime_id -and
+                  $button.process_id -eq $native.process_id -and
+                  ($button.focused_runtime_id -join '.') -eq ($native.runtime_id -join '.')
+                forwarded_to_owned_surface = $outerHandle -ne 0 -and $surfaceHandle -ne 0 -and
+                  $outerHandle -ne $surfaceHandle -and $traceLine -in $trace
+              }
+            }
+            $forwarded | ConvertTo-Json -Depth 4 | Set-Content -Encoding UTF8 -LiteralPath (Join-Path $evidence 'msaa-forward-focus.json')
+            foreach ($comparison in $forwarded.GetEnumerator()) {
+              if ($false -in $comparison.Value.Values) {
+                throw "Inconclusive comparison: '$($comparison.Key)' did not resolve at its original top-level window"
+              }
+            }
+          }
           if ($receipt.result -notin @('passed', 'missing_native_speech') -or
               -not ($speech.windows_standard_before -and $speech.windows_standard_after -and $speech.windows_virtual_action) -or
               -not $focused.'Windows standard action before'.native_keyboard_focus -or
@@ -144,7 +175,7 @@ jobs:
             throw 'Inconclusive comparison: the owned stock speech controls were incomplete'
           }
           $clientEvent = ($env:NARRATOR_PROVIDER -ne 'fragment-only').ToString().ToLowerInvariant()
-          if ($env:NARRATOR_PROVIDER -eq 'msaa-bridge' -and
+          if ($env:NARRATOR_PROVIDER -in @('msaa-bridge', 'msaa-forward') -and
               'narrator-provider-msaa-bridge wrapper_hresult=0x00000000 child_id=0 marshal=success' -notin $trace) {
             throw 'Inconclusive comparison: the MSAA bridge did not marshal the client object'
           }

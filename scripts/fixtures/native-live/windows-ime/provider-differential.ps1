@@ -6,7 +6,7 @@ param(
     [string]$Evidence,
 
     [Parameter(Mandatory)]
-    [ValidateSet('client-event', 'fragment-only', 'msaa-bridge')]
+    [ValidateSet('client-event', 'fragment-only', 'msaa-bridge', 'msaa-forward')]
     [string]$Mode
 )
 
@@ -55,7 +55,7 @@ $tab = [char]9
 $clientEvent = ($Mode -ne 'fragment-only').ToString().ToLowerInvariant()
 $source = $source.Replace("import ($line", ('import (' + $line + $tab + '"fmt"' + $line + $tab + '"os"' + $line))
 $source = $source.Replace($before, $after.Replace('PROBE_CLIENT_WIN_EVENT', $clientEvent))
-if ($Mode -eq 'msaa-bridge') {
+if ($Mode -in @('msaa-bridge', 'msaa-forward')) {
     $root = $tab + 'root := s.accessRoot()' + $line
     $answer = $root + $tab + 'r, _, _ := procUiaReturnRawElementProvider.Call(s.hwnd, wp, lp, root.ptr(ifaceSimple))'
     if ([regex]::Matches($source, [regex]::Escape($answer)).Count -ne 1) {
@@ -68,6 +68,28 @@ if ($Mode -eq 'msaa-bridge') {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'provider-msaa-bridge.go.txt') -Destination $bridge
     gofmt -w $bridge
     if ($LASTEXITCODE) { throw 'The MSAA bridge probe did not parse' }
+}
+if ($Mode -eq 'msaa-forward') {
+    $window = Join-Path (Split-Path -Parent $provider) 'window.go'
+    $windowHash = (Get-FileHash -LiteralPath $window -Algorithm SHA256).Hash
+    if ($windowHash -ne '179097C8F0D1E8E5B7F7596B954D54BE39CB01BBD1710B362013FF721A88E871') {
+        throw 'The fixture resolved a different MyGO window dispatcher'
+    }
+    $windowSource = [IO.File]::ReadAllText($window)
+    $entry = 'func (w *window) message(m uint32, wp, lp uintptr) (uintptr, bool) {' + $line
+    if ([regex]::Matches($windowSource, [regex]::Escape($entry)).Count -ne 1) {
+        throw 'The exact MyGO window dispatcher entry was not found once'
+    }
+    $dispatch = $entry + $tab + 'if m == wmGetObject && int32(uint32(lp)) == objidClient {' + $line +
+        $tab + $tab + 'if r, ok := probeOuterMSAAClient(w, wp); ok {' + $line +
+        $tab + $tab + $tab + 'return r, true' + $line +
+        $tab + $tab + '}' + $line + $tab + '}' + $line
+    [IO.File]::SetAttributes($window, [IO.FileAttributes]::Normal)
+    [IO.File]::WriteAllText($window, $windowSource.Replace($entry, $dispatch))
+    $forward = Join-Path (Split-Path -Parent $provider) 'narrator_msaa_forward_probe.go'
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'provider-msaa-forward.go.txt') -Destination $forward
+    gofmt -w $window $forward
+    if ($LASTEXITCODE) { throw 'The MSAA forwarding probe did not parse' }
 }
 [IO.File]::WriteAllText($provider, $source)
 gofmt -w $provider
@@ -83,5 +105,8 @@ if ($LASTEXITCODE) { throw 'The experimental module file could not use the local
     upstream_sum = $download.Sum
     upstream_provider_sha256 = $beforeHash
     instrumented_provider_sha256 = (Get-FileHash -LiteralPath $provider -Algorithm SHA256).Hash
-    msaa_bridge_sha256 = if ($Mode -eq 'msaa-bridge') { (Get-FileHash -LiteralPath $bridge -Algorithm SHA256).Hash }
+    msaa_bridge_sha256 = if ($bridge) { (Get-FileHash -LiteralPath $bridge -Algorithm SHA256).Hash }
+    upstream_window_sha256 = $windowHash
+    instrumented_window_sha256 = if ($window) { (Get-FileHash -LiteralPath $window -Algorithm SHA256).Hash }
+    msaa_forward_sha256 = if ($forward) { (Get-FileHash -LiteralPath $forward -Algorithm SHA256).Hash }
 } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $Evidence 'provider-conditions.json')

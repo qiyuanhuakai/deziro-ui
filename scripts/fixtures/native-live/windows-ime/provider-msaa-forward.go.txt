@@ -1,0 +1,39 @@
+//go:build windows && (amd64 || arm64)
+
+package windows
+
+import (
+	"fmt"
+	"os"
+)
+
+var probeIsChild = user32.NewProc("IsChild")
+
+// probeOuterMSAAClient answers only the outer window's client-object
+// request. It borrows the already-live primary surface root on the window
+// thread and marshals a fresh MSAA adapter with the outer request's wParam.
+func probeOuterMSAAClient(w *window, wp uintptr) (uintptr, bool) {
+	if w.closed || w.destroying || w.hwnd == 0 || w.parent != nil || w.host != nil ||
+		!w.opts.Surface || w.opts.Flyout != nil {
+		return 0, false
+	}
+	s := w.surface
+	if s == nil || s.w != w || s.hwnd == 0 || w.b.surfaces[s.hwnd] != s ||
+		s.access == nil || s.access.root == nil || s.access.root.dead {
+		return 0, false
+	}
+	child, _, _ := probeIsChild.Call(w.hwnd, s.hwnd)
+	if child == 0 {
+		return 0, false
+	}
+	outerThread, _, _ := procGetWindowThreadProcessId.Call(w.hwnd, 0)
+	surfaceThread, _, _ := procGetWindowThreadProcessId.Call(s.hwnd, 0)
+	if outerThread == 0 || outerThread != surfaceThread {
+		return 0, false
+	}
+	r, ok := probeMSAAClient(s.access.root, wp)
+	if ok {
+		fmt.Fprintf(os.Stderr, "narrator-provider-msaa-forward hwnd=%d surface=%d marshal=success\n", w.hwnd, s.hwnd)
+	}
+	return r, ok
+}

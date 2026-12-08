@@ -53,13 +53,34 @@ provided a private Xvfb display to Orca alone. Sway kept XWayland disabled,
 and the same fixture remained an `xdg_shell` surface with no `DISPLAY`.
 Orca received the native GTK AT-SPI events for **Filter records** and
 **Actions**, presented `Filter records 你` in braille, and sent a frame
-announcement to the private silent Speech Dispatcher backend. The spoken
-labels of the individual controls remain unverified.
+announcement to the private silent Speech Dispatcher backend. Orca 48.1
+also attempted to read `DISPLAY` on this Sway setup. Orca 50.0 with AT-SPI
+2.56.2 skipped that XKB step and exited in `Atspi.Device.new_full` before
+presenting the controls on Sway 1.9.
 
 GTK/MyGO clears a selected draft from the signal when preedit starts. The
 palette change preserves that in-progress edit through confirmation. The
 MyGO GTK provider exposes virtual children for reading via AT-SPI. Focus
 and activation of these controls use the desktop's keyboard or pointer.
+
+## Orca speech on native GNOME Wayland
+
+The standalone Native consumer passed on Debian 13 with GNOME Shell and
+Mutter 48.7, GTK 4.18.6, AT-SPI 2.56.2, and upstream Orca 50.0 at
+`52537ecdb1413505bf223f5047ec6c3f16ef25fb`. A disposable container ran the
+stock compositor headless with `--no-x11` and a virtual monitor. `DISPLAY`
+was unset and the container had no Xorg, XWayland or Xvfb process. It used
+private session and system buses and private XDG directories. Orca took
+ownership of `org.gnome.Orca.KeyboardMonitor` on the private session bus.
+
+The fixture used `AutoFocus` on **Filter records** at startup and the same
+published v0.6.1 Native and Presets modules. It retained the field focus and
+selected text after switching the theme. A Tab key sent through Mutter's
+isolated Remote Desktop input moved focus to **Actions**. Orca sent
+both `Filter records` and `Actions` to Speech Dispatcher during the run.
+Its eSpeak NG module produced 584,298 bytes of PCM, including nonzero
+samples, through the private ALSA file output. The fixture binary SHA-256 was
+`825e0c567037d702c536622dfc59e4531ff8c91ed4e523a5299016ca798add51`.
 
 ## IBus Pinyin on X11
 

@@ -12,6 +12,8 @@ $form.ClientSize = [Drawing.Size]::new(360, 125)
 $button = [Windows.Forms.Button]::new()
 $button.Text = 'Windows standard action'
 $button.AccessibleName = $button.Text
+$button.AccessibleRole = [Windows.Forms.AccessibleRole]::PushButton
+$button.FlatStyle = [Windows.Forms.FlatStyle]::System
 $button.Bounds = [Drawing.Rectangle]::new(40, 40, 270, 36)
 $form.Controls.Add($button)
 $form.ActiveControl = $button

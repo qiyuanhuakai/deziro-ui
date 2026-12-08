@@ -16,13 +16,14 @@ $systemNarrator = Join-Path $env:WINDIR 'System32\Narrator.exe'
 if (-not (Test-Path -LiteralPath $systemNarrator -PathType Leaf)) { throw 'Windows Narrator is unavailable' }
 if (Get-Process -Name Narrator -ErrorAction SilentlyContinue) { throw 'Narrator is already running' }
 
-Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, WindowsBase
+Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, WindowsBase, Accessibility
 $referenceAssemblies = @(
     [System.Windows.Automation.AutomationElement].Assembly.Location
     [System.Windows.Automation.AutomationEventArgs].Assembly.Location
     [System.Windows.Rect].Assembly.Location
     [Diagnostics.Process].Assembly.Location
     [Linq.Enumerable].Assembly.Location
+    [Accessibility.IAccessible].Assembly.Location
 )
 Add-Type -ReferencedAssemblies $referenceAssemblies -TypeDefinition @'
 using System;
@@ -65,8 +66,17 @@ public static class NarratorKeys {
     [DllImport("user32.dll")] public static extern bool ShowWindowAsync(IntPtr hwnd, int command);
     [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(IntPtr hwnd, out uint pid);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetWindowText(IntPtr hwnd, StringBuilder title, int capacity);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern IntPtr FindWindowEx(IntPtr parent, IntPtr after, string className, string title);
+    [DllImport("user32.dll")] private static extern bool GetGUIThreadInfo(uint thread, ref GuiThreadInfo info);
+    [DllImport("oleacc.dll")] private static extern int AccessibleObjectFromWindow(IntPtr hwnd, uint objectId, ref Guid iid, [MarshalAs(UnmanagedType.Interface)] out Accessibility.IAccessible item);
     [StructLayout(LayoutKind.Sequential)] private struct Rect { public int Left, Top, Right, Bottom; }
     [StructLayout(LayoutKind.Sequential)] private struct Point { public int X, Y; }
+    [StructLayout(LayoutKind.Sequential)] private struct GuiThreadInfo {
+        public int Size;
+        public uint Flags;
+        public IntPtr Active, Focus, Capture, MenuOwner, MoveSize, Caret;
+        public Rect CaretRect;
+    }
     [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr hwnd, out Rect rect);
     [DllImport("user32.dll")] private static extern bool SetWindowPos(IntPtr hwnd, IntPtr after, int x, int y, int w, int h, uint flags);
     [DllImport("user32.dll")] private static extern IntPtr WindowFromPoint(Point point);
@@ -93,6 +103,32 @@ public static class NarratorKeys {
             return false;
         }, IntPtr.Zero);
         return found;
+    }
+
+    public static IntPtr FindStockButton(IntPtr parent, uint processId, string label) {
+        var child = FindWindowEx(parent, IntPtr.Zero, null, label);
+        uint owner;
+        if (child == IntPtr.Zero || GetWindowThreadProcessId(child, out owner) == 0 || owner != processId) return IntPtr.Zero;
+        return child;
+    }
+
+    public static bool OwnsNativeFocus(IntPtr parent, IntPtr child) {
+        var info = new GuiThreadInfo { Size = Marshal.SizeOf(typeof(GuiThreadInfo)) };
+        return GetForegroundWindow() == parent && GetGUIThreadInfo(0, ref info) && info.Focus == child;
+    }
+
+    public static bool HasLegacyPushButtonRole(IntPtr hwnd) {
+        const uint ObjectIdClient = unchecked((uint)-4);
+        const int RoleSystemPushButton = 0x2B;
+        var iid = typeof(Accessibility.IAccessible).GUID;
+        Accessibility.IAccessible item;
+        if (AccessibleObjectFromWindow(hwnd, ObjectIdClient, ref iid, out item) != 0 || item == null) return false;
+        try {
+            var role = item.get_accRole(0);
+            return role is int && (int)role == RoleSystemPushButton;
+        } finally {
+            Marshal.ReleaseComObject(item);
+        }
     }
 
     public static bool ClickFixtureCaption(IntPtr hwnd, uint processId, string titleSuffix) {
@@ -262,10 +298,28 @@ try {
     $standard = Start-Process -FilePath $powershell -PassThru -WindowStyle Hidden `
         -ArgumentList '-NoProfile', '-STA', '-File', ('"' + $referenceScript + '"')
     $reference = Open-OwnedFixture $standard ' Windows Narrator reference' 'stock WinForms'
-    $button = Wait-For { Find-Control $reference.window 'Windows standard action' } 'Stock WinForms button is missing'
-    if ($button.Current.ControlType.ProgrammaticName -ne 'ControlType.Button') { throw 'Stock WinForms reference is not a UI Automation button' }
-    $button.SetFocus()
-    Confirm-KeyboardFocus $button $reference.handle 'Windows standard action'
+    $stockLabel = 'Windows standard action'
+    $buttonHandle = Wait-For {
+        $child = [NarratorKeys]::FindStockButton($reference.handle, [uint32]$standard.Id, $stockLabel)
+        if ($child -ne [IntPtr]::Zero) { $child }
+    } 'The owned stock WinForms button window is missing'
+    if (-not [NarratorKeys]::OwnsNativeFocus($reference.handle, $buttonHandle)) {
+        [NarratorKeys]::Chord([byte[]]@(0x09))
+    }
+    Wait-For { [NarratorKeys]::OwnsNativeFocus($reference.handle, $buttonHandle) } `
+        'The owned stock WinForms button did not receive native keyboard focus' | Out-Null
+    $stock = [Windows.Automation.AutomationElement]::FromHandle($buttonHandle)
+    $stockType = $stock.Current.ControlType.ProgrammaticName
+    $legacyPushButton = [NarratorKeys]::HasLegacyPushButtonRole($buttonHandle)
+    if ($stock.Current.ProcessId -ne $standard.Id -or ($stockType -ne 'ControlType.Button' -and -not $legacyPushButton)) {
+        throw "The owned stock WinForms reference has no button role (UI Automation type: $stockType)"
+    }
+    $focusChecks[$stockLabel] = [ordered]@{
+        control_type = $stockType
+        legacy_push_button = $legacyPushButton
+        native_keyboard_focus = $true
+    }
+    "Keyboard focus verified for '$stockLabel' (UI Automation type: $stockType, MSAA push button: $legacyPushButton)."
     Speak-FocusedControl
 
     if ([NarratorKeys]::GetForegroundWindow() -ne $reference.handle) { throw 'The stock WinForms reference lost foreground' }
@@ -309,7 +363,9 @@ try {
     'Windows Narrator Speech Recap contains both exact Native control labels.'
 } finally {
     if ($witness) {
-        foreach ($label in $focusChecks.Keys) { $focusChecks[$label]['focus_changed_events'] = $witness.Count($label) }
+        foreach ($label in $labels) {
+            if ($focusChecks.Contains($label)) { $focusChecks[$label]['focus_changed_events'] = $witness.Count($label) }
+        }
         $witness.Dispose()
         $focusChecks | ConvertTo-Json | Set-Content -Encoding UTF8 -LiteralPath (Join-Path $directory 'focus-checks.json')
     }

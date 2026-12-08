@@ -23,6 +23,14 @@ Import `BUILTIN_THEMES` and `isBuiltinTheme` from
 legacy CSS loader. The existing `@deziro/ui-react/themes` entry also
 exports the metadata alongside `loadBuiltinTheme`.
 
+A desktop document can opt into the built-in semantic colors, default fonts
+and control radius with `@deziro/ui-react/styles/preset-semantic.css`. Set
+`data-deziro-preset-semantic` to the selected recipe ID on the document
+root. Toggle the existing `dark-mode` class there for dark appearance.
+The [semantic palette](../../design/web-semantic-appearance.json) is also
+the author source for the original CSS compatibility entries. The palette
+expects the host or shell to supply layout and window material.
+
 `Field` applies the scoped defaults for a labelled input. Use `FieldView`
 when your form supplies the layout classes or an adjacent action, such as a
 file picker. The shared field still associates its label, description and

@@ -72,7 +72,7 @@ body.dark-mode.theme-retro .confirm-dialog p {
 }
 
 /* Semantic palette: geometry and material remain specific to this theme. */
-:root.theme-retro {
+:root.theme-retro:where(:not([data-deziro-preset-semantic])) {
   --dc-surface-window: #e8e8e8;
   --dc-surface-panel: #f3f3f3;
   --dc-surface-raised: #ffffff;
@@ -95,7 +95,7 @@ body.dark-mode.theme-retro .confirm-dialog p {
   --dc-radius: 0px;
 }
 
-:root.dark-mode.theme-retro {
+:root.dark-mode.theme-retro:where(:not([data-deziro-preset-semantic])) {
   --dc-surface-window: #1f1f1f;
   --dc-surface-panel: #262626;
   --dc-surface-raised: #303030;

@@ -77,6 +77,7 @@
     "./styles/field.css": "./dist/styles/field.css",
     "./styles/preset-menu.css": "./dist/styles/preset-menu.css",
     "./styles/preset-select.css": "./dist/styles/preset-select.css",
+    "./styles/preset-semantic.css": "./dist/styles/preset-semantic.css",
     "./styles/preset-settings.css": "./dist/styles/preset-settings.css",
     "./theme": {
       "types": "./dist/theme.d.ts",

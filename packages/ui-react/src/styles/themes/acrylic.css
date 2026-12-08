@@ -341,7 +341,7 @@ body.dark-mode.theme-acrylic .modal-input-field .modal-textarea {
 }
 
 /* Semantic palette: geometry and material remain specific to this theme. */
-:root.theme-acrylic {
+:root.theme-acrylic:where(:not([data-deziro-preset-semantic])) {
   --dc-surface-window: #f6f8fd;
   --dc-surface-panel: #edf2fb;
   --dc-surface-raised: #ffffff;
@@ -364,7 +364,7 @@ body.dark-mode.theme-acrylic .modal-input-field .modal-textarea {
   --dc-radius: 8px;
 }
 
-:root.dark-mode.theme-acrylic {
+:root.dark-mode.theme-acrylic:where(:not([data-deziro-preset-semantic])) {
   --dc-surface-window: #14161c;
   --dc-surface-panel: #1c202a;
   --dc-surface-raised: #252b37;

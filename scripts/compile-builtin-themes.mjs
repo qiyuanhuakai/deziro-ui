@@ -4,6 +4,7 @@ import { compileTheme } from "./compile-theme.mjs";
 import { compileWebMenuAppearance } from "./compile-web-menu-appearance.mjs";
 import { compileWebSelectAppearance } from "./compile-web-select-appearance.mjs";
 import { compileWebSettingsAppearance } from "./compile-web-settings-appearance.mjs";
+import { compileWebSemanticAppearance, replaceLegacySemanticAppearance } from "./compile-web-semantic-appearance.mjs";
 import { compileNativeBackupAppearance } from "./compile-native-backup-appearance.mjs";
 import { compileNativeCardAppearance } from "./compile-native-card-appearance.mjs";
 import { compileNativeCardActionsAppearance } from "./compile-native-card-actions-appearance.mjs";
@@ -41,15 +42,25 @@ for (const name of readdirSync(source).filter(name => name.endsWith(".json")).so
 }
 if (recipes.size === 0) throw new Error("No builtin theme descriptors found");
 
+function writeAppearance(output, expected) {
+  if (check) {
+    if (readFileSync(output, "utf8") !== expected) throw new Error(`Compiled theme appearance has drifted: ${output}`);
+  } else {
+    writeFileSync(output, expected, "utf8");
+  }
+}
+
 const paletteSource = new URL("../design/native-palette.json", import.meta.url);
 const paletteOutput = new URL("../packages/ui-presets/builtin-presets.json", import.meta.url);
-const palette = JSON.stringify(compileNativePalette(JSON.parse(readFileSync(paletteSource, "utf8")), recipes), null, 2) + "\n";
-if (check) {
-  if (readFileSync(paletteOutput, "utf8") !== palette) {
-    throw new Error(`Compiled Native palette has drifted: ${paletteOutput}`);
-  }
-} else {
-  writeFileSync(paletteOutput, palette, "utf8");
+const palette = compileNativePalette(JSON.parse(readFileSync(paletteSource, "utf8")), recipes);
+writeAppearance(paletteOutput, JSON.stringify(palette, null, 2) + "\n");
+
+const semanticSource = new URL("../design/web-semantic-appearance.json", import.meta.url);
+const { stylesheet, compat } = compileWebSemanticAppearance(JSON.parse(readFileSync(semanticSource, "utf8")), recipes);
+writeAppearance(new URL("../packages/ui-react/src/styles/preset-semantic.css", import.meta.url), stylesheet);
+for (const [id, rules] of compat) {
+  const output = new URL(`../packages/ui-react/src/styles/themes/${id}.css`, import.meta.url);
+  writeAppearance(output, replaceLegacySemanticAppearance(readFileSync(output, "utf8"), id, rules));
 }
 
 for (const [family, compile] of [
@@ -60,13 +71,7 @@ for (const [family, compile] of [
   const source = new URL(`../design/web-${family}-appearance.json`, import.meta.url);
   const output = new URL(`../packages/ui-react/src/styles/preset-${family}.css`, import.meta.url);
   const data = compile(JSON.parse(readFileSync(source, "utf8")), recipes);
-  if (check) {
-    if (readFileSync(output, "utf8") !== data) {
-      throw new Error(`Compiled Web ${family} appearance has drifted: ${output}`);
-    }
-  } else {
-    writeFileSync(output, data, "utf8");
-  }
+  writeAppearance(output, data);
 }
 
 for (const [family, compile] of [

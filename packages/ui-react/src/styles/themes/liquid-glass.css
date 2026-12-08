@@ -1841,7 +1841,7 @@ body.dark-mode.theme-liquid-glass .item-context-menu__submenu-item--active {
 }
 
 /* Semantic palette: geometry and material remain specific to this theme. */
-:root.theme-liquid-glass {
+:root.theme-liquid-glass:where(:not([data-deziro-preset-semantic])) {
   --dc-surface-window: #f5f8ff;
   --dc-surface-panel: #f4f7ff;
   --dc-surface-raised: #ffffff;
@@ -1864,7 +1864,7 @@ body.dark-mode.theme-liquid-glass .item-context-menu__submenu-item--active {
   --dc-radius: 9px;
 }
 
-:root.dark-mode.theme-liquid-glass {
+:root.dark-mode.theme-liquid-glass:where(:not([data-deziro-preset-semantic])) {
   --dc-surface-window: #151c2d;
   --dc-surface-panel: #202a40;
   --dc-surface-raised: #2a3751;

@@ -342,7 +342,7 @@ body.dark-mode.theme-mica .modal-input-field .modal-textarea {
 }
 
 /* Semantic palette: geometry and material remain specific to this theme. */
-:root.theme-mica {
+:root.theme-mica:where(:not([data-deziro-preset-semantic])) {
   --dc-surface-window: #fcfcfc;
   --dc-surface-panel: #f5f6f8;
   --dc-surface-raised: #ffffff;
@@ -365,7 +365,7 @@ body.dark-mode.theme-mica .modal-input-field .modal-textarea {
   --dc-radius: 8px;
 }
 
-:root.dark-mode.theme-mica {
+:root.dark-mode.theme-mica:where(:not([data-deziro-preset-semantic])) {
   --dc-surface-window: #181a20;
   --dc-surface-panel: #20232b;
   --dc-surface-raised: #292e38;

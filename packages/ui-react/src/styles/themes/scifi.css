@@ -530,7 +530,7 @@ body.dark-mode.theme-scifi .compact-popover-portal .rich-text-preview {
 }
 
 /* Semantic palette: geometry and material remain specific to this theme. */
-:root.theme-scifi {
+:root.theme-scifi:where(:not([data-deziro-preset-semantic])) {
   --dc-surface-window: #f5faff;
   --dc-surface-panel: #eef8ff;
   --dc-surface-raised: #ffffff;
@@ -553,7 +553,7 @@ body.dark-mode.theme-scifi .compact-popover-portal .rich-text-preview {
   --dc-radius: 9px;
 }
 
-:root.dark-mode.theme-scifi {
+:root.dark-mode.theme-scifi:where(:not([data-deziro-preset-semantic])) {
   --dc-surface-window: #080e1e;
   --dc-surface-panel: #0e1832;
   --dc-surface-raised: #182750;

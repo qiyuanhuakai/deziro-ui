@@ -1,0 +1,328 @@
+{
+  "retro": {
+    "fonts": {
+      "ui": "\"Cascadia Mono\", \"JetBrains Mono\", \"Noto Sans Mono\", \"Courier New\", Courier, monospace, sans-serif",
+      "mono": "\"Cascadia Mono\", \"JetBrains Mono\", \"Noto Sans Mono\", \"Consolas\", \"Courier New\", monospace"
+    },
+    "light": {
+      "colors": {
+        "surface-window": "#e8e8e8",
+        "surface-panel": "#f3f3f3",
+        "surface-raised": "#ffffff",
+        "surface-input": "#ffffff",
+        "surface-hover": "#dddddd",
+        "surface-active": "#356ac8",
+        "text-primary": "#373737",
+        "text-secondary": "#707070",
+        "text-muted": "#707070",
+        "text-on-accent": "#ffffff",
+        "border": "#888888",
+        "border-strong": "#373737",
+        "accent": "#356ac8",
+        "accent-hover": "#3d69bc",
+        "accent-soft": "#dce6fa",
+        "success": "#26724a",
+        "warning": "#976300",
+        "danger": "#c9363e",
+        "info": "#246bb2"
+      },
+      "radius": 0
+    },
+    "dark": {
+      "colors": {
+        "surface-window": "#1f1f1f",
+        "surface-panel": "#262626",
+        "surface-raised": "#303030",
+        "surface-input": "#202020",
+        "surface-hover": "#383838",
+        "surface-active": "#759eff",
+        "text-primary": "#ededed",
+        "text-secondary": "#c2c2c2",
+        "text-muted": "#b0b0b0",
+        "text-on-accent": "#111827",
+        "border": "#454545",
+        "border-strong": "#707070",
+        "accent": "#759eff",
+        "accent-hover": "#9ebaff",
+        "accent-soft": "#283a5f",
+        "success": "#70d69b",
+        "warning": "#f4c96b",
+        "danger": "#ff858d",
+        "info": "#82b7ff"
+      },
+      "radius": 0
+    }
+  },
+  "mica": {
+    "fonts": {
+      "ui": "\"Segoe UI Variable Text\", \"Segoe UI\", \"Inter\", \"Noto Sans\", \"Noto Sans CJK SC\", \"Microsoft YaHei\", sans-serif",
+      "mono": "\"Cascadia Code\", \"Cascadia Mono\", \"JetBrains Mono\", \"Noto Sans Mono\", \"Consolas\", monospace"
+    },
+    "light": {
+      "colors": {
+        "surface-window": "#fcfcfc",
+        "surface-panel": "#f5f6f8",
+        "surface-raised": "#ffffff",
+        "surface-input": "#ffffff",
+        "surface-hover": "#eceff4",
+        "surface-active": "#356ac8",
+        "text-primary": "#373737",
+        "text-secondary": "#626975",
+        "text-muted": "#687080",
+        "text-on-accent": "#ffffff",
+        "border": "#d6dae2",
+        "border-strong": "#9ca5b4",
+        "accent": "#356ac8",
+        "accent-hover": "#3d69bc",
+        "accent-soft": "#e6edfb",
+        "success": "#26724a",
+        "warning": "#976300",
+        "danger": "#c9363e",
+        "info": "#246bb2"
+      },
+      "radius": 8
+    },
+    "dark": {
+      "colors": {
+        "surface-window": "#181a20",
+        "surface-panel": "#20232b",
+        "surface-raised": "#292e38",
+        "surface-input": "#252a33",
+        "surface-hover": "#333a46",
+        "surface-active": "#5c91ef",
+        "text-primary": "#f6f7fb",
+        "text-secondary": "#d4d8e2",
+        "text-muted": "#bac2d0",
+        "text-on-accent": "#111827",
+        "border": "#424b5c",
+        "border-strong": "#69768c",
+        "accent": "#5c91ef",
+        "accent-hover": "#7eabff",
+        "accent-soft": "#253a60",
+        "success": "#70d69b",
+        "warning": "#f4c96b",
+        "danger": "#ff858d",
+        "info": "#82b7ff"
+      },
+      "radius": 8
+    }
+  },
+  "acrylic": {
+    "fonts": {
+      "ui": "\"Segoe UI Variable Text\", \"Segoe UI\", \"Inter\", \"Noto Sans\", \"Noto Sans CJK SC\", \"Microsoft YaHei\", sans-serif",
+      "mono": "\"Cascadia Code\", \"Cascadia Mono\", \"JetBrains Mono\", \"Noto Sans Mono\", \"Consolas\", monospace"
+    },
+    "light": {
+      "colors": {
+        "surface-window": "#f6f8fd",
+        "surface-panel": "#edf2fb",
+        "surface-raised": "#ffffff",
+        "surface-input": "#ffffff",
+        "surface-hover": "#e5ecf8",
+        "surface-active": "#356ac8",
+        "text-primary": "#28364b",
+        "text-secondary": "#536780",
+        "text-muted": "#61718a",
+        "text-on-accent": "#ffffff",
+        "border": "#cdd8e9",
+        "border-strong": "#8b9eb9",
+        "accent": "#356ac8",
+        "accent-hover": "#3d69bc",
+        "accent-soft": "#e1eafa",
+        "success": "#26724a",
+        "warning": "#976300",
+        "danger": "#c9363e",
+        "info": "#246bb2"
+      },
+      "radius": 8,
+      "ink": "#373737"
+    },
+    "dark": {
+      "colors": {
+        "surface-window": "#14161c",
+        "surface-panel": "#1c202a",
+        "surface-raised": "#252b37",
+        "surface-input": "#232936",
+        "surface-hover": "#303a4b",
+        "surface-active": "#6aa3f5",
+        "text-primary": "#f6f7fb",
+        "text-secondary": "#d4d8e2",
+        "text-muted": "#bac2d0",
+        "text-on-accent": "#111827",
+        "border": "#3e4c62",
+        "border-strong": "#637894",
+        "accent": "#6aa3f5",
+        "accent-hover": "#93bfff",
+        "accent-soft": "#263d61",
+        "success": "#70d69b",
+        "warning": "#f4c96b",
+        "danger": "#ff858d",
+        "info": "#82b7ff"
+      },
+      "radius": 8
+    }
+  },
+  "macos": {
+    "fonts": {
+      "ui": "\"SF Pro Text\", \"SF Pro Display\", \"PingFang SC\", \"Segoe UI Variable Text\", \"Segoe UI\", \"Noto Sans\", \"Noto Sans CJK SC\", sans-serif",
+      "mono": "\"SF Mono\", \"Cascadia Code\", \"JetBrains Mono\", \"Noto Sans Mono\", \"Consolas\", monospace"
+    },
+    "light": {
+      "colors": {
+        "surface-window": "#f5f6f8",
+        "surface-panel": "#eef1f5",
+        "surface-raised": "#ffffff",
+        "surface-input": "#ffffff",
+        "surface-hover": "#e7ebf1",
+        "surface-active": "#006bd6",
+        "text-primary": "#1d1d1f",
+        "text-secondary": "#636366",
+        "text-muted": "#636366",
+        "text-on-accent": "#ffffff",
+        "border": "#d3d6dd",
+        "border-strong": "#9196a0",
+        "accent": "#006bd6",
+        "accent-hover": "#005fc2",
+        "accent-soft": "#dfedff",
+        "success": "#247447",
+        "warning": "#976300",
+        "danger": "#cb3038",
+        "info": "#246bb2"
+      },
+      "radius": 9
+    },
+    "dark": {
+      "colors": {
+        "surface-window": "#202024",
+        "surface-panel": "#29292e",
+        "surface-raised": "#34343a",
+        "surface-input": "#303036",
+        "surface-hover": "#414148",
+        "surface-active": "#66acff",
+        "text-primary": "#f5f5f7",
+        "text-secondary": "#d1d1d6",
+        "text-muted": "#b8b8bf",
+        "text-on-accent": "#111827",
+        "border": "#4f4f57",
+        "border-strong": "#787881",
+        "accent": "#66acff",
+        "accent-hover": "#91c5ff",
+        "accent-soft": "#263e5d",
+        "success": "#70d69b",
+        "warning": "#f4c96b",
+        "danger": "#ff858d",
+        "info": "#82b7ff"
+      },
+      "radius": 9
+    }
+  },
+  "liquid-glass": {
+    "fonts": {
+      "ui": "\"SF Pro Text\", \"SF Pro Display\", \"PingFang SC\", \"Segoe UI Variable Text\", \"Segoe UI\", \"Noto Sans\", \"Noto Sans CJK SC\", sans-serif",
+      "mono": "\"SF Mono\", \"Cascadia Code\", \"JetBrains Mono\", \"Noto Sans Mono\", \"Consolas\", monospace"
+    },
+    "light": {
+      "colors": {
+        "surface-window": "#f5f8ff",
+        "surface-panel": "#f4f7ff",
+        "surface-raised": "#ffffff",
+        "surface-input": "#ffffff",
+        "surface-hover": "#e6efff",
+        "surface-active": "#006bd6",
+        "text-primary": "#1d1d1f",
+        "text-secondary": "#636366",
+        "text-muted": "#636366",
+        "text-on-accent": "#ffffff",
+        "border": "#c9d3e6",
+        "border-strong": "#879bbd",
+        "accent": "#006bd6",
+        "accent-hover": "#005fc2",
+        "accent-soft": "#dfeeff",
+        "success": "#247447",
+        "warning": "#976300",
+        "danger": "#cb3038",
+        "info": "#246bb2"
+      },
+      "radius": 9
+    },
+    "dark": {
+      "colors": {
+        "surface-window": "#151c2d",
+        "surface-panel": "#202a40",
+        "surface-raised": "#2a3751",
+        "surface-input": "#27334b",
+        "surface-hover": "#354666",
+        "surface-active": "#6aafff",
+        "text-primary": "#f4f7ff",
+        "text-secondary": "#d1d9eb",
+        "text-muted": "#bac7df",
+        "text-on-accent": "#111827",
+        "border": "#455875",
+        "border-strong": "#7088ad",
+        "accent": "#6aafff",
+        "accent-hover": "#95c7ff",
+        "accent-soft": "#263e63",
+        "success": "#70d69b",
+        "warning": "#f4c96b",
+        "danger": "#ff858d",
+        "info": "#82b7ff"
+      },
+      "radius": 9,
+      "ink": "#f5f5f7"
+    }
+  },
+  "scifi": {
+    "fonts": {
+      "ui": "\"Orbitron\", \"Rajdhani\", \"Segoe UI Variable Text\", \"Segoe UI\", \"Noto Sans\", \"Noto Sans CJK SC\", sans-serif",
+      "mono": "\"JetBrains Mono\", \"Cascadia Code\", \"Noto Sans Mono\", \"Consolas\", monospace"
+    },
+    "light": {
+      "colors": {
+        "surface-window": "#f5faff",
+        "surface-panel": "#eef8ff",
+        "surface-raised": "#ffffff",
+        "surface-input": "#ffffff",
+        "surface-hover": "#e0f3ef",
+        "surface-active": "#087d66",
+        "text-primary": "#0a2746",
+        "text-secondary": "#3f6d95",
+        "text-muted": "#486f8f",
+        "text-on-accent": "#ffffff",
+        "border": "#a6c9d5",
+        "border-strong": "#5c9aab",
+        "accent": "#087d66",
+        "accent-hover": "#086c58",
+        "accent-soft": "#d4f8ed",
+        "success": "#207649",
+        "warning": "#926100",
+        "danger": "#bf3548",
+        "info": "#256cad"
+      },
+      "radius": 9
+    },
+    "dark": {
+      "colors": {
+        "surface-window": "#080e1e",
+        "surface-panel": "#0e1832",
+        "surface-raised": "#182750",
+        "surface-input": "#091023",
+        "surface-hover": "#1d3554",
+        "surface-active": "#2de9ff",
+        "text-primary": "#dcfbff",
+        "text-secondary": "#a1d8ec",
+        "text-muted": "#8bc6df",
+        "text-on-accent": "#03101f",
+        "border": "#33576f",
+        "border-strong": "#5795b1",
+        "accent": "#2de9ff",
+        "accent-hover": "#74f4ff",
+        "accent-soft": "#123647",
+        "success": "#70e6b2",
+        "warning": "#f4d177",
+        "danger": "#ff879d",
+        "info": "#82c8ff"
+      },
+      "radius": 9
+    }
+  }
+}

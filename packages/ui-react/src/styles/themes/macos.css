@@ -606,7 +606,7 @@ body.dark-mode.theme-macos .confirm-dialog-button.primary {
 }
 
 /* Semantic palette: geometry and material remain specific to this theme. */
-:root.theme-macos {
+:root.theme-macos:where(:not([data-deziro-preset-semantic])) {
   --dc-surface-window: #f5f6f8;
   --dc-surface-panel: #eef1f5;
   --dc-surface-raised: #ffffff;
@@ -629,7 +629,7 @@ body.dark-mode.theme-macos .confirm-dialog-button.primary {
   --dc-radius: 9px;
 }
 
-:root.dark-mode.theme-macos {
+:root.dark-mode.theme-macos:where(:not([data-deziro-preset-semantic])) {
   --dc-surface-window: #202024;
   --dc-surface-panel: #29292e;
   --dc-surface-raised: #34343a;

@@ -32,8 +32,9 @@ func (k Kit) Dialog(c *ui.Context, open *ui.Signal[bool], title string, body fun
 }
 
 type DialogOptions struct {
-	Title string
-	// Busy prevents dismissal via Escape and the backdrop.
+	Title      string
+	CloseLabel string
+	// Busy prevents dismissal via Escape, the backdrop, and the close button.
 	Busy func() bool
 }
 
@@ -43,7 +44,24 @@ func (k Kit) DialogWithOptions(c *ui.Context, open *ui.Signal[bool], options Dia
 		width := func() float32 { return min(448, max(0, c.Size().Get().Width-24)) }
 		k.surface(c, panel.Style(style.Width(width)), "dialog", true)
 		ui.Column().Style(style.Padding(16), style.Gap(8)).Children(func() {
-			ui.Text(options.Title).Style(k.textStyle("dialog"))
+			if options.CloseLabel == "" {
+				ui.Text(options.Title).Style(k.textStyle("dialog"))
+			} else {
+				ui.Row().Style(style.Width(style.Fill), style.Align(style.Center), style.Gap(8)).Children(func() {
+					ui.Text(options.Title).Style(style.Grow(1), k.textStyle("dialog"))
+					close := k.Button(c, ButtonOptions{
+						Label: options.CloseLabel, visualLabel: func() string { return "×" },
+					}).Tooltip(options.CloseLabel)
+					if options.Busy != nil {
+						close.Disabled(options.Busy)
+					}
+					close.OnClick(func() {
+						if options.Busy == nil || !options.Busy() {
+							open.Set(false)
+						}
+					})
+				})
+			}
 			body()
 		})
 	})

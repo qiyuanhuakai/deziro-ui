@@ -290,9 +290,20 @@ func (k Kit) PasswordField(c *ui.Context, value *ui.Signal[string], options Fiel
 	return k.textField(c, ui.TextInputBase(value).Password(true), options)
 }
 
+// TextArea uses the field recipe for a multiline editor sized by its caller.
+func (k Kit) TextArea(c *ui.Context, value *ui.Signal[string], options FieldOptions) *ui.TextAreaElement {
+	input := ui.TextAreaBase(value).Placeholder(options.Placeholder).ReadOnly(options.ReadOnly)
+	k.styleField(c, input.Element, options)
+	return input
+}
+
 func (k Kit) textField(c *ui.Context, input *ui.TextInputElement, options FieldOptions) ui.Element {
 	input.Placeholder(options.Placeholder).ReadOnly(options.ReadOnly)
-	field := input.Element.Label(options.Label).Disabled(options.Disabled).
+	return k.styleField(c, input.Element, options)
+}
+
+func (k Kit) styleField(c *ui.Context, field ui.Element, options FieldOptions) ui.Element {
+	field.Label(options.Label).Disabled(options.Disabled).
 		Description(options.Description).Error(options.Error).Invalid(options.Invalid || options.Error != "")
 	if options.Monospace {
 		field.Style(style.Font(k.MonospaceFont()))

@@ -60,6 +60,7 @@ function compilePaint(source, tokens) {
     if (color !== undefined) style[key] = rgba(color.startsWith("$") ? tokens[color.slice(1)] : color);
   }
   if (source.font === "$interface") style.font = tokens.fontFamilies.join(", ");
+  if (source.outline) style.outline = { ...source.outline, color: rgba(source.outline.color) };
   if (source.gradient) {
     const { angle, from, to } = source.gradient;
     style.gradient = { angle, from: rgba(from), to: rgba(to) };

@@ -187,6 +187,12 @@ The [shortcut appearance source](../design/native-hotkey-appearance.json)
 defines recorder rows, keycaps, conflict messages and the dedicated
 remove control. The host owns shortcut capture, registration and removal.
 
+The [support appearance source](../design/native-support-appearance.json)
+defines the Native window content fill, scroll-to-top control, slider
+track and focus outline, and help affordance. Gallery fixtures supply
+their own padding. The deprecated preset method still returns the
+original values for existing callers.
+
 All six recipes cover the scoped Button, Field, Card, Dialog, Menu and Tabs.
 Tabs use their own `tab` recipe for the fill, text and border at rest,
 when selected, hovered or pressed, and when disabled. Set the corner radius

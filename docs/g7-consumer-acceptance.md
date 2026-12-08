@@ -355,6 +355,25 @@ actions. DezirClip `3d7ff122` shortcut and hotkey tests passed on Windows
 and WSL. The render manifest SHA-256 is
 `08d56677cffb775e0cf35a634f6e419c423077a319fb41be144665403bec19fc`.
 
+### Authored Native shell and support controls
+
+The support source moves ten roles covering window content tint, the
+scroll-to-top button, sliders and help. Its 120 migrated theme-mode
+records match all values read by these controls. Two unused records per
+mode for rail hover and disclosure content were removed. The galleries
+own their layout. The deprecated preset padding accessor returns its
+existing values without consulting the theme catalog, including unknown
+theme fallback and zero-value behavior. The other 1,332 records match
+the support migration baseline.
+
+The 3,456 before-and-after frames matched pixels, accessibility trees
+and cursor shapes in both directions, at two widths and three opacity
+settings. The tests exercised keyboard and pointer slider changes,
+live window tint, help expansion and scroll-to-top activation. The
+DezirClip `3d7ff122` background, opacity, help and scrolling tests passed
+on Windows and WSL. The render manifest SHA-256 is
+`72cf7c36f6c21b038b3892cbdd89ed59709b74b7776fb64b95a22324cf07c814`.
+
 ### Portable Native entry editor
 
 DezirClip `3d7ff122` uses the scoped multiline field and dialog actions

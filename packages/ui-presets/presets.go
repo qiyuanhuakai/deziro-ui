@@ -16,9 +16,6 @@ import (
 //go:embed builtin-presets.json
 var paletteJSON []byte
 
-//go:embed builtin-widget-styles.json
-var widgetJSON []byte
-
 //go:embed builtin-search-appearance.json
 var searchJSON []byte
 
@@ -79,6 +76,9 @@ var privacyJSON []byte
 //go:embed builtin-hotkey-appearance.json
 var hotkeyJSON []byte
 
+//go:embed builtin-support-appearance.json
+var supportJSON []byte
+
 type palette struct {
 	theme.Tokens
 	SurfaceTint             string
@@ -89,12 +89,19 @@ var palettes = decode[palette](paletteJSON)
 var widgets = builtinWidgets()
 
 func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
-	catalog := decode[map[string]theme.WidgetStyle](widgetJSON)
+	catalog := make(map[string]map[string]map[string]theme.WidgetStyle, len(palettes))
+	for name, palettesByMode := range palettes {
+		modes := make(map[string]map[string]theme.WidgetStyle, len(palettesByMode))
+		for mode := range palettesByMode {
+			modes[mode] = make(map[string]theme.WidgetStyle)
+		}
+		catalog[name] = modes
+	}
 	for _, authored := range [][]byte{
 		searchJSON, searchCompatibilityJSON, backupJSON, headerJSON, switchJSON, cardJSON, cardActionsJSON,
 		characterJSON, fieldJSON, modalJSON, menuJSON, tagJSON, previewJSON,
 		settingsJSON, mediaJSON, selectJSON, feedbackJSON, historyDetailsJSON, privacyJSON,
-		hotkeyJSON,
+		hotkeyJSON, supportJSON,
 	} {
 		for name, modes := range decode[map[string]theme.WidgetStyle](authored) {
 			for mode, styles := range modes {
@@ -177,4 +184,16 @@ func (p Preset) windowBackground(percent int, systemBackdrop bool) style.Color {
 }
 
 // ShowcasePadding reproduces the Web fixture's viewport in the native gallery.
-func (p Preset) ShowcasePadding() [4]float32 { return p.widgets["gallery"].Padding }
+// Deprecated: galleries should own their fixture layout.
+func (p Preset) ShowcasePadding() [4]float32 {
+	switch p.name {
+	case "retro":
+		return [4]float32{22, 22, 20, 22}
+	case "liquid-glass", "macos", "scifi":
+		return [4]float32{21, 21, 20, 21}
+	case "mica", "acrylic":
+		return [4]float32{20, 20, 20, 20}
+	default:
+		return [4]float32{}
+	}
+}

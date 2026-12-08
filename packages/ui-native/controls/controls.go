@@ -282,7 +282,16 @@ type FieldOptions struct {
 }
 
 func (k Kit) Field(c *ui.Context, value *ui.Signal[string], options FieldOptions) ui.Element {
-	input := ui.TextInputBase(value).Placeholder(options.Placeholder).ReadOnly(options.ReadOnly)
+	return k.textField(c, ui.TextInputBase(value), options)
+}
+
+// PasswordField uses a masked native editor with the same appearance as Field.
+func (k Kit) PasswordField(c *ui.Context, value *ui.Signal[string], options FieldOptions) ui.Element {
+	return k.textField(c, ui.TextInputBase(value).Password(true), options)
+}
+
+func (k Kit) textField(c *ui.Context, input *ui.TextInputElement, options FieldOptions) ui.Element {
+	input.Placeholder(options.Placeholder).ReadOnly(options.ReadOnly)
 	field := input.Element.Label(options.Label).Disabled(options.Disabled).
 		Description(options.Description).Error(options.Error).Invalid(options.Invalid || options.Error != "")
 	if options.Monospace {

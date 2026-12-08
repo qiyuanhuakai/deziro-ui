@@ -19,6 +19,7 @@ func main() {
 	name := ui.NewSignal("Orchard")
 	path := ui.NewSignal("/projects/orchard")
 	archived := ui.NewSignal("Original")
+	secret := ui.NewSignal("archive passphrase")
 	var saved string
 	view := ui.NewTester(func() {
 		ui.Column().Style(s.Gap(8)).Children(func() {
@@ -32,9 +33,10 @@ func main() {
 			c := ui.Current()
 			kit.Field(c, path, controls.FieldOptions{Label: "Project location", ReadOnly: true})
 			kit.Field(c, archived, controls.FieldOptions{Label: "Archived project name", Disabled: true})
+			kit.PasswordField(c, secret, controls.FieldOptions{Label: "Archive password"})
 			kit.Button(c, controls.ButtonOptions{Label: "Save project", Primary: true}).OnClick(func() { saved = name.Peek() })
 		})
-	}, 320, 245)
+	}, 320, 290)
 	fieldInfo := func() ui.AccessInfo {
 		info, ok := view.AccessByRole(ui.RoleTextField, "Project name")
 		if !ok {
@@ -50,6 +52,21 @@ func main() {
 	}
 	if info, ok := view.AccessByRole(ui.RoleTextField, "Archived project name"); !ok || !info.Disabled {
 		panic(fmt.Sprintf("Native disabled field is not reported: %+v", info))
+	}
+	if info, ok := view.AccessByRole(ui.RoleTextField, "Archive password"); !ok || !info.Password || !info.Focusable {
+		panic(fmt.Sprintf("Native password field is not reported: %+v", info))
+	}
+	if err := view.Click("Archive password"); err != nil {
+		panic(err)
+	}
+	view.Key(ui.Cmd, ui.KeyA)
+	view.Key(ui.Cmd, ui.KeyC)
+	if view.Clipboard() != "" {
+		panic("password was copied to the clipboard")
+	}
+	view.Type("new passphrase")
+	if secret.Peek() != "new passphrase" {
+		panic("masked input did not update its bound value")
 	}
 	if err := view.Click("Project location"); err != nil {
 		panic(err)

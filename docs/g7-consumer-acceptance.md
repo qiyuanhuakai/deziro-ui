@@ -169,6 +169,21 @@ catalog, authored paint, keyboard focus, Escape, and deferred overlay
 styles. The MyGo Web build used the same archive. Forty-two built-in and saved CSS cases matched their previous
 PNG bytes and computed paint and dimensions.
 
+### Authored Native backup appearance
+
+SDK `d9d8c67` compiles the backup dialog's 31 dedicated roles from its
+[appearance source](../design/native-backup-appearance.json). The dialog
+shell, mode and path controls, password fields, preview and confirmation
+share author states across all six light/dark themes. The migration
+removed 372 entries from the sampler output. The other 3,504 entries in
+that output retained their exact bytes.
+
+The software renderer produced identical pixels in 432 before-and-after
+cases, including CSS v1, opacity changes, and a font override. The fixture
+also checked field bounds, entered values, focus and validation. The
+render digest manifest SHA-256 is
+`5edbc0e12f03a48e45ae8024176ee3e97e971dba2e493fccc9805f5c98ddd5e2`.
+
 ### Integrated follow-on verification
 
 The SDK candidate at `9c8ac3d` passed the legacy suite and independent

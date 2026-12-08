@@ -18,6 +18,16 @@
     "fontFamilies": ["SF Pro Text", "SF Pro Display", "PingFang SC", "Segoe UI Variable Text", "Segoe UI", "Noto Sans", "Noto Sans CJK SC", "sans-serif"],
     "monospaceFontFamilies": ["SF Mono", "Cascadia Code", "JetBrains Mono", "Noto Sans Mono", "Consolas", "monospace"],
     "colors": {
+      "notificationText": {"ref": "text"},
+      "notificationMuted": {"ref": "muted"},
+      "notificationAccent": "#0a84ff",
+      "notificationError": "#dc3545",
+      "notificationBackground": "#ffffff",
+      "notificationBorder": "#3c3c43",
+      "notificationProgressTrack": "#ffffff",
+      "notificationProgressBorder": "#3c3c43",
+      "notificationShadow": "#000000",
+      "notificationHighlight": "#ffffff",
       "background": "#f5f6f8",
       "surface": "#ffffffc7",
       "popup": "#fffffffa",
@@ -73,6 +83,10 @@
     "light": {},
     "dark": {
       "colors": {
+        "notificationMuted": "#a8abb4",
+        "notificationBackground": "#2c2e36",
+        "notificationBorder": "#000000",
+        "notificationProgressBorder": "#ffffff",
         "background": "#202024",
         "surface": "#4a4c55d1",
         "popup": "#3e404afa",

@@ -19,6 +19,16 @@
     "fontFamilies": ["Orbitron", "Rajdhani", "Segoe UI Variable Text", "Segoe UI", "Noto Sans", "Noto Sans CJK SC", "sans-serif"],
     "monospaceFontFamilies": ["JetBrains Mono", "Cascadia Code", "Noto Sans Mono", "Consolas", "monospace"],
     "colors": {
+      "notificationText": {"ref": "text"},
+      "notificationMuted": {"ref": "muted"},
+      "notificationAccent": {"ref": "accent"},
+      "notificationError": "#dc3545",
+      "notificationBackground": "#ffffff",
+      "notificationBorder": "#2de9b8",
+      "notificationProgressTrack": "#80ffdb",
+      "notificationProgressBorder": "#2de9b8",
+      "notificationShadow": "#000000",
+      "notificationHighlight": "#ffffff",
       "windowFrom": "#f9fcff",
       "windowTo": "#edf5ff",
       "windowShadow": "#11544629",
@@ -78,6 +88,10 @@
     "light": {},
     "dark": {
       "colors": {
+        "notificationBackground": "#1e1e1e",
+        "notificationBorder": "#000000",
+        "notificationProgressTrack": "#76fff6",
+        "notificationProgressBorder": "#2de9ff",
         "windowFrom": "#091024",
         "windowTo": "#060a17",
         "windowShadow": "#000818b3",

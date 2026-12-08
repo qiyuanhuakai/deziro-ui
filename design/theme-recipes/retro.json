@@ -18,6 +18,16 @@
     "fontFamilies": ["Cascadia Mono", "JetBrains Mono", "Noto Sans Mono", "Courier New", "Courier", "monospace", "sans-serif"],
     "monospaceFontFamilies": ["Cascadia Mono", "JetBrains Mono", "Noto Sans Mono", "Consolas", "Courier New", "monospace"],
     "colors": {
+      "notificationText": {"ref": "text"},
+      "notificationMuted": {"ref": "muted"},
+      "notificationAccent": "#487bdb",
+      "notificationError": "#dc3545",
+      "notificationBackground": {"ref": "popup"},
+      "notificationBorder": {"ref": "border"},
+      "notificationProgressTrack": "#f3f3f3",
+      "notificationProgressBorder": {"ref": "border"},
+      "notificationShadow": "#000000",
+      "notificationHighlight": "#ffffff",
       "background": "#e8e8e8",
       "surface": "#ffffff",
       "popup": "#ffffff",
@@ -74,6 +84,9 @@
     "light": {},
     "dark": {
       "colors": {
+        "notificationMuted": "#a0a0a0",
+        "notificationBackground": "#171717",
+        "notificationProgressTrack": "#454545",
         "background": "#1f1f1f",
         "surface": "#202020",
         "popup": "#1f1f1f",

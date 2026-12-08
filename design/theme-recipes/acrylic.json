@@ -18,6 +18,16 @@
     "fontFamilies": ["Segoe UI Variable Text", "Segoe UI", "Inter", "Noto Sans", "Noto Sans CJK SC", "Microsoft YaHei", "sans-serif"],
     "monospaceFontFamilies": ["Cascadia Code", "Cascadia Mono", "JetBrains Mono", "Noto Sans Mono", "Consolas", "monospace"],
     "colors": {
+      "notificationText": {"ref": "text"},
+      "notificationMuted": "#707070",
+      "notificationAccent": "#487bdb",
+      "notificationError": "#dc3545",
+      "notificationBackground": "#ffffff",
+      "notificationBorder": "#000000",
+      "notificationProgressTrack": "#f3f3f3",
+      "notificationProgressBorder": "#000000",
+      "notificationShadow": "#000000",
+      "notificationHighlight": "#ffffff",
       "windowTint": "#f6f8fda6",
       "background": "#f6f8fd",
       "surface": "#ffffffa6",
@@ -81,6 +91,11 @@
     "dark": {
       "backdropSaturation": 1.6,
       "colors": {
+        "notificationText": "#f6f7fb",
+        "notificationMuted": "#c7ccd8",
+        "notificationBackground": "#14161c",
+        "notificationProgressTrack": "#ffffff",
+        "notificationProgressBorder": "#ffffff",
         "windowTint": "#14161ca6",
         "background": "#14161c",
         "surface": "#ffffff24",

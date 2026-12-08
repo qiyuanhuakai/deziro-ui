@@ -51,6 +51,28 @@ verified missing-theme error behavior. Its package graph excluded
 `ui-native/uikit`, the top-level legacy catalog and its CSS parser.
 [Go preset consumer guide](../packages/ui-presets/README.md#scoped-recipes)
 
+### Follow-on product migration
+
+The isolated DezirClip checkout at `b391dfdf` uses the React archive built
+from SDK source `df0d7b3`. Its archive SHA-256 is
+`d5f7b8786bb2de2d1dcf7303f93274802139b48adb66c797ab5dbb305891c569`.
+The product build and the full production browser smoke pass when
+installing those exact bytes. Runtime sources have zero imports from the
+deprecated React `/components/*` entries. The migration includes tag
+search and suggestions, the character grid and tabs, and media preview.
+The optional imported CSS path keeps its existing classes and tab
+behavior. Compatibility CSS imports are still present.
+
+The same product branch uses the scoped Go recipe reader and shared
+password, radio and checkbox controls for portable backup appearance.
+Windows and Linux tests verify keyboard navigation, masking, the
+read-only file field, and confirmation after a source is bound. The
+legacy adapter preserves the backup paint in 56 before-and-after frame
+comparisons across the preset light and dark modes and an imported theme.
+There are still 54 non-test Go files that import `uikit`. The independent
+verification uses local candidate modules and archives. The publicly
+released SDK version remains v0.6.2.
+
 ## Six built-in recipes
 
 The six descriptors in `design/theme-recipes` each compile light and dark

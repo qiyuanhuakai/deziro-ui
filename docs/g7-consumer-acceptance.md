@@ -212,6 +212,21 @@ accessibility, including initial, keyboard-focus, transition and settled
 states, plus stored CSS light and dark cases. The render digest manifest
 SHA-256 is `e9b68162ea16643be593b9a1c73f488fa08dcb872bc179963f05783fee90588a`.
 
+### Authored Native history card appearance
+
+SDK `fd6f5cc` compiles seven standard and compact card states per theme
+mode. The host supplies card width, and the saved CSS adapter applies its
+supported overrides to the compiled card. The integration removed 84
+sampled entries. The other 3,192 sampled records match the preceding
+source.
+
+The 3,020 before-and-after renders matched PNG bytes, accessible bounds
+and focus, and action counts. The cases include narrow and wide layouts,
+built-in and saved CSS themes, Liquid Glass opacity stops, hover and
+press states, and rejection of ordered actions for a read-only card.
+The render digest manifest SHA-256 is
+`0f937cd66f945a6dfb063ae49be350b2dbe42f8a8bd4ec37869f729244c96d45`.
+
 ### Integrated follow-on verification
 
 The SDK candidate at `9c8ac3d` passed the legacy suite and independent

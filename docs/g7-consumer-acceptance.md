@@ -199,6 +199,19 @@ The integration retained the exact compiled header output and removed
 108 additional sampled entries. The other 3,396 sampled entries matched
 the preceding source.
 
+### Authored Native settings switches
+
+SDK `81a719a` compiles the six themes' light and dark switch geometry,
+thumb positions, captions, colors and disabled opacity from its author
+source. Settings rows continue to supply the enclosing layout.
+The integrated catalog has 120 fewer sampled switch records. The other
+3,276 sampled records match the preceding source.
+
+The renderer produced 432 identical before-and-after PNGs with matching
+accessibility, including initial, keyboard-focus, transition and settled
+states, plus stored CSS light and dark cases. The render digest manifest
+SHA-256 is `e9b68162ea16643be593b9a1c73f488fa08dcb872bc179963f05783fee90588a`.
+
 ### Integrated follow-on verification
 
 The SDK candidate at `9c8ac3d` passed the legacy suite and independent

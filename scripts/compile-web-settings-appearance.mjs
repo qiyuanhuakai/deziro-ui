@@ -6,6 +6,8 @@ const roles = new Set([
   "accent", "ink", "muted", "default-font", "glass-scale", "retro-paper", "scifi-bar", "scifi-line",
   "scifi-outline", "scifi-shadow", "scifi-surface", "panel-padding", "panel-radius", "panel-overflow",
   "panel-entrance", "panel-enter-offset", "panel-enter-scale", "panel-enter-origin",
+  "numeric-fill", "numeric-border", "numeric-radius", "numeric-shadow", "numeric-duration",
+  "numeric-focus-border", "numeric-focus-shadow",
   "card-fill", "card-border", "card-edge-width", "card-gap", "card-open-padding", "card-overflow",
   "card-radius", "card-shadow", "card-transition",
   "heading-fill", "heading-border", "heading-border-width", "heading-padding", "heading-radius",

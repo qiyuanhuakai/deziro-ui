@@ -22,9 +22,19 @@
     "rail-shadow": "none",
     "rail-transition": "background-color .18s ease, border-color .18s ease, color .18s ease",
     "card-transition": "background-color .18s ease, border-color .18s ease, box-shadow .22s ease",
-    "heading-transition": "background-color .18s ease, border-bottom-color .18s ease, padding .18s ease"
+    "heading-transition": "background-color .18s ease, border-bottom-color .18s ease, padding .18s ease",
+    "numeric-fill": "#fff",
+    "numeric-border": "#373737",
+    "numeric-radius": "4px",
+    "numeric-shadow": "inset 2px 2px 0 rgba(0, 0, 0, .06)",
+    "numeric-duration": ".15s",
+    "numeric-focus-border": "var(--settings-accent)",
+    "numeric-focus-shadow": "0 0 0 2px color-mix(in srgb, var(--settings-accent) 24%, transparent)"
   },
-  "dark": {},
+  "dark": {
+    "numeric-fill": "#202020",
+    "numeric-border": "#000"
+  },
   "presets": [
     {
       "themes": [
@@ -104,7 +114,8 @@
         "rail-tint": "18%",
         "rail-active-fill": "color-mix(in srgb, var(--settings-accent) var(--settings-rail-tint), transparent)",
         "rail-active-border": "color-mix(in srgb, var(--settings-accent) 40%, transparent)",
-        "rail-active-shadow": "inset 3px 0 var(--settings-accent)"
+        "rail-active-shadow": "inset 3px 0 var(--settings-accent)",
+        "numeric-border": "transparent"
       },
       "dark": {
         "ink": "#f6f7fb",
@@ -116,7 +127,9 @@
         "open-heading-border": "rgba(255, 255, 255, .05)",
         "rail-fill": "rgba(30, 30, 30, .4)",
         "rail-hover-border": "rgba(255, 255, 255, .05)",
-        "rail-tint": "28%"
+        "rail-tint": "28%",
+        "numeric-fill": "rgba(255, 255, 255, .12)",
+        "numeric-border": "rgba(255, 255, 255, .14)"
       }
     },
     {
@@ -150,7 +163,8 @@
         "rail-tint": "18%",
         "rail-active-fill": "color-mix(in srgb, var(--settings-accent) var(--settings-rail-tint), transparent)",
         "rail-active-border": "color-mix(in srgb, var(--settings-accent) 40%, transparent)",
-        "rail-active-shadow": "inset 3px 0 var(--settings-accent)"
+        "rail-active-shadow": "inset 3px 0 var(--settings-accent)",
+        "numeric-border": "transparent"
       },
       "dark": {
         "ink": "#f6f7fb",
@@ -162,7 +176,9 @@
         "open-heading-border": "rgba(255, 255, 255, .05)",
         "rail-fill": "rgba(30, 30, 30, .4)",
         "rail-hover-border": "rgba(255, 255, 255, .05)",
-        "rail-tint": "30%"
+        "rail-tint": "30%",
+        "numeric-fill": "rgba(255, 255, 255, .105)",
+        "numeric-border": "rgba(255, 255, 255, .13)"
       }
     },
     {
@@ -190,7 +206,9 @@
         "rail-active-fill": "var(--settings-accent)",
         "rail-active-ink": "#fff",
         "rail-active-shadow": "0 4px 10px rgba(10, 132, 255, .26)",
-        "rail-transition": "background-color .18s ease"
+        "rail-transition": "background-color .18s ease",
+        "numeric-fill": "rgba(255, 255, 255, .9)",
+        "numeric-border": "rgba(60, 60, 67, .24)"
       },
       "dark": {
         "ink": "#f5f5f7",
@@ -204,7 +222,9 @@
         "rail-hover-fill": "rgba(86, 89, 99, .9)",
         "rail-active-fill": "rgba(10, 132, 255, .28)",
         "rail-active-ink": "#a9d7ff",
-        "rail-active-shadow": "none"
+        "rail-active-shadow": "none",
+        "numeric-fill": "rgba(52, 54, 62, .78)",
+        "numeric-border": "rgba(255, 255, 255, .14)"
       }
     },
     {
@@ -235,7 +255,14 @@
         "rail-hover-fill": "color-mix(in srgb, var(--settings-heading-fill) 80%, white)",
         "rail-active-fill": "color-mix(in srgb, var(--settings-accent) 16%, var(--settings-heading-fill))",
         "rail-active-border": "color-mix(in srgb, var(--settings-accent) 46%, transparent)",
-        "rail-active-ink": "var(--settings-accent)"
+        "rail-active-ink": "var(--settings-accent)",
+        "numeric-fill": "rgba(255, 255, 255, calc(.55 * var(--settings-glass-scale)))",
+        "numeric-border": "rgba(60, 60, 67, .12)",
+        "numeric-radius": "10px",
+        "numeric-shadow": "inset 0 1px 2px rgba(20, 30, 60, .04), inset 0 1px 0 rgba(255, 255, 255, .3)",
+        "numeric-duration": ".18s",
+        "numeric-focus-border": "rgba(10, 132, 255, .56)",
+        "numeric-focus-shadow": "0 0 0 3px rgba(10, 132, 255, .16)"
       },
       "dark": {
         "ink": "#f5f5f7",
@@ -246,7 +273,11 @@
         "heading-fill": "rgb(35 38 48 / calc(.5 * var(--settings-glass-scale)))",
         "heading-border": "rgba(255, 255, 255, .05)",
         "open-heading-border": "rgba(255, 255, 255, .06)",
-        "heading-shadow": "inset 0 1px rgba(255, 255, 255, .08), inset 0 -1px rgba(0, 0, 0, .15)"
+        "heading-shadow": "inset 0 1px rgba(255, 255, 255, .08), inset 0 -1px rgba(0, 0, 0, .15)",
+        "numeric-fill": "rgba(45, 48, 58, calc(.88 * var(--settings-glass-scale)))",
+        "numeric-border": "rgba(255, 255, 255, .08)",
+        "numeric-shadow": "inset 0 1px 2px rgba(0, 0, 0, .12), inset 0 1px 0 rgba(255, 255, 255, .03)",
+        "numeric-focus-shadow": "0 0 0 3px rgba(10, 132, 255, .2)"
       }
     },
     {
@@ -289,7 +320,9 @@
         "rail-active-border": "color-mix(in srgb, var(--settings-accent) 68%, transparent)",
         "rail-active-shadow": "0 0 14px color-mix(in srgb, var(--settings-accent) 26%, transparent)",
         "rail-active-ink": "var(--settings-accent)",
-        "rail-transition": "border-color .18s ease, box-shadow .18s ease, color .18s ease"
+        "rail-transition": "border-color .18s ease, box-shadow .18s ease, color .18s ease",
+        "numeric-fill": "rgba(255, 255, 255, .97)",
+        "numeric-border": "rgba(45, 233, 184, .4)"
       },
       "dark": {
         "ink": "#dcfbff",
@@ -299,7 +332,9 @@
         "scifi-surface": "rgba(14, 24, 50, .9)",
         "scifi-outline": "rgba(45, 233, 255, .38)",
         "scifi-line": "rgba(118, 255, 246, .25)",
-        "scifi-shadow": "rgba(13, 190, 255, .36)"
+        "scifi-shadow": "rgba(13, 190, 255, .36)",
+        "numeric-fill": "rgba(9, 16, 35, .92)",
+        "numeric-border": "rgba(45, 233, 255, .38)"
       }
     }
   ]

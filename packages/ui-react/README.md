@@ -32,6 +32,12 @@ Hosts migrating existing document CSS can keep the [explicit legacy
 adapter](../../docs/legacy-theme-migration.md) while replacing their
 global theme loading and product-specific components.
 
+`CharacterGrid` in `patterns` displays caller-supplied Unicode characters
+with optional names, glyph previews, and code labels for missing fonts.
+The caller owns the catalog, query, and selection action. Pass
+`onLoadMore` to request another page when the last tile approaches the
+scroll viewport.
+
 Pass nested choices through `MenuOption.children`. The same options work in
 `Menu` and `ContextMenu`, and `onPick` receives the selected leaf ID.
 Mount `ContextMenu` under the theme of its `anchor`. Pass a viewport

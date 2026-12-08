@@ -323,6 +323,18 @@ try {
   await page.waitForFunction(() => document.querySelector('img[alt="Survey.png"]')?.naturalWidth === 1);
   assert.equal(await planFiles.getByText("Site plan.pdf").isVisible(), true);
   console.log("Verified a blueprint gallery renders caller-supplied images and filenames from the packed package");
+  const annotation = blueprintLibrary.getByRole("group", { name: "Drawing annotations" });
+  const diameter = annotation.getByRole("button", { name: "∅" });
+  await diameter.scrollIntoViewIfNeeded();
+  assert.equal(await diameter.getAttribute("aria-description"), "Diameter");
+  await diameter.press("Enter");
+  assert.equal(await blueprintLibrary.getByRole("status", { name: "Annotation symbol" }).textContent(), "∅");
+  const additional = annotation.getByRole("button", { name: "↯" });
+  await additional.waitFor();
+  assert.equal(await additional.getAttribute("aria-description"), "Electrical symbol · U+21AF");
+  assert.equal(await additional.locator('[aria-hidden="true"]').textContent(), "U+21AFElectrical symbol");
+  await additional.click();
+  assert.equal(await blueprintLibrary.getByRole("status", { name: "Annotation symbol" }).textContent(), "↯");
   const notifications = page.getByRole("region", { name: "Drawing notifications" });
   const paper = notifications.getByRole("group", { name: "Drawing paper size" });
   assert.equal(await paper.getByRole("button", { name: "A4" }).getAttribute("aria-pressed"), "true");

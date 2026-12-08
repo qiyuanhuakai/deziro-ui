@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { OverlayHost } from "@deziro/ui-react/theme";
 import { AnchoredMenu, Button, DialogActions, DialogView, Field, FieldView, SearchInput } from "@deziro/ui-react/controls";
 import {
-  AttachmentGallery, BatchToolbar, ChoiceButtons, FieldGroup, FilterGroup, Header, InlineConfirmation, ProgressToastStack,
+  AttachmentGallery, BatchToolbar, CharacterGrid, ChoiceButtons, FieldGroup, FilterGroup, Header, InlineConfirmation, ProgressToastStack,
   SearchField, SelectableRow, StatusActions, ToastStack, ViewerAction, ViewerMagnification, ViewerPercentage, ViewerToolbar,
   VirtualPicker, type ProgressToastItem, type ViewerZoom,
 } from "@deziro/ui-react/patterns";
@@ -178,6 +178,8 @@ function BlueprintLibrary() {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState("");
   const [lastAction, setLastAction] = useState("");
+  const [symbol, setSymbol] = useState("");
+  const [additionalSymbols, setAdditionalSymbols] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   return <section aria-label="Blueprint library">
@@ -185,6 +187,13 @@ function BlueprintLibrary() {
       { name: "Survey.png", src: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aUioAAAAASUVORK5CYII=" },
       { name: "Site plan.pdf", src: null },
     ]} />
+    <CharacterGrid groups={[{ name: "Drawing annotations", characters: [
+      { value: "∅", name: "Diameter" },
+      ...(additionalSymbols ? [{ value: "↯", name: "Electrical symbol" }] : []),
+    ] }]} empty="No annotation symbols" onSelect={setSymbol}
+      onLoadMore={additionalSymbols ? undefined : () => setAdditionalSymbols(true)}
+      getPreview={value => value === "↯" ? { type: "code", code: "U+21AF" } : undefined} />
+    <output aria-label="Annotation symbol">{symbol}</output>
     <button type="button" ref={trigger} aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(value => !value)}>Choose drawing</button>
     {open && <VirtualPicker label="Search drawings" listLabel="Drawings" trigger={trigger} query={query}
       items={libraryFiles.filter(item => item.label.toLowerCase().includes(query.toLowerCase()))} selected={selected}

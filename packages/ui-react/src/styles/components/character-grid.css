@@ -1,0 +1,46 @@
+.deziro-character-content {
+  min-block-size: 0;
+  overflow: auto;
+}
+
+.deziro-character-group + .deziro-character-group {
+  margin-block-start: 1em;
+}
+
+.deziro-character-group-title {
+  margin-block-end: .5em;
+  font-weight: 600;
+}
+
+.deziro-character-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 2.75em), 1fr));
+  gap: .25em;
+}
+
+.deziro-character-grid--descriptions {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9em), 1fr));
+}
+
+.deziro-character-btn {
+  min-inline-size: 0;
+  min-block-size: 2.75em;
+  padding: .25em;
+}
+
+.deziro-character-glyph-sprite {
+  display: inline-block;
+  inline-size: 1.5em;
+  block-size: 1.5em;
+  background-repeat: no-repeat;
+}
+
+.deziro-character-glyph-description {
+  display: grid;
+  gap: .125em;
+  overflow-wrap: anywhere;
+}
+
+.deziro-character-glyph-name {
+  font-size: .85em;
+}

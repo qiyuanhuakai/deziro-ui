@@ -6,6 +6,7 @@
 @import "./components/selection.css";
 @import "./components/virtual-picker.css";
 @import "./components/desktop-select.css";
+@import "./components/character-grid.css";
 
 .deziro-button,
 .deziro-field-input,

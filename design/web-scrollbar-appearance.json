@@ -1,0 +1,13 @@
+{
+  "liquid-glass": {
+    "lightThumb": "#636366",
+    "darkThumb": "#a1a1a6",
+    "vendor": {
+      "size": 8,
+      "thumbRadius": 999,
+      "thumbBorderWidth": 2,
+      "thumbFill": [120, 120, 128, 0.20],
+      "thumbHover": [120, 120, 128, 0.32]
+    }
+  }
+}

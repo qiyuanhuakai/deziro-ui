@@ -2,6 +2,7 @@
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { compileTheme } from "./compile-theme.mjs";
 import { compileWebMenuAppearance } from "./compile-web-menu-appearance.mjs";
+import { compileWebScrollbarAppearance, replaceLegacyScrollbarAppearance } from "./compile-web-scrollbar-appearance.mjs";
 import { compileWebSelectAppearance } from "./compile-web-select-appearance.mjs";
 import { compileWebSettingsAppearance } from "./compile-web-settings-appearance.mjs";
 import { compileWebSemanticAppearance, replaceLegacySemanticAppearance } from "./compile-web-semantic-appearance.mjs";
@@ -62,6 +63,12 @@ for (const [id, rules] of compat) {
   const output = new URL(`../packages/ui-react/src/styles/themes/${id}.css`, import.meta.url);
   writeAppearance(output, replaceLegacySemanticAppearance(readFileSync(output, "utf8"), id, rules));
 }
+
+const scrollbarSource = new URL("../design/web-scrollbar-appearance.json", import.meta.url);
+const scrollbar = compileWebScrollbarAppearance(JSON.parse(readFileSync(scrollbarSource, "utf8")));
+writeAppearance(new URL("../packages/ui-react/src/styles/preset-scrollbar.css", import.meta.url), scrollbar.stylesheet);
+const legacyGlass = new URL("../packages/ui-react/src/styles/themes/liquid-glass.css", import.meta.url);
+writeAppearance(legacyGlass, replaceLegacyScrollbarAppearance(readFileSync(legacyGlass, "utf8"), scrollbar.compatibility));
 
 for (const [family, compile] of [
   ["menu", compileWebMenuAppearance],

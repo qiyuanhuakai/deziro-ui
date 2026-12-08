@@ -31,6 +31,14 @@ The [semantic palette](../../design/web-semantic-appearance.json) is also
 the author source for the original CSS compatibility entries. The palette
 expects the host or shell to supply layout and window material.
 
+Opt into Liquid Glass scrollbars with
+`@deziro/ui-react/styles/preset-scrollbar.css` using the same document marker
+and light/dark class. The [scrollbar appearance](../../design/web-scrollbar-appearance.json)
+also supplies the WebKit thumb, hover and track paint in the compatibility
+theme. Load this preset after the generic scrollbar stylesheet so it can set
+the Liquid Glass thumb color while individual views keep their own scrollbar
+styles.
+
 `Field` applies the scoped defaults for a labelled input. Use `FieldView`
 when your form supplies the layout classes or an adjacent action, such as a
 file picker. The shared field still associates its label, description and

@@ -16,6 +16,10 @@ on:
         type: choice
         default: windows-11-arm
         options: [windows-11-arm, windows-2025]
+      narrator_provider_differential:
+        description: Compare the two MyGO focus paths on disposable x64 runners
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -59,8 +63,12 @@ jobs:
 
   windows-narrator:
     if: github.event_name == 'workflow_dispatch' && inputs.profile == 'windows-narrator'
-    name: Native Windows Narrator Speech Recap
-    runs-on: ${{ inputs.narrator_runner }}
+    name: Native Windows Narrator Speech Recap (${{ matrix.provider }})
+    strategy:
+      fail-fast: false
+      matrix:
+        provider: ${{ fromJSON(inputs.narrator_provider_differential && '["client-event","fragment-only"]' || '["published"]') }}
+    runs-on: ${{ inputs.narrator_provider_differential && 'windows-2025' || inputs.narrator_runner }}
     timeout-minutes: 10
     defaults:
       run:
@@ -74,9 +82,10 @@ jobs:
       - name: Build independent Native fixture and record its module identity
         shell: pwsh
         env:
-          GOARCH: ${{ inputs.narrator_runner == 'windows-11-arm' && 'arm64' || 'amd64' }}
+          GOARCH: ${{ !inputs.narrator_provider_differential && inputs.narrator_runner == 'windows-11-arm' && 'arm64' || 'amd64' }}
           GOWORK: 'off'
           GOTOOLCHAIN: local
+          NARRATOR_PROVIDER: ${{ matrix.provider }}
         run: |
           $evidence = Join-Path $env:RUNNER_TEMP 'native-narrator'
           New-Item -ItemType Directory -Path $evidence | Out-Null
@@ -87,23 +96,65 @@ jobs:
           $native = 'github.com/qiyuanhuakai/deziro-ui/packages/ui-native'
           go mod edit -modfile $module "-require=${native}@v0.6.2"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ($env:NARRATOR_PROVIDER -ne 'published') {
+            ./provider-differential.ps1 -Module $module -Evidence $evidence -Mode $env:NARRATOR_PROVIDER
+          }
           go mod tidy -modfile $module
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           go build -mod=readonly -modfile $module -trimpath -o $binary .
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           $identity = go version -m $binary
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          if (-not ($identity -match "^\s+dep\s+$([regex]::Escape($native))\s+v0\.6\.2\s+") -or
-              ($identity -match '^\s+=>')) { throw 'The fixture must use the published Native v0.6.2 module' }
+          if (-not ($identity -match "^\s+dep\s+$([regex]::Escape($native))\s+v0\.6\.2\s+")) {
+            throw 'The fixture must use the published Native v0.6.2 module'
+          }
+          $replacements = @($identity -match '^\s+=>')
+          if ($env:NARRATOR_PROVIDER -eq 'published') {
+            if ($replacements.Count) { throw 'The published proof must use unmodified dependencies' }
+          } elseif ($replacements.Count -ne 1 -or ($identity -join [char]10) -notmatch '(?m)^\tdep\tgithub\.com/egoist/mygo\tv1\.0\.0-beta\.2[^\r\n]*\n\t=>\t[^\r\n]*mygo-provider-probe') {
+            throw 'The diagnostic must replace only the exact MyGO module'
+          }
           $identity | Set-Content -LiteralPath (Join-Path $evidence 'build-identity.txt')
           (Get-FileHash -Algorithm SHA256 -LiteralPath $binary).Hash | Set-Content -LiteralPath (Join-Path $evidence 'fixture-sha256.txt')
       - name: Read the exact labels from the built-in Narrator speech history
         shell: pwsh
+        continue-on-error: ${{ matrix.provider != 'published' }}
         run: powershell -NoProfile -STA -File ./narrator.ps1 -FixtureDirectory (Join-Path $env:RUNNER_TEMP 'native-narrator')
+      - name: Validate the provider comparison receipts
+        if: matrix.provider != 'published'
+        shell: pwsh
+        env:
+          NARRATOR_PROVIDER: ${{ matrix.provider }}
+        run: |
+          $evidence = Join-Path $env:RUNNER_TEMP 'native-narrator'
+          $speech = Get-Content (Join-Path $evidence 'speech-checks.json') -Raw | ConvertFrom-Json
+          $receipt = Get-Content (Join-Path $evidence 'speech-receipt.json') -Raw | ConvertFrom-Json
+          $focused = Get-Content (Join-Path $evidence 'focus-checks.json') -Raw | ConvertFrom-Json
+          $trace = Get-Content (Join-Path $evidence 'fixture.stderr')
+          if ($receipt.result -notin @('passed', 'missing_native_speech') -or
+              -not ($speech.windows_standard_before -and $speech.windows_standard_after -and $speech.windows_virtual_action) -or
+              -not $focused.'Windows standard action before'.native_keyboard_focus -or
+              -not $focused.'Windows standard action after'.native_keyboard_focus -or
+              $focused.'Windows virtual action'.native_window_handle -ne 0 -or
+              -not $focused.'Windows virtual action'.invoke_pattern) {
+            throw 'Inconclusive comparison: the owned stock speech controls were incomplete'
+          }
+          $clientEvent = ($env:NARRATOR_PROVIDER -eq 'client-event').ToString().ToLowerInvariant()
+          foreach ($label in @('Open confirmation', 'Reference action')) {
+            $received = 'narrator-provider-focus label="' + $label +
+              '" uia_hresult=0x00000000 client_win_event_called=' + $clientEvent
+            $control = $focused.$label
+            if ($received -notin $trace -or $control.control_type -ne 'ControlType.Button' -or
+                -not $control.runtime_id -or ($control.runtime_id -join '.') -ne ($control.focused_runtime_id -join '.')) {
+              throw "The exact provider path and button focus were not demonstrated for '$label'"
+            }
+          }
+          Write-Output "Qualified provider comparison result: $($receipt.result)"
+          $speech | ConvertTo-Json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: native-narrator-${{ github.sha }}-${{ github.run_attempt }}
+          name: native-narrator-${{ matrix.provider }}-${{ github.sha }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/native-narrator/*.txt
             ${{ runner.temp }}/native-narrator/*.json

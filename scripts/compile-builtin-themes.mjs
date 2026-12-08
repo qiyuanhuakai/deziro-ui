@@ -5,6 +5,7 @@ import { compileWebMenuAppearance } from "./compile-web-menu-appearance.mjs";
 import { compileWebSelectAppearance } from "./compile-web-select-appearance.mjs";
 import { compileNativeBackupAppearance } from "./compile-native-backup-appearance.mjs";
 import { compileNativeCardAppearance } from "./compile-native-card-appearance.mjs";
+import { compileNativeCardActionsAppearance } from "./compile-native-card-actions-appearance.mjs";
 import { compileNativeCharacterAppearance } from "./compile-native-character-appearance.mjs";
 import { compileNativeFieldAppearance } from "./compile-native-field-appearance.mjs";
 import { compileNativeHeaderAppearance } from "./compile-native-header-appearance.mjs";
@@ -58,6 +59,7 @@ for (const [family, compile] of [
   ["header", compileNativeHeaderAppearance],
   ["switch", compileNativeSwitchAppearance],
   ["card", compileNativeCardAppearance],
+  ["card-actions", compileNativeCardActionsAppearance],
   ["character", compileNativeCharacterAppearance],
   ["field", compileNativeFieldAppearance],
   ["modal", compileNativeModalAppearance],

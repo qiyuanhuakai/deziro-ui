@@ -1,0 +1,2656 @@
+{
+  "common": {
+    "toolbar": {
+      "opacity": 1,
+      "columnGap": 4
+    },
+    "icon": {
+      "width": 12,
+      "height": 12
+    },
+    "action": {
+      "padding": [2, 2, 2, 2],
+      "opacity": 1,
+      "size": 13.33,
+      "weight": 400,
+      "uppercase": false
+    },
+    "actionHover": {
+      "padding": [2, 2, 2, 2],
+      "opacity": 1
+    },
+    "actionPressed": {
+      "padding": [2, 2, 2, 2],
+      "opacity": 1
+    },
+    "active": {
+      "padding": [2, 2, 2, 2],
+      "opacity": 1,
+      "size": 13.33,
+      "weight": 400,
+      "uppercase": false
+    },
+    "activeHover": {
+      "padding": [2, 2, 2, 2],
+      "opacity": 1
+    },
+    "activePressed": {
+      "padding": [2, 2, 2, 2],
+      "opacity": 1
+    },
+    "tags": {
+      "columnGap": 4,
+      "marginTop": 2,
+      "opacity": 1
+    },
+    "tag": {
+      "fill": "#245ed6",
+      "opacity": 1,
+      "text": "#ffffff",
+      "uppercase": false,
+      "minHeight": 0
+    },
+    "compactToolbar": {
+      "opacity": 0,
+      "columnGap": 4,
+      "translateY": 5
+    },
+    "compactIcon": {
+      "height": 14
+    },
+    "compactAction": {
+      "opacity": 1,
+      "size": 13.33,
+      "weight": 400,
+      "uppercase": false
+    },
+    "compactActionHover": {
+      "opacity": 1
+    },
+    "compactActionPressed": {
+      "opacity": 1
+    },
+    "compactActive": {
+      "opacity": 1,
+      "size": 13.33,
+      "weight": 400,
+      "uppercase": false
+    },
+    "compactActiveHover": {
+      "opacity": 1
+    },
+    "compactActivePressed": {
+      "opacity": 1
+    },
+    "compactTags": {
+      "columnGap": 4,
+      "marginTop": 0,
+      "opacity": 0.85,
+      "right": 4,
+      "bottom": 2,
+      "maxWidthPercent": 60
+    },
+    "compactTag": {
+      "fill": "#245ed6",
+      "padding": [0, 4, 0, 4],
+      "opacity": 1,
+      "text": "#ffffff",
+      "size": 10,
+      "lineHeight": 1,
+      "uppercase": false,
+      "minHeight": 16
+    },
+    "compactAnchor": {
+      "top": -8,
+      "right": 8
+    }
+  },
+  "themes": {
+    "retro": {
+      "common": {
+        "toolbar": {
+          "fill": "#00000000",
+          "borderWidth": 0,
+          "radius": 0,
+          "padding": [0, 0, 0, 0]
+        },
+        "action": {
+          "borderWidth": 2,
+          "radius": 0,
+          "width": 20,
+          "height": 20
+        },
+        "actionHover": {
+          "borderWidth": 2,
+          "radius": 0,
+          "translateY": -1
+        },
+        "actionPressed": {
+          "borderWidth": 2,
+          "radius": 0,
+          "translateX": 2,
+          "translateY": 2
+        },
+        "active": {
+          "fill": "#487bdb",
+          "borderWidth": 2,
+          "radius": 0,
+          "translateX": 2,
+          "translateY": 2,
+          "text": "#ffffff"
+        },
+        "activeHover": {
+          "fill": "#487bdb",
+          "borderWidth": 2,
+          "radius": 0,
+          "translateX": 2,
+          "translateY": 2,
+          "text": "#ffffff"
+        },
+        "activePressed": {
+          "fill": "#487bdb",
+          "borderWidth": 2,
+          "radius": 0,
+          "translateX": 2,
+          "translateY": 2,
+          "text": "#ffffff"
+        },
+        "tag": {
+          "borderWidth": 2,
+          "radius": 0,
+          "padding": [2, 8, 2, 8],
+          "size": 10,
+          "weight": 800
+        },
+        "compactToolbar": {
+          "fill": "#00000000",
+          "borderWidth": 0,
+          "radius": 0,
+          "padding": [0, 0, 0, 0]
+        },
+        "compactIcon": {
+          "width": 10
+        },
+        "compactAction": {
+          "borderWidth": 2,
+          "radius": 0,
+          "padding": [3, 3, 3, 3],
+          "width": 20,
+          "height": 20
+        },
+        "compactActionHover": {
+          "borderWidth": 2,
+          "radius": 0,
+          "padding": [3, 3, 3, 3],
+          "translateX": -1,
+          "translateY": -1,
+          "text": "#487bdb"
+        },
+        "compactActionPressed": {
+          "borderWidth": 2,
+          "radius": 0,
+          "padding": [3, 3, 3, 3],
+          "translateX": -1,
+          "translateY": -1,
+          "text": "#487bdb"
+        },
+        "compactActive": {
+          "fill": "#487bdb",
+          "border": "#487bdb",
+          "borderWidth": 2,
+          "radius": 0,
+          "padding": [3, 3, 3, 3],
+          "translateX": 2,
+          "translateY": 2,
+          "text": "#ffffff"
+        },
+        "compactActiveHover": {
+          "fill": "#487bdb",
+          "border": "#487bdb",
+          "borderWidth": 2,
+          "radius": 0,
+          "padding": [3, 3, 3, 3],
+          "translateX": -1,
+          "translateY": -1,
+          "text": "#ffffff"
+        },
+        "compactActivePressed": {
+          "fill": "#487bdb",
+          "border": "#487bdb",
+          "borderWidth": 2,
+          "radius": 0,
+          "padding": [3, 3, 3, 3],
+          "translateX": -1,
+          "translateY": -1,
+          "text": "#ffffff"
+        },
+        "compactTag": {
+          "borderWidth": 2,
+          "radius": 0,
+          "weight": 800
+        }
+      },
+      "light": {
+        "toolbar": {
+          "border": "#707070"
+        },
+        "action": {
+          "fill": "#e0e0e0",
+          "border": "#373737",
+          "shadows": [
+            {
+              "x": 1,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "color": "#373737"
+            }
+          ],
+          "text": "#373737"
+        },
+        "actionHover": {
+          "fill": "#ffffff",
+          "border": "#373737",
+          "shadows": [
+            {
+              "x": 1,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "color": "#373737"
+            }
+          ],
+          "text": "#373737"
+        },
+        "actionPressed": {
+          "fill": "#ffffff",
+          "border": "#373737",
+          "shadows": [
+            {
+              "x": 1,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "color": "#373737"
+            }
+          ],
+          "text": "#373737"
+        },
+        "active": {
+          "border": "#373737",
+          "shadows": [
+            {
+              "x": 1,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "color": "#373737"
+            }
+          ]
+        },
+        "activeHover": {
+          "border": "#373737",
+          "shadows": [
+            {
+              "x": 1,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "color": "#373737"
+            }
+          ]
+        },
+        "activePressed": {
+          "border": "#373737",
+          "shadows": [
+            {
+              "x": 1,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "color": "#373737"
+            }
+          ]
+        },
+        "tag": {
+          "border": "#373737",
+          "shadows": [
+            {
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0,
+              "color": "#373737"
+            }
+          ]
+        },
+        "compactToolbar": {
+          "border": "#707070"
+        },
+        "compactAction": {
+          "fill": "#e0e0e0",
+          "border": "#373737",
+          "shadows": [
+            {
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0,
+              "color": "#373737"
+            }
+          ],
+          "text": "#373737"
+        },
+        "compactActionHover": {
+          "fill": "#ffffff",
+          "border": "#373737",
+          "shadows": [
+            {
+              "x": 3,
+              "y": 3,
+              "blur": 0,
+              "spread": 0,
+              "color": "#373737"
+            }
+          ]
+        },
+        "compactActionPressed": {
+          "fill": "#ffffff",
+          "border": "#373737",
+          "shadows": [
+            {
+              "x": 3,
+              "y": 3,
+              "blur": 0,
+              "spread": 0,
+              "color": "#373737"
+            }
+          ]
+        },
+        "compactActive": {
+          "shadows": [
+            {
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0,
+              "color": "#373737a6"
+            }
+          ]
+        },
+        "compactActiveHover": {
+          "shadows": [
+            {
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0,
+              "color": "#373737a6"
+            }
+          ]
+        },
+        "compactActivePressed": {
+          "shadows": [
+            {
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0,
+              "color": "#373737a6"
+            }
+          ]
+        },
+        "compactTag": {
+          "border": "#373737",
+          "shadows": [
+            {
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0,
+              "color": "#373737"
+            }
+          ]
+        }
+      },
+      "dark": {
+        "toolbar": {
+          "border": "#a0a0a0"
+        },
+        "action": {
+          "fill": "#383838",
+          "border": "#000000",
+          "shadows": [
+            {
+              "x": 1,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "color": "#000000"
+            }
+          ],
+          "text": "#ededed"
+        },
+        "actionHover": {
+          "fill": "#202020",
+          "border": "#000000",
+          "shadows": [
+            {
+              "x": 1,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "color": "#000000"
+            }
+          ],
+          "text": "#ededed"
+        },
+        "actionPressed": {
+          "fill": "#202020",
+          "border": "#000000",
+          "shadows": [
+            {
+              "x": 1,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "color": "#000000"
+            }
+          ],
+          "text": "#ededed"
+        },
+        "active": {
+          "border": "#000000",
+          "shadows": [
+            {
+              "x": 1,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "color": "#000000"
+            }
+          ]
+        },
+        "activeHover": {
+          "border": "#000000",
+          "shadows": [
+            {
+              "x": 1,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "color": "#000000"
+            }
+          ]
+        },
+        "activePressed": {
+          "border": "#000000",
+          "shadows": [
+            {
+              "x": 1,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "color": "#000000"
+            }
+          ]
+        },
+        "tag": {
+          "border": "#000000",
+          "shadows": [
+            {
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0,
+              "color": "#000000"
+            }
+          ]
+        },
+        "compactToolbar": {
+          "border": "#a0a0a0"
+        },
+        "compactAction": {
+          "fill": "#383838",
+          "border": "#000000",
+          "shadows": [
+            {
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0,
+              "color": "#000000"
+            }
+          ],
+          "text": "#ededed"
+        },
+        "compactActionHover": {
+          "fill": "#202020",
+          "border": "#000000",
+          "shadows": [
+            {
+              "x": 3,
+              "y": 3,
+              "blur": 0,
+              "spread": 0,
+              "color": "#000000"
+            }
+          ]
+        },
+        "compactActionPressed": {
+          "fill": "#202020",
+          "border": "#000000",
+          "shadows": [
+            {
+              "x": 3,
+              "y": 3,
+              "blur": 0,
+              "spread": 0,
+              "color": "#000000"
+            }
+          ]
+        },
+        "compactActive": {
+          "shadows": [
+            {
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0,
+              "color": "#000000a6"
+            }
+          ]
+        },
+        "compactActiveHover": {
+          "shadows": [
+            {
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0,
+              "color": "#000000a6"
+            }
+          ]
+        },
+        "compactActivePressed": {
+          "shadows": [
+            {
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0,
+              "color": "#000000a6"
+            }
+          ]
+        },
+        "compactTag": {
+          "border": "#000000",
+          "shadows": [
+            {
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0,
+              "color": "#000000"
+            }
+          ]
+        }
+      }
+    },
+    "mica": {
+      "common": {
+        "toolbar": {
+          "fill": "#00000000",
+          "borderWidth": 0,
+          "radius": 0,
+          "padding": [0, 0, 0, 0]
+        },
+        "action": {
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            {
+              "x": 0,
+              "y": 1,
+              "blur": 2,
+              "spread": 0,
+              "color": "#0000000d"
+            }
+          ],
+          "width": 20,
+          "height": 20
+        },
+        "actionHover": {
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            {
+              "x": 0,
+              "y": 1,
+              "blur": 2,
+              "spread": 0,
+              "color": "#0000000d"
+            }
+          ]
+        },
+        "actionPressed": {
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            {
+              "x": 0,
+              "y": 1,
+              "blur": 2,
+              "spread": 0,
+              "color": "#0000000d"
+            }
+          ]
+        },
+        "active": {
+          "fill": "#487bdb",
+          "border": "#487bdb",
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            {
+              "x": 0,
+              "y": 4,
+              "blur": 12,
+              "spread": 0,
+              "color": "#497bdb4d"
+            }
+          ],
+          "text": "#ffffff"
+        },
+        "activeHover": {
+          "fill": "#487bdb",
+          "border": "#487bdb",
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            {
+              "x": 0,
+              "y": 4,
+              "blur": 12,
+              "spread": 0,
+              "color": "#497bdb4d"
+            }
+          ],
+          "text": "#ffffff"
+        },
+        "activePressed": {
+          "fill": "#487bdb",
+          "border": "#487bdb",
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            {
+              "x": 0,
+              "y": 4,
+              "blur": 12,
+              "spread": 0,
+              "color": "#497bdb4d"
+            }
+          ],
+          "text": "#ffffff"
+        },
+        "tag": {
+          "border": "#ffffff",
+          "borderWidth": 0,
+          "radius": 12,
+          "padding": [2, 8, 2, 8],
+          "shadows": [
+            {
+              "x": 0,
+              "y": 2,
+              "blur": 4,
+              "spread": 0,
+              "color": "#0000001a"
+            }
+          ],
+          "size": 10,
+          "weight": 500
+        },
+        "compactToolbar": {
+          "fill": "#00000000",
+          "borderWidth": 0,
+          "radius": 0,
+          "padding": [0, 0, 0, 0]
+        },
+        "compactIcon": {
+          "width": 12
+        },
+        "compactAction": {
+          "fill": "#00000000",
+          "borderWidth": 1,
+          "radius": 8,
+          "padding": [3, 3, 3, 3],
+          "width": 20,
+          "height": 20
+        },
+        "compactActionHover": {
+          "borderWidth": 1,
+          "radius": 8,
+          "padding": [3, 3, 3, 3],
+          "translateY": -2,
+          "text": "#487bdb"
+        },
+        "compactActionPressed": {
+          "borderWidth": 1,
+          "radius": 8,
+          "padding": [3, 3, 3, 3],
+          "translateY": -2,
+          "text": "#487bdb"
+        },
+        "compactActive": {
+          "fill": "#00000000",
+          "borderWidth": 1,
+          "radius": 8,
+          "padding": [3, 3, 3, 3],
+          "shadows": [
+            {
+              "x": 0,
+              "y": 4,
+              "blur": 12,
+              "spread": 0,
+              "color": "#487cdb40"
+            },
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 2,
+              "color": "#497bdb4d"
+            }
+          ],
+          "translateX": 2,
+          "translateY": 2,
+          "text": "#487bdb"
+        },
+        "compactActiveHover": {
+          "fill": "#00000000",
+          "borderWidth": 1,
+          "radius": 8,
+          "padding": [3, 3, 3, 3],
+          "shadows": [
+            {
+              "x": 0,
+              "y": 4,
+              "blur": 12,
+              "spread": 0,
+              "color": "#487cdb40"
+            },
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 2,
+              "color": "#497bdb4d"
+            }
+          ],
+          "translateY": -2,
+          "text": "#487bdb"
+        },
+        "compactActivePressed": {
+          "fill": "#00000000",
+          "borderWidth": 1,
+          "radius": 8,
+          "padding": [3, 3, 3, 3],
+          "shadows": [
+            {
+              "x": 0,
+              "y": 4,
+              "blur": 12,
+              "spread": 0,
+              "color": "#487cdb40"
+            },
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 2,
+              "color": "#497bdb4d"
+            }
+          ],
+          "translateY": -2,
+          "text": "#487bdb"
+        },
+        "compactTag": {
+          "border": "#ffffff",
+          "borderWidth": 0,
+          "radius": 12,
+          "shadows": [
+            {
+              "x": 0,
+              "y": 2,
+              "blur": 4,
+              "spread": 0,
+              "color": "#0000001a"
+            }
+          ],
+          "weight": 500
+        }
+      },
+      "light": {
+        "toolbar": {
+          "border": "#707070"
+        },
+        "action": {
+          "fill": "#ffffff66",
+          "border": "#82828233",
+          "text": "#373737"
+        },
+        "actionHover": {
+          "fill": "#ffffffb3",
+          "border": "#80808066",
+          "text": "#373737"
+        },
+        "actionPressed": {
+          "fill": "#ffffffb3",
+          "border": "#80808066",
+          "text": "#373737"
+        },
+        "compactToolbar": {
+          "border": "#707070"
+        },
+        "compactAction": {
+          "border": "#f3f3f3b8",
+          "text": "#373737"
+        },
+        "compactActionHover": {
+          "fill": "#fffffff0",
+          "border": "#f3f3f3b8",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 6,
+              "blur": 16,
+              "spread": 0,
+              "color": "#00000000"
+            }
+          ]
+        },
+        "compactActionPressed": {
+          "fill": "#fffffff0",
+          "border": "#f3f3f3b8",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 6,
+              "blur": 16,
+              "spread": 0,
+              "color": "#00000000"
+            }
+          ]
+        },
+        "compactActive": {
+          "border": "#497bdb9e"
+        },
+        "compactActiveHover": {
+          "border": "#497bdb9e"
+        },
+        "compactActivePressed": {
+          "border": "#497bdb9e"
+        }
+      },
+      "dark": {
+        "toolbar": {
+          "border": "#c7ccd8"
+        },
+        "action": {
+          "fill": "#ffffff0d",
+          "border": "#ffffff1f",
+          "text": "#e8e8e8"
+        },
+        "actionHover": {
+          "fill": "#ffffff1f",
+          "border": "#ffffff33",
+          "text": "#e8e8e8"
+        },
+        "actionPressed": {
+          "fill": "#ffffff1f",
+          "border": "#ffffff33",
+          "text": "#e8e8e8"
+        },
+        "compactToolbar": {
+          "border": "#c7ccd8"
+        },
+        "compactAction": {
+          "border": "#ffffff15",
+          "text": "#f6f7fb"
+        },
+        "compactActionHover": {
+          "fill": "#ffffff1b",
+          "border": "#ffffff15",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 6,
+              "blur": 16,
+              "spread": 0,
+              "color": "#00000010"
+            }
+          ]
+        },
+        "compactActionPressed": {
+          "fill": "#ffffff1b",
+          "border": "#ffffff15",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 6,
+              "blur": 16,
+              "spread": 0,
+              "color": "#00000010"
+            }
+          ]
+        },
+        "compactActive": {
+          "border": "#487bdbb8"
+        },
+        "compactActiveHover": {
+          "border": "#487bdbb8"
+        },
+        "compactActivePressed": {
+          "border": "#487bdbb8"
+        }
+      }
+    },
+    "acrylic": {
+      "common": {
+        "toolbar": {
+          "fill": "#00000000",
+          "borderWidth": 0,
+          "radius": 0,
+          "padding": [0, 0, 0, 0]
+        },
+        "action": {
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            {
+              "x": 0,
+              "y": 1,
+              "blur": 2,
+              "spread": 0,
+              "color": "#0000000d"
+            }
+          ],
+          "width": 20,
+          "height": 20
+        },
+        "actionHover": {
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            {
+              "x": 0,
+              "y": 1,
+              "blur": 2,
+              "spread": 0,
+              "color": "#0000000d"
+            }
+          ]
+        },
+        "actionPressed": {
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            {
+              "x": 0,
+              "y": 1,
+              "blur": 2,
+              "spread": 0,
+              "color": "#0000000d"
+            }
+          ]
+        },
+        "active": {
+          "fill": "#487bdb",
+          "border": "#487bdb",
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            {
+              "x": 0,
+              "y": 4,
+              "blur": 12,
+              "spread": 0,
+              "color": "#497bdb4d"
+            }
+          ],
+          "text": "#ffffff"
+        },
+        "activeHover": {
+          "fill": "#487bdb",
+          "border": "#487bdb",
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            {
+              "x": 0,
+              "y": 4,
+              "blur": 12,
+              "spread": 0,
+              "color": "#497bdb4d"
+            }
+          ],
+          "text": "#ffffff"
+        },
+        "activePressed": {
+          "fill": "#487bdb",
+          "border": "#487bdb",
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            {
+              "x": 0,
+              "y": 4,
+              "blur": 12,
+              "spread": 0,
+              "color": "#497bdb4d"
+            }
+          ],
+          "text": "#ffffff"
+        },
+        "tag": {
+          "border": "#ffffff",
+          "borderWidth": 0,
+          "radius": 12,
+          "padding": [2, 8, 2, 8],
+          "shadows": [
+            {
+              "x": 0,
+              "y": 2,
+              "blur": 4,
+              "spread": 0,
+              "color": "#0000001a"
+            }
+          ],
+          "size": 10,
+          "weight": 500
+        },
+        "compactToolbar": {
+          "fill": "#00000000",
+          "borderWidth": 0,
+          "radius": 0,
+          "padding": [0, 0, 0, 0]
+        },
+        "compactIcon": {
+          "width": 12
+        },
+        "compactAction": {
+          "fill": "#00000000",
+          "borderWidth": 1,
+          "radius": 8,
+          "padding": [3, 3, 3, 3],
+          "width": 20,
+          "height": 20
+        },
+        "compactActionHover": {
+          "borderWidth": 1,
+          "radius": 8,
+          "padding": [3, 3, 3, 3],
+          "translateY": -2,
+          "text": "#487bdb"
+        },
+        "compactActionPressed": {
+          "borderWidth": 1,
+          "radius": 8,
+          "padding": [3, 3, 3, 3],
+          "translateY": -2,
+          "text": "#487bdb"
+        },
+        "compactActive": {
+          "fill": "#00000000",
+          "borderWidth": 1,
+          "radius": 8,
+          "padding": [3, 3, 3, 3],
+          "shadows": [
+            {
+              "x": 0,
+              "y": 4,
+              "blur": 12,
+              "spread": 0,
+              "color": "#487cdb40"
+            },
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 2,
+              "color": "#497bdb4d"
+            }
+          ],
+          "translateX": 2,
+          "translateY": 2,
+          "text": "#487bdb"
+        },
+        "compactActiveHover": {
+          "fill": "#00000000",
+          "borderWidth": 1,
+          "radius": 8,
+          "padding": [3, 3, 3, 3],
+          "shadows": [
+            {
+              "x": 0,
+              "y": 4,
+              "blur": 12,
+              "spread": 0,
+              "color": "#487cdb40"
+            },
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 2,
+              "color": "#497bdb4d"
+            }
+          ],
+          "translateY": -2,
+          "text": "#487bdb"
+        },
+        "compactActivePressed": {
+          "fill": "#00000000",
+          "borderWidth": 1,
+          "radius": 8,
+          "padding": [3, 3, 3, 3],
+          "shadows": [
+            {
+              "x": 0,
+              "y": 4,
+              "blur": 12,
+              "spread": 0,
+              "color": "#487cdb40"
+            },
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 2,
+              "color": "#497bdb4d"
+            }
+          ],
+          "translateY": -2,
+          "text": "#487bdb"
+        },
+        "compactTag": {
+          "border": "#ffffff",
+          "borderWidth": 0,
+          "radius": 12,
+          "shadows": [
+            {
+              "x": 0,
+              "y": 2,
+              "blur": 4,
+              "spread": 0,
+              "color": "#0000001a"
+            }
+          ],
+          "weight": 500
+        }
+      },
+      "light": {
+        "toolbar": {
+          "border": "#707070"
+        },
+        "action": {
+          "fill": "#ffffff52",
+          "border": "#82828233",
+          "text": "#373737"
+        },
+        "actionHover": {
+          "fill": "#ffffff9e",
+          "border": "#80808066",
+          "text": "#373737"
+        },
+        "actionPressed": {
+          "fill": "#ffffff9e",
+          "border": "#80808066",
+          "text": "#373737"
+        },
+        "compactToolbar": {
+          "border": "#707070"
+        },
+        "compactAction": {
+          "border": "#f3f3f3b8",
+          "text": "#373737"
+        },
+        "compactActionHover": {
+          "fill": "#fffffff0",
+          "border": "#f3f3f3b8",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 6,
+              "blur": 16,
+              "spread": 0,
+              "color": "#00000000"
+            }
+          ]
+        },
+        "compactActionPressed": {
+          "fill": "#fffffff0",
+          "border": "#f3f3f3b8",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 6,
+              "blur": 16,
+              "spread": 0,
+              "color": "#00000000"
+            }
+          ]
+        },
+        "compactActive": {
+          "border": "#497bdb9e"
+        },
+        "compactActiveHover": {
+          "border": "#497bdb9e"
+        },
+        "compactActivePressed": {
+          "border": "#497bdb9e"
+        }
+      },
+      "dark": {
+        "toolbar": {
+          "border": "#c7ccd8"
+        },
+        "action": {
+          "fill": "#ffffff0a",
+          "border": "#ffffff1f",
+          "text": "#e8e8e8"
+        },
+        "actionHover": {
+          "fill": "#ffffff1a",
+          "border": "#ffffff33",
+          "text": "#e8e8e8"
+        },
+        "actionPressed": {
+          "fill": "#ffffff1a",
+          "border": "#ffffff33",
+          "text": "#e8e8e8"
+        },
+        "compactToolbar": {
+          "border": "#c7ccd8"
+        },
+        "compactAction": {
+          "border": "#ffffff13",
+          "text": "#f6f7fb"
+        },
+        "compactActionHover": {
+          "fill": "#ffffff18",
+          "border": "#ffffff13",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 6,
+              "blur": 16,
+              "spread": 0,
+              "color": "#0000000e"
+            }
+          ]
+        },
+        "compactActionPressed": {
+          "fill": "#ffffff18",
+          "border": "#ffffff13",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 6,
+              "blur": 16,
+              "spread": 0,
+              "color": "#0000000e"
+            }
+          ]
+        },
+        "compactActive": {
+          "border": "#487bdbb8"
+        },
+        "compactActiveHover": {
+          "border": "#487bdbb8"
+        },
+        "compactActivePressed": {
+          "border": "#487bdbb8"
+        }
+      }
+    },
+    "liquid-glass": {
+      "common": {
+        "toolbar": {
+          "borderWidth": 1,
+          "radius": 10,
+          "padding": [3, 3, 3, 3]
+        },
+        "action": {
+          "borderWidth": 1,
+          "radius": 4,
+          "width": 18,
+          "height": 18
+        },
+        "actionHover": {
+          "borderWidth": 1,
+          "radius": 4
+        },
+        "actionPressed": {
+          "borderWidth": 1,
+          "radius": 4
+        },
+        "active": {
+          "borderWidth": 1,
+          "radius": 4
+        },
+        "activeHover": {
+          "borderWidth": 1,
+          "radius": 4
+        },
+        "activePressed": {
+          "borderWidth": 1,
+          "radius": 4
+        },
+        "tag": {
+          "borderWidth": 1,
+          "radius": 999,
+          "padding": [3, 10, 3, 10],
+          "shadows": [
+            {
+              "x": 0,
+              "y": 1,
+              "blur": 2,
+              "spread": 0,
+              "color": "#1122440f"
+            }
+          ],
+          "size": 11,
+          "weight": 600
+        },
+        "compactToolbar": {
+          "borderWidth": 1,
+          "radius": 10,
+          "padding": [3, 3, 3, 3]
+        },
+        "compactIcon": {
+          "width": 12
+        },
+        "compactAction": {
+          "borderWidth": 1,
+          "radius": 4,
+          "padding": [2, 2, 2, 2],
+          "width": 18,
+          "height": 18
+        },
+        "compactActionHover": {
+          "borderWidth": 1,
+          "radius": 4,
+          "padding": [2, 2, 2, 2]
+        },
+        "compactActionPressed": {
+          "borderWidth": 1,
+          "radius": 4,
+          "padding": [2, 2, 2, 2]
+        },
+        "compactActive": {
+          "borderWidth": 1,
+          "radius": 4,
+          "padding": [2, 2, 2, 2]
+        },
+        "compactActiveHover": {
+          "borderWidth": 1,
+          "radius": 4,
+          "padding": [2, 2, 2, 2]
+        },
+        "compactActivePressed": {
+          "borderWidth": 1,
+          "radius": 4,
+          "padding": [2, 2, 2, 2]
+        },
+        "compactTag": {
+          "borderWidth": 1,
+          "radius": 999,
+          "shadows": [
+            {
+              "x": 0,
+              "y": 1,
+              "blur": 2,
+              "spread": 0,
+              "color": "#1122440f"
+            }
+          ],
+          "weight": 600
+        }
+      },
+      "light": {
+        "toolbar": {
+          "fill": "#ffffff59",
+          "border": "#40404014",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "color": "#ffffff4d",
+              "inset": true
+            },
+            {
+              "x": 0,
+              "y": 2,
+              "blur": 6,
+              "spread": 0,
+              "color": "#14273b0d"
+            }
+          ]
+        },
+        "action": {
+          "fill": "#ffffff6b",
+          "border": "#40404014",
+          "text": "#636366"
+        },
+        "actionHover": {
+          "fill": "#0884ff1f",
+          "border": "#0b85ff5c",
+          "text": "#0a84ff"
+        },
+        "actionPressed": {
+          "fill": "#0884ff1f",
+          "border": "#0b85ff5c",
+          "text": "#0a84ff"
+        },
+        "active": {
+          "fill": "#0a82ff33",
+          "border": "#0a84ff7a",
+          "text": "#0a84ff"
+        },
+        "activeHover": {
+          "fill": "#0a82ff33",
+          "border": "#0a84ff7a",
+          "text": "#0a84ff"
+        },
+        "activePressed": {
+          "fill": "#0a82ff33",
+          "border": "#0a84ff7a",
+          "text": "#0a84ff"
+        },
+        "tag": {
+          "border": "#3b3b451a"
+        },
+        "compactToolbar": {
+          "fill": "#ffffff59",
+          "border": "#40404014",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "color": "#ffffff4d",
+              "inset": true
+            },
+            {
+              "x": 0,
+              "y": 2,
+              "blur": 6,
+              "spread": 0,
+              "color": "#14273b0d"
+            }
+          ]
+        },
+        "compactAction": {
+          "fill": "#ffffff6b",
+          "border": "#40404014",
+          "text": "#636366"
+        },
+        "compactActionHover": {
+          "fill": "#0884ff1f",
+          "border": "#0b85ff5c",
+          "text": "#0a84ff"
+        },
+        "compactActionPressed": {
+          "fill": "#0884ff1f",
+          "border": "#0b85ff5c",
+          "text": "#0a84ff"
+        },
+        "compactActive": {
+          "fill": "#0a82ff33",
+          "border": "#0a84ff7a",
+          "text": "#0a84ff"
+        },
+        "compactActiveHover": {
+          "fill": "#0a82ff33",
+          "border": "#0a84ff7a",
+          "text": "#0a84ff"
+        },
+        "compactActivePressed": {
+          "fill": "#0a82ff33",
+          "border": "#0a84ff7a",
+          "text": "#0a84ff"
+        },
+        "compactTag": {
+          "border": "#3b3b451a"
+        }
+      },
+      "dark": {
+        "toolbar": {
+          "fill": "#22252f61",
+          "border": "#ffffff0f",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "color": "#ffffff0a",
+              "inset": true
+            },
+            {
+              "x": 0,
+              "y": 2,
+              "blur": 6,
+              "spread": 0,
+              "color": "#00000029"
+            }
+          ]
+        },
+        "action": {
+          "fill": "#33353e73",
+          "border": "#ffffff0d",
+          "text": "#a1a1a6"
+        },
+        "actionHover": {
+          "fill": "#0c83ff29",
+          "border": "#0b83ff61",
+          "text": "#4d9fff"
+        },
+        "actionPressed": {
+          "fill": "#0c83ff29",
+          "border": "#0b83ff61",
+          "text": "#4d9fff"
+        },
+        "active": {
+          "fill": "#0886ff3d",
+          "border": "#0a83ff80",
+          "text": "#4d9fff"
+        },
+        "activeHover": {
+          "fill": "#0886ff3d",
+          "border": "#0a83ff80",
+          "text": "#4d9fff"
+        },
+        "activePressed": {
+          "fill": "#0886ff3d",
+          "border": "#0a83ff80",
+          "text": "#4d9fff"
+        },
+        "tag": {
+          "border": "#ffffff14"
+        },
+        "compactToolbar": {
+          "fill": "#22252f61",
+          "border": "#ffffff0f",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "color": "#ffffff0a",
+              "inset": true
+            },
+            {
+              "x": 0,
+              "y": 2,
+              "blur": 6,
+              "spread": 0,
+              "color": "#00000029"
+            }
+          ]
+        },
+        "compactAction": {
+          "fill": "#33353e73",
+          "border": "#ffffff0d",
+          "text": "#a1a1a6"
+        },
+        "compactActionHover": {
+          "fill": "#0c83ff29",
+          "border": "#0b83ff61",
+          "text": "#4d9fff"
+        },
+        "compactActionPressed": {
+          "fill": "#0c83ff29",
+          "border": "#0b83ff61",
+          "text": "#4d9fff"
+        },
+        "compactActive": {
+          "fill": "#0886ff3d",
+          "border": "#0a83ff80",
+          "text": "#4d9fff"
+        },
+        "compactActiveHover": {
+          "fill": "#0886ff3d",
+          "border": "#0a83ff80",
+          "text": "#4d9fff"
+        },
+        "compactActivePressed": {
+          "fill": "#0886ff3d",
+          "border": "#0a83ff80",
+          "text": "#4d9fff"
+        },
+        "compactTag": {
+          "border": "#ffffff14"
+        }
+      }
+    },
+    "macos": {
+      "common": {
+        "toolbar": {
+          "borderWidth": 1,
+          "radius": 10,
+          "padding": [3, 3, 3, 3]
+        },
+        "action": {
+          "borderWidth": 1,
+          "radius": 4,
+          "width": 18,
+          "height": 18
+        },
+        "actionHover": {
+          "borderWidth": 1,
+          "radius": 4
+        },
+        "actionPressed": {
+          "borderWidth": 1,
+          "radius": 4
+        },
+        "active": {
+          "borderWidth": 1,
+          "radius": 4
+        },
+        "activeHover": {
+          "borderWidth": 1,
+          "radius": 4
+        },
+        "activePressed": {
+          "borderWidth": 1,
+          "radius": 4
+        },
+        "tag": {
+          "borderWidth": 1,
+          "radius": 999,
+          "padding": [2, 6, 2, 6],
+          "size": 10,
+          "weight": 700
+        },
+        "compactToolbar": {
+          "borderWidth": 1,
+          "radius": 10,
+          "padding": [3, 3, 3, 3]
+        },
+        "compactIcon": {
+          "width": 12
+        },
+        "compactAction": {
+          "borderWidth": 1,
+          "radius": 4,
+          "padding": [2, 2, 2, 2],
+          "width": 18,
+          "height": 18
+        },
+        "compactActionHover": {
+          "borderWidth": 1,
+          "radius": 4,
+          "padding": [2, 2, 2, 2]
+        },
+        "compactActionPressed": {
+          "borderWidth": 1,
+          "radius": 4,
+          "padding": [2, 2, 2, 2]
+        },
+        "compactActive": {
+          "borderWidth": 1,
+          "radius": 4,
+          "padding": [2, 2, 2, 2]
+        },
+        "compactActiveHover": {
+          "borderWidth": 1,
+          "radius": 4,
+          "padding": [2, 2, 2, 2]
+        },
+        "compactActivePressed": {
+          "borderWidth": 1,
+          "radius": 4,
+          "padding": [2, 2, 2, 2]
+        },
+        "compactTag": {
+          "borderWidth": 1,
+          "radius": 999,
+          "weight": 700
+        }
+      },
+      "light": {
+        "toolbar": {
+          "fill": "#ffffffa8",
+          "border": "#3d3d432e",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 2,
+              "blur": 8,
+              "spread": 0,
+              "color": "#1010191f"
+            }
+          ]
+        },
+        "action": {
+          "fill": "#ffffffd1",
+          "border": "#3c3c4133",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 1,
+              "blur": 3,
+              "spread": 0,
+              "color": "#1010191f"
+            }
+          ],
+          "text": "#1d1d1f"
+        },
+        "actionHover": {
+          "fill": "#fffffff2",
+          "border": "#0983ff52",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 2,
+              "blur": 6,
+              "spread": 0,
+              "color": "#0c83ff29"
+            }
+          ],
+          "text": "#0a84ff"
+        },
+        "actionPressed": {
+          "fill": "#fffffff2",
+          "border": "#0983ff52",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 2,
+              "blur": 6,
+              "spread": 0,
+              "color": "#0c83ff29"
+            }
+          ],
+          "text": "#0a84ff"
+        },
+        "active": {
+          "fill": "#0786ff26",
+          "border": "#0a83ff6b",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 1,
+              "color": "#0984ff38",
+              "inset": true
+            }
+          ],
+          "text": "#0a84ff"
+        },
+        "activeHover": {
+          "fill": "#0786ff26",
+          "border": "#0a83ff6b",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 1,
+              "color": "#0984ff38",
+              "inset": true
+            }
+          ],
+          "text": "#0a84ff"
+        },
+        "activePressed": {
+          "fill": "#0786ff26",
+          "border": "#0a83ff6b",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 1,
+              "color": "#0984ff38",
+              "inset": true
+            }
+          ],
+          "text": "#0a84ff"
+        },
+        "tag": {
+          "border": "#3b3b433d"
+        },
+        "compactToolbar": {
+          "fill": "#ffffffa8",
+          "border": "#3d3d432e",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 2,
+              "blur": 8,
+              "spread": 0,
+              "color": "#1010191f"
+            }
+          ]
+        },
+        "compactAction": {
+          "fill": "#ffffffd1",
+          "border": "#3c3c4133",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 1,
+              "blur": 3,
+              "spread": 0,
+              "color": "#1010191f"
+            }
+          ],
+          "text": "#1d1d1f"
+        },
+        "compactActionHover": {
+          "fill": "#fffffff2",
+          "border": "#0983ff52",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 2,
+              "blur": 6,
+              "spread": 0,
+              "color": "#0c83ff29"
+            }
+          ],
+          "text": "#0a84ff"
+        },
+        "compactActionPressed": {
+          "fill": "#fffffff2",
+          "border": "#0983ff52",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 2,
+              "blur": 6,
+              "spread": 0,
+              "color": "#0c83ff29"
+            }
+          ],
+          "text": "#0a84ff"
+        },
+        "compactActive": {
+          "fill": "#0786ff26",
+          "border": "#0a83ff6b",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 1,
+              "color": "#0984ff38",
+              "inset": true
+            }
+          ],
+          "text": "#0a84ff"
+        },
+        "compactActiveHover": {
+          "fill": "#0786ff26",
+          "border": "#0a83ff6b",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 1,
+              "color": "#0984ff38",
+              "inset": true
+            }
+          ],
+          "text": "#0a84ff"
+        },
+        "compactActivePressed": {
+          "fill": "#0786ff26",
+          "border": "#0a83ff6b",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 1,
+              "color": "#0984ff38",
+              "inset": true
+            }
+          ],
+          "text": "#0a84ff"
+        },
+        "compactTag": {
+          "border": "#3b3b433d"
+        }
+      },
+      "dark": {
+        "toolbar": {
+          "fill": "#3e4049b8",
+          "border": "#ffffff24",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 3,
+              "blur": 10,
+              "spread": 0,
+              "color": "#00000040"
+            }
+          ]
+        },
+        "action": {
+          "fill": "#4a4c56d6",
+          "border": "#ffffff29",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 1,
+              "blur": 4,
+              "spread": 0,
+              "color": "#0000004d"
+            }
+          ],
+          "text": "#f5f5f7"
+        },
+        "actionHover": {
+          "fill": "#565963e6",
+          "border": "#70bfff80",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 1,
+              "blur": 4,
+              "spread": 0,
+              "color": "#0000004d"
+            }
+          ],
+          "text": "#7fc2ff"
+        },
+        "actionPressed": {
+          "fill": "#565963e6",
+          "border": "#70bfff80",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 1,
+              "blur": 4,
+              "spread": 0,
+              "color": "#0000004d"
+            }
+          ],
+          "text": "#7fc2ff"
+        },
+        "active": {
+          "fill": "#0b85ff47",
+          "border": "#6fbeff9e",
+          "text": "#a9d7ff"
+        },
+        "activeHover": {
+          "fill": "#0b85ff47",
+          "border": "#6fbeff9e",
+          "text": "#a9d7ff"
+        },
+        "activePressed": {
+          "fill": "#0b85ff47",
+          "border": "#6fbeff9e",
+          "text": "#a9d7ff"
+        },
+        "tag": {
+          "border": "#ffffff2e"
+        },
+        "compactToolbar": {
+          "fill": "#3e4049b8",
+          "border": "#ffffff24",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 3,
+              "blur": 10,
+              "spread": 0,
+              "color": "#00000040"
+            }
+          ]
+        },
+        "compactAction": {
+          "fill": "#4a4c56d6",
+          "border": "#ffffff29",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 1,
+              "blur": 4,
+              "spread": 0,
+              "color": "#0000004d"
+            }
+          ],
+          "text": "#f5f5f7"
+        },
+        "compactActionHover": {
+          "fill": "#565963e6",
+          "border": "#70bfff80",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 1,
+              "blur": 4,
+              "spread": 0,
+              "color": "#0000004d"
+            }
+          ],
+          "text": "#7fc2ff"
+        },
+        "compactActionPressed": {
+          "fill": "#565963e6",
+          "border": "#70bfff80",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 1,
+              "blur": 4,
+              "spread": 0,
+              "color": "#0000004d"
+            }
+          ],
+          "text": "#7fc2ff"
+        },
+        "compactActive": {
+          "fill": "#0b85ff47",
+          "border": "#6fbeff9e",
+          "text": "#a9d7ff"
+        },
+        "compactActiveHover": {
+          "fill": "#0b85ff47",
+          "border": "#6fbeff9e",
+          "text": "#a9d7ff"
+        },
+        "compactActivePressed": {
+          "fill": "#0b85ff47",
+          "border": "#6fbeff9e",
+          "text": "#a9d7ff"
+        },
+        "compactTag": {
+          "border": "#ffffff2e"
+        }
+      }
+    },
+    "scifi": {
+      "common": {
+        "toolbar": {
+          "borderWidth": 1,
+          "radius": 10,
+          "padding": [3, 3, 3, 3]
+        },
+        "action": {
+          "fill": "#00000000",
+          "borderWidth": 1,
+          "radius": 4,
+          "width": 18,
+          "height": 18
+        },
+        "actionHover": {
+          "fill": "#00000000",
+          "borderWidth": 1,
+          "radius": 4
+        },
+        "actionPressed": {
+          "fill": "#00000000",
+          "borderWidth": 1,
+          "radius": 4
+        },
+        "active": {
+          "fill": "#00000000",
+          "borderWidth": 1,
+          "radius": 4,
+          "text": "#03101f"
+        },
+        "activeHover": {
+          "fill": "#00000000",
+          "borderWidth": 1,
+          "radius": 4,
+          "text": "#03101f"
+        },
+        "activePressed": {
+          "fill": "#00000000",
+          "borderWidth": 1,
+          "radius": 4,
+          "text": "#03101f"
+        },
+        "tag": {
+          "borderWidth": 1,
+          "radius": 999,
+          "padding": [2, 6, 2, 6],
+          "size": 10,
+          "weight": 700
+        },
+        "compactToolbar": {
+          "borderWidth": 1,
+          "radius": 10,
+          "padding": [3, 3, 3, 3]
+        },
+        "compactIcon": {
+          "width": 12
+        },
+        "compactAction": {
+          "fill": "#00000000",
+          "borderWidth": 1,
+          "radius": 4,
+          "padding": [2, 2, 2, 2],
+          "width": 18,
+          "height": 18
+        },
+        "compactActionHover": {
+          "fill": "#00000000",
+          "borderWidth": 1,
+          "radius": 4,
+          "padding": [2, 2, 2, 2]
+        },
+        "compactActionPressed": {
+          "fill": "#00000000",
+          "borderWidth": 1,
+          "radius": 4,
+          "padding": [2, 2, 2, 2]
+        },
+        "compactActive": {
+          "fill": "#00000000",
+          "borderWidth": 1,
+          "radius": 4,
+          "padding": [2, 2, 2, 2],
+          "text": "#03101f"
+        },
+        "compactActiveHover": {
+          "fill": "#00000000",
+          "borderWidth": 1,
+          "radius": 4,
+          "padding": [2, 2, 2, 2],
+          "text": "#03101f"
+        },
+        "compactActivePressed": {
+          "fill": "#00000000",
+          "borderWidth": 1,
+          "radius": 4,
+          "padding": [2, 2, 2, 2],
+          "text": "#03101f"
+        },
+        "compactTag": {
+          "borderWidth": 1,
+          "radius": 999,
+          "weight": 700
+        }
+      },
+      "light": {
+        "toolbar": {
+          "fill": "#eef8ffb8",
+          "border": "#82ffdd35",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 4,
+              "blur": 14,
+              "spread": 0,
+              "color": "#0fb48711"
+            }
+          ]
+        },
+        "action": {
+          "border": "#2deab949",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 10,
+              "spread": 0,
+              "color": "#2aeab824"
+            },
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 1,
+              "color": "#87ffe111",
+              "inset": true
+            }
+          ],
+          "text": "#0a2746"
+        },
+        "actionHover": {
+          "border": "#80ffdd4a",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 12,
+              "spread": 0,
+              "color": "#2ee8b638"
+            },
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 1,
+              "color": "#2ee8b942",
+              "inset": true
+            }
+          ],
+          "text": "#4fedc3"
+        },
+        "actionPressed": {
+          "border": "#80ffdd4a",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 12,
+              "spread": 0,
+              "color": "#2ee8b638"
+            },
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 1,
+              "color": "#2ee8b942",
+              "inset": true
+            }
+          ],
+          "text": "#4fedc3"
+        },
+        "active": {
+          "border": "#93ffe2",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 6,
+              "blur": 14,
+              "spread": 0,
+              "color": "#2fe9b747"
+            }
+          ]
+        },
+        "activeHover": {
+          "border": "#93ffe2",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 6,
+              "blur": 14,
+              "spread": 0,
+              "color": "#2fe9b747"
+            }
+          ]
+        },
+        "activePressed": {
+          "border": "#93ffe2",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 6,
+              "blur": 14,
+              "spread": 0,
+              "color": "#2fe9b747"
+            }
+          ]
+        },
+        "tag": {
+          "border": "#81ffda45"
+        },
+        "compactToolbar": {
+          "fill": "#eef8ffb8",
+          "border": "#82ffdd35",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 4,
+              "blur": 14,
+              "spread": 0,
+              "color": "#0fb48711"
+            }
+          ]
+        },
+        "compactAction": {
+          "border": "#2deab949",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 10,
+              "spread": 0,
+              "color": "#2aeab824"
+            },
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 1,
+              "color": "#87ffe111",
+              "inset": true
+            }
+          ],
+          "text": "#0a2746"
+        },
+        "compactActionHover": {
+          "border": "#80ffdd4a",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 12,
+              "spread": 0,
+              "color": "#2ee8b638"
+            },
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 1,
+              "color": "#2ee8b942",
+              "inset": true
+            }
+          ],
+          "text": "#4fedc3"
+        },
+        "compactActionPressed": {
+          "border": "#80ffdd4a",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 12,
+              "spread": 0,
+              "color": "#2ee8b638"
+            },
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 1,
+              "color": "#2ee8b942",
+              "inset": true
+            }
+          ],
+          "text": "#4fedc3"
+        },
+        "compactActive": {
+          "border": "#93ffe2",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 6,
+              "blur": 14,
+              "spread": 0,
+              "color": "#2fe9b747"
+            }
+          ]
+        },
+        "compactActiveHover": {
+          "border": "#93ffe2",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 6,
+              "blur": 14,
+              "spread": 0,
+              "color": "#2fe9b747"
+            }
+          ]
+        },
+        "compactActivePressed": {
+          "border": "#93ffe2",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 6,
+              "blur": 14,
+              "spread": 0,
+              "color": "#2fe9b747"
+            }
+          ]
+        },
+        "compactTag": {
+          "border": "#81ffda45"
+        }
+      },
+      "dark": {
+        "toolbar": {
+          "fill": "#0f1832c1",
+          "border": "#75fff825",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 4,
+              "blur": 14,
+              "spread": 0,
+              "color": "#0abaff1a"
+            }
+          ]
+        },
+        "action": {
+          "border": "#2ce9ff46",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 10,
+              "spread": 0,
+              "color": "#2aeaff24"
+            },
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 1,
+              "color": "#80ffff0c",
+              "inset": true
+            }
+          ],
+          "text": "#dcfbff"
+        },
+        "actionHover": {
+          "border": "#78fff533",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 12,
+              "spread": 0,
+              "color": "#2ee8ff38"
+            },
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 1,
+              "color": "#2ee8ff42",
+              "inset": true
+            }
+          ],
+          "text": "#4fedff"
+        },
+        "actionPressed": {
+          "border": "#78fff533",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 12,
+              "spread": 0,
+              "color": "#2ee8ff38"
+            },
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 1,
+              "color": "#2ee8ff42",
+              "inset": true
+            }
+          ],
+          "text": "#4fedff"
+        },
+        "active": {
+          "border": "#95f7ff",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 6,
+              "blur": 14,
+              "spread": 0,
+              "color": "#2fe9ff47"
+            }
+          ]
+        },
+        "activeHover": {
+          "border": "#95f7ff",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 6,
+              "blur": 14,
+              "spread": 0,
+              "color": "#2fe9ff47"
+            }
+          ]
+        },
+        "activePressed": {
+          "border": "#95f7ff",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 6,
+              "blur": 14,
+              "spread": 0,
+              "color": "#2fe9ff47"
+            }
+          ]
+        },
+        "tag": {
+          "border": "#75fff430"
+        },
+        "compactToolbar": {
+          "fill": "#0f1832c1",
+          "border": "#75fff825",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 4,
+              "blur": 14,
+              "spread": 0,
+              "color": "#0abaff1a"
+            }
+          ]
+        },
+        "compactAction": {
+          "border": "#2ce9ff46",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 10,
+              "spread": 0,
+              "color": "#2aeaff24"
+            },
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 1,
+              "color": "#80ffff0c",
+              "inset": true
+            }
+          ],
+          "text": "#dcfbff"
+        },
+        "compactActionHover": {
+          "border": "#78fff533",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 12,
+              "spread": 0,
+              "color": "#2ee8ff38"
+            },
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 1,
+              "color": "#2ee8ff42",
+              "inset": true
+            }
+          ],
+          "text": "#4fedff"
+        },
+        "compactActionPressed": {
+          "border": "#78fff533",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 12,
+              "spread": 0,
+              "color": "#2ee8ff38"
+            },
+            {
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 1,
+              "color": "#2ee8ff42",
+              "inset": true
+            }
+          ],
+          "text": "#4fedff"
+        },
+        "compactActive": {
+          "border": "#95f7ff",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 6,
+              "blur": 14,
+              "spread": 0,
+              "color": "#2fe9ff47"
+            }
+          ]
+        },
+        "compactActiveHover": {
+          "border": "#95f7ff",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 6,
+              "blur": 14,
+              "spread": 0,
+              "color": "#2fe9ff47"
+            }
+          ]
+        },
+        "compactActivePressed": {
+          "border": "#95f7ff",
+          "shadows": [
+            {
+              "x": 0,
+              "y": 6,
+              "blur": 14,
+              "spread": 0,
+              "color": "#2fe9ff47"
+            }
+          ]
+        },
+        "compactTag": {
+          "border": "#75fff430"
+        }
+      }
+    }
+  }
+}

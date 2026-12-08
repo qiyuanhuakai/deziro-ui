@@ -50,14 +50,6 @@ const samples = [
   ["history-card", "default", {
     historyMeta: [".item-meta"], historySource: [".item-meta-left .app-info"],
     historyTime: [".item-meta .app-info:last-child span"], historyContent: [".history-item .content-preview"],
-    historyActions: [".item-actions"], historyAction: [".item-actions .btn-icon"],
-    historyActionIcon: [".item-actions .btn-icon svg"],
-  }],
-  ["history-tags", "default", {
-    historyTags: [".item-tags-container"], historyTag: [".tag-chip"],
-  }],
-  ["history-tags", "compact", {
-    historyTagsCompact: [".item-tags-container"], historyTagCompact: [".tag-chip"],
   }],
   ["history-typography", "default", { historyConcealed: [".privacy-hidden-content"] }],
   ["history-preview-status", "compact", {
@@ -73,22 +65,10 @@ const samples = [
   ["history-ocr", "processing", { historyOCRBadgeProcessing: [".ocr-badge"] }],
   ["history-ocr", "failed", { historyOCRBadgeFailed: [".ocr-badge"] }],
   ["history-ocr", "unsupported", { historyOCRBadgeUnsupported: [".ocr-badge"] }],
-  ["history-card", "action-hover", { historyActionHover: [".item-actions .btn-icon"] }],
-  ["history-card", "active", { historyActionActive: [".item-actions .btn-icon.active"] }],
-  ["history-card", "active-hover", { historyActionActiveHover: [".item-actions .btn-icon.active"] }],
-  ["history-card", "action-pressed", { historyActionPressed: [".item-actions .btn-icon"] }],
-  ["history-card", "active-pressed", { historyActionActivePressed: [".item-actions .btn-icon.active"] }],
   ["history-card", "compact", {
     historyContentCompact: [".content-preview"],
     historyMetaCompact: [".item-meta"],
-    historyActionsCompactAnchor: [".history-card-meta-right"], historyActionsCompact: [".item-actions"],
-    historyActionCompact: [".item-actions .btn-icon"], historyActionCompactIcon: [".item-actions .btn-icon svg"],
   }],
-  ["history-card", "compact-action-hover", { historyActionCompactHover: [".item-actions .btn-icon"] }],
-  ["history-card", "compact-active", { historyActionCompactActive: [".item-actions .btn-icon.active"] }],
-  ["history-card", "compact-active-hover", { historyActionCompactActiveHover: [".item-actions .btn-icon.active"] }],
-  ["history-card", "compact-action-pressed", { historyActionCompactPressed: [".item-actions .btn-icon"] }],
-  ["history-card", "compact-active-pressed", { historyActionCompactActivePressed: [".item-actions .btn-icon.active"] }],
   ["clipboard-search", "default", {
     headerSearch: [".search-container"], headerFilters: [".clipboard-search-types"],
     headerFilter: [".clipboard-search-types .btn-icon"],
@@ -229,8 +209,6 @@ function readStyles(sample) {
     const rowGap = number(style.rowGap);
     const top = number(style.top);
     const left = number(style.left);
-    const right = number(style.right);
-    const bottom = number(style.bottom);
     const transform = style.transform !== "none" ? new DOMMatrixReadOnly(style.transform) : null;
     const translateX = number(transform?.m41);
     const translateY = number(transform?.m42);
@@ -267,13 +245,6 @@ function readStyles(sample) {
       ...(columnGap ? { columnGap } : {}),
       ...(rowGap ? { rowGap } : {}),
       ...(top ? { top } : {}),
-      ...(id === "historyActionsCompactAnchor" ? { right } : {}),
-      ...(id === "historyTagsCompact" ? {
-        right, bottom, maxWidthPercent: style.maxWidth.endsWith("%") ? number(style.maxWidth) : 0,
-      } : {}),
-      ...(/^(historyTag|historyTagCompact)$/.test(id) ? { minHeight: number(style.minHeight) } : {}),
-      ...(/^historyAction(?!s|.*Icon)/.test(id) && translateX ? { translateX } : {}),
-      ...(/^historyAction(?!.*Icon)/.test(id) && translateY ? { translateY } : {}),
       ...(id.endsWith("InputIcon") ? { left } : {}),
       ...(marginBottom ? { marginBottom } : {}),
       ...(id.startsWith("hotkey") || id === "privacyDetectionOptions"
@@ -377,14 +348,6 @@ export async function readNativeWidgetStyles(page, url, theme, mode) {
     await page.evaluate(() => document.fonts.ready);
     await page.mouse.move(450, 390);
     if (fixture === "settings-update-actions" && state === "hover") await page.getByRole("button", { name: "Check now" }).hover();
-    const pressHistoryAction = fixture === "history-card" && state.endsWith("pressed");
-    if (fixture === "history-card" && (state.endsWith("hover") || pressHistoryAction)) {
-      if (state.startsWith("compact") || state === "hover") await page.locator(".history-item").hover();
-      if (state.includes("action") || state.includes("active")) {
-        await page.getByRole("button", { name: "Pin", exact: true }).hover();
-      }
-      if (pressHistoryAction) await page.mouse.down();
-    }
     if (fixture === "history-ocr" && state === "expanded") {
       await page.getByTestId("ocr-toggle").click();
       await page.getByTestId("ocr-text").waitFor();
@@ -423,7 +386,6 @@ export async function readNativeWidgetStyles(page, url, theme, mode) {
       else await page.evaluate(prepareSliderSamples, ".settings-view input[type=range]");
     }
     Object.assign(styles, await page.evaluate(readStyles, { selectors, materialOpacity }));
-    if (pressHistoryAction) await page.mouse.up();
   }
   const viewport = page.viewportSize();
   const bounds = await page.locator(".showcase").boundingBox();

@@ -34,6 +34,9 @@ var switchJSON []byte
 //go:embed builtin-card-appearance.json
 var cardJSON []byte
 
+//go:embed builtin-card-actions-appearance.json
+var cardActionsJSON []byte
+
 //go:embed builtin-character-appearance.json
 var characterJSON []byte
 
@@ -73,9 +76,9 @@ var widgets = builtinWidgets()
 func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 	catalog := decode[map[string]theme.WidgetStyle](widgetJSON)
 	for _, authored := range [][]byte{
-		searchJSON, backupJSON, headerJSON, switchJSON, cardJSON, characterJSON,
-		fieldJSON, modalJSON, menuJSON, tagJSON, previewJSON, settingsJSON, mediaJSON,
-		selectJSON,
+		searchJSON, backupJSON, headerJSON, switchJSON, cardJSON, cardActionsJSON,
+		characterJSON, fieldJSON, modalJSON, menuJSON, tagJSON, previewJSON,
+		settingsJSON, mediaJSON, selectJSON,
 	} {
 		for name, modes := range decode[map[string]theme.WidgetStyle](authored) {
 			for mode, styles := range modes {

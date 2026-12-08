@@ -178,7 +178,7 @@ func (k Kit) ItemCardBadges(c *ui.Context, tags []ItemCardBadge, size float32, c
 		group, chip = k.style("historyTagsCompact"), k.style("historyTagCompact")
 	}
 	if size > 0 {
-		// The sampled size uses the default 10px preference. Keep the theme offset.
+		// The catalog size uses the default 10px preference. Keep the theme offset.
 		chip.Size += size - 10
 	}
 	row := ui.Row().Style(style.Gap(group.ColumnGap), style.MarginTop(group.MarginTop), style.Opacity(group.Opacity)).PassThrough(true)

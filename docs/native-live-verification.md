@@ -49,5 +49,25 @@ also confirmed both controls' exact global UI Automation focused runtime IDs.
 The **Open confirmation** button label again did not appear. The Windows 11
 ARM64 runs did not reach speech capture.
 
-The [Linux Native acceptance record](native-linux-acceptance.md) covers actual
-GTK preedit and AT-SPI on isolated X11 and Sway sessions.
+The stock WinForms comparison used the same Narrator session. The reader's
+Speech Recap contained **Windows standard action** and the Native fixture
+title. The WinForms button's owned child window held native keyboard focus
+and exposed the MSAA PushButton role. Both MyGO controls, **Open
+confirmation** and a bare `ui.ButtonBase` named **Reference action**, held
+global UI Automation keyboard focus after Tab. Both exposed `ControlType.Button`
+and delivered one independently observed UI Automation FocusChanged event.
+Neither label appeared in the recap. **Composition target** was absent in
+this comparison. The earlier runs retain independent evidence of its speech.
+[Hosted comparison and JSON receipts](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47984979876)
+
+Reliable Narrator announcements for virtual MyGO buttons remain open. The
+shared Windows provider raises UI Automation focus for the focused fragment,
+then emits a WinEvent for the window's client object. It also answers
+`WM_GETOBJECT` through the root provider. How Narrator resolves the focused
+fragment across these paths remains to be verified. The helper records the
+reader's actual recap and the independent focus events for that investigation.
+[MyGO Windows provider](https://github.com/egoist/mygo/blob/v1.0.0-beta.2/internal/windows/surface_access.go)
+
+Linux verification includes real GTK preedit and AT-SPI on X11, visible IBus
+Pinyin candidates on pure Wayland Sway, and spoken Orca output from pure
+GNOME Wayland. [Linux Native acceptance record](native-linux-acceptance.md)

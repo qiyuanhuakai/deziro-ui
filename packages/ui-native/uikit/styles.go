@@ -135,7 +135,6 @@ var (
 	styleColor         = widgetpaint.Color
 	boundWidgetPaint   = widgetpaint.Bound
 	widgetPaint        = widgetpaint.Attrs
-	liveMaterialStyle  = widgetpaint.Live
 	widgetStatePaint   = widgetpaint.State
 	widgetText         = widgetpaint.Text
 )
@@ -174,28 +173,7 @@ func (k Kit) paintButton(c *ui.Context, button ui.Element, label, widget string)
 }
 
 func (k Kit) interactive(c *ui.Context, control ui.Element, style theme.WidgetStyle, active bool) theme.WidgetStyle {
-	control.Style(s.Dynamic(func() s.Attr {
-		palette := c.Theme()
-		style := liveMaterialStyle(style)
-		tint := func(strength float32) s.Attr {
-			fill := styleColor(style.Fill)
-			if fill.A == 0 {
-				fill = palette.Surface
-			}
-			background := s.Background(fill.Mix(palette.Selection, strength))
-			if style.BorderWidth <= 0 {
-				return background
-			}
-			border := styleColor(style.Border).Mix(palette.Accent, strength)
-			return s.Of(background, s.BorderColor(border))
-		}
-		strength := float32(0.45)
-		if active {
-			strength = 0.25
-		}
-		return s.Of(s.Hover(tint(strength)), s.Pressed(tint(0.8)), s.FocusVisible(tint(strength)))
-	}))
-	return k.animatePaint(control, style)
+	return widgetpaint.Interactive(c, control, style, active, k.palette().TransitionMs)
 }
 
 func (k Kit) buttonInteraction(button ui.Element, widget string, style theme.WidgetStyle) theme.WidgetStyle {
@@ -216,8 +194,5 @@ func (k Kit) paintTranslated(element ui.Element, style theme.WidgetStyle) ui.Ele
 }
 
 func (k Kit) animatePaint(control ui.Element, style theme.WidgetStyle) theme.WidgetStyle {
-	if ms := k.palette().TransitionMs; ms > 0 {
-		control.Style(ui.Animate(&ui.Transition{Animation: ui.Animation{Duration: time.Duration(ms) * time.Millisecond}, Colors: true}))
-	}
-	return style
+	return widgetpaint.Animate(control, style, k.palette().TransitionMs)
 }

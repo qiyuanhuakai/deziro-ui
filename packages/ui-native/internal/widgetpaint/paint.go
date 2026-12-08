@@ -5,6 +5,7 @@ package widgetpaint
 
 import (
 	"sort"
+	"strings"
 
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
@@ -120,6 +121,17 @@ func Live(style theme.WidgetStyle) theme.WidgetStyle {
 			style.Fill = MaterialColor(style.Fill, style.FillRange, percent)
 			style.Border = MaterialColor(style.Border, style.BorderRange, percent)
 		}
+	}
+	return style
+}
+
+// WithHost applies the host font and live opacity to paint roles that use them.
+func WithHost(style theme.WidgetStyle, font string, opacity func() int) theme.WidgetStyle {
+	if font != "" && !style.UsesMonoFont && style.Font != "monospace" && !strings.HasSuffix(style.Font, ", monospace") {
+		style.Font = font
+	}
+	if opacity != nil && (style.FillRange != nil || style.BorderRange != nil) {
+		style = style.WithMaterialOpacity(opacity)
 	}
 	return style
 }

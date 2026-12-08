@@ -13,6 +13,7 @@ import (
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/uikit"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/fieldappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/menuappearance"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/tagsuggestionsappearance"
 )
 
 //go:embed builtin-presets.json
@@ -119,6 +120,17 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 				"contextMenu": menu.ContextMenu, "contextMenuItem": menu.ContextMenuItem,
 				"contextMenuItemActive": menu.ContextMenuItemActive, "contextSubmenu": menu.ContextSubmenu,
 				"contextSubmenuItem": menu.ContextSubmenuItem, "contextSubmenuItemActive": menu.ContextSubmenuItemActive,
+			})
+		}
+	}
+	for name, modes := range tagsuggestionsappearance.Catalog() {
+		for mode, popup := range modes {
+			add(name, mode, map[string]theme.WidgetStyle{
+				"tagSuggestions": popup.TagSuggestions, "tagSuggestionHeading": popup.TagSuggestionHeading,
+				"tagSuggestionCount": popup.TagSuggestionCount, "tagSuggestionRow": popup.TagSuggestionRow,
+				"tagSuggestionOption": popup.TagSuggestionOption, "tagSuggestionOptionActive": popup.TagSuggestionOptionActive,
+				"tagSuggestionDot": popup.TagSuggestionDot, "tagSuggestionStatus": popup.TagSuggestionStatus,
+				"tagSuggestionRetry": popup.TagSuggestionRetry,
 			})
 		}
 	}

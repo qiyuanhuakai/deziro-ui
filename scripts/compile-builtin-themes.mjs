@@ -81,6 +81,17 @@ for (const [family, compile] of [
   writeAppearance(output, data);
 }
 
+function writeNativeAppearance(destination, appearance) {
+  const data = JSON.stringify(appearance, null, 2)
+    .replace(/\[\s+(-?\d[\d.,\s-]*)\]/g, (_, numbers) => "[" + numbers.trim().replace(/\s+/g, " ") + "]") + "\n";
+  writeAppearance(new URL("../packages/ui-presets/" + destination, import.meta.url), data);
+}
+
+const tagSource = new URL("../design/native-tag-appearance.json", import.meta.url);
+const { tags, suggestions } = compileNativeTagAppearance(JSON.parse(readFileSync(tagSource, "utf8")), recipes, palette);
+writeNativeAppearance("builtin-tag-appearance.json", tags);
+writeNativeAppearance("internal/tagsuggestionsappearance/appearance.json", suggestions);
+
 for (const [family, compile, destination] of [
   ["search", compileNativeSearchAppearance],
   ["search-compatibility", compileNativeSearchCompatibilityAppearance],
@@ -93,7 +104,6 @@ for (const [family, compile, destination] of [
   ["field", (source, recipes) => compileNativeFieldAppearance(source, recipes, palette), "internal/fieldappearance/appearance.json"],
   ["modal", compileNativeModalAppearance],
   ["menu", (source, recipes) => compileNativeMenuAppearance(source, recipes, palette), "internal/menuappearance/appearance.json"],
-  ["tag", compileNativeTagAppearance],
   ["preview", compileNativePreviewAppearance],
   ["media", compileNativeMediaAppearance],
   ["settings", compileLayeredNativeAppearance],
@@ -106,16 +116,7 @@ for (const [family, compile, destination] of [
 ]) {
   const source = new URL(`../design/native-${family}-appearance.json`, import.meta.url);
   const appearance = compile(JSON.parse(readFileSync(source, "utf8")), recipes, family);
-  const output = new URL("../packages/ui-presets/" + (destination ?? `builtin-${family}-appearance.json`), import.meta.url);
-  const data = JSON.stringify(appearance, null, 2)
-    .replace(/\[\s+(-?\d[\d.,\s-]*)\]/g, (_, numbers) => "[" + numbers.trim().replace(/\s+/g, " ") + "]") + "\n";
-  if (check) {
-    if (readFileSync(output, "utf8") !== data) {
-      throw new Error(`Compiled Native ${family} appearance has drifted: ${output}`);
-    }
-  } else {
-    writeFileSync(output, data, "utf8");
-  }
+  writeNativeAppearance(destination ?? `builtin-${family}-appearance.json`, appearance);
 }
 
 for (const destination of destinations) {

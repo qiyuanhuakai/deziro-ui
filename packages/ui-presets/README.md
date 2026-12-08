@@ -43,6 +43,10 @@ from `controls.ContextMenuOptions.Appearance` when calling
 `controls.AttachStyledContextMenu`. The appearance and actions resolve when
 the menu opens.
 
+Use `recipes/native.TagSuggestions(id, mode)` as the appearance for
+`controls.StyledTagSuggestions` when preserving a built-in suggestion
+panel's heading, row, status and retry styles.
+
 ## Legacy catalogs
 
 The top-level `presets` package provides the built-in catalogs and the

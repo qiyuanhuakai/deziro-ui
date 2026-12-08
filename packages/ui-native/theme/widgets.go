@@ -47,6 +47,12 @@ type ContextMenuAppearance struct {
 	TransitionMs  int
 }
 
+// TagSuggestionsAppearance holds the individual parts of a tag suggestion popup.
+type TagSuggestionsAppearance struct {
+	Panel, Heading, Count, Row, Option, ActiveOption, Dot, Status, Retry WidgetStyle
+	TransitionMs                                                         int
+}
+
 type WidgetStyle struct {
 	BackdropBlur  float32
 	BorderWidths  *[4]float32

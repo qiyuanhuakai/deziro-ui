@@ -7,6 +7,7 @@ import (
 
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/menutree"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/widgetpaint"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
@@ -25,12 +26,7 @@ func AttachStyledContextMenu(c *ui.Context, target ui.Element, open *ui.Signal[b
 		appearance := options.Appearance()
 		for _, level := range []*theme.MenuLevelAppearance{&appearance.Root, &appearance.Submenu} {
 			for _, widget := range []*theme.WidgetStyle{&level.Panel, &level.Item, &level.ActiveItem} {
-				if font != "" && !widget.UsesMonoFont && widget.Font != "monospace" && !strings.HasSuffix(widget.Font, ", monospace") {
-					widget.Font = font
-				}
-				if options.SurfaceOpacity != nil && (widget.FillRange != nil || widget.BorderRange != nil) {
-					*widget = widget.WithMaterialOpacity(options.SurfaceOpacity)
-				}
+				*widget = widgetpaint.WithHost(*widget, font, options.SurfaceOpacity)
 			}
 		}
 		return appearance

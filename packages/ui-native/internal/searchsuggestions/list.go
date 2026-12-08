@@ -31,8 +31,13 @@ type Skin struct {
 }
 
 func Draw(c *ui.Context, anchor ui.Element, open *ui.Signal[bool], options Options, skin Skin) {
+	draw(c, anchor, open, options, func() Skin { return skin })
+}
+
+func draw(c *ui.Context, anchor ui.Element, open *ui.Signal[bool], options Options, paint func() Skin) {
 	size, fieldSize := c.Size(), anchor.Size()
 	ui.PopoverBase(anchor, open, func(panel ui.Element) {
+		skin := paint()
 		if options.OnPanel != nil {
 			options.OnPanel(panel)
 		}

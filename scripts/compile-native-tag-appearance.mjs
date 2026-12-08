@@ -17,20 +17,27 @@ function compileStyle(style, tokens) {
   return result;
 }
 
-export function compileNativeTagAppearance({ common, variants, themes }, recipes) {
+export function compileNativeTagAppearance({ common, variants, themes }, recipes, palette) {
   if (Object.keys(themes).length !== recipes.size || ![...recipes.keys()].every(id => themes[id])) {
     throw new Error("Native tag appearance must cover all built-in themes");
   }
   const roles = Object.keys(common);
-  const output = {};
+  const tags = {};
+  const suggestions = {};
   for (const [id, recipe] of recipes) {
-    output[id] = {};
+    tags[id] = {};
+    suggestions[id] = {};
     for (const mode of ["light", "dark"]) {
       const layers = [common, themes[id].common, themes[id][mode]];
       const resolved = resolveAppearanceRoles(roles, variants, layers, "tag " + id + "/" + mode);
       const tokens = recipe.modes[mode].tokens;
-      output[id][mode] = Object.fromEntries(resolved.map(([role, style]) => [role, compileStyle(style, tokens)]));
+      tags[id][mode] = {};
+      suggestions[id][mode] = { transitionMs: palette[id][mode].TransitionMs };
+      for (const [role, style] of resolved) {
+        const target = role.startsWith("tagSuggestion") ? suggestions : tags;
+        target[id][mode][role] = compileStyle(style, tokens);
+      }
     }
   }
-  return output;
+  return { tags, suggestions };
 }

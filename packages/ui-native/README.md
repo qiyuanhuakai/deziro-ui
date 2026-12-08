@@ -43,6 +43,14 @@ close action and applies the dialog's busy dismissal guard to it.
 or blur. Bind its read-only predicate to pending saves. The caller validates,
 normalizes and persists the committed value.
 
+`kit.ViewerToolbar` draws a named toolbar with momentary or selected
+actions, an optional opacity slider, and magnification controls. The
+toolbar stacks magnification below the title and actions on narrow
+windows. Provide the caller-owned opacity signal and zoom callbacks.
+It uses the current kit's card, button, and primary button recipes.
+The host can mark its title as a drag region and retains control of
+window lifetime and preference writes.
+
 `kit.SearchField` binds caller-owned text and returns the native editor.
 Use `OnEdit` to defer queries during IME composition and `Popup` to anchor
 suggestions to the field. `kit.FilterGroup` binds an exclusive filter to a

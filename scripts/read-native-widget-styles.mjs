@@ -241,23 +241,6 @@ const samples = [
   ["progress", "error", { progressError: [".progress-toast--error"], progressClose: [".progress-toast-close"] }],
   ["progress", "done", { progressDone: [".progress-toast--done"], progressStatus: [".progress-toast-status"] }],
   ["toast", "default", { toast: [".toast-item"] }],
-  ["confirm", "default", {
-    confirm: [".confirm-dialog"], confirmBackdrop: [".modal-overlay"],
-    confirmTitle: [".confirm-dialog-title"], confirmMessage: [".confirm-dialog-message"],
-    confirmCancel: [".confirm-dialog-button:not(.primary)"], confirmPrimary: [".confirm-dialog-button.primary"],
-  }],
-  ["tag-dialog", "default", {
-    tag: [".tag-manager-dialog"], tagBackdrop: [".tag-manager-dialog", null, "::backdrop"],
-    tagTitle: [".tag-manager-dialog .confirm-dialog-title"], tagClose: [".tag-manager-dialog .btn-icon"],
-    tagHeading: [".tag-manager-dialog-heading"], tagCloseIcon: [".tag-manager-dialog-heading svg"],
-    tagField: [".tag-manager-field"], tagFieldLabel: [".tag-manager-field span"], tagInput: [".tag-manager-field input"],
-  }],
-  ["tag-dialog", "delete-entry", {
-    tagConfirmMessage: [".tag-manager-dialog .confirm-dialog-message"],
-    tagConfirmActions: [".tag-manager-dialog .confirm-dialog-buttons"],
-    tagConfirmCancel: [".tag-manager-dialog .confirm-dialog-button:not(.primary)"],
-    tagConfirmPrimary: [".tag-manager-dialog .confirm-dialog-button.primary"],
-  }],
 ];
 
 // Chromium returns the input's style for its internal range pseudo-elements.

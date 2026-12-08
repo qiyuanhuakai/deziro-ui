@@ -1,0 +1,1597 @@
+{
+  "common": {
+    "confirm": {
+      "opacity": 1,
+      "width": 400
+    },
+    "confirmTitle": {
+      "font": "$interface"
+    },
+    "confirmMessage": {
+      "font": "$interface",
+      "weight": 400,
+      "uppercase": false
+    },
+    "confirmCancel": {
+      "opacity": 1,
+      "font": "$interface",
+      "size": 14
+    },
+    "tagClose": {
+      "padding": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "opacity": 1,
+      "width": 24,
+      "height": 24
+    },
+    "tagHeading": {
+      "columnGap": 6
+    },
+    "tagCloseIcon": {
+      "height": 18
+    },
+    "tagField": {
+      "rowGap": 7,
+      "marginBottom": 16
+    },
+    "tagFieldLabel": {
+      "font": "$interface",
+      "size": 12,
+      "weight": 400,
+      "uppercase": false
+    },
+    "tagInput": {
+      "padding": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "opacity": 1,
+      "font": "$interface",
+      "size": 14,
+      "weight": 700,
+      "uppercase": false
+    },
+    "tagConfirmCancel": {
+      "size": 12
+    },
+    "tagConfirmPrimary": {
+      "size": 12
+    }
+  },
+  "variants": {
+    "confirmPrimary": "confirmCancel",
+    "tag": "confirm",
+    "tagBackdrop": "confirmBackdrop",
+    "tagTitle": "confirmTitle",
+    "tagConfirmMessage": "confirmMessage",
+    "tagConfirmCancel": "confirmCancel",
+    "tagConfirmPrimary": "confirmPrimary"
+  },
+  "themes": {
+    "retro": {
+      "common": {
+        "confirm": {
+          "borderWidth": 4,
+          "radius": 8,
+          "padding": [
+            24,
+            24,
+            24,
+            24
+          ],
+          "height": 175
+        },
+        "confirmTitle": {
+          "text": "$text",
+          "size": 18,
+          "weight": 800,
+          "letterSpacing": 0.5,
+          "uppercase": true
+        },
+        "confirmMessage": {
+          "text": "$text",
+          "size": 14,
+          "lineHeight": 1.6
+        },
+        "confirmCancel": {
+          "borderWidth": 2,
+          "radius": 0,
+          "padding": [
+            10,
+            24,
+            10,
+            24
+          ],
+          "shadows": [
+            {
+              "color": "#0000000d",
+              "x": 0,
+              "y": 2,
+              "blur": 4,
+              "spread": 0
+            }
+          ],
+          "text": "$text",
+          "weight": 700,
+          "uppercase": true,
+          "height": 40
+        },
+        "confirmPrimary": {
+          "fill": "#487bdb",
+          "border": "#487bdb",
+          "text": "#ffffff"
+        },
+        "tag": {
+          "padding": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "height": 151
+        },
+        "tagTitle": {
+          "size": 15
+        },
+        "tagClose": {
+          "borderWidth": 2,
+          "radius": 0
+        },
+        "tagHeading": {
+          "height": 24
+        },
+        "tagCloseIcon": {
+          "width": 8,
+          "text": "$text"
+        },
+        "tagFieldLabel": {
+          "text": "$text"
+        },
+        "tagInput": {
+          "border": "#487bdb",
+          "borderWidth": 3,
+          "radius": 0,
+          "shadows": [
+            {
+              "color": "#0000001a",
+              "x": 4,
+              "y": 4,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            }
+          ],
+          "text": "$text",
+          "height": 38
+        },
+        "tagConfirmMessage": {
+          "size": 13,
+          "marginBottom": 16
+        },
+        "tagConfirmActions": {
+          "columnGap": 8
+        },
+        "tagConfirmCancel": {
+          "padding": [
+            7,
+            12,
+            7,
+            12
+          ],
+          "height": 32
+        },
+        "tagConfirmPrimary": {
+          "padding": [
+            7,
+            12,
+            7,
+            12
+          ],
+          "height": 32
+        }
+      },
+      "light": {
+        "confirm": {
+          "fill": "#ffffffd9",
+          "border": "#ffffff80",
+          "shadows": [
+            {
+              "color": "#0000001f",
+              "x": 0,
+              "y": 8,
+              "blur": 32,
+              "spread": 0
+            }
+          ]
+        },
+        "confirmBackdrop": {
+          "fill": "#00000073"
+        },
+        "confirmCancel": {
+          "fill": "#ffffff80",
+          "border": "#82828233"
+        },
+        "tagClose": {
+          "fill": "#e0e0e0",
+          "border": "#373737",
+          "shadows": [
+            {
+              "color": "#373737",
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0
+            }
+          ]
+        },
+        "tagInput": {
+          "fill": "#ffffff"
+        }
+      },
+      "dark": {
+        "confirm": {
+          "fill": "#171717",
+          "border": "#3d3d3d",
+          "shadows": [
+            {
+              "color": "#00000094",
+              "x": 0,
+              "y": 18,
+              "blur": 42,
+              "spread": 0
+            }
+          ]
+        },
+        "confirmBackdrop": {
+          "fill": "#000000a3"
+        },
+        "confirmCancel": {
+          "fill": "#2a2a2a",
+          "border": "#4a4a4a"
+        },
+        "tagClose": {
+          "fill": "#383838",
+          "border": "#000000",
+          "shadows": [
+            {
+              "color": "#000000",
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0
+            }
+          ]
+        },
+        "tagInput": {
+          "fill": "#202020"
+        }
+      }
+    },
+    "mica": {
+      "common": {
+        "confirm": {
+          "borderWidth": 1,
+          "radius": 12,
+          "padding": [
+            24,
+            24,
+            24,
+            24
+          ],
+          "height": 173
+        },
+        "confirmTitle": {
+          "size": 18,
+          "weight": 800,
+          "letterSpacing": 0.5,
+          "uppercase": true
+        },
+        "confirmMessage": {
+          "size": 14,
+          "lineHeight": 1.6
+        },
+        "confirmCancel": {
+          "borderWidth": 1,
+          "radius": 6,
+          "padding": [
+            10,
+            24,
+            10,
+            24
+          ],
+          "weight": 600,
+          "uppercase": false,
+          "height": 41
+        },
+        "tag": {
+          "padding": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "height": 146
+        },
+        "tagTitle": {
+          "size": 15
+        },
+        "tagClose": {
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            {
+              "color": "#0000000d",
+              "x": 0,
+              "y": 1,
+              "blur": 2,
+              "spread": 0
+            }
+          ]
+        },
+        "tagHeading": {
+          "height": 24
+        },
+        "tagCloseIcon": {
+          "width": 10,
+          "text": "$text"
+        },
+        "tagInput": {
+          "border": "#487bdb",
+          "borderWidth": 1,
+          "radius": 10,
+          "text": "$text",
+          "height": 37
+        },
+        "tagConfirmMessage": {
+          "size": 13,
+          "marginBottom": 16
+        },
+        "tagConfirmActions": {
+          "columnGap": 8
+        },
+        "tagConfirmCancel": {
+          "padding": [
+            7,
+            12,
+            7,
+            12
+          ],
+          "height": 32
+        },
+        "tagConfirmPrimary": {
+          "padding": [
+            7,
+            12,
+            7,
+            12
+          ],
+          "height": 32
+        }
+      },
+      "light": {
+        "confirm": {
+          "fill": "#ffffffd9",
+          "border": "#ffffff80",
+          "shadows": [
+            {
+              "color": "#0000001f",
+              "x": 0,
+              "y": 8,
+              "blur": 32,
+              "spread": 0
+            }
+          ]
+        },
+        "confirmBackdrop": {
+          "fill": "#00000033"
+        },
+        "confirmTitle": {
+          "text": "$text"
+        },
+        "confirmMessage": {
+          "text": "$text"
+        },
+        "confirmCancel": {
+          "fill": "#ffffff80",
+          "border": "#82828233",
+          "shadows": [
+            {
+              "color": "#0000000d",
+              "x": 0,
+              "y": 2,
+              "blur": 4,
+              "spread": 0
+            }
+          ],
+          "text": "$text"
+        },
+        "confirmPrimary": {
+          "fill": "#487bdb",
+          "border": "#ffffff",
+          "borderWidth": 0,
+          "text": "#ffffff"
+        },
+        "tagClose": {
+          "fill": "#ffffff66",
+          "border": "#82828233"
+        },
+        "tagFieldLabel": {
+          "text": "$text"
+        },
+        "tagInput": {
+          "fill": "#ffffffd9"
+        }
+      },
+      "dark": {
+        "confirm": {
+          "fill": "#181a20e6",
+          "border": "#ffffff24",
+          "shadows": [
+            {
+              "color": "#ffffff14",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#0000007a",
+              "x": 0,
+              "y": 22,
+              "blur": 54,
+              "spread": 0
+            }
+          ]
+        },
+        "confirmBackdrop": {
+          "fill": "#00000094"
+        },
+        "confirmTitle": {
+          "text": "#f6f7fb"
+        },
+        "confirmMessage": {
+          "text": "#c7ccd8"
+        },
+        "confirmCancel": {
+          "fill": "#ffffff1a",
+          "border": "#ffffff26",
+          "text": "#f6f7fb"
+        },
+        "tagClose": {
+          "fill": "#ffffff0d",
+          "border": "#ffffff1f"
+        },
+        "tagFieldLabel": {
+          "text": "#f6f7fb"
+        },
+        "tagInput": {
+          "fill": "#ffffff3d"
+        }
+      }
+    },
+    "acrylic": {
+      "common": {
+        "confirm": {
+          "borderWidth": 1,
+          "radius": 12,
+          "padding": [
+            24,
+            24,
+            24,
+            24
+          ],
+          "height": 173
+        },
+        "confirmTitle": {
+          "size": 18,
+          "weight": 800,
+          "letterSpacing": 0.5,
+          "uppercase": true
+        },
+        "confirmMessage": {
+          "size": 14,
+          "lineHeight": 1.6
+        },
+        "confirmCancel": {
+          "borderWidth": 1,
+          "radius": 6,
+          "padding": [
+            10,
+            24,
+            10,
+            24
+          ],
+          "weight": 600,
+          "uppercase": false,
+          "height": 41
+        },
+        "tag": {
+          "padding": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "height": 146
+        },
+        "tagTitle": {
+          "size": 15
+        },
+        "tagClose": {
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            {
+              "color": "#0000000d",
+              "x": 0,
+              "y": 1,
+              "blur": 2,
+              "spread": 0
+            }
+          ]
+        },
+        "tagHeading": {
+          "height": 24
+        },
+        "tagCloseIcon": {
+          "width": 10,
+          "text": "$text"
+        },
+        "tagInput": {
+          "border": "#487bdb",
+          "borderWidth": 1,
+          "radius": 10,
+          "text": "$text",
+          "height": 37
+        },
+        "tagConfirmMessage": {
+          "size": 13,
+          "marginBottom": 16
+        },
+        "tagConfirmActions": {
+          "columnGap": 8
+        },
+        "tagConfirmCancel": {
+          "padding": [
+            7,
+            12,
+            7,
+            12
+          ],
+          "height": 32
+        },
+        "tagConfirmPrimary": {
+          "padding": [
+            7,
+            12,
+            7,
+            12
+          ],
+          "height": 32
+        }
+      },
+      "light": {
+        "confirm": {
+          "fill": "#ffffffd9",
+          "border": "#ffffff80",
+          "shadows": [
+            {
+              "color": "#0000001f",
+              "x": 0,
+              "y": 8,
+              "blur": 32,
+              "spread": 0
+            }
+          ]
+        },
+        "confirmBackdrop": {
+          "fill": "#00000033"
+        },
+        "confirmTitle": {
+          "text": "$text"
+        },
+        "confirmMessage": {
+          "text": "$text"
+        },
+        "confirmCancel": {
+          "fill": "#ffffff80",
+          "border": "#82828233",
+          "shadows": [
+            {
+              "color": "#0000000d",
+              "x": 0,
+              "y": 2,
+              "blur": 4,
+              "spread": 0
+            }
+          ],
+          "text": "$text"
+        },
+        "confirmPrimary": {
+          "fill": "#487bdb",
+          "border": "#ffffff",
+          "borderWidth": 0,
+          "text": "#ffffff"
+        },
+        "tagClose": {
+          "fill": "#ffffff52",
+          "border": "#82828233"
+        },
+        "tagFieldLabel": {
+          "text": "$text"
+        },
+        "tagInput": {
+          "fill": "#ffffffc7"
+        }
+      },
+      "dark": {
+        "confirm": {
+          "fill": "#14161cdb",
+          "border": "#ffffff1f",
+          "shadows": [
+            {
+              "color": "#ffffff0f",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#0000008a",
+              "x": 0,
+              "y": 24,
+              "blur": 60,
+              "spread": 0
+            }
+          ]
+        },
+        "confirmBackdrop": {
+          "fill": "#0000009e"
+        },
+        "confirmTitle": {
+          "text": "#f6f7fb"
+        },
+        "confirmMessage": {
+          "text": "#c7ccd8"
+        },
+        "confirmCancel": {
+          "fill": "#ffffff16",
+          "border": "#ffffff21",
+          "text": "#f6f7fb"
+        },
+        "tagClose": {
+          "fill": "#ffffff0a",
+          "border": "#ffffff1f"
+        },
+        "tagFieldLabel": {
+          "text": "#f6f7fb"
+        },
+        "tagInput": {
+          "fill": "#ffffff33"
+        }
+      }
+    },
+    "liquid-glass": {
+      "common": {
+        "confirm": {
+          "borderWidth": 1,
+          "radius": 16,
+          "padding": [
+            20,
+            22,
+            20,
+            22
+          ],
+          "backdropBlur": 0.8,
+          "backdropBlurOpacity": 0.14,
+          "height": 147
+        },
+        "confirmTitle": {
+          "size": 17,
+          "weight": 700,
+          "uppercase": false
+        },
+        "confirmMessage": {
+          "size": 13,
+          "lineHeight": 1.55
+        },
+        "confirmCancel": {
+          "borderWidth": 1,
+          "radius": 10,
+          "padding": [
+            8,
+            18,
+            8,
+            18
+          ],
+          "weight": 600,
+          "uppercase": false,
+          "height": 37
+        },
+        "confirmPrimary": {
+          "fill": "#0071e3",
+          "border": "#0071e3",
+          "text": "#ffffff"
+        },
+        "tag": {
+          "height": 160
+        },
+        "tagBackdrop": {
+          "fill": "#00000033"
+        },
+        "tagClose": {
+          "borderWidth": 2,
+          "radius": 9
+        },
+        "tagHeading": {
+          "height": 30
+        },
+        "tagCloseIcon": {
+          "width": 8
+        },
+        "tagInput": {
+          "border": "#0b84ff8f",
+          "borderWidth": 1,
+          "radius": 10,
+          "height": 37
+        },
+        "tagConfirmMessage": {
+          "marginBottom": 18
+        },
+        "tagConfirmActions": {
+          "columnGap": 10
+        },
+        "tagConfirmCancel": {
+          "height": 34
+        },
+        "tagConfirmPrimary": {
+          "height": 34
+        }
+      },
+      "light": {
+        "confirm": {
+          "fill": "#ffffffa3",
+          "border": "#3a3a421f",
+          "shadows": [
+            {
+              "color": "#1122440f",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffffd9",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff66",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0
+            },
+            {
+              "color": "#ffffff26",
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 1,
+              "inset": true
+            },
+            {
+              "color": "#10213a1f",
+              "x": 0,
+              "y": 16,
+              "blur": 48,
+              "spread": 0
+            }
+          ],
+          "fillOpacity": [
+            {
+              "percent": 0,
+              "color": "#ffffff80"
+            },
+            {
+              "percent": 65,
+              "color": "#ffffffa3"
+            },
+            {
+              "percent": 100,
+              "color": "#ffffffb7"
+            }
+          ]
+        },
+        "confirmBackdrop": {
+          "fill": "#0000002e"
+        },
+        "confirmTitle": {
+          "text": "$text"
+        },
+        "confirmMessage": {
+          "text": "$text"
+        },
+        "confirmCancel": {
+          "fill": "#ffffff7a",
+          "border": "#3a3a421f",
+          "shadows": [
+            {
+              "color": "#00000008",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff80",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            }
+          ],
+          "text": "$text"
+        },
+        "tagClose": {
+          "fill": "#ffffffd9",
+          "border": "#3a3a421f",
+          "shadows": [
+            {
+              "color": "#00000008",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff80",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            }
+          ],
+          "fillOpacity": [
+            {
+              "percent": 0,
+              "color": "#00000000"
+            },
+            {
+              "percent": 65,
+              "color": "#ffffffd9"
+            },
+            {
+              "percent": 77,
+              "color": "#ffffff"
+            },
+            {
+              "percent": 100,
+              "color": "#ffffff"
+            }
+          ]
+        },
+        "tagCloseIcon": {
+          "text": "$text"
+        },
+        "tagFieldLabel": {
+          "text": "$text"
+        },
+        "tagInput": {
+          "fill": "#ffffff8c",
+          "shadows": [
+            {
+              "color": "#0c83ff29",
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 3
+            }
+          ],
+          "fillOpacity": [
+            {
+              "percent": 0,
+              "color": "#00000000"
+            },
+            {
+              "percent": 65,
+              "color": "#ffffff8c"
+            },
+            {
+              "percent": 100,
+              "color": "#ffffffd8"
+            }
+          ],
+          "text": "$text"
+        }
+      },
+      "dark": {
+        "confirm": {
+          "fill": "#2529349d",
+          "border": "#ffffff14",
+          "shadows": [
+            {
+              "color": "#0000003d",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff29",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff0f",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0
+            },
+            {
+              "color": "#ffffff0a",
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 1,
+              "inset": true
+            },
+            {
+              "color": "#00000061",
+              "x": 0,
+              "y": 16,
+              "blur": 48,
+              "spread": 0
+            }
+          ],
+          "fillOpacity": [
+            {
+              "percent": 0,
+              "color": "#2629346b"
+            },
+            {
+              "percent": 18,
+              "color": "#26283378"
+            },
+            {
+              "percent": 25,
+              "color": "#2426357e"
+            },
+            {
+              "percent": 29,
+              "color": "#26283381"
+            },
+            {
+              "percent": 30,
+              "color": "#25273382"
+            },
+            {
+              "percent": 31,
+              "color": "#25293382"
+            },
+            {
+              "percent": 33,
+              "color": "#27293484"
+            },
+            {
+              "percent": 38,
+              "color": "#25273388"
+            },
+            {
+              "percent": 43,
+              "color": "#2428338c"
+            },
+            {
+              "percent": 46,
+              "color": "#2628328e"
+            },
+            {
+              "percent": 50,
+              "color": "#25283591"
+            },
+            {
+              "percent": 52,
+              "color": "#24283493"
+            },
+            {
+              "percent": 53,
+              "color": "#26283494"
+            },
+            {
+              "percent": 58,
+              "color": "#25273497"
+            },
+            {
+              "percent": 65,
+              "color": "#2529349d"
+            },
+            {
+              "percent": 74,
+              "color": "#252833a4"
+            },
+            {
+              "percent": 76,
+              "color": "#252835a5"
+            },
+            {
+              "percent": 80,
+              "color": "#262733a9"
+            },
+            {
+              "percent": 88,
+              "color": "#242933af"
+            },
+            {
+              "percent": 89,
+              "color": "#262933b0"
+            },
+            {
+              "percent": 100,
+              "color": "#252833b8"
+            }
+          ]
+        },
+        "confirmBackdrop": {
+          "fill": "#0000006b"
+        },
+        "confirmTitle": {
+          "text": "#f5f5f7"
+        },
+        "confirmMessage": {
+          "text": "#f5f5f7"
+        },
+        "confirmCancel": {
+          "fill": "#32363f85",
+          "border": "#ffffff14",
+          "shadows": [
+            {
+              "color": "#00000014",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff0a",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            }
+          ],
+          "text": "#f5f5f7"
+        },
+        "tagClose": {
+          "fill": "#282b36eb",
+          "border": "#ffffff14",
+          "shadows": [
+            {
+              "color": "#00000026",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff14",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            }
+          ],
+          "fillOpacity": [
+            {
+              "percent": 0,
+              "color": "#00000000"
+            },
+            {
+              "percent": 65,
+              "color": "#282b36eb"
+            },
+            {
+              "percent": 71,
+              "color": "#282b36"
+            },
+            {
+              "percent": 100,
+              "color": "#282b36"
+            }
+          ]
+        },
+        "tagCloseIcon": {
+          "text": "#f5f5f7"
+        },
+        "tagFieldLabel": {
+          "text": "#f5f5f7"
+        },
+        "tagInput": {
+          "fill": "#2e303ae0",
+          "shadows": [
+            {
+              "color": "#0a82ff33",
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 3
+            }
+          ],
+          "fillOpacity": [
+            {
+              "percent": 0,
+              "color": "#00000000"
+            },
+            {
+              "percent": 32,
+              "color": "#2c313a6e"
+            },
+            {
+              "percent": 37,
+              "color": "#2e303a80"
+            },
+            {
+              "percent": 45,
+              "color": "#2c303a9b"
+            },
+            {
+              "percent": 47,
+              "color": "#2e2f3aa2"
+            },
+            {
+              "percent": 50,
+              "color": "#2e3139ad"
+            },
+            {
+              "percent": 53,
+              "color": "#2d2f3bb7"
+            },
+            {
+              "percent": 59,
+              "color": "#2d2f39cc"
+            },
+            {
+              "percent": 65,
+              "color": "#2e303ae0"
+            },
+            {
+              "percent": 68,
+              "color": "#2c303aeb"
+            },
+            {
+              "percent": 74,
+              "color": "#2d303a"
+            },
+            {
+              "percent": 100,
+              "color": "#2d303a"
+            }
+          ],
+          "text": "#f5f5f7"
+        }
+      }
+    },
+    "macos": {
+      "common": {
+        "confirm": {
+          "borderWidth": 1,
+          "radius": 12,
+          "padding": [
+            24,
+            24,
+            24,
+            24
+          ],
+          "height": 173
+        },
+        "confirmTitle": {
+          "text": "$text",
+          "size": 18,
+          "weight": 800,
+          "uppercase": false
+        },
+        "confirmMessage": {
+          "size": 14,
+          "lineHeight": 1.6
+        },
+        "confirmCancel": {
+          "borderWidth": 1,
+          "radius": 10,
+          "padding": [
+            10,
+            24,
+            10,
+            24
+          ],
+          "text": "$text",
+          "weight": 600,
+          "uppercase": false,
+          "height": 41
+        },
+        "confirmPrimary": {
+          "text": "#ffffff"
+        },
+        "tag": {
+          "padding": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "height": 146
+        },
+        "tagBackdrop": {
+          "fill": "#00000073"
+        },
+        "tagTitle": {
+          "size": 15
+        },
+        "tagClose": {
+          "borderWidth": 2,
+          "radius": 9
+        },
+        "tagHeading": {
+          "height": 24
+        },
+        "tagCloseIcon": {
+          "width": 8,
+          "text": "$text"
+        },
+        "tagFieldLabel": {
+          "text": "$text"
+        },
+        "tagInput": {
+          "border": "#0a84ff99",
+          "borderWidth": 1,
+          "radius": 10,
+          "shadows": [
+            {
+              "color": "#0a82ff33",
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 3
+            }
+          ],
+          "text": "$text",
+          "height": 37
+        },
+        "tagConfirmMessage": {
+          "size": 13,
+          "marginBottom": 16
+        },
+        "tagConfirmActions": {
+          "columnGap": 8
+        },
+        "tagConfirmCancel": {
+          "padding": [
+            7,
+            12,
+            7,
+            12
+          ],
+          "height": 32
+        },
+        "tagConfirmPrimary": {
+          "padding": [
+            7,
+            12,
+            7,
+            12
+          ],
+          "height": 32
+        }
+      },
+      "light": {
+        "confirm": {
+          "fill": "#fffffff0",
+          "border": "#3c3c4133",
+          "shadows": [
+            {
+              "color": "#0f142333",
+              "x": 0,
+              "y": 14,
+              "blur": 32,
+              "spread": 0
+            }
+          ]
+        },
+        "confirmBackdrop": {
+          "fill": "#15151d3d"
+        },
+        "confirmMessage": {
+          "text": "#636366"
+        },
+        "confirmCancel": {
+          "fill": "#ffffffc7",
+          "border": "#3b3b4438"
+        },
+        "confirmPrimary": {
+          "fill": "#0a84ff",
+          "border": "#086fe5eb"
+        },
+        "tagClose": {
+          "fill": "#ffffffb3",
+          "border": "#3b3b433d"
+        },
+        "tagInput": {
+          "fill": "#ffffffe6"
+        }
+      },
+      "dark": {
+        "confirm": {
+          "fill": "#1e1e1ecc",
+          "border": "#ffffff1a",
+          "shadows": [
+            {
+              "color": "#00000073",
+              "x": 0,
+              "y": 10,
+              "blur": 40,
+              "spread": 0
+            }
+          ]
+        },
+        "confirmBackdrop": {
+          "fill": "#0000008f"
+        },
+        "confirmMessage": {
+          "text": "#a8abb4"
+        },
+        "confirmCancel": {
+          "fill": "#4a4c55d1",
+          "border": "#ffffff2e"
+        },
+        "confirmPrimary": {
+          "fill": "#0b84ffd9",
+          "border": "#6fbeff9e"
+        },
+        "tagClose": {
+          "fill": "#3d4049b8",
+          "border": "#ffffff24"
+        },
+        "tagInput": {
+          "fill": "#3a3c44b3"
+        }
+      }
+    },
+    "scifi": {
+      "common": {
+        "confirm": {
+          "borderWidth": 1,
+          "radius": 14,
+          "padding": [
+            24,
+            24,
+            24,
+            24
+          ],
+          "height": 173
+        },
+        "confirmBackdrop": {
+          "fill": "#010713ad"
+        },
+        "confirmTitle": {
+          "text": "$text",
+          "size": 18,
+          "weight": 800,
+          "letterSpacing": 0.5,
+          "uppercase": true
+        },
+        "confirmMessage": {
+          "text": "$text",
+          "size": 14,
+          "lineHeight": 1.6
+        },
+        "confirmCancel": {
+          "borderWidth": 1,
+          "radius": 10,
+          "padding": [
+            10,
+            24,
+            10,
+            24
+          ],
+          "text": "$text",
+          "weight": 700,
+          "uppercase": true,
+          "height": 41
+        },
+        "confirmPrimary": {
+          "fill": "#00000000",
+          "text": "#03101f"
+        },
+        "tag": {
+          "padding": [
+            16,
+            16,
+            16,
+            16
+          ],
+          "height": 146
+        },
+        "tagBackdrop": {
+          "fill": "#00000073"
+        },
+        "tagTitle": {
+          "size": 15
+        },
+        "tagClose": {
+          "borderWidth": 1,
+          "radius": 9
+        },
+        "tagHeading": {
+          "height": 24
+        },
+        "tagCloseIcon": {
+          "width": 10,
+          "text": "$text"
+        },
+        "tagFieldLabel": {
+          "text": "$text"
+        },
+        "tagInput": {
+          "borderWidth": 1,
+          "radius": 10,
+          "text": "$text",
+          "height": 37
+        },
+        "tagConfirmMessage": {
+          "size": 13,
+          "marginBottom": 16
+        },
+        "tagConfirmActions": {
+          "columnGap": 8
+        },
+        "tagConfirmCancel": {
+          "padding": [
+            7,
+            12,
+            7,
+            12
+          ],
+          "height": 32
+        },
+        "tagConfirmPrimary": {
+          "padding": [
+            7,
+            12,
+            7,
+            12
+          ],
+          "height": 32
+        }
+      },
+      "light": {
+        "confirm": {
+          "fill": "#eef8ffce",
+          "border": "#80ffdc42",
+          "shadows": [
+            {
+              "color": "#2aeab824",
+              "x": 0,
+              "y": 0,
+              "blur": 22,
+              "spread": 0
+            },
+            {
+              "color": "#0bb19017",
+              "x": 0,
+              "y": 18,
+              "blur": 36,
+              "spread": 0
+            }
+          ]
+        },
+        "confirmCancel": {
+          "fill": "#ddefffd5",
+          "border": "#2deab949"
+        },
+        "confirmPrimary": {
+          "border": "#96ffe3"
+        },
+        "tagClose": {
+          "fill": "#deefffd0",
+          "border": "#2de9b950"
+        },
+        "tagInput": {
+          "fill": "#ffffffd9",
+          "border": "#68efcc",
+          "shadows": [
+            {
+              "color": "#2ee8b638",
+              "x": 0,
+              "y": 0,
+              "blur": 18,
+              "spread": 0
+            },
+            {
+              "color": "#2ee8b638",
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 2
+            }
+          ]
+        }
+      },
+      "dark": {
+        "confirm": {
+          "fill": "#0e1832d8",
+          "border": "#74fff42e",
+          "shadows": [
+            {
+              "color": "#2aeaff24",
+              "x": 0,
+              "y": 0,
+              "blur": 22,
+              "spread": 0
+            },
+            {
+              "color": "#0fbdff23",
+              "x": 0,
+              "y": 18,
+              "blur": 36,
+              "spread": 0
+            }
+          ]
+        },
+        "confirmCancel": {
+          "fill": "#182851c1",
+          "border": "#2ce9ff46"
+        },
+        "confirmPrimary": {
+          "border": "#98f7ff"
+        },
+        "tagClose": {
+          "fill": "#182750bc",
+          "border": "#2ce8ff4c"
+        },
+        "tagInput": {
+          "fill": "#091022cf",
+          "border": "#68efff",
+          "shadows": [
+            {
+              "color": "#2ee8ff38",
+              "x": 0,
+              "y": 0,
+              "blur": 18,
+              "spread": 0
+            },
+            {
+              "color": "#2ee8ff38",
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 2
+            }
+          ]
+        }
+      }
+    }
+  }
+}

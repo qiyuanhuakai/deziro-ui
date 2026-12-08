@@ -150,6 +150,11 @@ defines Native text and numeric inputs, including their focus paint,
 padding and translucent fill stops. The standalone multiline field uses
 the text field appearance. Hosts choose the input width.
 
+Ordinary Native editors and confirmation dialogs use [the modal appearance source](../design/native-modal-appearance.json).
+It defines panel width caps, minimum heights, backdrop and title paint,
+editor fields, close glyphs and confirmation actions. The layouts share
+base paint, including the Liquid Glass opacity stops and inset shadows.
+
 All six recipes cover the scoped Button, Field, Card, Dialog, Menu and Tabs.
 Tabs use their own `tab` recipe for the fill, text and border at rest,
 when selected, hovered or pressed, and when disabled. Set the corner radius

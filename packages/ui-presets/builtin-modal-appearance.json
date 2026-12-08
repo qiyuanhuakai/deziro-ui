@@ -1,0 +1,2880 @@
+{
+  "acrylic": {
+    "light": {
+      "confirm": {
+        "opacity": 1,
+        "width": 400,
+        "borderWidth": 1,
+        "radius": 12,
+        "padding": [24, 24, 24, 24],
+        "height": 173,
+        "fill": [255, 255, 255, 217],
+        "border": [255, 255, 255, 128],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 31],
+            "values": [0, 8, 32, 0]
+          }
+        ]
+      },
+      "confirmBackdrop": {
+        "fill": [0, 0, 0, 51]
+      },
+      "confirmTitle": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 18,
+        "weight": 800,
+        "letterSpacing": 0.5,
+        "uppercase": true,
+        "text": [55, 55, 55, 255]
+      },
+      "confirmMessage": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "weight": 400,
+        "uppercase": false,
+        "size": 14,
+        "lineHeight": 1.6,
+        "text": [55, 55, 55, 255]
+      },
+      "confirmCancel": {
+        "opacity": 1,
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 14,
+        "borderWidth": 1,
+        "radius": 6,
+        "padding": [10, 24, 10, 24],
+        "weight": 600,
+        "uppercase": false,
+        "height": 41,
+        "fill": [255, 255, 255, 128],
+        "border": [130, 130, 130, 51],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 2, 4, 0]
+          }
+        ],
+        "text": [55, 55, 55, 255]
+      },
+      "confirmPrimary": {
+        "opacity": 1,
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 14,
+        "borderWidth": 0,
+        "radius": 6,
+        "padding": [10, 24, 10, 24],
+        "weight": 600,
+        "uppercase": false,
+        "height": 41,
+        "fill": [72, 123, 219, 255],
+        "border": [255, 255, 255, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 2, 4, 0]
+          }
+        ],
+        "text": [255, 255, 255, 255]
+      },
+      "tag": {
+        "opacity": 1,
+        "width": 400,
+        "borderWidth": 1,
+        "radius": 12,
+        "padding": [16, 16, 16, 16],
+        "height": 146,
+        "fill": [255, 255, 255, 217],
+        "border": [255, 255, 255, 128],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 31],
+            "values": [0, 8, 32, 0]
+          }
+        ]
+      },
+      "tagBackdrop": {
+        "fill": [0, 0, 0, 51]
+      },
+      "tagTitle": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 15,
+        "weight": 800,
+        "letterSpacing": 0.5,
+        "uppercase": true,
+        "text": [55, 55, 55, 255]
+      },
+      "tagHeading": {
+        "columnGap": 6,
+        "height": 24
+      },
+      "tagClose": {
+        "padding": [6, 6, 6, 6],
+        "opacity": 1,
+        "width": 24,
+        "height": 24,
+        "borderWidth": 1,
+        "radius": 6,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 1, 2, 0]
+          }
+        ],
+        "fill": [255, 255, 255, 82],
+        "border": [130, 130, 130, 51]
+      },
+      "tagCloseIcon": {
+        "height": 18,
+        "width": 10,
+        "text": [55, 55, 55, 255]
+      },
+      "tagField": {
+        "rowGap": 7,
+        "marginBottom": 16
+      },
+      "tagFieldLabel": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 12,
+        "weight": 400,
+        "uppercase": false,
+        "text": [55, 55, 55, 255]
+      },
+      "tagInput": {
+        "padding": [8, 8, 8, 8],
+        "opacity": 1,
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 14,
+        "weight": 700,
+        "uppercase": false,
+        "border": [72, 123, 219, 255],
+        "borderWidth": 1,
+        "radius": 10,
+        "text": [55, 55, 55, 255],
+        "height": 37,
+        "fill": [255, 255, 255, 199]
+      },
+      "tagConfirmMessage": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "weight": 400,
+        "uppercase": false,
+        "size": 13,
+        "lineHeight": 1.6,
+        "text": [55, 55, 55, 255],
+        "marginBottom": 16
+      },
+      "tagConfirmActions": {
+        "columnGap": 8
+      },
+      "tagConfirmCancel": {
+        "opacity": 1,
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 12,
+        "borderWidth": 1,
+        "radius": 6,
+        "padding": [7, 12, 7, 12],
+        "weight": 600,
+        "uppercase": false,
+        "height": 32,
+        "fill": [255, 255, 255, 128],
+        "border": [130, 130, 130, 51],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 2, 4, 0]
+          }
+        ],
+        "text": [55, 55, 55, 255]
+      },
+      "tagConfirmPrimary": {
+        "opacity": 1,
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 12,
+        "borderWidth": 0,
+        "radius": 6,
+        "padding": [7, 12, 7, 12],
+        "weight": 600,
+        "uppercase": false,
+        "height": 32,
+        "fill": [72, 123, 219, 255],
+        "border": [255, 255, 255, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 2, 4, 0]
+          }
+        ],
+        "text": [255, 255, 255, 255]
+      }
+    },
+    "dark": {
+      "confirm": {
+        "opacity": 1,
+        "width": 400,
+        "borderWidth": 1,
+        "radius": 12,
+        "padding": [24, 24, 24, 24],
+        "height": 173,
+        "fill": [20, 22, 28, 219],
+        "border": [255, 255, 255, 31],
+        "shadows": [
+          {
+            "color": [255, 255, 255, 15],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [0, 0, 0, 138],
+            "values": [0, 24, 60, 0]
+          }
+        ]
+      },
+      "confirmBackdrop": {
+        "fill": [0, 0, 0, 158]
+      },
+      "confirmTitle": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 18,
+        "weight": 800,
+        "letterSpacing": 0.5,
+        "uppercase": true,
+        "text": [246, 247, 251, 255]
+      },
+      "confirmMessage": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "weight": 400,
+        "uppercase": false,
+        "size": 14,
+        "lineHeight": 1.6,
+        "text": [199, 204, 216, 255]
+      },
+      "confirmCancel": {
+        "opacity": 1,
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 14,
+        "borderWidth": 1,
+        "radius": 6,
+        "padding": [10, 24, 10, 24],
+        "weight": 600,
+        "uppercase": false,
+        "height": 41,
+        "fill": [255, 255, 255, 22],
+        "border": [255, 255, 255, 33],
+        "text": [246, 247, 251, 255]
+      },
+      "confirmPrimary": {
+        "opacity": 1,
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 14,
+        "borderWidth": 1,
+        "radius": 6,
+        "padding": [10, 24, 10, 24],
+        "weight": 600,
+        "uppercase": false,
+        "height": 41,
+        "fill": [255, 255, 255, 22],
+        "border": [255, 255, 255, 33],
+        "text": [246, 247, 251, 255]
+      },
+      "tag": {
+        "opacity": 1,
+        "width": 400,
+        "borderWidth": 1,
+        "radius": 12,
+        "padding": [16, 16, 16, 16],
+        "height": 146,
+        "fill": [20, 22, 28, 219],
+        "border": [255, 255, 255, 31],
+        "shadows": [
+          {
+            "color": [255, 255, 255, 15],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [0, 0, 0, 138],
+            "values": [0, 24, 60, 0]
+          }
+        ]
+      },
+      "tagBackdrop": {
+        "fill": [0, 0, 0, 158]
+      },
+      "tagTitle": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 15,
+        "weight": 800,
+        "letterSpacing": 0.5,
+        "uppercase": true,
+        "text": [246, 247, 251, 255]
+      },
+      "tagHeading": {
+        "columnGap": 6,
+        "height": 24
+      },
+      "tagClose": {
+        "padding": [6, 6, 6, 6],
+        "opacity": 1,
+        "width": 24,
+        "height": 24,
+        "borderWidth": 1,
+        "radius": 6,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 1, 2, 0]
+          }
+        ],
+        "fill": [255, 255, 255, 10],
+        "border": [255, 255, 255, 31]
+      },
+      "tagCloseIcon": {
+        "height": 18,
+        "width": 10,
+        "text": [232, 232, 232, 255]
+      },
+      "tagField": {
+        "rowGap": 7,
+        "marginBottom": 16
+      },
+      "tagFieldLabel": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 12,
+        "weight": 400,
+        "uppercase": false,
+        "text": [246, 247, 251, 255]
+      },
+      "tagInput": {
+        "padding": [8, 8, 8, 8],
+        "opacity": 1,
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 14,
+        "weight": 700,
+        "uppercase": false,
+        "border": [72, 123, 219, 255],
+        "borderWidth": 1,
+        "radius": 10,
+        "text": [232, 232, 232, 255],
+        "height": 37,
+        "fill": [255, 255, 255, 51]
+      },
+      "tagConfirmMessage": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "weight": 400,
+        "uppercase": false,
+        "size": 13,
+        "lineHeight": 1.6,
+        "text": [199, 204, 216, 255],
+        "marginBottom": 16
+      },
+      "tagConfirmActions": {
+        "columnGap": 8
+      },
+      "tagConfirmCancel": {
+        "opacity": 1,
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 12,
+        "borderWidth": 1,
+        "radius": 6,
+        "padding": [7, 12, 7, 12],
+        "weight": 600,
+        "uppercase": false,
+        "height": 32,
+        "fill": [255, 255, 255, 22],
+        "border": [255, 255, 255, 33],
+        "text": [246, 247, 251, 255]
+      },
+      "tagConfirmPrimary": {
+        "opacity": 1,
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 12,
+        "borderWidth": 1,
+        "radius": 6,
+        "padding": [7, 12, 7, 12],
+        "weight": 600,
+        "uppercase": false,
+        "height": 32,
+        "fill": [255, 255, 255, 22],
+        "border": [255, 255, 255, 33],
+        "text": [246, 247, 251, 255]
+      }
+    }
+  },
+  "macos": {
+    "light": {
+      "confirm": {
+        "opacity": 1,
+        "width": 400,
+        "borderWidth": 1,
+        "radius": 12,
+        "padding": [24, 24, 24, 24],
+        "height": 173,
+        "fill": [255, 255, 255, 240],
+        "border": [60, 60, 65, 51],
+        "shadows": [
+          {
+            "color": [15, 20, 35, 51],
+            "values": [0, 14, 32, 0]
+          }
+        ]
+      },
+      "confirmBackdrop": {
+        "fill": [21, 21, 29, 61]
+      },
+      "confirmTitle": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "text": [29, 29, 31, 255],
+        "size": 18,
+        "weight": 800,
+        "uppercase": false
+      },
+      "confirmMessage": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "weight": 400,
+        "uppercase": false,
+        "size": 14,
+        "lineHeight": 1.6,
+        "text": [99, 99, 102, 255]
+      },
+      "confirmCancel": {
+        "opacity": 1,
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 14,
+        "borderWidth": 1,
+        "radius": 10,
+        "padding": [10, 24, 10, 24],
+        "text": [29, 29, 31, 255],
+        "weight": 600,
+        "uppercase": false,
+        "height": 41,
+        "fill": [255, 255, 255, 199],
+        "border": [59, 59, 68, 56]
+      },
+      "confirmPrimary": {
+        "opacity": 1,
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 14,
+        "borderWidth": 1,
+        "radius": 10,
+        "padding": [10, 24, 10, 24],
+        "text": [255, 255, 255, 255],
+        "weight": 600,
+        "uppercase": false,
+        "height": 41,
+        "fill": [10, 132, 255, 255],
+        "border": [8, 111, 229, 235]
+      },
+      "tag": {
+        "opacity": 1,
+        "width": 400,
+        "borderWidth": 1,
+        "radius": 12,
+        "padding": [16, 16, 16, 16],
+        "height": 146,
+        "fill": [255, 255, 255, 240],
+        "border": [60, 60, 65, 51],
+        "shadows": [
+          {
+            "color": [15, 20, 35, 51],
+            "values": [0, 14, 32, 0]
+          }
+        ]
+      },
+      "tagBackdrop": {
+        "fill": [0, 0, 0, 115]
+      },
+      "tagTitle": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "text": [29, 29, 31, 255],
+        "size": 15,
+        "weight": 800,
+        "uppercase": false
+      },
+      "tagHeading": {
+        "columnGap": 6,
+        "height": 24
+      },
+      "tagClose": {
+        "padding": [6, 6, 6, 6],
+        "opacity": 1,
+        "width": 24,
+        "height": 24,
+        "borderWidth": 2,
+        "radius": 9,
+        "fill": [255, 255, 255, 179],
+        "border": [59, 59, 67, 61]
+      },
+      "tagCloseIcon": {
+        "height": 18,
+        "width": 8,
+        "text": [29, 29, 31, 255]
+      },
+      "tagField": {
+        "rowGap": 7,
+        "marginBottom": 16
+      },
+      "tagFieldLabel": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 12,
+        "weight": 400,
+        "uppercase": false,
+        "text": [29, 29, 31, 255]
+      },
+      "tagInput": {
+        "padding": [8, 8, 8, 8],
+        "opacity": 1,
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 14,
+        "weight": 700,
+        "uppercase": false,
+        "border": [10, 132, 255, 153],
+        "borderWidth": 1,
+        "radius": 10,
+        "shadows": [
+          {
+            "color": [10, 130, 255, 51],
+            "values": [0, 0, 0, 3]
+          }
+        ],
+        "text": [29, 29, 31, 255],
+        "height": 37,
+        "fill": [255, 255, 255, 230]
+      },
+      "tagConfirmMessage": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "weight": 400,
+        "uppercase": false,
+        "size": 13,
+        "lineHeight": 1.6,
+        "text": [99, 99, 102, 255],
+        "marginBottom": 16
+      },
+      "tagConfirmActions": {
+        "columnGap": 8
+      },
+      "tagConfirmCancel": {
+        "opacity": 1,
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 12,
+        "borderWidth": 1,
+        "radius": 10,
+        "padding": [7, 12, 7, 12],
+        "text": [29, 29, 31, 255],
+        "weight": 600,
+        "uppercase": false,
+        "height": 32,
+        "fill": [255, 255, 255, 199],
+        "border": [59, 59, 68, 56]
+      },
+      "tagConfirmPrimary": {
+        "opacity": 1,
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 12,
+        "borderWidth": 1,
+        "radius": 10,
+        "padding": [7, 12, 7, 12],
+        "text": [255, 255, 255, 255],
+        "weight": 600,
+        "uppercase": false,
+        "height": 32,
+        "fill": [10, 132, 255, 255],
+        "border": [8, 111, 229, 235]
+      }
+    },
+    "dark": {
+      "confirm": {
+        "opacity": 1,
+        "width": 400,
+        "borderWidth": 1,
+        "radius": 12,
+        "padding": [24, 24, 24, 24],
+        "height": 173,
+        "fill": [30, 30, 30, 204],
+        "border": [255, 255, 255, 26],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 115],
+            "values": [0, 10, 40, 0]
+          }
+        ]
+      },
+      "confirmBackdrop": {
+        "fill": [0, 0, 0, 143]
+      },
+      "confirmTitle": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "text": [245, 245, 247, 255],
+        "size": 18,
+        "weight": 800,
+        "uppercase": false
+      },
+      "confirmMessage": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "weight": 400,
+        "uppercase": false,
+        "size": 14,
+        "lineHeight": 1.6,
+        "text": [168, 171, 180, 255]
+      },
+      "confirmCancel": {
+        "opacity": 1,
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 14,
+        "borderWidth": 1,
+        "radius": 10,
+        "padding": [10, 24, 10, 24],
+        "text": [245, 245, 247, 255],
+        "weight": 600,
+        "uppercase": false,
+        "height": 41,
+        "fill": [74, 76, 85, 209],
+        "border": [255, 255, 255, 46]
+      },
+      "confirmPrimary": {
+        "opacity": 1,
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 14,
+        "borderWidth": 1,
+        "radius": 10,
+        "padding": [10, 24, 10, 24],
+        "text": [255, 255, 255, 255],
+        "weight": 600,
+        "uppercase": false,
+        "height": 41,
+        "fill": [11, 132, 255, 217],
+        "border": [111, 190, 255, 158]
+      },
+      "tag": {
+        "opacity": 1,
+        "width": 400,
+        "borderWidth": 1,
+        "radius": 12,
+        "padding": [16, 16, 16, 16],
+        "height": 146,
+        "fill": [30, 30, 30, 204],
+        "border": [255, 255, 255, 26],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 115],
+            "values": [0, 10, 40, 0]
+          }
+        ]
+      },
+      "tagBackdrop": {
+        "fill": [0, 0, 0, 115]
+      },
+      "tagTitle": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "text": [245, 245, 247, 255],
+        "size": 15,
+        "weight": 800,
+        "uppercase": false
+      },
+      "tagHeading": {
+        "columnGap": 6,
+        "height": 24
+      },
+      "tagClose": {
+        "padding": [6, 6, 6, 6],
+        "opacity": 1,
+        "width": 24,
+        "height": 24,
+        "borderWidth": 2,
+        "radius": 9,
+        "fill": [61, 64, 73, 184],
+        "border": [255, 255, 255, 36]
+      },
+      "tagCloseIcon": {
+        "height": 18,
+        "width": 8,
+        "text": [245, 245, 247, 255]
+      },
+      "tagField": {
+        "rowGap": 7,
+        "marginBottom": 16
+      },
+      "tagFieldLabel": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 12,
+        "weight": 400,
+        "uppercase": false,
+        "text": [245, 245, 247, 255]
+      },
+      "tagInput": {
+        "padding": [8, 8, 8, 8],
+        "opacity": 1,
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 14,
+        "weight": 700,
+        "uppercase": false,
+        "border": [10, 132, 255, 153],
+        "borderWidth": 1,
+        "radius": 10,
+        "shadows": [
+          {
+            "color": [10, 130, 255, 51],
+            "values": [0, 0, 0, 3]
+          }
+        ],
+        "text": [245, 245, 247, 255],
+        "height": 37,
+        "fill": [58, 60, 68, 179]
+      },
+      "tagConfirmMessage": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "weight": 400,
+        "uppercase": false,
+        "size": 13,
+        "lineHeight": 1.6,
+        "text": [168, 171, 180, 255],
+        "marginBottom": 16
+      },
+      "tagConfirmActions": {
+        "columnGap": 8
+      },
+      "tagConfirmCancel": {
+        "opacity": 1,
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 12,
+        "borderWidth": 1,
+        "radius": 10,
+        "padding": [7, 12, 7, 12],
+        "text": [245, 245, 247, 255],
+        "weight": 600,
+        "uppercase": false,
+        "height": 32,
+        "fill": [74, 76, 85, 209],
+        "border": [255, 255, 255, 46]
+      },
+      "tagConfirmPrimary": {
+        "opacity": 1,
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 12,
+        "borderWidth": 1,
+        "radius": 10,
+        "padding": [7, 12, 7, 12],
+        "text": [255, 255, 255, 255],
+        "weight": 600,
+        "uppercase": false,
+        "height": 32,
+        "fill": [11, 132, 255, 217],
+        "border": [111, 190, 255, 158]
+      }
+    }
+  },
+  "liquid-glass": {
+    "light": {
+      "confirm": {
+        "opacity": 1,
+        "width": 400,
+        "borderWidth": 1,
+        "radius": 16,
+        "padding": [20, 22, 20, 22],
+        "backdropBlur": 0.8,
+        "backdropBlurOpacity": 0.14,
+        "height": 147,
+        "fill": [255, 255, 255, 163],
+        "border": [58, 58, 66, 31],
+        "shadows": [
+          {
+            "color": [17, 34, 68, 15],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 217],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 102],
+            "values": [0, 1, 0, 0]
+          },
+          {
+            "color": [255, 255, 255, 38],
+            "values": [0, 0, 0, 1],
+            "inset": true
+          },
+          {
+            "color": [16, 33, 58, 31],
+            "values": [0, 16, 48, 0]
+          }
+        ],
+        "fillRange": {
+          "clear": [255, 255, 255, 128],
+          "full": [255, 255, 255, 183],
+          "stops": [
+            {
+              "percent": 0,
+              "rgba": [255, 255, 255, 128]
+            },
+            {
+              "percent": 65,
+              "rgba": [255, 255, 255, 163]
+            },
+            {
+              "percent": 100,
+              "rgba": [255, 255, 255, 183]
+            }
+          ]
+        }
+      },
+      "confirmBackdrop": {
+        "fill": [0, 0, 0, 46]
+      },
+      "confirmTitle": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 17,
+        "weight": 700,
+        "uppercase": false,
+        "text": [29, 29, 31, 255]
+      },
+      "confirmMessage": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "weight": 400,
+        "uppercase": false,
+        "size": 13,
+        "lineHeight": 1.55,
+        "text": [29, 29, 31, 255]
+      },
+      "confirmCancel": {
+        "opacity": 1,
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 14,
+        "borderWidth": 1,
+        "radius": 10,
+        "padding": [8, 18, 8, 18],
+        "weight": 600,
+        "uppercase": false,
+        "height": 37,
+        "fill": [255, 255, 255, 122],
+        "border": [58, 58, 66, 31],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 8],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 128],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          }
+        ],
+        "text": [29, 29, 31, 255]
+      },
+      "confirmPrimary": {
+        "opacity": 1,
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 14,
+        "borderWidth": 1,
+        "radius": 10,
+        "padding": [8, 18, 8, 18],
+        "weight": 600,
+        "uppercase": false,
+        "height": 37,
+        "fill": [0, 113, 227, 255],
+        "border": [0, 113, 227, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 8],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 128],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          }
+        ],
+        "text": [255, 255, 255, 255]
+      },
+      "tag": {
+        "opacity": 1,
+        "width": 400,
+        "borderWidth": 1,
+        "radius": 16,
+        "padding": [20, 22, 20, 22],
+        "backdropBlur": 0.8,
+        "backdropBlurOpacity": 0.14,
+        "height": 160,
+        "fill": [255, 255, 255, 163],
+        "border": [58, 58, 66, 31],
+        "shadows": [
+          {
+            "color": [17, 34, 68, 15],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 217],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 102],
+            "values": [0, 1, 0, 0]
+          },
+          {
+            "color": [255, 255, 255, 38],
+            "values": [0, 0, 0, 1],
+            "inset": true
+          },
+          {
+            "color": [16, 33, 58, 31],
+            "values": [0, 16, 48, 0]
+          }
+        ],
+        "fillRange": {
+          "clear": [255, 255, 255, 128],
+          "full": [255, 255, 255, 183],
+          "stops": [
+            {
+              "percent": 0,
+              "rgba": [255, 255, 255, 128]
+            },
+            {
+              "percent": 65,
+              "rgba": [255, 255, 255, 163]
+            },
+            {
+              "percent": 100,
+              "rgba": [255, 255, 255, 183]
+            }
+          ]
+        }
+      },
+      "tagBackdrop": {
+        "fill": [0, 0, 0, 51]
+      },
+      "tagTitle": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 17,
+        "weight": 700,
+        "uppercase": false,
+        "text": [29, 29, 31, 255]
+      },
+      "tagHeading": {
+        "columnGap": 6,
+        "height": 30
+      },
+      "tagClose": {
+        "padding": [6, 6, 6, 6],
+        "opacity": 1,
+        "width": 24,
+        "height": 24,
+        "borderWidth": 2,
+        "radius": 9,
+        "fill": [255, 255, 255, 217],
+        "border": [58, 58, 66, 31],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 8],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 128],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          }
+        ],
+        "fillRange": {
+          "clear": [0, 0, 0, 0],
+          "full": [255, 255, 255, 255],
+          "stops": [
+            {
+              "percent": 0,
+              "rgba": [0, 0, 0, 0]
+            },
+            {
+              "percent": 65,
+              "rgba": [255, 255, 255, 217]
+            },
+            {
+              "percent": 77,
+              "rgba": [255, 255, 255, 255]
+            },
+            {
+              "percent": 100,
+              "rgba": [255, 255, 255, 255]
+            }
+          ]
+        }
+      },
+      "tagCloseIcon": {
+        "height": 18,
+        "width": 8,
+        "text": [29, 29, 31, 255]
+      },
+      "tagField": {
+        "rowGap": 7,
+        "marginBottom": 16
+      },
+      "tagFieldLabel": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 12,
+        "weight": 400,
+        "uppercase": false,
+        "text": [29, 29, 31, 255]
+      },
+      "tagInput": {
+        "padding": [8, 8, 8, 8],
+        "opacity": 1,
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 14,
+        "weight": 700,
+        "uppercase": false,
+        "border": [11, 132, 255, 143],
+        "borderWidth": 1,
+        "radius": 10,
+        "height": 37,
+        "fill": [255, 255, 255, 140],
+        "shadows": [
+          {
+            "color": [12, 131, 255, 41],
+            "values": [0, 0, 0, 3]
+          }
+        ],
+        "text": [29, 29, 31, 255],
+        "fillRange": {
+          "clear": [0, 0, 0, 0],
+          "full": [255, 255, 255, 216],
+          "stops": [
+            {
+              "percent": 0,
+              "rgba": [0, 0, 0, 0]
+            },
+            {
+              "percent": 65,
+              "rgba": [255, 255, 255, 140]
+            },
+            {
+              "percent": 100,
+              "rgba": [255, 255, 255, 216]
+            }
+          ]
+        }
+      },
+      "tagConfirmMessage": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "weight": 400,
+        "uppercase": false,
+        "size": 13,
+        "lineHeight": 1.55,
+        "text": [29, 29, 31, 255],
+        "marginBottom": 18
+      },
+      "tagConfirmActions": {
+        "columnGap": 10
+      },
+      "tagConfirmCancel": {
+        "opacity": 1,
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 12,
+        "borderWidth": 1,
+        "radius": 10,
+        "padding": [8, 18, 8, 18],
+        "weight": 600,
+        "uppercase": false,
+        "height": 34,
+        "fill": [255, 255, 255, 122],
+        "border": [58, 58, 66, 31],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 8],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 128],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          }
+        ],
+        "text": [29, 29, 31, 255]
+      },
+      "tagConfirmPrimary": {
+        "opacity": 1,
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 12,
+        "borderWidth": 1,
+        "radius": 10,
+        "padding": [8, 18, 8, 18],
+        "weight": 600,
+        "uppercase": false,
+        "height": 34,
+        "fill": [0, 113, 227, 255],
+        "border": [0, 113, 227, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 8],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 128],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          }
+        ],
+        "text": [255, 255, 255, 255]
+      }
+    },
+    "dark": {
+      "confirm": {
+        "opacity": 1,
+        "width": 400,
+        "borderWidth": 1,
+        "radius": 16,
+        "padding": [20, 22, 20, 22],
+        "backdropBlur": 0.8,
+        "backdropBlurOpacity": 0.14,
+        "height": 147,
+        "fill": [37, 41, 52, 157],
+        "border": [255, 255, 255, 20],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 61],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 41],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 15],
+            "values": [0, 1, 0, 0]
+          },
+          {
+            "color": [255, 255, 255, 10],
+            "values": [0, 0, 0, 1],
+            "inset": true
+          },
+          {
+            "color": [0, 0, 0, 97],
+            "values": [0, 16, 48, 0]
+          }
+        ],
+        "fillRange": {
+          "clear": [38, 41, 52, 107],
+          "full": [37, 40, 51, 184],
+          "stops": [
+            {
+              "percent": 0,
+              "rgba": [38, 41, 52, 107]
+            },
+            {
+              "percent": 18,
+              "rgba": [38, 40, 51, 120]
+            },
+            {
+              "percent": 25,
+              "rgba": [36, 38, 53, 126]
+            },
+            {
+              "percent": 29,
+              "rgba": [38, 40, 51, 129]
+            },
+            {
+              "percent": 30,
+              "rgba": [37, 39, 51, 130]
+            },
+            {
+              "percent": 31,
+              "rgba": [37, 41, 51, 130]
+            },
+            {
+              "percent": 33,
+              "rgba": [39, 41, 52, 132]
+            },
+            {
+              "percent": 38,
+              "rgba": [37, 39, 51, 136]
+            },
+            {
+              "percent": 43,
+              "rgba": [36, 40, 51, 140]
+            },
+            {
+              "percent": 46,
+              "rgba": [38, 40, 50, 142]
+            },
+            {
+              "percent": 50,
+              "rgba": [37, 40, 53, 145]
+            },
+            {
+              "percent": 52,
+              "rgba": [36, 40, 52, 147]
+            },
+            {
+              "percent": 53,
+              "rgba": [38, 40, 52, 148]
+            },
+            {
+              "percent": 58,
+              "rgba": [37, 39, 52, 151]
+            },
+            {
+              "percent": 65,
+              "rgba": [37, 41, 52, 157]
+            },
+            {
+              "percent": 74,
+              "rgba": [37, 40, 51, 164]
+            },
+            {
+              "percent": 76,
+              "rgba": [37, 40, 53, 165]
+            },
+            {
+              "percent": 80,
+              "rgba": [38, 39, 51, 169]
+            },
+            {
+              "percent": 88,
+              "rgba": [36, 41, 51, 175]
+            },
+            {
+              "percent": 89,
+              "rgba": [38, 41, 51, 176]
+            },
+            {
+              "percent": 100,
+              "rgba": [37, 40, 51, 184]
+            }
+          ]
+        }
+      },
+      "confirmBackdrop": {
+        "fill": [0, 0, 0, 107]
+      },
+      "confirmTitle": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 17,
+        "weight": 700,
+        "uppercase": false,
+        "text": [245, 245, 247, 255]
+      },
+      "confirmMessage": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "weight": 400,
+        "uppercase": false,
+        "size": 13,
+        "lineHeight": 1.55,
+        "text": [245, 245, 247, 255]
+      },
+      "confirmCancel": {
+        "opacity": 1,
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 14,
+        "borderWidth": 1,
+        "radius": 10,
+        "padding": [8, 18, 8, 18],
+        "weight": 600,
+        "uppercase": false,
+        "height": 37,
+        "fill": [50, 54, 63, 133],
+        "border": [255, 255, 255, 20],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 20],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 10],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          }
+        ],
+        "text": [245, 245, 247, 255]
+      },
+      "confirmPrimary": {
+        "opacity": 1,
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 14,
+        "borderWidth": 1,
+        "radius": 10,
+        "padding": [8, 18, 8, 18],
+        "weight": 600,
+        "uppercase": false,
+        "height": 37,
+        "fill": [0, 113, 227, 255],
+        "border": [0, 113, 227, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 20],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 10],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          }
+        ],
+        "text": [255, 255, 255, 255]
+      },
+      "tag": {
+        "opacity": 1,
+        "width": 400,
+        "borderWidth": 1,
+        "radius": 16,
+        "padding": [20, 22, 20, 22],
+        "backdropBlur": 0.8,
+        "backdropBlurOpacity": 0.14,
+        "height": 160,
+        "fill": [37, 41, 52, 157],
+        "border": [255, 255, 255, 20],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 61],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 41],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 15],
+            "values": [0, 1, 0, 0]
+          },
+          {
+            "color": [255, 255, 255, 10],
+            "values": [0, 0, 0, 1],
+            "inset": true
+          },
+          {
+            "color": [0, 0, 0, 97],
+            "values": [0, 16, 48, 0]
+          }
+        ],
+        "fillRange": {
+          "clear": [38, 41, 52, 107],
+          "full": [37, 40, 51, 184],
+          "stops": [
+            {
+              "percent": 0,
+              "rgba": [38, 41, 52, 107]
+            },
+            {
+              "percent": 18,
+              "rgba": [38, 40, 51, 120]
+            },
+            {
+              "percent": 25,
+              "rgba": [36, 38, 53, 126]
+            },
+            {
+              "percent": 29,
+              "rgba": [38, 40, 51, 129]
+            },
+            {
+              "percent": 30,
+              "rgba": [37, 39, 51, 130]
+            },
+            {
+              "percent": 31,
+              "rgba": [37, 41, 51, 130]
+            },
+            {
+              "percent": 33,
+              "rgba": [39, 41, 52, 132]
+            },
+            {
+              "percent": 38,
+              "rgba": [37, 39, 51, 136]
+            },
+            {
+              "percent": 43,
+              "rgba": [36, 40, 51, 140]
+            },
+            {
+              "percent": 46,
+              "rgba": [38, 40, 50, 142]
+            },
+            {
+              "percent": 50,
+              "rgba": [37, 40, 53, 145]
+            },
+            {
+              "percent": 52,
+              "rgba": [36, 40, 52, 147]
+            },
+            {
+              "percent": 53,
+              "rgba": [38, 40, 52, 148]
+            },
+            {
+              "percent": 58,
+              "rgba": [37, 39, 52, 151]
+            },
+            {
+              "percent": 65,
+              "rgba": [37, 41, 52, 157]
+            },
+            {
+              "percent": 74,
+              "rgba": [37, 40, 51, 164]
+            },
+            {
+              "percent": 76,
+              "rgba": [37, 40, 53, 165]
+            },
+            {
+              "percent": 80,
+              "rgba": [38, 39, 51, 169]
+            },
+            {
+              "percent": 88,
+              "rgba": [36, 41, 51, 175]
+            },
+            {
+              "percent": 89,
+              "rgba": [38, 41, 51, 176]
+            },
+            {
+              "percent": 100,
+              "rgba": [37, 40, 51, 184]
+            }
+          ]
+        }
+      },
+      "tagBackdrop": {
+        "fill": [0, 0, 0, 51]
+      },
+      "tagTitle": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 17,
+        "weight": 700,
+        "uppercase": false,
+        "text": [245, 245, 247, 255]
+      },
+      "tagHeading": {
+        "columnGap": 6,
+        "height": 30
+      },
+      "tagClose": {
+        "padding": [6, 6, 6, 6],
+        "opacity": 1,
+        "width": 24,
+        "height": 24,
+        "borderWidth": 2,
+        "radius": 9,
+        "fill": [40, 43, 54, 235],
+        "border": [255, 255, 255, 20],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 38],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 20],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          }
+        ],
+        "fillRange": {
+          "clear": [0, 0, 0, 0],
+          "full": [40, 43, 54, 255],
+          "stops": [
+            {
+              "percent": 0,
+              "rgba": [0, 0, 0, 0]
+            },
+            {
+              "percent": 65,
+              "rgba": [40, 43, 54, 235]
+            },
+            {
+              "percent": 71,
+              "rgba": [40, 43, 54, 255]
+            },
+            {
+              "percent": 100,
+              "rgba": [40, 43, 54, 255]
+            }
+          ]
+        }
+      },
+      "tagCloseIcon": {
+        "height": 18,
+        "width": 8,
+        "text": [245, 245, 247, 255]
+      },
+      "tagField": {
+        "rowGap": 7,
+        "marginBottom": 16
+      },
+      "tagFieldLabel": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 12,
+        "weight": 400,
+        "uppercase": false,
+        "text": [245, 245, 247, 255]
+      },
+      "tagInput": {
+        "padding": [8, 8, 8, 8],
+        "opacity": 1,
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 14,
+        "weight": 700,
+        "uppercase": false,
+        "border": [11, 132, 255, 143],
+        "borderWidth": 1,
+        "radius": 10,
+        "height": 37,
+        "fill": [46, 48, 58, 224],
+        "shadows": [
+          {
+            "color": [10, 130, 255, 51],
+            "values": [0, 0, 0, 3]
+          }
+        ],
+        "text": [245, 245, 247, 255],
+        "fillRange": {
+          "clear": [0, 0, 0, 0],
+          "full": [45, 48, 58, 255],
+          "stops": [
+            {
+              "percent": 0,
+              "rgba": [0, 0, 0, 0]
+            },
+            {
+              "percent": 32,
+              "rgba": [44, 49, 58, 110]
+            },
+            {
+              "percent": 37,
+              "rgba": [46, 48, 58, 128]
+            },
+            {
+              "percent": 45,
+              "rgba": [44, 48, 58, 155]
+            },
+            {
+              "percent": 47,
+              "rgba": [46, 47, 58, 162]
+            },
+            {
+              "percent": 50,
+              "rgba": [46, 49, 57, 173]
+            },
+            {
+              "percent": 53,
+              "rgba": [45, 47, 59, 183]
+            },
+            {
+              "percent": 59,
+              "rgba": [45, 47, 57, 204]
+            },
+            {
+              "percent": 65,
+              "rgba": [46, 48, 58, 224]
+            },
+            {
+              "percent": 68,
+              "rgba": [44, 48, 58, 235]
+            },
+            {
+              "percent": 74,
+              "rgba": [45, 48, 58, 255]
+            },
+            {
+              "percent": 100,
+              "rgba": [45, 48, 58, 255]
+            }
+          ]
+        }
+      },
+      "tagConfirmMessage": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "weight": 400,
+        "uppercase": false,
+        "size": 13,
+        "lineHeight": 1.55,
+        "text": [245, 245, 247, 255],
+        "marginBottom": 18
+      },
+      "tagConfirmActions": {
+        "columnGap": 10
+      },
+      "tagConfirmCancel": {
+        "opacity": 1,
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 12,
+        "borderWidth": 1,
+        "radius": 10,
+        "padding": [8, 18, 8, 18],
+        "weight": 600,
+        "uppercase": false,
+        "height": 34,
+        "fill": [50, 54, 63, 133],
+        "border": [255, 255, 255, 20],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 20],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 10],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          }
+        ],
+        "text": [245, 245, 247, 255]
+      },
+      "tagConfirmPrimary": {
+        "opacity": 1,
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 12,
+        "borderWidth": 1,
+        "radius": 10,
+        "padding": [8, 18, 8, 18],
+        "weight": 600,
+        "uppercase": false,
+        "height": 34,
+        "fill": [0, 113, 227, 255],
+        "border": [0, 113, 227, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 20],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 10],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          }
+        ],
+        "text": [255, 255, 255, 255]
+      }
+    }
+  },
+  "mica": {
+    "light": {
+      "confirm": {
+        "opacity": 1,
+        "width": 400,
+        "borderWidth": 1,
+        "radius": 12,
+        "padding": [24, 24, 24, 24],
+        "height": 173,
+        "fill": [255, 255, 255, 217],
+        "border": [255, 255, 255, 128],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 31],
+            "values": [0, 8, 32, 0]
+          }
+        ]
+      },
+      "confirmBackdrop": {
+        "fill": [0, 0, 0, 51]
+      },
+      "confirmTitle": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 18,
+        "weight": 800,
+        "letterSpacing": 0.5,
+        "uppercase": true,
+        "text": [55, 55, 55, 255]
+      },
+      "confirmMessage": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "weight": 400,
+        "uppercase": false,
+        "size": 14,
+        "lineHeight": 1.6,
+        "text": [55, 55, 55, 255]
+      },
+      "confirmCancel": {
+        "opacity": 1,
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 14,
+        "borderWidth": 1,
+        "radius": 6,
+        "padding": [10, 24, 10, 24],
+        "weight": 600,
+        "uppercase": false,
+        "height": 41,
+        "fill": [255, 255, 255, 128],
+        "border": [130, 130, 130, 51],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 2, 4, 0]
+          }
+        ],
+        "text": [55, 55, 55, 255]
+      },
+      "confirmPrimary": {
+        "opacity": 1,
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 14,
+        "borderWidth": 0,
+        "radius": 6,
+        "padding": [10, 24, 10, 24],
+        "weight": 600,
+        "uppercase": false,
+        "height": 41,
+        "fill": [72, 123, 219, 255],
+        "border": [255, 255, 255, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 2, 4, 0]
+          }
+        ],
+        "text": [255, 255, 255, 255]
+      },
+      "tag": {
+        "opacity": 1,
+        "width": 400,
+        "borderWidth": 1,
+        "radius": 12,
+        "padding": [16, 16, 16, 16],
+        "height": 146,
+        "fill": [255, 255, 255, 217],
+        "border": [255, 255, 255, 128],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 31],
+            "values": [0, 8, 32, 0]
+          }
+        ]
+      },
+      "tagBackdrop": {
+        "fill": [0, 0, 0, 51]
+      },
+      "tagTitle": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 15,
+        "weight": 800,
+        "letterSpacing": 0.5,
+        "uppercase": true,
+        "text": [55, 55, 55, 255]
+      },
+      "tagHeading": {
+        "columnGap": 6,
+        "height": 24
+      },
+      "tagClose": {
+        "padding": [6, 6, 6, 6],
+        "opacity": 1,
+        "width": 24,
+        "height": 24,
+        "borderWidth": 1,
+        "radius": 6,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 1, 2, 0]
+          }
+        ],
+        "fill": [255, 255, 255, 102],
+        "border": [130, 130, 130, 51]
+      },
+      "tagCloseIcon": {
+        "height": 18,
+        "width": 10,
+        "text": [55, 55, 55, 255]
+      },
+      "tagField": {
+        "rowGap": 7,
+        "marginBottom": 16
+      },
+      "tagFieldLabel": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 12,
+        "weight": 400,
+        "uppercase": false,
+        "text": [55, 55, 55, 255]
+      },
+      "tagInput": {
+        "padding": [8, 8, 8, 8],
+        "opacity": 1,
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 14,
+        "weight": 700,
+        "uppercase": false,
+        "border": [72, 123, 219, 255],
+        "borderWidth": 1,
+        "radius": 10,
+        "text": [55, 55, 55, 255],
+        "height": 37,
+        "fill": [255, 255, 255, 217]
+      },
+      "tagConfirmMessage": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "weight": 400,
+        "uppercase": false,
+        "size": 13,
+        "lineHeight": 1.6,
+        "text": [55, 55, 55, 255],
+        "marginBottom": 16
+      },
+      "tagConfirmActions": {
+        "columnGap": 8
+      },
+      "tagConfirmCancel": {
+        "opacity": 1,
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 12,
+        "borderWidth": 1,
+        "radius": 6,
+        "padding": [7, 12, 7, 12],
+        "weight": 600,
+        "uppercase": false,
+        "height": 32,
+        "fill": [255, 255, 255, 128],
+        "border": [130, 130, 130, 51],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 2, 4, 0]
+          }
+        ],
+        "text": [55, 55, 55, 255]
+      },
+      "tagConfirmPrimary": {
+        "opacity": 1,
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 12,
+        "borderWidth": 0,
+        "radius": 6,
+        "padding": [7, 12, 7, 12],
+        "weight": 600,
+        "uppercase": false,
+        "height": 32,
+        "fill": [72, 123, 219, 255],
+        "border": [255, 255, 255, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 2, 4, 0]
+          }
+        ],
+        "text": [255, 255, 255, 255]
+      }
+    },
+    "dark": {
+      "confirm": {
+        "opacity": 1,
+        "width": 400,
+        "borderWidth": 1,
+        "radius": 12,
+        "padding": [24, 24, 24, 24],
+        "height": 173,
+        "fill": [24, 26, 32, 230],
+        "border": [255, 255, 255, 36],
+        "shadows": [
+          {
+            "color": [255, 255, 255, 20],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [0, 0, 0, 122],
+            "values": [0, 22, 54, 0]
+          }
+        ]
+      },
+      "confirmBackdrop": {
+        "fill": [0, 0, 0, 148]
+      },
+      "confirmTitle": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 18,
+        "weight": 800,
+        "letterSpacing": 0.5,
+        "uppercase": true,
+        "text": [246, 247, 251, 255]
+      },
+      "confirmMessage": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "weight": 400,
+        "uppercase": false,
+        "size": 14,
+        "lineHeight": 1.6,
+        "text": [199, 204, 216, 255]
+      },
+      "confirmCancel": {
+        "opacity": 1,
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 14,
+        "borderWidth": 1,
+        "radius": 6,
+        "padding": [10, 24, 10, 24],
+        "weight": 600,
+        "uppercase": false,
+        "height": 41,
+        "fill": [255, 255, 255, 26],
+        "border": [255, 255, 255, 38],
+        "text": [246, 247, 251, 255]
+      },
+      "confirmPrimary": {
+        "opacity": 1,
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 14,
+        "borderWidth": 1,
+        "radius": 6,
+        "padding": [10, 24, 10, 24],
+        "weight": 600,
+        "uppercase": false,
+        "height": 41,
+        "fill": [255, 255, 255, 26],
+        "border": [255, 255, 255, 38],
+        "text": [246, 247, 251, 255]
+      },
+      "tag": {
+        "opacity": 1,
+        "width": 400,
+        "borderWidth": 1,
+        "radius": 12,
+        "padding": [16, 16, 16, 16],
+        "height": 146,
+        "fill": [24, 26, 32, 230],
+        "border": [255, 255, 255, 36],
+        "shadows": [
+          {
+            "color": [255, 255, 255, 20],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [0, 0, 0, 122],
+            "values": [0, 22, 54, 0]
+          }
+        ]
+      },
+      "tagBackdrop": {
+        "fill": [0, 0, 0, 148]
+      },
+      "tagTitle": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 15,
+        "weight": 800,
+        "letterSpacing": 0.5,
+        "uppercase": true,
+        "text": [246, 247, 251, 255]
+      },
+      "tagHeading": {
+        "columnGap": 6,
+        "height": 24
+      },
+      "tagClose": {
+        "padding": [6, 6, 6, 6],
+        "opacity": 1,
+        "width": 24,
+        "height": 24,
+        "borderWidth": 1,
+        "radius": 6,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 1, 2, 0]
+          }
+        ],
+        "fill": [255, 255, 255, 13],
+        "border": [255, 255, 255, 31]
+      },
+      "tagCloseIcon": {
+        "height": 18,
+        "width": 10,
+        "text": [232, 232, 232, 255]
+      },
+      "tagField": {
+        "rowGap": 7,
+        "marginBottom": 16
+      },
+      "tagFieldLabel": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 12,
+        "weight": 400,
+        "uppercase": false,
+        "text": [246, 247, 251, 255]
+      },
+      "tagInput": {
+        "padding": [8, 8, 8, 8],
+        "opacity": 1,
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 14,
+        "weight": 700,
+        "uppercase": false,
+        "border": [72, 123, 219, 255],
+        "borderWidth": 1,
+        "radius": 10,
+        "text": [232, 232, 232, 255],
+        "height": 37,
+        "fill": [255, 255, 255, 61]
+      },
+      "tagConfirmMessage": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "weight": 400,
+        "uppercase": false,
+        "size": 13,
+        "lineHeight": 1.6,
+        "text": [199, 204, 216, 255],
+        "marginBottom": 16
+      },
+      "tagConfirmActions": {
+        "columnGap": 8
+      },
+      "tagConfirmCancel": {
+        "opacity": 1,
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 12,
+        "borderWidth": 1,
+        "radius": 6,
+        "padding": [7, 12, 7, 12],
+        "weight": 600,
+        "uppercase": false,
+        "height": 32,
+        "fill": [255, 255, 255, 26],
+        "border": [255, 255, 255, 38],
+        "text": [246, 247, 251, 255]
+      },
+      "tagConfirmPrimary": {
+        "opacity": 1,
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 12,
+        "borderWidth": 1,
+        "radius": 6,
+        "padding": [7, 12, 7, 12],
+        "weight": 600,
+        "uppercase": false,
+        "height": 32,
+        "fill": [255, 255, 255, 26],
+        "border": [255, 255, 255, 38],
+        "text": [246, 247, 251, 255]
+      }
+    }
+  },
+  "retro": {
+    "light": {
+      "confirm": {
+        "opacity": 1,
+        "width": 400,
+        "borderWidth": 4,
+        "radius": 8,
+        "padding": [24, 24, 24, 24],
+        "height": 175,
+        "fill": [255, 255, 255, 217],
+        "border": [255, 255, 255, 128],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 31],
+            "values": [0, 8, 32, 0]
+          }
+        ]
+      },
+      "confirmBackdrop": {
+        "fill": [0, 0, 0, 115]
+      },
+      "confirmTitle": {
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "text": [55, 55, 55, 255],
+        "size": 18,
+        "weight": 800,
+        "letterSpacing": 0.5,
+        "uppercase": true
+      },
+      "confirmMessage": {
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "weight": 400,
+        "uppercase": false,
+        "text": [55, 55, 55, 255],
+        "size": 14,
+        "lineHeight": 1.6
+      },
+      "confirmCancel": {
+        "opacity": 1,
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "size": 14,
+        "borderWidth": 2,
+        "radius": 0,
+        "padding": [10, 24, 10, 24],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 2, 4, 0]
+          }
+        ],
+        "text": [55, 55, 55, 255],
+        "weight": 700,
+        "uppercase": true,
+        "height": 40,
+        "fill": [255, 255, 255, 128],
+        "border": [130, 130, 130, 51]
+      },
+      "confirmPrimary": {
+        "opacity": 1,
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "size": 14,
+        "borderWidth": 2,
+        "radius": 0,
+        "padding": [10, 24, 10, 24],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 2, 4, 0]
+          }
+        ],
+        "text": [255, 255, 255, 255],
+        "weight": 700,
+        "uppercase": true,
+        "height": 40,
+        "fill": [72, 123, 219, 255],
+        "border": [72, 123, 219, 255]
+      },
+      "tag": {
+        "opacity": 1,
+        "width": 400,
+        "borderWidth": 4,
+        "radius": 8,
+        "padding": [16, 16, 16, 16],
+        "height": 151,
+        "fill": [255, 255, 255, 217],
+        "border": [255, 255, 255, 128],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 31],
+            "values": [0, 8, 32, 0]
+          }
+        ]
+      },
+      "tagBackdrop": {
+        "fill": [0, 0, 0, 115]
+      },
+      "tagTitle": {
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "text": [55, 55, 55, 255],
+        "size": 15,
+        "weight": 800,
+        "letterSpacing": 0.5,
+        "uppercase": true
+      },
+      "tagHeading": {
+        "columnGap": 6,
+        "height": 24
+      },
+      "tagClose": {
+        "padding": [6, 6, 6, 6],
+        "opacity": 1,
+        "width": 24,
+        "height": 24,
+        "borderWidth": 2,
+        "radius": 0,
+        "fill": [224, 224, 224, 255],
+        "border": [55, 55, 55, 255],
+        "shadows": [
+          {
+            "color": [55, 55, 55, 255],
+            "values": [2, 2, 0, 0]
+          }
+        ]
+      },
+      "tagCloseIcon": {
+        "height": 18,
+        "width": 8,
+        "text": [55, 55, 55, 255]
+      },
+      "tagField": {
+        "rowGap": 7,
+        "marginBottom": 16
+      },
+      "tagFieldLabel": {
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "size": 12,
+        "weight": 400,
+        "uppercase": false,
+        "text": [55, 55, 55, 255]
+      },
+      "tagInput": {
+        "padding": [8, 8, 8, 8],
+        "opacity": 1,
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "size": 14,
+        "weight": 700,
+        "uppercase": false,
+        "border": [72, 123, 219, 255],
+        "borderWidth": 3,
+        "radius": 0,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 26],
+            "values": [4, 4, 0, 0],
+            "inset": true
+          }
+        ],
+        "text": [55, 55, 55, 255],
+        "height": 38,
+        "fill": [255, 255, 255, 255]
+      },
+      "tagConfirmMessage": {
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "weight": 400,
+        "uppercase": false,
+        "text": [55, 55, 55, 255],
+        "size": 13,
+        "lineHeight": 1.6,
+        "marginBottom": 16
+      },
+      "tagConfirmActions": {
+        "columnGap": 8
+      },
+      "tagConfirmCancel": {
+        "opacity": 1,
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "size": 12,
+        "borderWidth": 2,
+        "radius": 0,
+        "padding": [7, 12, 7, 12],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 2, 4, 0]
+          }
+        ],
+        "text": [55, 55, 55, 255],
+        "weight": 700,
+        "uppercase": true,
+        "height": 32,
+        "fill": [255, 255, 255, 128],
+        "border": [130, 130, 130, 51]
+      },
+      "tagConfirmPrimary": {
+        "opacity": 1,
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "size": 12,
+        "borderWidth": 2,
+        "radius": 0,
+        "padding": [7, 12, 7, 12],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 2, 4, 0]
+          }
+        ],
+        "text": [255, 255, 255, 255],
+        "weight": 700,
+        "uppercase": true,
+        "height": 32,
+        "fill": [72, 123, 219, 255],
+        "border": [72, 123, 219, 255]
+      }
+    },
+    "dark": {
+      "confirm": {
+        "opacity": 1,
+        "width": 400,
+        "borderWidth": 4,
+        "radius": 8,
+        "padding": [24, 24, 24, 24],
+        "height": 175,
+        "fill": [23, 23, 23, 255],
+        "border": [61, 61, 61, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 148],
+            "values": [0, 18, 42, 0]
+          }
+        ]
+      },
+      "confirmBackdrop": {
+        "fill": [0, 0, 0, 163]
+      },
+      "confirmTitle": {
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "text": [237, 237, 237, 255],
+        "size": 18,
+        "weight": 800,
+        "letterSpacing": 0.5,
+        "uppercase": true
+      },
+      "confirmMessage": {
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "weight": 400,
+        "uppercase": false,
+        "text": [237, 237, 237, 255],
+        "size": 14,
+        "lineHeight": 1.6
+      },
+      "confirmCancel": {
+        "opacity": 1,
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "size": 14,
+        "borderWidth": 2,
+        "radius": 0,
+        "padding": [10, 24, 10, 24],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 2, 4, 0]
+          }
+        ],
+        "text": [237, 237, 237, 255],
+        "weight": 700,
+        "uppercase": true,
+        "height": 40,
+        "fill": [42, 42, 42, 255],
+        "border": [74, 74, 74, 255]
+      },
+      "confirmPrimary": {
+        "opacity": 1,
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "size": 14,
+        "borderWidth": 2,
+        "radius": 0,
+        "padding": [10, 24, 10, 24],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 2, 4, 0]
+          }
+        ],
+        "text": [255, 255, 255, 255],
+        "weight": 700,
+        "uppercase": true,
+        "height": 40,
+        "fill": [72, 123, 219, 255],
+        "border": [72, 123, 219, 255]
+      },
+      "tag": {
+        "opacity": 1,
+        "width": 400,
+        "borderWidth": 4,
+        "radius": 8,
+        "padding": [16, 16, 16, 16],
+        "height": 151,
+        "fill": [23, 23, 23, 255],
+        "border": [61, 61, 61, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 148],
+            "values": [0, 18, 42, 0]
+          }
+        ]
+      },
+      "tagBackdrop": {
+        "fill": [0, 0, 0, 163]
+      },
+      "tagTitle": {
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "text": [237, 237, 237, 255],
+        "size": 15,
+        "weight": 800,
+        "letterSpacing": 0.5,
+        "uppercase": true
+      },
+      "tagHeading": {
+        "columnGap": 6,
+        "height": 24
+      },
+      "tagClose": {
+        "padding": [6, 6, 6, 6],
+        "opacity": 1,
+        "width": 24,
+        "height": 24,
+        "borderWidth": 2,
+        "radius": 0,
+        "fill": [56, 56, 56, 255],
+        "border": [0, 0, 0, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 255],
+            "values": [2, 2, 0, 0]
+          }
+        ]
+      },
+      "tagCloseIcon": {
+        "height": 18,
+        "width": 8,
+        "text": [237, 237, 237, 255]
+      },
+      "tagField": {
+        "rowGap": 7,
+        "marginBottom": 16
+      },
+      "tagFieldLabel": {
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "size": 12,
+        "weight": 400,
+        "uppercase": false,
+        "text": [237, 237, 237, 255]
+      },
+      "tagInput": {
+        "padding": [8, 8, 8, 8],
+        "opacity": 1,
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "size": 14,
+        "weight": 700,
+        "uppercase": false,
+        "border": [72, 123, 219, 255],
+        "borderWidth": 3,
+        "radius": 0,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 26],
+            "values": [4, 4, 0, 0],
+            "inset": true
+          }
+        ],
+        "text": [237, 237, 237, 255],
+        "height": 38,
+        "fill": [32, 32, 32, 255]
+      },
+      "tagConfirmMessage": {
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "weight": 400,
+        "uppercase": false,
+        "text": [237, 237, 237, 255],
+        "size": 13,
+        "lineHeight": 1.6,
+        "marginBottom": 16
+      },
+      "tagConfirmActions": {
+        "columnGap": 8
+      },
+      "tagConfirmCancel": {
+        "opacity": 1,
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "size": 12,
+        "borderWidth": 2,
+        "radius": 0,
+        "padding": [7, 12, 7, 12],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 2, 4, 0]
+          }
+        ],
+        "text": [237, 237, 237, 255],
+        "weight": 700,
+        "uppercase": true,
+        "height": 32,
+        "fill": [42, 42, 42, 255],
+        "border": [74, 74, 74, 255]
+      },
+      "tagConfirmPrimary": {
+        "opacity": 1,
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "size": 12,
+        "borderWidth": 2,
+        "radius": 0,
+        "padding": [7, 12, 7, 12],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 2, 4, 0]
+          }
+        ],
+        "text": [255, 255, 255, 255],
+        "weight": 700,
+        "uppercase": true,
+        "height": 32,
+        "fill": [72, 123, 219, 255],
+        "border": [72, 123, 219, 255]
+      }
+    }
+  },
+  "scifi": {
+    "light": {
+      "confirm": {
+        "opacity": 1,
+        "width": 400,
+        "borderWidth": 1,
+        "radius": 14,
+        "padding": [24, 24, 24, 24],
+        "height": 173,
+        "fill": [238, 248, 255, 206],
+        "border": [128, 255, 220, 66],
+        "shadows": [
+          {
+            "color": [42, 234, 184, 36],
+            "values": [0, 0, 22, 0]
+          },
+          {
+            "color": [11, 177, 144, 23],
+            "values": [0, 18, 36, 0]
+          }
+        ]
+      },
+      "confirmBackdrop": {
+        "fill": [1, 7, 19, 173]
+      },
+      "confirmTitle": {
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "text": [10, 39, 70, 255],
+        "size": 18,
+        "weight": 800,
+        "letterSpacing": 0.5,
+        "uppercase": true
+      },
+      "confirmMessage": {
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "weight": 400,
+        "uppercase": false,
+        "text": [10, 39, 70, 255],
+        "size": 14,
+        "lineHeight": 1.6
+      },
+      "confirmCancel": {
+        "opacity": 1,
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 14,
+        "borderWidth": 1,
+        "radius": 10,
+        "padding": [10, 24, 10, 24],
+        "text": [10, 39, 70, 255],
+        "weight": 700,
+        "uppercase": true,
+        "height": 41,
+        "fill": [221, 239, 255, 213],
+        "border": [45, 234, 185, 73]
+      },
+      "confirmPrimary": {
+        "opacity": 1,
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 14,
+        "borderWidth": 1,
+        "radius": 10,
+        "padding": [10, 24, 10, 24],
+        "text": [3, 16, 31, 255],
+        "weight": 700,
+        "uppercase": true,
+        "height": 41,
+        "fill": [0, 0, 0, 0],
+        "border": [150, 255, 227, 255]
+      },
+      "tag": {
+        "opacity": 1,
+        "width": 400,
+        "borderWidth": 1,
+        "radius": 14,
+        "padding": [16, 16, 16, 16],
+        "height": 146,
+        "fill": [238, 248, 255, 206],
+        "border": [128, 255, 220, 66],
+        "shadows": [
+          {
+            "color": [42, 234, 184, 36],
+            "values": [0, 0, 22, 0]
+          },
+          {
+            "color": [11, 177, 144, 23],
+            "values": [0, 18, 36, 0]
+          }
+        ]
+      },
+      "tagBackdrop": {
+        "fill": [0, 0, 0, 115]
+      },
+      "tagTitle": {
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "text": [10, 39, 70, 255],
+        "size": 15,
+        "weight": 800,
+        "letterSpacing": 0.5,
+        "uppercase": true
+      },
+      "tagHeading": {
+        "columnGap": 6,
+        "height": 24
+      },
+      "tagClose": {
+        "padding": [6, 6, 6, 6],
+        "opacity": 1,
+        "width": 24,
+        "height": 24,
+        "borderWidth": 1,
+        "radius": 9,
+        "fill": [222, 239, 255, 208],
+        "border": [45, 233, 185, 80]
+      },
+      "tagCloseIcon": {
+        "height": 18,
+        "width": 10,
+        "text": [10, 39, 70, 255]
+      },
+      "tagField": {
+        "rowGap": 7,
+        "marginBottom": 16
+      },
+      "tagFieldLabel": {
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 12,
+        "weight": 400,
+        "uppercase": false,
+        "text": [10, 39, 70, 255]
+      },
+      "tagInput": {
+        "padding": [8, 8, 8, 8],
+        "opacity": 1,
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 14,
+        "weight": 700,
+        "uppercase": false,
+        "borderWidth": 1,
+        "radius": 10,
+        "text": [10, 39, 70, 255],
+        "height": 37,
+        "fill": [255, 255, 255, 217],
+        "border": [104, 239, 204, 255],
+        "shadows": [
+          {
+            "color": [46, 232, 182, 56],
+            "values": [0, 0, 18, 0]
+          },
+          {
+            "color": [46, 232, 182, 56],
+            "values": [0, 0, 0, 2]
+          }
+        ]
+      },
+      "tagConfirmMessage": {
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "weight": 400,
+        "uppercase": false,
+        "text": [10, 39, 70, 255],
+        "size": 13,
+        "lineHeight": 1.6,
+        "marginBottom": 16
+      },
+      "tagConfirmActions": {
+        "columnGap": 8
+      },
+      "tagConfirmCancel": {
+        "opacity": 1,
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 12,
+        "borderWidth": 1,
+        "radius": 10,
+        "padding": [7, 12, 7, 12],
+        "text": [10, 39, 70, 255],
+        "weight": 700,
+        "uppercase": true,
+        "height": 32,
+        "fill": [221, 239, 255, 213],
+        "border": [45, 234, 185, 73]
+      },
+      "tagConfirmPrimary": {
+        "opacity": 1,
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 12,
+        "borderWidth": 1,
+        "radius": 10,
+        "padding": [7, 12, 7, 12],
+        "text": [3, 16, 31, 255],
+        "weight": 700,
+        "uppercase": true,
+        "height": 32,
+        "fill": [0, 0, 0, 0],
+        "border": [150, 255, 227, 255]
+      }
+    },
+    "dark": {
+      "confirm": {
+        "opacity": 1,
+        "width": 400,
+        "borderWidth": 1,
+        "radius": 14,
+        "padding": [24, 24, 24, 24],
+        "height": 173,
+        "fill": [14, 24, 50, 216],
+        "border": [116, 255, 244, 46],
+        "shadows": [
+          {
+            "color": [42, 234, 255, 36],
+            "values": [0, 0, 22, 0]
+          },
+          {
+            "color": [15, 189, 255, 35],
+            "values": [0, 18, 36, 0]
+          }
+        ]
+      },
+      "confirmBackdrop": {
+        "fill": [1, 7, 19, 173]
+      },
+      "confirmTitle": {
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "text": [220, 251, 255, 255],
+        "size": 18,
+        "weight": 800,
+        "letterSpacing": 0.5,
+        "uppercase": true
+      },
+      "confirmMessage": {
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "weight": 400,
+        "uppercase": false,
+        "text": [220, 251, 255, 255],
+        "size": 14,
+        "lineHeight": 1.6
+      },
+      "confirmCancel": {
+        "opacity": 1,
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 14,
+        "borderWidth": 1,
+        "radius": 10,
+        "padding": [10, 24, 10, 24],
+        "text": [220, 251, 255, 255],
+        "weight": 700,
+        "uppercase": true,
+        "height": 41,
+        "fill": [24, 40, 81, 193],
+        "border": [44, 233, 255, 70]
+      },
+      "confirmPrimary": {
+        "opacity": 1,
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 14,
+        "borderWidth": 1,
+        "radius": 10,
+        "padding": [10, 24, 10, 24],
+        "text": [3, 16, 31, 255],
+        "weight": 700,
+        "uppercase": true,
+        "height": 41,
+        "fill": [0, 0, 0, 0],
+        "border": [152, 247, 255, 255]
+      },
+      "tag": {
+        "opacity": 1,
+        "width": 400,
+        "borderWidth": 1,
+        "radius": 14,
+        "padding": [16, 16, 16, 16],
+        "height": 146,
+        "fill": [14, 24, 50, 216],
+        "border": [116, 255, 244, 46],
+        "shadows": [
+          {
+            "color": [42, 234, 255, 36],
+            "values": [0, 0, 22, 0]
+          },
+          {
+            "color": [15, 189, 255, 35],
+            "values": [0, 18, 36, 0]
+          }
+        ]
+      },
+      "tagBackdrop": {
+        "fill": [0, 0, 0, 115]
+      },
+      "tagTitle": {
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "text": [220, 251, 255, 255],
+        "size": 15,
+        "weight": 800,
+        "letterSpacing": 0.5,
+        "uppercase": true
+      },
+      "tagHeading": {
+        "columnGap": 6,
+        "height": 24
+      },
+      "tagClose": {
+        "padding": [6, 6, 6, 6],
+        "opacity": 1,
+        "width": 24,
+        "height": 24,
+        "borderWidth": 1,
+        "radius": 9,
+        "fill": [24, 39, 80, 188],
+        "border": [44, 232, 255, 76]
+      },
+      "tagCloseIcon": {
+        "height": 18,
+        "width": 10,
+        "text": [220, 251, 255, 255]
+      },
+      "tagField": {
+        "rowGap": 7,
+        "marginBottom": 16
+      },
+      "tagFieldLabel": {
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 12,
+        "weight": 400,
+        "uppercase": false,
+        "text": [220, 251, 255, 255]
+      },
+      "tagInput": {
+        "padding": [8, 8, 8, 8],
+        "opacity": 1,
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 14,
+        "weight": 700,
+        "uppercase": false,
+        "borderWidth": 1,
+        "radius": 10,
+        "text": [220, 251, 255, 255],
+        "height": 37,
+        "fill": [9, 16, 34, 207],
+        "border": [104, 239, 255, 255],
+        "shadows": [
+          {
+            "color": [46, 232, 255, 56],
+            "values": [0, 0, 18, 0]
+          },
+          {
+            "color": [46, 232, 255, 56],
+            "values": [0, 0, 0, 2]
+          }
+        ]
+      },
+      "tagConfirmMessage": {
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "weight": 400,
+        "uppercase": false,
+        "text": [220, 251, 255, 255],
+        "size": 13,
+        "lineHeight": 1.6,
+        "marginBottom": 16
+      },
+      "tagConfirmActions": {
+        "columnGap": 8
+      },
+      "tagConfirmCancel": {
+        "opacity": 1,
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 12,
+        "borderWidth": 1,
+        "radius": 10,
+        "padding": [7, 12, 7, 12],
+        "text": [220, 251, 255, 255],
+        "weight": 700,
+        "uppercase": true,
+        "height": 32,
+        "fill": [24, 40, 81, 193],
+        "border": [44, 233, 255, 70]
+      },
+      "tagConfirmPrimary": {
+        "opacity": 1,
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 12,
+        "borderWidth": 1,
+        "radius": 10,
+        "padding": [7, 12, 7, 12],
+        "text": [3, 16, 31, 255],
+        "weight": 700,
+        "uppercase": true,
+        "height": 32,
+        "fill": [0, 0, 0, 0],
+        "border": [152, 247, 255, 255]
+      }
+    }
+  }
+}

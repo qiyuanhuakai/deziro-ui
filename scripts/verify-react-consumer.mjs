@@ -335,6 +335,16 @@ try {
   assert.equal(await additional.locator('[aria-hidden="true"]').textContent(), "U+21AFElectrical symbol");
   await additional.click();
   assert.equal(await blueprintLibrary.getByRole("status", { name: "Annotation symbol" }).textContent(), "↯");
+  const surveyViewer = page.getByRole("region", { name: "Survey image" });
+  const surveyPicture = surveyViewer.getByRole("img", { name: "Site survey drawing" });
+  await surveyViewer.getByRole("status", { name: "Drawing load state" }).getByText("loaded", { exact: true }).waitFor();
+  const surveyViewport = surveyViewer.locator(".deziro-image-viewer");
+  await surveyViewport.press("=");
+  assert.equal(await surveyPicture.getAttribute("width"), "384");
+  await surveyViewport.press("-");
+  assert.equal(await surveyPicture.getAttribute("width"), "320");
+  await surveyViewer.getByRole("button", { name: "Show unavailable image" }).click();
+  await surveyViewer.getByRole("status", { name: "Drawing load state" }).getByText("error", { exact: true }).waitFor();
   const notifications = page.getByRole("region", { name: "Drawing notifications" });
   const paper = notifications.getByRole("group", { name: "Drawing paper size" });
   assert.equal(await paper.getByRole("button", { name: "A4" }).getAttribute("aria-pressed"), "true");

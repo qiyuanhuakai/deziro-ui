@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { OverlayHost } from "@deziro/ui-react/theme";
 import { AnchoredMenu, Button, DialogActions, DialogView, Field, FieldView, SearchInput } from "@deziro/ui-react/controls";
 import {
-  AttachmentGallery, BatchToolbar, CharacterGrid, ChoiceButtons, FieldGroup, FilterGroup, Header, InlineConfirmation, ProgressToastStack,
+  AttachmentGallery, BatchToolbar, CharacterGrid, ChoiceButtons, FieldGroup, FilterGroup, Header, ImageViewer, InlineConfirmation, ProgressToastStack,
   SearchField, SelectableRow, StatusActions, ToastStack, ViewerAction, ViewerMagnification, ViewerPercentage, ViewerToolbar,
   VirtualPicker, type ProgressToastItem, type ViewerZoom,
 } from "@deziro/ui-react/patterns";
@@ -247,4 +247,19 @@ function BlueprintNotifications() {
   </section>;
 }
 
-createRoot(document.getElementById("root")!).render(<OverlayHost><ProjectHeader /><DocumentSearch /><ProjectEditor /><BlueprintViewer /><BlueprintSelection /><BlueprintLibrary /><RevisionDialog /><SavedFilters /><CompatibilityDialogs /><DocumentSettings /><BlueprintNotifications /></OverlayHost>);
+function SurveyImage() {
+  const [badSource, setBadSource] = useState(false);
+  const [zoom, setZoom] = useState<ViewerZoom>(1);
+  const [status, setStatus] = useState("");
+  const source = badSource ? "data:image/png;base64,broken" :
+    "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="120"><rect width="320" height="120" fill="navy"/></svg>');
+  return <section aria-label="Survey image">
+    <div style={{ width: 180, height: 80, display: "flex" }}>
+      <ImageViewer src={source} alt="Site survey drawing" zoom={zoom} onZoomChange={setZoom} onReady={setStatus} />
+    </div>
+    <output aria-label="Drawing load state">{status}</output>
+    <Button onClick={() => setBadSource(true)}>Show unavailable image</Button>
+  </section>;
+}
+
+createRoot(document.getElementById("root")!).render(<OverlayHost><ProjectHeader /><DocumentSearch /><ProjectEditor /><BlueprintViewer /><BlueprintSelection /><BlueprintLibrary /><RevisionDialog /><SavedFilters /><CompatibilityDialogs /><DocumentSettings /><BlueprintNotifications /><SurveyImage /></OverlayHost>);

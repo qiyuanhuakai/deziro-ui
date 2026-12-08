@@ -1,0 +1,28 @@
+.deziro-image-viewer {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.deziro-image-viewer.dragging {
+  cursor: grabbing;
+}
+
+.deziro-image-canvas {
+  display: grid;
+  min-inline-size: 100%;
+  min-block-size: 100%;
+  overflow: clip;
+  place-items: center;
+}
+
+.deziro-image-canvas img {
+  display: block;
+  max-inline-size: none;
+  max-block-size: none;
+  object-fit: contain;
+}

@@ -38,6 +38,11 @@ The caller owns the catalog, query, and selection action. Pass
 `onLoadMore` to request another page when the last tile approaches the
 scroll viewport.
 
+`ImageViewer` in `patterns` accepts caller-owned image sources, alternative
+text and a controlled zoom. In a scrollable viewer, use the wheel or
+`+`/`-` to zoom. Use `onReady` to distinguish successful layout from a
+load error before updating the surrounding view.
+
 Pass nested choices through `MenuOption.children`. The same options work in
 `Menu` and `ContextMenu`, and `onPick` receives the selected leaf ID.
 Mount `ContextMenu` under the theme of its `anchor`. Pass a viewport

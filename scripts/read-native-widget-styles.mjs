@@ -88,11 +88,6 @@ const samples = [
     tagPickerTrigger: [".tag-manager-picker-trigger", ".tag-manager-picker-trigger > span"],
     tagSearchClear: [".tag-manager-clear"], tagSearchClearIcon: [".tag-manager-clear svg"],
   }],
-  ["text-fields", "default", {
-    textField: ["input.deziro-text-field:not(.numeric-input)"], numberField: [".numeric-input"],
-  }],
-  ["text-fields", "focus-text", { textFieldFocus: ["input.deziro-text-field:not(.numeric-input)"] }],
-  ["text-fields", "focus-number", { numberFieldFocus: [".numeric-input"] }],
   ["context-menu", "privacy", {
     contextMenu: [".item-context-menu"], contextSubmenu: [".item-context-menu__submenu"],
     contextMenuItem: [".item-context-menu__item:not(.item-context-menu__item--active)"],
@@ -531,9 +526,6 @@ export async function readNativeWidgetStyles(page, url, theme, mode) {
     if (fixture === "settings-data" && state === "hover-path") await page.locator(".data-panel").hover();
     if (fixture === "settings-data" && state === "hover-action") await page.locator(".data-actions-row .btn-icon").first().hover();
     if (fixture === "settings-update-actions" && state === "hover") await page.getByRole("button", { name: "Check now" }).hover();
-    if (fixture === "text-fields" && state.startsWith("focus")) {
-      await page.getByRole("textbox", { name: state === "focus-text" ? "Entry name" : "Idle timeout" }).focus();
-    }
     if (fixture === "context-menu") {
       await page.getByRole("menuitem", { name: "Privacy" }).hover();
     }

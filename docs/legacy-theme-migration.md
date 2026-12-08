@@ -145,6 +145,11 @@ for tabs, glyph tiles, favorite cards and their interaction states. The
 layout calculates its columns from the available space. The author data
 supplies paint, spacing, control heights and the favorite hint width cap.
 
+The [field appearance source](../design/native-field-appearance.json)
+defines Native text and numeric inputs, including their focus paint,
+padding and translucent fill stops. The standalone multiline field uses
+the text field appearance. Hosts choose the input width.
+
 All six recipes cover the scoped Button, Field, Card, Dialog, Menu and Tabs.
 Tabs use their own `tab` recipe for the fill, text and border at rest,
 when selected, hovered or pressed, and when disabled. Set the corner radius

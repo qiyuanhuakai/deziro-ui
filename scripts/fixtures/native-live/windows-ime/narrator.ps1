@@ -166,11 +166,18 @@ try {
     $window = [Windows.Automation.AutomationElement]::FromHandle($handle)
     if ($window.Current.ProcessId -ne $fixture.Id) { throw 'UI Automation returned a different fixture owner' }
 
+    # A title announcement checks the real Narrator/recap path independently of the virtual controls.
+    [NarratorKeys]::Chord([byte[]]@(0x2D, 0x54))
+    Start-Sleep -Milliseconds 750
+
     foreach ($label in @('Composition target', 'Open confirmation')) {
         $element = Wait-For { Find-Control $window $label } "Native control '$label' is missing"
         $element.SetFocus()
         Wait-For { $element.Current.HasKeyboardFocus -and [NarratorKeys]::GetForegroundWindow() -eq $handle } `
             "Native control '$label' did not take keyboard focus" | Out-Null
+        # Narrator+[ synchronizes its reader cursor to the system focus.
+        [NarratorKeys]::Chord([byte[]]@(0x2D, 0xDB))
+        Start-Sleep -Milliseconds 200
         # Narrator+Tab asks Narrator to speak the focused control.
         [NarratorKeys]::Chord([byte[]]@(0x2D, 0x09))
         Start-Sleep -Milliseconds 750
@@ -185,13 +192,19 @@ try {
     } 'Windows Narrator did not expose its Speech Recap window'
 
     $labels = @('Composition target', 'Open confirmation')
-    Wait-For {
-        $speech = (Read-Recap $recap $narrator.Id) -join "`n"
-        foreach ($label in $labels) {
-            if ($speech -notmatch "(?i)(?<!\p{L})$([regex]::Escape($label))(?!\p{L})") { return $false }
-        }
-        return $true
-    } 'Narrator Speech Recap did not contain both exact Native control labels' | Out-Null
+    $checks = [ordered]@{ own_window_title = $false; composition_target = $false; open_confirmation = $false; recap_text_length = 0 }
+    try {
+        Wait-For {
+            $speech = (Read-Recap $recap $narrator.Id) -join "`n"
+            $checks.own_window_title = $speech -match '(?i)(?<!\p{L})Windows IME Acceptance(?!\p{L})'
+            $checks.composition_target = $speech -match '(?i)(?<!\p{L})Composition target(?!\p{L})'
+            $checks.open_confirmation = $speech -match '(?i)(?<!\p{L})Open confirmation(?!\p{L})'
+            $checks.recap_text_length = $speech.Length
+            return $checks.composition_target -and $checks.open_confirmation
+        } 'Narrator Speech Recap did not contain both exact Native control labels' | Out-Null
+    } finally {
+        $checks | ConvertTo-Json | Set-Content -Encoding UTF8 -LiteralPath (Join-Path $directory 'speech-checks.json')
+    }
 
     [pscustomobject]@{
         result = 'passed'

@@ -1,8 +1,43 @@
 # Deziro UI Web-derived theme presets
 
-This GPL-3.0 Go module contains the six theme catalogs generated from the React
-WebView CSS. It imports the separate MIT native kit. From an application view,
-choose a preset and apply its kit to the current MyGo UI context.
+This module distributes the six Deziro UI themes for MyGo Native. Each
+theme supports light and dark mode.
+
+## Scoped recipes
+
+Use `recipes.Read` to load a compiled theme with the MIT Native controls.
+
+```go
+import (
+	"bytes"
+
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/recipes"
+)
+
+data, err := recipes.Read("macos")
+if err != nil {
+	return err
+}
+resolved, err := controls.ReadCompiledTheme(bytes.NewReader(data))
+if err != nil {
+	return err
+}
+kit, err := resolved.Kit("light")
+if err != nil {
+	return err
+}
+```
+
+Mount `kit.Scope(c)` around the view. The scoped entry embeds the generated
+recipe files and uses only the Go standard library. The loader source is
+MIT. Each theme file retains its declared GPL license.
+
+## Legacy catalogs
+
+The top-level `presets` package provides the catalogs generated from the
+WebView CSS and the adapter for imported CSS. Existing callers can apply
+the catalog's Kit to the current MyGo UI context.
 
 ```go
 import presets "github.com/qiyuanhuakai/deziro-ui/packages/ui-presets"
@@ -19,8 +54,6 @@ generated catalog also includes shared Web control styles.
 The native comparison gallery is under `cmd/dzc-ui-gallery`. See the top-level
 README for screenshots and reproduction commands.
 
-For scoped controls, `presets.ReadRecipe` accepts the same six IDs and
-returns the two-mode compiled recipe.
-Pass the bytes to `controls.ReadCompiledTheme` from the Native controls
-package, then choose `light` or `dark` with `theme.Kit(mode)`. The recipe data
-is embedded and retains its GPL license. The loader source is MIT.
+`presets.ReadRecipe` continues to return the same compiled data as
+`recipes.Read`. New scoped consumers can import the smaller recipe entry
+directly.

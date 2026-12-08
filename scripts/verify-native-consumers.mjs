@@ -20,13 +20,15 @@ if (mode && (mode !== "--published" || version !== candidateVersion || extra.len
 const published = mode === "--published";
 const prefix = "github.com/qiyuanhuakai/deziro-ui/packages";
 
-function verify(profile, legacy) {
+function verify(profile) {
+  const mit = profile === "mit";
+  const legacy = profile === "legacy";
   const workspace = mkdtempSync(join(tmpdir(), `deziro-${profile}-`));
   const localPath = url => JSON.stringify(fileURLToPath(url).replaceAll("\\", "/"));
   const modules = [[`${prefix}/ui-native`, native]];
-  if (legacy) modules.push([`${prefix}/ui-presets`, presets]);
+  if (!mit) modules.push([`${prefix}/ui-presets`, presets]);
   copyFileSync(new URL(`fixtures/native-controls/${profile}.go`, import.meta.url), join(workspace, "main.go"));
-  if (!legacy) {
+  if (mit) {
     writeCompiledThemes(workspace);
     let recipes = fileURLToPath(new URL("recipes/", presets));
     if (published) {
@@ -46,6 +48,8 @@ function verify(profile, legacy) {
       copyFileSync(join(recipes, name), join(workspace, name));
     }
     copyFileSync(new URL("fixtures/native-controls/recipe.go", import.meta.url), join(workspace, "recipe.go"));
+  } else {
+    copyFileSync(new URL("fixtures/native-controls/packaged-recipe.go", import.meta.url), join(workspace, "recipe.go"));
   }
   writeFileSync(join(workspace, "go.mod"), [
     `module deziro-${profile}-fixture`, "", toolchain, "",
@@ -68,21 +72,27 @@ function verify(profile, legacy) {
     return { module: name, version: module.Version, candidateCheckout: Boolean(module.Replace) };
   });
   if (published) runGo("mod", "verify");
-  const graph = runGo("list", "-mod=readonly", "-deps", ".");
-  if (!legacy && /github\.com\/qiyuanhuakai\/(?:dezirclip|deziro-ui\/packages\/ui-(?:presets|native\/uikit))/.test(graph)) {
-    throw Error("The independent Native controls pulled in a product or legacy preset");
-  }
+  const graph = runGo("list", "-mod=readonly", "-deps", ".").trim().split(/\r?\n/);
   if (!legacy) {
+    const forbidden = ["github.com/qiyuanhuakai/dezirclip", `${prefix}/ui-native/uikit`, "github.com/tdewolff/parse/v2"];
+    assert.ok(graph.every(name => forbidden.every(path => name !== path && !name.startsWith(path + "/"))),
+      "The scoped consumer pulled in a product, legacy controls or CSS parser");
+    assert.ok(!graph.includes(`${prefix}/ui-presets`), "The scoped consumer loads the legacy preset catalog");
+  }
+  if (mit) {
     const moduleGraph = runGo("list", "-mod=readonly", "-m", "-f", "{{.Path}}", "all").split(/\r?\n/);
     assert.ok(!moduleGraph.includes(`${prefix}/ui-presets`), "The MIT consumer requires the GPL preset module");
+  } else if (!legacy) {
+    assert.ok(graph.includes(`${prefix}/ui-presets/recipes`), "The scoped presets consumer must use the packaged recipe entry");
   }
   console.log(JSON.stringify({
     profile,
     modules: resolved,
     passed: ["module-resolution", "build-and-run", "dependency-graph"],
-    dependencyPackages: graph.trim().split(/\r?\n/).length,
+    dependencyPackages: graph.length,
   }));
 }
 
-verify("mit", false);
-verify("legacy", true);
+verify("mit");
+verify("preset-recipes");
+verify("legacy");

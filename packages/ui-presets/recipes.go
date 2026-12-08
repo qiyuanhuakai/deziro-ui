@@ -2,13 +2,11 @@
 
 package presets
 
-import "embed"
-
-//go:embed recipes/*.json
-var compiledRecipes embed.FS
+import "github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/recipes"
 
 // ReadRecipe returns the compiled light and dark recipe for a migrated theme ID.
 // Callers own the returned bytes. The theme data retains its declared license.
+// Scoped consumers can import recipes.Read directly.
 func ReadRecipe(id string) ([]byte, error) {
-	return compiledRecipes.ReadFile("recipes/" + id + ".json")
+	return recipes.Read(id)
 }

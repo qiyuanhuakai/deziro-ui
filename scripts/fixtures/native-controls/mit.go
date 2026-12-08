@@ -107,11 +107,51 @@ func main() {
 	verifyVirtualList()
 	verifyRadialMenu()
 	verifySearchField()
+	verifySearchSuggestions()
 	verifySearchablePicker()
 	verifyAnchoredPicker()
 	verifyStatusActions()
 	verifyItemCard()
 	verifyRecipe()
+}
+
+func verifySearchSuggestions() {
+	kit := controls.NewKit(theme.Select("light"), false)
+	query, focus, open := ui.NewSignal("Work"), ui.NewSignal(false), ui.NewSignal(false)
+	active := ui.NewSignal("Workshop")
+	view := ui.NewTester(func() {
+		c := ui.Current()
+		kit.Scope(c).Children(func() {
+			kit.SearchField(c, query, controls.SearchFieldOptions{
+				Label: "Search drawings", Focus: focus,
+				Popup: func(anchor ui.Element) {
+					kit.SearchSuggestions(c, anchor, open, controls.SearchSuggestionsOptions{
+						OnPanel: func(ui.Element) { panic("suggestions with nil Names mounted a popup") },
+					})
+					kit.SearchSuggestions(c, anchor, open, controls.SearchSuggestionsOptions{
+						Label: "Drawing suggestions", Active: active,
+						Names: func() []string { return []string{"Work notes", "Workshop"} },
+						OnSelect: func(name string) {
+							query.Set(name)
+							open.Set(false)
+						},
+					})
+				},
+			})
+		})
+	}, 320, 280)
+	focus.Set(true)
+	open.Set(true)
+	view.Frame()
+	if !view.Focused("Search drawings") || !view.HasText("Work notes") || !view.HasText("Workshop") {
+		panic("search suggestions did not display while the anchored field kept keyboard focus")
+	}
+	if err := view.Click("Workshop"); err != nil {
+		panic(err)
+	}
+	if query.Peek() != "Workshop" || open.Peek() || view.HasText("Work notes") {
+		panic("choosing a search suggestion did not apply and dismiss it")
+	}
 }
 
 func verifySearchField() {

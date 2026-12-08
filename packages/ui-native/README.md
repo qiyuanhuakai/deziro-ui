@@ -41,6 +41,10 @@ suggestions to the field. `kit.FilterGroup` binds an exclusive filter to a
 separate signal. Activating the selected option clears the filter. Both
 controls take their paint from the current kit.
 
+Mount `kit.SearchSuggestions` from `SearchField.Popup` to show a virtualized
+list connected to that field. Supply unique visible names and the active row.
+The field keeps keyboard handling and the caller applies the chosen name.
+
 The scoped `controls.Kit` applies the same menu paint and interaction to
 `Menu` and `ContextMenu`. Set `MenuChoice.Children` on a branch and use
 the callback for the selected leaf ID. Call `ContextMenu` with an existing

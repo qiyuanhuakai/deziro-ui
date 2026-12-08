@@ -9,14 +9,19 @@ import (
 )
 
 // SearchSuggestionsOptions supplies visible names and the caller's highlighted
-// row. The caller owns filtering and handles keyboard input in its search field.
-type SearchSuggestionsOptions = searchsuggestions.Options
+// row. Visible names must be unique, stable row keys. The caller owns filtering
+// and handles keyboard input in its search field. A nil Names leaves the popup
+// unmounted.
+type SearchSuggestionsOptions searchsuggestions.Options
 
 // SearchSuggestions anchors a retained, virtualized list below an existing
 // search field. The popup and choices use the menu and menuItem recipe roles.
 func (k Kit) SearchSuggestions(c *ui.Context, anchor ui.Element, open *ui.Signal[bool], options SearchSuggestionsOptions) {
+	if options.Names == nil {
+		return
+	}
 	muted := style.TextColor(func() style.Color { return k.Theme(c).TextMuted })
-	searchsuggestions.Draw(c, anchor, open, options, searchsuggestions.Skin{
+	searchsuggestions.Draw(c, anchor, open, searchsuggestions.Options(options), searchsuggestions.Skin{
 		RowHeight: 36,
 		Panel: func(panel ui.Element) {
 			k.surface(c, panel.Style(style.MarginTop(5), style.Padding(6)), "menu", true)

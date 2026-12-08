@@ -1,0 +1,49 @@
+//go:build windows && (amd64 || arm64)
+
+package windows
+
+import (
+	"fmt"
+	"os"
+	"sync"
+	"unsafe"
+)
+
+var (
+	probeUiaIAccessibleFromProvider = uiaCore.NewProc("UiaIAccessibleFromProvider")
+	probeLresultFromObject          = systemDLL("oleacc.dll").NewProc("LresultFromObject")
+	probeIIDAccessible              = guid("618736e0-3c3d-11cf-810c-00aa00389b71")
+	probeMSAATrace                  sync.Once
+)
+
+// probeMSAAClient exposes the Windows-provided IAccessible view of the
+// fragment root for WM_GETOBJECT/OBJID_CLIENT in this diagnostic build.
+func probeMSAAClient(root *uiaElement, wp uintptr) (uintptr, bool) {
+	const uiaIAFPDefault = 0
+	var accessible uintptr
+	var child variant
+	defer func() {
+		procVariantClear.Call(uintptr(unsafe.Pointer(&child)))
+	}()
+	hr, _, _ := probeUiaIAccessibleFromProvider.Call(root.ptr(ifaceSimple), uiaIAFPDefault,
+		uintptr(unsafe.Pointer(&accessible)), uintptr(unsafe.Pointer(&child)))
+	if hr != sOK || accessible == 0 {
+		fmt.Fprintf(os.Stderr, "narrator-provider-msaa-bridge wrapper_hresult=0x%08x\n", uint32(hr))
+		return 0, false
+	}
+	defer release(accessible)
+	const childIDSelf = 0
+	if child.VT != vtI4 || int32(child.Val) != childIDSelf {
+		fmt.Fprintf(os.Stderr, "narrator-provider-msaa-bridge unexpected_child vt=%d value=%d\n", child.VT, int32(child.Val))
+		return 0, false
+	}
+	r, _, _ := probeLresultFromObject.Call(uintptr(unsafe.Pointer(&probeIIDAccessible)), wp, accessible)
+	if int64(r) <= 0 {
+		fmt.Fprintf(os.Stderr, "narrator-provider-msaa-bridge marshal_hresult=0x%08x\n", uint32(r))
+		return 0, false
+	}
+	probeMSAATrace.Do(func() {
+		fmt.Fprintln(os.Stderr, "narrator-provider-msaa-bridge wrapper_hresult=0x00000000 child_id=0 marshal=success")
+	})
+	return r, true
+}

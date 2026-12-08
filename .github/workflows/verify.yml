@@ -20,6 +20,10 @@ on:
         description: Compare the two MyGO focus paths on disposable x64 runners
         type: boolean
         default: false
+      narrator_msaa_bridge:
+        description: Test the MSAA client-object bridge on a disposable x64 runner
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -67,8 +71,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        provider: ${{ fromJSON(inputs.narrator_provider_differential && '["client-event","fragment-only"]' || '["published"]') }}
-    runs-on: ${{ inputs.narrator_provider_differential && 'windows-2025' || inputs.narrator_runner }}
+        provider: ${{ fromJSON(inputs.narrator_msaa_bridge && '["msaa-bridge"]' || inputs.narrator_provider_differential && '["client-event","fragment-only"]' || '["published"]') }}
+    runs-on: ${{ (inputs.narrator_provider_differential || inputs.narrator_msaa_bridge) && 'windows-2025' || inputs.narrator_runner }}
     timeout-minutes: 10
     defaults:
       run:
@@ -82,7 +86,7 @@ jobs:
       - name: Build independent Native fixture and record its module identity
         shell: pwsh
         env:
-          GOARCH: ${{ !inputs.narrator_provider_differential && inputs.narrator_runner == 'windows-11-arm' && 'arm64' || 'amd64' }}
+          GOARCH: ${{ matrix.provider == 'published' && inputs.narrator_runner == 'windows-11-arm' && 'arm64' || 'amd64' }}
           GOWORK: 'off'
           GOTOOLCHAIN: local
           NARRATOR_PROVIDER: ${{ matrix.provider }}
@@ -139,7 +143,11 @@ jobs:
               -not $focused.'Windows virtual action'.invoke_pattern) {
             throw 'Inconclusive comparison: the owned stock speech controls were incomplete'
           }
-          $clientEvent = ($env:NARRATOR_PROVIDER -eq 'client-event').ToString().ToLowerInvariant()
+          $clientEvent = ($env:NARRATOR_PROVIDER -ne 'fragment-only').ToString().ToLowerInvariant()
+          if ($env:NARRATOR_PROVIDER -eq 'msaa-bridge' -and
+              'narrator-provider-msaa-bridge wrapper_hresult=0x00000000 child_id=0 marshal=success' -notin $trace) {
+            throw 'Inconclusive comparison: the MSAA bridge did not marshal the client object'
+          }
           foreach ($label in @('Open confirmation', 'Reference action')) {
             $received = 'narrator-provider-focus label="' + $label +
               '" uia_hresult=0x00000000 client_win_event_called=' + $clientEvent

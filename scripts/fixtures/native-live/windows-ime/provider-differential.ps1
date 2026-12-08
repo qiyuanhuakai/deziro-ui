@@ -6,7 +6,7 @@ param(
     [string]$Evidence,
 
     [Parameter(Mandatory)]
-    [ValidateSet('client-event', 'fragment-only')]
+    [ValidateSet('client-event', 'fragment-only', 'msaa-bridge')]
     [string]$Mode
 )
 
@@ -52,9 +52,23 @@ if ([regex]::Matches($source, [regex]::Escape($before)).Count -ne 1) {
 }
 $line = [char]10
 $tab = [char]9
-$clientEvent = ($Mode -eq 'client-event').ToString().ToLowerInvariant()
+$clientEvent = ($Mode -ne 'fragment-only').ToString().ToLowerInvariant()
 $source = $source.Replace("import ($line", ('import (' + $line + $tab + '"fmt"' + $line + $tab + '"os"' + $line))
 $source = $source.Replace($before, $after.Replace('PROBE_CLIENT_WIN_EVENT', $clientEvent))
+if ($Mode -eq 'msaa-bridge') {
+    $root = $tab + 'root := s.accessRoot()' + $line
+    $answer = $root + $tab + 'r, _, _ := procUiaReturnRawElementProvider.Call(s.hwnd, wp, lp, root.ptr(ifaceSimple))'
+    if ([regex]::Matches($source, [regex]::Escape($answer)).Count -ne 1) {
+        throw 'The exact MyGO WM_GETOBJECT provider dispatch was not found once'
+    }
+    $dispatch = $root + $tab + 'if int32(uint32(lp)) == objidClient {' + $line +
+        $tab + $tab + 'return probeMSAAClient(root, wp)' + $line + $tab + '}' + $line
+    $source = $source.Replace($answer, $dispatch + $answer.Substring($root.Length))
+    $bridge = Join-Path (Split-Path -Parent $provider) 'narrator_msaa_probe.go'
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'provider-msaa-bridge.go.txt') -Destination $bridge
+    gofmt -w $bridge
+    if ($LASTEXITCODE) { throw 'The MSAA bridge probe did not parse' }
+}
 [IO.File]::WriteAllText($provider, $source)
 gofmt -w $provider
 if ($LASTEXITCODE) { throw 'The instrumented Windows provider did not parse' }
@@ -69,4 +83,5 @@ if ($LASTEXITCODE) { throw 'The experimental module file could not use the local
     upstream_sum = $download.Sum
     upstream_provider_sha256 = $beforeHash
     instrumented_provider_sha256 = (Get-FileHash -LiteralPath $provider -Algorithm SHA256).Hash
+    msaa_bridge_sha256 = if ($Mode -eq 'msaa-bridge') { (Get-FileHash -LiteralPath $bridge -Algorithm SHA256).Hash }
 } | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $Evidence 'provider-conditions.json')

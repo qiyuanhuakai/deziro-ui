@@ -166,7 +166,7 @@ public static class NarratorKeys {
 }
 '@
 
-function Wait-For([scriptblock]$Condition, [string]$Failure, [int]$Seconds = 12) {
+function Wait-For([scriptblock]$Condition, [string]$Failure, [int]$Seconds = 12, [switch]$AllowTimeout) {
     $clock = [Diagnostics.Stopwatch]::StartNew()
     while ($clock.Elapsed.TotalSeconds -lt $Seconds) {
         try {
@@ -177,7 +177,7 @@ function Wait-For([scriptblock]$Condition, [string]$Failure, [int]$Seconds = 12)
         }
         Start-Sleep -Milliseconds 100
     }
-    throw $Failure
+    if (-not $AllowTimeout) { throw $Failure }
 }
 
 function Owned-Windows([int]$ProcessId) {
@@ -231,6 +231,73 @@ function Speak-FocusedControl {
     Start-Sleep -Milliseconds 1800
 }
 
+function Open-StockReference([string]$Mode, [string]$TitleSuffix, [string]$Description) {
+    $powershell = Join-Path $PSHOME 'powershell.exe'
+    $referenceScript = Join-Path $PSScriptRoot 'narrator-reference.ps1'
+    $process = Start-Process -FilePath $powershell -PassThru -WindowStyle Hidden `
+        -ArgumentList '-NoProfile', '-STA', '-File', ('"' + $referenceScript + '"'), '-Mode', $Mode
+    $references.Add($process)
+    Open-OwnedFixture $process $TitleSuffix $Description
+}
+
+function Speak-StockWinForms([string]$Phase) {
+    $reference = Open-StockReference $Phase ' Windows Narrator reference' 'stock WinForms'
+    $owner = $reference.window.Current.ProcessId
+    $label = "Windows standard action $($Phase.ToLowerInvariant())"
+    $buttonHandle = Wait-For {
+        $child = [NarratorKeys]::FindStockButton($reference.handle, [uint32]$owner, $label)
+        if ($child -ne [IntPtr]::Zero) { $child }
+    } 'The owned stock WinForms button window is missing'
+    if (-not [NarratorKeys]::OwnsNativeFocus($reference.handle, $buttonHandle)) {
+        [NarratorKeys]::Chord([byte[]]@(0x09))
+    }
+    Wait-For { [NarratorKeys]::OwnsNativeFocus($reference.handle, $buttonHandle) } `
+        "The owned WinForms button did not receive native focus in phase '$Phase'" | Out-Null
+    $stock = [Windows.Automation.AutomationElement]::FromHandle($buttonHandle)
+    $stockType = $stock.Current.ControlType.ProgrammaticName
+    $legacyPushButton = [NarratorKeys]::HasLegacyPushButtonRole($buttonHandle)
+    if ($stock.Current.ProcessId -ne $owner -or ($stockType -ne 'ControlType.Button' -and -not $legacyPushButton)) {
+        throw "The owned stock WinForms reference has no button role (UI Automation type: $stockType)"
+    }
+    $focused = [Windows.Automation.AutomationElement]::FocusedElement
+    $focusChecks[$label] = [ordered]@{
+        process_id = $owner
+        control_type = $stockType
+        legacy_push_button = $legacyPushButton
+        native_keyboard_focus = $true
+        native_window_handle = $buttonHandle.ToInt64()
+        runtime_id = @($stock.GetRuntimeId())
+        focused_runtime_id = @($focused.GetRuntimeId())
+    }
+    Speak-FocusedControl
+    return $reference.handle
+}
+
+function Speak-StockWpf {
+    $reference = Open-StockReference 'Wpf' ' Windows Narrator WPF reference' 'stock WPF'
+    $label = 'Windows virtual action'
+    $button = Wait-For { Find-Control $reference.window $label } 'The stock WPF button is missing'
+    $owner = $reference.window.Current.ProcessId
+    $invoke = $null
+    if ($button.Current.ProcessId -ne $owner -or
+        $button.Current.ControlType -ne [Windows.Automation.ControlType]::Button -or
+        $button.Current.NativeWindowHandle -ne 0 -or
+        -not $button.TryGetCurrentPattern([Windows.Automation.InvokePattern]::Pattern, [ref]$invoke)) {
+        throw 'The WPF reference is not an owned zero-HWND Button with Invoke'
+    }
+    $button.SetFocus()
+    Confirm-KeyboardFocus $button $reference.handle $label
+    $focusChecks[$label] = [ordered]@{
+        process_id = $owner
+        control_type = $button.Current.ControlType.ProgrammaticName
+        native_window_handle = $button.Current.NativeWindowHandle
+        runtime_id = @($button.GetRuntimeId())
+        focused_runtime_id = @([Windows.Automation.AutomationElement]::FocusedElement.GetRuntimeId())
+        invoke_pattern = $true
+    }
+    Speak-FocusedControl
+}
+
 function Read-Recap($Window, [int]$NarratorProcessId) {
     if ($Window.Current.ProcessId -ne $NarratorProcessId) { throw 'Speech Recap belongs to a different process' }
     $descendants = $Window.FindAll([Windows.Automation.TreeScope]::Descendants, [Windows.Automation.Condition]::TrueCondition)
@@ -249,10 +316,17 @@ function Read-Recap($Window, [int]$NarratorProcessId) {
 
 $narrator = $null
 $fixture = $null
-$standard = $null
+$recap = $null
+$references = [Collections.Generic.List[Diagnostics.Process]]::new()
 $witness = $null
 $labels = @('Composition target', 'Open confirmation', 'Reference action')
 $focusChecks = [ordered]@{}
+$checks = [ordered]@{
+    own_window_title = $false; composition_target = $false; open_confirmation = $false
+    reference_action = $false; windows_standard_before = $false; windows_standard_after = $false
+    windows_virtual_action = $false; recap_text_length = 0
+}
+$result = 'inconclusive'
 try {
     # Use the system shortcut so Windows launches its built-in UIAccess reader.
     [NarratorKeys]::Chord([byte[]]@(0x5B, 0x11, 0x0D))
@@ -264,6 +338,9 @@ try {
     $env:DZC_IME_FIXTURE_CONTROL = Join-Path $directory 'control.txt'
     $env:DZC_NARRATOR_REFERENCE = '1'
     Set-Content -LiteralPath $env:DZC_IME_FIXTURE_CONTROL -Value ''
+    [void](Speak-StockWinForms 'Before')
+    Speak-StockWpf
+
     $fixture = Start-Process -FilePath (Join-Path $directory 'probe.exe') -PassThru -WindowStyle Hidden `
         -RedirectStandardOutput (Join-Path $directory 'fixture.stdout') `
         -RedirectStandardError (Join-Path $directory 'fixture.stderr')
@@ -286,43 +363,19 @@ try {
         }
         Confirm-KeyboardFocus $element $handle $label
         $focusChecks[$label] = [ordered]@{
+            process_id = $element.Current.ProcessId
             control_type = $element.Current.ControlType.ProgrammaticName
             content = $element.Current.IsContentElement
             control = $element.Current.IsControlElement
+            native_window_handle = $element.Current.NativeWindowHandle
+            runtime_id = @($element.GetRuntimeId())
+            focused_runtime_id = @([Windows.Automation.AutomationElement]::FocusedElement.GetRuntimeId())
         }
         Speak-FocusedControl
     }
 
-    $powershell = Join-Path $PSHOME 'powershell.exe'
-    $referenceScript = Join-Path $PSScriptRoot 'narrator-reference.ps1'
-    $standard = Start-Process -FilePath $powershell -PassThru -WindowStyle Hidden `
-        -ArgumentList '-NoProfile', '-STA', '-File', ('"' + $referenceScript + '"')
-    $reference = Open-OwnedFixture $standard ' Windows Narrator reference' 'stock WinForms'
-    $stockLabel = 'Windows standard action'
-    $buttonHandle = Wait-For {
-        $child = [NarratorKeys]::FindStockButton($reference.handle, [uint32]$standard.Id, $stockLabel)
-        if ($child -ne [IntPtr]::Zero) { $child }
-    } 'The owned stock WinForms button window is missing'
-    if (-not [NarratorKeys]::OwnsNativeFocus($reference.handle, $buttonHandle)) {
-        [NarratorKeys]::Chord([byte[]]@(0x09))
-    }
-    Wait-For { [NarratorKeys]::OwnsNativeFocus($reference.handle, $buttonHandle) } `
-        'The owned stock WinForms button did not receive native keyboard focus' | Out-Null
-    $stock = [Windows.Automation.AutomationElement]::FromHandle($buttonHandle)
-    $stockType = $stock.Current.ControlType.ProgrammaticName
-    $legacyPushButton = [NarratorKeys]::HasLegacyPushButtonRole($buttonHandle)
-    if ($stock.Current.ProcessId -ne $standard.Id -or ($stockType -ne 'ControlType.Button' -and -not $legacyPushButton)) {
-        throw "The owned stock WinForms reference has no button role (UI Automation type: $stockType)"
-    }
-    $focusChecks[$stockLabel] = [ordered]@{
-        control_type = $stockType
-        legacy_push_button = $legacyPushButton
-        native_keyboard_focus = $true
-    }
-    "Keyboard focus verified for '$stockLabel' (UI Automation type: $stockType, MSAA push button: $legacyPushButton)."
-    Speak-FocusedControl
-
-    if ([NarratorKeys]::GetForegroundWindow() -ne $reference.handle) { throw 'The stock WinForms reference lost foreground' }
+    $referenceHandle = Speak-StockWinForms 'After'
+    if ([NarratorKeys]::GetForegroundWindow() -ne $referenceHandle) { throw 'The stock WinForms reference lost foreground' }
     # Narrator+Alt+X opens Microsoft's spoken-text history.
     [NarratorKeys]::Chord([byte[]]@(0x2D, 0x12, 0x58))
     $recap = Wait-For {
@@ -330,27 +383,33 @@ try {
             Select-Object -First 1
     } 'Windows Narrator did not expose its Speech Recap window'
 
-    $checks = [ordered]@{
-        own_window_title = $false; composition_target = $false; open_confirmation = $false
-        reference_action = $false; windows_standard_action = $false; recap_text_length = 0
+    Wait-For {
+        $speech = (Read-Recap $recap $narrator.Id) -join "`n"
+        $checks.own_window_title = $speech -match '(?i)(?<!\p{L})Windows\s+IME\s+Acceptance(?!\p{L})'
+        $checks.composition_target = $speech -match '(?i)(?<!\p{L})Composition\s+target(?!\p{L})'
+        $checks.open_confirmation = $speech -match '(?i)(?<!\p{L})Open\s+confirmation(?!\p{L})'
+        $checks.reference_action = $speech -match '(?i)(?<!\p{L})Reference\s+action(?!\p{L})'
+        $checks.windows_standard_before = $speech -match '(?i)(?<!\p{L})Windows\s+standard\s+action\s+before(?!\p{L})'
+        $checks.windows_standard_after = $speech -match '(?i)(?<!\p{L})Windows\s+standard\s+action\s+after(?!\p{L})'
+        $checks.windows_virtual_action = $speech -match '(?i)(?<!\p{L})Windows\s+virtual\s+action(?!\p{L})'
+        $checks.recap_text_length = $speech.Length
+        return $checks.windows_standard_before -and $checks.windows_standard_after -and
+            $checks.windows_virtual_action -and $checks.composition_target -and $checks.open_confirmation
+    } -AllowTimeout | Out-Null
+    if (-not ($checks.windows_standard_before -and $checks.windows_standard_after -and $checks.windows_virtual_action)) {
+        throw 'Inconclusive Narrator comparison: stock speech controls were incomplete'
     }
-    try {
-        Wait-For {
-            $speech = (Read-Recap $recap $narrator.Id) -join "`n"
-            $checks.own_window_title = $speech -match '(?i)(?<!\p{L})Windows\s+IME\s+Acceptance(?!\p{L})'
-            $checks.composition_target = $speech -match '(?i)(?<!\p{L})Composition\s+target(?!\p{L})'
-            $checks.open_confirmation = $speech -match '(?i)(?<!\p{L})Open\s+confirmation(?!\p{L})'
-            $checks.reference_action = $speech -match '(?i)(?<!\p{L})Reference\s+action(?!\p{L})'
-            $checks.windows_standard_action = $speech -match '(?i)(?<!\p{L})Windows\s+standard\s+action(?!\p{L})'
-            $checks.recap_text_length = $speech.Length
-            return $checks.composition_target -and $checks.open_confirmation
-        } 'Narrator Speech Recap did not contain both exact Native control labels' | Out-Null
-    } finally {
-        $checks | ConvertTo-Json | Set-Content -Encoding UTF8 -LiteralPath (Join-Path $directory 'speech-checks.json')
+    if (-not ($checks.composition_target -and $checks.open_confirmation)) {
+        $result = 'missing_native_speech'
+        throw 'Narrator spoke all stock controls but omitted an expected Native control label'
     }
+    $result = 'passed'
+    'Windows Narrator Speech Recap contains all stock and required Native control labels.'
+} finally {
+    $checks | ConvertTo-Json | Set-Content -Encoding UTF8 -LiteralPath (Join-Path $directory 'speech-checks.json')
 
     [pscustomobject]@{
-        result = 'passed'
+        result = $result
         windows_product = (Get-CimInstance Win32_OperatingSystem).Caption
         windows_build = [Environment]::OSVersion.Version.ToString()
         runner_arch = $env:RUNNER_ARCH
@@ -358,18 +417,17 @@ try {
         narrator_process_id = $narrator.Id
         recap_process_id = $recap.Current.ProcessId
         fixture_process_id = $fixture.Id
-        spoken_labels = @('Composition target', 'Open confirmation')
     } | ConvertTo-Json | Set-Content -Encoding UTF8 -LiteralPath (Join-Path $directory 'speech-receipt.json')
-    'Windows Narrator Speech Recap contains both exact Native control labels.'
-} finally {
     if ($witness) {
         foreach ($label in $labels) {
             if ($focusChecks.Contains($label)) { $focusChecks[$label]['focus_changed_events'] = $witness.Count($label) }
         }
         $witness.Dispose()
-        $focusChecks | ConvertTo-Json | Set-Content -Encoding UTF8 -LiteralPath (Join-Path $directory 'focus-checks.json')
     }
+    $focusChecks | ConvertTo-Json -Depth 4 | Set-Content -Encoding UTF8 -LiteralPath (Join-Path $directory 'focus-checks.json')
     if ($fixture -and -not $fixture.HasExited) { Stop-Process -Id $fixture.Id -ErrorAction SilentlyContinue }
-    if ($standard -and -not $standard.HasExited) { Stop-Process -Id $standard.Id -ErrorAction SilentlyContinue }
+    foreach ($referenceProcess in $references) {
+        if (-not $referenceProcess.HasExited) { Stop-Process -Id $referenceProcess.Id -ErrorAction SilentlyContinue }
+    }
     if ($narrator -and -not $narrator.HasExited) { Stop-Process -Id $narrator.Id -ErrorAction SilentlyContinue }
 }

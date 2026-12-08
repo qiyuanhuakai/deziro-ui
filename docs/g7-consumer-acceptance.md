@@ -231,6 +231,29 @@ press states, and rejection of ordered actions for a read-only card.
 The render digest manifest SHA-256 is
 `0f937cd66f945a6dfb063ae49be350b2dbe42f8a8bd4ec37869f729244c96d45`.
 
+### Authored Native character picker appearance
+
+SDK `4606ab5` compiles 21 tab, grid and favorite-card roles per theme
+mode. The migration removed 252 sampled records. The other 2,940
+sampled records retain their generated content. The character layout
+calculates the columns from the available width.
+
+The renderer matched PNGs and accessibility trees in 1,728
+before-and-after cases, covering both modes of the six themes, two
+widths, built-ins and two CSS v1 imports, opacity and interaction states.
+The render manifest SHA-256 is
+`047ad78d4bf4400031b6d9fbbabd41f869c03945091a9c108fbfff63585e9df9`.
+
+### Portable Native QR dialog
+
+DezirClip `142371fe` applies the scoped modal and action styles when a
+reviewed portable theme is active. The product supplies the scrollable
+QR body and fixed actions and binds copy permission to the current entry
+and privacy epoch. The production-view test in a 300×206 window verifies
+authored button paint, Tab focus, visibility of both actions, busy Escape
+handling, stale-copy feedback and clearing the QR content on close.
+The legacy QR and portable backup tests passed in the same test run.
+
 ### Integrated follow-on verification
 
 The SDK candidate at `9c8ac3d` passed the legacy suite and independent

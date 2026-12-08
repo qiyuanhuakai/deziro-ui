@@ -114,6 +114,18 @@ buttons. The bridge alone did not satisfy the speech check.
 [Provider and speech receipts](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48011460211/artifacts/16146251538) ·
 [Windows client-object contract](https://learn.microsoft.com/windows/win32/winauto/handling-the-wm-getobject-message)
 
+The next probe compared the owned stock WPF button and the two Native
+buttons while each had global UI Automation focus. All reported their
+label, enabled and focusable state, visibility, and availability of
+Invoke and legacy patterns. The WPF top-level window reported the named
+push button as its MSAA focus. The Native top-level window reported an
+unnamed window. Both Native button providers were under a separate
+owned surface HWND in the UI Automation tree. The final WinForms speech
+control was absent, so the run supplies property evidence and an
+inconclusive speech comparison.
+[Owned button semantics](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48013002957) ·
+[Captured provider and focus properties](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48013002957/artifacts/16146388580)
+
 Linux verification includes real GTK preedit and AT-SPI on X11, visible IBus
 Pinyin candidates on pure Wayland Sway, and spoken Orca output from pure
 GNOME Wayland. [Linux Native acceptance record](native-linux-acceptance.md)

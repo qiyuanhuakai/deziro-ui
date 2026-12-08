@@ -105,6 +105,15 @@ final WinForms speech control and was inconclusive. Fragment-only
 delivery alone did not satisfy the button speech check.
 [Provider comparison](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48010213885)
 
+Another isolated build used the Windows-provided IAccessible wrapper for
+the client-object request. It returned a successfully marshaled client
+object and still delivered the UI Automation focus events. All three stock
+labels were spoken, while the recap omitted the Native edit and both
+buttons. The bridge alone did not satisfy the speech check.
+[MSAA bridge run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48011460211) ·
+[Provider and speech receipts](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48011460211/artifacts/16146251538) ·
+[Windows client-object contract](https://learn.microsoft.com/windows/win32/winauto/handling-the-wm-getobject-message)
+
 Linux verification includes real GTK preedit and AT-SPI on X11, visible IBus
 Pinyin candidates on pure Wayland Sway, and spoken Orca output from pure
 GNOME Wayland. [Linux Native acceptance record](native-linux-acceptance.md)

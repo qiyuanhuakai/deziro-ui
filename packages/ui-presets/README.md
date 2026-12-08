@@ -36,10 +36,9 @@ MIT. Each theme file retains its declared GPL license.
 ## Legacy catalogs
 
 The top-level `presets` package provides the built-in catalogs and the
-adapter for imported CSS. The Native search fields are compiled from their
-shared author description. Other legacy styles are sampled from WebView
-CSS. Existing callers can apply the catalog's Kit to the current MyGo UI
-context.
+adapter for imported CSS. Its palettes and widget appearance are compiled
+from the shared theme descriptors and Native author files. Existing callers
+can apply the catalog's Kit to the current MyGo UI context.
 
 ```go
 import presets "github.com/qiyuanhuakai/deziro-ui/packages/ui-presets"

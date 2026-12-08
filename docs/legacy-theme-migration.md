@@ -108,11 +108,16 @@ preset packages. CI verifies that both outputs match the author sources.
 Independent consumers load the React JSON export or the Go preset's embedded
 bytes, alongside fixtures that supply their own recipes to the MIT controls.
 
+The [Native palette source](../design/native-palette.json) shares compatible
+semantic values with the six compiled themes and explicitly declares
+compatibility sizes, palette differences and window tint. Native widget
+appearance comes from the corresponding author files.
+
 Native presets use [the search appearance source](../design/native-search-appearance.json)
 for the clipboard, character, tag contents, tag rail, and tag picker search
 fields. Each mode shares its field paint across the five layouts and reads
 the interface font from the compiled theme. The compiler writes these styles
-to the GPL preset package. The browser sampler skips these fields. Imported
+to the GPL preset package. Imported
 CSS can still override its clipboard search field through the existing preset
 adapter. Portable themes continue to use the public field recipe.
 
@@ -260,7 +265,7 @@ inside the standard dialog content element. Host-rendered card and window
 content own their typography and layout. An omitted role preserves the
 renderer or consumer's existing defaults.
 
-The separate legacy CSS and sampled Native widget catalog still supply
+Saved Web CSS and the compiled Native compatibility catalog supply
 detailed layout and product-specific effects. See the
 [architecture specification](specs/general-purpose-multitheme-library.md)
 for the six-theme migration and parity requirements.

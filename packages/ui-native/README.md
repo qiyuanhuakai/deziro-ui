@@ -88,12 +88,11 @@ compact hover toolbar. Existing HistoryCard callers use the same layout.
 Kit's widget styles. Its action callback runs while the menu is open so
 callers can refresh availability without building choices for every row.
 
-The separate GPL ui-presets module contains six palettes, compiled theme
-appearances and the remaining Web-derived widget catalog. These commands
-check the generation paths and Native control behavior.
+The separate GPL ui-presets module contains six compiled palettes and
+their authored control appearances. These commands check generation and
+Native control behavior.
 
     node scripts/compile-builtin-themes.mjs --check
-    node scripts/generate-native-ui-themes.mjs --check
     go -C packages/ui-native test ./...
     go -C packages/ui-presets test ./...
 

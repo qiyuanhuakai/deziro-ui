@@ -433,6 +433,16 @@ and `a3318b43c210ac6f137c899564c0df3d198e865d579363226b687c4c0772f3af`.
 After integrating the Native menu, tag and preview author data, 2,148
 still-sampled records match the preceding catalog.
 
+### Fully authored Native preset data
+
+The integrated catalog removed the last 156 browser-sampled records at
+`f6e416d`. Ten support roles are compiled from author data, two unused
+roles were removed, and the deprecated gallery accessor retains its
+original layout values. The compatibility palette resolves all 12
+theme/mode variants byte-for-byte to the previous shipped data. Verification
+now uses the common compiler without launching the Web showcase to build
+Native preset data.
+
 ### Integrated follow-on verification
 
 The SDK candidate at `9c8ac3d` passed the legacy suite and independent

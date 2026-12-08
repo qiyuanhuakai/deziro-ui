@@ -14,6 +14,7 @@ import { compileNativeHistoryDetailsAppearance } from "./compile-native-history-
 import { compileNativeMediaAppearance } from "./compile-native-media-appearance.mjs";
 import { compileNativeMenuAppearance } from "./compile-native-menu-appearance.mjs";
 import { compileNativeModalAppearance } from "./compile-native-modal-appearance.mjs";
+import { compileNativePalette } from "./compile-native-palette.mjs";
 import { compileNativePreviewAppearance } from "./compile-native-preview-appearance.mjs";
 import { compileNativeSearchCompatibilityAppearance } from "./compile-native-search-compatibility-appearance.mjs";
 import { compileNativeSearchAppearance } from "./compile-native-search-appearance.mjs";
@@ -39,6 +40,17 @@ for (const name of readdirSync(source).filter(name => name.endsWith(".json")).so
   recipes.set(compiled.id, compiled);
 }
 if (recipes.size === 0) throw new Error("No builtin theme descriptors found");
+
+const paletteSource = new URL("../design/native-palette.json", import.meta.url);
+const paletteOutput = new URL("../packages/ui-presets/builtin-presets.json", import.meta.url);
+const palette = JSON.stringify(compileNativePalette(JSON.parse(readFileSync(paletteSource, "utf8")), recipes), null, 2) + "\n";
+if (check) {
+  if (readFileSync(paletteOutput, "utf8") !== palette) {
+    throw new Error(`Compiled Native palette has drifted: ${paletteOutput}`);
+  }
+} else {
+  writeFileSync(paletteOutput, palette, "utf8");
+}
 
 for (const [family, compile] of [
   ["menu", compileWebMenuAppearance],

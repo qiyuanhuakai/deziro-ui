@@ -1,0 +1,92 @@
+{
+  "defaults": {
+    "Radius": 8,
+    "FontSize": 13,
+    "Padding": 12,
+    "Gap": 8,
+    "RowHeight": 52,
+    "SearchHeight": 36,
+    "TransitionMs": 120,
+    "RegularWeight": 400,
+    "EmphasisWeight": 600
+  },
+  "themes": {
+    "retro": {
+      "light": {
+        "Selected": "#dce6fa",
+        "Border": "#888888"
+      },
+      "dark": {
+        "Selected": "#283a5f",
+        "Border": "#454545"
+      }
+    },
+    "mica": {
+      "light": {
+        "Panel": "#ffffff",
+        "Muted": "#626975",
+        "SurfaceTint": "#fcfcfc",
+        "SystemBackdropTintPower": 2
+      },
+      "dark": {
+        "Panel": "#252a33",
+        "Text": "#f6f7fb",
+        "Muted": "#d4d8e2",
+        "SurfaceTint": "#141414",
+        "SystemBackdropTintPower": 2
+      }
+    },
+    "acrylic": {
+      "light": {
+        "Panel": "#ffffff",
+        "Text": "#28364b",
+        "Muted": "#536780",
+        "SurfaceTint": "#ffffff",
+        "SystemBackdropTintPower": 3
+      },
+      "dark": {
+        "Panel": "#232936",
+        "Text": "#f6f7fb",
+        "Muted": "#d4d8e2",
+        "SurfaceTint": "#191919",
+        "SystemBackdropTintPower": 3
+      }
+    },
+    "liquid-glass": {
+      "light": {
+        "Panel": "#ffffff",
+        "Border": "#c9d3e6",
+        "SurfaceTint": "#ffffff"
+      },
+      "dark": {
+        "Panel": "#27334b",
+        "Border": "#455875",
+        "SurfaceTint": "#191c26"
+      }
+    },
+    "macos": {
+      "light": {
+        "Panel": "#ffffff",
+        "Border": "#d3d6dd"
+      },
+      "dark": {
+        "Panel": "#303036",
+        "Border": "#4f4f57"
+      }
+    },
+    "scifi": {
+      "light": {
+        "Panel": "#ffffff",
+        "Accent": "#087d66",
+        "Selected": "#d4f8ed",
+        "Border": "#a6c9d5"
+      },
+      "dark": {
+        "Panel": "#091023",
+        "Muted": "#a1d8ec",
+        "Selected": "#123647",
+        "Border": "#33576f"
+      }
+    }
+  }
+}

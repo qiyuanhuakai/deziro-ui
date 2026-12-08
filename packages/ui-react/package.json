@@ -25,6 +25,11 @@
       "import": "./dist/themes.js",
       "default": "./dist/themes.js"
     },
+    "./theme-ids": {
+      "types": "./dist/theme-ids.d.ts",
+      "import": "./dist/theme-ids.js",
+      "default": "./dist/theme-ids.js"
+    },
     "./styles/base.css": "./dist/base.css",
     "./styles/*": "./dist/styles/*",
     "./recipes/*.json": "./dist/recipes/*.json",

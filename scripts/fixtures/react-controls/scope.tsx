@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { Button, ComboBox, ContextMenu, Dialog, Disclosure, DisclosureView, Field, Menu, Select, Slider, Tabs, type ContextMenuProps } from "@deziro/ui-react/controls";
 import { Card, ItemCard, ItemCardAction, ItemCardBadge, ItemCardBadges, ItemCardContent, ItemCardMeta, RadialMenu, SearchablePicker, SearchField, ShortcutKeys, ShortcutRemove, StatusActions, VirtualList, type RadialDock, type VirtualListHandle, type VirtualListPage } from "@deziro/ui-react/patterns";
 import { ThemeRoot, WindowSurface, type ResolvedTheme } from "@deziro/ui-react/theme";
+import { BUILTIN_THEMES, isBuiltinTheme } from "@deziro/ui-react/theme-ids";
 import ThemedSelect from "@deziro/ui-react/components/ThemedSelect";
 import switchyard from "./switchyard.json";
 import plain from "./plain.json";
@@ -151,6 +152,10 @@ const builtinRecipes = [
   ["FlatWhite", flatWhite], ["Liquid Glass", liquidGlass], ["Sci-Fi", scifi],
   ["Retro", retro], ["Mica", mica], ["Acrylic", acrylic],
 ] as const;
+if (builtinRecipes.length !== BUILTIN_THEMES.length ||
+    !builtinRecipes.every(([, recipe]) => isBuiltinTheme(recipe.id)) || isBuiltinTheme("fixture-only")) {
+  throw new Error("Built-in recipe exports disagree with the packaged theme IDs");
+}
 
 function RecipeTools() {
   const [mode, setMode] = useState<"light" | "dark">("light");

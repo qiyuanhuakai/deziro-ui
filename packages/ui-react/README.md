@@ -18,6 +18,10 @@ import liquidGlass from "@deziro/ui-react/recipes/liquid-glass.json";
 
 The recipe export IDs are `retro`, `mica`, `acrylic`, `macos` (FlatWhite),
 `liquid-glass` and `scifi`.
+Import `BUILTIN_THEMES` and `isBuiltinTheme` from
+`@deziro/ui-react/theme-ids` to read this list without depending on the
+legacy CSS loader. The existing `@deziro/ui-react/themes` entry also
+exports the metadata alongside `loadBuiltinTheme`.
 
 `Field` applies the scoped defaults for a labelled input. Use `FieldView`
 when your form supplies the layout classes or an adjacent action, such as a

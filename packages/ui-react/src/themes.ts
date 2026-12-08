@@ -1,7 +1,5 @@
-export const BUILTIN_THEMES = ["retro", "mica", "acrylic", "liquid-glass", "macos", "scifi"] as const;
-export type BuiltinTheme = typeof BUILTIN_THEMES[number];
-export const isBuiltinTheme = (value: string): value is BuiltinTheme => BUILTIN_THEMES.some(theme => theme === value);
-export type ThemeMode = "light" | "dark";
+import type { BuiltinTheme } from "./theme-ids.js";
+export { BUILTIN_THEMES, isBuiltinTheme, type BuiltinTheme, type ThemeMode } from "./theme-ids.js";
 
 const themeCss = {
   retro: () => import("./styles/themes/retro.css"),

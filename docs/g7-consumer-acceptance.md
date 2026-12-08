@@ -158,6 +158,17 @@ passed the hosted Ubuntu and Windows consumer jobs and both DezirClip
 Go suites.
 [Hosted candidate Verify run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48008415181)
 
+### Portable Tauri search field paint
+
+SDK `4d5b616` exports the shared field paint with an explicit opt-in
+class. DezirClip `4e1d0f11` applies it to the main search field once a
+reviewed portable theme resolves. A fresh production build using SDK
+archive SHA-256 `2ed37d4742d4896298dbff60a48632a13f54ccc7ffc0569bfde65ee0a2a543f7`
+passed the complete browser smoke. The smoke verifies the pending
+catalog, authored paint, keyboard focus, Escape, and deferred overlay
+styles. The MyGo Web build used the same archive. Forty-two built-in and saved CSS cases matched their previous
+PNG bytes and computed paint and dimensions.
+
 ### Integrated follow-on verification
 
 The SDK candidate at `9c8ac3d` passed the legacy suite and independent

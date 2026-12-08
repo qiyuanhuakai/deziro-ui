@@ -7,6 +7,7 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/rangecontrol"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/widgetpaint"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
@@ -147,7 +148,7 @@ func (k Kit) TextArea(c *ui.Context, value *ui.Signal[string], label string) *ui
 func (k Kit) styleField(_ *ui.Context, field ui.Element, widget string) ui.Element {
 	appearance, focused := k.style(widget), k.style(widget+"Focus")
 	field.Style(s.Height(appearance.Height), widgetStatePaint(s.Focused, focused, s.TextColor(styleColor(focused.Text)),
-		s.Padding(focused.Padding[0], max(8, focused.Padding[1]), focused.Padding[2], max(8, focused.Padding[3]))))
+		widgetpaint.FieldPadding(focused)))
 	if widget == "select" {
 		field.Style(widgetStatePaint(s.Hover, k.style(widget+"Hover")))
 	}

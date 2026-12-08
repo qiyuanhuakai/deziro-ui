@@ -30,6 +30,12 @@ type ColorStop struct {
 	RGBA    [4]uint8
 }
 
+// NumberFieldAppearance holds the numeric editor's resting and focused paint.
+type NumberFieldAppearance struct {
+	Normal, Focused WidgetStyle
+	TransitionMs    int
+}
+
 type WidgetStyle struct {
 	BackdropBlur  float32
 	BorderWidths  *[4]float32

@@ -22,7 +22,7 @@ function variant(field, override) {
   return style;
 }
 
-export function compileNativeFieldAppearance({ common, textLayout, numberLayout, themes }, recipes) {
+export function compileNativeFieldAppearance({ common, textLayout, numberLayout, themes }, recipes, palette) {
   if (Object.keys(themes).length !== recipes.size || ![...recipes.keys()].every(id => themes[id])) {
     throw new Error("Native field appearance must cover all built-in themes");
   }
@@ -36,6 +36,7 @@ export function compileNativeFieldAppearance({ common, textLayout, numberLayout,
       const text = variant({ ...common, font, ...textLayout }, appearance.text);
       const number = variant({ ...text, ...numberLayout }, appearance.number);
       output[id][mode] = {
+        transitionMs: palette[id][mode].TransitionMs,
         textField: compileStyle(text),
         textFieldFocus: compileStyle(variant(text, appearance.textFocus)),
         numberField: compileStyle(number),

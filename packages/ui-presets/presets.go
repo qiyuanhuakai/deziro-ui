@@ -11,6 +11,7 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/uikit"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/fieldappearance"
 )
 
 //go:embed builtin-presets.json
@@ -39,9 +40,6 @@ var cardActionsJSON []byte
 
 //go:embed builtin-character-appearance.json
 var characterJSON []byte
-
-//go:embed builtin-field-appearance.json
-var fieldJSON []byte
 
 //go:embed builtin-modal-appearance.json
 var modalJSON []byte
@@ -97,24 +95,34 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 		}
 		catalog[name] = modes
 	}
+	add := func(name, mode string, styles map[string]theme.WidgetStyle) {
+		builtin := catalog[name][mode]
+		if builtin == nil {
+			panic(fmt.Errorf("missing widget catalog for theme %s/%s", name, mode))
+		}
+		for key, style := range styles {
+			if _, exists := builtin[key]; exists {
+				panic(fmt.Errorf("duplicate %s appearance for theme %s/%s", key, name, mode))
+			}
+			builtin[key] = style
+		}
+	}
+	for name, modes := range fieldappearance.Catalog() {
+		for mode, fields := range modes {
+			add(name, mode, map[string]theme.WidgetStyle{
+				"textField": fields.TextField, "textFieldFocus": fields.TextFieldFocus,
+				"numberField": fields.NumberField, "numberFieldFocus": fields.NumberFieldFocus,
+			})
+		}
+	}
 	for _, authored := range [][]byte{
 		searchJSON, searchCompatibilityJSON, backupJSON, headerJSON, switchJSON, cardJSON, cardActionsJSON,
-		characterJSON, fieldJSON, modalJSON, menuJSON, tagJSON, previewJSON,
-		settingsJSON, mediaJSON, selectJSON, feedbackJSON, historyDetailsJSON, privacyJSON,
-		hotkeyJSON, supportJSON,
+		characterJSON, modalJSON, menuJSON, tagJSON, previewJSON, settingsJSON, mediaJSON, selectJSON,
+		feedbackJSON, historyDetailsJSON, privacyJSON, hotkeyJSON, supportJSON,
 	} {
 		for name, modes := range decode[map[string]theme.WidgetStyle](authored) {
-			for mode, styles := range modes {
-				builtin := catalog[name][mode]
-				if builtin == nil {
-					panic(fmt.Errorf("missing widget catalog for theme %s/%s", name, mode))
-				}
-				for key, style := range styles {
-					if _, exists := builtin[key]; exists {
-						panic(fmt.Errorf("duplicate %s appearance for theme %s/%s", key, name, mode))
-					}
-					builtin[key] = style
-				}
+			for mode, widgets := range modes {
+				add(name, mode, widgets)
 			}
 		}
 	}

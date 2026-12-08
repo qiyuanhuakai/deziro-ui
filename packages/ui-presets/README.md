@@ -33,6 +33,11 @@ Mount `kit.Scope(c)` around the view. The scoped entry embeds the generated
 recipe files and uses only the Go standard library. The loader source is
 MIT. Each theme file retains its declared GPL license.
 
+To draw a native numeric setting with a built-in theme's authored geometry
+and focus paint, pass `recipes/native.NumberField(id, mode)` as the
+`Appearance` in `controls.NumberFieldOptions`, then call
+`controls.CommitNumberField`. The host validates and saves the value.
+
 ## Legacy catalogs
 
 The top-level `presets` package provides the built-in catalogs and the

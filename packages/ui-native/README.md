@@ -27,6 +27,11 @@ Use `kit.PasswordField` for a masked single-line editor. It uses the same
 theme and field options as `Field`, reports a password input to assistive
 technology, and prevents copying its contents.
 
+`kit.RadioGroup` binds mutually exclusive choices to a caller-owned signal.
+Tab enters the selected radio and arrow keys skip disabled choices.
+`controls.RadioGroup` accepts optional appearance callbacks for hosts with
+their own labels and paint, while preserving the same focus and selection.
+
 The scoped `controls.Kit` applies the same menu paint and interaction to
 `Menu` and `ContextMenu`. Set `MenuChoice.Children` on a branch and use
 the callback for the selected leaf ID. Call `ContextMenu` with an existing

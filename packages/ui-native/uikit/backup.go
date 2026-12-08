@@ -50,16 +50,17 @@ func (k Kit) backupCaption(c *ui.Context, value, widget string) ui.Element {
 
 func (k Kit) BackupChoices(c *ui.Context, label string, selected *ui.Signal[string], options []SelectOption, disabled bool, onChange func()) {
 	layout := k.style("backupChoices")
+	choices := make([]controls.RadioOption, 0, len(options))
+	for _, option := range options {
+		choices = append(choices, controls.RadioOption{Value: option.Value, Label: option.Label, Disabled: option.Disabled})
+	}
 	k.backupField(c, label, func() {
-		ui.RadioGroup(func() {
-			for _, option := range options {
-				blocked := disabled || option.Disabled
-				radio := ui.RadioBase(selected, option.Value).Key(option.Value).Label(option.Label).
-					Disabled(blocked).FocusRing(true).Style(style.Align(style.Center), style.Cursor(actionCursor(blocked)))
+		controls.RadioGroup(selected, controls.RadioGroupOptions{Label: label, Options: choices, Disabled: disabled, OnChange: onChange},
+			controls.RadioGroupAppearance{Choice: func(radio ui.Element, option controls.RadioOption, active func() bool) {
 				rest, chosen := k.style("backupChoice"), k.style("backupChoiceSelected")
 				hover, chosenHover := k.style("backupChoiceHover"), k.style("backupChoiceSelectedHover")
-				paint(radio, rest).Style(style.Dynamic(func() style.Attr {
-					if selected.Get() == option.Value {
+				paint(radio, rest).Style(style.Align(style.Center), style.Dynamic(func() style.Attr {
+					if active() {
 						return style.Of(widgetPaint(chosen), style.Gap(chosen.ColumnGap), style.Hover(widgetPaint(chosenHover)))
 					}
 					return style.Of(style.Gap(rest.ColumnGap), style.Hover(widgetPaint(hover)))
@@ -70,7 +71,7 @@ func (k Kit) BackupChoices(c *ui.Context, label string, selected *ui.Signal[stri
 					box := ui.Box().Style(style.Width(mark.Width), style.Height(mark.Height), style.Shrink(0)).
 						PassThrough(true)
 					paint(box, mark).Style(style.Radius(mark.Width/2), style.Dynamic(func() style.Attr {
-						if selected.Get() == option.Value {
+						if active() {
 							return style.Of(widgetPaint(checked), style.Radius(checked.Width/2))
 						}
 						return style.Attr{}
@@ -78,17 +79,15 @@ func (k Kit) BackupChoices(c *ui.Context, label string, selected *ui.Signal[stri
 					k.animatePaint(box, mark)
 					text(c, option.Label, rest).PassThrough(true).
 						Style(style.TextColor(func() style.Color {
-							if selected.Get() == option.Value {
+							if active() {
 								return styleColor(chosen.Text)
 							}
 							return styleColor(rest.Text)
 						}))
 				})
-				if onChange != nil {
-					radio.OnChange(onChange)
-				}
-			}
-		}).Label(label).Style(style.Direction(style.Horizontal), style.Wrap(true), style.Gap(layout.ColumnGap))
+			},
+				Group: func(group ui.Element) { group.Style(style.Gap(layout.ColumnGap)) },
+			})
 	})
 }
 

@@ -100,6 +100,7 @@ func main() {
 	verifyCustomConfirmation()
 	verifyInlineConfirmation()
 	verifyProjectPreferences()
+	verifyExportChoices()
 	verifySelectionControls()
 	verifySections()
 	verifyControlledDisclosure()
@@ -867,6 +868,42 @@ func verifyProjectPreferences() {
 		panic("editing did not work after resizing")
 	}
 	fmt.Println("Verified Native project notification switches and resizable notes")
+}
+
+func verifyExportChoices() {
+	kit := controls.NewKit(theme.Select("light"), false)
+	format, changes := ui.NewSignal("pdf"), 0
+	view := ui.NewTester(func() {
+		c := ui.Current()
+		ui.Column().Children(func() {
+			kit.RadioGroup(c, format, controls.RadioGroupOptions{
+				Label: "Export format",
+				Options: []controls.RadioOption{
+					{Value: "pdf", Label: "PDF"},
+					{Value: "ps", Label: "PostScript", Disabled: true},
+					{Value: "svg", Label: "SVG"},
+				},
+				OnChange: func() { changes++ },
+			})
+			kit.Button(c, controls.ButtonOptions{Label: "Start export"})
+		})
+	}, 340, 160)
+	view.Key(0, ui.KeyTab)
+	if !view.Focused("PDF") {
+		panic("Tab did not enter the selected radio")
+	}
+	view.Key(0, ui.KeyRight)
+	if info, ok := view.AccessByRole(ui.RoleRadio, "SVG"); !ok || !info.Focused || !info.Checked || format.Peek() != "svg" || changes != 1 {
+		panic(fmt.Sprintf("Arrow did not select the next enabled radio: %+v", info))
+	}
+	if info, ok := view.AccessByRole(ui.RoleRadio, "PostScript"); !ok || !info.Disabled || info.Checked {
+		panic(fmt.Sprintf("Disabled radio became selectable: %+v", info))
+	}
+	view.Key(0, ui.KeyTab)
+	if !view.Focused("Start export") {
+		panic("Radio choices created multiple Tab stops")
+	}
+	fmt.Println("Verified Native export radio group arrows, single Tab stop and disabled option")
 }
 
 func verifyScopes() {

@@ -83,6 +83,20 @@ above remain independent evidence. The experimental change stayed in the
 isolated fixture, with no product patch or dependency change.
 [Differential workflow and receipts](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47989930410)
 
+A Windows Server 2025 x64 comparison bracketed the Native fixture with two
+distinct WinForms child-window buttons and included an owned WPF button
+with no native window handle. The WPF button exposed Invoke and had the
+same runtime ID as the globally focused control. Narrator spoke all three
+stock labels. The independent witness saw a focus change for each Native
+button, and UI Automation confirmed all three Native focus targets.
+Narrator omitted the Native edit and both button labels in that session.
+The fixture linked published Native `v0.6.2` and MyGO `v1.0.0-beta.2`
+without replacements. The result isolates speech on the Native provider
+from zero window handles and the reader's ability to speak during the
+session.
+[Qualified comparison](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48009374804) ·
+[Focus, speech and build receipts](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48009374804/artifacts/16144437543)
+
 Linux verification includes real GTK preedit and AT-SPI on X11, visible IBus
 Pinyin candidates on pure Wayland Sway, and spoken Orca output from pure
 GNOME Wayland. [Linux Native acceptance record](native-linux-acceptance.md)

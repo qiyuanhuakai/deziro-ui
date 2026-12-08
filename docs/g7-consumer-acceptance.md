@@ -150,6 +150,13 @@ The cases covered all twelve theme modes, a font override, two sets of
 saved CSS overrides, typed and focused fields, and the authored opacity
 stops. The PNG digest manifest SHA-256 is
 `e25e50e0d960bc9e4110400d8b04b460addcd905bd44602218b78d4731e546a6`.
+On the same Windows Chromium session, FlatWhite light sampling produced
+the same 18 pre-existing mismatches against the other checked-in styles
+before and after the migration. The only differences between the two
+live sample maps were the fifteen migrated entries. The candidate also
+passed the hosted Ubuntu and Windows consumer jobs and both DezirClip
+Go suites.
+[Hosted candidate Verify run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48008415181)
 
 ### Integrated follow-on verification
 

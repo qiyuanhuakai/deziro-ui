@@ -11,6 +11,7 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/uikit"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/cardactionsappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/fieldappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/menuappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/tagsuggestionsappearance"
@@ -131,6 +132,21 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 				"tagSuggestionOption": popup.TagSuggestionOption, "tagSuggestionOptionActive": popup.TagSuggestionOptionActive,
 				"tagSuggestionDot": popup.TagSuggestionDot, "tagSuggestionStatus": popup.TagSuggestionStatus,
 				"tagSuggestionRetry": popup.TagSuggestionRetry,
+			})
+		}
+	}
+	for name, modes := range cardactionsappearance.Catalog() {
+		for mode, card := range modes {
+			add(name, mode, map[string]theme.WidgetStyle{
+				"historyActions": card.HistoryActions, "historyActionIcon": card.HistoryActionIcon,
+				"historyAction": card.HistoryAction, "historyActionHover": card.HistoryActionHover, "historyActionPressed": card.HistoryActionPressed,
+				"historyActionActive": card.HistoryActionActive, "historyActionActiveHover": card.HistoryActionActiveHover,
+				"historyActionActivePressed": card.HistoryActionActivePressed,
+				"historyActionsCompact":      card.HistoryActionsCompact, "historyActionCompactIcon": card.HistoryActionCompactIcon,
+				"historyActionCompact": card.HistoryActionCompact, "historyActionCompactHover": card.HistoryActionCompactHover,
+				"historyActionCompactPressed": card.HistoryActionCompactPressed, "historyActionCompactActive": card.HistoryActionCompactActive,
+				"historyActionCompactActiveHover": card.HistoryActionCompactActiveHover, "historyActionCompactActivePressed": card.HistoryActionCompactActivePressed,
+				"historyActionsCompactAnchor": card.HistoryActionsCompactAnchor,
 			})
 		}
 	}

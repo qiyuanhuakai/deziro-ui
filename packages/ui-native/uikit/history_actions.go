@@ -14,7 +14,14 @@ import (
 // The card and toolbars keep their catalog geometry. An optional keyboardFocus
 // exposes the selected compact card's actions while its viewport holds focus.
 func (k Kit) WithCardActionTheme(recipe controls.Kit, keyboardFocus func() bool) Kit {
-	k.cardActionTheme, k.cardActionFocus = &recipe, keyboardFocus
+	k.cardActionTheme, k.cardActionRecipe, k.cardActionFocus = &recipe, nil, keyboardFocus
+	return k
+}
+
+// WithCardActionAppearance uses the scoped authored toolbar inside the
+// compatibility card shell.
+func (k Kit) WithCardActionAppearance(recipe theme.CardActionsAppearance, keyboardFocus func() bool) Kit {
+	k.cardActionTheme, k.cardActionRecipe, k.cardActionFocus = nil, &recipe, keyboardFocus
 	return k
 }
 
@@ -24,24 +31,42 @@ func (k Kit) HistoryCardActions(c *ui.Context, actions []HeaderAction, compact b
 }
 
 func (k Kit) ItemCardActions(c *ui.Context, actions []HeaderAction, compact bool) ui.Element {
+	if k.cardActionRecipe != nil {
+		return patterns.StyledCardActions(c, styledCardActions(actions), *k.cardActionRecipe, compact, k.interfaceFont)
+	}
 	return patterns.CardActions(cardActions(actions), k.cardActionAppearance(c, actions, compact))
 }
 
 func (k Kit) compactItemCardActions(c *ui.Context, card ui.Element, actions []HeaderAction, first, selected bool) {
+	var keyboardFocus func() bool
+	if selected {
+		keyboardFocus = k.cardActionFocus
+	}
+	if k.cardActionRecipe != nil {
+		patterns.StyledCompactCardActions(c, card, styledCardActions(actions), *k.cardActionRecipe, first, keyboardFocus, k.interfaceFont)
+		return
+	}
 	anchor := k.style("historyActionsCompactAnchor")
 	top := anchor.Top
 	if first {
 		top = max(top, -4)
-	}
-	var keyboardFocus func() bool
-	if selected {
-		keyboardFocus = k.cardActionFocus
 	}
 	patterns.CompactCardActions(card, cardActions(actions), patterns.CardActionOverlay{
 		Top: top, Right: anchor.Right, HiddenOffset: k.style("historyActionsCompact").TranslateY,
 		Transition: time.Duration(k.palette().TransitionMs) * time.Millisecond,
 		KeepFocus:  k.cardActionTheme != nil, KeyboardFocus: keyboardFocus,
 	}, k.cardActionAppearance(c, actions, true))
+}
+
+func styledCardActions(actions []HeaderAction) []patterns.StyledCardAction {
+	result := make([]patterns.StyledCardAction, len(actions))
+	for index, action := range actions {
+		result[index] = patterns.StyledCardAction{
+			CardAction: patterns.CardAction{Label: action.Label, Selected: action.Active, Disabled: action.Disabled, OnActivate: action.Run},
+			Icon:       headerIcons[action.Icon],
+		}
+	}
+	return result
 }
 
 func cardActions(actions []HeaderAction) []patterns.CardAction {

@@ -27,31 +27,36 @@ const parts = {
 };
 const labels = new Set(["action", "active", "tag", "compactAction", "compactActive", "compactTag"]);
 
-export function compileNativeCardActionsAppearance({ common, themes }, recipes) {
+export function compileNativeCardActionsAppearance({ common, themes }, recipes, palette) {
   if (Object.keys(themes).length !== recipes.size || ![...recipes.keys()].every(id => themes[id])) {
     throw new Error("Native history actions must cover all built-in themes");
   }
-  const output = {};
+  const tags = {};
+  const actions = {};
   for (const [id, recipe] of recipes) {
-    output[id] = {};
+    tags[id] = {};
+    actions[id] = {};
     for (const mode of ["light", "dark"]) {
       const appearance = [common, themes[id].common, themes[id][mode]];
       if (appearance.some(layer => !layer || Object.keys(layer).some(part => !Object.hasOwn(parts, part)))) {
         throw new Error("Invalid Native history actions for " + id + "/" + mode);
       }
       const font = recipe.modes[mode].tokens.fontFamilies.join(", ");
-      output[id][mode] = Object.fromEntries(Object.entries(parts).map(([part, name]) => {
+      tags[id][mode] = {};
+      actions[id][mode] = { transitionMs: palette[id][mode].TransitionMs };
+      for (const [part, name] of Object.entries(parts)) {
         const { fill, border, text, shadows: layers, ...layout } = Object.assign({}, ...appearance.map(layer => layer[part]));
-        return [name, {
+        const target = name.startsWith("historyAction") ? actions : tags;
+        target[id][mode][name] = {
           ...layout,
           ...(fill ? { fill: rgba(fill) } : {}),
           ...(border ? { border: rgba(border) } : {}),
           ...(text ? { text: rgba(text) } : {}),
           ...(layers ? { shadows: shadows(layers) } : {}),
           ...(labels.has(part) ? { font } : {}),
-        }];
-      }));
+        };
+      }
     }
   }
-  return output;
+  return { tags, actions };
 }

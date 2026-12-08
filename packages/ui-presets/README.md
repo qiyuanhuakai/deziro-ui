@@ -47,6 +47,10 @@ Use `recipes/native.TagSuggestions(id, mode)` as the appearance for
 `controls.StyledTagSuggestions` when preserving a built-in suggestion
 panel's heading, row, status and retry styles.
 
+`recipes/native.CardActions(id, mode)` supplies both toolbar layouts and
+their button states to `patterns.StyledCardActions` and
+`patterns.StyledCompactCardActions`.
+
 ## Legacy catalogs
 
 The top-level `presets` package provides the built-in catalogs and the

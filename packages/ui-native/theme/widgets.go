@@ -53,6 +53,24 @@ type TagSuggestionsAppearance struct {
 	TransitionMs                                                         int
 }
 
+// CardActionButtonAppearance holds the interaction states of one toolbar button.
+type CardActionButtonAppearance struct {
+	Normal, Hover, Pressed WidgetStyle
+}
+
+// CardActionToolbarAppearance holds one layout and its regular and selected buttons.
+type CardActionToolbarAppearance struct {
+	Toolbar, Icon    WidgetStyle
+	Action, Selected CardActionButtonAppearance
+}
+
+// CardActionsAppearance holds both layouts of the history card action toolbar.
+type CardActionsAppearance struct {
+	Ordinary, Compact CardActionToolbarAppearance
+	CompactAnchor     WidgetStyle
+	TransitionMs      int
+}
+
 type WidgetStyle struct {
 	BackdropBlur  float32
 	BorderWidths  *[4]float32

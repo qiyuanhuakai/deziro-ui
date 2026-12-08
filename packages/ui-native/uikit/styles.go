@@ -23,6 +23,7 @@ type Kit struct {
 	floatingTheme        string
 	backdropPower        float64
 	cardActionTheme      *controls.Kit
+	cardActionRecipe     *theme.CardActionsAppearance
 	cardActionFocus      func() bool
 }
 

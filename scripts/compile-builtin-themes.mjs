@@ -92,6 +92,11 @@ const { tags, suggestions } = compileNativeTagAppearance(JSON.parse(readFileSync
 writeNativeAppearance("builtin-tag-appearance.json", tags);
 writeNativeAppearance("internal/tagsuggestionsappearance/appearance.json", suggestions);
 
+const cardActionsSource = new URL("../design/native-card-actions-appearance.json", import.meta.url);
+const cardActions = compileNativeCardActionsAppearance(JSON.parse(readFileSync(cardActionsSource, "utf8")), recipes, palette);
+writeNativeAppearance("builtin-card-actions-appearance.json", cardActions.tags);
+writeNativeAppearance("internal/cardactionsappearance/appearance.json", cardActions.actions);
+
 for (const [family, compile, destination] of [
   ["search", compileNativeSearchAppearance],
   ["search-compatibility", compileNativeSearchCompatibilityAppearance],
@@ -99,7 +104,6 @@ for (const [family, compile, destination] of [
   ["header", compileNativeHeaderAppearance],
   ["switch", compileNativeSwitchAppearance],
   ["card", compileNativeCardAppearance],
-  ["card-actions", compileNativeCardActionsAppearance],
   ["character", compileNativeCharacterAppearance],
   ["field", (source, recipes) => compileNativeFieldAppearance(source, recipes, palette), "internal/fieldappearance/appearance.json"],
   ["modal", compileNativeModalAppearance],

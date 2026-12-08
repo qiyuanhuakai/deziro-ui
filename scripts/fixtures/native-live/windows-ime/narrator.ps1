@@ -5,9 +5,10 @@ param(
 
 $ErrorActionPreference = 'Stop'
 if ($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted' -or
-    $env:RUNNER_ARCH -ne 'ARM64' -or -not [Environment]::UserInteractive -or
+    $env:RUNNER_OS -ne 'Windows' -or $env:RUNNER_ARCH -notin @('ARM64', 'X64') -or
+    -not [Environment]::UserInteractive -or
     (Get-Process -Id $PID).SessionId -eq 0) {
-    throw 'Speech acceptance requires a disposable interactive GitHub-hosted Windows 11 ARM64 runner'
+    throw 'Speech acceptance requires a disposable interactive GitHub-hosted Windows runner'
 }
 
 $directory = (Resolve-Path -LiteralPath $FixtureDirectory).Path
@@ -194,7 +195,9 @@ try {
 
     [pscustomobject]@{
         result = 'passed'
+        windows_product = (Get-CimInstance Win32_OperatingSystem).Caption
         windows_build = [Environment]::OSVersion.Version.ToString()
+        runner_arch = $env:RUNNER_ARCH
         narrator_version = (Get-Item -LiteralPath $systemNarrator).VersionInfo.FileVersion
         narrator_process_id = $narrator.Id
         recap_process_id = $recap.Current.ProcessId

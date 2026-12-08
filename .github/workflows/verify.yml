@@ -11,6 +11,11 @@ on:
         required: true
         default: legacy
         options: [legacy, windows-narrator]
+      narrator_runner:
+        description: Disposable desktop for the optional Narrator profile
+        type: choice
+        default: windows-11-arm
+        options: [windows-11-arm, windows-2025]
 
 permissions:
   contents: read
@@ -55,7 +60,7 @@ jobs:
   windows-narrator:
     if: github.event_name == 'workflow_dispatch' && inputs.profile == 'windows-narrator'
     name: Native Windows Narrator Speech Recap
-    runs-on: windows-11-arm
+    runs-on: ${{ inputs.narrator_runner }}
     timeout-minutes: 10
     defaults:
       run:
@@ -69,17 +74,28 @@ jobs:
       - name: Build independent Native fixture and record its module identity
         shell: pwsh
         env:
-          GOARCH: arm64
+          GOARCH: ${{ inputs.narrator_runner == 'windows-11-arm' && 'arm64' || 'amd64' }}
           GOWORK: 'off'
           GOTOOLCHAIN: local
         run: |
           $evidence = Join-Path $env:RUNNER_TEMP 'native-narrator'
           New-Item -ItemType Directory -Path $evidence | Out-Null
           $binary = Join-Path $evidence 'probe.exe'
-          go build -mod=readonly -trimpath -o $binary .
+          $module = Join-Path $evidence 'narrator.mod'
+          Copy-Item -LiteralPath go.mod -Destination $module
+          Copy-Item -LiteralPath go.sum -Destination (Join-Path $evidence 'narrator.sum')
+          $native = 'github.com/qiyuanhuakai/deziro-ui/packages/ui-native'
+          go mod edit -modfile $module "-require=${native}@v0.6.2"
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          go version -m $binary | Set-Content -LiteralPath (Join-Path $evidence 'build-identity.txt')
+          go mod tidy -modfile $module
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          go build -mod=readonly -modfile $module -trimpath -o $binary .
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $identity = go version -m $binary
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if (-not ($identity -match "^\s+dep\s+$([regex]::Escape($native))\s+v0\.6\.2\s+") -or
+              ($identity -match '^\s+=>')) { throw 'The fixture must use the published Native v0.6.2 module' }
+          $identity | Set-Content -LiteralPath (Join-Path $evidence 'build-identity.txt')
           (Get-FileHash -Algorithm SHA256 -LiteralPath $binary).Hash | Set-Content -LiteralPath (Join-Path $evidence 'fixture-sha256.txt')
       - name: Read the exact labels from the built-in Narrator speech history
         shell: pwsh

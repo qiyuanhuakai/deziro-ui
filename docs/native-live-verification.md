@@ -97,6 +97,14 @@ session.
 [Qualified comparison](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48009374804) ·
 [Focus, speech and build receipts](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48009374804/artifacts/16144437543)
 
+The fragment-only follow-up passed all stock speech controls. It recapped
+the Native title and edit label. Both Native buttons remained silent even
+though the provider returned success for both focus notifications and the
+globally focused runtime IDs matched. The client-event arm missed its
+final WinForms speech control and was inconclusive. Fragment-only
+delivery alone did not satisfy the button speech check.
+[Provider comparison](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48010213885)
+
 Linux verification includes real GTK preedit and AT-SPI on X11, visible IBus
 Pinyin candidates on pure Wayland Sway, and spoken Orca output from pure
 GNOME Wayland. [Linux Native acceptance record](native-linux-acceptance.md)

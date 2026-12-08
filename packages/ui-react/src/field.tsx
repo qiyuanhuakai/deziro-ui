@@ -17,6 +17,11 @@ type FieldClasses = {
   actionRow?: string;
 };
 
+export type FieldViewProps = FieldProps & {
+  classes: FieldClasses;
+  action?: ReactNode;
+};
+
 const coreClasses: FieldClasses = {
   root: "deziro-field",
   input: "deziro-field-input",
@@ -27,7 +32,7 @@ const coreClasses: FieldClasses = {
 export function FieldView({
   classes, action, label, description, error, id, className, monospace,
   "aria-describedby": describedBy, "aria-errormessage": errorMessage, "aria-invalid": invalid, ...props
-}: FieldProps & { classes: FieldClasses; action?: ReactNode }) {
+}: FieldViewProps) {
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const descriptionId = description != null ? `${generatedId}-description` : undefined;

@@ -2,12 +2,12 @@
 
 从 DezirClip 提取的 React WebView 和 MyGo Native 组件。两套库提供独立的导出，可在同一个仓库里查看源码、主题和渲染对照。
 
-通用化与多主题演进见 [DUI-ARCH-001](docs/specs/general-purpose-multitheme-library.md) 和 [G0–G7 验收进度](docs/verification.md#implementation-status)。下方安装示例固定到 v0.6.1。
+通用化与多主题演进见 [DUI-ARCH-001](docs/specs/general-purpose-multitheme-library.md) 和 [G0–G7 验收进度](docs/verification.md#implementation-status)。下方安装示例固定到 v0.6.2。
 
 | 导出 | 用途 | 许可证 |
 | --- | --- | --- |
 | [`@deziro/ui-react`](packages/ui-react) | React 组件、CSS 和 Web 主题 | [GPL‑3.0](packages/ui-react/LICENSE) |
-| [`packages/ui-native/uikit`](packages/ui-native/uikit) | Go 原生组件，带标准浅色与深色样式 | [MIT](packages/ui-native/LICENSE) |
+| [`packages/ui-native/controls`](packages/ui-native/controls) 和 [`patterns`](packages/ui-native/patterns) | Go 原生基础控件与组合，带标准浅色与深色样式 | [MIT](packages/ui-native/LICENSE) |
 | [`packages/ui-native/theme`](packages/ui-native/theme) | Go 主题类型、调色板和样式接口 | [MIT](packages/ui-native/LICENSE) |
 | [`packages/ui-presets`](packages/ui-presets) | 由 Web 样式生成的六套原生主题预设 | [GPL‑3.0](packages/ui-presets/LICENSE) |
 
@@ -16,18 +16,20 @@
 ### React WebView
 
 ```sh
-pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.6.1/deziro-ui-react-0.6.1.tgz
+pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.6.2/deziro-ui-react-0.6.2.tgz
 ```
 
 ```tsx
-import ThemedSelect from "@deziro/ui-react/components/ThemedSelect";
-import { loadBuiltinTheme } from "@deziro/ui-react/themes";
-import "@deziro/ui-react/styles/base.css";
-import "@deziro/ui-react/styles/components/index.css";
+import "@deziro/ui-react/styles/core.css";
+import { Button } from "@deziro/ui-react/controls";
+import { ThemeRoot } from "@deziro/ui-react/theme";
+import flatWhite from "@deziro/ui-react/recipes/macos.json";
 
-await loadBuiltinTheme("macos");
-document.documentElement.classList.add("theme-macos", "light-mode");
-document.body.classList.add("theme-macos", "light-mode");
+export function ProjectActions({ onSave }: { onSave: () => void }) {
+  return <ThemeRoot theme={{ ...flatWhite.modes.light, mode: "light" }}>
+    <Button tone="primary" onClick={onSave}>保存</Button>
+  </ThemeRoot>;
+}
 ```
 
 组件接受应用传入的状态和回调。适合 React 19 和能处理 CSS 导入的 Web 构建环境。
@@ -35,30 +37,30 @@ document.body.classList.add("theme-macos", "light-mode");
 ### MyGo Native
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native/uikit@v0.6.1
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls@v0.6.2
 ```
 
 ```go
 import (
     "github.com/egoist/mygo/ui"
-    "github.com/qiyuanhuakai/deziro-ui/packages/ui-native/uikit"
+    "github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 )
+
+var name = ui.NewSignal("Project")
 
 func view() {
     c := ui.Current()
-    kit := uikit.Kit{Mode: "dark"}
-    kit.Apply(c)
-    enabled := ui.NewSignal(false)
-    kit.SettingsToggle(c, enabled, "Keep clipboard history")
+    kit := controls.Kit{}
+    kit.Field(c, name, controls.FieldOptions{Label: "Project name"})
 }
 ```
 
 原生组件使用 MyGO v1.0.0-beta.2，布局由 `ui.View(view)` 挂载，交互状态通过 `ui.Signal` 更新。Linux 运行环境需要 GTK 4.14 或以上。
 
-使用自己的主题时，向 `uikit.NewKit` 传入语义颜色和控件样式。应用需要下方完整的 Web 对照主题时，可以额外导入 GPL 预设模块，并通过 `presets.Select("macos", "light").Kit()` 应用。
+使用自己的主题时，向 `controls.NewKit` 传入语义颜色，也可以通过 `controls.ReadCompiledTheme` 读取配方。应用需要下方的对照主题时，可以额外导入 GPL 预设模块，通过 `presets.ReadRecipe("macos")` 读取配方，再以 `Kit("light")` 选择浅色模式。
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.6.1
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.6.2
 ```
 
 ## 主题
@@ -69,7 +71,7 @@ go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.6.1
 
 每张图左侧是 React WebView，右侧是 MyGo Native。对照覆盖平白（FlatWhite）与 Liquid Glass 的浅色和深色。输入框使用带内容的示例，简洁卡片操作栏和右键菜单展示悬浮后的状态。
 
-剪贴板搜索与类型筛选图使用 DezirClip 主界面的同一组件。一个完整的输入框，下方是七种内容类型。可以单独复用 React 的 ClipboardSearch 或 Go 的 Kit.ClipboardSearch。高级搜索栏和搜索历史也提供独立示例。双环快贴的内环是内容类型，外环是待粘贴的条目。双环直接显示在桌面上。适配左、右和顶部贴靠，展开的半环朝向屏幕内侧。
+剪贴板搜索与类型筛选图使用 DezirClip 主界面的同一组件。一个完整的输入框，下方是七种内容类型。新应用可以用通用搜索框与筛选组组合自己的页面。高级搜索栏和搜索历史也提供独立示例。双环快贴的内环是内容类型，外环是待粘贴的条目。双环直接显示在桌面上。适配左、右和顶部贴靠，展开的半环朝向屏幕内侧。
 
 <details open>
 <summary>平白（FlatWhite）深色</summary>

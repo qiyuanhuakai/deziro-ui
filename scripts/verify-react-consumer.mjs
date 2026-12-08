@@ -148,6 +148,9 @@ async function verifyRevisionDialog(page) {
   await input.waitFor();
   assert.equal(await input.evaluate(node => node === node.ownerDocument.activeElement), true);
   assert.equal(await save.isDisabled(), true);
+  await dialog.getByRole("button", { name: "Use draft name" }).click();
+  assert.equal(await input.inputValue(), "Orchard draft");
+  assert.equal(await save.isEnabled(), true);
   await input.fill("Orchard proof");
   const reviewLimits = dialog.getByRole("button", { name: "Review revision limits" });
   await reviewLimits.click();

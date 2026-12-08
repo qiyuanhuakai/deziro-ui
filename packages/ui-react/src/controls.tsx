@@ -21,8 +21,8 @@ export function Button(props: ButtonProps) {
   return <ButtonSurface {...props} />;
 }
 
-export { Field } from "./field.js";
-export type { FieldProps } from "./field.js";
+export { Field, FieldView } from "./field.js";
+export type { FieldProps, FieldViewProps } from "./field.js";
 export { Slider } from "./slider.js";
 export type { SliderProps } from "./slider.js";
 

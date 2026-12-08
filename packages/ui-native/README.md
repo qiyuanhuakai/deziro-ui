@@ -1,11 +1,11 @@
 # Deziro MyGo Native components
 
-Import the uikit package from this MIT Go module. This source uses MyGo
-`v1.0.0-beta.2` and its retained view API. Set the Kit's Mode to light or
-dark and call Apply at the start of the view. Create application state
-once, bind editable values through `ui.Signal`, and register callbacks
-such as `OnClick` or `OnChange` on the returned elements. NewKit accepts
-a caller-supplied palette and widget styles.
+Import `controls` and `patterns` from this MIT Go module. This source uses
+MyGo `v1.0.0-beta.2` and its retained view API. Create application state
+once, bind editable values through `ui.Signal`, and register callbacks on
+the returned elements. A zero `controls.Kit` uses its view's theme.
+Pass a caller-supplied palette to `controls.NewKit` or load a compiled
+recipe for a separate scope.
 
 If you use v0.5, follow the [v0.6.1 migration guide](../../docs/mygo-native-migration.md)
 for the Go module upgrade, view changes, and retained input and settings examples.
@@ -14,11 +14,10 @@ for the Go module upgrade, view changes, and retained input and settings example
 name := ui.NewSignal("Project")
 view := func() {
     c := ui.Current()
-    kit := uikit.Kit{Mode: "light"}
-    kit.Apply(c)
+    kit := controls.Kit{}
     ui.Column().Children(func() {
-        kit.TextField(c, name, "Project name")
-        kit.Button(c, uikit.ButtonOptions{Label: "Reset"}).
+        kit.Field(c, name, controls.FieldOptions{Label: "Project name"})
+        kit.Button(c, controls.ButtonOptions{Label: "Reset"}).
             OnClick(func() { name.Set("Project") })
     })
 }

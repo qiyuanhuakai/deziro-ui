@@ -1,18 +1,8 @@
 # Deziro React components
 
-The package contains the Web styles and themes used by DezirClip. Components receive their state and actions through props, so an application can supply its own host bindings and data.
-
-Import the shared styles and then load a theme before displaying the interface.
-
-    import "@deziro/ui-react/styles/base.css";
-    import "@deziro/ui-react/styles/components/index.css";
-    import { loadBuiltinTheme } from "@deziro/ui-react/themes";
-
-    await loadBuiltinTheme("mica");
-
-Apply the corresponding theme and color-mode classes to the HTML and body elements. The available themes are Retro, Mica, Acrylic, Liquid Glass, macOS, and Sci-Fi.
-
-For scoped controls, the package includes authored light and dark recipes for
+Components receive their state and actions through props. Applications supply
+their own host bindings and data. Start with a scope and a recipe. The package
+includes authored light and dark recipes for
 Retro, Mica, Acrylic, FlatWhite, Liquid Glass and Sci-Fi.
 
 ```tsx
@@ -28,6 +18,15 @@ import liquidGlass from "@deziro/ui-react/recipes/liquid-glass.json";
 
 The recipe export IDs are `retro`, `mica`, `acrylic`, `macos` (FlatWhite),
 `liquid-glass` and `scifi`.
+
+`Field` applies the scoped defaults for a labelled input. Use `FieldView`
+when your form supplies the layout classes or an adjacent action, such as a
+file picker. The shared field still associates its label, description and
+error with the input. The caller supplies any custom paint and action state.
+
+Hosts migrating existing document CSS can keep the [explicit legacy
+adapter](../../docs/legacy-theme-migration.md) while replacing their
+global theme loading and product-specific components.
 
 Pass nested choices through `MenuOption.children`. The same options work in
 `Menu` and `ContextMenu`, and `onPick` receives the selected leaf ID.

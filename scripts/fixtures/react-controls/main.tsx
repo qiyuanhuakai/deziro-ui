@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { OverlayHost } from "@deziro/ui-react/theme";
-import { AnchoredMenu, Button, DialogActions, DialogView, Field } from "@deziro/ui-react/controls";
+import { AnchoredMenu, Button, DialogActions, DialogView, Field, FieldView } from "@deziro/ui-react/controls";
 import {
   AttachmentGallery, BatchToolbar, ChoiceButtons, FieldGroup, FilterGroup, Header, InlineConfirmation, ProgressToastStack,
   SearchField, SelectableRow, StatusActions, ToastStack, ViewerAction, ViewerMagnification, ViewerPercentage, ViewerToolbar,
@@ -105,8 +105,10 @@ function RevisionDialog() {
         if (name.trim() && !saving) setSaving(true);
       }}>
         <h2 id={titleId}>Name the revision</h2>
-        <Field label="Revision name" ref={field} readOnly={saving}
-          value={name} onChange={event => setName(event.currentTarget.value)} />
+        <FieldView label="Revision name" ref={field} readOnly={saving}
+          classes={{ root: "deziro-field", input: "deziro-field-input", error: "deziro-field-error" }}
+          value={name} onChange={event => setName(event.currentTarget.value)}
+          action={<Button disabled={saving} onClick={() => setName("Orchard draft")}>Use draft name</Button>} />
         <Button type="button" disabled={saving} onClick={() => setReviewing(true)}>Review revision limits</Button>
         {reviewing && <DialogView scoped onDismiss={() => setReviewing(false)} initialFocus={reviewClose}>
           {reviewTitle => <div className="deziro-dialog-content">

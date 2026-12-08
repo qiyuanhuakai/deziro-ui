@@ -596,6 +596,9 @@ try {
 
     $referenceHandle = Speak-StockWinForms 'After'
     if ([NarratorKeys]::GetForegroundWindow() -ne $referenceHandle) { throw 'The stock WinForms reference lost foreground' }
+    # Opening Recap can interrupt a queued announcement. Give the final
+    # positive control its own speech interval before changing foreground.
+    Start-Sleep -Milliseconds 4200
     # Narrator+Alt+X opens Microsoft's spoken-text history.
     [NarratorKeys]::Chord([byte[]]@(0x2D, 0x12, 0x58))
     $recap = Wait-For {

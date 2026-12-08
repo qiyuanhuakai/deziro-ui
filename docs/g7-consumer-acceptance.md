@@ -1,5 +1,34 @@
 # G7 consumer and performance evidence
 
+## Published v0.6.3 and DezirClip v0.3.0-beta.5
+
+Deziro UI v0.6.3 froze the React archive from the successful Ubuntu
+Verify job. The Windows job passed for the same source,
+`c077d79d0f21b737cb32a7f7946104640bf4de71`. The public
+archive matched SHA-256
+`152b910f89e984ec8e586c5e206dfa4ef4b156c0dd7fcfa6f775d60501256928`.
+The top-level, Native, and Presets tags resolve to the same source.
+Independent consumers verified the public Go modules without replacements.
+[Verify](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48036326863) ·
+[Public readback](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48036952894/attempts/2) ·
+[Release](https://github.com/qiyuanhuakai/deziro-ui/releases/tag/v0.6.3)
+
+DezirClip v0.3.0-beta.5 pins all three public v0.6.3 artifacts. The
+candidate `bd8b0090ed24e1fe70efdba75cb35bf37ff171b6` passed master CI
+and the full tagged release. Local verification used the frozen React
+lock, both Web production builds, the production browser suite, and all
+Native Go tests on Windows and WSL. The first release attempt verified
+the Preview channel 19 minutes and 18 seconds after the tag workflow was
+created. Public readback verified the 45 release assets and eight update
+entries, including exact signature bytes. Stable remained at 0.2.0.
+[Product release](https://github.com/qiyuanhuakai/dezirclip/releases/tag/v0.3.0-beta.5) ·
+[Tagged acceptance](https://github.com/qiyuanhuakai/dezirclip/actions/runs/48044783488)
+
+Built-in renderer migration and public compatibility retirement are
+still open. The preview contains the portable-theme and first-paint
+changes, while the follow-on source work has its own candidate evidence.
+The A22 performance comparison is outside this preview's scope.
+
 ## Compatibility window
 
 The published `v0.5.0` and `v0.6.0` tags resolve to
@@ -14,10 +43,9 @@ replacement examples pass. [v0.5.0 guide](https://github.com/qiyuanhuakai/deziro
 [v0.6.0 guide](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.6.0/docs/library-inventory.md#public-entry-points-and-migration) ·
 [Retirement policy](specs/general-purpose-multitheme-library.md#8-兼容与版本政策)
 
-DezirClip pins public `v0.6.2` in the current preview source. The preview
-keeps the public compatibility entries and saved CSS theme adapter.
-The library retirement requires its own migration proof and release.
-Performance comparison is outside this preview's acceptance scope.
+The current preview keeps the public compatibility entries and saved CSS
+theme adapter. The library retirement requires its own migration proof
+and release.
 
 ## Known consumers
 

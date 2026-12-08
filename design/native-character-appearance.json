@@ -1,0 +1,1267 @@
+{
+  "common": {
+    "Tabs": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "radius": 0,
+      "opacity": 1,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "columnGap": 6
+    },
+    "Tab": {
+      "opacity": 1,
+      "padding": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "font": "$interface",
+      "size": 11,
+      "weight": 900,
+      "letterSpacing": 1,
+      "uppercase": true
+    },
+    "TabActive": {
+      "text": "#ffffff"
+    },
+    "Content": {
+      "padding": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "rowGap": 12
+    },
+    "Group": {
+      "rowGap": 6
+    },
+    "GroupTitle": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "borderWidths": [
+        0,
+        0,
+        2,
+        0
+      ],
+      "radius": 0,
+      "opacity": 1,
+      "padding": [
+        0,
+        0,
+        4,
+        0
+      ],
+      "font": "$interface",
+      "size": 10,
+      "weight": 900,
+      "letterSpacing": 1,
+      "uppercase": true
+    },
+    "Grid": {
+      "columnGap": 6
+    },
+    "Tile": {
+      "fill": "#00000000",
+      "border": "#00000000",
+      "borderWidth": 1,
+      "opacity": 1,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "$interface",
+      "size": 18,
+      "weight": 400,
+      "height": 32,
+      "uppercase": false
+    },
+    "TileHover": {
+      "text": null,
+      "font": null,
+      "size": null,
+      "weight": null,
+      "height": null,
+      "uppercase": null
+    },
+    "AddTile": {
+      "borderWidth": 2,
+      "dashed": true,
+      "opacity": 1,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "$interface",
+      "size": 11,
+      "weight": 800,
+      "letterSpacing": 0.5,
+      "rowGap": 8,
+      "uppercase": false
+    },
+    "AddTileHover": {
+      "text": null,
+      "font": null,
+      "size": null,
+      "weight": null,
+      "letterSpacing": null,
+      "rowGap": null,
+      "uppercase": null
+    },
+    "FavoriteTile": {
+      "fill": "#00000000",
+      "borderWidth": 1,
+      "opacity": 1,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FavoriteRemove": {
+      "fill": "#000000d9",
+      "border": "#ffffff1f",
+      "borderWidth": 1,
+      "radius": 6,
+      "opacity": 1,
+      "padding": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "shadows": [
+        {
+          "color": "#0000004d",
+          "x": 0,
+          "y": 3,
+          "blur": 8,
+          "spread": 0
+        }
+      ]
+    },
+    "FavoriteFrame": {
+      "fill": "#00000000",
+      "border": "#00000000",
+      "borderWidth": 1,
+      "radius": 12,
+      "opacity": 1,
+      "padding": [
+        3,
+        3,
+        1,
+        3
+      ]
+    },
+    "FavoriteGrid": {
+      "columnGap": 8,
+      "padding": [
+        4,
+        0,
+        4,
+        0
+      ]
+    },
+    "FavoriteTip": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "radius": 0,
+      "opacity": 0.9,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "$interface",
+      "size": 11,
+      "weight": 400,
+      "marginTop": 6,
+      "uppercase": false
+    },
+    "FavoriteEmpty": {
+      "borderWidth": 1,
+      "radius": 10,
+      "dashed": true,
+      "opacity": 1,
+      "padding": [
+        14,
+        10,
+        18,
+        10
+      ],
+      "rowGap": 8
+    },
+    "FavoriteEmptyTitle": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "radius": 0,
+      "opacity": 1,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "$interface",
+      "size": 12,
+      "weight": 800,
+      "uppercase": false
+    },
+    "FavoriteEmptyHint": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "radius": 0,
+      "opacity": 0.8,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "$interface",
+      "size": 11,
+      "weight": 400,
+      "lineHeight": 1.45,
+      "uppercase": false
+    },
+    "FavoriteDrop": {
+      "borderWidth": 2,
+      "radius": 8,
+      "dashed": true,
+      "opacity": 1,
+      "padding": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "font": "$interface",
+      "size": 12,
+      "weight": 700,
+      "letterSpacing": 1,
+      "uppercase": false
+    }
+  },
+  "variants": {
+    "TabActive": "Tab",
+    "TileHover": "Tile",
+    "TilePressed": "TileHover",
+    "AddTileHover": "AddTile"
+  },
+  "themes": {
+    "retro": {
+      "common": {
+        "Tab": {
+          "borderWidth": 2,
+          "radius": 0,
+          "text": "$text",
+          "height": 29
+        },
+        "TabActive": {
+          "fill": "#487bdb",
+          "shadows": [
+            {
+              "color": "#00000033",
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            }
+          ]
+        },
+        "GroupTitle": {
+          "text": "$text"
+        },
+        "Tile": {
+          "radius": 0,
+          "text": "$text"
+        },
+        "AddTile": {
+          "radius": 8,
+          "text": "$text"
+        },
+        "AddTileHover": {
+          "border": "#487bdb"
+        },
+        "FavoriteTile": {
+          "radius": 8
+        },
+        "FavoriteEmptyTitle": {
+          "text": "$text"
+        },
+        "FavoriteEmptyHint": {
+          "text": "$text",
+          "width": 155
+        },
+        "FavoriteDrop": {
+          "border": "#487bdb"
+        }
+      },
+      "light": {
+        "Tabs": {
+          "border": "#373737"
+        },
+        "Tab": {
+          "fill": "#e0e0e0",
+          "border": "#373737",
+          "shadows": [
+            {
+              "color": "#373737",
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0
+            }
+          ]
+        },
+        "GroupTitle": {
+          "border": "#373737"
+        },
+        "TileHover": {
+          "border": "#373737"
+        },
+        "AddTile": {
+          "fill": "#00000000",
+          "border": "#373737"
+        },
+        "FavoriteTile": {
+          "border": "#373737"
+        },
+        "FavoriteTip": {
+          "border": "#707070",
+          "text": "#707070"
+        },
+        "FavoriteEmpty": {
+          "fill": "#f3f3f3",
+          "border": "#373737"
+        },
+        "FavoriteEmptyTitle": {
+          "border": "#373737"
+        },
+        "FavoriteEmptyHint": {
+          "border": "#373737"
+        },
+        "FavoriteDrop": {
+          "fill": "#ffffff99",
+          "text": "$text"
+        }
+      },
+      "dark": {
+        "Tabs": {
+          "border": "#ededed"
+        },
+        "Tab": {
+          "fill": "#383838",
+          "border": "#000000",
+          "shadows": [
+            {
+              "color": "#000000",
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0
+            }
+          ]
+        },
+        "GroupTitle": {
+          "border": "#000000"
+        },
+        "TileHover": {
+          "border": "#000000"
+        },
+        "AddTile": {
+          "fill": "#ffffff14",
+          "border": "#000000"
+        },
+        "FavoriteTile": {
+          "border": "#000000"
+        },
+        "FavoriteTip": {
+          "border": "#a0a0a0",
+          "text": "#a0a0a0"
+        },
+        "FavoriteEmpty": {
+          "fill": "#262626",
+          "border": "#000000"
+        },
+        "FavoriteEmptyTitle": {
+          "border": "#ededed"
+        },
+        "FavoriteEmptyHint": {
+          "border": "#ededed"
+        },
+        "FavoriteDrop": {
+          "fill": "#00000059",
+          "text": "#ffffff"
+        }
+      }
+    },
+    "mica": {
+      "common": {
+        "Tab": {
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            {
+              "color": "#0000000d",
+              "x": 0,
+              "y": 1,
+              "blur": 2,
+              "spread": 0
+            }
+          ],
+          "text": "$text",
+          "height": 29
+        },
+        "TabActive": {
+          "fill": "#487bdb",
+          "border": "#487bdb",
+          "shadows": [
+            {
+              "color": "#497bdb4d",
+              "x": 0,
+              "y": 4,
+              "blur": 12,
+              "spread": 0
+            }
+          ]
+        },
+        "Tile": {
+          "radius": 6
+        },
+        "AddTile": {
+          "radius": 6
+        },
+        "AddTileHover": {
+          "border": "#487bdb"
+        },
+        "FavoriteTile": {
+          "radius": 6
+        },
+        "FavoriteEmptyHint": {
+          "width": 142
+        },
+        "FavoriteDrop": {
+          "border": "#487bdb"
+        }
+      },
+      "light": {
+        "Tabs": {
+          "border": "#373737"
+        },
+        "Tab": {
+          "fill": "#ffffff66",
+          "border": "#82828233"
+        },
+        "GroupTitle": {
+          "border": "#00000000",
+          "text": "$text"
+        },
+        "Tile": {
+          "text": "$text"
+        },
+        "AddTile": {
+          "fill": "#00000000",
+          "border": "#00000000",
+          "text": "$text"
+        },
+        "FavoriteTile": {
+          "border": "#00000000"
+        },
+        "FavoriteTip": {
+          "border": "#707070",
+          "text": "#707070"
+        },
+        "FavoriteEmpty": {
+          "fill": "#ffffff26",
+          "border": "#00000000"
+        },
+        "FavoriteEmptyTitle": {
+          "border": "#373737",
+          "text": "$text"
+        },
+        "FavoriteEmptyHint": {
+          "border": "#373737",
+          "text": "$text"
+        },
+        "FavoriteDrop": {
+          "fill": "#ffffff99",
+          "text": "$text"
+        }
+      },
+      "dark": {
+        "Tabs": {
+          "border": "#f6f7fb"
+        },
+        "Tab": {
+          "fill": "#ffffff0d",
+          "border": "#ffffff1f"
+        },
+        "GroupTitle": {
+          "border": "#ffffff24",
+          "text": "#f6f7fb"
+        },
+        "Tile": {
+          "text": "#f6f7fb"
+        },
+        "TileHover": {
+          "border": "#ffffff24"
+        },
+        "AddTile": {
+          "fill": "#ffffff14",
+          "border": "#ffffff24",
+          "text": "#f6f7fb"
+        },
+        "FavoriteTile": {
+          "border": "#ffffff24"
+        },
+        "FavoriteTip": {
+          "border": "#c7ccd8",
+          "text": "#c7ccd8"
+        },
+        "FavoriteEmpty": {
+          "fill": "#ffffff17",
+          "border": "#ffffff24"
+        },
+        "FavoriteEmptyTitle": {
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "FavoriteEmptyHint": {
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "FavoriteDrop": {
+          "fill": "#00000059",
+          "text": "#ffffff"
+        }
+      }
+    },
+    "acrylic": {
+      "common": {
+        "Tab": {
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            {
+              "color": "#0000000d",
+              "x": 0,
+              "y": 1,
+              "blur": 2,
+              "spread": 0
+            }
+          ],
+          "text": "$text",
+          "height": 29
+        },
+        "TabActive": {
+          "fill": "#487bdb",
+          "border": "#487bdb",
+          "shadows": [
+            {
+              "color": "#497bdb4d",
+              "x": 0,
+              "y": 4,
+              "blur": 12,
+              "spread": 0
+            }
+          ]
+        },
+        "Tile": {
+          "radius": 6
+        },
+        "AddTile": {
+          "radius": 6
+        },
+        "AddTileHover": {
+          "border": "#487bdb"
+        },
+        "FavoriteTile": {
+          "radius": 6
+        },
+        "FavoriteEmptyHint": {
+          "width": 142
+        },
+        "FavoriteDrop": {
+          "border": "#487bdb"
+        }
+      },
+      "light": {
+        "Tabs": {
+          "border": "#373737"
+        },
+        "Tab": {
+          "fill": "#ffffff52",
+          "border": "#82828233"
+        },
+        "GroupTitle": {
+          "border": "#00000000",
+          "text": "$text"
+        },
+        "Tile": {
+          "text": "$text"
+        },
+        "AddTile": {
+          "fill": "#00000000",
+          "border": "#00000000",
+          "text": "$text"
+        },
+        "FavoriteTile": {
+          "border": "#00000000"
+        },
+        "FavoriteTip": {
+          "border": "#707070",
+          "text": "#707070"
+        },
+        "FavoriteEmpty": {
+          "fill": "#ffffff26",
+          "border": "#00000000"
+        },
+        "FavoriteEmptyTitle": {
+          "border": "#373737",
+          "text": "$text"
+        },
+        "FavoriteEmptyHint": {
+          "border": "#373737",
+          "text": "$text"
+        },
+        "FavoriteDrop": {
+          "fill": "#ffffff99",
+          "text": "$text"
+        }
+      },
+      "dark": {
+        "Tabs": {
+          "border": "#f6f7fb"
+        },
+        "Tab": {
+          "fill": "#ffffff0a",
+          "border": "#ffffff1f"
+        },
+        "GroupTitle": {
+          "border": "#ffffff21",
+          "text": "#f6f7fb"
+        },
+        "Tile": {
+          "text": "#f6f7fb"
+        },
+        "TileHover": {
+          "border": "#ffffff21"
+        },
+        "AddTile": {
+          "fill": "#ffffff14",
+          "border": "#ffffff21",
+          "text": "#f6f7fb"
+        },
+        "FavoriteTile": {
+          "border": "#ffffff21"
+        },
+        "FavoriteTip": {
+          "border": "#c7ccd8",
+          "text": "#c7ccd8"
+        },
+        "FavoriteEmpty": {
+          "fill": "#ffffff13",
+          "border": "#ffffff21"
+        },
+        "FavoriteEmptyTitle": {
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "FavoriteEmptyHint": {
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "FavoriteDrop": {
+          "fill": "#00000059",
+          "text": "#ffffff"
+        }
+      }
+    },
+    "liquid-glass": {
+      "common": {
+        "Tab": {
+          "borderWidth": 2,
+          "radius": 9,
+          "height": 31
+        },
+        "TabActive": {
+          "fill": "#0a84ff",
+          "fillOpacity": null
+        },
+        "Tile": {
+          "radius": 0
+        },
+        "AddTile": {
+          "radius": 8
+        },
+        "AddTileHover": {
+          "border": "#0a84ff"
+        },
+        "FavoriteTile": {
+          "radius": 8
+        },
+        "FavoriteEmptyHint": {
+          "width": 142
+        },
+        "FavoriteDrop": {
+          "border": "#0a84ff"
+        }
+      },
+      "light": {
+        "Tabs": {
+          "border": "#1d1d1f"
+        },
+        "Tab": {
+          "fill": "#ffffffd9",
+          "border": "#3a3a421f",
+          "shadows": [
+            {
+              "color": "#00000008",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff80",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            }
+          ],
+          "fillOpacity": [
+            {
+              "percent": 0,
+              "color": "#00000000"
+            },
+            {
+              "percent": 65,
+              "color": "#ffffffd9"
+            },
+            {
+              "percent": 77,
+              "color": "#ffffff"
+            },
+            {
+              "percent": 100,
+              "color": "#ffffff"
+            }
+          ],
+          "text": "$text"
+        },
+        "TabActive": {
+          "border": "#0a84ff66",
+          "shadows": [
+            {
+              "color": "#0d80ff14",
+              "x": 0,
+              "y": 0,
+              "blur": 8,
+              "spread": 0
+            },
+            {
+              "color": "#00000008",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff80",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            }
+          ]
+        },
+        "GroupTitle": {
+          "border": "#3a3a421f",
+          "text": "$text"
+        },
+        "Tile": {
+          "text": "$text"
+        },
+        "TileHover": {
+          "border": "#3a3a421f"
+        },
+        "AddTile": {
+          "fill": "#00000000",
+          "border": "#3a3a421f",
+          "text": "$text"
+        },
+        "FavoriteTile": {
+          "border": "#3a3a421f"
+        },
+        "FavoriteTip": {
+          "border": "#636366",
+          "text": "#636366"
+        },
+        "FavoriteEmpty": {
+          "fill": "#ffffffe0",
+          "border": "#3a3a421f",
+          "fillOpacity": [
+            {
+              "percent": 0,
+              "color": "#00000000"
+            },
+            {
+              "percent": 65,
+              "color": "#ffffffe0"
+            },
+            {
+              "percent": 74,
+              "color": "#ffffff"
+            },
+            {
+              "percent": 100,
+              "color": "#ffffff"
+            }
+          ]
+        },
+        "FavoriteEmptyTitle": {
+          "border": "#1d1d1f",
+          "text": "$text"
+        },
+        "FavoriteEmptyHint": {
+          "border": "#1d1d1f",
+          "text": "$text"
+        },
+        "FavoriteDrop": {
+          "fill": "#ffffff99",
+          "text": "$text"
+        }
+      },
+      "dark": {
+        "Tabs": {
+          "border": "#f5f5f7"
+        },
+        "Tab": {
+          "fill": "#282b36eb",
+          "border": "#ffffff14",
+          "shadows": [
+            {
+              "color": "#00000026",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff14",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            }
+          ],
+          "fillOpacity": [
+            {
+              "percent": 0,
+              "color": "#00000000"
+            },
+            {
+              "percent": 65,
+              "color": "#282b36eb"
+            },
+            {
+              "percent": 71,
+              "color": "#282b36"
+            },
+            {
+              "percent": 100,
+              "color": "#282b36"
+            }
+          ],
+          "text": "#f5f5f7"
+        },
+        "TabActive": {
+          "border": "#0984ff70",
+          "shadows": [
+            {
+              "color": "#0d80ff14",
+              "x": 0,
+              "y": 0,
+              "blur": 8,
+              "spread": 0
+            },
+            {
+              "color": "#00000026",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff14",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            }
+          ]
+        },
+        "GroupTitle": {
+          "border": "#ffffff14",
+          "text": "#f5f5f7"
+        },
+        "Tile": {
+          "text": "#f5f5f7"
+        },
+        "TileHover": {
+          "border": "#ffffff14"
+        },
+        "AddTile": {
+          "fill": "#ffffff14",
+          "border": "#ffffff14",
+          "text": "#f5f5f7"
+        },
+        "FavoriteTile": {
+          "border": "#ffffff14"
+        },
+        "FavoriteTip": {
+          "border": "#a1a1a6",
+          "text": "#a1a1a6"
+        },
+        "FavoriteEmpty": {
+          "fill": "#232630f2",
+          "border": "#ffffff14",
+          "fillOpacity": [
+            {
+              "percent": 0,
+              "color": "#00000000"
+            },
+            {
+              "percent": 65,
+              "color": "#232630f2"
+            },
+            {
+              "percent": 69,
+              "color": "#232630"
+            },
+            {
+              "percent": 100,
+              "color": "#232630"
+            }
+          ]
+        },
+        "FavoriteEmptyTitle": {
+          "border": "#f5f5f7",
+          "text": "#f5f5f7"
+        },
+        "FavoriteEmptyHint": {
+          "border": "#f5f5f7",
+          "text": "#f5f5f7"
+        },
+        "FavoriteDrop": {
+          "fill": "#00000059",
+          "text": "#ffffff"
+        }
+      }
+    },
+    "macos": {
+      "common": {
+        "Tab": {
+          "borderWidth": 2,
+          "radius": 9,
+          "text": "$text",
+          "height": 31
+        },
+        "TabActive": {
+          "fill": "#0a84ff"
+        },
+        "GroupTitle": {
+          "text": "$text"
+        },
+        "Tile": {
+          "radius": 0,
+          "text": "$text"
+        },
+        "AddTile": {
+          "radius": 8,
+          "text": "$text"
+        },
+        "AddTileHover": {
+          "border": "#0a84ff"
+        },
+        "FavoriteTile": {
+          "radius": 8
+        },
+        "FavoriteEmptyTitle": {
+          "text": "$text"
+        },
+        "FavoriteEmptyHint": {
+          "text": "$text",
+          "width": 142
+        },
+        "FavoriteDrop": {
+          "border": "#0a84ff"
+        }
+      },
+      "light": {
+        "Tabs": {
+          "border": "#1d1d1f"
+        },
+        "Tab": {
+          "fill": "#ffffffb3",
+          "border": "#3b3b433d"
+        },
+        "TabActive": {
+          "border": "#086fe6e6",
+          "shadows": [
+            {
+              "color": "#0c83ff42",
+              "x": 0,
+              "y": 4,
+              "blur": 10,
+              "spread": 0
+            }
+          ]
+        },
+        "GroupTitle": {
+          "border": "#3b3b433d"
+        },
+        "TileHover": {
+          "border": "#3b3b433d"
+        },
+        "AddTile": {
+          "fill": "#00000000",
+          "border": "#3b3b433d"
+        },
+        "FavoriteTile": {
+          "border": "#3b3b433d"
+        },
+        "FavoriteTip": {
+          "border": "#636366",
+          "text": "#636366"
+        },
+        "FavoriteEmpty": {
+          "fill": "#ffffffbd",
+          "border": "#3b3b433d"
+        },
+        "FavoriteEmptyTitle": {
+          "border": "#1d1d1f"
+        },
+        "FavoriteEmptyHint": {
+          "border": "#1d1d1f"
+        },
+        "FavoriteDrop": {
+          "fill": "#ffffff99",
+          "text": "$text"
+        }
+      },
+      "dark": {
+        "Tabs": {
+          "border": "#f5f5f7"
+        },
+        "Tab": {
+          "fill": "#3d4049b8",
+          "border": "#ffffff24"
+        },
+        "TabActive": {
+          "border": "#6fbeff9e"
+        },
+        "GroupTitle": {
+          "border": "#ffffff24"
+        },
+        "TileHover": {
+          "border": "#ffffff24"
+        },
+        "AddTile": {
+          "fill": "#ffffff14",
+          "border": "#ffffff24"
+        },
+        "FavoriteTile": {
+          "border": "#ffffff24"
+        },
+        "FavoriteTip": {
+          "border": "#a8abb4",
+          "text": "#a8abb4"
+        },
+        "FavoriteEmpty": {
+          "fill": "#2c2c35b8",
+          "border": "#ffffff24"
+        },
+        "FavoriteEmptyTitle": {
+          "border": "#f5f5f7"
+        },
+        "FavoriteEmptyHint": {
+          "border": "#f5f5f7"
+        },
+        "FavoriteDrop": {
+          "fill": "#00000059",
+          "text": "#ffffff"
+        }
+      }
+    },
+    "scifi": {
+      "common": {
+        "Tab": {
+          "borderWidth": 1,
+          "radius": 9,
+          "text": "$text",
+          "height": 29
+        },
+        "GroupTitle": {
+          "text": "$text"
+        },
+        "Tile": {
+          "radius": 0,
+          "text": "$text"
+        },
+        "AddTile": {
+          "radius": 8,
+          "text": "$text"
+        },
+        "FavoriteTile": {
+          "radius": 8
+        },
+        "FavoriteEmptyTitle": {
+          "text": "$text"
+        },
+        "FavoriteEmptyHint": {
+          "text": "$text",
+          "width": 142
+        }
+      },
+      "light": {
+        "Tabs": {
+          "border": "#0a2746"
+        },
+        "Tab": {
+          "fill": "#deefffd0",
+          "border": "#2de9b950"
+        },
+        "TabActive": {
+          "fill": "#2de9b8",
+          "border": "#90ffe1",
+          "shadows": [
+            {
+              "color": "#2ce9b752",
+              "x": 0,
+              "y": 8,
+              "blur": 18,
+              "spread": 0
+            }
+          ]
+        },
+        "GroupTitle": {
+          "border": "#2de8b966"
+        },
+        "TileHover": {
+          "border": "#2de8b966"
+        },
+        "AddTile": {
+          "fill": "#00000000",
+          "border": "#2de8b966"
+        },
+        "AddTileHover": {
+          "border": "#2de9b8"
+        },
+        "FavoriteTile": {
+          "border": "#2de8b966"
+        },
+        "FavoriteTip": {
+          "border": "#3f6d95",
+          "text": "#3f6d95"
+        },
+        "FavoriteEmpty": {
+          "fill": "#eef8ffdb",
+          "border": "#2de8b966"
+        },
+        "FavoriteEmptyTitle": {
+          "border": "#0a2746"
+        },
+        "FavoriteEmptyHint": {
+          "border": "#0a2746"
+        },
+        "FavoriteDrop": {
+          "fill": "#ffffff99",
+          "border": "#2de9b8",
+          "text": "$text"
+        }
+      },
+      "dark": {
+        "Tabs": {
+          "border": "#dcfbff"
+        },
+        "Tab": {
+          "fill": "#182750bc",
+          "border": "#2ce8ff4c"
+        },
+        "TabActive": {
+          "fill": "#2de9ff",
+          "border": "#93f6ff",
+          "shadows": [
+            {
+              "color": "#2ce9ff52",
+              "x": 0,
+              "y": 8,
+              "blur": 18,
+              "spread": 0
+            }
+          ]
+        },
+        "GroupTitle": {
+          "border": "#2deaff61"
+        },
+        "TileHover": {
+          "border": "#2deaff61"
+        },
+        "AddTile": {
+          "fill": "#ffffff14",
+          "border": "#2deaff61"
+        },
+        "AddTileHover": {
+          "border": "#2de9ff"
+        },
+        "FavoriteTile": {
+          "border": "#2deaff61"
+        },
+        "FavoriteTip": {
+          "border": "#7fc5df",
+          "text": "#7fc5df"
+        },
+        "FavoriteEmpty": {
+          "fill": "#0e1832e6",
+          "border": "#2deaff61"
+        },
+        "FavoriteEmptyTitle": {
+          "border": "#dcfbff"
+        },
+        "FavoriteEmptyHint": {
+          "border": "#dcfbff"
+        },
+        "FavoriteDrop": {
+          "fill": "#00000059",
+          "border": "#2de9ff",
+          "text": "#ffffff"
+        }
+      }
+    }
+  }
+}

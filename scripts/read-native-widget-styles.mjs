@@ -15,17 +15,6 @@ const samples = [
   }],
   ["settings-choices", "hover-card", { settingsChoiceCardHover: [".settings-choice-card:not(.active)"] }],
   ["settings-choices", "hover-segment", { settingsSegmentHover: [".segment-btn:not(.active)"] }],
-  ["emoji-favorites", "default", {
-    emojiAddTile: [".emoji-fav-add-btn"], emojiFavoriteTile: [".emoji-fav-card:not(.emoji-fav-add) .emoji-fav-preview"],
-    emojiFavoriteRemove: [".emoji-fav-remove"], emojiFavoriteFrame: [".emoji-fav-card:not(.emoji-fav-add)"],
-    emojiFavoriteGrid: [".emoji-fav-grid"], emojiFavoriteTip: [".emoji-fav-tip"],
-  }],
-  ["emoji-favorites", "hover", { emojiAddTileHover: [".emoji-fav-add-btn"] }],
-  ["emoji-favorites", "empty", {
-    emojiFavoriteEmpty: [".emoji-fav-empty"], emojiFavoriteEmptyTitle: [".emoji-empty-title"],
-    emojiFavoriteEmptyHint: [".emoji-empty-desc"],
-  }],
-  ["emoji-favorites", "drop", { emojiFavoriteDrop: [".emoji-fav-drop-hint"] }],
   ["settings-data", "default", {
     settingsDataPath: [".data-panel"], settingsDataAction: [".data-actions-row .btn-icon"],
     settingsDataLabel: [".data-path-label"], settingsDataHeader: [".data-path-header"],
@@ -155,13 +144,6 @@ const samples = [
   }],
   ["hotkey-binding", "recording", { hotkeyCapRecording: [".key-cap"] }],
   ["hotkey-binding", "conflict", { hotkeyError: [".hotkey-recording-error"] }],
-  ["emoji-tabs", "default", {
-    emojiTab: [".emoji-tab:not(.active)"], emojiTabActive: [".emoji-tab.active"], emojiTabs: [".emoji-tabs"],
-  }],
-  ["emoji-grid", "default", {
-    emojiContent: [".emoji-content"], emojiGroup: [".emoji-group"], emojiGroupTitle: [".emoji-group-title"],
-    emojiTile: [".emoji-btn"], emojiGrid: [".emoji-grid"],
-  }],
   ["history-card", "default", {
     historyMeta: [".item-meta"], historySource: [".item-meta-left .app-info"],
     historyTime: [".item-meta .app-info:last-child span"], historyContent: [".history-item .content-preview"],
@@ -545,9 +527,6 @@ export async function readNativeWidgetStyles(page, url, theme, mode) {
     await page.mouse.move(450, 390);
     if (fixture === "settings-choices" && state.startsWith("hover-")) {
       await page.getByRole("button", { name: state === "hover-card" ? "System" : "Stable", exact: true }).hover();
-    }
-    if (fixture === "emoji-favorites" && state === "hover") {
-      await page.getByRole("button", { name: "Add emoji" }).hover();
     }
     if (fixture === "settings-data" && state === "hover-path") await page.locator(".data-panel").hover();
     if (fixture === "settings-data" && state === "hover-action") await page.locator(".data-actions-row .btn-icon").first().hover();

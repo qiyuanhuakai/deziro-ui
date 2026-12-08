@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { compileTheme } from "./compile-theme.mjs";
 import { compileNativeBackupAppearance } from "./compile-native-backup-appearance.mjs";
 import { compileNativeCardAppearance } from "./compile-native-card-appearance.mjs";
+import { compileNativeCharacterAppearance } from "./compile-native-character-appearance.mjs";
 import { compileNativeHeaderAppearance } from "./compile-native-header-appearance.mjs";
 import { compileNativeSearchAppearance } from "./compile-native-search-appearance.mjs";
 import { compileNativeSwitchAppearance } from "./compile-native-switch-appearance.mjs";
@@ -32,6 +33,7 @@ for (const [family, compile] of [
   ["header", compileNativeHeaderAppearance],
   ["switch", compileNativeSwitchAppearance],
   ["card", compileNativeCardAppearance],
+  ["character", compileNativeCharacterAppearance],
 ]) {
   const source = new URL(`../design/native-${family}-appearance.json`, import.meta.url);
   const appearance = compile(JSON.parse(readFileSync(source, "utf8")), recipes);

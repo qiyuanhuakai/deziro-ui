@@ -140,6 +140,11 @@ defines the Native standard and compact frames, selection paint, and
 pointer states. The frames take their width from the host. The CSS
 adapter applies supported card overrides to the compiled base.
 
+Native character pickers use [the character appearance source](../design/native-character-appearance.json)
+for tabs, glyph tiles, favorite cards and their interaction states. The
+layout calculates its columns from the available space. The author data
+supplies paint, spacing, control heights and the favorite hint width cap.
+
 All six recipes cover the scoped Button, Field, Card, Dialog, Menu and Tabs.
 Tabs use their own `tab` recipe for the fill, text and border at rest,
 when selected, hovered or pressed, and when disabled. Set the corner radius

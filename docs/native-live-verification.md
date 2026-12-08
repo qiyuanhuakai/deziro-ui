@@ -135,6 +135,23 @@ two window boundaries and left speech acceptance open.
 [Owned surface comparison](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48014013174) ·
 [Surface and top-level focus receipt](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48014013174/artifacts/16145868729)
 
+A test-only build forwarded the top-level client-object request to the
+owned surface. Both HWNDs then returned the exact named push button for
+each of the two focused Native controls, and the global UI Automation
+focus still matched. The final WinForms label was absent from Speech Recap.
+This shows that the forwarding changed MSAA focus resolution. Speech
+acceptance remains inconclusive for that run.
+[Forwarding comparison](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48015931209) ·
+[Forwarding and focus receipt](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48015931209/artifacts/16148390681)
+
+With time for the final control to finish before opening Speech Recap, the
+same forwarding build again exposed both names and roles through both
+HWNDs. All three stock comparison labels were spoken. Narrator omitted
+the edit and both Native buttons. This rules out top-level MSAA focus
+resolution as a sufficient change for the observed speech failure.
+[Qualified speech comparison](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48016788345) ·
+[Speech and forwarding receipt](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48016788345/artifacts/16148627080)
+
 Linux verification includes real GTK preedit and AT-SPI on X11, visible IBus
 Pinyin candidates on pure Wayland Sway, and spoken Orca output from pure
 GNOME Wayland. [Linux Native acceptance record](native-linux-acceptance.md)

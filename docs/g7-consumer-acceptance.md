@@ -183,6 +183,22 @@ guard intentionally rejects. The partial physical archive
 `g7-x11-native-wheel-abba.tar.gz` has SHA-256
 `b987821dd79fd62f472756b8b17abf0729c61448bd2288962710ef5957908ebb`.
 
+The original failure was reproduced on the ninth isolated diagnostic
+launch. The input was empty and unfiltered rows 72–84 were visible at
+the deadline. Scrolling up reached row 112. The old result, row 82,
+had become an anchor inside the correctly reloaded history. A separate
+production-view test reproduced the same race against formal
+`v0.6.2` with one empty layout frame before the read completed. It
+reported first visible index 30 where index 0 was expected.
+
+DezirClip `4fd3e44b` reapplies the reset when the first current page
+for a changed filter is accepted. The same test passes and verifies
+that an ordinary retained history refresh preserves position. Both
+Go package test suites passed with formal `v0.6.2`. The diagnostic
+archive `g7-9235-query-clear-diagnostic.tar.gz` retains the ninth
+launch and its scroll-up recovery. Its SHA-256 is
+`e2b927c30b6d519cd1ab57e1ec667ae8fe017df4d0651bdfc2bee5e190c24d2b`.
+
 ## Scoped Web bundle
 
 An independent project installed the official React `v0.6.1` tgz,

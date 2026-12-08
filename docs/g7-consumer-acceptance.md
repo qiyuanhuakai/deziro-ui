@@ -257,6 +257,34 @@ backup tests. The 144 built-in and stored CSS before-and-after renders
 matched exactly. The render digest manifest SHA-256 is
 `09e3f88e0199d10ad4ff3a075c335d58e8ccf8d584cc2001f53322768c698c25`.
 
+### Authored Native fields and ordinary dialogs
+
+SDK `d063966` compiles the text and numeric inputs and their focus
+states. The checks compared every used paint, layout and typography
+field with the former catalog and matched 192 rendered frames, including
+typed text, focus and CSS v1. The frame manifest SHA-256 is
+`3455f3c8ce8d1edda8d97653288b200c73f8b7417c808654db607d7263dd78c5`.
+
+SDK `c100dff` compiles the editor shell, close glyph and ordinary
+confirmation roles. The 3,240 before-and-after frames matched pixels
+and accessibility trees, with both color modes, saved CSS and busy
+dismissal included. The render manifest SHA-256 is
+`dc6a31197db60bd0d0163c9a36a08dbf794334145a2a43b13abd29b51bfc2920`.
+The two migrations remove 276 sampled records. The other 2,664
+records match the preceding source.
+
+### Portable Native entry editor
+
+DezirClip `3d7ff122` uses the scoped multiline field and dialog actions
+for reviewed portable themes. It uses radio options for the two entry
+types in that route and keeps the editor height fixed. The production
+test covers Chinese preedit and multiline commit, privacy confirmation,
+save validation, close protection while busy, and scrollable content
+with reachable actions in a 300×206 window. The pre-integration Windows
+and WSL runs passed. All 240 legacy renders and accessibility snapshots
+matched before and after. The render manifest SHA-256 is
+`31c0961c41f6fd525f3591b2ef71da2fa79ee7950dd7322662154966ec8aa9b1`.
+
 ### Integrated follow-on verification
 
 The SDK candidate at `9c8ac3d` passed the legacy suite and independent

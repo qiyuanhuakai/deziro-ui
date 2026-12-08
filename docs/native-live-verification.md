@@ -126,6 +126,15 @@ inconclusive speech comparison.
 [Owned button semantics](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48013002957) ·
 [Captured provider and focus properties](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48013002957/artifacts/16146388580)
 
+The bridge build also queried the exact owned surface HWND as a separate
+MSAA object. On that surface, MSAA returned the focused Native button's
+name and push-button role for both controls. The foreground top-level
+window still returned the unnamed window object. That run missed its
+final stock speech control. It confirmed the focus identity across the
+two window boundaries and left speech acceptance open.
+[Owned surface comparison](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48014013174) ·
+[Surface and top-level focus receipt](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48014013174/artifacts/16145868729)
+
 Linux verification includes real GTK preedit and AT-SPI on X11, visible IBus
 Pinyin candidates on pure Wayland Sway, and spoken Orca output from pure
 GNOME Wayland. [Linux Native acceptance record](native-linux-acceptance.md)

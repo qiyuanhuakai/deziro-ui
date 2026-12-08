@@ -35,6 +35,10 @@ their own labels and paint, while preserving the same focus and selection.
 a caller-supplied disabled state and keeps one keyboard focus target for
 the mark and label.
 
+`kit.TextArea` binds a multiline field to caller-owned text. Set the
+editor's height in the host layout. `kit.DialogWithClose` adds a labeled
+close action and applies the dialog's busy dismissal guard to it.
+
 `kit.SearchField` binds caller-owned text and returns the native editor.
 Use `OnEdit` to defer queries during IME composition and `Popup` to anchor
 suggestions to the field. `kit.FilterGroup` binds an exclusive filter to a
@@ -68,8 +72,11 @@ compact hover toolbar. Existing HistoryCard callers use the same layout.
 Kit's widget styles. Its action callback runs while the menu is open so
 callers can refresh availability without building choices for every row.
 
-The separate GPL ui-presets module contains six palettes and widget measurements generated from the corresponding Web styles. From the repository root, use the following commands to verify the generated styles and the native control behavior.
+The separate GPL ui-presets module contains six palettes, compiled theme
+appearances and the remaining Web-derived widget catalog. These commands
+check the generation paths and Native control behavior.
 
+    node scripts/compile-builtin-themes.mjs --check
     node scripts/generate-native-ui-themes.mjs --check
     go -C packages/ui-native test ./...
     go -C packages/ui-presets test ./...

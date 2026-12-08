@@ -32,26 +32,31 @@ func (k Kit) Dialog(c *ui.Context, open *ui.Signal[bool], title string, body fun
 }
 
 type DialogOptions struct {
-	Title      string
-	CloseLabel string
-	// Busy prevents dismissal via Escape, the backdrop, and the close button.
+	Title string
+	// Busy prevents dismissal.
 	Busy func() bool
 }
 
 func (k Kit) DialogWithOptions(c *ui.Context, open *ui.Signal[bool], options DialogOptions, body func()) {
+	k.DialogWithClose(c, open, options, "", body)
+}
+
+// DialogWithClose adds a labeled close button to the dialog heading when
+// closeLabel is nonempty. Busy guards the close button and modal dismissal.
+func (k Kit) DialogWithClose(c *ui.Context, open *ui.Signal[bool], options DialogOptions, closeLabel string, body func()) {
 	DialogView(open, options, func(backdrop, panel ui.Element) {
 		backdrop.Style(style.Background(style.RGBA(0, 0, 0, 0.24)))
 		width := func() float32 { return min(448, max(0, c.Size().Get().Width-24)) }
 		k.surface(c, panel.Style(style.Width(width)), "dialog", true)
 		ui.Column().Style(style.Padding(16), style.Gap(8)).Children(func() {
-			if options.CloseLabel == "" {
+			if closeLabel == "" {
 				ui.Text(options.Title).Style(k.textStyle("dialog"))
 			} else {
 				ui.Row().Style(style.Width(style.Fill), style.Align(style.Center), style.Gap(8)).Children(func() {
 					ui.Text(options.Title).Style(style.Grow(1), k.textStyle("dialog"))
 					close := k.Button(c, ButtonOptions{
-						Label: options.CloseLabel, visualLabel: func() string { return "×" },
-					}).Tooltip(options.CloseLabel)
+						Label: closeLabel, visualLabel: func() string { return "×" },
+					}).Tooltip(closeLabel)
 					if options.Busy != nil {
 						close.Disabled(options.Busy)
 					}

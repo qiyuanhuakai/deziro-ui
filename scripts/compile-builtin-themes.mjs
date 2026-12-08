@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { compileTheme } from "./compile-theme.mjs";
 import { compileWebMenuAppearance } from "./compile-web-menu-appearance.mjs";
 import { compileWebSelectAppearance } from "./compile-web-select-appearance.mjs";
+import { compileWebSettingsAppearance } from "./compile-web-settings-appearance.mjs";
 import { compileNativeBackupAppearance } from "./compile-native-backup-appearance.mjs";
 import { compileNativeCardAppearance } from "./compile-native-card-appearance.mjs";
 import { compileNativeCardActionsAppearance } from "./compile-native-card-actions-appearance.mjs";
@@ -40,6 +41,7 @@ if (recipes.size === 0) throw new Error("No builtin theme descriptors found");
 for (const [family, compile] of [
   ["menu", compileWebMenuAppearance],
   ["select", compileWebSelectAppearance],
+  ["settings", compileWebSettingsAppearance],
 ]) {
   const source = new URL(`../design/web-${family}-appearance.json`, import.meta.url);
   const output = new URL(`../packages/ui-react/src/styles/preset-${family}.css`, import.meta.url);

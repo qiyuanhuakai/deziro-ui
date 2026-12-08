@@ -84,6 +84,14 @@ supplies paint for both `Select` and searchable `ComboBox`. Use
 and `--deziro-select-opacity` to bind the palette to host appearance tokens.
 Opacity is a fraction from zero to one.
 
+Hosts that render a settings section card or navigation rail can import
+`@deziro/ui-react/styles/preset-settings.css` and provide the preset ID
+through `data-deziro-preset-settings` on the view. Set `data-mode` and
+`--settings-opacity` on that view. The
+[settings appearance source](../../design/web-settings-appearance.json)
+provides the card, heading, type and rail variables. The host owns the
+disclosure state, route, layout and controls inside the sections.
+
 `ComboBox` from the same entry accepts a label, a value, and searchable
 options. It matches each option's label and value with the packaged fuzzy
 index, which is created on the first search. An option can set `fontFamily`

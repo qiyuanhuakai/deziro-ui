@@ -184,6 +184,21 @@ also checked field bounds, entered values, focus and validation. The
 render digest manifest SHA-256 is
 `5edbc0e12f03a48e45ae8024176ee3e97e971dba2e493fccc9805f5c98ddd5e2`.
 
+### Authored Native header appearance
+
+SDK `8d808f3` compiles nine header roles across the six light/dark
+themes. The toolbar, title and six action-button states share the
+compiled geometry and per-mode paint. The source defines the Liquid
+Glass opacity stops used by the header and its action buttons.
+
+The Native renderer matched 1,150 before-and-after PNGs, action bounds
+and focus states across narrow and wide windows, built-ins and two
+imported CSS examples. The render digest manifest SHA-256 is
+`7463d351c5ad293581a5dda8242b7358a671dbced4fd1d5fe611acdd83235e1d`.
+The integration retained the exact compiled header output and removed
+108 additional sampled entries. The other 3,396 sampled entries matched
+the preceding source.
+
 ### Integrated follow-on verification
 
 The SDK candidate at `9c8ac3d` passed the legacy suite and independent

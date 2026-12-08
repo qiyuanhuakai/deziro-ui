@@ -1,0 +1,2403 @@
+{
+  "variants": {
+    "choiceSelected": "choice",
+    "choiceHover": "choice",
+    "choiceSelectedHover": "choiceSelected",
+    "radioChecked": "radio",
+    "inputFocus": "input",
+    "browseHover": "browse",
+    "cancelHover": "cancel",
+    "submitHover": "submit",
+    "submitDisabled": "submit",
+    "replaceConfirmationChecked": "replaceConfirmation",
+    "replaceMarkChecked": "replaceMark",
+    "replaceMarkHover": "replaceMark"
+  },
+  "common": {
+    "dialog": {
+      "opacity": 1,
+      "width": 500
+    },
+    "title": {
+      "borderWidth": 0,
+      "radius": 4,
+      "opacity": 1,
+      "font": "$interface"
+    },
+    "field": {
+      "marginBottom": 12
+    },
+    "label": {
+      "borderWidth": 0,
+      "opacity": 1,
+      "font": "$interface",
+      "size": 12,
+      "weight": 700,
+      "marginBottom": 4
+    },
+    "choices": {
+      "columnGap": 12
+    },
+    "choice": {
+      "borderWidth": 1,
+      "padding": [6, 10, 6, 10],
+      "opacity": 1,
+      "font": "$interface",
+      "size": 12,
+      "weight": 400,
+      "uppercase": false,
+      "columnGap": 6
+    },
+    "choiceSelected": {
+      "font": null,
+      "size": null,
+      "weight": null,
+      "uppercase": null
+    },
+    "choiceHover": {
+      "font": null,
+      "size": null,
+      "weight": null,
+      "uppercase": null,
+      "columnGap": null,
+      "text": null
+    },
+    "choiceSelectedHover": {
+      "columnGap": null,
+      "text": null
+    },
+    "radio": {
+      "fill": "#00000000",
+      "borderWidth": 1,
+      "radius": 50,
+      "padding": [0, 0, 0, 0],
+      "opacity": 1,
+      "width": 13,
+      "height": 13
+    },
+    "radioChecked": {
+      "borderWidth": 4,
+      "height": null
+    },
+    "input": {
+      "padding": [6, 8, 6, 8],
+      "opacity": 1,
+      "font": "$mono",
+      "size": 12,
+      "weight": 400,
+      "uppercase": false,
+      "usesMonoFont": true
+    },
+    "inputFocus": {
+      "font": null,
+      "size": null,
+      "weight": null,
+      "uppercase": null,
+      "usesMonoFont": null,
+      "height": null
+    },
+    "pathRow": {
+      "columnGap": 8
+    },
+    "browse": {
+      "padding": [6, 6, 6, 6],
+      "opacity": 1,
+      "font": "$interface"
+    },
+    "browseHover": {
+      "font": null,
+      "text": null,
+      "size": null,
+      "weight": null,
+      "uppercase": null,
+      "height": null
+    },
+    "actions": {
+      "columnGap": 8,
+      "marginTop": 4
+    },
+    "cancel": {
+      "padding": [8, 16, 8, 16],
+      "opacity": 1,
+      "font": "$interface",
+      "size": 12
+    },
+    "cancelHover": {
+      "font": null,
+      "size": null,
+      "text": null,
+      "weight": null,
+      "uppercase": null,
+      "height": null
+    },
+    "submit": {
+      "padding": [8, 16, 8, 16],
+      "opacity": 1,
+      "text": "#ffffff",
+      "font": "$interface",
+      "size": 12
+    },
+    "submitHover": {
+      "text": null,
+      "font": null,
+      "size": null,
+      "weight": null,
+      "uppercase": null,
+      "height": null
+    },
+    "submitDisabled": {
+      "opacity": 0.5,
+      "text": null,
+      "font": null,
+      "size": null,
+      "weight": null,
+      "uppercase": null,
+      "height": null
+    },
+    "preview": {
+      "padding": [0, 0, 0, 0],
+      "opacity": 1,
+      "height": 150
+    },
+    "previewRow": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "radius": 0,
+      "borderWidths": [0, 0, 1, 0],
+      "padding": [4, 8, 4, 8],
+      "opacity": 1,
+      "font": "$interface",
+      "size": 11,
+      "weight": 400,
+      "uppercase": false
+    },
+    "replaceConfirmation": {
+      "opacity": 1,
+      "font": "$interface",
+      "size": 12,
+      "weight": 400,
+      "uppercase": false,
+      "minHeight": 32,
+      "marginBottom": 12,
+      "columnGap": 8
+    },
+    "replaceConfirmationChecked": {
+      "font": null,
+      "size": null,
+      "weight": null,
+      "uppercase": null,
+      "minHeight": null,
+      "marginBottom": null,
+      "columnGap": null
+    },
+    "replaceMark": {
+      "border": "#ffffff",
+      "borderWidth": 0,
+      "radius": 4,
+      "padding": [0, 0, 0, 0],
+      "opacity": 1,
+      "width": 17,
+      "height": 17
+    },
+    "replaceMarkChecked": {
+      "width": null,
+      "height": null,
+      "text": "#ffffff"
+    },
+    "replaceMarkHover": {
+      "width": null,
+      "height": null
+    },
+    "error": {
+      "borderWidth": 0,
+      "opacity": 1,
+      "font": "$interface",
+      "size": 11,
+      "weight": 400,
+      "uppercase": false
+    }
+  },
+  "themes": {
+    "retro": {
+      "common": {
+        "dialog": {
+          "borderWidth": 4,
+          "radius": 12,
+          "padding": [16, 16, 16, 16]
+        },
+        "title": {
+          "fill": "#487bdb",
+          "border": "#ffffff",
+          "padding": [4, 8, 4, 8],
+          "text": "#ffffff",
+          "size": 14,
+          "weight": 900,
+          "uppercase": true,
+          "marginBottom": 16
+        },
+        "label": {
+          "fill": "#00000000",
+          "radius": 0,
+          "padding": [0, 0, 0, 0],
+          "text": "$text",
+          "uppercase": true
+        },
+        "choice": {
+          "radius": 6,
+          "text": "$text"
+        },
+        "choiceHover": {
+          "border": "#487bdb"
+        },
+        "choiceSelectedHover": {
+          "border": "#487bdb"
+        },
+        "radioChecked": {
+          "border": "#487bdb"
+        },
+        "input": {
+          "borderWidth": 0,
+          "radius": 6,
+          "shadows": [
+            {
+              "color": "#0000000f",
+              "x": 0,
+              "y": 1,
+              "blur": 2,
+              "spread": 0,
+              "inset": true
+            }
+          ],
+          "text": "$text",
+          "height": 26
+        },
+        "inputFocus": {
+          "shadows": [
+            {
+              "color": "#4779d93d",
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 2
+            }
+          ],
+          "border": "#487bdb"
+        },
+        "browse": {
+          "borderWidth": 2,
+          "radius": 0,
+          "text": "$text",
+          "size": 10,
+          "weight": 400,
+          "uppercase": true,
+          "height": 27
+        },
+        "cancel": {
+          "borderWidth": 0,
+          "radius": 6,
+          "shadows": [
+            {
+              "color": "#00000029",
+              "x": 0,
+              "y": 2,
+              "blur": 6,
+              "spread": 0
+            }
+          ],
+          "text": "$text",
+          "weight": 700,
+          "uppercase": true,
+          "height": 30
+        },
+        "submit": {
+          "fill": "#487bdb",
+          "border": "#487bdb",
+          "borderWidth": 0,
+          "radius": 6,
+          "shadows": [
+            {
+              "color": "#00000029",
+              "x": 0,
+              "y": 2,
+              "blur": 6,
+              "spread": 0
+            }
+          ],
+          "weight": 700,
+          "uppercase": true,
+          "height": 30
+        },
+        "submitHover": {
+          "opacity": 0.9,
+          "fill": "#3d69bc"
+        },
+        "preview": {
+          "borderWidth": 0,
+          "radius": 6
+        },
+        "replaceConfirmation": {
+          "fill": "#00000000",
+          "borderWidth": 0,
+          "radius": 0,
+          "padding": [0, 0, 0, 0],
+          "text": "$text"
+        },
+        "replaceMarkChecked": {
+          "border": "#487bdb",
+          "fill": "#487bdb"
+        },
+        "replaceMarkHover": {
+          "border": "#487bdb"
+        },
+        "error": {
+          "fill": "#00000000",
+          "border": "#dc3545",
+          "radius": 0,
+          "padding": [0, 0, 0, 0],
+          "text": "#dc3545"
+        }
+      },
+      "light": {
+        "dialog": {
+          "fill": "#ffffffcc",
+          "border": "#ffffff33",
+          "shadows": [
+            {
+              "color": "#00000033",
+              "x": 0,
+              "y": 16,
+              "blur": 48,
+              "spread": 0
+            }
+          ]
+        },
+        "label": {
+          "border": "#373737"
+        },
+        "choice": {
+          "fill": "#ffffff",
+          "border": "#f3f3f3"
+        },
+        "choiceHover": {
+          "fill": "#e0e0e0"
+        },
+        "choiceSelectedHover": {
+          "fill": "#e0e0e0"
+        },
+        "radio": {
+          "border": "#707070"
+        },
+        "input": {
+          "fill": "#ffffff",
+          "border": "#373737"
+        },
+        "browse": {
+          "fill": "#e0e0e0",
+          "border": "#373737",
+          "shadows": [
+            {
+              "color": "#373737",
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0
+            }
+          ]
+        },
+        "browseHover": {
+          "fill": "#ffffff",
+          "shadows": [
+            {
+              "color": "#373737",
+              "x": 3,
+              "y": 3,
+              "blur": 0,
+              "spread": 0
+            }
+          ]
+        },
+        "cancel": {
+          "fill": "#e0e0e0",
+          "border": "#373737"
+        },
+        "cancelHover": {
+          "fill": "#ffffff"
+        },
+        "submitDisabled": {
+          "shadows": [
+            {
+              "color": "#373737",
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0
+            }
+          ]
+        },
+        "preview": {
+          "fill": "#ffffff",
+          "border": "#373737"
+        },
+        "previewRow": {
+          "border": "#f3f3f3",
+          "text": "#707070"
+        },
+        "replaceConfirmation": {
+          "border": "#373737"
+        },
+        "replaceMark": {
+          "fill": "#ffffff"
+        },
+        "backdrop": {
+          "fill": "#00000073"
+        }
+      },
+      "dark": {
+        "dialog": {
+          "fill": "#171717",
+          "border": "#3d3d3d",
+          "shadows": [
+            {
+              "color": "#00000094",
+              "x": 0,
+              "y": 18,
+              "blur": 42,
+              "spread": 0
+            }
+          ]
+        },
+        "label": {
+          "border": "#ededed"
+        },
+        "choice": {
+          "fill": "#202020",
+          "border": "#454545"
+        },
+        "choiceHover": {
+          "fill": "#383838"
+        },
+        "choiceSelectedHover": {
+          "fill": "#383838"
+        },
+        "radio": {
+          "border": "#a0a0a0"
+        },
+        "input": {
+          "fill": "#202020",
+          "border": "#ededed"
+        },
+        "browse": {
+          "fill": "#383838",
+          "border": "#000000",
+          "shadows": [
+            {
+              "color": "#000000",
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0
+            }
+          ]
+        },
+        "browseHover": {
+          "fill": "#202020",
+          "shadows": [
+            {
+              "color": "#000000",
+              "x": 3,
+              "y": 3,
+              "blur": 0,
+              "spread": 0
+            }
+          ]
+        },
+        "cancel": {
+          "fill": "#383838",
+          "border": "#ededed"
+        },
+        "cancelHover": {
+          "fill": "#202020"
+        },
+        "submitDisabled": {
+          "shadows": [
+            {
+              "color": "#000000",
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0
+            }
+          ]
+        },
+        "preview": {
+          "fill": "#202020",
+          "border": "#ededed"
+        },
+        "previewRow": {
+          "border": "#454545",
+          "text": "#a0a0a0"
+        },
+        "replaceConfirmation": {
+          "border": "#ededed"
+        },
+        "replaceMark": {
+          "fill": "#202020"
+        },
+        "backdrop": {
+          "fill": "#000000a3"
+        }
+      }
+    },
+    "mica": {
+      "common": {
+        "dialog": {
+          "borderWidth": 4,
+          "radius": 16,
+          "padding": [16, 16, 16, 16]
+        },
+        "title": {
+          "fill": "#487bdb",
+          "border": "#ffffff",
+          "padding": [4, 8, 4, 8],
+          "text": "#ffffff",
+          "size": 14,
+          "weight": 900,
+          "uppercase": true,
+          "marginBottom": 16
+        },
+        "label": {
+          "fill": "#00000000",
+          "radius": 0,
+          "padding": [0, 0, 0, 0],
+          "uppercase": true
+        },
+        "choice": {
+          "radius": 6
+        },
+        "choiceHover": {
+          "border": "#487bdb"
+        },
+        "choiceSelectedHover": {
+          "border": "#487bdb"
+        },
+        "radioChecked": {
+          "border": "#487bdb"
+        },
+        "input": {
+          "borderWidth": 0,
+          "radius": 6,
+          "shadows": [
+            {
+              "color": "#0000000f",
+              "x": 0,
+              "y": 1,
+              "blur": 2,
+              "spread": 0,
+              "inset": true
+            }
+          ],
+          "height": 26
+        },
+        "inputFocus": {
+          "shadows": [
+            {
+              "color": "#4779d93d",
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 2
+            }
+          ],
+          "border": "#487bdb"
+        },
+        "browse": {
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            {
+              "color": "#0000000d",
+              "x": 0,
+              "y": 1,
+              "blur": 2,
+              "spread": 0
+            }
+          ],
+          "text": "$text",
+          "size": 10,
+          "weight": 400,
+          "uppercase": true,
+          "height": 28
+        },
+        "cancel": {
+          "borderWidth": 0,
+          "radius": 6,
+          "shadows": [
+            {
+              "color": "#00000029",
+              "x": 0,
+              "y": 2,
+              "blur": 6,
+              "spread": 0
+            }
+          ],
+          "weight": 700,
+          "uppercase": true,
+          "height": 32
+        },
+        "submit": {
+          "fill": "#487bdb",
+          "border": "#487bdb",
+          "borderWidth": 0,
+          "radius": 6,
+          "shadows": [
+            {
+              "color": "#00000029",
+              "x": 0,
+              "y": 2,
+              "blur": 6,
+              "spread": 0
+            }
+          ],
+          "weight": 700,
+          "uppercase": true,
+          "height": 32
+        },
+        "submitHover": {
+          "opacity": 0.9,
+          "fill": "#3d69bc"
+        },
+        "preview": {
+          "borderWidth": 0,
+          "radius": 6
+        },
+        "replaceConfirmation": {
+          "fill": "#00000000",
+          "borderWidth": 0,
+          "radius": 0,
+          "padding": [0, 0, 0, 0]
+        },
+        "replaceMarkChecked": {
+          "border": "#487bdb",
+          "fill": "#487bdb"
+        },
+        "replaceMarkHover": {
+          "border": "#487bdb"
+        },
+        "error": {
+          "fill": "#00000000",
+          "border": "#dc3545",
+          "radius": 0,
+          "padding": [0, 0, 0, 0],
+          "text": "#dc3545"
+        }
+      },
+      "light": {
+        "dialog": {
+          "fill": "#ffffffcc",
+          "border": "#ffffff33",
+          "shadows": [
+            {
+              "color": "#00000033",
+              "x": 0,
+              "y": 16,
+              "blur": 48,
+              "spread": 0
+            }
+          ]
+        },
+        "label": {
+          "border": "#373737",
+          "text": "$text"
+        },
+        "choice": {
+          "fill": "#ffffff",
+          "border": "#f3f3f3",
+          "text": "$text"
+        },
+        "choiceHover": {
+          "fill": "#e0e0e0"
+        },
+        "choiceSelectedHover": {
+          "fill": "#e0e0e0"
+        },
+        "radio": {
+          "border": "#707070"
+        },
+        "input": {
+          "fill": "#ffffff",
+          "border": "#373737",
+          "text": "$text"
+        },
+        "browse": {
+          "fill": "#ffffff66",
+          "border": "#82828233"
+        },
+        "browseHover": {
+          "fill": "#ffffffb3",
+          "border": "#80808066"
+        },
+        "cancel": {
+          "fill": "#e0e0e0",
+          "border": "#373737",
+          "text": "$text"
+        },
+        "cancelHover": {
+          "fill": "#ffffff"
+        },
+        "submitDisabled": {
+          "shadows": [
+            {
+              "color": "#00000000",
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0
+            }
+          ]
+        },
+        "preview": {
+          "fill": "#ffffff",
+          "border": "#373737"
+        },
+        "previewRow": {
+          "border": "#f3f3f3",
+          "text": "#707070"
+        },
+        "replaceConfirmation": {
+          "border": "#373737",
+          "text": "$text"
+        },
+        "replaceMark": {
+          "fill": "#ffffff"
+        },
+        "backdrop": {
+          "fill": "#00000033"
+        }
+      },
+      "dark": {
+        "dialog": {
+          "fill": "#181a20e0",
+          "border": "#ffffff24",
+          "shadows": [
+            {
+              "color": "#ffffff14",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#00000075",
+              "x": 0,
+              "y": 22,
+              "blur": 54,
+              "spread": 0
+            }
+          ]
+        },
+        "label": {
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "choice": {
+          "fill": "#ffffff1f",
+          "border": "#ffffff1a",
+          "text": "#f6f7fb"
+        },
+        "choiceHover": {
+          "fill": "#ffffff1c"
+        },
+        "choiceSelectedHover": {
+          "fill": "#ffffff1c"
+        },
+        "radio": {
+          "border": "#c7ccd8"
+        },
+        "input": {
+          "fill": "#ffffff1f",
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "browse": {
+          "fill": "#ffffff0d",
+          "border": "#ffffff1f"
+        },
+        "browseHover": {
+          "fill": "#ffffff1f",
+          "border": "#ffffff33"
+        },
+        "cancel": {
+          "fill": "#ffffff1c",
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "cancelHover": {
+          "fill": "#ffffff1f"
+        },
+        "submitDisabled": {
+          "shadows": [
+            {
+              "color": "#00000038",
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0
+            }
+          ]
+        },
+        "preview": {
+          "fill": "#ffffff1f",
+          "border": "#f6f7fb"
+        },
+        "previewRow": {
+          "border": "#ffffff1a",
+          "text": "#c7ccd8"
+        },
+        "replaceConfirmation": {
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "replaceMark": {
+          "fill": "#ffffff1f"
+        },
+        "backdrop": {
+          "fill": "#00000094"
+        }
+      }
+    },
+    "acrylic": {
+      "common": {
+        "dialog": {
+          "borderWidth": 4,
+          "radius": 16,
+          "padding": [16, 16, 16, 16]
+        },
+        "title": {
+          "fill": "#487bdb",
+          "border": "#ffffff",
+          "padding": [4, 8, 4, 8],
+          "text": "#ffffff",
+          "size": 14,
+          "weight": 900,
+          "uppercase": true,
+          "marginBottom": 16
+        },
+        "label": {
+          "fill": "#00000000",
+          "radius": 0,
+          "padding": [0, 0, 0, 0],
+          "uppercase": true
+        },
+        "choice": {
+          "radius": 6
+        },
+        "choiceHover": {
+          "border": "#487bdb"
+        },
+        "choiceSelectedHover": {
+          "border": "#487bdb"
+        },
+        "radioChecked": {
+          "border": "#487bdb"
+        },
+        "input": {
+          "borderWidth": 0,
+          "radius": 6,
+          "shadows": [
+            {
+              "color": "#0000000f",
+              "x": 0,
+              "y": 1,
+              "blur": 2,
+              "spread": 0,
+              "inset": true
+            }
+          ],
+          "height": 26
+        },
+        "inputFocus": {
+          "shadows": [
+            {
+              "color": "#4779d93d",
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 2
+            }
+          ],
+          "border": "#487bdb"
+        },
+        "browse": {
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            {
+              "color": "#0000000d",
+              "x": 0,
+              "y": 1,
+              "blur": 2,
+              "spread": 0
+            }
+          ],
+          "text": "$text",
+          "size": 10,
+          "weight": 400,
+          "uppercase": true,
+          "height": 28
+        },
+        "cancel": {
+          "borderWidth": 0,
+          "radius": 6,
+          "shadows": [
+            {
+              "color": "#00000029",
+              "x": 0,
+              "y": 2,
+              "blur": 6,
+              "spread": 0
+            }
+          ],
+          "weight": 700,
+          "uppercase": true,
+          "height": 32
+        },
+        "submit": {
+          "fill": "#487bdb",
+          "border": "#487bdb",
+          "borderWidth": 0,
+          "radius": 6,
+          "shadows": [
+            {
+              "color": "#00000029",
+              "x": 0,
+              "y": 2,
+              "blur": 6,
+              "spread": 0
+            }
+          ],
+          "weight": 700,
+          "uppercase": true,
+          "height": 32
+        },
+        "submitHover": {
+          "opacity": 0.9,
+          "fill": "#3d69bc"
+        },
+        "preview": {
+          "borderWidth": 0,
+          "radius": 6
+        },
+        "replaceConfirmation": {
+          "fill": "#00000000",
+          "borderWidth": 0,
+          "radius": 0,
+          "padding": [0, 0, 0, 0]
+        },
+        "replaceMarkChecked": {
+          "border": "#487bdb",
+          "fill": "#487bdb"
+        },
+        "replaceMarkHover": {
+          "border": "#487bdb"
+        },
+        "error": {
+          "fill": "#00000000",
+          "border": "#dc3545",
+          "radius": 0,
+          "padding": [0, 0, 0, 0],
+          "text": "#dc3545"
+        }
+      },
+      "light": {
+        "dialog": {
+          "fill": "#ffffffcc",
+          "border": "#ffffff33",
+          "shadows": [
+            {
+              "color": "#00000033",
+              "x": 0,
+              "y": 16,
+              "blur": 48,
+              "spread": 0
+            }
+          ]
+        },
+        "label": {
+          "border": "#373737",
+          "text": "$text"
+        },
+        "choice": {
+          "fill": "#ffffff",
+          "border": "#f3f3f3",
+          "text": "$text"
+        },
+        "choiceHover": {
+          "fill": "#e0e0e0"
+        },
+        "choiceSelectedHover": {
+          "fill": "#e0e0e0"
+        },
+        "radio": {
+          "border": "#707070"
+        },
+        "input": {
+          "fill": "#ffffff",
+          "border": "#373737",
+          "text": "$text"
+        },
+        "browse": {
+          "fill": "#ffffff52",
+          "border": "#82828233"
+        },
+        "browseHover": {
+          "fill": "#ffffff9e",
+          "border": "#80808066"
+        },
+        "cancel": {
+          "fill": "#e0e0e0",
+          "border": "#373737",
+          "text": "$text"
+        },
+        "cancelHover": {
+          "fill": "#ffffff"
+        },
+        "submitDisabled": {
+          "shadows": [
+            {
+              "color": "#00000000",
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0
+            }
+          ]
+        },
+        "preview": {
+          "fill": "#ffffff",
+          "border": "#373737"
+        },
+        "previewRow": {
+          "border": "#f3f3f3",
+          "text": "#707070"
+        },
+        "replaceConfirmation": {
+          "border": "#373737",
+          "text": "$text"
+        },
+        "replaceMark": {
+          "fill": "#ffffff"
+        },
+        "backdrop": {
+          "fill": "#00000033"
+        }
+      },
+      "dark": {
+        "dialog": {
+          "fill": "#14161cd1",
+          "border": "#ffffff1f",
+          "shadows": [
+            {
+              "color": "#ffffff0f",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#00000085",
+              "x": 0,
+              "y": 24,
+              "blur": 60,
+              "spread": 0
+            }
+          ]
+        },
+        "label": {
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "choice": {
+          "fill": "#ffffff1b",
+          "border": "#ffffff17",
+          "text": "#f6f7fb"
+        },
+        "choiceHover": {
+          "fill": "#ffffff1a"
+        },
+        "choiceSelectedHover": {
+          "fill": "#ffffff1a"
+        },
+        "radio": {
+          "border": "#c7ccd8"
+        },
+        "input": {
+          "fill": "#ffffff1b",
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "browse": {
+          "fill": "#ffffff0a",
+          "border": "#ffffff1f"
+        },
+        "browseHover": {
+          "fill": "#ffffff1a",
+          "border": "#ffffff33"
+        },
+        "cancel": {
+          "fill": "#ffffff1a",
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "cancelHover": {
+          "fill": "#ffffff1b"
+        },
+        "submitDisabled": {
+          "shadows": [
+            {
+              "color": "#00000033",
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0
+            }
+          ]
+        },
+        "preview": {
+          "fill": "#ffffff1b",
+          "border": "#f6f7fb"
+        },
+        "previewRow": {
+          "border": "#ffffff17",
+          "text": "#c7ccd8"
+        },
+        "replaceConfirmation": {
+          "border": "#f6f7fb",
+          "text": "#f6f7fb"
+        },
+        "replaceMark": {
+          "fill": "#ffffff1b"
+        },
+        "backdrop": {
+          "fill": "#0000009e"
+        }
+      }
+    },
+    "liquid-glass": {
+      "common": {
+        "dialog": {
+          "borderWidth": 1,
+          "radius": 16,
+          "padding": [18, 20, 18, 20],
+          "backdropBlur": 0.8,
+          "backdropBlurOpacity": 0.14
+        },
+        "title": {
+          "padding": [0, 4, 0, 4],
+          "size": 17,
+          "weight": 700,
+          "uppercase": false,
+          "lineHeight": 1.35,
+          "marginBottom": 14
+        },
+        "label": {
+          "radius": 4,
+          "padding": [0, 4, 0, 4],
+          "uppercase": false
+        },
+        "choice": {
+          "radius": 10
+        },
+        "radioChecked": {
+          "border": "#0a84ff"
+        },
+        "input": {
+          "borderWidth": 1,
+          "radius": 10,
+          "height": 28
+        },
+        "inputFocus": {
+          "border": "#0a84ff",
+          "shadows": [
+            {
+              "color": "#0886ff3d",
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 2
+            }
+          ]
+        },
+        "browse": {
+          "borderWidth": 1,
+          "radius": 10,
+          "size": 12,
+          "weight": 600,
+          "uppercase": false,
+          "height": 30
+        },
+        "cancel": {
+          "borderWidth": 1,
+          "radius": 10,
+          "weight": 600,
+          "uppercase": false,
+          "height": 34
+        },
+        "submit": {
+          "fill": "#0071e3",
+          "border": "#0071e3",
+          "borderWidth": 1,
+          "radius": 10,
+          "weight": 600,
+          "uppercase": false,
+          "height": 34
+        },
+        "submitHover": {
+          "fill": "#0064c4"
+        },
+        "preview": {
+          "borderWidth": 1,
+          "radius": 10
+        },
+        "replaceConfirmation": {
+          "borderWidth": 1,
+          "radius": 10,
+          "padding": [5, 8, 5, 8]
+        },
+        "replaceMarkChecked": {
+          "border": "#0071e3",
+          "fill": "#0071e3",
+          "fillOpacity": null
+        },
+        "replaceMarkHover": {
+          "border": "#0a84ff"
+        },
+        "error": {
+          "radius": 4,
+          "padding": [0, 4, 0, 4]
+        },
+        "backdrop": {
+          "fill": "#00000000"
+        }
+      },
+      "light": {
+        "dialog": {
+          "fill": "#ffffff45",
+          "border": "#3a3a421f",
+          "shadows": [
+            {
+              "color": "#ffffffa6",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#141d3b1a",
+              "x": 0,
+              "y": 4,
+              "blur": 12,
+              "spread": 0
+            }
+          ],
+          "fillOpacity": [
+            {
+              "percent": 0,
+              "color": "#ffffff3d"
+            },
+            {
+              "percent": 65,
+              "color": "#ffffff45"
+            },
+            {
+              "percent": 100,
+              "color": "#ffffff49"
+            }
+          ]
+        },
+        "title": {
+          "fill": "#ffffffc7",
+          "border": "#111217",
+          "text": "#111217"
+        },
+        "label": {
+          "fill": "#ffffffc7",
+          "border": "#111217",
+          "text": "#111217"
+        },
+        "choice": {
+          "fill": "#ffffffb8",
+          "border": "#3a3a421f",
+          "shadows": [
+            {
+              "color": "#00000008",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff80",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            }
+          ],
+          "text": "#111217"
+        },
+        "choiceSelected": {
+          "fill": "#d7ebffc1",
+          "border": "#0f7eef9c"
+        },
+        "choiceHover": {
+          "fill": "#ffffffe0",
+          "border": "#3c3c4133"
+        },
+        "choiceSelectedHover": {
+          "fill": "#cbe6ffe6",
+          "border": "#3c3c4133"
+        },
+        "radio": {
+          "border": "#636366"
+        },
+        "input": {
+          "fill": "#ffffffb8",
+          "border": "#3a3a421f",
+          "shadows": [
+            {
+              "color": "#00000008",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff80",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            }
+          ],
+          "text": "#111217"
+        },
+        "browse": {
+          "fill": "#ffffffb8",
+          "border": "#3a3a421f",
+          "shadows": [
+            {
+              "color": "#00000008",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff80",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            }
+          ],
+          "text": "#111217"
+        },
+        "browseHover": {
+          "fill": "#ffffffe0",
+          "border": "#3c3c4133"
+        },
+        "cancel": {
+          "fill": "#ffffffb8",
+          "border": "#3a3a421f",
+          "shadows": [
+            {
+              "color": "#00000008",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff80",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            }
+          ],
+          "text": "#111217"
+        },
+        "cancelHover": {
+          "fill": "#ffffffe0",
+          "border": "#3c3c4133"
+        },
+        "submit": {
+          "shadows": [
+            {
+              "color": "#00000008",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff80",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            }
+          ]
+        },
+        "preview": {
+          "fill": "#ffffffb8",
+          "border": "#3a3a421f",
+          "shadows": [
+            {
+              "color": "#00000008",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff80",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            }
+          ]
+        },
+        "previewRow": {
+          "border": "#ffffff80",
+          "text": "#111217"
+        },
+        "replaceConfirmation": {
+          "fill": "#ffffffb8",
+          "border": "#3a3a421f",
+          "shadows": [
+            {
+              "color": "#00000008",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff80",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            }
+          ],
+          "text": "#111217"
+        },
+        "replaceConfirmationChecked": {
+          "fill": "#d7ebffc1",
+          "border": "#0f7eef9c"
+        },
+        "replaceMark": {
+          "fill": "#ffffffeb",
+          "fillOpacity": [
+            {
+              "percent": 0,
+              "color": "#00000000"
+            },
+            {
+              "percent": 65,
+              "color": "#ffffffeb"
+            },
+            {
+              "percent": 71,
+              "color": "#ffffff"
+            },
+            {
+              "percent": 100,
+              "color": "#ffffff"
+            }
+          ]
+        },
+        "error": {
+          "fill": "#ffffffc7",
+          "border": "#8f1535",
+          "text": "#8f1535"
+        }
+      },
+      "dark": {
+        "dialog": {
+          "fill": "#0f121854",
+          "border": "#ffffff14",
+          "shadows": [
+            {
+              "color": "#ffffff29",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#0000003d",
+              "x": 0,
+              "y": 4,
+              "blur": 12,
+              "spread": 0
+            }
+          ],
+          "fillOpacity": [
+            {
+              "percent": 0,
+              "color": "#1111174d"
+            },
+            {
+              "percent": 65,
+              "color": "#0f121854"
+            },
+            {
+              "percent": 100,
+              "color": "#11111758"
+            }
+          ]
+        },
+        "title": {
+          "fill": "#0f1218c7",
+          "border": "#f9faff",
+          "text": "#f9faff"
+        },
+        "label": {
+          "fill": "#0f1218c7",
+          "border": "#f9faff",
+          "text": "#f9faff"
+        },
+        "choice": {
+          "fill": "#21232ec2",
+          "border": "#ffffff14",
+          "shadows": [
+            {
+              "color": "#00000026",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff14",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            }
+          ],
+          "text": "#f9faff"
+        },
+        "choiceSelected": {
+          "fill": "#1e334dc9",
+          "border": "#178bff98"
+        },
+        "choiceHover": {
+          "fill": "#303441e6",
+          "border": "#ffffff29"
+        },
+        "choiceSelectedHover": {
+          "fill": "#284568eb",
+          "border": "#ffffff29"
+        },
+        "radio": {
+          "border": "#a1a1a6"
+        },
+        "input": {
+          "fill": "#21232ec2",
+          "border": "#ffffff14",
+          "shadows": [
+            {
+              "color": "#00000026",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff14",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            }
+          ],
+          "text": "#f9faff"
+        },
+        "browse": {
+          "fill": "#21232ec2",
+          "border": "#ffffff14",
+          "shadows": [
+            {
+              "color": "#00000026",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff14",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            }
+          ],
+          "text": "#f9faff"
+        },
+        "browseHover": {
+          "fill": "#303441e6",
+          "border": "#ffffff29"
+        },
+        "cancel": {
+          "fill": "#21232ec2",
+          "border": "#ffffff14",
+          "shadows": [
+            {
+              "color": "#00000026",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff14",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            }
+          ],
+          "text": "#f9faff"
+        },
+        "cancelHover": {
+          "fill": "#303441e6",
+          "border": "#ffffff29"
+        },
+        "submit": {
+          "shadows": [
+            {
+              "color": "#00000026",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff14",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            }
+          ]
+        },
+        "preview": {
+          "fill": "#21232ec2",
+          "border": "#ffffff14",
+          "shadows": [
+            {
+              "color": "#00000026",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff14",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            }
+          ]
+        },
+        "previewRow": {
+          "border": "#ffffff0f",
+          "text": "#f9faff"
+        },
+        "replaceConfirmation": {
+          "fill": "#21232ec2",
+          "border": "#ffffff14",
+          "shadows": [
+            {
+              "color": "#00000026",
+              "x": 0,
+              "y": -1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            },
+            {
+              "color": "#ffffff14",
+              "x": 0,
+              "y": 1,
+              "blur": 0,
+              "spread": 0,
+              "inset": true
+            }
+          ],
+          "text": "#f9faff"
+        },
+        "replaceConfirmationChecked": {
+          "fill": "#1e334dc9",
+          "border": "#178bff98"
+        },
+        "replaceMark": {
+          "fill": "#2d303afa",
+          "fillOpacity": [
+            {
+              "percent": 0,
+              "color": "#00000000"
+            },
+            {
+              "percent": 65,
+              "color": "#2d303afa"
+            },
+            {
+              "percent": 67,
+              "color": "#2d303a"
+            },
+            {
+              "percent": 100,
+              "color": "#2d303a"
+            }
+          ]
+        },
+        "error": {
+          "fill": "#0f1218c7",
+          "border": "#ffb8c8",
+          "text": "#ffb8c8"
+        }
+      }
+    },
+    "macos": {
+      "common": {
+        "dialog": {
+          "borderWidth": 1,
+          "radius": 14,
+          "padding": [18, 20, 18, 20]
+        },
+        "title": {
+          "fill": "#00000000",
+          "padding": [0, 0, 0, 0],
+          "text": "$text",
+          "size": 17,
+          "weight": 700,
+          "uppercase": false,
+          "lineHeight": 1.35,
+          "marginBottom": 14
+        },
+        "label": {
+          "fill": "#00000000",
+          "radius": 0,
+          "padding": [0, 0, 0, 0],
+          "text": "$text",
+          "uppercase": false
+        },
+        "choice": {
+          "radius": 8,
+          "text": "$text"
+        },
+        "radioChecked": {
+          "border": "#0a84ff"
+        },
+        "input": {
+          "borderWidth": 1,
+          "radius": 8,
+          "text": "$text",
+          "height": 28
+        },
+        "inputFocus": {
+          "border": "#0a84ff",
+          "shadows": [
+            {
+              "color": "#0886ff3d",
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 2
+            }
+          ]
+        },
+        "browse": {
+          "borderWidth": 1,
+          "radius": 8,
+          "text": "$text",
+          "size": 12,
+          "weight": 600,
+          "uppercase": false,
+          "height": 30
+        },
+        "cancel": {
+          "borderWidth": 1,
+          "radius": 8,
+          "text": "$text",
+          "weight": 600,
+          "uppercase": false,
+          "height": 34
+        },
+        "submit": {
+          "borderWidth": 1,
+          "radius": 8,
+          "weight": 600,
+          "uppercase": false,
+          "height": 34
+        },
+        "submitHover": {
+          "fill": "#3395ff"
+        },
+        "preview": {
+          "borderWidth": 1,
+          "radius": 8
+        },
+        "previewRow": {
+          "border": "#ffffffa3"
+        },
+        "replaceConfirmation": {
+          "borderWidth": 1,
+          "radius": 8,
+          "padding": [5, 8, 5, 8],
+          "text": "$text"
+        },
+        "replaceMarkChecked": {
+          "border": "#0a84ff",
+          "fill": "#0a84ff"
+        },
+        "replaceMarkHover": {
+          "border": "#0a84ff"
+        },
+        "error": {
+          "fill": "#00000000",
+          "border": "#dc3545",
+          "radius": 0,
+          "padding": [0, 0, 0, 0],
+          "text": "#dc3545"
+        }
+      },
+      "light": {
+        "dialog": {
+          "fill": "#fffffff2",
+          "border": "#ffffffa8",
+          "shadows": [
+            {
+              "color": "#00000033",
+              "x": 0,
+              "y": 10,
+              "blur": 40,
+              "spread": 0
+            }
+          ]
+        },
+        "title": {
+          "border": "#1d1d1f"
+        },
+        "label": {
+          "border": "#1d1d1f"
+        },
+        "choice": {
+          "fill": "#ffffffc7",
+          "border": "#3b3b4438"
+        },
+        "choiceSelected": {
+          "fill": "#dbecffce",
+          "border": "#1179e4a7"
+        },
+        "choiceHover": {
+          "fill": "#fffffff2",
+          "border": "#0983ff52"
+        },
+        "choiceSelectedHover": {
+          "fill": "#cee7fff4",
+          "border": "#0983ff52"
+        },
+        "radio": {
+          "border": "#636366"
+        },
+        "input": {
+          "fill": "#ffffffc7",
+          "border": "#3b3b4438"
+        },
+        "browse": {
+          "fill": "#ffffffc7",
+          "border": "#3b3b4438"
+        },
+        "browseHover": {
+          "fill": "#fffffff2",
+          "border": "#0983ff52"
+        },
+        "cancel": {
+          "fill": "#ffffffc7",
+          "border": "#3b3b4438"
+        },
+        "cancelHover": {
+          "fill": "#fffffff2",
+          "border": "#0983ff52"
+        },
+        "submit": {
+          "fill": "#0a84ff",
+          "border": "#086fe5eb"
+        },
+        "preview": {
+          "fill": "#ffffffc7",
+          "border": "#3b3b4438"
+        },
+        "previewRow": {
+          "text": "#636366"
+        },
+        "replaceConfirmation": {
+          "fill": "#ffffffc7",
+          "border": "#3b3b4438"
+        },
+        "replaceConfirmationChecked": {
+          "fill": "#dbecffce",
+          "border": "#1179e4a7"
+        },
+        "replaceMark": {
+          "fill": "#ffffffe6"
+        },
+        "backdrop": {
+          "fill": "#0000002e"
+        }
+      },
+      "dark": {
+        "dialog": {
+          "fill": "#1e1e1ecc",
+          "border": "#ffffff1a",
+          "shadows": [
+            {
+              "color": "#00000073",
+              "x": 0,
+              "y": 10,
+              "blur": 40,
+              "spread": 0
+            }
+          ]
+        },
+        "title": {
+          "border": "#f5f5f7"
+        },
+        "label": {
+          "border": "#f5f5f7"
+        },
+        "choice": {
+          "fill": "#4a4c55d1",
+          "border": "#ffffff2e"
+        },
+        "choiceSelected": {
+          "fill": "#41546ed7",
+          "border": "#2993ffa3"
+        },
+        "choiceHover": {
+          "fill": "#565963e6",
+          "border": "#70bfff80"
+        },
+        "choiceSelectedHover": {
+          "fill": "#476283eb",
+          "border": "#70bfff80"
+        },
+        "radio": {
+          "border": "#a8abb4"
+        },
+        "input": {
+          "fill": "#4a4c55d1",
+          "border": "#ffffff2e"
+        },
+        "browse": {
+          "fill": "#4a4c55d1",
+          "border": "#ffffff2e"
+        },
+        "browseHover": {
+          "fill": "#565963e6",
+          "border": "#70bfff80"
+        },
+        "cancel": {
+          "fill": "#4a4c55d1",
+          "border": "#ffffff2e"
+        },
+        "cancelHover": {
+          "fill": "#565963e6",
+          "border": "#70bfff80"
+        },
+        "submit": {
+          "fill": "#0b84ffd9",
+          "border": "#6fbeff9e"
+        },
+        "preview": {
+          "fill": "#4a4c55d1",
+          "border": "#ffffff2e"
+        },
+        "previewRow": {
+          "text": "#a8abb4"
+        },
+        "replaceConfirmation": {
+          "fill": "#4a4c55d1",
+          "border": "#ffffff2e"
+        },
+        "replaceConfirmationChecked": {
+          "fill": "#41546ed7",
+          "border": "#2993ffa3"
+        },
+        "replaceMark": {
+          "fill": "#35363ec7"
+        },
+        "backdrop": {
+          "fill": "#0000005c"
+        }
+      }
+    },
+    "scifi": {
+      "common": {
+        "dialog": {
+          "borderWidth": 4,
+          "radius": 12,
+          "padding": [16, 16, 16, 16],
+          "shadows": [
+            {
+              "color": "#00000033",
+              "x": 0,
+              "y": 16,
+              "blur": 48,
+              "spread": 0
+            }
+          ]
+        },
+        "title": {
+          "border": "#ffffff",
+          "padding": [4, 8, 4, 8],
+          "text": "#ffffff",
+          "size": 14,
+          "weight": 900,
+          "uppercase": true,
+          "marginBottom": 16
+        },
+        "label": {
+          "fill": "#00000000",
+          "radius": 0,
+          "padding": [0, 0, 0, 0],
+          "text": "$text",
+          "uppercase": true
+        },
+        "choice": {
+          "radius": 6,
+          "text": "$text"
+        },
+        "input": {
+          "borderWidth": 0,
+          "radius": 6,
+          "shadows": [
+            {
+              "color": "#0000000f",
+              "x": 0,
+              "y": 1,
+              "blur": 2,
+              "spread": 0,
+              "inset": true
+            }
+          ],
+          "text": "$text",
+          "height": 26
+        },
+        "browse": {
+          "borderWidth": 1,
+          "radius": 9,
+          "text": "$text",
+          "size": 10,
+          "weight": 400,
+          "uppercase": true,
+          "height": 28
+        },
+        "cancel": {
+          "borderWidth": 0,
+          "radius": 6,
+          "shadows": [
+            {
+              "color": "#00000029",
+              "x": 0,
+              "y": 2,
+              "blur": 6,
+              "spread": 0
+            }
+          ],
+          "text": "$text",
+          "weight": 700,
+          "uppercase": true,
+          "height": 32
+        },
+        "submit": {
+          "borderWidth": 0,
+          "radius": 6,
+          "shadows": [
+            {
+              "color": "#00000029",
+              "x": 0,
+              "y": 2,
+              "blur": 6,
+              "spread": 0
+            }
+          ],
+          "weight": 700,
+          "uppercase": true,
+          "height": 32
+        },
+        "submitHover": {
+          "opacity": 0.9
+        },
+        "preview": {
+          "borderWidth": 0,
+          "radius": 6
+        },
+        "replaceConfirmation": {
+          "fill": "#00000000",
+          "borderWidth": 0,
+          "radius": 0,
+          "padding": [0, 0, 0, 0],
+          "text": "$text"
+        },
+        "error": {
+          "fill": "#00000000",
+          "border": "#dc3545",
+          "radius": 0,
+          "padding": [0, 0, 0, 0],
+          "text": "#dc3545"
+        },
+        "backdrop": {
+          "fill": "#00000073"
+        }
+      },
+      "light": {
+        "dialog": {
+          "fill": "#ffffffcc",
+          "border": "#ffffff33"
+        },
+        "title": {
+          "fill": "#2de9b8"
+        },
+        "label": {
+          "border": "#0a2746"
+        },
+        "choice": {
+          "fill": "#fffffff7",
+          "border": "#80ffdb5c"
+        },
+        "choiceHover": {
+          "fill": "#deeffff2",
+          "border": "#2de9b8"
+        },
+        "choiceSelectedHover": {
+          "fill": "#deeffff2",
+          "border": "#2de9b8"
+        },
+        "radio": {
+          "border": "#3f6d95"
+        },
+        "radioChecked": {
+          "border": "#2de9b8"
+        },
+        "input": {
+          "fill": "#fffffff7",
+          "border": "#0a2746"
+        },
+        "inputFocus": {
+          "shadows": [
+            {
+              "color": "#2eeab83d",
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 2
+            }
+          ],
+          "border": "#2de9b8"
+        },
+        "browse": {
+          "fill": "#deefffd0",
+          "border": "#2de9b950"
+        },
+        "browseHover": {
+          "fill": "#ffffffcb",
+          "border": "#80ffdc48"
+        },
+        "cancel": {
+          "fill": "#deeffff2",
+          "border": "#0a2746"
+        },
+        "cancelHover": {
+          "fill": "#fffffff7"
+        },
+        "submit": {
+          "fill": "#2de9b8",
+          "border": "#2de9b8"
+        },
+        "submitHover": {
+          "fill": "#71ffd9"
+        },
+        "submitDisabled": {
+          "shadows": [
+            {
+              "color": "#11b48a3d",
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0
+            }
+          ]
+        },
+        "preview": {
+          "fill": "#fffffff7",
+          "border": "#0a2746"
+        },
+        "previewRow": {
+          "border": "#80ffdb5c",
+          "text": "#3f6d95"
+        },
+        "replaceConfirmation": {
+          "border": "#0a2746"
+        },
+        "replaceMark": {
+          "fill": "#fffffff7"
+        },
+        "replaceMarkChecked": {
+          "border": "#2de9b8",
+          "fill": "#2de9b8"
+        },
+        "replaceMarkHover": {
+          "border": "#2de9b8"
+        }
+      },
+      "dark": {
+        "dialog": {
+          "fill": "#1e1e1ecc",
+          "border": "#ffffff1a"
+        },
+        "title": {
+          "fill": "#2de9ff"
+        },
+        "label": {
+          "border": "#dcfbff"
+        },
+        "choice": {
+          "fill": "#091023eb",
+          "border": "#78fff740"
+        },
+        "choiceHover": {
+          "fill": "#182650db",
+          "border": "#2de9ff"
+        },
+        "choiceSelectedHover": {
+          "fill": "#182650db",
+          "border": "#2de9ff"
+        },
+        "radio": {
+          "border": "#7fc5df"
+        },
+        "radioChecked": {
+          "border": "#2de9ff"
+        },
+        "input": {
+          "fill": "#091023eb",
+          "border": "#dcfbff"
+        },
+        "inputFocus": {
+          "shadows": [
+            {
+              "color": "#2eeaff3d",
+              "x": 0,
+              "y": 0,
+              "blur": 0,
+              "spread": 2
+            }
+          ],
+          "border": "#2de9ff"
+        },
+        "browse": {
+          "fill": "#182750bc",
+          "border": "#2ce8ff4c"
+        },
+        "browseHover": {
+          "fill": "#091022c1",
+          "border": "#75fff532"
+        },
+        "cancel": {
+          "fill": "#182650db",
+          "border": "#dcfbff"
+        },
+        "cancelHover": {
+          "fill": "#091023eb"
+        },
+        "submit": {
+          "fill": "#2de9ff",
+          "border": "#2de9ff"
+        },
+        "submitHover": {
+          "fill": "#74f4ff"
+        },
+        "submitDisabled": {
+          "shadows": [
+            {
+              "color": "#0ebfff5c",
+              "x": 2,
+              "y": 2,
+              "blur": 0,
+              "spread": 0
+            }
+          ]
+        },
+        "preview": {
+          "fill": "#091023eb",
+          "border": "#dcfbff"
+        },
+        "previewRow": {
+          "border": "#78fff740",
+          "text": "#7fc5df"
+        },
+        "replaceConfirmation": {
+          "border": "#dcfbff"
+        },
+        "replaceMark": {
+          "fill": "#091023eb"
+        },
+        "replaceMarkChecked": {
+          "border": "#2de9ff",
+          "fill": "#2de9ff"
+        },
+        "replaceMarkHover": {
+          "border": "#2de9ff"
+        }
+      }
+    }
+  }
+}

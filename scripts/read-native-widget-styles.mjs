@@ -42,35 +42,6 @@ const samples = [
   ["tag-suggestions", "empty", {
     tagSuggestionStatus: [".dc-tag-filter-empty"], tagSuggestionRetry: [".dc-tag-filter-retry"],
   }],
-  ["backup-dialog", "default", {
-    backupBackdrop: [".data-modal-overlay", null, "::backdrop"],
-    backupDialog: [".data-modal-content"], backupTitle: [".data-modal-title"],
-    backupField: [".data-form-group"], backupLabel: [".data-label"],
-    backupChoices: [".data-radio-group"], backupChoice: [".data-radio-item:has(input:not(:checked))"],
-    backupChoiceSelected: [".data-radio-item:has(input:checked)"], backupSubmitDisabled: [".data-btn-primary"],
-    backupRadio: [".data-radio-item input:not(:checked)"], backupRadioChecked: [".data-radio-item input:checked"],
-    backupInput: [".data-input"], backupPathRow: [".data-path-row"], backupBrowse: [".btn-icon-export-browse"],
-  }],
-  ["backup-dialog", "encrypted", {
-    backupActions: [".data-modal-actions"], backupCancel: [".data-btn-cancel"], backupSubmit: [".data-btn-primary"],
-  }],
-  ["backup-dialog", "import", {
-    backupPreview: [".data-preview-list"], backupPreviewRow: [".data-preview-item"],
-  }],
-  ["backup-dialog", "replace", {
-    backupReplaceConfirmation: [".data-replace-confirm"], backupReplaceMark: [".data-replace-mark"],
-  }],
-  ["backup-dialog", "replace-confirmed", {
-    backupReplaceConfirmationChecked: [".data-replace-confirm"], backupReplaceMarkChecked: [".data-replace-mark"],
-  }],
-  ["backup-dialog", "replace-hover", { backupReplaceMarkHover: [".data-replace-mark"] }],
-  ["backup-dialog", "error", { backupError: [".data-error"] }],
-  ["backup-dialog", "focus-password", { backupInputFocus: [".data-input"] }],
-  ["backup-dialog", "hover-choice", { backupChoiceHover: [".data-radio-item:nth-child(2)"] }],
-  ["backup-dialog", "hover-selected-choice", { backupChoiceSelectedHover: [".data-radio-item:has(input:checked)"] }],
-  ["backup-dialog", "hover-browse", { backupBrowseHover: [".btn-icon-export-browse"] }],
-  ["backup-dialog", "hover-cancel", { backupCancelHover: [".data-btn-cancel"] }],
-  ["backup-dialog", "hover-submit", { backupSubmitHover: [".data-btn-primary"] }],
   ["settings-update", "installing", {
     updateVersion: [".update-version-row"], updateVersionValue: [".update-version-row strong"],
     updateProgressText: [".settings-range-header"], updateProgressTrack: [".update-progress"],
@@ -474,8 +445,8 @@ function readStyles(sample) {
       ...(id === "historyCode" ? { usesMonoFont } : {}),
       ...(id.startsWith("historyRichContent") ? { maxHeight: number(style.maxHeight) } : {}),
       ...(id === "historyOCRContent" ? { maxHeight: number(style.maxHeight), usesMonoFont: true } : {}),
-      ...(/^(backupInput|settingsDataPath)(Focus|Hover)?$/.test(id) ? { usesMonoFont: true } : {}),
-      ...(id.startsWith("backupReplaceConfirmation") || id.startsWith("privacyPatternsField") ? { minHeight: number(style.minHeight) } : {}),
+      ...(/^settingsDataPath(Focus|Hover)?$/.test(id) ? { usesMonoFont: true } : {}),
+      ...(id.startsWith("privacyPatternsField") ? { minHeight: number(style.minHeight) } : {}),
       ...(columnGap ? { columnGap } : {}),
       ...(rowGap ? { rowGap } : {}),
       ...(switchFace ? { top: number(bounds.top - switchBounds.top), left: number(bounds.left - switchBounds.left) } : top ? { top } : {}),
@@ -495,8 +466,7 @@ function readStyles(sample) {
         id === "privacyDetectionOptions"
         ? { margin: sides.map(side => number(style["margin" + side])) } : {}),
       width: switchFace ? number(bounds.width) : pseudo && pseudo !== "::backdrop" ? number(style.width) : element.offsetWidth ?? bounds.width,
-      height: id === "backupPreview" ? number(style.maxHeight)
-        : switchFace ? number(bounds.height) : pseudo && pseudo !== "::backdrop" ? number(style.height) : element.offsetHeight ?? bounds.height,
+      height: switchFace ? number(bounds.height) : pseudo && pseudo !== "::backdrop" ? number(style.height) : element.offsetHeight ?? bounds.height,
       marginTop: number(style.marginTop),
       padding: [style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft].map(number),
       font: text.fontFamily.split(",").map(family => family.trim().replace(/^['"]|['"]$/g, "")).join(", "),
@@ -598,20 +568,6 @@ export async function readNativeWidgetStyles(page, url, theme, mode) {
     }
     if (fixture === "emoji-favorites" && state === "hover") {
       await page.getByRole("button", { name: "Add emoji" }).hover();
-    }
-    if (fixture === "backup-dialog") {
-      await page.locator(".data-modal-overlay[open]").waitFor();
-      if (state === "focus-password") {
-        await page.getByRole("radio", { name: "Encrypted backup" }).check();
-        await page.getByLabel("Encryption passphrase").focus();
-      }
-      if (state === "hover-choice") await page.locator(".data-radio-item").last().hover();
-      if (state === "hover-selected-choice") await page.locator(".data-radio-item:has(input:checked)").hover();
-      if (state === "hover-browse") await page.locator(".btn-icon-export-browse").hover();
-      if (state === "hover-cancel") await page.locator(".data-btn-cancel").hover();
-      if (state === "hover-submit") await page.locator(".data-btn-primary").hover();
-      if (state === "replace-confirmed") await page.getByRole("checkbox", { name: "Confirm replacing clipboard history" }).check();
-      if (state === "replace-hover") await page.locator(".data-replace-confirm").hover();
     }
     if (fixture === "settings-data" && state === "hover-path") await page.locator(".data-panel").hover();
     if (fixture === "settings-data" && state === "hover-action") await page.locator(".data-actions-row .btn-icon").first().hover();

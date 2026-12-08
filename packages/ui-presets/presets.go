@@ -22,6 +22,9 @@ var widgetJSON []byte
 //go:embed builtin-search-appearance.json
 var searchJSON []byte
 
+//go:embed builtin-backup-appearance.json
+var backupJSON []byte
+
 type palette struct {
 	theme.Tokens
 	SurfaceTint             string
@@ -33,18 +36,19 @@ var widgets = builtinWidgets()
 
 func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 	catalog := decode[map[string]theme.WidgetStyle](widgetJSON)
-	search := decode[map[string]theme.WidgetStyle](searchJSON)
-	for name, modes := range search {
-		for mode, styles := range modes {
-			builtin := catalog[name][mode]
-			if builtin == nil {
-				panic(fmt.Errorf("missing widget catalog for theme %s/%s", name, mode))
-			}
-			for key, style := range styles {
-				if _, exists := builtin[key]; exists {
-					panic(fmt.Errorf("duplicate %s appearance for theme %s/%s", key, name, mode))
+	for _, authored := range [][]byte{searchJSON, backupJSON} {
+		for name, modes := range decode[map[string]theme.WidgetStyle](authored) {
+			for mode, styles := range modes {
+				builtin := catalog[name][mode]
+				if builtin == nil {
+					panic(fmt.Errorf("missing widget catalog for theme %s/%s", name, mode))
 				}
-				builtin[key] = style
+				for key, style := range styles {
+					if _, exists := builtin[key]; exists {
+						panic(fmt.Errorf("duplicate %s appearance for theme %s/%s", key, name, mode))
+					}
+					builtin[key] = style
+				}
 			}
 		}
 	}

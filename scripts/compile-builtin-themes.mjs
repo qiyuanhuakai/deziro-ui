@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { compileTheme } from "./compile-theme.mjs";
+import { compileNativeBackupAppearance } from "./compile-native-backup-appearance.mjs";
 import { compileNativeSearchAppearance } from "./compile-native-search-appearance.mjs";
 
 const args = process.argv.slice(2);
@@ -22,17 +23,19 @@ for (const name of readdirSync(source).filter(name => name.endsWith(".json")).so
 }
 if (recipes.size === 0) throw new Error("No builtin theme descriptors found");
 
-const nativeSearchSource = new URL("../design/native-search-appearance.json", import.meta.url);
-const nativeSearch = compileNativeSearchAppearance(JSON.parse(readFileSync(nativeSearchSource, "utf8")), recipes);
-const nativeSearchOutput = new URL("../packages/ui-presets/builtin-search-appearance.json", import.meta.url);
-const nativeSearchData = JSON.stringify(nativeSearch, null, 2)
-  .replace(/\[\s+(-?\d[\d.,\s-]*)\]/g, (_, numbers) => "[" + numbers.trim().replace(/\s+/g, " ") + "]") + "\n";
-if (check) {
-  if (readFileSync(nativeSearchOutput, "utf8") !== nativeSearchData) {
-    throw new Error(`Compiled Native search appearance has drifted: ${nativeSearchOutput}`);
+for (const [family, compile] of [["search", compileNativeSearchAppearance], ["backup", compileNativeBackupAppearance]]) {
+  const source = new URL(`../design/native-${family}-appearance.json`, import.meta.url);
+  const appearance = compile(JSON.parse(readFileSync(source, "utf8")), recipes);
+  const output = new URL(`../packages/ui-presets/builtin-${family}-appearance.json`, import.meta.url);
+  const data = JSON.stringify(appearance, null, 2)
+    .replace(/\[\s+(-?\d[\d.,\s-]*)\]/g, (_, numbers) => "[" + numbers.trim().replace(/\s+/g, " ") + "]") + "\n";
+  if (check) {
+    if (readFileSync(output, "utf8") !== data) {
+      throw new Error(`Compiled Native ${family} appearance has drifted: ${output}`);
+    }
+  } else {
+    writeFileSync(output, data, "utf8");
   }
-} else {
-  writeFileSync(nativeSearchOutput, nativeSearchData, "utf8");
 }
 
 for (const destination of destinations) {

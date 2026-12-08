@@ -116,6 +116,13 @@ to the GPL preset package. The browser sampler skips these fields. Imported
 CSS can still override its clipboard search field through the existing preset
 adapter. Portable themes continue to use the public field recipe.
 
+Native backup dialogs use [the backup appearance source](../design/native-backup-appearance.json).
+It declares dialog sizing, opacity stops, and styles for backup fields,
+radio choices, overwrite confirmation, and actions. Focus, hover, selected,
+and disabled styles inherit their base control. The dialog width cap, preview
+height cap, and control heights describe layout. The sampler no longer
+records gallery sizes for these controls.
+
 All six recipes cover the scoped Button, Field, Card, Dialog, Menu and Tabs.
 Tabs use their own `tab` recipe for the fill, text and border at rest,
 when selected, hovered or pressed, and when disabled. Set the corner radius

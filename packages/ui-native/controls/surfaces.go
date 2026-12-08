@@ -181,10 +181,14 @@ func (k Kit) surface(c *ui.Context, view ui.Element, component string, backdrop 
 }
 
 func (k Kit) menuItem(c *ui.Context, row ui.Element, choice menutree.Action) {
+	k.paintMenuItem(c, row, func() bool { return choice.Selected })
+}
+
+func (k Kit) paintMenuItem(c *ui.Context, row ui.Element, selected func() bool) {
 	row.DimDisabled(false).Style(style.Dynamic(func() style.Attr {
 		palette := k.Theme(c)
 		contrast := k.recipes != nil && c.Preferences().HighContrast
-		base := controlState{selected: choice.Selected}
+		base := controlState{selected: selected()}
 		draw := func(state controlState) style.Attr {
 			appearance, width := paint{text: palette.Text}, float32(1)
 			if state.selected || state.hovered {

@@ -5,6 +5,7 @@ import (
 
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/searchsuggestions"
 )
 
 type TagSuggestionsOptions struct {
@@ -22,55 +23,46 @@ type TagSuggestionsOptions struct {
 
 // TagSuggestions draws the searchable tag list anchored to the clipboard search field.
 func (k Kit) TagSuggestions(c *ui.Context, anchor ui.Element, open *ui.Signal[bool], options TagSuggestionsOptions) {
-	size, fieldSize := c.Size(), anchor.Size()
-	ui.PopoverBase(anchor, open, func(panel ui.Element) {
-		if options.OnPanel != nil {
-			options.OnPanel(panel)
-		}
-		surface := k.style("tagSuggestions")
-		paint(panel.Style(s.Width(func() float32 {
-			if width := fieldSize.Get().Width; width > 0 {
-				return width
+	rowStyle := k.style("tagSuggestionRow")
+	searchsuggestions.Draw(c, anchor, open, searchsuggestions.Options(options), searchsuggestions.Skin{
+		RowHeight: rowStyle.Height,
+		Panel: func(panel ui.Element) {
+			surface := k.style("tagSuggestions")
+			paint(panel.Style(s.MarginTop(surface.MarginTop)), surface)
+		},
+		Heading: func() {
+			heading, count := k.style("tagSuggestionHeading"), k.style("tagSuggestionCount")
+			paint(ui.Row().Style(s.Width(s.Percent(100)), s.Align(s.Center), s.Gap(6)), heading).Children(func() {
+				ui.Icon(headerIcons["tag"]).Style(s.Width(13), s.Height(13), s.TextColor(styleColor(heading.Text))).PassThrough(true)
+				text(c, options.Label, heading).Style(s.Grow(1), s.SingleLine(true))
+				styledText(ui.Text(func() string { return strconv.Itoa(len(options.Names())) }), count).Style(s.SingleLine(true))
+			})
+		},
+		Retry: func() {
+			style := k.style("tagSuggestionRetry")
+			retry := ui.ButtonBase().Style(s.Width(s.Percent(100)), s.Cursor(s.CursorPointer)).Label(options.Retry).FocusRing(true)
+			paint(retry, k.interactive(c, retry, style, false)).Children(func() {
+				styledText(ui.Text(options.Retry), style).Style(s.Wrap(true)).PassThrough(true)
+			})
+			if options.OnRetry != nil {
+				retry.OnClick(options.OnRetry)
 			}
-			return max(0, size.Get().Width-8)
-		}), s.MarginTop(surface.MarginTop)), surface)
-		heading, count := k.style("tagSuggestionHeading"), k.style("tagSuggestionCount")
-		paint(ui.Row().Style(s.Width(s.Percent(100)), s.Align(s.Center), s.Gap(6)), heading).Children(func() {
-			ui.Icon(headerIcons["tag"]).Style(s.Width(13), s.Height(13), s.TextColor(styleColor(heading.Text))).PassThrough(true)
-			text(c, options.Label, heading).Style(s.Grow(1), s.SingleLine(true))
-			styledText(ui.Text(func() string { return strconv.Itoa(len(options.Names())) }), count).Style(s.SingleLine(true))
-		})
-		if options.Retry != nil {
-			ui.Show(func() bool { return options.Retry() != "" }, func() {
-				style := k.style("tagSuggestionRetry")
-				retry := ui.ButtonBase().Style(s.Width(s.Percent(100)), s.Cursor(s.CursorPointer)).Label(options.Retry).FocusRing(true)
-				paint(retry, k.interactive(c, retry, style, false)).Children(func() {
-					styledText(ui.Text(options.Retry), style).Style(s.Wrap(true)).PassThrough(true)
-				})
-				if options.OnRetry != nil {
-					retry.OnClick(options.OnRetry)
-				}
+		},
+		Status: func() {
+			style := k.style("tagSuggestionStatus")
+			paint(ui.Row().Style(s.Width(s.Percent(100)), s.Justify(s.Center), s.Align(s.Center)), style).Children(func() {
+				styledText(ui.Text(options.Status), style).Style(s.Wrap(true))
 			})
-		}
-		empty := func() bool { return len(options.Names()) == 0 }
-		if options.Status != nil {
-			ui.Show(func() bool { return empty() && options.Status() != "" }, func() {
-				style := k.style("tagSuggestionStatus")
-				paint(ui.Row().Style(s.Width(s.Percent(100)), s.Justify(s.Center), s.Align(s.Center)), style).Children(func() {
-					styledText(ui.Text(options.Status), style).Style(s.Wrap(true))
-				})
-			})
-		}
-		rowStyle := k.style("tagSuggestionRow")
-		list := ui.List(options.Names, func(name string) string { return name }, func(name string, cell ui.ListRow) {
+		},
+		Option: func(name string, selected func() bool) {
 			paint(ui.Column().Style(s.Width(s.Percent(100)), s.Height(rowStyle.Height)), rowStyle).Children(func() {
 				style, active := k.style("tagSuggestionOption"), k.style("tagSuggestionOptionActive")
-				button := ui.ButtonBase().Label(name).AccessSelected(cell.Selected).FocusRing(true).
+				button := ui.ButtonBase().Label(name).AccessSelected(selected).FocusRing(true).
 					Style(s.Width(s.Percent(100)), s.MinWidth(0), s.Align(s.Center), s.Cursor(s.CursorPointer))
 				k.animatePaint(button, style)
 				paint(button.Style(s.Height(style.Height), s.Gap(style.ColumnGap)), style).
 					Style(s.Dynamic(func() s.Attr {
-						if cell.Selected() {
+						if selected() {
 							return widgetPaint(active)
 						}
 						return widgetPaint(style)
@@ -89,15 +81,6 @@ func (k Kit) TagSuggestions(c *ui.Context, anchor ui.Element, open *ui.Signal[bo
 					button.OnClick(func() { options.OnSelect(name) })
 				}
 			})
-		}).Style(s.Width(s.Percent(100)), s.Height(func() float32 {
-			return min(rowStyle.Height*float32(min(6, len(options.Names()))), max(72, size.Get().Height-190))
-		})).Label(options.Label).RowHeight(rowStyle.Height).RowLabel(func(name string) string { return name })
-		list.Hidden(empty)
-		if options.Active != nil {
-			list.Select(options.Active).SelectionColor(s.Transparent).SelectionTextColor(s.Palette.Text)
-		}
-		if options.OnList != nil {
-			options.OnList(list)
-		}
+		},
 	})
 }

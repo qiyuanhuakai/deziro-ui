@@ -78,7 +78,7 @@ public static class NarratorKeys {
     [DllImport("user32.dll")] private static extern bool EnumWindows(EnumProc callback, IntPtr data);
     [DllImport("user32.dll")] private static extern void keybd_event(byte key, byte scan, uint flags, UIntPtr extra);
 
-    public static IntPtr FindFixtureWindow(uint processId) {
+    public static IntPtr FindFixtureWindow(uint processId, string titleSuffix) {
         IntPtr found = IntPtr.Zero;
         EnumWindows((hwnd, data) => {
             uint owner;
@@ -88,17 +88,17 @@ public static class NarratorKeys {
             GetWindowText(hwnd, title, title.Capacity);
             string name = title.ToString();
             if (!name.StartsWith("Deziro ", StringComparison.Ordinal) ||
-                !name.EndsWith(" Windows IME Acceptance", StringComparison.Ordinal)) return true;
+                !name.EndsWith(titleSuffix, StringComparison.Ordinal)) return true;
             found = hwnd;
             return false;
         }, IntPtr.Zero);
         return found;
     }
 
-    public static bool ClickFixtureCaption(IntPtr hwnd, uint processId) {
+    public static bool ClickFixtureCaption(IntPtr hwnd, uint processId, string titleSuffix) {
         uint owner;
         GetWindowThreadProcessId(hwnd, out owner);
-        if (owner != processId || hwnd != FindFixtureWindow(processId)) return false;
+        if (owner != processId || hwnd != FindFixtureWindow(processId, titleSuffix)) return false;
         const uint KeepBoundsAndActivation = 0x53; // NOACTIVATE, SHOWWINDOW, NOMOVE, NOSIZE
         if (!SetWindowPos(hwnd, new IntPtr(-1), 0, 0, 0, 0, KeepBoundsAndActivation)) return false;
         try {
@@ -156,6 +156,45 @@ function Find-Control($Window, [string]$Label) {
     $Window.FindFirst([Windows.Automation.TreeScope]::Descendants, $filter)
 }
 
+function Open-OwnedFixture($Process, [string]$TitleSuffix, [string]$Description) {
+    $handle = Wait-For {
+        $Process.Refresh()
+        if ($Process.HasExited) { throw "The $Description fixture exited while opening its window" }
+        $owned = [NarratorKeys]::FindFixtureWindow([uint32]$Process.Id, $TitleSuffix)
+        if ($owned -ne [IntPtr]::Zero) { $owned }
+    } "The owned $Description fixture window was not found"
+
+    [void][NarratorKeys]::ShowWindowAsync($handle, 5)
+    [void][NarratorKeys]::SetForegroundWindow($handle)
+    if ([NarratorKeys]::GetForegroundWindow() -ne $handle) {
+        Wait-For { [NarratorKeys]::ClickFixtureCaption($handle, [uint32]$Process.Id, $TitleSuffix) } `
+            "An owned $Description caption was not available to receive a focus click" | Out-Null
+    }
+    Wait-For { [NarratorKeys]::GetForegroundWindow() -eq $handle } "The $Description fixture did not gain foreground" | Out-Null
+    $window = [Windows.Automation.AutomationElement]::FromHandle($handle)
+    if ($window.Current.ProcessId -ne $Process.Id) { throw "UI Automation returned a different $Description fixture owner" }
+    return @{ handle = $handle; window = $window }
+}
+
+function Confirm-KeyboardFocus($Element, [IntPtr]$Handle, [string]$Label) {
+    Wait-For {
+        $focused = [Windows.Automation.AutomationElement]::FocusedElement
+        $focused -and [NarratorKeys]::GetForegroundWindow() -eq $Handle -and $Element.Current.HasKeyboardFocus -and
+            ($focused.GetRuntimeId() -join ',') -eq ($Element.GetRuntimeId() -join ',')
+    } "Control '$Label' was not the global UI Automation keyboard focus" | Out-Null
+    "Keyboard focus verified for '$Label'."
+}
+
+function Speak-FocusedControl {
+    # Narrator+[ synchronizes its reader cursor to the system focus.
+    [NarratorKeys]::Chord([byte[]]@(0x2D, 0xDB))
+    Start-Sleep -Milliseconds 200
+    # Narrator+Tab asks Narrator to speak the focused control.
+    [NarratorKeys]::Chord([byte[]]@(0x2D, 0x09))
+    # Give the short label and its role time to finish before moving the focus again.
+    Start-Sleep -Milliseconds 1800
+}
+
 function Read-Recap($Window, [int]$NarratorProcessId) {
     if ($Window.Current.ProcessId -ne $NarratorProcessId) { throw 'Speech Recap belongs to a different process' }
     $descendants = $Window.FindAll([Windows.Automation.TreeScope]::Descendants, [Windows.Automation.Condition]::TrueCondition)
@@ -174,6 +213,7 @@ function Read-Recap($Window, [int]$NarratorProcessId) {
 
 $narrator = $null
 $fixture = $null
+$standard = $null
 $witness = $null
 $labels = @('Composition target', 'Open confirmation', 'Reference action')
 $focusChecks = [ordered]@{}
@@ -192,22 +232,9 @@ try {
         -RedirectStandardOutput (Join-Path $directory 'fixture.stdout') `
         -RedirectStandardError (Join-Path $directory 'fixture.stderr')
     $witness = [NarratorFocusWitness]::new($fixture.Id, [string[]]$labels)
-    $handle = Wait-For {
-        $fixture.Refresh()
-        if ($fixture.HasExited) { throw 'Native fixture exited while opening its window' }
-        $owned = [NarratorKeys]::FindFixtureWindow([uint32]$fixture.Id)
-        if ($owned -ne [IntPtr]::Zero) { $owned }
-    } 'The owned Native fixture window was not found'
-
-    [void][NarratorKeys]::ShowWindowAsync($handle, 5)
-    [void][NarratorKeys]::SetForegroundWindow($handle)
-    if ([NarratorKeys]::GetForegroundWindow() -ne $handle) {
-        Wait-For { [NarratorKeys]::ClickFixtureCaption($handle, [uint32]$fixture.Id) } `
-            'An owned fixture caption was not available to receive a focus click' | Out-Null
-    }
-    Wait-For { [NarratorKeys]::GetForegroundWindow() -eq $handle } 'The Native fixture did not gain foreground' | Out-Null
-    $window = [Windows.Automation.AutomationElement]::FromHandle($handle)
-    if ($window.Current.ProcessId -ne $fixture.Id) { throw 'UI Automation returned a different fixture owner' }
+    $owned = Open-OwnedFixture $fixture ' Windows IME Acceptance' 'Native'
+    $handle = $owned.handle
+    $window = $owned.window
 
     # A title announcement checks the real Narrator/recap path independently of the virtual controls.
     [NarratorKeys]::Chord([byte[]]@(0x2D, 0x54))
@@ -221,27 +248,27 @@ try {
             if ([NarratorKeys]::GetForegroundWindow() -ne $handle) { throw 'The Native fixture lost foreground before Tab' }
             [NarratorKeys]::Chord([byte[]]@(0x09))
         }
-        Wait-For {
-            $focused = [Windows.Automation.AutomationElement]::FocusedElement
-            $focused -and [NarratorKeys]::GetForegroundWindow() -eq $handle -and $element.Current.HasKeyboardFocus -and
-                ($focused.GetRuntimeId() -join ',') -eq ($element.GetRuntimeId() -join ',')
-        } "Native control '$label' was not the global UI Automation keyboard focus" | Out-Null
-        "Native keyboard focus verified for '$label'."
+        Confirm-KeyboardFocus $element $handle $label
         $focusChecks[$label] = [ordered]@{
             control_type = $element.Current.ControlType.ProgrammaticName
             content = $element.Current.IsContentElement
             control = $element.Current.IsControlElement
         }
-        # Narrator+[ synchronizes its reader cursor to the system focus.
-        [NarratorKeys]::Chord([byte[]]@(0x2D, 0xDB))
-        Start-Sleep -Milliseconds 200
-        # Narrator+Tab asks Narrator to speak the focused control.
-        [NarratorKeys]::Chord([byte[]]@(0x2D, 0x09))
-        # Give the short label and its role time to finish before moving the focus again.
-        Start-Sleep -Milliseconds 1800
+        Speak-FocusedControl
     }
 
-    if ([NarratorKeys]::GetForegroundWindow() -ne $handle) { throw 'The Native fixture lost foreground' }
+    $powershell = Join-Path $PSHOME 'powershell.exe'
+    $referenceScript = Join-Path $PSScriptRoot 'narrator-reference.ps1'
+    $standard = Start-Process -FilePath $powershell -PassThru -WindowStyle Hidden `
+        -ArgumentList '-NoProfile', '-STA', '-File', ('"' + $referenceScript + '"')
+    $reference = Open-OwnedFixture $standard ' Windows Narrator reference' 'stock WinForms'
+    $button = Wait-For { Find-Control $reference.window 'Windows standard action' } 'Stock WinForms button is missing'
+    if ($button.Current.ControlType.ProgrammaticName -ne 'ControlType.Button') { throw 'Stock WinForms reference is not a UI Automation button' }
+    $button.SetFocus()
+    Confirm-KeyboardFocus $button $reference.handle 'Windows standard action'
+    Speak-FocusedControl
+
+    if ([NarratorKeys]::GetForegroundWindow() -ne $reference.handle) { throw 'The stock WinForms reference lost foreground' }
     # Narrator+Alt+X opens Microsoft's spoken-text history.
     [NarratorKeys]::Chord([byte[]]@(0x2D, 0x12, 0x58))
     $recap = Wait-For {
@@ -251,7 +278,7 @@ try {
 
     $checks = [ordered]@{
         own_window_title = $false; composition_target = $false; open_confirmation = $false
-        reference_action = $false; recap_text_length = 0
+        reference_action = $false; windows_standard_action = $false; recap_text_length = 0
     }
     try {
         Wait-For {
@@ -260,6 +287,7 @@ try {
             $checks.composition_target = $speech -match '(?i)(?<!\p{L})Composition\s+target(?!\p{L})'
             $checks.open_confirmation = $speech -match '(?i)(?<!\p{L})Open\s+confirmation(?!\p{L})'
             $checks.reference_action = $speech -match '(?i)(?<!\p{L})Reference\s+action(?!\p{L})'
+            $checks.windows_standard_action = $speech -match '(?i)(?<!\p{L})Windows\s+standard\s+action(?!\p{L})'
             $checks.recap_text_length = $speech.Length
             return $checks.composition_target -and $checks.open_confirmation
         } 'Narrator Speech Recap did not contain both exact Native control labels' | Out-Null
@@ -286,5 +314,6 @@ try {
         $focusChecks | ConvertTo-Json | Set-Content -Encoding UTF8 -LiteralPath (Join-Path $directory 'focus-checks.json')
     }
     if ($fixture -and -not $fixture.HasExited) { Stop-Process -Id $fixture.Id -ErrorAction SilentlyContinue }
+    if ($standard -and -not $standard.HasExited) { Stop-Process -Id $standard.Id -ErrorAction SilentlyContinue }
     if ($narrator -and -not $narrator.HasExited) { Stop-Process -Id $narrator.Id -ErrorAction SilentlyContinue }
 }

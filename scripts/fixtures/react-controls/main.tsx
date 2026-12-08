@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { OverlayHost } from "@deziro/ui-react/theme";
-import { AnchoredMenu, Button, DialogActions, DialogView, Field, FieldView } from "@deziro/ui-react/controls";
+import { AnchoredMenu, Button, DialogActions, DialogView, Field, FieldView, SearchInput } from "@deziro/ui-react/controls";
 import {
   AttachmentGallery, BatchToolbar, ChoiceButtons, FieldGroup, FilterGroup, Header, InlineConfirmation, ProgressToastStack,
   SearchField, SelectableRow, StatusActions, ToastStack, ViewerAction, ViewerMagnification, ViewerPercentage, ViewerToolbar,
@@ -189,6 +189,7 @@ function BlueprintLibrary() {
     {open && <VirtualPicker label="Search drawings" listLabel="Drawings" trigger={trigger} query={query}
       items={libraryFiles.filter(item => item.label.toLowerCase().includes(query.toLowerCase()))} selected={selected}
       rowHeight={32} visibleRows={5} empty={<span role="status">No drawings</span>}
+      renderInput={input => <SearchInput {...input} />}
       renderOption={item => <span style={{ display: "block", height: 26 }}>{item.label}</span>}
       onQueryChange={setQuery} onDismiss={() => setOpen(false)} onChoose={item => setSelected(item.id)} />}
     <button type="button" id="blueprint-actions-trigger" ref={menuButton} aria-expanded={menu}

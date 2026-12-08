@@ -24,6 +24,10 @@ when your form supplies the layout classes or an adjacent action, such as a
 file picker. The shared field still associates its label, description and
 error with the input. The caller supplies any custom paint and action state.
 
+`SearchInput` uses the scoped field paint and a search icon while forwarding
+native input props and the input ref. A custom picker can pass its render
+props to it. The caller owns the query, suggestion state and adjacent action.
+
 Hosts migrating existing document CSS can keep the [explicit legacy
 adapter](../../docs/legacy-theme-migration.md) while replacing their
 global theme loading and product-specific components.

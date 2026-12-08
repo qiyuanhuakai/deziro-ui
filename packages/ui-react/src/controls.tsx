@@ -23,6 +23,7 @@ export function Button(props: ButtonProps) {
 
 export { Field, FieldView } from "./field.js";
 export type { FieldProps, FieldViewProps } from "./field.js";
+export { SearchInput, type SearchInputProps } from "./search-input.js";
 export { Slider } from "./slider.js";
 export type { SliderProps } from "./slider.js";
 

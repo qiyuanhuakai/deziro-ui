@@ -155,6 +155,11 @@ It defines panel width caps, minimum heights, backdrop and title paint,
 editor fields, close glyphs and confirmation actions. The layouts share
 base paint, including the Liquid Glass opacity stops and inset shadows.
 
+Native menus use [the menu appearance source](../design/native-menu-appearance.json).
+The six presets define root and submenu paint, widths, and normal and
+active rows. Menu placement, scroll limits, and focus remain part of the
+shared Native menu behavior.
+
 All six recipes cover the scoped Button, Field, Card, Dialog, Menu and Tabs.
 Tabs use their own `tab` recipe for the fill, text and border at rest,
 when selected, hovered or pressed, and when disabled. Set the corner radius

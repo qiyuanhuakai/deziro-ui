@@ -6,6 +6,7 @@ import { compileNativeCardAppearance } from "./compile-native-card-appearance.mj
 import { compileNativeCharacterAppearance } from "./compile-native-character-appearance.mjs";
 import { compileNativeFieldAppearance } from "./compile-native-field-appearance.mjs";
 import { compileNativeHeaderAppearance } from "./compile-native-header-appearance.mjs";
+import { compileNativeMenuAppearance } from "./compile-native-menu-appearance.mjs";
 import { compileNativeModalAppearance } from "./compile-native-modal-appearance.mjs";
 import { compileNativeSearchAppearance } from "./compile-native-search-appearance.mjs";
 import { compileNativeSwitchAppearance } from "./compile-native-switch-appearance.mjs";
@@ -38,6 +39,7 @@ for (const [family, compile] of [
   ["character", compileNativeCharacterAppearance],
   ["field", compileNativeFieldAppearance],
   ["modal", compileNativeModalAppearance],
+  ["menu", compileNativeMenuAppearance],
 ]) {
   const source = new URL(`../design/native-${family}-appearance.json`, import.meta.url);
   const appearance = compile(JSON.parse(readFileSync(source, "utf8")), recipes);

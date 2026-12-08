@@ -88,13 +88,6 @@ const samples = [
     tagPickerTrigger: [".tag-manager-picker-trigger", ".tag-manager-picker-trigger > span"],
     tagSearchClear: [".tag-manager-clear"], tagSearchClearIcon: [".tag-manager-clear svg"],
   }],
-  ["context-menu", "privacy", {
-    contextMenu: [".item-context-menu"], contextSubmenu: [".item-context-menu__submenu"],
-    contextMenuItem: [".item-context-menu__item:not(.item-context-menu__item--active)"],
-    contextMenuItemActive: [".item-context-menu__item--active"],
-    contextSubmenuItem: [".item-context-menu__submenu-item:not(.item-context-menu__submenu-item--active)"],
-    contextSubmenuItemActive: [".item-context-menu__submenu-item--active"],
-  }],
   ["attachment-preview", "media", {
     attachmentName: [".attachment-tile figcaption"], attachmentIcon: [".attachment-tile figcaption svg"],
   }],
@@ -509,9 +502,6 @@ export async function readNativeWidgetStyles(page, url, theme, mode) {
     if (fixture === "settings-data" && state === "hover-path") await page.locator(".data-panel").hover();
     if (fixture === "settings-data" && state === "hover-action") await page.locator(".data-actions-row .btn-icon").first().hover();
     if (fixture === "settings-update-actions" && state === "hover") await page.getByRole("button", { name: "Check now" }).hover();
-    if (fixture === "context-menu") {
-      await page.getByRole("menuitem", { name: "Privacy" }).hover();
-    }
     const pressHistoryAction = fixture === "history-card" && state.endsWith("pressed");
     if (fixture === "history-card" && (state.endsWith("hover") || pressHistoryAction)) {
       if (state.startsWith("compact") || state === "hover") await page.locator(".history-item").hover();

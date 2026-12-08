@@ -1,26 +1,12 @@
 // SPDX-License-Identifier: MIT
+
+import { fillRange, rgba, shadows } from "./native-appearance.mjs";
+
 const variants = ["header", "character", "tagSearch", "tagRailSearch", "tagPickerSearch"];
 const modes = ["light", "dark"];
 
 const nonnegative = value => Number.isFinite(value) && value >= 0;
 const positive = value => nonnegative(value) && value > 0;
-
-function rgba(hex) {
-  if (typeof hex !== "string" || !/^#[\da-f]{6}(?:[\da-f]{2})?$/i.test(hex)) {
-    throw new Error(`Invalid Native search color: ${hex}`);
-  }
-  return [1, 3, 5, 7].map(offset => offset === 7 && hex.length === 7 ? 255 : parseInt(hex.slice(offset, offset + 2), 16));
-}
-
-function opacityRange(stops) {
-  if (!stops) return {};
-  if (stops[0]?.percent !== 0 || stops.at(-1)?.percent !== 100 ||
-      stops.some(({ percent }, index) => !Number.isInteger(percent) || index > 0 && stops[index - 1].percent >= percent)) {
-    throw new Error("Native search opacity stops must increase from 0 to 100");
-  }
-  const colors = stops.map(({ percent, color }) => ({ percent, rgba: rgba(color) }));
-  return { fillRange: { clear: colors[0].rgba, full: colors.at(-1).rgba, stops: colors } };
-}
 
 // Compile a built-in companion into the widget style representation shared by
 // Native presets and the imported CSS base. Portable themes use the existing
@@ -48,10 +34,8 @@ export function compileNativeSearchAppearance({ fontWeight, placeholder: fallbac
       const font = tokens.fontFamilies.join(", ");
       const input = {
         fill: rgba(paint.fill), text, border: rgba(paint.border), borderWidth, radius, font, weight: fontWeight, opacity: 1,
-        ...(paint.shadows ? { shadows: paint.shadows.map(({ color, x, y, blur, spread, inset }) => ({
-          color: rgba(color), values: [x, y, blur, spread], ...(inset ? { inset } : {}),
-        })) } : {}),
-        ...opacityRange(paint.fillOpacity),
+        ...(paint.shadows ? { shadows: shadows(paint.shadows) } : {}),
+        ...(paint.fillOpacity ? { fillRange: fillRange(paint.fillOpacity) } : {}),
       };
       const hint = rgba(paint.placeholder ?? fallbackPlaceholder);
       const iconColor = paint.icon ? rgba(paint.icon) : text;

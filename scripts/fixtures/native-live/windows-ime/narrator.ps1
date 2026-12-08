@@ -67,7 +67,9 @@ public static class NarratorKeys {
     [DllImport("user32.dll")] public static extern bool ShowWindowAsync(IntPtr hwnd, int command);
     [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(IntPtr hwnd, out uint pid);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetWindowText(IntPtr hwnd, StringBuilder title, int capacity);
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetClassName(IntPtr hwnd, StringBuilder name, int capacity);
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern IntPtr FindWindowEx(IntPtr parent, IntPtr after, string className, string title);
+    [DllImport("user32.dll")] private static extern bool IsChild(IntPtr parent, IntPtr child);
     [DllImport("user32.dll")] private static extern bool GetGUIThreadInfo(uint thread, ref GuiThreadInfo info);
     [DllImport("oleacc.dll")] private static extern int AccessibleObjectFromWindow(IntPtr hwnd, uint objectId, ref Guid iid, [MarshalAs(UnmanagedType.Interface)] out Accessibility.IAccessible item);
     [DllImport("ole32.dll")] private static extern int CoCreateInstance(ref Guid clsid, IntPtr outer, uint context, ref Guid iid, out IntPtr value);
@@ -217,17 +219,38 @@ public static class NarratorKeys {
     }
 
     public static object LegacyFocusIdentity(IntPtr hwnd, uint expectedOwner) {
-        if (!OwnsForeground(hwnd, expectedOwner)) return new { status = "focus-changed" };
+        return ReadLegacyFocus(hwnd, hwnd, expectedOwner);
+    }
+
+    public static object LegacySurfaceFocusIdentity(IntPtr outer, int nativeWindowHandle, uint expectedOwner) {
+        var surface = new IntPtr((long)unchecked((uint)nativeWindowHandle));
+        if (outer == surface) return new { status = "unconfirmed-surface" };
+        return ReadLegacyFocus(outer, surface, expectedOwner);
+    }
+
+    private static bool OwnsLegacyTarget(IntPtr outer, IntPtr target, uint expectedOwner) {
+        if (!OwnsForeground(outer, expectedOwner)) return false;
+        if (target == outer) return true;
+        uint owner;
+        if (target == IntPtr.Zero || !IsChild(outer, target) ||
+            GetWindowThreadProcessId(target, out owner) == 0 || owner != expectedOwner) return false;
+        var className = new StringBuilder(64);
+        return GetClassName(target, className, className.Capacity) > 0 &&
+            String.Equals(className.ToString(), "MyGoSurface", StringComparison.Ordinal);
+    }
+
+    private static object ReadLegacyFocus(IntPtr outer, IntPtr target, uint expectedOwner) {
+        if (!OwnsLegacyTarget(outer, target, expectedOwner)) return new { status = "focus-changed" };
         const uint ObjectIdClient = unchecked((uint)-4);
         const int ChildIdSelf = 0;
         var iid = typeof(Accessibility.IAccessible).GUID;
         Accessibility.IAccessible root = null;
         object focus = null;
         try {
-            int hr = AccessibleObjectFromWindow(hwnd, ObjectIdClient, ref iid, out root);
+            int hr = AccessibleObjectFromWindow(target, ObjectIdClient, ref iid, out root);
             if (hr != 0 || root == null) return new { status = "client-unavailable", hresult = hr };
             focus = root.accFocus;
-            if (!OwnsForeground(hwnd, expectedOwner)) return new { status = "focus-changed" };
+            if (!OwnsLegacyTarget(outer, target, expectedOwner)) return new { status = "focus-changed" };
             if (focus is int) {
                 int child = (int)focus;
                 return new { status = "child-id", child_id = child, name = root.get_accName(child), role = root.get_accRole(child) };
@@ -396,6 +419,13 @@ function Get-ButtonSemantics($Element, $Owned) {
                 is_control_element = $ancestor.IsControlElement
                 is_content_element = $ancestor.IsContentElement
                 is_offscreen = $ancestor.IsOffscreen
+            }
+            if ($ancestor.ClassName -ceq 'MyGoSurface' -and $ancestor.NativeWindowHandle -ne 0 -and
+                -not $result.Contains('surface_msaa_focus')) {
+                $result.surface_msaa_focus = [ordered]@{
+                    native_window_handle = $ancestor.NativeWindowHandle
+                    focus = [NarratorKeys]::LegacySurfaceFocusIdentity($Owned.handle, $ancestor.NativeWindowHandle, [uint32]$owner)
+                }
             }
             if ($ancestor.NativeWindowHandle -eq $Owned.handle.ToInt64()) { break }
         }

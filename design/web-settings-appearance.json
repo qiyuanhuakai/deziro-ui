@@ -170,6 +170,8 @@
         "macos"
       ],
       "light": {
+        "panel-radius": "0 0 12px 12px",
+        "panel-entrance": "deziro-settings-panel-in .18s cubic-bezier(.22, 1, .36, 1)",
         "default-font": "\"SF Pro Text\", \"SF Pro Display\", \"PingFang SC\", \"Segoe UI Variable Text\", \"Segoe UI\", \"Noto Sans\", \"Noto Sans CJK SC\", sans-serif",
         "ink": "#1d1d1f",
         "muted": "#636366",
@@ -210,6 +212,8 @@
         "liquid-glass"
       ],
       "light": {
+        "panel-radius": "0 0 12px 12px",
+        "panel-entrance": "deziro-settings-panel-in .18s cubic-bezier(.22, 1, .36, 1)",
         "default-font": "\"SF Pro Text\", \"SF Pro Display\", \"PingFang SC\", \"Segoe UI Variable Text\", \"Segoe UI\", \"Noto Sans\", \"Noto Sans CJK SC\", sans-serif",
         "ink": "#1d1d1f",
         "muted": "#636366",
@@ -250,6 +254,11 @@
         "scifi"
       ],
       "light": {
+        "panel-overflow": "hidden",
+        "panel-entrance": "deziro-settings-panel-in .2s cubic-bezier(.22, 1, .36, 1)",
+        "panel-enter-offset": "-6px",
+        "panel-enter-scale": ".96",
+        "panel-enter-origin": "top",
         "default-font": "\"Orbitron\", \"Rajdhani\", \"Segoe UI Variable Text\", \"Segoe UI\", \"Noto Sans\", \"Noto Sans CJK SC\", sans-serif",
         "ink": "#0a2746",
         "muted": "#3f6d95",

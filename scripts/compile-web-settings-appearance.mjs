@@ -4,7 +4,8 @@ import { compileWebPresetVariables } from "./compile-web-preset-variables.mjs";
 
 const roles = new Set([
   "accent", "ink", "muted", "default-font", "glass-scale", "retro-paper", "scifi-bar", "scifi-line",
-  "scifi-outline", "scifi-shadow", "scifi-surface", "panel-padding",
+  "scifi-outline", "scifi-shadow", "scifi-surface", "panel-padding", "panel-radius", "panel-overflow",
+  "panel-entrance", "panel-enter-offset", "panel-enter-scale", "panel-enter-origin",
   "card-fill", "card-border", "card-edge-width", "card-gap", "card-open-padding", "card-overflow",
   "card-radius", "card-shadow", "card-transition",
   "heading-fill", "heading-border", "heading-border-width", "heading-padding", "heading-radius",
@@ -18,5 +19,18 @@ const roles = new Set([
 ]);
 
 export function compileWebSettingsAppearance(appearance, recipes) {
-  return compileWebPresetVariables(appearance, recipes, { family: "settings", roles });
+  return compileWebPresetVariables(appearance, recipes, { family: "settings", roles }) + `
+@keyframes deziro-settings-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--settings-panel-enter-offset, -2px)) scaleY(var(--settings-panel-enter-scale, 1));
+    transform-origin: var(--settings-panel-enter-origin, center);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+    transform-origin: var(--settings-panel-enter-origin, center);
+  }
+}
+`;
 }

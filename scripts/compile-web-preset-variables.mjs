@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-const paintFunctions = new Set(["calc", "color-mix", "linear-gradient", "rgb", "rgba", "translate", "var"]);
+const paintFunctions = new Set(["calc", "color-mix", "cubic-bezier", "linear-gradient", "rgb", "rgba", "translate", "var"]);
 
 export function compileWebPresetVariables(appearance, recipes, { family, roles, baseDeclarations }) {
   const { common, dark, presets } = appearance;

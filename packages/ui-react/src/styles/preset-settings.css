@@ -178,6 +178,8 @@
     --settings-rail-transition: background-color .18s ease;
     --settings-card-transition: background-color .18s ease, border-color .18s ease, box-shadow .22s ease;
     --settings-heading-transition: background-color .18s ease, border-bottom-color .18s ease, padding .18s ease;
+    --settings-panel-radius: 0 0 12px 12px;
+    --settings-panel-entrance: deziro-settings-panel-in .18s cubic-bezier(.22, 1, .36, 1);
     --settings-default-font: "SF Pro Text", "SF Pro Display", "PingFang SC", "Segoe UI Variable Text", "Segoe UI", "Noto Sans", "Noto Sans CJK SC", sans-serif;
     --settings-ink: #1d1d1f;
     --settings-muted: #636366;
@@ -233,6 +235,8 @@
     --settings-rail-transition: background-color .18s ease, border-color .18s ease, color .18s ease;
     --settings-card-transition: background-color .18s ease, border-color .18s ease, box-shadow .22s ease;
     --settings-heading-transition: background-color .18s ease, border-bottom-color .18s ease, padding .18s ease;
+    --settings-panel-radius: 0 0 12px 12px;
+    --settings-panel-entrance: deziro-settings-panel-in .18s cubic-bezier(.22, 1, .36, 1);
     --settings-default-font: "SF Pro Text", "SF Pro Display", "PingFang SC", "Segoe UI Variable Text", "Segoe UI", "Noto Sans", "Noto Sans CJK SC", sans-serif;
     --settings-ink: #1d1d1f;
     --settings-muted: #636366;
@@ -286,6 +290,11 @@
     --settings-rail-transition: border-color .18s ease, box-shadow .18s ease, color .18s ease;
     --settings-card-transition: background-color .18s ease, border-color .18s ease, box-shadow .22s ease;
     --settings-heading-transition: background-color .18s ease, border-bottom-color .18s ease, padding .18s ease;
+    --settings-panel-overflow: hidden;
+    --settings-panel-entrance: deziro-settings-panel-in .2s cubic-bezier(.22, 1, .36, 1);
+    --settings-panel-enter-offset: -6px;
+    --settings-panel-enter-scale: .96;
+    --settings-panel-enter-origin: top;
     --settings-default-font: "Orbitron", "Rajdhani", "Segoe UI Variable Text", "Segoe UI", "Noto Sans", "Noto Sans CJK SC", sans-serif;
     --settings-ink: #0a2746;
     --settings-muted: #3f6d95;
@@ -318,5 +327,18 @@
     --settings-scifi-outline: rgba(45, 233, 255, .38);
     --settings-scifi-line: rgba(118, 255, 246, .25);
     --settings-scifi-shadow: rgba(13, 190, 255, .36);
+  }
+}
+
+@keyframes deziro-settings-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--settings-panel-enter-offset, -2px)) scaleY(var(--settings-panel-enter-scale, 1));
+    transform-origin: var(--settings-panel-enter-origin, center);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+    transform-origin: var(--settings-panel-enter-origin, center);
   }
 }

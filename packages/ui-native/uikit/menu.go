@@ -43,41 +43,17 @@ func (k Kit) TagToolbarMenu(c *ui.Context, state *ContextMenu, action HeaderActi
 }
 
 func (k Kit) menuPopup(c *ui.Context, menu *ui.MenuParts, actions func() []MenuAction, place ui.Placement) {
-	size := c.Size()
 	rootStyle, childStyle := k.style("contextMenu"), k.style("contextSubmenu")
 	menu.Popup(func(rootPanel ui.Element) {
-		rootLayout := rootPanel.Size()
+		fit := menutree.FitPanels(c, rootPanel, rootStyle.Width, childStyle.Width)
 		menutree.Draw(menu, rootPanel, attachedMenuActions(actions()), menutree.Skin{
 			Panel: func(panel ui.Element, submenu, sideBySide bool) {
 				appearance := rootStyle
 				if submenu {
 					appearance = childStyle
 				}
-				paint(panel, appearance).Style(s.Overflow(s.Scroll), s.Width(func() float32 {
-					space := max(0, size.Get().Width-12)
-					if !sideBySide {
-						return min(rootStyle.Width, space)
-					}
-					remaining := max(0, space-4)
-					root := rootStyle.Width
-					if root+childStyle.Width > remaining {
-						root = min(root, remaining/2)
-					}
-					if submenu {
-						actual := rootLayout.Get()
-						bounds := rootPanel.Bounds()
-						right := size.Get().Width - bounds.X - actual.Width - 10
-						left := bounds.X - 10
-						return min(childStyle.Width, remaining-root, max(0, left, right))
-					}
-					return root
-				}), s.MaxHeight(func() float32 {
-					limit := size.Get().Height
-					if submenu {
-						limit = min(332, limit)
-					}
-					return max(0, limit-12)
-				}))
+				paint(panel, appearance)
+				fit(panel, submenu, sideBySide)
 			},
 			Item: func(row ui.Element, action menutree.Action, submenu bool) {
 				k.paintContextMenuItem(c, row, action, submenu)

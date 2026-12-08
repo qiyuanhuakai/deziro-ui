@@ -103,6 +103,52 @@ func (k Kit) ContextMenu(c *ui.Context, target ui.Element, open *ui.Signal[bool]
 	m.Popup(func(panel ui.Element) { menutree.Draw(m, panel, menuActions(choices, onPick), k.menuSkin(c)) })
 }
 
+// ContextAction is an action or a submenu supplied to AttachContextMenu.
+// A non-nil ChildrenFor callback supplies the visible branch's current actions.
+type ContextAction struct {
+	Label       string
+	Disabled    bool
+	Run         func()
+	Children    []ContextAction
+	ChildrenFor func() []ContextAction
+}
+
+// AttachContextMenu asks for actions when the menu opens. Its root and
+// submenus scroll independently when the owning window is short.
+func (k Kit) AttachContextMenu(c *ui.Context, target ui.Element, open *ui.Signal[bool], actions func() []ContextAction) {
+	menu := ui.ContextMenuBase(target, open)
+	menu.Popup(func(root ui.Element) {
+		skin := k.menuSkin(c)
+		fit := menutree.FitPanels(c, root, 180, 168)
+		paintPanel := skin.Panel
+		skin.Panel = func(panel ui.Element, submenu, sideBySide bool) {
+			paintPanel(panel, submenu, sideBySide)
+			fit(panel, submenu, sideBySide)
+		}
+		paintItem := skin.Item
+		skin.Item = func(row ui.Element, action menutree.Action, submenu bool) {
+			paintItem(row.Style(style.Width(style.Percent(100)), style.Align(style.Center)), action, submenu)
+		}
+		menutree.Draw(menu, root, contextActions(actions()), skin)
+	}, ui.Placement{EdgeMargin: 6})
+}
+
+func contextActions(choices []ContextAction) []menutree.Action {
+	if choices == nil {
+		return nil
+	}
+	actions := make([]menutree.Action, len(choices))
+	for i, choice := range choices {
+		actions[i] = menutree.Action{
+			Label: choice.Label, Disabled: choice.Disabled, Run: choice.Run, Children: contextActions(choice.Children),
+		}
+		if choice.ChildrenFor != nil {
+			actions[i].ChildrenFor = func() []menutree.Action { return contextActions(choice.ChildrenFor()) }
+		}
+	}
+	return actions
+}
+
 func menuActions(choices []MenuChoice, pick func(string)) []menutree.Action {
 	if choices == nil {
 		return nil
@@ -130,7 +176,7 @@ func (k Kit) menuSkin(c *ui.Context) menutree.Skin {
 			k.menuItem(c, row, choice)
 			row.Children(func() {
 				label := ui.Text(choice.Label).Style(k.textStyle("menuItem")).PassThrough(true)
-				if choice.Children != nil {
+				if choice.Branch() {
 					label.Style(style.Grow(1), style.MinWidth(0))
 					ui.Text(func() string {
 						if c.Direction() == ui.RightToLeft {

@@ -67,6 +67,10 @@ the callback for the selected leaf ID. Call `ContextMenu` with an existing
 element inside its theme scope. It supports secondary click, the menu key
 and Shift+F10 on the focused element.
 
+Use `kit.AttachContextMenu` when actions need to be resolved at opening.
+`ContextAction.ChildrenFor` updates an open branch when its data changes.
+The root and submenu each fit their own scroll region within the window.
+
 `controls.DisclosureView` connects a custom trigger to caller-owned expanded
 content. The callback requests a change, and the content becomes visible
 when the caller updates the `Expanded` signal. Native history cards accept

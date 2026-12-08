@@ -7,7 +7,7 @@ import { Pause, Play, Repeat, Volume2, VolumeX,
   FileCode, FileSpreadsheet, FileText, Github, GripHorizontal, Image, MessageSquare, Minus, Music,
   Pin, PinOff, Plus, RotateCcw, Scan, Search, Settings, Smile, Tag, Trash2, Video, X } from "lucide-react";
 
-const directory = new URL("../packages/ui-native/uikit/icons/", import.meta.url);
+const directory = new URL("../packages/ui-native/internal/glyphs/icons/", import.meta.url);
 const symbols = { Pause, Play, Repeat, Volume2, VolumeX,
   Blend, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, Clock, File, FileArchive, FileChartColumn,
   FileCode, FileSpreadsheet, FileText, Github, GripHorizontal, Image, MessageSquare, Minus, Music,

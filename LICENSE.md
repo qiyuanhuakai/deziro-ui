@@ -13,4 +13,4 @@
 
 The WebView components and Web-derived preset catalogs come from [DezirClip](https://github.com/qiyuanhuakai/dezirclip), which builds on [tiez-clipboard](https://github.com/jimuzhe/tiez-clipboard). FlatWhite, Liquid Glass, and Sci-Fi are original designs by qiyuanhuakai. Retro, Mica, and Acrylic build on upstream styles. The six native preset catalogs include the shared Web styles. The Native appearance sources preserve that provenance.
 
-The native module includes [Lucide and Feather icon notices](packages/ui-native/uikit/icons/LICENSE). Other dependencies retain their own licenses.
+The native module includes [Lucide and Feather icon notices](packages/ui-native/internal/glyphs/icons/LICENSE). Other dependencies retain their own licenses.

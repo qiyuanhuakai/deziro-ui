@@ -43,6 +43,10 @@ text and a controlled zoom. In a scrollable viewer, use the wheel or
 `+`/`-` to zoom. Use `onReady` to distinguish successful layout from a
 load error before updating the surrounding view.
 
+`VideoPlayer` accepts a source and labels from the caller. It starts
+paused by default, releases the media element's source on replacement or
+unmount, and leaves any object URL or host resource lease with its caller.
+
 Pass nested choices through `MenuOption.children`. The same options work in
 `Menu` and `ContextMenu`, and `onPick` receives the selected leaf ID.
 Mount `ContextMenu` under the theme of its `anchor`. Pass a viewport

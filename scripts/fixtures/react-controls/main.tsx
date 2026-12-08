@@ -1,11 +1,11 @@
-import { useRef, useState } from "react";
+import { StrictMode, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { OverlayHost } from "@deziro/ui-react/theme";
 import { AnchoredMenu, Button, DialogActions, DialogView, Field, FieldView, SearchInput } from "@deziro/ui-react/controls";
 import {
   AttachmentGallery, BatchToolbar, CharacterGrid, ChoiceButtons, FieldGroup, FilterGroup, Header, ImageViewer, InlineConfirmation, ProgressToastStack,
   SearchField, SelectableRow, StatusActions, ToastStack, ViewerAction, ViewerMagnification, ViewerPercentage, ViewerToolbar,
-  VirtualPicker, type ProgressToastItem, type ViewerZoom,
+  VideoPlayer, VirtualPicker, type ProgressToastItem, type ViewerZoom,
 } from "@deziro/ui-react/patterns";
 import { TextField } from "@deziro/ui-react/components/TextField";
 import { BackupActions, BackupDialog } from "@deziro/ui-react/components/BackupDialog";
@@ -262,4 +262,15 @@ function SurveyImage() {
   </section>;
 }
 
-createRoot(document.getElementById("root")!).render(<OverlayHost><ProjectHeader /><DocumentSearch /><ProjectEditor /><BlueprintViewer /><BlueprintSelection /><BlueprintLibrary /><RevisionDialog /><SavedFilters /><CompatibilityDialogs /><DocumentSettings /><BlueprintNotifications /><SurveyImage /></OverlayHost>);
+function SurveyVideo() {
+  const [source, setSource] = useState<string>();
+  return <section aria-label="Survey camera">
+    <VideoPlayer source={source} labels={{
+      play: "Play survey video", pause: "Pause survey video", progress: "Position", mute: "Mute",
+      unmute: "Unmute", volume: "Volume", loop: "Loop survey video",
+    }} onOpen={() => setSource("/survey-camera.webm")} onError={() => setSource(undefined)} />
+    <Button onClick={() => setSource(undefined)}>Unload survey video</Button>
+  </section>;
+}
+
+createRoot(document.getElementById("root")!).render(<OverlayHost><ProjectHeader /><DocumentSearch /><ProjectEditor /><BlueprintViewer /><BlueprintSelection /><BlueprintLibrary /><RevisionDialog /><SavedFilters /><CompatibilityDialogs /><DocumentSettings /><BlueprintNotifications /><SurveyImage /><StrictMode><SurveyVideo /></StrictMode></OverlayHost>);

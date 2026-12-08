@@ -41,6 +41,7 @@ export { BatchToolbar, SelectableRow, type BatchToolbarProps, type RowSelection,
 export { VirtualPicker, type VirtualPickerItem, type VirtualPickerProps } from "./virtual-picker.js";
 export { AttachmentGallery, type AttachmentGalleryProps } from "./attachment-gallery.js";
 export { ImageViewer, type ImageViewerProps } from "./image-viewer.js";
+export { VideoPlayer, type VideoPlayerProps, type VideoPlayerLabels } from "./video-player.js";
 export { CharacterGrid, type CharacterGridProps, type CharacterGroup, type CharacterPreview } from "./character-grid.js";
 export { attachmentKind, type AttachmentTile } from "./attachment-gallery-layout.js";
 export {

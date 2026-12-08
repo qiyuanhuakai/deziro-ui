@@ -1,0 +1,199 @@
+# G7 consumer and performance evidence
+
+## Compatibility window
+
+The published `v0.5.0` and `v0.6.0` tags resolve to
+`7eaf4efcd93c93f03d39f5262a91019367c81800` and
+`1cdc5675437d90e025c32f0b7d806adaff011594`. Both carry the same component
+ownership and scoped-entry migration guide in `docs/library-inventory.md`.
+`v0.6.0` additionally documents retained MyGO views. These are two
+consecutive minor releases under the published policy, and `v0.6.1` is a
+patch in the second series. The earliest compatible sequence allows a
+declared breaking `v0.7.0` after known supported consumers have migrated and
+replacement examples pass. [v0.5.0 guide](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.5.0/docs/library-inventory.md#public-entry-points-and-migration) ·
+[v0.6.0 guide](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.6.0/docs/library-inventory.md#public-entry-points-and-migration) ·
+[Retirement policy](specs/general-purpose-multitheme-library.md#8-兼容与版本政策)
+
+## Known consumers
+
+The published DezirClip `v0.3.0-beta.1` at `f388d5da` pins the `v0.5.0`
+React, Go Native and Go Presets packages. DezirClip `9235558e` pins all
+three `v0.6.1` packages. Its non-test React sources import 26 distinct
+`/components/*` paths in 56 statements. Its non-test Go sources contain 53
+files importing `ui-native/uikit`. GitHub code searches for the public React
+package and Native compatibility package returned no additional repository
+hits. These searches supplement the tracked consumer list.
+[Published product](https://github.com/qiyuanhuakai/dezirclip/releases/tag/v0.3.0-beta.1) ·
+[Reviewed product source](https://github.com/qiyuanhuakai/dezirclip/tree/9235558edc5c7e8bc05aa2c0e87bcd1ea4851bef)
+
+| Compatibility path | Current consumers | Replacement |
+| --- | --- | --- |
+| React `/components/*` | Settings call Field, Toggle, SectionCard, Slider, Choices, Disclosure, Help, Rail, Footer, Update, Capture, Data, Backup, HotkeyBinding and RemoveButton. The history and preview paths still use MatchHighlight, PreviewImage, PreviewText, PreviewToolbar, ScrollToTopButton, VideoPlayer and WheelHotZone. Tag and character views use TagToolbar, TagSuggestions, EmojiPicker and EmojiFavoriteTiles. TextField is shared across settings forms. | Use scoped fields, toggles, sliders, choices, disclosure, dialog and viewer actions. Keep product operations, settings layout and media lifecycle in the host. |
+| React `/styles/*`, `loadBuiltinTheme` and `/native-appearance` | Main, preview, settings, capture and quick-paste documents use component CSS and the explicit legacy theme loader. The WebView computes material input for the native surface through the old appearance entry. | Put product window geometry in product CSS and use scoped recipe paint. Keep their global stylesheet isolated for saved CSS themes. |
+| Go `uikit`, `Preset.Kit` and gallery-only `Preset.ShowcasePadding` | `dzc-desktop` has 37 importing files, `surfaces/quickpaste` three, the experimental desktop three and the product gallery ten. The library's own Presets gallery also uses the compatibility Kit. | Use caller-owned scoped `controls.Kit` and `patterns`. Move gallery-only layout data to its fixtures, with release consumer examples built against the same public packages. |
+| Stable CSS theme adapter | Imported CSS in the WebView and `presets.Imported` in `native_main_theme.go` and `native_appearance.go`. | Preserve the original document and keep optional legacy adapters outside scoped core rendering. |
+
+### Independent Go preset entry
+
+The follow-on source adds `ui-presets/recipes.Read` for scoped hosts.
+Its package graph uses only the Go standard library plus the embedded
+recipe data. The existing `presets.ReadRecipe` reads the same bytes via
+that entry. Three independent Windows Go consumer fixtures passed on
+Go 1.27.3. The MIT fixture and the scoped GPL recipe fixture each resolved
+202 packages. The legacy fixture resolved 219. The scoped GPL fixture
+rendered and activated a control in all six recipes and both modes, and
+verified missing-theme error behavior. Its package graph excluded
+`ui-native/uikit`, the top-level legacy catalog and its CSS parser.
+[Go preset consumer guide](../packages/ui-presets/README.md#scoped-recipes)
+
+## Six built-in recipes
+
+The six descriptors in `design/theme-recipes` each compile light and dark
+modes. `node scripts/compile-builtin-themes.mjs --check` passed at
+`4132460` and compares expected outputs in both the React and Go Presets
+packages. Scoped recipes cover window paint, buttons, tabs, fields, dialog,
+menu, menu items and cards. FlatWhite retains the `macos` identifier for
+existing settings. The authored FlatWhite, Liquid Glass and Sci-Fi
+descriptors use GPL-3.0-or-later. Upstream-derived Retro, Mica and Acrylic
+descriptors use GPL-3.0-only. The independent Native renderer remains MIT.
+
+The compatibility CSS still supplies product-specific layout, effects and
+Native widget samples. The scope of the recipe compiler check is the six
+descriptors and their generated outputs. Full author-source migration also
+requires moving the applicable production controls to those outputs and
+verifying the states currently supplied by the compatibility styles.
+On the Native legacy path `presets.Imported` applies CSS overrides to a
+`Preset`, whose existing renderer calls `Preset.Kit` for its private widget
+paint catalog. Retirement needs a scoped adapter or distinct optional
+legacy rendering entry that preserves those saved theme effects.
+[Theme inventory](library-inventory.md#theme-sources-and-compatibility) ·
+[Source authority requirements](specs/general-purpose-multitheme-library.md#4-主题作者模型与生成链)
+
+## Real desktop baseline
+
+The public Linux x64 DEBs for DezirClip `v0.3.0-beta.1` were downloaded
+from the release and matched the reported SHA-256 digests. Each desktop
+was extracted and run by the product's existing isolated X11 harness at
+`9235558e`, with its own release CLI and Service. The harness started a new
+Xvfb display, Openbox, D-Bus session, temporary home and synthetic
+database. The host was WSL2 Linux 6.18.58.1, x86-64, Intel Core Ultra 9
+275HX with 31 GiB visible memory. The fixture used Xvfb 21.1.12, Openbox
+3.6.1, GTK 4.14.5, WebKitGTK 2.52.6, AT-SPI 2.52.0, Noto CJK and Python
+3.12.3. Both fixture commands exited zero.
+
+| Edition | Observed condition | First baseline result |
+| --- | --- | --- |
+| MyGo Native, running Service | 112 seeded rows, 40-row initial page and 20 ms poll interval | 1,550.71 ms first editable history, 1,680.78 ms wheel pagination over 20 inputs, 12 searches between 8.24 and 19.69 ms, 95.37 ms to reopen the same window |
+| Tauri, embedded Host | 160 seeded rows, startup-only check and 20 ms poll interval | 766.71 ms to first observe the WebKit content process, 771.60 ms to first observe a mapped window, 1,460.67 ms to observe the mapped window with accessible search and history |
+
+The initial baseline is one independent launch per edition and retains
+raw timing and process snapshots. Collection ran without a dedicated quiet
+host. It establishes fixture viability on the published bytes. A
+regression threshold requires repeated observations. The older
+`c9834d80` R8 archives cover
+matched product-history runs at different revisions. G7 still requires
+matched desktop runs with the final candidate, the same workload within
+each renderer, independent cold and warm observations, theme switching,
+overlays, complex materials, resource stability and scoped bundle
+evidence. Separate library consumers can isolate library-facing
+measurements from concurrent product and MyGO changes.
+[Product fixture and R8 results](https://github.com/qiyuanhuakai/dezirclip/blob/9235558edc5c7e8bc05aa2c0e87bcd1ea4851bef/docs/architecture-remaining-work.md) ·
+[A22 requirements](specs/general-purpose-multitheme-library.md#12-性能与维护量约束)
+
+## Matched Tauri startup sample
+
+The public `f388d5da` baseline and the sealed `9235558e` candidate both
+used the candidate's exact Linux x64 CLI. The native candidate package
+also supplied the shared Service for the Go comparisons. Package and
+binary hashes matched the published release and the candidate receipt.
+Every Tauri launch used a fresh profile, software rendering, the same
+160-entry corpus and a private X11 session. Before and after the run, the
+two harness inputs matched their original SHA-256 digests. Five serial
+waves ran in baseline, candidate, candidate, baseline order, with ten
+launches per arm. [Candidate package receipt](https://github.com/qiyuanhuakai/dezirclip/actions/runs/47890098303) ·
+[Installed runtime verification](https://github.com/qiyuanhuakai/dezirclip/actions/runs/47892464518)
+
+| Observation | Baseline p50 / p95, ms | Candidate p50 / p95, ms |
+| --- | ---: | ---: |
+| WebKit content process appears | 591.97 / 638.57 | 594.19 / 630.11 |
+| X11 main window maps | 596.24 / 643.16 | 599.35 / 636.09 |
+| Mapped window with accessible search and latest row | 1,256.23 / 1,350.19 | 1,269.10 / 1,423.23 |
+| Window mapping to accessible readiness | 654.09 / 743.18 | 669.51 / 808.52 |
+| Time spent in AT-SPI scans | 842.53 / 927.98 | 845.14 / 1,004.50 |
+
+The current product showed a 73.04 ms increase in observed startup
+readiness p95 in this sample. The absolute figures include D-Bus and
+accessibility polling. The two product packages differ in code beyond the
+library revision. Treat these as product startup observations on this
+fixture. The archive `g7-x11-abba-receipts.tar.gz` preserves the 20
+successes, their serial start and end times, and the original
+MyGo comparison's stopped arm. Its SHA-256 is
+`1edf4a87063f4f9d6cd51bc8ee224cf8099bfbbe29a74f5caafb544e57481174`.
+
+## Linux native accessible text editing
+
+The original Native history fixture requires the search field to expose
+AT-SPI `EditableText` before reporting interactive startup. The
+`9235558e` arm stopped on that requirement while the mapped window and
+seeded history were visible. The failed arm is retained without a startup
+timing result.
+
+In a separate functional check, actual XTest click and keyboard input
+selected the same exact synthetic row in the public baseline and candidate.
+The published MyGO v0.11.1 input also accepted `SetTextContents` via
+AT-SPI and selected a different exact row. On pinned MyGO v1.0.0-beta.2,
+the GTK4 virtual input advertised focused and editable states, read back the
+physically typed text and continued to export `Accessible`, `Component`
+and `Text` after focus. A direct `SetTextContents` call returned a missing
+interface error, leaving text and results in the previous state. The
+functional archive `g7-x11-search-bridge.tar.gz` has SHA-256
+`ef5f6cc15b39c8aaec44dcfe1aca2b2c27be526190a514ea91f0625b3c9597ca`.
+
+The GTK bridge installs the `EditableText` interface for a `GtkEditable`
+or `GtkTextView`. MyGO represents its virtual text as a non-widget
+`GtkAccessibleText` GObject. A toolkit fix would require a rooted
+editable widget proxy, or a toolkit-owned AT-SPI adapter, that forwards
+authorized edits to the same Go input and preserves IME and disposal
+behavior. Current keyboard search and text inspection work through the
+existing bridge. Direct accessible text mutation remains open.
+[GTK 4.14.5 bridge](https://github.com/GNOME/gtk/blob/4.14.5/gtk/a11y/gtkatspieditabletext.c) ·
+[GtkEditable prerequisite](https://docs.gtk.org/gtk4/iface.Editable.html) ·
+[MyGO beta.2 accessibility bridge](https://github.com/egoist/mygo/blob/5a4a5d184b8baa1fe4917e4c28d6000d839cf873/internal/linux/surface_access.go) ·
+[MyGO beta.6 accessibility bridge](https://github.com/egoist/mygo/blob/v1.0.0-beta.6/internal/linux/surface_access.go)
+
+## Native physical history sample
+
+The separate physical-input variant retained the latest seed row check,
+used XTest to exercise the editable field in both versions, and required
+the exact filtered row after each of twelve searches. It normalized the
+wheel point through the app's existing clipped control geometry helper and
+checked the pointer's window ancestry. The candidate's raw GTK4 AT-SPI
+screen point `[175, 12]` fell outside the measured window. The normalized
+point `[640, 496]` hit that window. The original wheel fixture stopped
+before pagination when it used the reported point. With the verified hit
+point, both editions loaded the next page.
+
+The serial run stopped at candidate arm 15 after 14 successful arms.
+That arm paged and completed all twelve searches. It timed out waiting for
+the latest seed row to become visible after clearing the query. The archive
+retains all earlier arms, the stopped arm, the exact executable digests and
+the measurement variant. Comparing the package versions includes different
+MyGO builds and toolkit patches, which the older same-toolkit comparison
+guard intentionally rejects. The partial physical archive
+`g7-x11-native-wheel-abba.tar.gz` has SHA-256
+`b987821dd79fd62f472756b8b17abf0729c61448bd2288962710ef5957908ebb`.
+
+## Scoped Web bundle
+
+An independent project installed the official React `v0.6.1` tgz,
+provided a project name field and a save button, and loaded the published
+FlatWhite recipe and core CSS. The archive matched its published
+SHA-256. Vite 7.3.3 on Node 22.23.5 emitted 201,597 bytes of JavaScript
+and 22,785 bytes of CSS. Their gzip sizes are 63,853 and 4,206 bytes.
+The retained Rollup modules include the scoped field, button and theme.
+Fuse.js, Framer Motion, React Select, Virtuoso and the media and
+virtualized history components are absent from the emitted JavaScript.
+These measurements include React and the app's own code. Microsoft Edge
+159.0.4402.48 accepted an edited project name and saved it without a
+page exception.
+[Public React archive receipt](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47823760910)

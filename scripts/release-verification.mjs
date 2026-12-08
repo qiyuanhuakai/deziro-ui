@@ -15,6 +15,7 @@ const targets = [
   ["Linux", "Legacy consumers (ubuntu-24.04)"],
   ["Windows", "Legacy consumers (windows-latest)"],
 ];
+const narratorJob = "Native Windows Narrator Speech Recap";
 
 export function verificationEvidence(expected, run, jobs, artifacts) {
   const { source, branch, runId, attempt } = expected;
@@ -24,7 +25,18 @@ export function verificationEvidence(expected, run, jobs, artifacts) {
     [source, branch, "push", workflow, repository, runId, attempt, "completed", "success"],
     "Expected a completed Verify attempt on the exact default-branch source",
   );
-  assert.equal(jobs.length, targets.length, "Expected both verification jobs in this attempt");
+  const optional = jobs.filter(job => job.name === narratorJob);
+  assert.ok(optional.length <= 1, "Duplicate on-demand Narrator job");
+  for (const job of optional) {
+    assert.deepEqual(
+      [job.head_sha, String(job.run_attempt), job.status, job.conclusion],
+      [source, attempt, "completed", "skipped"],
+      "The on-demand Narrator job must be skipped for default-branch Verify",
+    );
+    assert.ok(job.steps.every(step => step.conclusion === "skipped"),
+      "Unexpected executed step in the skipped Narrator job");
+  }
+  assert.equal(jobs.length - optional.length, targets.length, "Expected both verification jobs in this attempt");
   return targets.map(([os, name]) => {
     const matches = jobs.filter(job => job.name === name);
     assert.equal(matches.length, 1, "Missing or duplicate verification job: " + name);

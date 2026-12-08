@@ -195,6 +195,19 @@ test("selects exactly the two default-branch Verify artifacts from the pinned at
   const { expected, run, jobs, artifacts } = verifyFixture();
   const selected = verificationEvidence(expected, run, jobs, artifacts);
   assert.deepEqual(selected.map(entry => [entry.os, entry.job, entry.artifact]), [["Linux", 12, 30], ["Windows", 13, 31]]);
+  const narrator = {
+    id: 20, head_sha: source, run_attempt: 2, name: "Native Windows Narrator Speech Recap",
+    status: "completed", conclusion: "skipped", steps: [],
+  };
+  assert.deepEqual(verificationEvidence(expected, run, [...jobs, narrator], artifacts), selected);
+  assert.throws(() => verificationEvidence(expected, run, [...jobs, { ...narrator, conclusion: "success" }], artifacts),
+    /on-demand Narrator job must be skipped/);
+  assert.throws(() => verificationEvidence(expected, run, [...jobs, { ...narrator, run_attempt: 1 }], artifacts),
+    /on-demand Narrator job must be skipped/);
+  assert.throws(() => verificationEvidence(expected, run, [jobs[0], narrator], artifacts),
+    /Expected both verification jobs/);
+  assert.throws(() => verificationEvidence(expected, run, [...jobs, { ...narrator, name: "Unexpected job" }], artifacts),
+    /Expected both verification jobs/);
   assert.throws(() => verificationEvidence(expected, { ...run, event: "pull_request" }, jobs, artifacts),
     /exact default-branch source/);
   assert.throws(() => verificationEvidence(expected, run, [{ ...jobs[0], run_attempt: 1 }, jobs[1]], artifacts),

@@ -1,0 +1,1850 @@
+{
+  "acrylic": {
+    "light": {
+      "previewToolbar": {
+        "borderWidth": 0,
+        "borderWidths": [0, 0, 1, 0],
+        "radius": 0,
+        "padding": [4, 8, 4, 8],
+        "opacity": 1,
+        "fill": [0, 0, 0, 0],
+        "border": [0, 0, 0, 0]
+      },
+      "previewToolbarTitle": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 12,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "text": [55, 55, 55, 255]
+      },
+      "previewToolbarButton": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 26,
+        "height": 26,
+        "borderWidth": 1,
+        "radius": 6,
+        "fill": [255, 255, 255, 82],
+        "border": [130, 130, 130, 51],
+        "text": [55, 55, 55, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 1, 2, 0]
+          }
+        ]
+      },
+      "previewToolbarButtonHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 1,
+        "radius": 6,
+        "fill": [255, 255, 255, 158],
+        "border": [128, 128, 128, 102],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 1, 2, 0]
+          }
+        ]
+      },
+      "previewToolbarActive": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 26,
+        "height": 26,
+        "borderWidth": 1,
+        "radius": 6,
+        "fill": [72, 123, 219, 255],
+        "border": [72, 123, 219, 255],
+        "text": [255, 255, 255, 255],
+        "shadows": [
+          {
+            "color": [73, 123, 219, 77],
+            "values": [0, 4, 12, 0]
+          }
+        ]
+      },
+      "previewToolbarActiveHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 1,
+        "radius": 6,
+        "fill": [72, 123, 219, 255],
+        "border": [72, 123, 219, 255],
+        "shadows": [
+          {
+            "color": [73, 123, 219, 77],
+            "values": [0, 4, 12, 0]
+          }
+        ]
+      },
+      "previewToolbarActual": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 40,
+        "height": 26,
+        "size": 10,
+        "weight": 400,
+        "uppercase": false,
+        "borderWidth": 1,
+        "radius": 6,
+        "fill": [255, 255, 255, 82],
+        "border": [130, 130, 130, 51],
+        "text": [55, 55, 55, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 1, 2, 0]
+          }
+        ]
+      },
+      "previewToolbarActualHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 1,
+        "radius": 6,
+        "fill": [255, 255, 255, 158],
+        "border": [128, 128, 128, 102],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 1, 2, 0]
+          }
+        ]
+      },
+      "previewOpacityTrack": {
+        "borderWidth": 1,
+        "radius": 4,
+        "height": 6,
+        "fill": [220, 220, 220, 255],
+        "border": [0, 0, 0, 0]
+      },
+      "previewOpacityThumb": {
+        "borderWidth": 2,
+        "radius": 4,
+        "height": 14,
+        "width": 14,
+        "fill": [243, 243, 243, 255],
+        "border": [0, 0, 0, 0]
+      }
+    },
+    "dark": {
+      "previewToolbar": {
+        "borderWidth": 0,
+        "borderWidths": [0, 0, 1, 0],
+        "radius": 0,
+        "padding": [4, 8, 4, 8],
+        "opacity": 1,
+        "fill": [0, 0, 0, 0],
+        "border": [255, 255, 255, 33]
+      },
+      "previewToolbarTitle": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 12,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "text": [246, 247, 251, 255]
+      },
+      "previewToolbarButton": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 26,
+        "height": 26,
+        "borderWidth": 1,
+        "radius": 6,
+        "fill": [255, 255, 255, 10],
+        "border": [255, 255, 255, 31],
+        "text": [232, 232, 232, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 1, 2, 0]
+          }
+        ]
+      },
+      "previewToolbarButtonHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 1,
+        "radius": 6,
+        "fill": [255, 255, 255, 26],
+        "border": [255, 255, 255, 51],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 1, 2, 0]
+          }
+        ]
+      },
+      "previewToolbarActive": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 26,
+        "height": 26,
+        "borderWidth": 1,
+        "radius": 6,
+        "fill": [72, 123, 219, 255],
+        "border": [72, 123, 219, 255],
+        "text": [255, 255, 255, 255],
+        "shadows": [
+          {
+            "color": [73, 123, 219, 77],
+            "values": [0, 4, 12, 0]
+          }
+        ]
+      },
+      "previewToolbarActiveHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 1,
+        "radius": 6,
+        "fill": [72, 123, 219, 255],
+        "border": [72, 123, 219, 255],
+        "shadows": [
+          {
+            "color": [73, 123, 219, 77],
+            "values": [0, 4, 12, 0]
+          }
+        ]
+      },
+      "previewToolbarActual": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 40,
+        "height": 26,
+        "size": 10,
+        "weight": 400,
+        "uppercase": false,
+        "borderWidth": 1,
+        "radius": 6,
+        "fill": [255, 255, 255, 10],
+        "border": [255, 255, 255, 31],
+        "text": [232, 232, 232, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 1, 2, 0]
+          }
+        ]
+      },
+      "previewToolbarActualHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 1,
+        "radius": 6,
+        "fill": [255, 255, 255, 26],
+        "border": [255, 255, 255, 51],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 1, 2, 0]
+          }
+        ]
+      },
+      "previewOpacityTrack": {
+        "borderWidth": 1,
+        "radius": 4,
+        "height": 6,
+        "fill": [24, 24, 24, 255],
+        "border": [255, 255, 255, 33]
+      },
+      "previewOpacityThumb": {
+        "borderWidth": 2,
+        "radius": 4,
+        "height": 14,
+        "width": 14,
+        "fill": [255, 255, 255, 23],
+        "border": [255, 255, 255, 33]
+      }
+    }
+  },
+  "macos": {
+    "light": {
+      "previewToolbar": {
+        "borderWidth": 0,
+        "borderWidths": [0, 0, 1, 0],
+        "radius": 0,
+        "padding": [4, 8, 4, 8],
+        "opacity": 1,
+        "fill": [0, 0, 0, 0],
+        "border": [59, 59, 67, 61]
+      },
+      "previewToolbarTitle": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 12,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "text": [29, 29, 31, 255]
+      },
+      "previewToolbarButton": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 26,
+        "height": 26,
+        "borderWidth": 2,
+        "radius": 9,
+        "fill": [255, 255, 255, 179],
+        "border": [59, 59, 67, 61],
+        "text": [29, 29, 31, 255]
+      },
+      "previewToolbarButtonHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 2,
+        "radius": 9,
+        "fill": [13, 128, 255, 20],
+        "border": [8, 134, 255, 61]
+      },
+      "previewToolbarActive": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 26,
+        "height": 26,
+        "borderWidth": 2,
+        "radius": 9,
+        "translateX": 2,
+        "translateY": 2,
+        "fill": [10, 132, 255, 255],
+        "border": [8, 111, 230, 230],
+        "text": [255, 255, 255, 255],
+        "shadows": [
+          {
+            "color": [12, 131, 255, 66],
+            "values": [0, 4, 10, 0]
+          }
+        ]
+      },
+      "previewToolbarActiveHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 2,
+        "radius": 9,
+        "fill": [10, 132, 255, 255],
+        "border": [8, 111, 230, 230],
+        "shadows": [
+          {
+            "color": [12, 131, 255, 66],
+            "values": [0, 4, 10, 0]
+          }
+        ]
+      },
+      "previewToolbarActual": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 40,
+        "height": 26,
+        "size": 10,
+        "weight": 400,
+        "uppercase": false,
+        "borderWidth": 2,
+        "radius": 9,
+        "fill": [255, 255, 255, 179],
+        "border": [59, 59, 67, 61],
+        "text": [29, 29, 31, 255]
+      },
+      "previewToolbarActualHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 2,
+        "radius": 9,
+        "fill": [13, 128, 255, 20],
+        "border": [8, 134, 255, 61]
+      },
+      "previewOpacityTrack": {
+        "borderWidth": 1,
+        "radius": 4,
+        "height": 6,
+        "fill": [236, 239, 243, 255],
+        "border": [59, 59, 67, 61]
+      },
+      "previewOpacityThumb": {
+        "borderWidth": 2,
+        "radius": 4,
+        "height": 14,
+        "width": 14,
+        "fill": [255, 255, 255, 204],
+        "border": [59, 59, 67, 61]
+      }
+    },
+    "dark": {
+      "previewToolbar": {
+        "borderWidth": 0,
+        "borderWidths": [0, 0, 1, 0],
+        "radius": 0,
+        "padding": [4, 8, 4, 8],
+        "opacity": 1,
+        "fill": [0, 0, 0, 0],
+        "border": [255, 255, 255, 36]
+      },
+      "previewToolbarTitle": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 12,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "text": [245, 245, 247, 255]
+      },
+      "previewToolbarButton": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 26,
+        "height": 26,
+        "borderWidth": 2,
+        "radius": 9,
+        "fill": [61, 64, 73, 184],
+        "border": [255, 255, 255, 36],
+        "text": [245, 245, 247, 255]
+      },
+      "previewToolbarButtonHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 2,
+        "radius": 9,
+        "fill": [86, 89, 99, 230],
+        "border": [112, 191, 255, 128]
+      },
+      "previewToolbarActive": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 26,
+        "height": 26,
+        "borderWidth": 2,
+        "radius": 9,
+        "translateX": 2,
+        "translateY": 2,
+        "fill": [11, 133, 255, 71],
+        "border": [111, 190, 255, 158],
+        "text": [169, 215, 255, 255]
+      },
+      "previewToolbarActiveHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 2,
+        "radius": 9,
+        "fill": [11, 133, 255, 71],
+        "border": [111, 190, 255, 158]
+      },
+      "previewToolbarActual": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 40,
+        "height": 26,
+        "size": 10,
+        "weight": 400,
+        "uppercase": false,
+        "borderWidth": 2,
+        "radius": 9,
+        "fill": [61, 64, 73, 184],
+        "border": [255, 255, 255, 36],
+        "text": [245, 245, 247, 255]
+      },
+      "previewToolbarActualHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 2,
+        "radius": 9,
+        "fill": [86, 89, 99, 230],
+        "border": [112, 191, 255, 128]
+      },
+      "previewOpacityTrack": {
+        "borderWidth": 1,
+        "radius": 4,
+        "height": 6,
+        "fill": [20, 21, 24, 255],
+        "border": [255, 255, 255, 36]
+      },
+      "previewOpacityThumb": {
+        "borderWidth": 2,
+        "radius": 4,
+        "height": 14,
+        "width": 14,
+        "fill": [55, 60, 68, 184],
+        "border": [255, 255, 255, 36]
+      }
+    }
+  },
+  "liquid-glass": {
+    "light": {
+      "previewToolbar": {
+        "borderWidth": 0,
+        "borderWidths": [0, 0, 1, 0],
+        "radius": 0,
+        "padding": [4, 8, 4, 8],
+        "opacity": 1,
+        "fill": [0, 0, 0, 0],
+        "border": [58, 58, 66, 31]
+      },
+      "previewToolbarTitle": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 12,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "text": [29, 29, 31, 255]
+      },
+      "previewToolbarButton": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 26,
+        "height": 26,
+        "borderWidth": 2,
+        "radius": 9,
+        "fill": [255, 255, 255, 217],
+        "border": [58, 58, 66, 31],
+        "text": [29, 29, 31, 255],
+        "fillRange": {
+          "clear": [0, 0, 0, 0],
+          "full": [255, 255, 255, 255],
+          "stops": [
+            {
+              "percent": 0,
+              "rgba": [0, 0, 0, 0]
+            },
+            {
+              "percent": 65,
+              "rgba": [255, 255, 255, 217]
+            },
+            {
+              "percent": 77,
+              "rgba": [255, 255, 255, 255]
+            },
+            {
+              "percent": 100,
+              "rgba": [255, 255, 255, 255]
+            }
+          ]
+        },
+        "shadows": [
+          {
+            "color": [0, 0, 0, 8],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 128],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          }
+        ]
+      },
+      "previewToolbarButtonHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 2,
+        "radius": 9,
+        "fill": [0, 0, 0, 10],
+        "border": [61, 61, 67, 46],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 8],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 128],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          }
+        ]
+      },
+      "previewToolbarActive": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 26,
+        "height": 26,
+        "borderWidth": 2,
+        "radius": 9,
+        "translateX": 2,
+        "translateY": 2,
+        "fill": [7, 135, 255, 36],
+        "border": [10, 132, 255, 102],
+        "text": [10, 132, 255, 255],
+        "shadows": [
+          {
+            "color": [13, 128, 255, 20],
+            "values": [0, 0, 8, 0]
+          },
+          {
+            "color": [0, 0, 0, 8],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 128],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          }
+        ]
+      },
+      "previewToolbarActiveHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 2,
+        "radius": 9,
+        "fill": [7, 135, 255, 36],
+        "border": [10, 132, 255, 102],
+        "shadows": [
+          {
+            "color": [13, 128, 255, 20],
+            "values": [0, 0, 8, 0]
+          },
+          {
+            "color": [0, 0, 0, 8],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 128],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          }
+        ]
+      },
+      "previewToolbarActual": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 40,
+        "height": 26,
+        "size": 10,
+        "weight": 400,
+        "uppercase": false,
+        "borderWidth": 2,
+        "radius": 9,
+        "fill": [255, 255, 255, 217],
+        "border": [58, 58, 66, 31],
+        "text": [29, 29, 31, 255],
+        "fillRange": {
+          "clear": [0, 0, 0, 0],
+          "full": [255, 255, 255, 255],
+          "stops": [
+            {
+              "percent": 0,
+              "rgba": [0, 0, 0, 0]
+            },
+            {
+              "percent": 65,
+              "rgba": [255, 255, 255, 217]
+            },
+            {
+              "percent": 77,
+              "rgba": [255, 255, 255, 255]
+            },
+            {
+              "percent": 100,
+              "rgba": [255, 255, 255, 255]
+            }
+          ]
+        },
+        "shadows": [
+          {
+            "color": [0, 0, 0, 8],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 128],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          }
+        ]
+      },
+      "previewToolbarActualHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 2,
+        "radius": 9,
+        "fill": [0, 0, 0, 10],
+        "border": [61, 61, 67, 46],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 8],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 128],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          }
+        ]
+      },
+      "previewOpacityTrack": {
+        "borderWidth": 1,
+        "radius": 4,
+        "height": 6,
+        "fill": [244, 248, 255, 217],
+        "border": [58, 58, 66, 31],
+        "fillRange": {
+          "clear": [0, 0, 0, 0],
+          "full": [245, 248, 255, 255],
+          "stops": [
+            {
+              "percent": 0,
+              "rgba": [0, 0, 0, 0]
+            },
+            {
+              "percent": 4,
+              "rgba": [235, 255, 255, 13]
+            },
+            {
+              "percent": 5,
+              "rgba": [240, 255, 255, 17]
+            },
+            {
+              "percent": 7,
+              "rgba": [244, 244, 255, 23]
+            },
+            {
+              "percent": 11,
+              "rgba": [248, 248, 255, 37]
+            },
+            {
+              "percent": 13,
+              "rgba": [243, 249, 255, 43]
+            },
+            {
+              "percent": 14,
+              "rgba": [244, 250, 255, 47]
+            },
+            {
+              "percent": 19,
+              "rgba": [247, 247, 255, 63]
+            },
+            {
+              "percent": 26,
+              "rgba": [246, 249, 255, 87]
+            },
+            {
+              "percent": 28,
+              "rgba": [244, 247, 255, 93]
+            },
+            {
+              "percent": 38,
+              "rgba": [245, 249, 255, 127]
+            },
+            {
+              "percent": 40,
+              "rgba": [245, 247, 255, 133]
+            },
+            {
+              "percent": 41,
+              "rgba": [246, 248, 255, 137]
+            },
+            {
+              "percent": 43,
+              "rgba": [244, 248, 255, 143]
+            },
+            {
+              "percent": 44,
+              "rgba": [245, 248, 255, 147]
+            },
+            {
+              "percent": 46,
+              "rgba": [245, 248, 255, 153]
+            },
+            {
+              "percent": 47,
+              "rgba": [245, 249, 255, 157]
+            },
+            {
+              "percent": 50,
+              "rgba": [244, 247, 255, 167]
+            },
+            {
+              "percent": 56,
+              "rgba": [245, 248, 255, 187]
+            },
+            {
+              "percent": 58,
+              "rgba": [244, 248, 255, 193]
+            },
+            {
+              "percent": 59,
+              "rgba": [245, 249, 255, 197]
+            },
+            {
+              "percent": 61,
+              "rgba": [245, 247, 255, 203]
+            },
+            {
+              "percent": 65,
+              "rgba": [244, 248, 255, 217]
+            },
+            {
+              "percent": 77,
+              "rgba": [245, 248, 255, 255]
+            },
+            {
+              "percent": 100,
+              "rgba": [245, 248, 255, 255]
+            }
+          ]
+        }
+      },
+      "previewOpacityThumb": {
+        "borderWidth": 2,
+        "radius": 4,
+        "height": 14,
+        "width": 14,
+        "fill": [255, 255, 255, 199],
+        "border": [58, 58, 66, 31],
+        "fillRange": {
+          "clear": [0, 0, 0, 0],
+          "full": [255, 255, 255, 255],
+          "stops": [
+            {
+              "percent": 0,
+              "rgba": [0, 0, 0, 0]
+            },
+            {
+              "percent": 65,
+              "rgba": [255, 255, 255, 199]
+            },
+            {
+              "percent": 83,
+              "rgba": [255, 255, 255, 254]
+            },
+            {
+              "percent": 100,
+              "rgba": [255, 255, 255, 255]
+            }
+          ]
+        }
+      }
+    },
+    "dark": {
+      "previewToolbar": {
+        "borderWidth": 0,
+        "borderWidths": [0, 0, 1, 0],
+        "radius": 0,
+        "padding": [4, 8, 4, 8],
+        "opacity": 1,
+        "fill": [0, 0, 0, 0],
+        "border": [255, 255, 255, 20]
+      },
+      "previewToolbarTitle": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 12,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "text": [245, 245, 247, 255]
+      },
+      "previewToolbarButton": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 26,
+        "height": 26,
+        "borderWidth": 2,
+        "radius": 9,
+        "fill": [40, 43, 54, 235],
+        "border": [255, 255, 255, 20],
+        "text": [245, 245, 247, 255],
+        "fillRange": {
+          "clear": [0, 0, 0, 0],
+          "full": [40, 43, 54, 255],
+          "stops": [
+            {
+              "percent": 0,
+              "rgba": [0, 0, 0, 0]
+            },
+            {
+              "percent": 65,
+              "rgba": [40, 43, 54, 235]
+            },
+            {
+              "percent": 71,
+              "rgba": [40, 43, 54, 255]
+            },
+            {
+              "percent": 100,
+              "rgba": [40, 43, 54, 255]
+            }
+          ]
+        },
+        "shadows": [
+          {
+            "color": [0, 0, 0, 38],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 20],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          }
+        ]
+      },
+      "previewToolbarButtonHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 2,
+        "radius": 9,
+        "fill": [255, 255, 255, 15],
+        "border": [255, 255, 255, 36],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 38],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 20],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          }
+        ]
+      },
+      "previewToolbarActive": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 26,
+        "height": 26,
+        "borderWidth": 2,
+        "radius": 9,
+        "translateX": 2,
+        "translateY": 2,
+        "fill": [11, 133, 255, 46],
+        "border": [9, 132, 255, 112],
+        "text": [77, 159, 255, 255],
+        "shadows": [
+          {
+            "color": [13, 128, 255, 20],
+            "values": [0, 0, 8, 0]
+          },
+          {
+            "color": [0, 0, 0, 38],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 20],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          }
+        ]
+      },
+      "previewToolbarActiveHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 2,
+        "radius": 9,
+        "fill": [11, 133, 255, 46],
+        "border": [9, 132, 255, 112],
+        "shadows": [
+          {
+            "color": [13, 128, 255, 20],
+            "values": [0, 0, 8, 0]
+          },
+          {
+            "color": [0, 0, 0, 38],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 20],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          }
+        ]
+      },
+      "previewToolbarActual": {
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 40,
+        "height": 26,
+        "size": 10,
+        "weight": 400,
+        "uppercase": false,
+        "borderWidth": 2,
+        "radius": 9,
+        "fill": [40, 43, 54, 235],
+        "border": [255, 255, 255, 20],
+        "text": [245, 245, 247, 255],
+        "fillRange": {
+          "clear": [0, 0, 0, 0],
+          "full": [40, 43, 54, 255],
+          "stops": [
+            {
+              "percent": 0,
+              "rgba": [0, 0, 0, 0]
+            },
+            {
+              "percent": 65,
+              "rgba": [40, 43, 54, 235]
+            },
+            {
+              "percent": 71,
+              "rgba": [40, 43, 54, 255]
+            },
+            {
+              "percent": 100,
+              "rgba": [40, 43, 54, 255]
+            }
+          ]
+        },
+        "shadows": [
+          {
+            "color": [0, 0, 0, 38],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 20],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          }
+        ]
+      },
+      "previewToolbarActualHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 2,
+        "radius": 9,
+        "fill": [255, 255, 255, 15],
+        "border": [255, 255, 255, 36],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 38],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 20],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          }
+        ]
+      },
+      "previewOpacityTrack": {
+        "borderWidth": 1,
+        "radius": 4,
+        "height": 6,
+        "fill": [15, 18, 28, 242],
+        "border": [255, 255, 255, 20],
+        "fillRange": {
+          "clear": [0, 0, 0, 0],
+          "full": [15, 18, 28, 255],
+          "stops": [
+            {
+              "percent": 0,
+              "rgba": [0, 0, 0, 0]
+            },
+            {
+              "percent": 65,
+              "rgba": [15, 18, 28, 242]
+            },
+            {
+              "percent": 69,
+              "rgba": [15, 18, 28, 255]
+            },
+            {
+              "percent": 100,
+              "rgba": [15, 18, 28, 255]
+            }
+          ]
+        }
+      },
+      "previewOpacityThumb": {
+        "borderWidth": 2,
+        "radius": 4,
+        "height": 14,
+        "width": 14,
+        "fill": [30, 33, 42, 224],
+        "border": [255, 255, 255, 20],
+        "fillRange": {
+          "clear": [0, 0, 0, 0],
+          "full": [30, 33, 42, 255],
+          "stops": [
+            {
+              "percent": 0,
+              "rgba": [0, 0, 0, 0]
+            },
+            {
+              "percent": 65,
+              "rgba": [30, 33, 42, 224]
+            },
+            {
+              "percent": 66,
+              "rgba": [30, 34, 42, 228]
+            },
+            {
+              "percent": 74,
+              "rgba": [30, 33, 42, 255]
+            },
+            {
+              "percent": 100,
+              "rgba": [30, 33, 42, 255]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "mica": {
+    "light": {
+      "previewToolbar": {
+        "borderWidth": 0,
+        "borderWidths": [0, 0, 1, 0],
+        "radius": 0,
+        "padding": [4, 8, 4, 8],
+        "opacity": 1,
+        "fill": [0, 0, 0, 0],
+        "border": [0, 0, 0, 0]
+      },
+      "previewToolbarTitle": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 12,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "text": [55, 55, 55, 255]
+      },
+      "previewToolbarButton": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 26,
+        "height": 26,
+        "borderWidth": 1,
+        "radius": 6,
+        "fill": [255, 255, 255, 102],
+        "border": [130, 130, 130, 51],
+        "text": [55, 55, 55, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 1, 2, 0]
+          }
+        ]
+      },
+      "previewToolbarButtonHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 1,
+        "radius": 6,
+        "fill": [255, 255, 255, 179],
+        "border": [128, 128, 128, 102],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 1, 2, 0]
+          }
+        ]
+      },
+      "previewToolbarActive": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 26,
+        "height": 26,
+        "borderWidth": 1,
+        "radius": 6,
+        "fill": [72, 123, 219, 255],
+        "border": [72, 123, 219, 255],
+        "text": [255, 255, 255, 255],
+        "shadows": [
+          {
+            "color": [73, 123, 219, 77],
+            "values": [0, 4, 12, 0]
+          }
+        ]
+      },
+      "previewToolbarActiveHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 1,
+        "radius": 6,
+        "fill": [72, 123, 219, 255],
+        "border": [72, 123, 219, 255],
+        "shadows": [
+          {
+            "color": [73, 123, 219, 77],
+            "values": [0, 4, 12, 0]
+          }
+        ]
+      },
+      "previewToolbarActual": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 40,
+        "height": 26,
+        "size": 10,
+        "weight": 400,
+        "uppercase": false,
+        "borderWidth": 1,
+        "radius": 6,
+        "fill": [255, 255, 255, 102],
+        "border": [130, 130, 130, 51],
+        "text": [55, 55, 55, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 1, 2, 0]
+          }
+        ]
+      },
+      "previewToolbarActualHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 1,
+        "radius": 6,
+        "fill": [255, 255, 255, 179],
+        "border": [128, 128, 128, 102],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 1, 2, 0]
+          }
+        ]
+      },
+      "previewOpacityTrack": {
+        "borderWidth": 1,
+        "radius": 4,
+        "height": 6,
+        "fill": [220, 220, 220, 255],
+        "border": [0, 0, 0, 0]
+      },
+      "previewOpacityThumb": {
+        "borderWidth": 2,
+        "radius": 4,
+        "height": 14,
+        "width": 14,
+        "fill": [243, 243, 243, 255],
+        "border": [0, 0, 0, 0]
+      }
+    },
+    "dark": {
+      "previewToolbar": {
+        "borderWidth": 0,
+        "borderWidths": [0, 0, 1, 0],
+        "radius": 0,
+        "padding": [4, 8, 4, 8],
+        "opacity": 1,
+        "fill": [0, 0, 0, 0],
+        "border": [255, 255, 255, 36]
+      },
+      "previewToolbarTitle": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "size": 12,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "text": [246, 247, 251, 255]
+      },
+      "previewToolbarButton": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 26,
+        "height": 26,
+        "borderWidth": 1,
+        "radius": 6,
+        "fill": [255, 255, 255, 13],
+        "border": [255, 255, 255, 31],
+        "text": [232, 232, 232, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 1, 2, 0]
+          }
+        ]
+      },
+      "previewToolbarButtonHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 1,
+        "radius": 6,
+        "fill": [255, 255, 255, 31],
+        "border": [255, 255, 255, 51],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 1, 2, 0]
+          }
+        ]
+      },
+      "previewToolbarActive": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 26,
+        "height": 26,
+        "borderWidth": 1,
+        "radius": 6,
+        "fill": [72, 123, 219, 255],
+        "border": [72, 123, 219, 255],
+        "text": [255, 255, 255, 255],
+        "shadows": [
+          {
+            "color": [73, 123, 219, 77],
+            "values": [0, 4, 12, 0]
+          }
+        ]
+      },
+      "previewToolbarActiveHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 1,
+        "radius": 6,
+        "fill": [72, 123, 219, 255],
+        "border": [72, 123, 219, 255],
+        "shadows": [
+          {
+            "color": [73, 123, 219, 77],
+            "values": [0, 4, 12, 0]
+          }
+        ]
+      },
+      "previewToolbarActual": {
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 40,
+        "height": 26,
+        "size": 10,
+        "weight": 400,
+        "uppercase": false,
+        "borderWidth": 1,
+        "radius": 6,
+        "fill": [255, 255, 255, 13],
+        "border": [255, 255, 255, 31],
+        "text": [232, 232, 232, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 1, 2, 0]
+          }
+        ]
+      },
+      "previewToolbarActualHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 1,
+        "radius": 6,
+        "fill": [255, 255, 255, 31],
+        "border": [255, 255, 255, 51],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 1, 2, 0]
+          }
+        ]
+      },
+      "previewOpacityTrack": {
+        "borderWidth": 1,
+        "radius": 4,
+        "height": 6,
+        "fill": [24, 24, 24, 255],
+        "border": [255, 255, 255, 36]
+      },
+      "previewOpacityThumb": {
+        "borderWidth": 2,
+        "radius": 4,
+        "height": 14,
+        "width": 14,
+        "fill": [255, 255, 255, 27],
+        "border": [255, 255, 255, 36]
+      }
+    }
+  },
+  "retro": {
+    "light": {
+      "previewToolbar": {
+        "borderWidth": 0,
+        "borderWidths": [0, 0, 1, 0],
+        "radius": 0,
+        "padding": [4, 8, 4, 8],
+        "opacity": 1,
+        "fill": [0, 0, 0, 0],
+        "border": [55, 55, 55, 255]
+      },
+      "previewToolbarTitle": {
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "size": 12,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "text": [55, 55, 55, 255]
+      },
+      "previewToolbarButton": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 26,
+        "height": 26,
+        "borderWidth": 2,
+        "radius": 0,
+        "fill": [224, 224, 224, 255],
+        "border": [55, 55, 55, 255],
+        "text": [55, 55, 55, 255],
+        "shadows": [
+          {
+            "color": [55, 55, 55, 255],
+            "values": [2, 2, 0, 0]
+          }
+        ]
+      },
+      "previewToolbarButtonHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 2,
+        "radius": 0,
+        "fill": [255, 255, 255, 255],
+        "border": [55, 55, 55, 255],
+        "shadows": [
+          {
+            "color": [55, 55, 55, 255],
+            "values": [3, 3, 0, 0]
+          }
+        ]
+      },
+      "previewToolbarActive": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 26,
+        "height": 26,
+        "borderWidth": 2,
+        "radius": 0,
+        "translateX": 2,
+        "translateY": 2,
+        "fill": [72, 123, 219, 255],
+        "border": [55, 55, 55, 255],
+        "text": [255, 255, 255, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 51],
+            "values": [2, 2, 0, 0],
+            "inset": true
+          }
+        ]
+      },
+      "previewToolbarActiveHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 2,
+        "radius": 0,
+        "fill": [72, 123, 219, 255],
+        "border": [55, 55, 55, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 51],
+            "values": [2, 2, 0, 0],
+            "inset": true
+          }
+        ]
+      },
+      "previewToolbarActual": {
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 40,
+        "height": 26,
+        "size": 10,
+        "weight": 400,
+        "uppercase": false,
+        "borderWidth": 2,
+        "radius": 0,
+        "fill": [224, 224, 224, 255],
+        "border": [55, 55, 55, 255],
+        "text": [55, 55, 55, 255],
+        "shadows": [
+          {
+            "color": [55, 55, 55, 255],
+            "values": [2, 2, 0, 0]
+          }
+        ]
+      },
+      "previewToolbarActualHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 2,
+        "radius": 0,
+        "fill": [255, 255, 255, 255],
+        "border": [55, 55, 55, 255],
+        "shadows": [
+          {
+            "color": [55, 55, 55, 255],
+            "values": [3, 3, 0, 0]
+          }
+        ]
+      },
+      "previewOpacityTrack": {
+        "borderWidth": 1,
+        "radius": 4,
+        "height": 6,
+        "fill": [220, 220, 220, 255],
+        "border": [55, 55, 55, 255]
+      },
+      "previewOpacityThumb": {
+        "borderWidth": 2,
+        "radius": 4,
+        "height": 14,
+        "width": 14,
+        "fill": [243, 243, 243, 255],
+        "border": [55, 55, 55, 255]
+      }
+    },
+    "dark": {
+      "previewToolbar": {
+        "borderWidth": 0,
+        "borderWidths": [0, 0, 1, 0],
+        "radius": 0,
+        "padding": [4, 8, 4, 8],
+        "opacity": 1,
+        "fill": [0, 0, 0, 0],
+        "border": [0, 0, 0, 255]
+      },
+      "previewToolbarTitle": {
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "size": 12,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "text": [237, 237, 237, 255]
+      },
+      "previewToolbarButton": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 26,
+        "height": 26,
+        "borderWidth": 2,
+        "radius": 0,
+        "fill": [56, 56, 56, 255],
+        "border": [0, 0, 0, 255],
+        "text": [237, 237, 237, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 255],
+            "values": [2, 2, 0, 0]
+          }
+        ]
+      },
+      "previewToolbarButtonHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 2,
+        "radius": 0,
+        "fill": [32, 32, 32, 255],
+        "border": [0, 0, 0, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 255],
+            "values": [3, 3, 0, 0]
+          }
+        ]
+      },
+      "previewToolbarActive": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 26,
+        "height": 26,
+        "borderWidth": 2,
+        "radius": 0,
+        "translateX": 2,
+        "translateY": 2,
+        "fill": [72, 123, 219, 255],
+        "border": [0, 0, 0, 255],
+        "text": [255, 255, 255, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 51],
+            "values": [2, 2, 0, 0],
+            "inset": true
+          }
+        ]
+      },
+      "previewToolbarActiveHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 2,
+        "radius": 0,
+        "fill": [72, 123, 219, 255],
+        "border": [0, 0, 0, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 51],
+            "values": [2, 2, 0, 0],
+            "inset": true
+          }
+        ]
+      },
+      "previewToolbarActual": {
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 40,
+        "height": 26,
+        "size": 10,
+        "weight": 400,
+        "uppercase": false,
+        "borderWidth": 2,
+        "radius": 0,
+        "fill": [56, 56, 56, 255],
+        "border": [0, 0, 0, 255],
+        "text": [237, 237, 237, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 255],
+            "values": [2, 2, 0, 0]
+          }
+        ]
+      },
+      "previewToolbarActualHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 2,
+        "radius": 0,
+        "fill": [32, 32, 32, 255],
+        "border": [0, 0, 0, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 255],
+            "values": [3, 3, 0, 0]
+          }
+        ]
+      },
+      "previewOpacityTrack": {
+        "borderWidth": 1,
+        "radius": 4,
+        "height": 6,
+        "fill": [24, 24, 24, 255],
+        "border": [0, 0, 0, 255]
+      },
+      "previewOpacityThumb": {
+        "borderWidth": 2,
+        "radius": 4,
+        "height": 14,
+        "width": 14,
+        "fill": [44, 44, 44, 255],
+        "border": [0, 0, 0, 255]
+      }
+    }
+  },
+  "scifi": {
+    "light": {
+      "previewToolbar": {
+        "borderWidth": 0,
+        "borderWidths": [0, 0, 1, 0],
+        "radius": 0,
+        "padding": [4, 8, 4, 8],
+        "opacity": 1,
+        "fill": [0, 0, 0, 0],
+        "border": [45, 232, 185, 102]
+      },
+      "previewToolbarTitle": {
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 12,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "text": [10, 39, 70, 255]
+      },
+      "previewToolbarButton": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 26,
+        "height": 26,
+        "borderWidth": 1,
+        "radius": 9,
+        "fill": [222, 239, 255, 208],
+        "border": [45, 233, 185, 80],
+        "text": [10, 39, 70, 255]
+      },
+      "previewToolbarButtonHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 1,
+        "radius": 9,
+        "fill": [255, 255, 255, 203],
+        "border": [128, 255, 220, 72]
+      },
+      "previewToolbarActive": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 26,
+        "height": 26,
+        "borderWidth": 1,
+        "radius": 9,
+        "translateX": 2,
+        "translateY": 2,
+        "fill": [0, 0, 0, 0],
+        "border": [144, 255, 225, 255],
+        "text": [3, 16, 31, 255],
+        "shadows": [
+          {
+            "color": [44, 233, 183, 82],
+            "values": [0, 8, 18, 0]
+          }
+        ]
+      },
+      "previewToolbarActiveHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 1,
+        "radius": 9,
+        "fill": [0, 0, 0, 0],
+        "border": [144, 255, 225, 255],
+        "shadows": [
+          {
+            "color": [44, 233, 183, 82],
+            "values": [0, 8, 18, 0]
+          }
+        ]
+      },
+      "previewToolbarActual": {
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 40,
+        "height": 26,
+        "size": 10,
+        "weight": 400,
+        "uppercase": false,
+        "borderWidth": 1,
+        "radius": 9,
+        "fill": [222, 239, 255, 208],
+        "border": [45, 233, 185, 80],
+        "text": [10, 39, 70, 255]
+      },
+      "previewToolbarActualHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 1,
+        "radius": 9,
+        "fill": [255, 255, 255, 203],
+        "border": [128, 255, 220, 72]
+      },
+      "previewOpacityTrack": {
+        "borderWidth": 1,
+        "radius": 4,
+        "height": 6,
+        "fill": [234, 243, 255, 255],
+        "border": [45, 232, 185, 102]
+      },
+      "previewOpacityThumb": {
+        "borderWidth": 2,
+        "radius": 4,
+        "height": 14,
+        "width": 14,
+        "fill": [235, 246, 255, 245],
+        "border": [45, 232, 185, 102]
+      }
+    },
+    "dark": {
+      "previewToolbar": {
+        "borderWidth": 0,
+        "borderWidths": [0, 0, 1, 0],
+        "radius": 0,
+        "padding": [4, 8, 4, 8],
+        "opacity": 1,
+        "fill": [0, 0, 0, 0],
+        "border": [45, 234, 255, 97]
+      },
+      "previewToolbarTitle": {
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 12,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "text": [220, 251, 255, 255]
+      },
+      "previewToolbarButton": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 26,
+        "height": 26,
+        "borderWidth": 1,
+        "radius": 9,
+        "fill": [24, 39, 80, 188],
+        "border": [44, 232, 255, 76],
+        "text": [220, 251, 255, 255]
+      },
+      "previewToolbarButtonHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 1,
+        "radius": 9,
+        "fill": [9, 16, 34, 193],
+        "border": [117, 255, 245, 50]
+      },
+      "previewToolbarActive": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 26,
+        "height": 26,
+        "borderWidth": 1,
+        "radius": 9,
+        "translateX": 2,
+        "translateY": 2,
+        "fill": [0, 0, 0, 0],
+        "border": [147, 246, 255, 255],
+        "text": [3, 16, 31, 255],
+        "shadows": [
+          {
+            "color": [44, 233, 255, 82],
+            "values": [0, 8, 18, 0]
+          }
+        ]
+      },
+      "previewToolbarActiveHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 1,
+        "radius": 9,
+        "fill": [0, 0, 0, 0],
+        "border": [147, 246, 255, 255],
+        "shadows": [
+          {
+            "color": [44, 233, 255, 82],
+            "values": [0, 8, 18, 0]
+          }
+        ]
+      },
+      "previewToolbarActual": {
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "width": 40,
+        "height": 26,
+        "size": 10,
+        "weight": 400,
+        "uppercase": false,
+        "borderWidth": 1,
+        "radius": 9,
+        "fill": [24, 39, 80, 188],
+        "border": [44, 232, 255, 76],
+        "text": [220, 251, 255, 255]
+      },
+      "previewToolbarActualHover": {
+        "padding": [4, 4, 4, 4],
+        "opacity": 1,
+        "borderWidth": 1,
+        "radius": 9,
+        "fill": [9, 16, 34, 193],
+        "border": [117, 255, 245, 50]
+      },
+      "previewOpacityTrack": {
+        "borderWidth": 1,
+        "radius": 4,
+        "height": 6,
+        "fill": [5, 8, 16, 255],
+        "border": [45, 234, 255, 97]
+      },
+      "previewOpacityThumb": {
+        "borderWidth": 2,
+        "radius": 4,
+        "height": 14,
+        "width": 14,
+        "fill": [18, 30, 58, 224],
+        "border": [45, 234, 255, 97]
+      }
+    }
+  }
+}

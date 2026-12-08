@@ -1,0 +1,51 @@
+// SPDX-License-Identifier: MIT
+
+import { fillRange, rgba, shadows } from "./native-appearance.mjs";
+
+const parts = {
+  panel: "previewToolbar",
+  title: "previewToolbarTitle",
+  action: "previewToolbarButton",
+  actionHover: "previewToolbarButtonHover",
+  selected: "previewToolbarActive",
+  selectedHover: "previewToolbarActiveHover",
+  actualSize: "previewToolbarActual",
+  actualSizeHover: "previewToolbarActualHover",
+  opacityTrack: "previewOpacityTrack",
+  opacityThumb: "previewOpacityThumb",
+};
+
+function compilePart({ fill, border, text, fillOpacity, borderOpacity, shadows: layers, ...layout }) {
+  return {
+    ...layout,
+    ...(fill ? { fill: rgba(fill) } : {}),
+    ...(border ? { border: rgba(border) } : {}),
+    ...(text ? { text: rgba(text) } : {}),
+    ...(fillOpacity ? { fillRange: fillRange(fillOpacity) } : {}),
+    ...(borderOpacity ? { borderRange: fillRange(borderOpacity) } : {}),
+    ...(layers ? { shadows: shadows(layers) } : {}),
+  };
+}
+
+export function compileNativePreviewAppearance({ common, themes }, recipes) {
+  if (Object.keys(themes).length !== recipes.size || ![...recipes.keys()].every(id => themes[id])) {
+    throw new Error("Native preview toolbar must cover all built-in themes");
+  }
+  const output = {};
+  for (const [id, recipe] of recipes) {
+    output[id] = {};
+    for (const mode of ["light", "dark"]) {
+      const appearance = [common, themes[id].common, themes[id][mode]];
+      if (appearance.some(layer => !layer || Object.keys(layer).some(part => !Object.hasOwn(parts, part)))) {
+        throw new Error(`Invalid Native preview toolbar parts for ${id}/${mode}`);
+      }
+      const font = recipe.modes[mode].tokens.fontFamilies.join(", ");
+      output[id][mode] = Object.fromEntries(Object.entries(parts).map(([part, name]) => [
+        name, compilePart(Object.assign(
+          part === "title" || part === "actualSize" ? { font } : {}, ...appearance.map(layer => layer[part]),
+        )),
+      ]));
+    }
+  }
+  return output;
+}

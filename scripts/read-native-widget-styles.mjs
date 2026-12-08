@@ -73,15 +73,6 @@ const samples = [
   ["history-image", "compact-unavailable", { attachmentImageCompactUnavailable: [".image-preview-unavailable"] }],
   ["history-image", "missing", { attachmentImageMissing: [".history-image-missing"] }],
   ["history-image", "compact-missing", { attachmentImageCompactMissing: [".history-image-missing"] }],
-  ["preview-toolbar", "default", {
-    previewToolbar: [".preview-toolbar"], previewToolbarTitle: [".preview-toolbar-drag span"],
-    previewToolbarButton: [".preview-toolbar-actions .preview-toolbar-button"],
-    previewOpacityTrack: [".preview-toolbar-opacity [data-slider-sample=track]"],
-    previewOpacityThumb: [".preview-toolbar-opacity [data-slider-sample=thumb]"],
-  }],
-  ["preview-toolbar", "pinned", {
-    previewToolbarActive: [".preview-toolbar-button.active"], previewToolbarActual: [".preview-toolbar-actual"],
-  }],
   ["settings-rail", "default", {
     settingsRail: [".settings-rail"],
   }],
@@ -362,8 +353,8 @@ function readStyles(sample) {
         right, bottom, maxWidthPercent: style.maxWidth.endsWith("%") ? number(style.maxWidth) : 0,
       } : {}),
       ...(/^(historyTag|historyTagCompact)$/.test(id) ? { minHeight: number(style.minHeight) } : {}),
-      ...((/^historyAction(?!s|.*Icon)/.test(id) || id === "previewToolbarActive") && translateX ? { translateX } : {}),
-      ...((/^historyAction(?!.*Icon)/.test(id) || id === "previewToolbarActive") && translateY ? { translateY } : {}),
+      ...(/^historyAction(?!s|.*Icon)/.test(id) && translateX ? { translateX } : {}),
+      ...(/^historyAction(?!.*Icon)/.test(id) && translateY ? { translateY } : {}),
       ...(headingShift ? { translateY: headingShift } : {}),
       ...(id.endsWith("InputIcon") ? { left } : {}),
       ...(marginBottom ? { marginBottom } : {}),
@@ -533,9 +524,6 @@ export async function readNativeWidgetStyles(page, url, theme, mode) {
     if (fixture === "settings-slider") {
       if (state === "keyboard") await page.getByRole("slider", { name: "Opacity" }).focus();
       else await page.evaluate(prepareSliderSamples, ".settings-view input[type=range]");
-    }
-    if (fixture === "preview-toolbar" && state === "default") {
-      await page.evaluate(prepareSliderSamples, ".preview-toolbar-opacity input[type=range]");
     }
     Object.assign(styles, await page.evaluate(readStyles, { selectors, materialOpacity }));
     if (pressHistoryAction) await page.mouse.up();

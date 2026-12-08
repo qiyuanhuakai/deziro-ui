@@ -144,8 +144,8 @@ func (k Kit) BackupField(c *ui.Context, options BackupFieldOptions) {
 			edit := ui.TextInputBase(options.Value)
 			edit.Placeholder(options.Placeholder)
 			edit.Password(options.Password)
-			control := edit.Element.Label(options.Label).ReadOnly(options.ReadOnly || options.Disabled).
-				Disabled(options.Disabled).Invalid(options.Error != "")
+			edit.ReadOnly(options.ReadOnly || options.Disabled)
+			control := edit.Element.Label(options.Label).Disabled(options.Disabled).Invalid(options.Error != "")
 			if options.OnChange != nil {
 				control.OnChange(options.OnChange)
 			}

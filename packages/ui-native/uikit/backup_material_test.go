@@ -1,6 +1,7 @@
 package uikit
 
 import (
+	"image/color"
 	"slices"
 	"testing"
 
@@ -8,6 +9,38 @@ import (
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
+
+func TestBackupPathUsesThemedPaintAndRejectsTyping(t *testing.T) {
+	const name, selected = "Backup file", "selected.dzc"
+	fill := [4]uint8{20, 120, 170, 255}
+	kit := Kit{widgets: map[string]theme.WidgetStyle{
+		"backupInput": {Height: 26, Radius: 8, Padding: [4]float32{6, 8, 6, 8}, Fill: fill, Opacity: 1},
+	}}
+	path := ui.NewSignal(selected)
+	browsed := false
+	view := ui.NewTester(func() {
+		kit.BackupField(ui.Current(), BackupFieldOptions{Label: name, Value: path, BrowseLabel: "Browse", ReadOnly: true,
+			OnBrowse: func() { browsed = true }})
+	}, 320, 126)
+	field, ok := view.AccessByRole(ui.RoleTextField, name)
+	if !ok || field.Value != selected || !field.Focusable {
+		t.Fatalf("selected path should be readable and focusable: %+v", field)
+	}
+	x, y := int(field.Bounds.X+field.Bounds.W-8), int(field.Bounds.Center().Y)
+	if got := view.Image().RGBAAt(x, y); field.Bounds.H != 26 || got != (color.RGBA{R: fill[0], G: fill[1], B: fill[2], A: fill[3]}) {
+		t.Fatalf("path field lost its preset appearance: bounds=%+v fill=%v", field.Bounds, got)
+	}
+	if err := view.Focus(name); err != nil {
+		t.Fatal(err)
+	}
+	view.Type("unselected")
+	if !field.ReadOnly || path.Get() != selected {
+		t.Fatalf("selected path was editable: read-only=%t, value=%q", field.ReadOnly, path.Get())
+	}
+	if err := view.Click("Browse"); err != nil || !browsed {
+		t.Fatalf("read-only path blocked the browse action: %v", err)
+	}
+}
 
 func TestBackupFieldAssociatesPasswordError(t *testing.T) {
 	kit := Kit{}

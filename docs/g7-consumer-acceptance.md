@@ -303,6 +303,53 @@ and WSL runs passed. All 240 legacy renders and accessibility snapshots
 matched before and after. The render manifest SHA-256 is
 `31c0961c41f6fd525f3591b2ef71da2fa79ee7950dd7322662154966ec8aa9b1`.
 
+### Portable Native numeric settings
+
+DezirClip `01a89583` applies the portable field recipe to numeric settings.
+The shared commit control selects the current value on focus, submits once
+on Enter or blur, and keeps the field read-only during pending saves.
+Application validation restores an invalid draft in place. The field paint,
+accessible value, focus and validation regression checks passed, along with
+the complete SDK and product Go suites on Windows and WSL.
+
+### Authored Native menus
+
+SDK `be18c03` compiles the six root, child and row roles for each theme
+and mode. All 1,008 Native frames and accessibility trees matched the
+sampled appearance. The tests opened a submenu beside the root in narrow
+and wide windows, used pointer and keyboard selection, verified that a
+lower root action stayed in place, and restored focus after Escape.
+The render manifest SHA-256 is
+`4b809d37ea1f7d56971e7f1b0b48ddb4015b161d61e87474753c719a451173b6`.
+
+### Authored Web history context menu
+
+SDK `9ad9039` and DezirClip `2e8a5b1a` use the preset menu stylesheet
+for built-in history menus. The 84 paired renders matched pixels and
+geometry, with submenu focus and semantics intact. They cover both modes
+of six themes at three opacity settings, reduced transparency, saved CSS,
+and reviewed portable themes. The comparison manifest SHA-256 is
+`195a6e0aafec68ea83ee816568b7091dce1166003f1c8598f2aa6ffeb16d1205`.
+The packed React consumer, fresh Tauri build and browser smoke, and MyGo
+Web build passed with the archive produced from the original Web menu
+commit. Its SHA-256 is
+`293bfd9ca031a59d44bb7e334e3388773d6ddf3696e4c78b88dc20836e15622d`.
+
+### Native preview toolbar
+
+SDK `4a3adc8` shares the preview toolbar layout and behavior with the
+portable card, button and primary-button recipes. DezirClip `fca14ff5`
+uses it for hover and pinned previews. Pinned preview resolves the current
+settings in the resident process and retains local opacity and zoom when
+the portable recipe changes. SDK `a55d873` sources the ten remaining
+preview toolbar and opacity-slider roles from authored preset data.
+Windows and WSL each matched 960 paired renders and accessibility
+snapshots against the pre-migration app. The respective manifest hashes
+are `ed97fe71c8012ffe1374bce27d5f9b01fc8cf3dd4e59e162db1cbd63503604e8`
+and `a3318b43c210ac6f137c899564c0df3d198e865d579363226b687c4c0772f3af`.
+After integrating the Native menu, tag and preview author data, 2,148
+still-sampled records match the preceding catalog.
+
 ### Integrated follow-on verification
 
 The SDK candidate at `9c8ac3d` passed the legacy suite and independent
@@ -315,6 +362,10 @@ the same archive, and the integrated Go suite passed on Windows and
 Linux with the candidate SDK source. These are candidate checks.
 [Combined candidate Verify run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47997723343) ·
 [Tested Ubuntu artifact](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47997723343/artifacts/16140042965)
+
+The later candidate at `0a13442` passed the same hosted profile in Ubuntu
+and Windows after integrating the authored fields and dialogs.
+[Hosted fields and dialog verification](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48016472680)
 
 ### Published DezirClip preview
 

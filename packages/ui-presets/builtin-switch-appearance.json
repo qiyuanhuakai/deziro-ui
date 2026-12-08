@@ -1,0 +1,1014 @@
+{
+  "acrylic": {
+    "light": {
+      "settingsSwitch": {
+        "width": 44,
+        "height": 22
+      },
+      "settingsSwitchDisabled": {
+        "opacity": 1
+      },
+      "settingsSwitchTrack": {
+        "opacity": 1,
+        "fill": [129, 129, 129, 77],
+        "radius": 20
+      },
+      "settingsSwitchTrackOn": {
+        "opacity": 1,
+        "fill": [72, 123, 219, 255],
+        "radius": 20
+      },
+      "settingsSwitchThumb": {
+        "opacity": 1,
+        "fill": [255, 255, 255, 255],
+        "radius": 50,
+        "width": 16,
+        "height": 16,
+        "top": 3,
+        "left": 3
+      },
+      "settingsSwitchThumbOn": {
+        "opacity": 1,
+        "fill": [255, 255, 255, 255],
+        "radius": 50,
+        "width": 16,
+        "height": 16,
+        "top": 3,
+        "left": 25
+      },
+      "settingsSwitchLeft": {},
+      "settingsSwitchLeftOn": {},
+      "settingsSwitchRight": {},
+      "settingsSwitchRightOn": {}
+    },
+    "dark": {
+      "settingsSwitch": {
+        "width": 44,
+        "height": 22
+      },
+      "settingsSwitchDisabled": {
+        "opacity": 1
+      },
+      "settingsSwitchTrack": {
+        "opacity": 1,
+        "fill": [129, 129, 129, 77],
+        "radius": 20
+      },
+      "settingsSwitchTrackOn": {
+        "opacity": 1,
+        "fill": [72, 123, 219, 255],
+        "radius": 20
+      },
+      "settingsSwitchThumb": {
+        "opacity": 1,
+        "fill": [255, 255, 255, 255],
+        "radius": 50,
+        "width": 16,
+        "height": 16,
+        "top": 3,
+        "left": 3
+      },
+      "settingsSwitchThumbOn": {
+        "opacity": 1,
+        "fill": [255, 255, 255, 255],
+        "radius": 50,
+        "width": 16,
+        "height": 16,
+        "top": 3,
+        "left": 25
+      },
+      "settingsSwitchLeft": {},
+      "settingsSwitchLeftOn": {},
+      "settingsSwitchRight": {},
+      "settingsSwitchRightOn": {}
+    }
+  },
+  "macos": {
+    "light": {
+      "settingsSwitch": {
+        "width": 38,
+        "height": 22
+      },
+      "settingsSwitchDisabled": {
+        "opacity": 0.56
+      },
+      "settingsSwitchTrack": {
+        "opacity": 1,
+        "radius": 999,
+        "fill": [120, 120, 129, 87],
+        "shadows": [
+          {
+            "color": [118, 118, 131, 41],
+            "values": [0, 0, 0, 1],
+            "inset": true
+          }
+        ]
+      },
+      "settingsSwitchTrackOn": {
+        "opacity": 1,
+        "fill": [10, 132, 255, 255],
+        "radius": 999,
+        "shadows": [
+          {
+            "color": [11, 133, 255, 92],
+            "values": [0, 0, 0, 1],
+            "inset": true
+          }
+        ]
+      },
+      "settingsSwitchThumb": {
+        "opacity": 1,
+        "radius": 50,
+        "fill": [255, 255, 255, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 20],
+            "values": [0, 0, 0, 0.5]
+          },
+          {
+            "color": [0, 0, 0, 61],
+            "values": [0, 1, 3, 0]
+          }
+        ],
+        "width": 18,
+        "height": 18,
+        "top": 2,
+        "left": 2
+      },
+      "settingsSwitchThumbOn": {
+        "opacity": 1,
+        "radius": 50,
+        "fill": [255, 255, 255, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 20],
+            "values": [0, 0, 0, 0.5]
+          },
+          {
+            "color": [0, 0, 0, 61],
+            "values": [0, 1, 3, 0]
+          }
+        ],
+        "width": 18,
+        "height": 18,
+        "top": 2,
+        "left": 18
+      },
+      "settingsSwitchLeft": {},
+      "settingsSwitchLeftOn": {},
+      "settingsSwitchRight": {},
+      "settingsSwitchRightOn": {}
+    },
+    "dark": {
+      "settingsSwitch": {
+        "width": 38,
+        "height": 22
+      },
+      "settingsSwitchDisabled": {
+        "opacity": 0.56
+      },
+      "settingsSwitchTrack": {
+        "opacity": 1,
+        "radius": 999,
+        "fill": [120, 120, 129, 117],
+        "shadows": [
+          {
+            "color": [255, 255, 255, 20],
+            "values": [0, 0, 0, 1],
+            "inset": true
+          }
+        ]
+      },
+      "settingsSwitchTrackOn": {
+        "opacity": 1,
+        "fill": [10, 132, 255, 255],
+        "radius": 999,
+        "shadows": [
+          {
+            "color": [113, 192, 255, 97],
+            "values": [0, 0, 0, 1],
+            "inset": true
+          }
+        ]
+      },
+      "settingsSwitchThumb": {
+        "opacity": 1,
+        "radius": 50,
+        "fill": [244, 245, 247, 245],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 128],
+            "values": [0, 3, 10, 0]
+          }
+        ],
+        "width": 18,
+        "height": 18,
+        "top": 2,
+        "left": 2
+      },
+      "settingsSwitchThumbOn": {
+        "opacity": 1,
+        "radius": 50,
+        "fill": [244, 245, 247, 245],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 128],
+            "values": [0, 3, 10, 0]
+          }
+        ],
+        "width": 18,
+        "height": 18,
+        "top": 2,
+        "left": 18
+      },
+      "settingsSwitchLeft": {},
+      "settingsSwitchLeftOn": {},
+      "settingsSwitchRight": {},
+      "settingsSwitchRightOn": {}
+    }
+  },
+  "liquid-glass": {
+    "light": {
+      "settingsSwitch": {
+        "width": 38,
+        "height": 22
+      },
+      "settingsSwitchDisabled": {
+        "opacity": 0.56
+      },
+      "settingsSwitchTrack": {
+        "opacity": 1,
+        "radius": 999,
+        "fill": [120, 120, 130, 51]
+      },
+      "settingsSwitchTrackOn": {
+        "opacity": 1,
+        "fill": [10, 132, 255, 255],
+        "radius": 999,
+        "shadows": [
+          {
+            "color": [10, 130, 255, 51],
+            "values": [0, 1, 4, 0]
+          }
+        ]
+      },
+      "settingsSwitchThumb": {
+        "opacity": 1,
+        "radius": 50,
+        "fill": [255, 255, 255, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 15],
+            "values": [0, 0, 1, 0]
+          },
+          {
+            "color": [0, 0, 0, 38],
+            "values": [0, 1, 3, 0]
+          }
+        ],
+        "width": 18,
+        "height": 18,
+        "top": 2,
+        "left": 2
+      },
+      "settingsSwitchThumbOn": {
+        "opacity": 1,
+        "radius": 50,
+        "fill": [255, 255, 255, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 15],
+            "values": [0, 0, 1, 0]
+          },
+          {
+            "color": [0, 0, 0, 38],
+            "values": [0, 1, 3, 0]
+          }
+        ],
+        "width": 18,
+        "height": 18,
+        "top": 2,
+        "left": 18
+      },
+      "settingsSwitchLeft": {},
+      "settingsSwitchLeftOn": {},
+      "settingsSwitchRight": {},
+      "settingsSwitchRightOn": {}
+    },
+    "dark": {
+      "settingsSwitch": {
+        "width": 38,
+        "height": 22
+      },
+      "settingsSwitchDisabled": {
+        "opacity": 0.56
+      },
+      "settingsSwitchTrack": {
+        "opacity": 1,
+        "radius": 999,
+        "fill": [121, 121, 130, 61]
+      },
+      "settingsSwitchTrackOn": {
+        "opacity": 1,
+        "fill": [10, 132, 255, 255],
+        "radius": 999,
+        "shadows": [
+          {
+            "color": [8, 134, 255, 61],
+            "values": [0, 1, 4, 0]
+          }
+        ]
+      },
+      "settingsSwitchThumb": {
+        "opacity": 1,
+        "radius": 50,
+        "fill": [224, 224, 229, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 31],
+            "values": [0, 0, 1, 0]
+          },
+          {
+            "color": [0, 0, 0, 64],
+            "values": [0, 1, 3, 0]
+          }
+        ],
+        "width": 18,
+        "height": 18,
+        "top": 2,
+        "left": 2
+      },
+      "settingsSwitchThumbOn": {
+        "opacity": 1,
+        "radius": 50,
+        "fill": [224, 224, 229, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 31],
+            "values": [0, 0, 1, 0]
+          },
+          {
+            "color": [0, 0, 0, 64],
+            "values": [0, 1, 3, 0]
+          }
+        ],
+        "width": 18,
+        "height": 18,
+        "top": 2,
+        "left": 18
+      },
+      "settingsSwitchLeft": {},
+      "settingsSwitchLeftOn": {},
+      "settingsSwitchRight": {},
+      "settingsSwitchRightOn": {}
+    }
+  },
+  "mica": {
+    "light": {
+      "settingsSwitch": {
+        "width": 44,
+        "height": 22
+      },
+      "settingsSwitchDisabled": {
+        "opacity": 1
+      },
+      "settingsSwitchTrack": {
+        "opacity": 1,
+        "fill": [129, 129, 129, 77],
+        "radius": 20
+      },
+      "settingsSwitchTrackOn": {
+        "opacity": 1,
+        "fill": [72, 123, 219, 255],
+        "radius": 20
+      },
+      "settingsSwitchThumb": {
+        "opacity": 1,
+        "fill": [255, 255, 255, 255],
+        "radius": 50,
+        "width": 16,
+        "height": 16,
+        "top": 3,
+        "left": 3
+      },
+      "settingsSwitchThumbOn": {
+        "opacity": 1,
+        "fill": [255, 255, 255, 255],
+        "radius": 50,
+        "width": 16,
+        "height": 16,
+        "top": 3,
+        "left": 25
+      },
+      "settingsSwitchLeft": {},
+      "settingsSwitchLeftOn": {},
+      "settingsSwitchRight": {},
+      "settingsSwitchRightOn": {}
+    },
+    "dark": {
+      "settingsSwitch": {
+        "width": 44,
+        "height": 22
+      },
+      "settingsSwitchDisabled": {
+        "opacity": 1
+      },
+      "settingsSwitchTrack": {
+        "opacity": 1,
+        "fill": [129, 129, 129, 77],
+        "radius": 20
+      },
+      "settingsSwitchTrackOn": {
+        "opacity": 1,
+        "fill": [72, 123, 219, 255],
+        "radius": 20
+      },
+      "settingsSwitchThumb": {
+        "opacity": 1,
+        "fill": [255, 255, 255, 255],
+        "radius": 50,
+        "width": 16,
+        "height": 16,
+        "top": 3,
+        "left": 3
+      },
+      "settingsSwitchThumbOn": {
+        "opacity": 1,
+        "fill": [255, 255, 255, 255],
+        "radius": 50,
+        "width": 16,
+        "height": 16,
+        "top": 3,
+        "left": 25
+      },
+      "settingsSwitchLeft": {},
+      "settingsSwitchLeftOn": {},
+      "settingsSwitchRight": {},
+      "settingsSwitchRightOn": {}
+    }
+  },
+  "retro": {
+    "light": {
+      "settingsSwitch": {
+        "width": 64,
+        "height": 32
+      },
+      "settingsSwitchDisabled": {
+        "opacity": 1
+      },
+      "settingsSwitchTrack": {
+        "opacity": 1,
+        "radius": 1.2,
+        "fill": [55, 55, 55, 255],
+        "shadows": [
+          {
+            "color": [55, 55, 55, 255],
+            "values": [0, 3.6, 0, 0]
+          },
+          {
+            "color": [55, 55, 55, 255],
+            "values": [3.6, 3.6, 0, 0]
+          },
+          {
+            "color": [55, 55, 55, 255],
+            "values": [3.6, 0, 0, 0]
+          },
+          {
+            "color": [55, 55, 55, 255],
+            "values": [-3.6, 3.6, 0, 0]
+          },
+          {
+            "color": [55, 55, 55, 255],
+            "values": [-3.6, 0, 0, 0]
+          }
+        ]
+      },
+      "settingsSwitchTrackOn": {
+        "opacity": 1,
+        "radius": 1.2,
+        "fill": [55, 55, 55, 255],
+        "shadows": [
+          {
+            "color": [55, 55, 55, 255],
+            "values": [0, 3.6, 0, 0]
+          },
+          {
+            "color": [55, 55, 55, 255],
+            "values": [3.6, 3.6, 0, 0]
+          },
+          {
+            "color": [55, 55, 55, 255],
+            "values": [3.6, 0, 0, 0]
+          },
+          {
+            "color": [55, 55, 55, 255],
+            "values": [-3.6, 3.6, 0, 0]
+          },
+          {
+            "color": [55, 55, 55, 255],
+            "values": [-3.6, 0, 0, 0]
+          }
+        ]
+      },
+      "settingsSwitchThumb": {
+        "opacity": 1,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "left": 0
+      },
+      "settingsSwitchThumbOn": {
+        "opacity": 1,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "left": 0
+      },
+      "settingsSwitchLeft": {
+        "opacity": 1,
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "size": 7.8,
+        "weight": 900,
+        "fill": [243, 243, 243, 255],
+        "text": [55, 55, 55, 255],
+        "left": 0,
+        "top": 4.06,
+        "width": 32,
+        "height": 27.73,
+        "caption": "OFF"
+      },
+      "settingsSwitchLeftOn": {
+        "opacity": 1,
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "size": 7.8,
+        "weight": 900,
+        "fill": [243, 243, 243, 255],
+        "text": [153, 153, 153, 255],
+        "left": 9.37,
+        "top": 0.13,
+        "width": 22.63,
+        "height": 31.66,
+        "caption": "OFF"
+      },
+      "settingsSwitchRight": {
+        "opacity": 1,
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "size": 7.8,
+        "weight": 900,
+        "fill": [243, 243, 243, 255],
+        "text": [153, 153, 153, 255],
+        "left": 31,
+        "top": 0.13,
+        "width": 22.63,
+        "height": 31.66,
+        "caption": "ON"
+      },
+      "settingsSwitchRightOn": {
+        "opacity": 1,
+        "text": [72, 123, 219, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "size": 7.8,
+        "weight": 900,
+        "fill": [243, 243, 243, 255],
+        "left": 31,
+        "top": 4.06,
+        "width": 32,
+        "height": 27.73,
+        "caption": "ON"
+      }
+    },
+    "dark": {
+      "settingsSwitch": {
+        "width": 64,
+        "height": 32
+      },
+      "settingsSwitchDisabled": {
+        "opacity": 1
+      },
+      "settingsSwitchTrack": {
+        "opacity": 1,
+        "radius": 1.2,
+        "fill": [0, 0, 0, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 255],
+            "values": [0, 3.6, 0, 0]
+          },
+          {
+            "color": [0, 0, 0, 255],
+            "values": [3.6, 3.6, 0, 0]
+          },
+          {
+            "color": [0, 0, 0, 255],
+            "values": [3.6, 0, 0, 0]
+          },
+          {
+            "color": [0, 0, 0, 255],
+            "values": [-3.6, 3.6, 0, 0]
+          },
+          {
+            "color": [0, 0, 0, 255],
+            "values": [-3.6, 0, 0, 0]
+          }
+        ]
+      },
+      "settingsSwitchTrackOn": {
+        "opacity": 1,
+        "radius": 1.2,
+        "fill": [0, 0, 0, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 255],
+            "values": [0, 3.6, 0, 0]
+          },
+          {
+            "color": [0, 0, 0, 255],
+            "values": [3.6, 3.6, 0, 0]
+          },
+          {
+            "color": [0, 0, 0, 255],
+            "values": [3.6, 0, 0, 0]
+          },
+          {
+            "color": [0, 0, 0, 255],
+            "values": [-3.6, 3.6, 0, 0]
+          },
+          {
+            "color": [0, 0, 0, 255],
+            "values": [-3.6, 0, 0, 0]
+          }
+        ]
+      },
+      "settingsSwitchThumb": {
+        "opacity": 1,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "left": 0
+      },
+      "settingsSwitchThumbOn": {
+        "opacity": 1,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "left": 0
+      },
+      "settingsSwitchLeft": {
+        "opacity": 1,
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "size": 7.8,
+        "weight": 900,
+        "fill": [44, 44, 44, 255],
+        "text": [237, 237, 237, 255],
+        "left": 0,
+        "top": 4.06,
+        "width": 32,
+        "height": 27.73,
+        "caption": "OFF"
+      },
+      "settingsSwitchLeftOn": {
+        "opacity": 1,
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "size": 7.8,
+        "weight": 900,
+        "fill": [44, 44, 44, 255],
+        "text": [194, 194, 194, 255],
+        "left": 9.37,
+        "top": 0.13,
+        "width": 22.63,
+        "height": 31.66,
+        "caption": "OFF"
+      },
+      "settingsSwitchRight": {
+        "opacity": 1,
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "size": 7.8,
+        "weight": 900,
+        "fill": [44, 44, 44, 255],
+        "text": [194, 194, 194, 255],
+        "left": 31,
+        "top": 0.13,
+        "width": 22.63,
+        "height": 31.66,
+        "caption": "ON"
+      },
+      "settingsSwitchRightOn": {
+        "opacity": 1,
+        "text": [72, 123, 219, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
+        "size": 7.8,
+        "weight": 900,
+        "fill": [44, 44, 44, 255],
+        "left": 31,
+        "top": 4.06,
+        "width": 32,
+        "height": 27.73,
+        "caption": "ON"
+      }
+    }
+  },
+  "scifi": {
+    "light": {
+      "settingsSwitch": {
+        "width": 62,
+        "height": 30
+      },
+      "settingsSwitchDisabled": {
+        "opacity": 0.56
+      },
+      "settingsSwitchTrack": {
+        "opacity": 1,
+        "borderWidth": 1,
+        "radius": 999,
+        "border": [45, 233, 185, 80],
+        "gradient": {
+          "angle": 180,
+          "from": [222, 239, 255, 223],
+          "to": [236, 245, 255, 230]
+        },
+        "shadows": [
+          {
+            "color": [20, 177, 137, 13],
+            "values": [0, 4, 12, 0]
+          },
+          {
+            "color": [135, 255, 225, 17],
+            "values": [0, 0, 0, 1],
+            "inset": true
+          }
+        ]
+      },
+      "settingsSwitchTrackOn": {
+        "opacity": 1,
+        "borderWidth": 1,
+        "radius": 999,
+        "border": [104, 239, 204, 255],
+        "gradient": {
+          "angle": 180,
+          "from": [140, 236, 222, 248],
+          "to": [171, 241, 231, 255]
+        },
+        "shadows": [
+          {
+            "color": [47, 233, 183, 71],
+            "values": [0, 6, 14, 0]
+          },
+          {
+            "color": [47, 233, 183, 71],
+            "values": [0, 0, 0, 1],
+            "inset": true
+          }
+        ]
+      },
+      "settingsSwitchThumb": {
+        "opacity": 1,
+        "borderWidth": 1,
+        "radius": 999,
+        "border": [175, 247, 228, 255],
+        "gradient": {
+          "angle": 180,
+          "from": [255, 255, 255, 255],
+          "to": [194, 253, 245, 255]
+        },
+        "shadows": [
+          {
+            "color": [47, 233, 183, 71],
+            "values": [0, 2, 7, 0]
+          }
+        ],
+        "width": 22,
+        "height": 22,
+        "top": 3,
+        "left": 3
+      },
+      "settingsSwitchThumbOn": {
+        "opacity": 1,
+        "borderWidth": 1,
+        "radius": 999,
+        "border": [146, 244, 218, 255],
+        "gradient": {
+          "angle": 180,
+          "from": [255, 255, 255, 255],
+          "to": [194, 253, 245, 255]
+        },
+        "shadows": [
+          {
+            "color": [45, 234, 184, 107],
+            "values": [0, 2, 9, 0]
+          }
+        ],
+        "width": 22,
+        "height": 22,
+        "top": 3,
+        "left": 33
+      },
+      "settingsSwitchLeft": {
+        "opacity": 1,
+        "radius": 999,
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 6.96,
+        "weight": 700,
+        "letterSpacing": 0.42,
+        "text": [63, 109, 149, 230],
+        "left": 1,
+        "top": 1,
+        "width": 30,
+        "height": 28,
+        "caption": "0"
+      },
+      "settingsSwitchLeftOn": {
+        "opacity": 1,
+        "radius": 999,
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 6.96,
+        "weight": 700,
+        "letterSpacing": 0.42,
+        "text": [63, 109, 149, 230],
+        "left": 1,
+        "top": 1,
+        "width": 30,
+        "height": 28,
+        "caption": "0"
+      },
+      "settingsSwitchRight": {
+        "opacity": 1,
+        "radius": 999,
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 6.96,
+        "weight": 700,
+        "letterSpacing": 0.42,
+        "text": [87, 237, 198, 255],
+        "left": 30,
+        "top": 1,
+        "width": 30,
+        "height": 28,
+        "caption": "1"
+      },
+      "settingsSwitchRightOn": {
+        "opacity": 1,
+        "radius": 999,
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 6.96,
+        "weight": 700,
+        "letterSpacing": 0.42,
+        "text": [87, 237, 198, 255],
+        "left": 30,
+        "top": 1,
+        "width": 30,
+        "height": 28,
+        "caption": "1"
+      }
+    },
+    "dark": {
+      "settingsSwitch": {
+        "width": 62,
+        "height": 30
+      },
+      "settingsSwitchDisabled": {
+        "opacity": 0.56
+      },
+      "settingsSwitchTrack": {
+        "opacity": 1,
+        "borderWidth": 1,
+        "radius": 999,
+        "border": [44, 232, 255, 76],
+        "gradient": {
+          "angle": 180,
+          "from": [24, 39, 80, 201],
+          "to": [13, 21, 48, 230]
+        },
+        "shadows": [
+          {
+            "color": [13, 191, 255, 20],
+            "values": [0, 4, 12, 0]
+          },
+          {
+            "color": [128, 255, 255, 12],
+            "values": [0, 0, 0, 1],
+            "inset": true
+          }
+        ]
+      },
+      "settingsSwitchTrackOn": {
+        "opacity": 1,
+        "borderWidth": 1,
+        "radius": 999,
+        "border": [104, 239, 255, 255],
+        "gradient": {
+          "angle": 180,
+          "from": [34, 133, 165, 235],
+          "to": [24, 93, 118, 255]
+        },
+        "shadows": [
+          {
+            "color": [47, 233, 255, 71],
+            "values": [0, 6, 14, 0]
+          },
+          {
+            "color": [47, 233, 255, 71],
+            "values": [0, 0, 0, 1],
+            "inset": true
+          }
+        ]
+      },
+      "settingsSwitchThumb": {
+        "opacity": 1,
+        "borderWidth": 1,
+        "radius": 999,
+        "border": [175, 247, 255, 255],
+        "gradient": {
+          "angle": 180,
+          "from": [255, 255, 255, 255],
+          "to": [195, 250, 255, 255]
+        },
+        "shadows": [
+          {
+            "color": [47, 233, 255, 71],
+            "values": [0, 2, 7, 0]
+          }
+        ],
+        "width": 22,
+        "height": 22,
+        "top": 3,
+        "left": 3
+      },
+      "settingsSwitchThumbOn": {
+        "opacity": 1,
+        "borderWidth": 1,
+        "radius": 999,
+        "border": [146, 244, 255, 255],
+        "gradient": {
+          "angle": 180,
+          "from": [255, 255, 255, 255],
+          "to": [195, 250, 255, 255]
+        },
+        "shadows": [
+          {
+            "color": [45, 234, 255, 107],
+            "values": [0, 2, 9, 0]
+          }
+        ],
+        "width": 22,
+        "height": 22,
+        "top": 3,
+        "left": 33
+      },
+      "settingsSwitchLeft": {
+        "opacity": 1,
+        "radius": 999,
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 6.96,
+        "weight": 700,
+        "letterSpacing": 0.42,
+        "text": [128, 197, 223, 230],
+        "left": 1,
+        "top": 1,
+        "width": 30,
+        "height": 28,
+        "caption": "0"
+      },
+      "settingsSwitchLeftOn": {
+        "opacity": 1,
+        "radius": 999,
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 6.96,
+        "weight": 700,
+        "letterSpacing": 0.42,
+        "text": [128, 197, 223, 230],
+        "left": 1,
+        "top": 1,
+        "width": 30,
+        "height": 28,
+        "caption": "0"
+      },
+      "settingsSwitchRight": {
+        "opacity": 1,
+        "radius": 999,
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 6.96,
+        "weight": 700,
+        "letterSpacing": 0.42,
+        "text": [87, 237, 255, 255],
+        "left": 30,
+        "top": 1,
+        "width": 30,
+        "height": 28,
+        "caption": "1"
+      },
+      "settingsSwitchRightOn": {
+        "opacity": 1,
+        "radius": 999,
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
+        "size": 6.96,
+        "weight": 700,
+        "letterSpacing": 0.42,
+        "text": [87, 237, 255, 255],
+        "left": 30,
+        "top": 1,
+        "width": 30,
+        "height": 28,
+        "caption": "1"
+      }
+    }
+  }
+}

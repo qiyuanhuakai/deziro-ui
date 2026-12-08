@@ -130,6 +130,11 @@ inherit geometry and reuse the active and hover paints where applicable.
 The imported CSS adapter uses the same catalog for its supported
 `header` and `.header-title` overrides.
 
+Native settings switches use [the switch appearance source](../design/native-switch-appearance.json).
+It declares the outer dimensions, thumb positions, captions, paint and
+disabled opacity for the six built-in themes. Settings rows supply their
+own layout and typography.
+
 All six recipes cover the scoped Button, Field, Card, Dialog, Menu and Tabs.
 Tabs use their own `tab` recipe for the fill, text and border at rest,
 when selected, hovered or pressed, and when disabled. Set the corner radius

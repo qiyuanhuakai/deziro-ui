@@ -144,12 +144,6 @@ const samples = [
   ["scroll-to-top", "hover", { scrollToTopHover: [".scroll-top-button"] }],
   ["settings-toggle", "default", {
     settingsLabel: [".setting-item .item-label"], settingsToggleRow: [".setting-item"],
-    settingsSwitch: [".switch"], settingsSwitchTrack: [".toggle"], settingsSwitchThumb: [".toggle", null, "::before"],
-    settingsSwitchLeft: [".toggle > .left"], settingsSwitchRight: [".toggle > .right"],
-  }],
-  ["settings-toggle", "enabled", {
-    settingsSwitchTrackOn: [".toggle"], settingsSwitchThumbOn: [".toggle", null, "::before"],
-    settingsSwitchLeftOn: [".toggle > .left"], settingsSwitchRightOn: [".toggle > .right"],
   }],
   ["settings-slider", "keyboard", { settingsRangeFocus: [".settings-view input[type=range]"] }],
   ["settings-slider", "default", {
@@ -264,7 +258,6 @@ const samples = [
   ["help", "expanded", { helpText: [".setting-help-text"], helpActive: [".setting-help-button"] }],
   ["settings-toggle-help", "expanded", {
     settingsFieldHelpText: [".setting-item .setting-help-text"],
-    settingsSwitchDisabled: [".switch input:disabled + .toggle"],
   }],
   ["progress", "default", {
     progress: [".progress-toast"], progressMessage: [".progress-toast-message"],
@@ -387,7 +380,7 @@ function readStyles(sample) {
     const outlineWidth = style.outlineStyle === "solid" ? number(style.outlineWidth) : 0;
     const backgroundImage = style.backgroundImage.replace(/(?:, none)+$/, "");
     const gradient = backgroundImage.match(/^linear-gradient\(([\d.]+)deg, (rgba?\([^)]*\)) 0%, (rgba?\([^)]*\)) 100%\)$/)
-      ?? ((id.startsWith("settingsSwitch") || id.startsWith("settingsChoiceCard")) && backgroundImage.match(
+      ?? (id.startsWith("settingsChoiceCard") && backgroundImage.match(
         /^linear-gradient\((?:([\d.]+)deg, )?((?:rgba?|color|oklch)\([^)]*\))(?: 0%)?, ((?:rgba?|color|oklch)\([^)]*\))(?: 100%)?\)$/));
     // Some glass surfaces layer a uniform tint over their background color.
     const tint = backgroundImage.match(/^linear-gradient\((rgba?\([^)]*\)), \1\)$/)?.[1];
@@ -410,9 +403,6 @@ function readStyles(sample) {
     const backdropBlur = number(glassFilter?.[1]);
     const backdropBlurOpacity = number(glassFilter?.[2]);
     const bounds = element.getBoundingClientRect();
-    const switchFace = /^settingsSwitch(Left|Right)/.test(id);
-    const switchBounds = switchFace ? element.parentElement.getBoundingClientRect() : null;
-    const content = switchFace ? getComputedStyle(element, "::before").content : "";
     return [id, {
       fill: color(style.backgroundColor, id === "settingsRangeTrack" ? "" : tint), text: color(text.color), border: color(style["border" + borderSide + "Color"]),
       borderWidth: borderWidths[0],
@@ -444,7 +434,7 @@ function readStyles(sample) {
       ...(id.startsWith("privacyPatternsField") ? { minHeight: number(style.minHeight) } : {}),
       ...(columnGap ? { columnGap } : {}),
       ...(rowGap ? { rowGap } : {}),
-      ...(switchFace ? { top: number(bounds.top - switchBounds.top), left: number(bounds.left - switchBounds.left) } : top ? { top } : {}),
+      ...(top ? { top } : {}),
       ...(id === "historyActionsCompactAnchor" ? { right } : {}),
       ...(id === "historyTagsCompact" ? {
         right, bottom, maxWidthPercent: style.maxWidth.endsWith("%") ? number(style.maxWidth) : 0,
@@ -453,15 +443,13 @@ function readStyles(sample) {
       ...((/^historyAction(?!s|.*Icon)/.test(id) || /^(previewToolbarActive|tagToolbarButtonActive)$/.test(id)) && translateX ? { translateX } : {}),
       ...((/^historyAction(?!.*Icon)/.test(id) || /^(previewToolbarActive|tagToolbarButtonActive)$/.test(id)) && translateY ? { translateY } : {}),
       ...(headingShift ? { translateY: headingShift } : {}),
-      ...(id.startsWith("settingsSwitchThumb") ? { left: number(left + translateX) } : {}),
       ...(id.endsWith("InputIcon") ? { left } : {}),
-      ...(content.startsWith('"') ? { caption: JSON.parse(content) } : {}),
       ...(marginBottom ? { marginBottom } : {}),
       ...(id.startsWith("historyCard") || id.startsWith("hotkey") || id === "settingsDataActions" ||
         id === "privacyDetectionOptions"
         ? { margin: sides.map(side => number(style["margin" + side])) } : {}),
-      width: switchFace ? number(bounds.width) : pseudo && pseudo !== "::backdrop" ? number(style.width) : element.offsetWidth ?? bounds.width,
-      height: switchFace ? number(bounds.height) : pseudo && pseudo !== "::backdrop" ? number(style.height) : element.offsetHeight ?? bounds.height,
+      width: pseudo && pseudo !== "::backdrop" ? number(style.width) : element.offsetWidth ?? bounds.width,
+      height: pseudo && pseudo !== "::backdrop" ? number(style.height) : element.offsetHeight ?? bounds.height,
       marginTop: number(style.marginTop),
       padding: [style.paddingTop, style.paddingRight, style.paddingBottom, style.paddingLeft].map(number),
       font: text.fontFamily.split(",").map(family => family.trim().replace(/^['"]|['"]$/g, "")).join(", "),

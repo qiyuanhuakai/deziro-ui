@@ -4,6 +4,7 @@ import { compileTheme } from "./compile-theme.mjs";
 import { compileNativeBackupAppearance } from "./compile-native-backup-appearance.mjs";
 import { compileNativeHeaderAppearance } from "./compile-native-header-appearance.mjs";
 import { compileNativeSearchAppearance } from "./compile-native-search-appearance.mjs";
+import { compileNativeSwitchAppearance } from "./compile-native-switch-appearance.mjs";
 
 const args = process.argv.slice(2);
 if (args.length > 1 || (args.length === 1 && args[0] !== "--check")) {
@@ -28,6 +29,7 @@ for (const [family, compile] of [
   ["search", compileNativeSearchAppearance],
   ["backup", compileNativeBackupAppearance],
   ["header", compileNativeHeaderAppearance],
+  ["switch", compileNativeSwitchAppearance],
 ]) {
   const source = new URL(`../design/native-${family}-appearance.json`, import.meta.url);
   const appearance = compile(JSON.parse(readFileSync(source, "utf8")), recipes);

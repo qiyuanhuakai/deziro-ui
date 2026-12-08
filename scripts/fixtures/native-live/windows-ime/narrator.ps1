@@ -28,6 +28,7 @@ $referenceAssemblies = @(
 Add-Type -ReferencedAssemblies $referenceAssemblies -TypeDefinition @'
 using System;
 using System.Collections.Concurrent;
+using System.Linq;
 using System.Text;
 using System.Runtime.InteropServices;
 using System.Windows.Automation;
@@ -69,6 +70,10 @@ public static class NarratorKeys {
     [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern IntPtr FindWindowEx(IntPtr parent, IntPtr after, string className, string title);
     [DllImport("user32.dll")] private static extern bool GetGUIThreadInfo(uint thread, ref GuiThreadInfo info);
     [DllImport("oleacc.dll")] private static extern int AccessibleObjectFromWindow(IntPtr hwnd, uint objectId, ref Guid iid, [MarshalAs(UnmanagedType.Interface)] out Accessibility.IAccessible item);
+    [DllImport("ole32.dll")] private static extern int CoCreateInstance(ref Guid clsid, IntPtr outer, uint context, ref Guid iid, out IntPtr value);
+    [DllImport("oleaut32.dll")] private static extern int VariantClear(IntPtr variant);
+    [UnmanagedFunctionPointer(CallingConvention.StdCall)] private delegate int GetFocusedElement(IntPtr client, out IntPtr element);
+    [UnmanagedFunctionPointer(CallingConvention.StdCall)] private delegate int ReadProperty(IntPtr element, int propertyId, int ignoreDefault, IntPtr variant);
     [StructLayout(LayoutKind.Sequential)] private struct Rect { public int Left, Top, Right, Bottom; }
     [StructLayout(LayoutKind.Sequential)] private struct Point { public int X, Y; }
     [StructLayout(LayoutKind.Sequential)] private struct GuiThreadInfo {
@@ -128,6 +133,115 @@ public static class NarratorKeys {
             return role is int && (int)role == RoleSystemPushButton;
         } finally {
             Marshal.ReleaseComObject(item);
+        }
+    }
+
+    private static bool OwnsForeground(IntPtr hwnd, uint expectedOwner) {
+        uint owner;
+        return GetForegroundWindow() == hwnd && GetWindowThreadProcessId(hwnd, out owner) != 0 && owner == expectedOwner;
+    }
+
+    private static IntPtr InterfaceMethod(IntPtr instance, int slot) {
+        return Marshal.ReadIntPtr(Marshal.ReadIntPtr(instance), slot * IntPtr.Size);
+    }
+
+    private static object ReadNativeProperty(ReadProperty read, IntPtr element, int propertyId) {
+        // The hosted fixture runs x64 and ARM64. Their native VARIANT is 24 bytes.
+        IntPtr variant = Marshal.AllocCoTaskMem(24);
+        Marshal.WriteInt64(variant, 0, 0);
+        Marshal.WriteInt64(variant, 8, 0);
+        Marshal.WriteInt64(variant, 16, 0);
+        try {
+            if (read(element, propertyId, 1, variant) < 0) return null;
+            switch (Marshal.ReadInt16(variant)) {
+                case 3:      // VT_I4
+                case 8:      // VT_BSTR
+                case 11:     // VT_BOOL
+                case 0x2003: // VT_ARRAY | VT_I4
+                    return Marshal.GetObjectForNativeVariant(variant);
+                default:
+                    return null;
+            }
+        } finally {
+            VariantClear(variant);
+            Marshal.FreeCoTaskMem(variant);
+        }
+    }
+
+    public static object NativeButtonProperties(IntPtr hwnd, uint expectedOwner, int[] expectedRuntimeId) {
+        if (!OwnsForeground(hwnd, expectedOwner)) return new { status = "focus-changed" };
+
+        // The managed .NET Framework UIA client does not register these property IDs.
+        var automationClass = new Guid("ff48dba4-60ef-4201-aa87-54103eef594e");
+        var automationInterface = new Guid("30cbe57d-d9d0-452a-ab13-7ac5ac4825ee");
+        const uint InProcessServer = 1;
+        IntPtr client = IntPtr.Zero;
+        IntPtr element = IntPtr.Zero;
+        try {
+            int hr = CoCreateInstance(ref automationClass, IntPtr.Zero, InProcessServer, ref automationInterface, out client);
+            if (hr < 0 || client == IntPtr.Zero) return new { status = "client-unavailable", hresult = hr };
+
+            // IUIAutomation::GetFocusedElement and IUIAutomationElement::GetCurrentPropertyValueEx.
+            const int GetFocusedElementSlot = 8;
+            const int GetCurrentPropertyValueExSlot = 11;
+            var focus = (GetFocusedElement)Marshal.GetDelegateForFunctionPointer(
+                InterfaceMethod(client, GetFocusedElementSlot), typeof(GetFocusedElement));
+            hr = focus(client, out element);
+            if (hr < 0 || element == IntPtr.Zero) return new { status = "focus-unavailable", hresult = hr };
+            var read = (ReadProperty)Marshal.GetDelegateForFunctionPointer(
+                InterfaceMethod(element, GetCurrentPropertyValueExSlot), typeof(ReadProperty));
+            const int RuntimeId = 30000;
+            const int ProcessId = 30002;
+            var runtimeId = ReadNativeProperty(read, element, RuntimeId) as int[];
+            var owner = ReadNativeProperty(read, element, ProcessId) as int?;
+            if (runtimeId == null || !owner.HasValue || owner.Value != expectedOwner ||
+                !runtimeId.SequenceEqual(expectedRuntimeId) || !OwnsForeground(hwnd, expectedOwner)) {
+                return new { status = "native-identity-unconfirmed" };
+            }
+            const int ProviderDescription = 30107;
+            const int IsInvokePatternAvailable = 30031;
+            const int IsLegacyPatternAvailable = 30090;
+            return new {
+                status = "captured",
+                runtime_id = runtimeId,
+                provider_description = ReadNativeProperty(read, element, ProviderDescription) as string,
+                invoke_pattern_available = ReadNativeProperty(read, element, IsInvokePatternAvailable) as bool?,
+                legacy_pattern_available = ReadNativeProperty(read, element, IsLegacyPatternAvailable) as bool?
+            };
+        } catch (COMException error) {
+            return new { status = "native-uia-error", hresult = error.ErrorCode };
+        } finally {
+            if (element != IntPtr.Zero) Marshal.Release(element);
+            if (client != IntPtr.Zero) Marshal.Release(client);
+        }
+    }
+
+    public static object LegacyFocusIdentity(IntPtr hwnd, uint expectedOwner) {
+        if (!OwnsForeground(hwnd, expectedOwner)) return new { status = "focus-changed" };
+        const uint ObjectIdClient = unchecked((uint)-4);
+        const int ChildIdSelf = 0;
+        var iid = typeof(Accessibility.IAccessible).GUID;
+        Accessibility.IAccessible root = null;
+        object focus = null;
+        try {
+            int hr = AccessibleObjectFromWindow(hwnd, ObjectIdClient, ref iid, out root);
+            if (hr != 0 || root == null) return new { status = "client-unavailable", hresult = hr };
+            focus = root.accFocus;
+            if (!OwnsForeground(hwnd, expectedOwner)) return new { status = "focus-changed" };
+            if (focus is int) {
+                int child = (int)focus;
+                return new { status = "child-id", child_id = child, name = root.get_accName(child), role = root.get_accRole(child) };
+            }
+            var focusedChild = focus as Accessibility.IAccessible;
+            if (focusedChild != null) {
+                return new { status = "accessible-child", name = focusedChild.get_accName(ChildIdSelf), role = focusedChild.get_accRole(ChildIdSelf) };
+            }
+            return new { status = focus == null ? "no-focus" : "unrecognized-focus" };
+        } catch (COMException error) {
+            return new { status = "msaa-error", hresult = error.ErrorCode };
+        } finally {
+            if (focus != null && !Object.ReferenceEquals(focus, root) && Marshal.IsComObject(focus)) Marshal.ReleaseComObject(focus);
+            if (root != null) Marshal.ReleaseComObject(root);
         }
     }
 
@@ -261,6 +375,8 @@ function Get-ButtonSemantics($Element, $Owned) {
             is_offscreen = $state.IsOffscreen
             bounds = $rectangle
             managed_patterns = $patterns
+            native_properties = [NarratorKeys]::NativeButtonProperties($Owned.handle, [uint32]$owner, [int[]]$runtimeId)
+            msaa_focus = [NarratorKeys]::LegacyFocusIdentity($Owned.handle, [uint32]$owner)
             raw_ancestors = @()
         }
 

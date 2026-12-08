@@ -5,28 +5,6 @@ const samples = [
     hotkeyEditorHeader: [".hotkey-list-editor > .hotkey-recorder", ".hotkey-list-editor .item-label"],
     hotkeyRemove: [".hotkey-list .btn-icon"],
   }],
-  ["privacy-rules", "default", {
-    privacyRulesHeading: [".privacy-rule-manager .settings-section-title"],
-    privacyRulesHeadingLabel: [".privacy-rule-manager .settings-section-title .item-label"],
-    privacyRuleAction: [".privacy-rule-card > .settings-action"],
-    privacyRuleCancel: [".privacy-rule-confirm .settings-action:not(.settings-remove)"],
-    privacyRuleCard: [".privacy-rule-card"],
-    privacyRuleTitle: [".privacy-rule-heading .item-label"],
-    privacyRuleSource: [".privacy-rule-source"], privacyRuleScope: [".privacy-rule-scope"],
-    privacySourceExclusion: [".source-exclusion-input"],
-  }],
-  ["privacy-rules", "focus-exclusions", {
-    privacySourceExclusionFocus: [".source-exclusion-input"],
-  }],
-  ["privacy-detection", "default", {
-    privacyDetectionOptions: [".privacy-detection-options"],
-    privacyDetectionOption: [".privacy-kind-option"], privacyDetectionLabel: [".privacy-kind-label"],
-    privacyPatternsContainer: [".privacy-patterns-field"],
-    privacyPatternsField: [".privacy-patterns-input"],
-  }],
-  ["privacy-detection", "focus", {
-    privacyPatternsFieldFocus: [".privacy-patterns-input"],
-  }],
   ["scroll-to-top", "default", { scrollToTop: [".scroll-top-button"] }],
   ["scroll-to-top", "hover", { scrollToTopHover: [".scroll-top-button"] }],
   ["settings-slider", "keyboard", { settingsRangeFocus: [".settings-view input[type=range]"] }],
@@ -177,13 +155,12 @@ function readStyles(sample) {
       ...(gradient ? { gradient: { angle: Number(gradient[1] ?? 180), from: color(gradient[2]), to: color(gradient[3]) } } : {}),
       ...(letterSpacing ? { letterSpacing } : {}),
       ...(lineHeight ? { lineHeight: Math.round(lineHeight * 1000) / 1000 } : {}),
-      ...(id.startsWith("privacyPatternsField") ? { minHeight: number(style.minHeight) } : {}),
       ...(columnGap ? { columnGap } : {}),
       ...(rowGap ? { rowGap } : {}),
       ...(top ? { top } : {}),
       ...(id.endsWith("InputIcon") ? { left } : {}),
       ...(marginBottom ? { marginBottom } : {}),
-      ...(id.startsWith("hotkey") || id === "privacyDetectionOptions"
+      ...(id.startsWith("hotkey")
         ? { margin: sides.map(side => number(style["margin" + side])) } : {}),
       width: pseudo && pseudo !== "::backdrop" ? number(style.width) : element.offsetWidth ?? bounds.width,
       height: pseudo && pseudo !== "::backdrop" ? number(style.height) : element.offsetHeight ?? bounds.height,
@@ -290,12 +267,6 @@ export async function readNativeWidgetStyles(page, url, theme, mode) {
     if (fixture === "clipboard-search" && state === "selected") {
       await page.getByRole("button", { name: "图片" }).click();
       await page.mouse.move(450, 390);
-    }
-    if (fixture === "privacy-rules" && state === "focus-exclusions") {
-      await page.getByRole("textbox", { name: "Excluded applications" }).focus();
-    }
-    if (fixture === "privacy-detection" && state === "focus") {
-      await page.getByRole("textbox", { name: "Patterns" }).focus();
     }
     if (fixture === "disclosure" && state === "expanded") {
       await page.getByRole("button", { name: "Software updates" }).click();

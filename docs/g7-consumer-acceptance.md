@@ -325,6 +325,22 @@ font, application and appearance tests passed on Windows and WSL.
 The render manifest SHA-256 is
 `e4b0a85e4433c2045051aedeec35899263f6fe78b4b6e01bb47ff79fdbc5478f`.
 
+### Authored Native privacy settings
+
+The privacy source moves 16 roles covering rule cards and inline
+confirmations, detection switches, and the application exclusion and
+pattern editors. Its 192 theme-mode records match the used values. The
+other 1,584 records are identical in the privacy migration baseline.
+
+The 2,808 rendered comparisons matched pixels, accessibility trees and
+cursor shapes across all built-in modes and saved CSS v1 at two widths
+and three opacity settings. The tests exercised cancelling an inline
+confirmation, guarding it while busy, focus restoration, valid
+confirmation, multiline input and drag resizing. The privacy and
+responsive settings tests for DezirClip `3d7ff122` passed on Windows
+and WSL. The render manifest SHA-256 is
+`d52b9f452e735cbaf13acaae7dae19f120ad6be09a00aac0317b9905ea7a57e8`.
+
 ### Portable Native entry editor
 
 DezirClip `3d7ff122` uses the scoped multiline field and dialog actions

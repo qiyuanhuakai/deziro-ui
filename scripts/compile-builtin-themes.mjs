@@ -74,6 +74,7 @@ for (const [family, compile] of [
   ["select", compileLayeredNativeAppearance],
   ["feedback", compileLayeredNativeAppearance],
   ["history-details", compileNativeHistoryDetailsAppearance],
+  ["privacy", compileLayeredNativeAppearance],
 ]) {
   const source = new URL(`../design/native-${family}-appearance.json`, import.meta.url);
   const appearance = compile(JSON.parse(readFileSync(source, "utf8")), recipes, family);

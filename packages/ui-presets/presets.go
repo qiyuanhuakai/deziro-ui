@@ -70,6 +70,9 @@ var feedbackJSON []byte
 //go:embed builtin-history-details-appearance.json
 var historyDetailsJSON []byte
 
+//go:embed builtin-privacy-appearance.json
+var privacyJSON []byte
+
 type palette struct {
 	theme.Tokens
 	SurfaceTint             string
@@ -84,7 +87,7 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 	for _, authored := range [][]byte{
 		searchJSON, backupJSON, headerJSON, switchJSON, cardJSON, cardActionsJSON,
 		characterJSON, fieldJSON, modalJSON, menuJSON, tagJSON, previewJSON,
-		settingsJSON, mediaJSON, selectJSON, feedbackJSON, historyDetailsJSON,
+		settingsJSON, mediaJSON, selectJSON, feedbackJSON, historyDetailsJSON, privacyJSON,
 	} {
 		for name, modes := range decode[map[string]theme.WidgetStyle](authored) {
 			for mode, styles := range modes {

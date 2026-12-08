@@ -178,6 +178,11 @@ and option paint for ordinary and searchable selectors. A searchable
 selector uses its field width for the popup and keeps its committed
 value when the user edits or dismisses the query.
 
+The [privacy appearance source](../design/native-privacy-appearance.json)
+defines rule cards, inline confirmation actions, detection options, and
+the resizable application exclusion and pattern editors. The host owns
+rule confirmation, preference updates and protection decisions.
+
 All six recipes cover the scoped Button, Field, Card, Dialog, Menu and Tabs.
 Tabs use their own `tab` recipe for the fill, text and border at rest,
 when selected, hovered or pressed, and when disabled. Set the corner radius

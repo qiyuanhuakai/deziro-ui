@@ -1,0 +1,621 @@
+{
+  "common": {
+    "privacyRulesHeading": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "radius": 0,
+      "borderWidths": [0, 0, 2, 0],
+      "padding": [6, 0, 6, 0],
+      "opacity": 1
+    },
+    "privacyRulesHeadingLabel": {
+      "font": "$interface",
+      "size": 14,
+      "uppercase": false
+    },
+    "privacyRuleAction": {
+      "padding": [7, 12, 7, 12],
+      "font": "$interface",
+      "size": 12,
+      "weight": 600,
+      "uppercase": false,
+      "opacity": 1
+    },
+    "privacyRuleCancel": {},
+    "privacyRuleCard": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "radius": 0,
+      "padding": [12, 0, 12, 0],
+      "opacity": 1
+    },
+    "privacyRuleTitle": {
+      "font": "$interface",
+      "size": 16,
+      "weight": 400,
+      "uppercase": false
+    },
+    "privacyRuleSource": {
+      "font": "$interface",
+      "size": 12,
+      "weight": 400,
+      "uppercase": false
+    },
+    "privacyRuleScope": {
+      "lineHeight": 1.6
+    },
+    "privacySourceExclusion": {
+      "height": 88,
+      "padding": [8, 8, 8, 8],
+      "font": "$interface",
+      "size": 14,
+      "weight": 700,
+      "uppercase": false,
+      "opacity": 1
+    },
+    "privacySourceExclusionFocus": {
+      "height": null,
+      "font": null,
+      "size": null,
+      "weight": null,
+      "uppercase": null
+    },
+    "privacyDetectionOptions": {
+      "columnGap": 8,
+      "rowGap": 8,
+      "margin": [0, 0, 0, 30]
+    },
+    "privacyDetectionOption": {
+      "columnGap": 8
+    },
+    "privacyDetectionLabel": {
+      "font": "$interface",
+      "size": 12,
+      "weight": 400,
+      "uppercase": false
+    },
+    "privacyPatternsContainer": {
+      "padding": [0, 0, 0, 30]
+    },
+    "privacyPatternsField": {
+      "minHeight": 80,
+      "height": 80
+    },
+    "privacyPatternsFieldFocus": {}
+  },
+  "variants": {
+    "privacyRuleCancel": "privacyRuleAction",
+    "privacyRuleScope": "privacyRuleSource",
+    "privacySourceExclusionFocus": "privacySourceExclusion",
+    "privacyPatternsField": "privacySourceExclusion",
+    "privacyPatternsFieldFocus": "privacySourceExclusionFocus"
+  },
+  "themes": {
+    "retro": {
+      "common": {
+        "privacyRulesHeading": {
+          "border": "#0000000d"
+        },
+        "privacyRulesHeadingLabel": {
+          "text": "$text",
+          "weight": 700
+        },
+        "privacyRuleAction": {
+          "text": "$text",
+          "border": "$border",
+          "borderWidth": 2,
+          "radius": 0,
+          "height": 32
+        },
+        "privacyRuleTitle": {
+          "text": "$text"
+        },
+        "privacySourceExclusion": {
+          "text": "$text",
+          "border": "$border",
+          "borderWidth": 3,
+          "radius": 0,
+          "shadows": [
+            { "color": "#0000001a", "x": 4, "y": 4, "blur": 0, "spread": 0, "inset": true }
+          ]
+        },
+        "privacySourceExclusionFocus": {
+          "border": "#487bdb"
+        },
+        "privacyDetectionLabel": {
+          "text": "$text"
+        }
+      },
+      "light": {
+        "privacyRuleAction": {
+          "fill": "#e0e0e0",
+          "shadows": [
+            { "color": "#373737", "x": 2, "y": 2, "blur": 0, "spread": 0 }
+          ]
+        },
+        "privacyRuleCard": {
+          "border": "$border"
+        },
+        "privacyRuleSource": {
+          "text": "$muted"
+        },
+        "privacySourceExclusion": {
+          "fill": "#f3f3f3"
+        },
+        "privacySourceExclusionFocus": {
+          "fill": "$onAccent"
+        }
+      },
+      "dark": {
+        "privacyRuleAction": {
+          "fill": "#383838",
+          "shadows": [
+            { "color": "#000000", "x": 2, "y": 2, "blur": 0, "spread": 0 }
+          ]
+        },
+        "privacyRuleCard": {
+          "border": "#ededed"
+        },
+        "privacyRuleSource": {
+          "text": "#a0a0a0"
+        },
+        "privacySourceExclusion": {
+          "fill": "#2c2c2c"
+        },
+        "privacySourceExclusionFocus": {
+          "fill": "$surface"
+        }
+      }
+    },
+    "mica": {
+      "common": {
+        "privacyRulesHeadingLabel": {
+          "weight": 500
+        },
+        "privacyRuleAction": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 6,
+          "height": 32,
+          "shadows": [
+            { "color": "#0000000d", "x": 0, "y": 1, "blur": 2, "spread": 0 }
+          ]
+        },
+        "privacySourceExclusion": {
+          "fill": "$surface",
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 10
+        },
+        "privacySourceExclusionFocus": {
+          "border": "#487bdb"
+        }
+      },
+      "light": {
+        "privacyRulesHeading": {
+          "border": "#0000000d"
+        },
+        "privacyRulesHeadingLabel": {
+          "text": "$text"
+        },
+        "privacyRuleAction": {
+          "fill": "#ffffff66",
+          "border": "#82828233"
+        },
+        "privacyRuleCard": {
+          "border": "#373737"
+        },
+        "privacyRuleTitle": {
+          "text": "$text"
+        },
+        "privacyRuleSource": {
+          "text": "#707070"
+        },
+        "privacySourceExclusion": {
+          "border": "#82828233"
+        },
+        "privacySourceExclusionFocus": {
+          "fill": "#ffffffd9"
+        },
+        "privacyDetectionLabel": {
+          "text": "$text"
+        }
+      },
+      "dark": {
+        "privacyRulesHeading": {
+          "border": "#ffffff0d"
+        },
+        "privacyRulesHeadingLabel": {
+          "text": "#f6f7fb"
+        },
+        "privacyRuleAction": {
+          "fill": "#ffffff0d",
+          "border": "#ffffff1f"
+        },
+        "privacyRuleCard": {
+          "border": "#f6f7fb"
+        },
+        "privacyRuleTitle": {
+          "text": "#f6f7fb"
+        },
+        "privacyRuleSource": {
+          "text": "#c7ccd8"
+        },
+        "privacySourceExclusion": {
+          "border": "#ffffff1a"
+        },
+        "privacySourceExclusionFocus": {
+          "fill": "#ffffff3d"
+        },
+        "privacyDetectionLabel": {
+          "text": "#f6f7fb"
+        }
+      }
+    },
+    "acrylic": {
+      "common": {
+        "privacyRulesHeadingLabel": {
+          "weight": 500
+        },
+        "privacyRuleAction": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 6,
+          "height": 32,
+          "shadows": [
+            { "color": "#0000000d", "x": 0, "y": 1, "blur": 2, "spread": 0 }
+          ]
+        },
+        "privacySourceExclusion": {
+          "fill": "$surface",
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 10
+        },
+        "privacySourceExclusionFocus": {
+          "border": "#487bdb"
+        }
+      },
+      "light": {
+        "privacyRulesHeading": {
+          "border": "#0000000d"
+        },
+        "privacyRulesHeadingLabel": {
+          "text": "$text"
+        },
+        "privacyRuleAction": {
+          "fill": "#ffffff52",
+          "border": "#82828233"
+        },
+        "privacyRuleCard": {
+          "border": "#373737"
+        },
+        "privacyRuleTitle": {
+          "text": "$text"
+        },
+        "privacyRuleSource": {
+          "text": "#707070"
+        },
+        "privacySourceExclusion": {
+          "border": "#82828233"
+        },
+        "privacySourceExclusionFocus": {
+          "fill": "#ffffffc7"
+        },
+        "privacyDetectionLabel": {
+          "text": "$text"
+        }
+      },
+      "dark": {
+        "privacyRulesHeading": {
+          "border": "#ffffff0d"
+        },
+        "privacyRulesHeadingLabel": {
+          "text": "#f6f7fb"
+        },
+        "privacyRuleAction": {
+          "fill": "#ffffff0a",
+          "border": "#ffffff1f"
+        },
+        "privacyRuleCard": {
+          "border": "#f6f7fb"
+        },
+        "privacyRuleTitle": {
+          "text": "#f6f7fb"
+        },
+        "privacyRuleSource": {
+          "text": "#c7ccd8"
+        },
+        "privacySourceExclusion": {
+          "border": "#ffffff1a"
+        },
+        "privacySourceExclusionFocus": {
+          "fill": "#ffffff33"
+        },
+        "privacyDetectionLabel": {
+          "text": "#f6f7fb"
+        }
+      }
+    },
+    "liquid-glass": {
+      "common": {
+        "privacyRulesHeading": {
+          "border": "#0000000d"
+        },
+        "privacyRulesHeadingLabel": {
+          "weight": 700
+        },
+        "privacyRuleAction": {
+          "border": "$border",
+          "borderWidth": 2,
+          "radius": 9,
+          "height": 34
+        },
+        "privacySourceExclusion": {
+          "border": "$border",
+          "borderWidth": 1,
+          "radius": 10
+        },
+        "privacySourceExclusionFocus": {
+          "border": "#0b84ff8f"
+        }
+      },
+      "light": {
+        "privacyRulesHeadingLabel": {
+          "text": "$text"
+        },
+        "privacyRuleAction": {
+          "fill": "#ffffffd9",
+          "text": "$text",
+          "shadows": [
+            { "color": "#00000008", "x": 0, "y": -1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#ffffff80", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 65, "color": "#ffffffd9" },
+            { "percent": 77, "color": "#ffffff" },
+            { "percent": 100, "color": "#ffffff" }
+          ]
+        },
+        "privacyRuleCard": {
+          "border": "#1d1d1f"
+        },
+        "privacyRuleTitle": {
+          "text": "$text"
+        },
+        "privacyRuleSource": {
+          "text": "$muted"
+        },
+        "privacySourceExclusion": {
+          "fill": "#ffffff8c",
+          "text": "$text",
+          "shadows": [
+            { "color": "#ffffff4d", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#1a1a330a", "x": 0, "y": 1, "blur": 2, "spread": 0, "inset": true }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 65, "color": "#ffffff8c" },
+            { "percent": 100, "color": "#ffffffd8" }
+          ]
+        },
+        "privacySourceExclusionFocus": {
+          "shadows": [
+            { "color": "#0c83ff29", "x": 0, "y": 0, "blur": 0, "spread": 3 }
+          ]
+        },
+        "privacyDetectionLabel": {
+          "text": "$text"
+        }
+      },
+      "dark": {
+        "privacyRulesHeadingLabel": {
+          "text": "#f5f5f7"
+        },
+        "privacyRuleAction": {
+          "fill": "#282b36eb",
+          "text": "#f5f5f7",
+          "shadows": [
+            { "color": "#00000026", "x": 0, "y": -1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#ffffff14", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 65, "color": "#282b36eb" },
+            { "percent": 71, "color": "#282b36" },
+            { "percent": 100, "color": "#282b36" }
+          ]
+        },
+        "privacyRuleCard": {
+          "border": "#f5f5f7"
+        },
+        "privacyRuleTitle": {
+          "text": "#f5f5f7"
+        },
+        "privacyRuleSource": {
+          "text": "#a1a1a6"
+        },
+        "privacySourceExclusion": {
+          "fill": "#2e303ae0",
+          "text": "#f5f5f7",
+          "shadows": [
+            { "color": "#ffffff08", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#0000001f", "x": 0, "y": 1, "blur": 2, "spread": 0, "inset": true }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 32, "color": "#2c313a6e" },
+            { "percent": 37, "color": "#2e303a80" },
+            { "percent": 45, "color": "#2c303a9b" },
+            { "percent": 47, "color": "#2e2f3aa2" },
+            { "percent": 50, "color": "#2e3139ad" },
+            { "percent": 53, "color": "#2d2f3bb7" },
+            { "percent": 59, "color": "#2d2f39cc" },
+            { "percent": 65, "color": "#2e303ae0" },
+            { "percent": 68, "color": "#2c303aeb" },
+            { "percent": 74, "color": "#2d303a" },
+            { "percent": 100, "color": "#2d303a" }
+          ]
+        },
+        "privacySourceExclusionFocus": {
+          "shadows": [
+            { "color": "#0a82ff33", "x": 0, "y": 0, "blur": 0, "spread": 3 }
+          ]
+        },
+        "privacyDetectionLabel": {
+          "text": "#f5f5f7"
+        }
+      }
+    },
+    "macos": {
+      "common": {
+        "privacyRulesHeading": {
+          "border": "#0000000d"
+        },
+        "privacyRulesHeadingLabel": {
+          "text": "$text",
+          "weight": 700
+        },
+        "privacyRuleAction": {
+          "text": "$text",
+          "borderWidth": 2,
+          "radius": 9,
+          "height": 34
+        },
+        "privacyRuleTitle": {
+          "text": "$text"
+        },
+        "privacySourceExclusion": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 10
+        },
+        "privacySourceExclusionFocus": {
+          "border": "#0a84ff99",
+          "shadows": [
+            { "color": "#0a82ff33", "x": 0, "y": 0, "blur": 0, "spread": 3 }
+          ]
+        },
+        "privacyDetectionLabel": {
+          "text": "$text"
+        }
+      },
+      "light": {
+        "privacyRuleAction": {
+          "fill": "#ffffffb3",
+          "border": "#3b3b433d"
+        },
+        "privacyRuleCard": {
+          "border": "#1d1d1f"
+        },
+        "privacyRuleSource": {
+          "text": "$muted"
+        },
+        "privacySourceExclusion": {
+          "fill": "#ffffffe6",
+          "border": "#3b3b433d",
+          "shadows": [
+            { "color": "#ffffffb8", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true }
+          ]
+        }
+      },
+      "dark": {
+        "privacyRuleAction": {
+          "fill": "#3d4049b8",
+          "border": "#ffffff24"
+        },
+        "privacyRuleCard": {
+          "border": "#f5f5f7"
+        },
+        "privacyRuleSource": {
+          "text": "#a8abb4"
+        },
+        "privacySourceExclusion": {
+          "fill": "#3a3c44b3",
+          "border": "#ffffff29",
+          "shadows": [
+            { "color": "#ffffff14", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true }
+          ]
+        }
+      }
+    },
+    "scifi": {
+      "common": {
+        "privacyRulesHeading": {
+          "border": "#0000000d"
+        },
+        "privacyRulesHeadingLabel": {
+          "text": "$text",
+          "weight": 700
+        },
+        "privacyRuleAction": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 9,
+          "height": 32
+        },
+        "privacyRuleTitle": {
+          "text": "$text"
+        },
+        "privacyRuleSource": {
+          "text": "$muted"
+        },
+        "privacySourceExclusion": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 10
+        },
+        "privacyDetectionLabel": {
+          "text": "$text"
+        }
+      },
+      "light": {
+        "privacyRuleAction": {
+          "fill": "#deefffd0",
+          "border": "#2de9b950"
+        },
+        "privacyRuleCard": {
+          "border": "#0a2746"
+        },
+        "privacySourceExclusion": {
+          "fill": "#ffffffd9",
+          "border": "#2ce8b957",
+          "shadows": [
+            { "color": "#88ffdd0f", "x": 0, "y": 0, "blur": 0, "spread": 1, "inset": true }
+          ]
+        },
+        "privacySourceExclusionFocus": {
+          "border": "#68efcc",
+          "shadows": [
+            { "color": "#2ee8b638", "x": 0, "y": 0, "blur": 18, "spread": 0 },
+            { "color": "#2ee8b638", "x": 0, "y": 0, "blur": 0, "spread": 2 }
+          ]
+        }
+      },
+      "dark": {
+        "privacyRuleAction": {
+          "fill": "#182750bc",
+          "border": "#2ce8ff4c"
+        },
+        "privacyRuleCard": {
+          "border": "#dcfbff"
+        },
+        "privacySourceExclusion": {
+          "fill": "#091022cf",
+          "border": "#2ce9ff52",
+          "shadows": [
+            { "color": "#80ffff0a", "x": 0, "y": 0, "blur": 0, "spread": 1, "inset": true }
+          ]
+        },
+        "privacySourceExclusionFocus": {
+          "border": "#68efff",
+          "shadows": [
+            { "color": "#2ee8ff38", "x": 0, "y": 0, "blur": 18, "spread": 0 },
+            { "color": "#2ee8ff38", "x": 0, "y": 0, "blur": 0, "spread": 2 }
+          ]
+        }
+      }
+    }
+  }
+}

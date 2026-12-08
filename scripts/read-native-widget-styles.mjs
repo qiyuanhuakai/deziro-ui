@@ -39,28 +39,6 @@ const samples = [
   }],
   ["hotkey-binding", "recording", { hotkeyCapRecording: [".key-cap"] }],
   ["hotkey-binding", "conflict", { hotkeyError: [".hotkey-recording-error"] }],
-  ["history-card", "default", {
-    historyMeta: [".item-meta"], historySource: [".item-meta-left .app-info"],
-    historyTime: [".item-meta .app-info:last-child span"], historyContent: [".history-item .content-preview"],
-  }],
-  ["history-typography", "default", { historyConcealed: [".privacy-hidden-content"] }],
-  ["history-preview-status", "compact", {
-    historyCompactPin: [".compact-pinned-indicator"], historyPreviewPlaceholder: [".history-preview-placeholder"],
-  }],
-  ["history-rich-text", "default", { historyRichContent: [".history-rich-preview"] }],
-  ["history-rich-text", "compact", { historyRichContentCompact: [".history-rich-preview"] }],
-  ["history-rich-text", "code", { historyCode: [".history-rich-preview pre"] }],
-  ["history-ocr", "expanded", {
-    historyOCRBadgeDone: [".ocr-badge"], historyOCRSection: [".ocr-text-section"],
-    historyOCRButton: [".ocr-text-toggle"], historyOCRContent: [".ocr-text-content"],
-  }],
-  ["history-ocr", "processing", { historyOCRBadgeProcessing: [".ocr-badge"] }],
-  ["history-ocr", "failed", { historyOCRBadgeFailed: [".ocr-badge"] }],
-  ["history-ocr", "unsupported", { historyOCRBadgeUnsupported: [".ocr-badge"] }],
-  ["history-card", "compact", {
-    historyContentCompact: [".content-preview"],
-    historyMetaCompact: [".item-meta"],
-  }],
   ["clipboard-search", "default", {
     headerSearch: [".search-container"], headerFilters: [".clipboard-search-types"],
     headerFilter: [".clipboard-search-types .btn-icon"],
@@ -155,23 +133,6 @@ function readStyles(sample) {
     if (!element) throw Error("Missing fixture element " + selector);
     const style = getComputedStyle(element, pseudo);
     const text = label ? getComputedStyle(document.querySelector(label)) : style;
-    const historyContent = id === "historyContent" || id === "historyContentCompact";
-    let usesMonoFont = false;
-    if (historyContent || id === "historyCode") {
-      const roots = [document.documentElement.style, document.body.style];
-      const saved = roots.map(root => [root.getPropertyValue("--font-mono"), root.getPropertyPriority("--font-mono")]);
-      try {
-        for (const root of roots) root.setProperty("--font-mono", '"Deziro Font Probe"', "important");
-        usesMonoFont = getComputedStyle(element).fontFamily.includes("Deziro Font Probe");
-      } finally {
-        roots.forEach((root, index) => {
-          const [value, priority] = saved[index];
-          if (value) root.setProperty("--font-mono", value, priority);
-          else root.removeProperty("--font-mono");
-        });
-      }
-    }
-
     const shadows = style.boxShadow.split(/,(?![^()]*\))/).flatMap(layer => {
       const tint = layer.match(/(?:rgba?|color|oklch)\([^)]*\)/)?.[0];
       if (!tint) return [];
@@ -216,15 +177,6 @@ function readStyles(sample) {
       ...(gradient ? { gradient: { angle: Number(gradient[1] ?? 180), from: color(gradient[2]), to: color(gradient[3]) } } : {}),
       ...(letterSpacing ? { letterSpacing } : {}),
       ...(lineHeight ? { lineHeight: Math.round(lineHeight * 1000) / 1000 } : {}),
-      ...(historyContent ? {
-        minHeightEm: Math.round(number(style.minHeight) / fontSize * 1000) / 1000,
-        maxLines: number(style.webkitLineClamp),
-        ...(number(style.maxHeight) ? { maxHeight: number(style.maxHeight) } : {}),
-        ...(usesMonoFont ? { usesMonoFont } : {}),
-      } : {}),
-      ...(id === "historyCode" ? { usesMonoFont } : {}),
-      ...(id.startsWith("historyRichContent") ? { maxHeight: number(style.maxHeight) } : {}),
-      ...(id === "historyOCRContent" ? { maxHeight: number(style.maxHeight), usesMonoFont: true } : {}),
       ...(id.startsWith("privacyPatternsField") ? { minHeight: number(style.minHeight) } : {}),
       ...(columnGap ? { columnGap } : {}),
       ...(rowGap ? { rowGap } : {}),
@@ -331,11 +283,6 @@ export async function readNativeWidgetStyles(page, url, theme, mode) {
     await page.locator("main[data-fixture]").waitFor();
     await page.evaluate(() => document.fonts.ready);
     await page.mouse.move(450, 390);
-    if (fixture === "history-ocr" && state === "expanded") {
-      await page.getByTestId("ocr-toggle").click();
-      await page.getByTestId("ocr-text").waitFor();
-      await page.mouse.move(450, 390);
-    }
     if (fixture === "scroll-to-top" && state === "hover") {
       await page.getByRole("button", { name: "Scroll to top" }).hover();
     }

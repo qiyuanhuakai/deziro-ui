@@ -1,0 +1,2658 @@
+{
+  "acrylic": {
+    "light": {
+      "historyMeta": {
+        "borderWidth": 0,
+        "radius": 0,
+        "opacity": 1,
+        "borderWidths": [0, 0, 1, 0],
+        "padding": [0, 0, 1, 0],
+        "height": 22,
+        "marginBottom": 2,
+        "fill": [0, 0, 0, 0],
+        "border": [128, 128, 128, 26]
+      },
+      "historyMetaCompact": {
+        "height": 1
+      },
+      "historySource": {
+        "size": 11,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "columnGap": 4,
+        "weight": 600,
+        "text": [112, 112, 112, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyTime": {
+        "size": 11,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 600,
+        "text": [112, 112, 112, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyContent": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.35,
+        "uppercase": false,
+        "padding": [0, 0, 0, 0],
+        "minHeightEm": 1.35,
+        "maxLines": 4,
+        "text": [55, 55, 55, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyContentCompact": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.3,
+        "uppercase": false,
+        "padding": [0, 0, 0, 0],
+        "minHeightEm": 1.35,
+        "maxLines": 2,
+        "maxHeight": 40,
+        "text": [55, 55, 55, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyConcealed": {
+        "size": 12,
+        "padding": [12, 0, 12, 0],
+        "text": [112, 112, 112, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyCompactPin": {
+        "borderWidth": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "width": 3,
+        "radius": 4,
+        "fill": [0, 123, 255, 255],
+        "border": [55, 55, 55, 255]
+      },
+      "historyPreviewPlaceholder": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.3,
+        "uppercase": false,
+        "columnGap": 6,
+        "text": [112, 112, 112, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyRichContent": {
+        "borderWidth": 0,
+        "radius": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "maxHeight": 64,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [55, 55, 55, 255],
+        "text": [55, 55, 55, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyRichContentCompact": {
+        "borderWidth": 0,
+        "radius": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "maxHeight": 40,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [55, 55, 55, 255],
+        "text": [55, 55, 55, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyCode": {
+        "usesMonoFont": true,
+        "font": "Cascadia Code, Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+      },
+      "historyOCRBadgeDone": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 600,
+        "fill": [72, 123, 219, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyOCRBadgeProcessing": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 600,
+        "fill": [112, 112, 112, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyOCRBadgeFailed": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 600,
+        "fill": [231, 76, 60, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyOCRBadgeUnsupported": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 600,
+        "fill": [102, 102, 102, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyOCRSection": {
+        "borderWidth": 1,
+        "borderWidths": [1, 0, 0, 0],
+        "radius": 0,
+        "padding": [4, 0, 0, 0],
+        "opacity": 1,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [130, 130, 130, 51]
+      },
+      "historyOCRButton": {
+        "borderWidth": 0,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "weight": 400,
+        "uppercase": false,
+        "columnGap": 4,
+        "radius": 6,
+        "height": 14,
+        "fill": [0, 0, 0, 0],
+        "border": [112, 112, 112, 255],
+        "text": [112, 112, 112, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 1, 2, 0]
+          }
+        ],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyOCRContent": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [2, 4, 2, 4],
+        "opacity": 1,
+        "size": 11,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "usesMonoFont": true,
+        "maxHeight": 80,
+        "marginTop": 2,
+        "fill": [137, 137, 137, 13],
+        "border": [112, 112, 112, 255],
+        "text": [112, 112, 112, 255],
+        "font": "Cascadia Code, Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+      }
+    },
+    "dark": {
+      "historyMeta": {
+        "borderWidth": 0,
+        "radius": 0,
+        "opacity": 1,
+        "borderWidths": [0, 0, 1, 0],
+        "padding": [0, 0, 1, 0],
+        "height": 22,
+        "marginBottom": 2,
+        "fill": [0, 0, 0, 0],
+        "border": [128, 128, 128, 26]
+      },
+      "historyMetaCompact": {
+        "height": 1
+      },
+      "historySource": {
+        "size": 11,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "columnGap": 4,
+        "weight": 600,
+        "text": [199, 204, 216, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyTime": {
+        "size": 11,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 600,
+        "text": [199, 204, 216, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyContent": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.35,
+        "uppercase": false,
+        "padding": [0, 0, 0, 0],
+        "minHeightEm": 1.35,
+        "maxLines": 4,
+        "text": [246, 247, 251, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyContentCompact": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.3,
+        "uppercase": false,
+        "padding": [0, 0, 0, 0],
+        "minHeightEm": 1.35,
+        "maxLines": 2,
+        "maxHeight": 40,
+        "text": [246, 247, 251, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyConcealed": {
+        "size": 12,
+        "padding": [12, 0, 12, 0],
+        "text": [199, 204, 216, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyCompactPin": {
+        "borderWidth": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "width": 3,
+        "radius": 4,
+        "fill": [0, 123, 255, 255],
+        "border": [246, 247, 251, 255]
+      },
+      "historyPreviewPlaceholder": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.3,
+        "uppercase": false,
+        "columnGap": 6,
+        "text": [199, 204, 216, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyRichContent": {
+        "borderWidth": 0,
+        "radius": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "maxHeight": 64,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [246, 247, 251, 255],
+        "text": [246, 247, 251, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyRichContentCompact": {
+        "borderWidth": 0,
+        "radius": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "maxHeight": 40,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [246, 247, 251, 255],
+        "text": [246, 247, 251, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyCode": {
+        "usesMonoFont": true,
+        "font": "Cascadia Code, Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+      },
+      "historyOCRBadgeDone": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 600,
+        "fill": [72, 123, 219, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyOCRBadgeProcessing": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 600,
+        "fill": [199, 204, 216, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyOCRBadgeFailed": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 600,
+        "fill": [231, 76, 60, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyOCRBadgeUnsupported": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 600,
+        "fill": [102, 102, 102, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyOCRSection": {
+        "borderWidth": 1,
+        "borderWidths": [1, 0, 0, 0],
+        "radius": 0,
+        "padding": [4, 0, 0, 0],
+        "opacity": 1,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [130, 130, 130, 51]
+      },
+      "historyOCRButton": {
+        "borderWidth": 0,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "weight": 400,
+        "uppercase": false,
+        "columnGap": 4,
+        "radius": 6,
+        "height": 14,
+        "fill": [0, 0, 0, 0],
+        "border": [199, 204, 216, 255],
+        "text": [199, 204, 216, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 1, 2, 0]
+          }
+        ],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyOCRContent": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [2, 4, 2, 4],
+        "opacity": 1,
+        "size": 11,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "usesMonoFont": true,
+        "maxHeight": 80,
+        "marginTop": 2,
+        "fill": [137, 137, 137, 13],
+        "border": [199, 204, 216, 255],
+        "text": [199, 204, 216, 255],
+        "font": "Cascadia Code, Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+      }
+    }
+  },
+  "macos": {
+    "light": {
+      "historyMeta": {
+        "borderWidth": 0,
+        "radius": 0,
+        "opacity": 1,
+        "borderWidths": [0, 0, 2, 0],
+        "dashed": true,
+        "padding": [0, 0, 0, 0],
+        "height": 28,
+        "fill": [0, 0, 0, 0],
+        "border": [0, 0, 0, 13]
+      },
+      "historyMetaCompact": {
+        "height": 0
+      },
+      "historySource": {
+        "size": 11,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "columnGap": 4,
+        "weight": 700,
+        "text": [99, 99, 102, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyTime": {
+        "size": 11,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "text": [99, 99, 102, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyContent": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.35,
+        "uppercase": false,
+        "padding": [0, 0, 0, 0],
+        "minHeightEm": 1.35,
+        "maxLines": 4,
+        "usesMonoFont": true,
+        "text": [29, 29, 31, 255],
+        "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+      },
+      "historyContentCompact": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.3,
+        "uppercase": false,
+        "padding": [0, 0, 0, 0],
+        "minHeightEm": 1.35,
+        "maxLines": 2,
+        "maxHeight": 40,
+        "usesMonoFont": true,
+        "text": [29, 29, 31, 255],
+        "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+      },
+      "historyConcealed": {
+        "size": 12,
+        "padding": [12, 0, 12, 0],
+        "text": [99, 99, 102, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyCompactPin": {
+        "borderWidth": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "width": 3,
+        "radius": 0,
+        "fill": [0, 123, 255, 255],
+        "border": [29, 29, 31, 255]
+      },
+      "historyPreviewPlaceholder": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.3,
+        "uppercase": false,
+        "columnGap": 6,
+        "text": [99, 99, 102, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyRichContent": {
+        "borderWidth": 0,
+        "radius": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "maxHeight": 64,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [29, 29, 31, 255],
+        "text": [29, 29, 31, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyRichContentCompact": {
+        "borderWidth": 0,
+        "radius": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "maxHeight": 40,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [29, 29, 31, 255],
+        "text": [29, 29, 31, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyCode": {
+        "usesMonoFont": true,
+        "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+      },
+      "historyOCRBadgeDone": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [10, 132, 255, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRBadgeProcessing": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [99, 99, 102, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRBadgeFailed": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [231, 76, 60, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRBadgeUnsupported": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [102, 102, 102, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRSection": {
+        "borderWidth": 1,
+        "borderWidths": [1, 0, 0, 0],
+        "radius": 0,
+        "padding": [4, 0, 0, 0],
+        "opacity": 1,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [130, 130, 130, 51]
+      },
+      "historyOCRButton": {
+        "borderWidth": 0,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "weight": 400,
+        "uppercase": false,
+        "columnGap": 4,
+        "radius": 9,
+        "height": 14,
+        "fill": [0, 0, 0, 0],
+        "border": [99, 99, 102, 255],
+        "text": [99, 99, 102, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRContent": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [2, 4, 2, 4],
+        "opacity": 1,
+        "size": 11,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "usesMonoFont": true,
+        "maxHeight": 80,
+        "marginTop": 2,
+        "fill": [137, 137, 137, 13],
+        "border": [99, 99, 102, 255],
+        "text": [99, 99, 102, 255],
+        "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+      }
+    },
+    "dark": {
+      "historyMeta": {
+        "borderWidth": 0,
+        "radius": 0,
+        "opacity": 1,
+        "borderWidths": [0, 0, 2, 0],
+        "dashed": true,
+        "padding": [0, 0, 0, 0],
+        "height": 28,
+        "fill": [0, 0, 0, 0],
+        "border": [0, 0, 0, 13]
+      },
+      "historyMetaCompact": {
+        "height": 0
+      },
+      "historySource": {
+        "size": 11,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "columnGap": 4,
+        "weight": 700,
+        "text": [168, 171, 180, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyTime": {
+        "size": 11,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "text": [168, 171, 180, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyContent": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.35,
+        "uppercase": false,
+        "padding": [0, 0, 0, 0],
+        "minHeightEm": 1.35,
+        "maxLines": 4,
+        "usesMonoFont": true,
+        "text": [245, 245, 247, 255],
+        "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+      },
+      "historyContentCompact": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.3,
+        "uppercase": false,
+        "padding": [0, 0, 0, 0],
+        "minHeightEm": 1.35,
+        "maxLines": 2,
+        "maxHeight": 40,
+        "usesMonoFont": true,
+        "text": [245, 245, 247, 255],
+        "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+      },
+      "historyConcealed": {
+        "size": 12,
+        "padding": [12, 0, 12, 0],
+        "text": [168, 171, 180, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyCompactPin": {
+        "borderWidth": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "width": 3,
+        "radius": 0,
+        "fill": [0, 123, 255, 255],
+        "border": [245, 245, 247, 255]
+      },
+      "historyPreviewPlaceholder": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.3,
+        "uppercase": false,
+        "columnGap": 6,
+        "text": [168, 171, 180, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyRichContent": {
+        "borderWidth": 0,
+        "radius": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "maxHeight": 64,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [245, 245, 247, 255],
+        "text": [245, 245, 247, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyRichContentCompact": {
+        "borderWidth": 0,
+        "radius": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "maxHeight": 40,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [245, 245, 247, 255],
+        "text": [245, 245, 247, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyCode": {
+        "usesMonoFont": true,
+        "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+      },
+      "historyOCRBadgeDone": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [10, 132, 255, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRBadgeProcessing": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [168, 171, 180, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRBadgeFailed": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [231, 76, 60, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRBadgeUnsupported": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [102, 102, 102, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRSection": {
+        "borderWidth": 1,
+        "borderWidths": [1, 0, 0, 0],
+        "radius": 0,
+        "padding": [4, 0, 0, 0],
+        "opacity": 1,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [130, 130, 130, 51]
+      },
+      "historyOCRButton": {
+        "borderWidth": 0,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "weight": 400,
+        "uppercase": false,
+        "columnGap": 4,
+        "radius": 9,
+        "height": 14,
+        "fill": [0, 0, 0, 0],
+        "border": [168, 171, 180, 255],
+        "text": [168, 171, 180, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRContent": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [2, 4, 2, 4],
+        "opacity": 1,
+        "size": 11,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "usesMonoFont": true,
+        "maxHeight": 80,
+        "marginTop": 2,
+        "fill": [137, 137, 137, 13],
+        "border": [168, 171, 180, 255],
+        "text": [168, 171, 180, 255],
+        "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+      }
+    }
+  },
+  "liquid-glass": {
+    "light": {
+      "historyMeta": {
+        "borderWidth": 0,
+        "radius": 0,
+        "opacity": 1,
+        "borderWidths": [0, 0, 2, 0],
+        "dashed": true,
+        "padding": [0, 0, 0, 0],
+        "height": 28,
+        "fill": [0, 0, 0, 0],
+        "border": [0, 0, 0, 13]
+      },
+      "historyMetaCompact": {
+        "height": 0
+      },
+      "historySource": {
+        "size": 11,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "columnGap": 4,
+        "weight": 700,
+        "text": [99, 99, 102, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyTime": {
+        "size": 11,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "text": [99, 99, 102, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyContent": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.35,
+        "uppercase": false,
+        "padding": [0, 0, 0, 0],
+        "minHeightEm": 1.35,
+        "maxLines": 4,
+        "usesMonoFont": true,
+        "text": [29, 29, 31, 255],
+        "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+      },
+      "historyContentCompact": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.3,
+        "uppercase": false,
+        "padding": [0, 0, 0, 0],
+        "minHeightEm": 1.35,
+        "maxLines": 2,
+        "maxHeight": 40,
+        "usesMonoFont": true,
+        "text": [29, 29, 31, 255],
+        "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+      },
+      "historyConcealed": {
+        "size": 12,
+        "padding": [12, 0, 12, 0],
+        "text": [99, 99, 102, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyCompactPin": {
+        "borderWidth": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "width": 3,
+        "radius": 0,
+        "fill": [0, 123, 255, 255],
+        "border": [29, 29, 31, 255]
+      },
+      "historyPreviewPlaceholder": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.3,
+        "uppercase": false,
+        "columnGap": 6,
+        "text": [99, 99, 102, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyRichContent": {
+        "borderWidth": 0,
+        "radius": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "maxHeight": 64,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [29, 29, 31, 255],
+        "text": [29, 29, 31, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyRichContentCompact": {
+        "borderWidth": 0,
+        "radius": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "maxHeight": 40,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [29, 29, 31, 255],
+        "text": [29, 29, 31, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyCode": {
+        "usesMonoFont": true,
+        "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+      },
+      "historyOCRBadgeDone": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [10, 132, 255, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRBadgeProcessing": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [99, 99, 102, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRBadgeFailed": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [231, 76, 60, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRBadgeUnsupported": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [102, 102, 102, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRSection": {
+        "borderWidth": 1,
+        "borderWidths": [1, 0, 0, 0],
+        "radius": 0,
+        "padding": [4, 0, 0, 0],
+        "opacity": 1,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [130, 130, 130, 51]
+      },
+      "historyOCRButton": {
+        "borderWidth": 0,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "weight": 400,
+        "uppercase": false,
+        "columnGap": 4,
+        "radius": 9,
+        "height": 14,
+        "fill": [0, 0, 0, 0],
+        "border": [99, 99, 102, 255],
+        "text": [99, 99, 102, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 8],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 128],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          }
+        ],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRContent": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [2, 4, 2, 4],
+        "opacity": 1,
+        "size": 11,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "usesMonoFont": true,
+        "maxHeight": 80,
+        "marginTop": 2,
+        "fill": [137, 137, 137, 13],
+        "border": [99, 99, 102, 255],
+        "text": [99, 99, 102, 255],
+        "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+      }
+    },
+    "dark": {
+      "historyMeta": {
+        "borderWidth": 0,
+        "radius": 0,
+        "opacity": 1,
+        "borderWidths": [0, 0, 2, 0],
+        "dashed": true,
+        "padding": [0, 0, 0, 0],
+        "height": 28,
+        "fill": [0, 0, 0, 0],
+        "border": [0, 0, 0, 13]
+      },
+      "historyMetaCompact": {
+        "height": 0
+      },
+      "historySource": {
+        "size": 11,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "columnGap": 4,
+        "weight": 700,
+        "text": [161, 161, 166, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyTime": {
+        "size": 11,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "text": [161, 161, 166, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyContent": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.35,
+        "uppercase": false,
+        "padding": [0, 0, 0, 0],
+        "minHeightEm": 1.35,
+        "maxLines": 4,
+        "usesMonoFont": true,
+        "text": [245, 245, 247, 255],
+        "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+      },
+      "historyContentCompact": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.3,
+        "uppercase": false,
+        "padding": [0, 0, 0, 0],
+        "minHeightEm": 1.35,
+        "maxLines": 2,
+        "maxHeight": 40,
+        "usesMonoFont": true,
+        "text": [245, 245, 247, 255],
+        "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+      },
+      "historyConcealed": {
+        "size": 12,
+        "padding": [12, 0, 12, 0],
+        "text": [161, 161, 166, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyCompactPin": {
+        "borderWidth": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "width": 3,
+        "radius": 0,
+        "fill": [0, 123, 255, 255],
+        "border": [245, 245, 247, 255]
+      },
+      "historyPreviewPlaceholder": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.3,
+        "uppercase": false,
+        "columnGap": 6,
+        "text": [161, 161, 166, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyRichContent": {
+        "borderWidth": 0,
+        "radius": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "maxHeight": 64,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [245, 245, 247, 255],
+        "text": [245, 245, 247, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyRichContentCompact": {
+        "borderWidth": 0,
+        "radius": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "maxHeight": 40,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [245, 245, 247, 255],
+        "text": [245, 245, 247, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyCode": {
+        "usesMonoFont": true,
+        "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+      },
+      "historyOCRBadgeDone": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [10, 132, 255, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRBadgeProcessing": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [161, 161, 166, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRBadgeFailed": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [231, 76, 60, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRBadgeUnsupported": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [102, 102, 102, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRSection": {
+        "borderWidth": 1,
+        "borderWidths": [1, 0, 0, 0],
+        "radius": 0,
+        "padding": [4, 0, 0, 0],
+        "opacity": 1,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [130, 130, 130, 51]
+      },
+      "historyOCRButton": {
+        "borderWidth": 0,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "weight": 400,
+        "uppercase": false,
+        "columnGap": 4,
+        "radius": 9,
+        "height": 14,
+        "fill": [0, 0, 0, 0],
+        "border": [161, 161, 166, 255],
+        "text": [161, 161, 166, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 38],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 20],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          }
+        ],
+        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRContent": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [2, 4, 2, 4],
+        "opacity": 1,
+        "size": 11,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "usesMonoFont": true,
+        "maxHeight": 80,
+        "marginTop": 2,
+        "fill": [137, 137, 137, 13],
+        "border": [161, 161, 166, 255],
+        "text": [161, 161, 166, 255],
+        "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+      }
+    }
+  },
+  "mica": {
+    "light": {
+      "historyMeta": {
+        "borderWidth": 0,
+        "radius": 0,
+        "opacity": 1,
+        "borderWidths": [0, 0, 1, 0],
+        "padding": [0, 0, 1, 0],
+        "height": 22,
+        "marginBottom": 2,
+        "fill": [0, 0, 0, 0],
+        "border": [128, 128, 128, 26]
+      },
+      "historyMetaCompact": {
+        "height": 1
+      },
+      "historySource": {
+        "size": 11,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "columnGap": 4,
+        "weight": 600,
+        "text": [112, 112, 112, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyTime": {
+        "size": 11,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 600,
+        "text": [112, 112, 112, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyContent": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.35,
+        "uppercase": false,
+        "padding": [0, 0, 0, 0],
+        "minHeightEm": 1.35,
+        "maxLines": 4,
+        "text": [55, 55, 55, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyContentCompact": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.3,
+        "uppercase": false,
+        "padding": [0, 0, 0, 0],
+        "minHeightEm": 1.35,
+        "maxLines": 2,
+        "maxHeight": 40,
+        "text": [55, 55, 55, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyConcealed": {
+        "size": 12,
+        "padding": [12, 0, 12, 0],
+        "text": [112, 112, 112, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyCompactPin": {
+        "borderWidth": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "width": 3,
+        "radius": 4,
+        "fill": [0, 123, 255, 255],
+        "border": [55, 55, 55, 255]
+      },
+      "historyPreviewPlaceholder": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.3,
+        "uppercase": false,
+        "columnGap": 6,
+        "text": [112, 112, 112, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyRichContent": {
+        "borderWidth": 0,
+        "radius": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "maxHeight": 64,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [55, 55, 55, 255],
+        "text": [55, 55, 55, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyRichContentCompact": {
+        "borderWidth": 0,
+        "radius": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "maxHeight": 40,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [55, 55, 55, 255],
+        "text": [55, 55, 55, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyCode": {
+        "usesMonoFont": true,
+        "font": "Cascadia Code, Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+      },
+      "historyOCRBadgeDone": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 600,
+        "fill": [72, 123, 219, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyOCRBadgeProcessing": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 600,
+        "fill": [112, 112, 112, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyOCRBadgeFailed": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 600,
+        "fill": [231, 76, 60, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyOCRBadgeUnsupported": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 600,
+        "fill": [102, 102, 102, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyOCRSection": {
+        "borderWidth": 1,
+        "borderWidths": [1, 0, 0, 0],
+        "radius": 0,
+        "padding": [4, 0, 0, 0],
+        "opacity": 1,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [130, 130, 130, 51]
+      },
+      "historyOCRButton": {
+        "borderWidth": 0,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "weight": 400,
+        "uppercase": false,
+        "columnGap": 4,
+        "radius": 6,
+        "height": 14,
+        "fill": [0, 0, 0, 0],
+        "border": [112, 112, 112, 255],
+        "text": [112, 112, 112, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 1, 2, 0]
+          }
+        ],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyOCRContent": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [2, 4, 2, 4],
+        "opacity": 1,
+        "size": 11,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "usesMonoFont": true,
+        "maxHeight": 80,
+        "marginTop": 2,
+        "fill": [137, 137, 137, 13],
+        "border": [112, 112, 112, 255],
+        "text": [112, 112, 112, 255],
+        "font": "Cascadia Code, Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+      }
+    },
+    "dark": {
+      "historyMeta": {
+        "borderWidth": 0,
+        "radius": 0,
+        "opacity": 1,
+        "borderWidths": [0, 0, 1, 0],
+        "padding": [0, 0, 1, 0],
+        "height": 22,
+        "marginBottom": 2,
+        "fill": [0, 0, 0, 0],
+        "border": [128, 128, 128, 26]
+      },
+      "historyMetaCompact": {
+        "height": 1
+      },
+      "historySource": {
+        "size": 11,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "columnGap": 4,
+        "weight": 600,
+        "text": [199, 204, 216, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyTime": {
+        "size": 11,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 600,
+        "text": [199, 204, 216, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyContent": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.35,
+        "uppercase": false,
+        "padding": [0, 0, 0, 0],
+        "minHeightEm": 1.35,
+        "maxLines": 4,
+        "text": [246, 247, 251, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyContentCompact": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.3,
+        "uppercase": false,
+        "padding": [0, 0, 0, 0],
+        "minHeightEm": 1.35,
+        "maxLines": 2,
+        "maxHeight": 40,
+        "text": [246, 247, 251, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyConcealed": {
+        "size": 12,
+        "padding": [12, 0, 12, 0],
+        "text": [199, 204, 216, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyCompactPin": {
+        "borderWidth": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "width": 3,
+        "radius": 4,
+        "fill": [0, 123, 255, 255],
+        "border": [246, 247, 251, 255]
+      },
+      "historyPreviewPlaceholder": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.3,
+        "uppercase": false,
+        "columnGap": 6,
+        "text": [199, 204, 216, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyRichContent": {
+        "borderWidth": 0,
+        "radius": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "maxHeight": 64,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [246, 247, 251, 255],
+        "text": [246, 247, 251, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyRichContentCompact": {
+        "borderWidth": 0,
+        "radius": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "maxHeight": 40,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [246, 247, 251, 255],
+        "text": [246, 247, 251, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyCode": {
+        "usesMonoFont": true,
+        "font": "Cascadia Code, Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+      },
+      "historyOCRBadgeDone": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 600,
+        "fill": [72, 123, 219, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyOCRBadgeProcessing": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 600,
+        "fill": [199, 204, 216, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyOCRBadgeFailed": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 600,
+        "fill": [231, 76, 60, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyOCRBadgeUnsupported": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 600,
+        "fill": [102, 102, 102, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyOCRSection": {
+        "borderWidth": 1,
+        "borderWidths": [1, 0, 0, 0],
+        "radius": 0,
+        "padding": [4, 0, 0, 0],
+        "opacity": 1,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [130, 130, 130, 51]
+      },
+      "historyOCRButton": {
+        "borderWidth": 0,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "weight": 400,
+        "uppercase": false,
+        "columnGap": 4,
+        "radius": 6,
+        "height": 14,
+        "fill": [0, 0, 0, 0],
+        "border": [199, 204, 216, 255],
+        "text": [199, 204, 216, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 13],
+            "values": [0, 1, 2, 0]
+          }
+        ],
+        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
+      },
+      "historyOCRContent": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [2, 4, 2, 4],
+        "opacity": 1,
+        "size": 11,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "usesMonoFont": true,
+        "maxHeight": 80,
+        "marginTop": 2,
+        "fill": [137, 137, 137, 13],
+        "border": [199, 204, 216, 255],
+        "text": [199, 204, 216, 255],
+        "font": "Cascadia Code, Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
+      }
+    }
+  },
+  "retro": {
+    "light": {
+      "historyMeta": {
+        "borderWidth": 0,
+        "radius": 0,
+        "opacity": 1,
+        "borderWidths": [0, 0, 2, 0],
+        "dashed": true,
+        "padding": [0, 0, 0, 0],
+        "height": 22,
+        "fill": [0, 0, 0, 0],
+        "border": [0, 0, 0, 13]
+      },
+      "historyMetaCompact": {
+        "height": 0
+      },
+      "historySource": {
+        "size": 11,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "columnGap": 4,
+        "weight": 700,
+        "text": [112, 112, 112, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
+      },
+      "historyTime": {
+        "size": 11,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "text": [112, 112, 112, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
+      },
+      "historyContent": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.35,
+        "uppercase": false,
+        "padding": [0, 0, 0, 0],
+        "minHeightEm": 1.35,
+        "maxLines": 4,
+        "usesMonoFont": true,
+        "text": [55, 55, 55, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, Courier New, monospace"
+      },
+      "historyContentCompact": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.3,
+        "uppercase": false,
+        "padding": [0, 0, 0, 0],
+        "minHeightEm": 1.35,
+        "maxLines": 2,
+        "maxHeight": 40,
+        "usesMonoFont": true,
+        "text": [55, 55, 55, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, Courier New, monospace"
+      },
+      "historyConcealed": {
+        "size": 12,
+        "padding": [12, 0, 12, 0],
+        "text": [112, 112, 112, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
+      },
+      "historyCompactPin": {
+        "borderWidth": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "width": 3,
+        "radius": 0,
+        "fill": [0, 123, 255, 255],
+        "border": [55, 55, 55, 255]
+      },
+      "historyPreviewPlaceholder": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.3,
+        "uppercase": false,
+        "columnGap": 6,
+        "text": [112, 112, 112, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
+      },
+      "historyRichContent": {
+        "borderWidth": 0,
+        "radius": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "maxHeight": 64,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [55, 55, 55, 255],
+        "text": [55, 55, 55, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
+      },
+      "historyRichContentCompact": {
+        "borderWidth": 0,
+        "radius": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "maxHeight": 40,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [55, 55, 55, 255],
+        "text": [55, 55, 55, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
+      },
+      "historyCode": {
+        "usesMonoFont": true,
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, Courier New, monospace"
+      },
+      "historyOCRBadgeDone": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [72, 123, 219, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
+      },
+      "historyOCRBadgeProcessing": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [112, 112, 112, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
+      },
+      "historyOCRBadgeFailed": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [231, 76, 60, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
+      },
+      "historyOCRBadgeUnsupported": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [102, 102, 102, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
+      },
+      "historyOCRSection": {
+        "borderWidth": 1,
+        "borderWidths": [1, 0, 0, 0],
+        "radius": 0,
+        "padding": [4, 0, 0, 0],
+        "opacity": 1,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [130, 130, 130, 51]
+      },
+      "historyOCRButton": {
+        "borderWidth": 0,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "weight": 400,
+        "uppercase": false,
+        "columnGap": 4,
+        "radius": 0,
+        "height": 12,
+        "fill": [0, 0, 0, 0],
+        "border": [112, 112, 112, 255],
+        "text": [112, 112, 112, 255],
+        "shadows": [
+          {
+            "color": [55, 55, 55, 255],
+            "values": [2, 2, 0, 0]
+          }
+        ],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
+      },
+      "historyOCRContent": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [2, 4, 2, 4],
+        "opacity": 1,
+        "size": 11,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "usesMonoFont": true,
+        "maxHeight": 80,
+        "marginTop": 2,
+        "fill": [137, 137, 137, 13],
+        "border": [112, 112, 112, 255],
+        "text": [112, 112, 112, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, Courier New, monospace"
+      }
+    },
+    "dark": {
+      "historyMeta": {
+        "borderWidth": 0,
+        "radius": 0,
+        "opacity": 1,
+        "borderWidths": [0, 0, 2, 0],
+        "dashed": true,
+        "padding": [0, 0, 0, 0],
+        "height": 22,
+        "fill": [0, 0, 0, 0],
+        "border": [0, 0, 0, 13]
+      },
+      "historyMetaCompact": {
+        "height": 0
+      },
+      "historySource": {
+        "size": 11,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "columnGap": 4,
+        "weight": 700,
+        "text": [160, 160, 160, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
+      },
+      "historyTime": {
+        "size": 11,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "text": [160, 160, 160, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
+      },
+      "historyContent": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.35,
+        "uppercase": false,
+        "padding": [0, 0, 0, 0],
+        "minHeightEm": 1.35,
+        "maxLines": 4,
+        "usesMonoFont": true,
+        "text": [237, 237, 237, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, Courier New, monospace"
+      },
+      "historyContentCompact": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.3,
+        "uppercase": false,
+        "padding": [0, 0, 0, 0],
+        "minHeightEm": 1.35,
+        "maxLines": 2,
+        "maxHeight": 40,
+        "usesMonoFont": true,
+        "text": [237, 237, 237, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, Courier New, monospace"
+      },
+      "historyConcealed": {
+        "size": 12,
+        "padding": [12, 0, 12, 0],
+        "text": [160, 160, 160, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
+      },
+      "historyCompactPin": {
+        "borderWidth": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "width": 3,
+        "radius": 0,
+        "fill": [0, 123, 255, 255],
+        "border": [237, 237, 237, 255]
+      },
+      "historyPreviewPlaceholder": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.3,
+        "uppercase": false,
+        "columnGap": 6,
+        "text": [160, 160, 160, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
+      },
+      "historyRichContent": {
+        "borderWidth": 0,
+        "radius": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "maxHeight": 64,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [237, 237, 237, 255],
+        "text": [237, 237, 237, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
+      },
+      "historyRichContentCompact": {
+        "borderWidth": 0,
+        "radius": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "maxHeight": 40,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [237, 237, 237, 255],
+        "text": [237, 237, 237, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
+      },
+      "historyCode": {
+        "usesMonoFont": true,
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, Courier New, monospace"
+      },
+      "historyOCRBadgeDone": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [72, 123, 219, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
+      },
+      "historyOCRBadgeProcessing": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [160, 160, 160, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
+      },
+      "historyOCRBadgeFailed": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [231, 76, 60, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
+      },
+      "historyOCRBadgeUnsupported": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [102, 102, 102, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
+      },
+      "historyOCRSection": {
+        "borderWidth": 1,
+        "borderWidths": [1, 0, 0, 0],
+        "radius": 0,
+        "padding": [4, 0, 0, 0],
+        "opacity": 1,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [130, 130, 130, 51]
+      },
+      "historyOCRButton": {
+        "borderWidth": 0,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "weight": 400,
+        "uppercase": false,
+        "columnGap": 4,
+        "radius": 0,
+        "height": 12,
+        "fill": [0, 0, 0, 0],
+        "border": [160, 160, 160, 255],
+        "text": [160, 160, 160, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 255],
+            "values": [2, 2, 0, 0]
+          }
+        ],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
+      },
+      "historyOCRContent": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [2, 4, 2, 4],
+        "opacity": 1,
+        "size": 11,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "usesMonoFont": true,
+        "maxHeight": 80,
+        "marginTop": 2,
+        "fill": [137, 137, 137, 13],
+        "border": [160, 160, 160, 255],
+        "text": [160, 160, 160, 255],
+        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, Courier New, monospace"
+      }
+    }
+  },
+  "scifi": {
+    "light": {
+      "historyMeta": {
+        "borderWidth": 0,
+        "radius": 0,
+        "opacity": 1,
+        "borderWidths": [0, 0, 2, 0],
+        "dashed": true,
+        "padding": [0, 0, 0, 0],
+        "height": 28,
+        "fill": [0, 0, 0, 0],
+        "border": [0, 0, 0, 13]
+      },
+      "historyMetaCompact": {
+        "height": 0
+      },
+      "historySource": {
+        "size": 11,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "columnGap": 4,
+        "weight": 700,
+        "text": [63, 109, 149, 255],
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyTime": {
+        "size": 11,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "text": [63, 109, 149, 255],
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyContent": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.35,
+        "uppercase": false,
+        "padding": [0, 0, 0, 0],
+        "minHeightEm": 1.35,
+        "maxLines": 4,
+        "usesMonoFont": true,
+        "text": [10, 39, 70, 255],
+        "font": "JetBrains Mono, Cascadia Code, Noto Sans Mono, Consolas, monospace"
+      },
+      "historyContentCompact": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.3,
+        "uppercase": false,
+        "padding": [0, 0, 0, 0],
+        "minHeightEm": 1.35,
+        "maxLines": 2,
+        "maxHeight": 40,
+        "usesMonoFont": true,
+        "text": [10, 39, 70, 255],
+        "font": "JetBrains Mono, Cascadia Code, Noto Sans Mono, Consolas, monospace"
+      },
+      "historyConcealed": {
+        "size": 12,
+        "padding": [12, 0, 12, 0],
+        "text": [63, 109, 149, 255],
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyCompactPin": {
+        "borderWidth": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "width": 3,
+        "radius": 0,
+        "fill": [0, 123, 255, 255],
+        "border": [10, 39, 70, 255]
+      },
+      "historyPreviewPlaceholder": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.3,
+        "uppercase": false,
+        "columnGap": 6,
+        "text": [63, 109, 149, 255],
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyRichContent": {
+        "borderWidth": 0,
+        "radius": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "maxHeight": 64,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [10, 39, 70, 255],
+        "text": [10, 39, 70, 255],
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyRichContentCompact": {
+        "borderWidth": 0,
+        "radius": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "maxHeight": 40,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [10, 39, 70, 255],
+        "text": [10, 39, 70, 255],
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyCode": {
+        "usesMonoFont": true,
+        "font": "JetBrains Mono, Cascadia Code, Noto Sans Mono, Consolas, monospace"
+      },
+      "historyOCRBadgeDone": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [45, 233, 184, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRBadgeProcessing": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [63, 109, 149, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRBadgeFailed": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [231, 76, 60, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRBadgeUnsupported": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [102, 102, 102, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRSection": {
+        "borderWidth": 1,
+        "borderWidths": [1, 0, 0, 0],
+        "radius": 0,
+        "padding": [4, 0, 0, 0],
+        "opacity": 1,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [130, 130, 130, 51]
+      },
+      "historyOCRButton": {
+        "borderWidth": 0,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "weight": 400,
+        "uppercase": false,
+        "columnGap": 4,
+        "radius": 9,
+        "height": 14,
+        "fill": [0, 0, 0, 0],
+        "border": [63, 109, 149, 255],
+        "text": [63, 109, 149, 255],
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRContent": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [2, 4, 2, 4],
+        "opacity": 1,
+        "size": 11,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "usesMonoFont": true,
+        "maxHeight": 80,
+        "marginTop": 2,
+        "fill": [137, 137, 137, 13],
+        "border": [63, 109, 149, 255],
+        "text": [63, 109, 149, 255],
+        "font": "JetBrains Mono, Cascadia Code, Noto Sans Mono, Consolas, monospace"
+      }
+    },
+    "dark": {
+      "historyMeta": {
+        "borderWidth": 0,
+        "radius": 0,
+        "opacity": 1,
+        "borderWidths": [0, 0, 2, 0],
+        "dashed": true,
+        "padding": [0, 0, 0, 0],
+        "height": 28,
+        "fill": [0, 0, 0, 0],
+        "border": [0, 0, 0, 13]
+      },
+      "historyMetaCompact": {
+        "height": 0
+      },
+      "historySource": {
+        "size": 11,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "columnGap": 4,
+        "weight": 700,
+        "text": [127, 197, 223, 255],
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyTime": {
+        "size": 11,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "text": [127, 197, 223, 255],
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyContent": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.35,
+        "uppercase": false,
+        "padding": [0, 0, 0, 0],
+        "minHeightEm": 1.35,
+        "maxLines": 4,
+        "usesMonoFont": true,
+        "text": [220, 251, 255, 255],
+        "font": "JetBrains Mono, Cascadia Code, Noto Sans Mono, Consolas, monospace"
+      },
+      "historyContentCompact": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.3,
+        "uppercase": false,
+        "padding": [0, 0, 0, 0],
+        "minHeightEm": 1.35,
+        "maxLines": 2,
+        "maxHeight": 40,
+        "usesMonoFont": true,
+        "text": [220, 251, 255, 255],
+        "font": "JetBrains Mono, Cascadia Code, Noto Sans Mono, Consolas, monospace"
+      },
+      "historyConcealed": {
+        "size": 12,
+        "padding": [12, 0, 12, 0],
+        "text": [127, 197, 223, 255],
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyCompactPin": {
+        "borderWidth": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "width": 3,
+        "radius": 0,
+        "fill": [0, 123, 255, 255],
+        "border": [220, 251, 255, 255]
+      },
+      "historyPreviewPlaceholder": {
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.3,
+        "uppercase": false,
+        "columnGap": 6,
+        "text": [127, 197, 223, 255],
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyRichContent": {
+        "borderWidth": 0,
+        "radius": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "maxHeight": 64,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [220, 251, 255, 255],
+        "text": [220, 251, 255, 255],
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyRichContentCompact": {
+        "borderWidth": 0,
+        "radius": 0,
+        "padding": [0, 0, 0, 0],
+        "opacity": 1,
+        "size": 13,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "maxHeight": 40,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [220, 251, 255, 255],
+        "text": [220, 251, 255, 255],
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyCode": {
+        "usesMonoFont": true,
+        "font": "JetBrains Mono, Cascadia Code, Noto Sans Mono, Consolas, monospace"
+      },
+      "historyOCRBadgeDone": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [45, 233, 255, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRBadgeProcessing": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [127, 197, 223, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRBadgeFailed": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [231, 76, 60, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRBadgeUnsupported": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "lineHeight": 1.1,
+        "uppercase": true,
+        "weight": 700,
+        "fill": [102, 102, 102, 255],
+        "border": [255, 255, 255, 255],
+        "text": [255, 255, 255, 255],
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRSection": {
+        "borderWidth": 1,
+        "borderWidths": [1, 0, 0, 0],
+        "radius": 0,
+        "padding": [4, 0, 0, 0],
+        "opacity": 1,
+        "marginTop": 4,
+        "fill": [0, 0, 0, 0],
+        "border": [130, 130, 130, 51]
+      },
+      "historyOCRButton": {
+        "borderWidth": 0,
+        "padding": [1, 4, 1, 4],
+        "opacity": 1,
+        "size": 9,
+        "weight": 400,
+        "uppercase": false,
+        "columnGap": 4,
+        "radius": 9,
+        "height": 14,
+        "fill": [0, 0, 0, 0],
+        "border": [127, 197, 223, 255],
+        "text": [127, 197, 223, 255],
+        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
+      },
+      "historyOCRContent": {
+        "borderWidth": 0,
+        "radius": 3,
+        "padding": [2, 4, 2, 4],
+        "opacity": 1,
+        "size": 11,
+        "weight": 400,
+        "lineHeight": 1.4,
+        "uppercase": false,
+        "usesMonoFont": true,
+        "maxHeight": 80,
+        "marginTop": 2,
+        "fill": [137, 137, 137, 13],
+        "border": [127, 197, 223, 255],
+        "text": [127, 197, 223, 255],
+        "font": "JetBrains Mono, Cascadia Code, Noto Sans Mono, Consolas, monospace"
+      }
+    }
+  }
+}

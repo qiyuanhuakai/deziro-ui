@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { compileTheme } from "./compile-theme.mjs";
+import { compileWebMenuAppearance } from "./compile-web-menu-appearance.mjs";
 import { compileNativeBackupAppearance } from "./compile-native-backup-appearance.mjs";
 import { compileNativeCardAppearance } from "./compile-native-card-appearance.mjs";
 import { compileNativeCharacterAppearance } from "./compile-native-character-appearance.mjs";
@@ -29,6 +30,17 @@ for (const name of readdirSync(source).filter(name => name.endsWith(".json")).so
   recipes.set(compiled.id, compiled);
 }
 if (recipes.size === 0) throw new Error("No builtin theme descriptors found");
+
+const menuSource = new URL("../design/web-menu-appearance.json", import.meta.url);
+const menuOutput = new URL("../packages/ui-react/src/styles/preset-menu.css", import.meta.url);
+const menuData = compileWebMenuAppearance(JSON.parse(readFileSync(menuSource, "utf8")), recipes);
+if (check) {
+  if (readFileSync(menuOutput, "utf8") !== menuData) {
+    throw new Error(`Compiled Web menu appearance has drifted: ${menuOutput}`);
+  }
+} else {
+  writeFileSync(menuOutput, menuData, "utf8");
+}
 
 for (const [family, compile] of [
   ["search", compileNativeSearchAppearance],

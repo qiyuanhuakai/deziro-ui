@@ -61,6 +61,14 @@ Windows that still load the desktop theme CSS can set `appearance="desktop"`
 on `ContextMenu` or `AnchoredMenu`. Supply an `OverlayHost` in that window
 when a `ThemeRoot` does not already provide one.
 
+For the built-in desktop menu finish, import
+`@deziro/ui-react/styles/preset-menu.css` and wrap the menu's `ThemeRoot`
+with `data-deziro-preset-menu`. Keep the menu and submenu in that scope's
+overlay host. The selected preset supplies the radius, layered shadow and,
+where supported, glass tint. Use the ordinary recipe path for custom themes.
+The preset stylesheet is generated from
+[Web menu appearance](../../design/web-menu-appearance.json).
+
 For a fixed set of values, `Select` renders a labelled button and opens a
 listbox in the same overlay host. It accepts disabled options and restores
 focus to the button after selection or Escape. A desktop settings form can

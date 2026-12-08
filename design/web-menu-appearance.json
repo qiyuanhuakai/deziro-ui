@@ -1,0 +1,56 @@
+{
+  "acrylic": {
+    "radius": 16,
+    "light": {},
+    "dark": {}
+  },
+  "liquid-glass": {
+    "radius": 16,
+    "light": {
+      "shadows": [
+        {"x": 0, "y": 8, "blur": 32, "color": [20, 30, 60, 0.18]},
+        {"x": 0, "y": 1, "blur": 0, "color": [255, 255, 255, 0.55], "inset": true},
+        {"x": 0, "y": -1, "blur": 0, "color": [20, 30, 60, 0.05], "inset": true}
+      ],
+      "glass": {"tint": [255, 255, 255, 0.76], "fill": [255, 255, 255, 0.30]}
+    },
+    "dark": {
+      "shadows": [
+        {"x": 0, "y": 8, "blur": 32, "color": [0, 0, 0, 0.4]},
+        {"x": 0, "y": 1, "blur": 0, "color": [255, 255, 255, 0.1], "inset": true},
+        {"x": 0, "y": -1, "blur": 0, "color": [0, 0, 0, 0.18], "inset": true}
+      ],
+      "glass": {"tint": [28, 31, 40, 0.82], "fill": [28, 31, 40, 0.28]}
+    }
+  },
+  "macos": {
+    "radius": 12,
+    "light": {"shadows": [{"x": 0, "y": 8, "blur": 20, "color": [15, 18, 26, 0.16]}]},
+    "dark": {"shadows": [{"x": 0, "y": 8, "blur": 20, "color": [0, 0, 0, 0.35]}]}
+  },
+  "mica": {
+    "radius": 16,
+    "light": {},
+    "dark": {}
+  },
+  "retro": {
+    "radius": 12,
+    "light": {"shadows": [{"x": 4, "y": 4, "blur": 0, "color": [26, 26, 26, 1]}]},
+    "dark": {"shadows": [{"x": 4, "y": 4, "blur": 0, "color": [0, 0, 0, 1]}]}
+  },
+  "scifi": {
+    "radius": 12,
+    "light": {
+      "shadows": [
+        {"x": 0, "y": 14, "blur": 28, "color": [16, 154, 124, 0.16]},
+        {"x": 0, "y": 0, "blur": 14, "color": [63, 242, 202, 0.16]}
+      ]
+    },
+    "dark": {
+      "shadows": [
+        {"x": 0, "y": 16, "blur": 32, "color": [13, 190, 255, 0.1371]},
+        {"x": 0, "y": 0, "blur": 18, "color": [45, 233, 255, 0.16]}
+      ]
+    }
+  }
+}

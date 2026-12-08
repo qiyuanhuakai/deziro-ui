@@ -135,6 +135,11 @@ It declares the outer dimensions, thumb positions, captions, paint and
 disabled opacity for the six built-in themes. Settings rows supply their
 own layout and typography.
 
+The [history card appearance source](../design/native-card-appearance.json)
+defines the Native standard and compact frames, selection paint, and
+pointer states. The frames take their width from the host. The CSS
+adapter applies supported card overrides to the compiled base.
+
 All six recipes cover the scoped Button, Field, Card, Dialog, Menu and Tabs.
 Tabs use their own `tab` recipe for the fill, text and border at rest,
 when selected, hovered or pressed, and when disabled. Set the corner radius

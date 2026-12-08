@@ -163,7 +163,7 @@ const samples = [
     emojiTile: [".emoji-btn"], emojiGrid: [".emoji-grid"],
   }],
   ["history-card", "default", {
-    historyCard: [".history-item"], historyMeta: [".item-meta"], historySource: [".item-meta-left .app-info"],
+    historyMeta: [".item-meta"], historySource: [".item-meta-left .app-info"],
     historyTime: [".item-meta .app-info:last-child span"], historyContent: [".history-item .content-preview"],
     historyActions: [".item-actions"], historyAction: [".item-actions .btn-icon"],
     historyActionIcon: [".item-actions .btn-icon svg"],
@@ -174,7 +174,6 @@ const samples = [
   ["history-tags", "compact", {
     historyTagsCompact: [".item-tags-container"], historyTagCompact: [".tag-chip"],
   }],
-  ["history-card", "selected", { historyCardSelected: [".history-item.selected"] }],
   ["history-typography", "default", { historyConcealed: [".privacy-hidden-content"] }],
   ["history-preview-status", "compact", {
     historyCompactPin: [".compact-pinned-indicator"], historyPreviewPlaceholder: [".history-preview-placeholder"],
@@ -189,19 +188,17 @@ const samples = [
   ["history-ocr", "processing", { historyOCRBadgeProcessing: [".ocr-badge"] }],
   ["history-ocr", "failed", { historyOCRBadgeFailed: [".ocr-badge"] }],
   ["history-ocr", "unsupported", { historyOCRBadgeUnsupported: [".ocr-badge"] }],
-  ["history-card", "hover", { historyCardHover: [".history-item"] }],
   ["history-card", "action-hover", { historyActionHover: [".item-actions .btn-icon"] }],
   ["history-card", "active", { historyActionActive: [".item-actions .btn-icon.active"] }],
   ["history-card", "active-hover", { historyActionActiveHover: [".item-actions .btn-icon.active"] }],
   ["history-card", "action-pressed", { historyActionPressed: [".item-actions .btn-icon"] }],
   ["history-card", "active-pressed", { historyActionActivePressed: [".item-actions .btn-icon.active"] }],
   ["history-card", "compact", {
-    historyCardCompact: [".history-item.compact"], historyContentCompact: [".content-preview"],
+    historyContentCompact: [".content-preview"],
     historyMetaCompact: [".item-meta"],
     historyActionsCompactAnchor: [".history-card-meta-right"], historyActionsCompact: [".item-actions"],
     historyActionCompact: [".item-actions .btn-icon"], historyActionCompactIcon: [".item-actions .btn-icon svg"],
   }],
-  ["history-card", "compact-hover", { historyCardCompactHover: [".history-item.compact"] }],
   ["history-card", "compact-action-hover", { historyActionCompactHover: [".item-actions .btn-icon"] }],
   ["history-card", "compact-active", { historyActionCompactActive: [".item-actions .btn-icon.active"] }],
   ["history-card", "compact-active-hover", { historyActionCompactActiveHover: [".item-actions .btn-icon.active"] }],
@@ -445,7 +442,7 @@ function readStyles(sample) {
       ...(headingShift ? { translateY: headingShift } : {}),
       ...(id.endsWith("InputIcon") ? { left } : {}),
       ...(marginBottom ? { marginBottom } : {}),
-      ...(id.startsWith("historyCard") || id.startsWith("hotkey") || id === "settingsDataActions" ||
+      ...(id.startsWith("hotkey") || id === "settingsDataActions" ||
         id === "privacyDetectionOptions"
         ? { margin: sides.map(side => number(style["margin" + side])) } : {}),
       width: pseudo && pseudo !== "::backdrop" ? number(style.width) : element.offsetWidth ?? bounds.width,

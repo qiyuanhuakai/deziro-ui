@@ -31,6 +31,9 @@ var headerJSON []byte
 //go:embed builtin-switch-appearance.json
 var switchJSON []byte
 
+//go:embed builtin-card-appearance.json
+var cardJSON []byte
+
 type palette struct {
 	theme.Tokens
 	SurfaceTint             string
@@ -42,7 +45,7 @@ var widgets = builtinWidgets()
 
 func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 	catalog := decode[map[string]theme.WidgetStyle](widgetJSON)
-	for _, authored := range [][]byte{searchJSON, backupJSON, headerJSON, switchJSON} {
+	for _, authored := range [][]byte{searchJSON, backupJSON, headerJSON, switchJSON, cardJSON} {
 		for name, modes := range decode[map[string]theme.WidgetStyle](authored) {
 			for mode, styles := range modes {
 				builtin := catalog[name][mode]

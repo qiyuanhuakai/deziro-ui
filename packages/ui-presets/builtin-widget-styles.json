@@ -2994,23 +2994,6 @@
         "uppercase": false,
         "opacity": 1
       },
-      "historyCard": {
-        "fill": [243, 243, 243, 255],
-        "text": [55, 55, 55, 255],
-        "border": [55, 55, 55, 255],
-        "borderWidth": 3,
-        "radius": 0,
-        "margin": [0, 8, 0, 8],
-        "width": 500,
-        "height": 56,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
       "historyMeta": {
         "fill": [0, 0, 0, 0],
         "text": [112, 112, 112, 255],
@@ -3231,37 +3214,6 @@
           {
             "color": [55, 55, 55, 255],
             "values": [2, 2, 0, 0]
-          }
-        ]
-      },
-      "historyCardSelected": {
-        "fill": [232, 232, 232, 255],
-        "text": [55, 55, 55, 255],
-        "border": [72, 123, 219, 255],
-        "borderWidth": 3,
-        "radius": 0,
-        "outline": {
-          "width": 2,
-          "color": [72, 123, 219, 255]
-        },
-        "margin": [0, 8, 0, 8],
-        "width": 500,
-        "height": 56,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [55, 55, 55, 255],
-            "values": [4, 4, 0, 0]
-          },
-          {
-            "color": [73, 123, 219, 77],
-            "values": [0, 0, 10, 0]
           }
         ]
       },
@@ -3499,56 +3451,6 @@
         "uppercase": true,
         "opacity": 1
       },
-      "historyCardHover": {
-        "fill": [255, 255, 255, 255],
-        "text": [55, 55, 55, 255],
-        "border": [55, 55, 55, 255],
-        "borderWidth": 3,
-        "radius": 0,
-        "translateX": -1,
-        "translateY": -1,
-        "margin": [0, 8, 0, 8],
-        "width": 500,
-        "height": 56,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [55, 55, 55, 255],
-            "values": [5, 5, 0, 0]
-          }
-        ]
-      },
-      "historyCardPressed": {
-        "fill": [255, 255, 255, 255],
-        "text": [55, 55, 55, 255],
-        "border": [55, 55, 55, 255],
-        "borderWidth": 3,
-        "radius": 0,
-        "translateX": 2,
-        "translateY": 2,
-        "margin": [0, 8, 0, 8],
-        "width": 500,
-        "height": 56,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [55, 55, 55, 255],
-            "values": [2, 2, 0, 0]
-          }
-        ]
-      },
       "historyActionHover": {
         "fill": [255, 255, 255, 255],
         "text": [55, 55, 55, 255],
@@ -3668,23 +3570,6 @@
           }
         ]
       },
-      "historyCardCompact": {
-        "fill": [243, 243, 243, 255],
-        "text": [55, 55, 55, 255],
-        "border": [55, 55, 55, 255],
-        "borderWidth": 3,
-        "radius": 0,
-        "margin": [0, 8, 0, 8],
-        "width": 500,
-        "height": 28,
-        "marginTop": 0,
-        "padding": [2, 4, 2, 10],
-        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
       "historyContentCompact": {
         "fill": [0, 0, 0, 0],
         "text": [55, 55, 55, 255],
@@ -3801,56 +3686,6 @@
         "weight": 400,
         "uppercase": false,
         "opacity": 1
-      },
-      "historyCardCompactHover": {
-        "fill": [243, 243, 243, 255],
-        "text": [55, 55, 55, 255],
-        "border": [55, 55, 55, 255],
-        "borderWidth": 3,
-        "radius": 0,
-        "translateX": -1,
-        "translateY": -1,
-        "margin": [0, 8, 0, 8],
-        "width": 500,
-        "height": 28,
-        "marginTop": 0,
-        "padding": [2, 4, 2, 10],
-        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [55, 55, 55, 255],
-            "values": [5, 5, 0, 0]
-          }
-        ]
-      },
-      "historyCardCompactPressed": {
-        "fill": [243, 243, 243, 255],
-        "text": [55, 55, 55, 255],
-        "border": [55, 55, 55, 255],
-        "borderWidth": 3,
-        "radius": 0,
-        "translateX": 2,
-        "translateY": 2,
-        "margin": [0, 8, 0, 8],
-        "width": 500,
-        "height": 28,
-        "marginTop": 0,
-        "padding": [2, 4, 2, 10],
-        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [55, 55, 55, 255],
-            "values": [2, 2, 0, 0]
-          }
-        ]
       },
       "historyActionCompactHover": {
         "fill": [255, 255, 255, 255],
@@ -8297,23 +8132,6 @@
         "uppercase": false,
         "opacity": 1
       },
-      "historyCard": {
-        "fill": [44, 44, 44, 255],
-        "text": [237, 237, 237, 255],
-        "border": [0, 0, 0, 255],
-        "borderWidth": 3,
-        "radius": 0,
-        "margin": [0, 8, 0, 8],
-        "width": 500,
-        "height": 56,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
       "historyMeta": {
         "fill": [0, 0, 0, 0],
         "text": [160, 160, 160, 255],
@@ -8534,37 +8352,6 @@
           {
             "color": [0, 0, 0, 255],
             "values": [2, 2, 0, 0]
-          }
-        ]
-      },
-      "historyCardSelected": {
-        "fill": [31, 31, 31, 255],
-        "text": [237, 237, 237, 255],
-        "border": [72, 123, 219, 255],
-        "borderWidth": 3,
-        "radius": 0,
-        "outline": {
-          "width": 2,
-          "color": [72, 123, 219, 255]
-        },
-        "margin": [0, 8, 0, 8],
-        "width": 500,
-        "height": 56,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [0, 0, 0, 255],
-            "values": [4, 4, 0, 0]
-          },
-          {
-            "color": [73, 123, 219, 77],
-            "values": [0, 0, 10, 0]
           }
         ]
       },
@@ -8802,56 +8589,6 @@
         "uppercase": true,
         "opacity": 1
       },
-      "historyCardHover": {
-        "fill": [32, 32, 32, 255],
-        "text": [237, 237, 237, 255],
-        "border": [0, 0, 0, 255],
-        "borderWidth": 3,
-        "radius": 0,
-        "translateX": -1,
-        "translateY": -1,
-        "margin": [0, 8, 0, 8],
-        "width": 500,
-        "height": 56,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [0, 0, 0, 255],
-            "values": [5, 5, 0, 0]
-          }
-        ]
-      },
-      "historyCardPressed": {
-        "fill": [32, 32, 32, 255],
-        "text": [237, 237, 237, 255],
-        "border": [0, 0, 0, 255],
-        "borderWidth": 3,
-        "radius": 0,
-        "translateX": 2,
-        "translateY": 2,
-        "margin": [0, 8, 0, 8],
-        "width": 500,
-        "height": 56,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [0, 0, 0, 255],
-            "values": [2, 2, 0, 0]
-          }
-        ]
-      },
       "historyActionHover": {
         "fill": [32, 32, 32, 255],
         "text": [237, 237, 237, 255],
@@ -8971,23 +8708,6 @@
           }
         ]
       },
-      "historyCardCompact": {
-        "fill": [44, 44, 44, 255],
-        "text": [237, 237, 237, 255],
-        "border": [0, 0, 0, 255],
-        "borderWidth": 3,
-        "radius": 0,
-        "margin": [0, 8, 0, 8],
-        "width": 500,
-        "height": 28,
-        "marginTop": 0,
-        "padding": [2, 4, 2, 10],
-        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
       "historyContentCompact": {
         "fill": [0, 0, 0, 0],
         "text": [237, 237, 237, 255],
@@ -9104,56 +8824,6 @@
         "weight": 400,
         "uppercase": false,
         "opacity": 1
-      },
-      "historyCardCompactHover": {
-        "fill": [44, 44, 44, 255],
-        "text": [237, 237, 237, 255],
-        "border": [0, 0, 0, 255],
-        "borderWidth": 3,
-        "radius": 0,
-        "translateX": -1,
-        "translateY": -1,
-        "margin": [0, 8, 0, 8],
-        "width": 500,
-        "height": 28,
-        "marginTop": 0,
-        "padding": [2, 4, 2, 10],
-        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [0, 0, 0, 255],
-            "values": [5, 5, 0, 0]
-          }
-        ]
-      },
-      "historyCardCompactPressed": {
-        "fill": [44, 44, 44, 255],
-        "text": [237, 237, 237, 255],
-        "border": [0, 0, 0, 255],
-        "borderWidth": 3,
-        "radius": 0,
-        "translateX": 2,
-        "translateY": 2,
-        "margin": [0, 8, 0, 8],
-        "width": 500,
-        "height": 28,
-        "marginTop": 0,
-        "padding": [2, 4, 2, 10],
-        "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [0, 0, 0, 255],
-            "values": [2, 2, 0, 0]
-          }
-        ]
       },
       "historyActionCompactHover": {
         "fill": [32, 32, 32, 255],
@@ -13556,24 +13226,6 @@
         "uppercase": false,
         "opacity": 1
       },
-      "historyCard": {
-        "fill": [255, 255, 255, 179],
-        "text": [55, 55, 55, 255],
-        "border": [128, 128, 128, 38],
-        "borderWidth": 1,
-        "radius": 14,
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [8, 12, 6, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
       "historyMeta": {
         "fill": [0, 0, 0, 0],
         "text": [112, 112, 112, 255],
@@ -13795,28 +13447,6 @@
             "values": [0, 2, 4, 0]
           }
         ]
-      },
-      "historyCardSelected": {
-        "fill": [255, 255, 255, 217],
-        "text": [55, 55, 55, 255],
-        "border": [128, 128, 128, 38],
-        "borderWidth": 1,
-        "radius": 14,
-        "outline": {
-          "width": 2,
-          "color": [72, 123, 219, 255]
-        },
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [8, 12, 6, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
       },
       "historyConcealed": {
         "fill": [0, 0, 0, 0],
@@ -14052,44 +13682,6 @@
         "uppercase": true,
         "opacity": 1
       },
-      "historyCardHover": {
-        "fill": [255, 255, 255, 230],
-        "text": [55, 55, 55, 255],
-        "border": [128, 128, 128, 38],
-        "borderWidth": 1,
-        "radius": 14,
-        "translateY": -2,
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [8, 12, 6, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
-      "historyCardPressed": {
-        "fill": [255, 255, 255, 230],
-        "text": [55, 55, 55, 255],
-        "border": [128, 128, 128, 38],
-        "borderWidth": 1,
-        "radius": 14,
-        "translateY": -2,
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [8, 12, 6, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
       "historyActionHover": {
         "fill": [255, 255, 255, 179],
         "text": [55, 55, 55, 255],
@@ -14200,24 +13792,6 @@
           }
         ]
       },
-      "historyCardCompact": {
-        "fill": [255, 255, 255, 179],
-        "text": [55, 55, 55, 255],
-        "border": [128, 128, 128, 38],
-        "borderWidth": 1,
-        "radius": 10,
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 23,
-        "marginTop": 0,
-        "padding": [1, 12, 1, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
       "historyContentCompact": {
         "fill": [0, 0, 0, 0],
         "text": [55, 55, 55, 255],
@@ -14324,44 +13898,6 @@
         "padding": [0, 0, 0, 0],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 13.33,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
-      "historyCardCompactHover": {
-        "fill": [255, 255, 255, 230],
-        "text": [55, 55, 55, 255],
-        "border": [128, 128, 128, 38],
-        "borderWidth": 1,
-        "radius": 10,
-        "translateY": -2,
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 23,
-        "marginTop": 0,
-        "padding": [1, 12, 1, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
-      "historyCardCompactPressed": {
-        "fill": [255, 255, 255, 230],
-        "text": [55, 55, 55, 255],
-        "border": [128, 128, 128, 38],
-        "borderWidth": 1,
-        "radius": 10,
-        "translateY": -2,
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 23,
-        "marginTop": 0,
-        "padding": [1, 12, 1, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
         "weight": 400,
         "uppercase": false,
         "opacity": 1
@@ -18789,29 +18325,6 @@
         "uppercase": false,
         "opacity": 1
       },
-      "historyCard": {
-        "fill": [0, 0, 0, 0],
-        "text": [246, 247, 251, 255],
-        "border": [255, 255, 255, 26],
-        "borderWidth": 1,
-        "radius": 14,
-        "gradient": {
-          "angle": 135,
-          "from": [45, 45, 45, 166],
-          "to": [35, 35, 35, 166]
-        },
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [8, 12, 6, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
       "historyMeta": {
         "fill": [0, 0, 0, 0],
         "text": [199, 204, 216, 255],
@@ -19033,28 +18546,6 @@
             "values": [0, 2, 4, 0]
           }
         ]
-      },
-      "historyCardSelected": {
-        "fill": [45, 45, 45, 204],
-        "text": [246, 247, 251, 255],
-        "border": [255, 255, 255, 26],
-        "borderWidth": 1,
-        "radius": 14,
-        "outline": {
-          "width": 2,
-          "color": [72, 123, 219, 255]
-        },
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [8, 12, 6, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
       },
       "historyConcealed": {
         "fill": [0, 0, 0, 0],
@@ -19290,54 +18781,6 @@
         "uppercase": true,
         "opacity": 1
       },
-      "historyCardHover": {
-        "fill": [0, 0, 0, 0],
-        "text": [246, 247, 251, 255],
-        "border": [255, 255, 255, 38],
-        "borderWidth": 1,
-        "radius": 14,
-        "gradient": {
-          "angle": 135,
-          "from": [55, 55, 55, 191],
-          "to": [45, 45, 45, 191]
-        },
-        "translateY": -2,
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [8, 12, 6, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
-      "historyCardPressed": {
-        "fill": [0, 0, 0, 0],
-        "text": [246, 247, 251, 255],
-        "border": [255, 255, 255, 38],
-        "borderWidth": 1,
-        "radius": 14,
-        "gradient": {
-          "angle": 135,
-          "from": [55, 55, 55, 191],
-          "to": [45, 45, 45, 191]
-        },
-        "translateY": -2,
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [8, 12, 6, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
       "historyActionHover": {
         "fill": [255, 255, 255, 31],
         "text": [232, 232, 232, 255],
@@ -19448,29 +18891,6 @@
           }
         ]
       },
-      "historyCardCompact": {
-        "fill": [0, 0, 0, 0],
-        "text": [246, 247, 251, 255],
-        "border": [255, 255, 255, 26],
-        "borderWidth": 1,
-        "radius": 10,
-        "gradient": {
-          "angle": 135,
-          "from": [45, 45, 45, 166],
-          "to": [35, 35, 35, 166]
-        },
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 23,
-        "marginTop": 0,
-        "padding": [1, 12, 1, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
       "historyContentCompact": {
         "fill": [0, 0, 0, 0],
         "text": [246, 247, 251, 255],
@@ -19577,54 +18997,6 @@
         "padding": [0, 0, 0, 0],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 13.33,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
-      "historyCardCompactHover": {
-        "fill": [0, 0, 0, 0],
-        "text": [246, 247, 251, 255],
-        "border": [255, 255, 255, 38],
-        "borderWidth": 1,
-        "radius": 10,
-        "gradient": {
-          "angle": 135,
-          "from": [55, 55, 55, 191],
-          "to": [45, 45, 45, 191]
-        },
-        "translateY": -2,
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 23,
-        "marginTop": 0,
-        "padding": [1, 12, 1, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
-      "historyCardCompactPressed": {
-        "fill": [0, 0, 0, 0],
-        "text": [246, 247, 251, 255],
-        "border": [255, 255, 255, 38],
-        "borderWidth": 1,
-        "radius": 10,
-        "gradient": {
-          "angle": 135,
-          "from": [55, 55, 55, 191],
-          "to": [45, 45, 45, 191]
-        },
-        "translateY": -2,
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 23,
-        "marginTop": 0,
-        "padding": [1, 12, 1, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
         "weight": 400,
         "uppercase": false,
         "opacity": 1
@@ -23996,24 +23368,6 @@
         "uppercase": false,
         "opacity": 1
       },
-      "historyCard": {
-        "fill": [255, 255, 255, 140],
-        "text": [55, 55, 55, 255],
-        "border": [128, 128, 128, 38],
-        "borderWidth": 1,
-        "radius": 14,
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [8, 12, 6, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
       "historyMeta": {
         "fill": [0, 0, 0, 0],
         "text": [112, 112, 112, 255],
@@ -24235,28 +23589,6 @@
             "values": [0, 2, 4, 0]
           }
         ]
-      },
-      "historyCardSelected": {
-        "fill": [255, 255, 255, 217],
-        "text": [55, 55, 55, 255],
-        "border": [128, 128, 128, 38],
-        "borderWidth": 1,
-        "radius": 14,
-        "outline": {
-          "width": 2,
-          "color": [72, 123, 219, 255]
-        },
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [8, 12, 6, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
       },
       "historyConcealed": {
         "fill": [0, 0, 0, 0],
@@ -24492,44 +23824,6 @@
         "uppercase": true,
         "opacity": 1
       },
-      "historyCardHover": {
-        "fill": [255, 255, 255, 209],
-        "text": [55, 55, 55, 255],
-        "border": [128, 128, 128, 38],
-        "borderWidth": 1,
-        "radius": 14,
-        "translateY": -2,
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [8, 12, 6, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
-      "historyCardPressed": {
-        "fill": [255, 255, 255, 209],
-        "text": [55, 55, 55, 255],
-        "border": [128, 128, 128, 38],
-        "borderWidth": 1,
-        "radius": 14,
-        "translateY": -2,
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [8, 12, 6, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
       "historyActionHover": {
         "fill": [255, 255, 255, 158],
         "text": [55, 55, 55, 255],
@@ -24640,24 +23934,6 @@
           }
         ]
       },
-      "historyCardCompact": {
-        "fill": [255, 255, 255, 140],
-        "text": [55, 55, 55, 255],
-        "border": [128, 128, 128, 38],
-        "borderWidth": 1,
-        "radius": 10,
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 23,
-        "marginTop": 0,
-        "padding": [1, 12, 1, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
       "historyContentCompact": {
         "fill": [0, 0, 0, 0],
         "text": [55, 55, 55, 255],
@@ -24764,44 +24040,6 @@
         "padding": [0, 0, 0, 0],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 13.33,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
-      "historyCardCompactHover": {
-        "fill": [255, 255, 255, 209],
-        "text": [55, 55, 55, 255],
-        "border": [128, 128, 128, 38],
-        "borderWidth": 1,
-        "radius": 10,
-        "translateY": -2,
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 23,
-        "marginTop": 0,
-        "padding": [1, 12, 1, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
-      "historyCardCompactPressed": {
-        "fill": [255, 255, 255, 209],
-        "text": [55, 55, 55, 255],
-        "border": [128, 128, 128, 38],
-        "borderWidth": 1,
-        "radius": 10,
-        "translateY": -2,
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 23,
-        "marginTop": 0,
-        "padding": [1, 12, 1, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
         "weight": 400,
         "uppercase": false,
         "opacity": 1
@@ -29229,29 +28467,6 @@
         "uppercase": false,
         "opacity": 1
       },
-      "historyCard": {
-        "fill": [0, 0, 0, 0],
-        "text": [246, 247, 251, 255],
-        "border": [255, 255, 255, 26],
-        "borderWidth": 1,
-        "radius": 14,
-        "gradient": {
-          "angle": 135,
-          "from": [55, 55, 55, 140],
-          "to": [40, 40, 40, 140]
-        },
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [8, 12, 6, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
       "historyMeta": {
         "fill": [0, 0, 0, 0],
         "text": [199, 204, 216, 255],
@@ -29473,28 +28688,6 @@
             "values": [0, 2, 4, 0]
           }
         ]
-      },
-      "historyCardSelected": {
-        "fill": [45, 45, 45, 204],
-        "text": [246, 247, 251, 255],
-        "border": [255, 255, 255, 26],
-        "borderWidth": 1,
-        "radius": 14,
-        "outline": {
-          "width": 2,
-          "color": [72, 123, 219, 255]
-        },
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [8, 12, 6, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
       },
       "historyConcealed": {
         "fill": [0, 0, 0, 0],
@@ -29730,54 +28923,6 @@
         "uppercase": true,
         "opacity": 1
       },
-      "historyCardHover": {
-        "fill": [0, 0, 0, 0],
-        "text": [246, 247, 251, 255],
-        "border": [255, 255, 255, 38],
-        "borderWidth": 1,
-        "radius": 14,
-        "gradient": {
-          "angle": 135,
-          "from": [66, 66, 66, 179],
-          "to": [50, 50, 50, 179]
-        },
-        "translateY": -2,
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [8, 12, 6, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
-      "historyCardPressed": {
-        "fill": [0, 0, 0, 0],
-        "text": [246, 247, 251, 255],
-        "border": [255, 255, 255, 38],
-        "borderWidth": 1,
-        "radius": 14,
-        "gradient": {
-          "angle": 135,
-          "from": [66, 66, 66, 179],
-          "to": [50, 50, 50, 179]
-        },
-        "translateY": -2,
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [8, 12, 6, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
       "historyActionHover": {
         "fill": [255, 255, 255, 26],
         "text": [232, 232, 232, 255],
@@ -29888,29 +29033,6 @@
           }
         ]
       },
-      "historyCardCompact": {
-        "fill": [0, 0, 0, 0],
-        "text": [246, 247, 251, 255],
-        "border": [255, 255, 255, 26],
-        "borderWidth": 1,
-        "radius": 10,
-        "gradient": {
-          "angle": 135,
-          "from": [55, 55, 55, 140],
-          "to": [40, 40, 40, 140]
-        },
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 23,
-        "marginTop": 0,
-        "padding": [1, 12, 1, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
       "historyContentCompact": {
         "fill": [0, 0, 0, 0],
         "text": [246, 247, 251, 255],
@@ -30017,54 +29139,6 @@
         "padding": [0, 0, 0, 0],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 13.33,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
-      "historyCardCompactHover": {
-        "fill": [0, 0, 0, 0],
-        "text": [246, 247, 251, 255],
-        "border": [255, 255, 255, 38],
-        "borderWidth": 1,
-        "radius": 10,
-        "gradient": {
-          "angle": 135,
-          "from": [66, 66, 66, 179],
-          "to": [50, 50, 50, 179]
-        },
-        "translateY": -2,
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 23,
-        "marginTop": 0,
-        "padding": [1, 12, 1, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1
-      },
-      "historyCardCompactPressed": {
-        "fill": [0, 0, 0, 0],
-        "text": [246, 247, 251, 255],
-        "border": [255, 255, 255, 38],
-        "borderWidth": 1,
-        "radius": 10,
-        "gradient": {
-          "angle": 135,
-          "from": [66, 66, 66, 179],
-          "to": [50, 50, 50, 179]
-        },
-        "translateY": -2,
-        "marginBottom": 2,
-        "margin": [0, 8, 2, 8],
-        "width": 504,
-        "height": 23,
-        "marginTop": 0,
-        "padding": [1, 12, 1, 12],
-        "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
-        "size": 16,
         "weight": 400,
         "uppercase": false,
         "opacity": 1
@@ -35897,57 +34971,6 @@
         "uppercase": false,
         "opacity": 1
       },
-      "historyCard": {
-        "fill": [255, 255, 255, 156],
-        "text": [29, 29, 31, 255],
-        "border": [59, 59, 69, 26],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [0, 0, 0, 8],
-            "values": [0, -1, 0, 0],
-            "inset": true
-          },
-          {
-            "color": [255, 255, 255, 128],
-            "values": [0, 1, 0, 0],
-            "inset": true
-          },
-          {
-            "color": [17, 34, 68, 15],
-            "values": [0, 2, 8, 0]
-          }
-        ],
-        "fillRange": {
-          "clear": [255, 255, 255, 128],
-          "full": [255, 255, 255, 171],
-          "stops": [
-            {
-              "percent": 0,
-              "rgba": [255, 255, 255, 128]
-            },
-            {
-              "percent": 65,
-              "rgba": [255, 255, 255, 156]
-            },
-            {
-              "percent": 100,
-              "rgba": [255, 255, 255, 171]
-            }
-          ]
-        }
-      },
       "historyMeta": {
         "fill": [0, 0, 0, 0],
         "text": [99, 99, 102, 255],
@@ -36173,39 +35196,6 @@
           {
             "color": [17, 34, 68, 15],
             "values": [0, 1, 2, 0]
-          }
-        ]
-      },
-      "historyCardSelected": {
-        "fill": [10, 128, 255, 26],
-        "text": [29, 29, 31, 255],
-        "border": [10, 131, 255, 107],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [255, 255, 255, 89],
-            "values": [0, 1, 0, 0],
-            "inset": true
-          },
-          {
-            "color": [10, 128, 255, 26],
-            "values": [0, 4, 16, 0]
-          },
-          {
-            "color": [8, 134, 255, 61],
-            "values": [0, 0, 0, 1],
-            "inset": true
           }
         ]
       },
@@ -36449,72 +35439,6 @@
         "uppercase": true,
         "opacity": 1
       },
-      "historyCardHover": {
-        "fill": [255, 255, 255, 122],
-        "text": [29, 29, 31, 255],
-        "border": [59, 59, 69, 26],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [0, 0, 0, 8],
-            "values": [0, -1, 0, 0],
-            "inset": true
-          },
-          {
-            "color": [255, 255, 255, 128],
-            "values": [0, 1, 0, 0],
-            "inset": true
-          },
-          {
-            "color": [20, 29, 59, 26],
-            "values": [0, 6, 20, 0]
-          }
-        ]
-      },
-      "historyCardPressed": {
-        "fill": [255, 255, 255, 122],
-        "text": [29, 29, 31, 255],
-        "border": [59, 59, 69, 26],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [0, 0, 0, 8],
-            "values": [0, -1, 0, 0],
-            "inset": true
-          },
-          {
-            "color": [255, 255, 255, 128],
-            "values": [0, 1, 0, 0],
-            "inset": true
-          },
-          {
-            "color": [17, 34, 68, 15],
-            "values": [0, 2, 8, 0]
-          }
-        ]
-      },
       "historyActionHover": {
         "fill": [8, 132, 255, 31],
         "text": [10, 132, 255, 255],
@@ -36594,57 +35518,6 @@
         "weight": 400,
         "uppercase": false,
         "opacity": 1
-      },
-      "historyCardCompact": {
-        "fill": [255, 255, 255, 156],
-        "text": [29, 29, 31, 255],
-        "border": [59, 59, 69, 26],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 24,
-        "marginTop": 0,
-        "padding": [2, 4, 2, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [0, 0, 0, 8],
-            "values": [0, -1, 0, 0],
-            "inset": true
-          },
-          {
-            "color": [255, 255, 255, 128],
-            "values": [0, 1, 0, 0],
-            "inset": true
-          },
-          {
-            "color": [17, 34, 68, 15],
-            "values": [0, 2, 8, 0]
-          }
-        ],
-        "fillRange": {
-          "clear": [255, 255, 255, 128],
-          "full": [255, 255, 255, 171],
-          "stops": [
-            {
-              "percent": 0,
-              "rgba": [255, 255, 255, 128]
-            },
-            {
-              "percent": 65,
-              "rgba": [255, 255, 255, 156]
-            },
-            {
-              "percent": 100,
-              "rgba": [255, 255, 255, 171]
-            }
-          ]
-        }
       },
       "historyContentCompact": {
         "fill": [0, 0, 0, 0],
@@ -36767,72 +35640,6 @@
         "weight": 400,
         "uppercase": false,
         "opacity": 1
-      },
-      "historyCardCompactHover": {
-        "fill": [255, 255, 255, 122],
-        "text": [29, 29, 31, 255],
-        "border": [59, 59, 69, 26],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 24,
-        "marginTop": 0,
-        "padding": [2, 4, 2, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [0, 0, 0, 8],
-            "values": [0, -1, 0, 0],
-            "inset": true
-          },
-          {
-            "color": [255, 255, 255, 128],
-            "values": [0, 1, 0, 0],
-            "inset": true
-          },
-          {
-            "color": [20, 29, 59, 26],
-            "values": [0, 6, 20, 0]
-          }
-        ]
-      },
-      "historyCardCompactPressed": {
-        "fill": [255, 255, 255, 122],
-        "text": [29, 29, 31, 255],
-        "border": [59, 59, 69, 26],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 24,
-        "marginTop": 0,
-        "padding": [2, 4, 2, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [0, 0, 0, 8],
-            "values": [0, -1, 0, 0],
-            "inset": true
-          },
-          {
-            "color": [255, 255, 255, 128],
-            "values": [0, 1, 0, 0],
-            "inset": true
-          },
-          {
-            "color": [17, 34, 68, 15],
-            "values": [0, 2, 8, 0]
-          }
-        ]
       },
       "historyActionCompactHover": {
         "fill": [8, 132, 255, 31],
@@ -43994,85 +42801,6 @@
         "uppercase": false,
         "opacity": 1
       },
-      "historyCard": {
-        "fill": [30, 33, 41, 185],
-        "text": [245, 245, 247, 255],
-        "border": [255, 255, 255, 15],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [0, 0, 0, 38],
-            "values": [0, -1, 0, 0],
-            "inset": true
-          },
-          {
-            "color": [255, 255, 255, 20],
-            "values": [0, 1, 0, 0],
-            "inset": true
-          },
-          {
-            "color": [0, 0, 0, 46],
-            "values": [0, 2, 8, 0]
-          }
-        ],
-        "fillRange": {
-          "clear": [30, 33, 42, 168],
-          "full": [30, 33, 42, 194],
-          "stops": [
-            {
-              "percent": 0,
-              "rgba": [30, 33, 42, 168]
-            },
-            {
-              "percent": 19,
-              "rgba": [29, 32, 41, 173]
-            },
-            {
-              "percent": 22,
-              "rgba": [29, 32, 43, 173]
-            },
-            {
-              "percent": 27,
-              "rgba": [29, 34, 42, 175]
-            },
-            {
-              "percent": 28,
-              "rgba": [31, 34, 42, 175]
-            },
-            {
-              "percent": 42,
-              "rgba": [30, 33, 41, 179]
-            },
-            {
-              "percent": 43,
-              "rgba": [30, 33, 43, 179]
-            },
-            {
-              "percent": 65,
-              "rgba": [30, 33, 41, 185]
-            },
-            {
-              "percent": 66,
-              "rgba": [30, 33, 43, 185]
-            },
-            {
-              "percent": 100,
-              "rgba": [30, 33, 42, 194]
-            }
-          ]
-        }
-      },
       "historyMeta": {
         "fill": [0, 0, 0, 0],
         "text": [161, 161, 166, 255],
@@ -44298,39 +43026,6 @@
           {
             "color": [17, 34, 68, 15],
             "values": [0, 1, 2, 0]
-          }
-        ]
-      },
-      "historyCardSelected": {
-        "fill": [7, 135, 255, 36],
-        "text": [245, 245, 247, 255],
-        "border": [9, 132, 255, 112],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [255, 255, 255, 15],
-            "values": [0, 1, 0, 0],
-            "inset": true
-          },
-          {
-            "color": [8, 132, 255, 31],
-            "values": [0, 4, 16, 0]
-          },
-          {
-            "color": [11, 133, 255, 71],
-            "values": [0, 0, 0, 1],
-            "inset": true
           }
         ]
       },
@@ -44574,72 +43269,6 @@
         "uppercase": true,
         "opacity": 1
       },
-      "historyCardHover": {
-        "fill": [44, 49, 58, 115],
-        "text": [245, 245, 247, 255],
-        "border": [255, 255, 255, 15],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [0, 0, 0, 38],
-            "values": [0, -1, 0, 0],
-            "inset": true
-          },
-          {
-            "color": [255, 255, 255, 20],
-            "values": [0, 1, 0, 0],
-            "inset": true
-          },
-          {
-            "color": [0, 0, 0, 71],
-            "values": [0, 6, 20, 0]
-          }
-        ]
-      },
-      "historyCardPressed": {
-        "fill": [44, 49, 58, 115],
-        "text": [245, 245, 247, 255],
-        "border": [255, 255, 255, 15],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [0, 0, 0, 38],
-            "values": [0, -1, 0, 0],
-            "inset": true
-          },
-          {
-            "color": [255, 255, 255, 20],
-            "values": [0, 1, 0, 0],
-            "inset": true
-          },
-          {
-            "color": [0, 0, 0, 46],
-            "values": [0, 2, 8, 0]
-          }
-        ]
-      },
       "historyActionHover": {
         "fill": [12, 131, 255, 41],
         "text": [77, 159, 255, 255],
@@ -44719,85 +43348,6 @@
         "weight": 400,
         "uppercase": false,
         "opacity": 1
-      },
-      "historyCardCompact": {
-        "fill": [30, 33, 41, 185],
-        "text": [245, 245, 247, 255],
-        "border": [255, 255, 255, 15],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 24,
-        "marginTop": 0,
-        "padding": [2, 4, 2, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [0, 0, 0, 38],
-            "values": [0, -1, 0, 0],
-            "inset": true
-          },
-          {
-            "color": [255, 255, 255, 20],
-            "values": [0, 1, 0, 0],
-            "inset": true
-          },
-          {
-            "color": [0, 0, 0, 46],
-            "values": [0, 2, 8, 0]
-          }
-        ],
-        "fillRange": {
-          "clear": [30, 33, 42, 168],
-          "full": [30, 33, 42, 194],
-          "stops": [
-            {
-              "percent": 0,
-              "rgba": [30, 33, 42, 168]
-            },
-            {
-              "percent": 19,
-              "rgba": [29, 32, 41, 173]
-            },
-            {
-              "percent": 22,
-              "rgba": [29, 32, 43, 173]
-            },
-            {
-              "percent": 27,
-              "rgba": [29, 34, 42, 175]
-            },
-            {
-              "percent": 28,
-              "rgba": [31, 34, 42, 175]
-            },
-            {
-              "percent": 42,
-              "rgba": [30, 33, 41, 179]
-            },
-            {
-              "percent": 43,
-              "rgba": [30, 33, 43, 179]
-            },
-            {
-              "percent": 65,
-              "rgba": [30, 33, 41, 185]
-            },
-            {
-              "percent": 66,
-              "rgba": [30, 33, 43, 185]
-            },
-            {
-              "percent": 100,
-              "rgba": [30, 33, 42, 194]
-            }
-          ]
-        }
       },
       "historyContentCompact": {
         "fill": [0, 0, 0, 0],
@@ -44920,72 +43470,6 @@
         "weight": 400,
         "uppercase": false,
         "opacity": 1
-      },
-      "historyCardCompactHover": {
-        "fill": [44, 49, 58, 115],
-        "text": [245, 245, 247, 255],
-        "border": [255, 255, 255, 15],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 24,
-        "marginTop": 0,
-        "padding": [2, 4, 2, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [0, 0, 0, 38],
-            "values": [0, -1, 0, 0],
-            "inset": true
-          },
-          {
-            "color": [255, 255, 255, 20],
-            "values": [0, 1, 0, 0],
-            "inset": true
-          },
-          {
-            "color": [0, 0, 0, 71],
-            "values": [0, 6, 20, 0]
-          }
-        ]
-      },
-      "historyCardCompactPressed": {
-        "fill": [44, 49, 58, 115],
-        "text": [245, 245, 247, 255],
-        "border": [255, 255, 255, 15],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 24,
-        "marginTop": 0,
-        "padding": [2, 4, 2, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [0, 0, 0, 38],
-            "values": [0, -1, 0, 0],
-            "inset": true
-          },
-          {
-            "color": [255, 255, 255, 20],
-            "values": [0, 1, 0, 0],
-            "inset": true
-          },
-          {
-            "color": [0, 0, 0, 46],
-            "values": [0, 2, 8, 0]
-          }
-        ]
       },
       "historyActionCompactHover": {
         "fill": [12, 131, 255, 41],
@@ -50253,29 +48737,6 @@
         "uppercase": false,
         "opacity": 1
       },
-      "historyCard": {
-        "fill": [255, 255, 255, 194],
-        "text": [29, 29, 31, 255],
-        "border": [59, 59, 68, 56],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [17, 17, 34, 15],
-            "values": [0, 2, 8, 0]
-          }
-        ]
-      },
       "historyMeta": {
         "fill": [0, 0, 0, 0],
         "text": [99, 99, 102, 255],
@@ -50492,34 +48953,6 @@
         "weight": 700,
         "uppercase": false,
         "opacity": 1
-      },
-      "historyCardSelected": {
-        "fill": [8, 132, 255, 31],
-        "text": [29, 29, 31, 255],
-        "border": [9, 132, 255, 87],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [7, 135, 255, 36],
-            "values": [0, 3, 10, 0]
-          },
-          {
-            "color": [10, 132, 255, 77],
-            "values": [0, 0, 0, 1],
-            "inset": true
-          }
-        ]
       },
       "historyConcealed": {
         "fill": [0, 0, 0, 0],
@@ -50749,52 +49182,6 @@
         "uppercase": true,
         "opacity": 1
       },
-      "historyCardHover": {
-        "fill": [255, 255, 255, 230],
-        "text": [29, 29, 31, 255],
-        "border": [59, 59, 68, 56],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [20, 20, 29, 26],
-            "values": [0, 4, 12, 0]
-          }
-        ]
-      },
-      "historyCardPressed": {
-        "fill": [255, 255, 255, 230],
-        "text": [29, 29, 31, 255],
-        "border": [59, 59, 68, 56],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [13, 13, 26, 20],
-            "values": [0, 2, 8, 0]
-          }
-        ]
-      },
       "historyActionHover": {
         "fill": [255, 255, 255, 242],
         "text": [10, 132, 255, 255],
@@ -50905,29 +49292,6 @@
             "color": [9, 132, 255, 56],
             "values": [0, 0, 0, 1],
             "inset": true
-          }
-        ]
-      },
-      "historyCardCompact": {
-        "fill": [255, 255, 255, 194],
-        "text": [29, 29, 31, 255],
-        "border": [59, 59, 68, 56],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 24,
-        "marginTop": 0,
-        "padding": [2, 4, 2, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [17, 17, 34, 15],
-            "values": [0, 2, 8, 0]
           }
         ]
       },
@@ -51053,52 +49417,6 @@
         "weight": 400,
         "uppercase": false,
         "opacity": 1
-      },
-      "historyCardCompactHover": {
-        "fill": [255, 255, 255, 230],
-        "text": [29, 29, 31, 255],
-        "border": [59, 59, 68, 56],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 24,
-        "marginTop": 0,
-        "padding": [2, 4, 2, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [20, 20, 29, 26],
-            "values": [0, 4, 12, 0]
-          }
-        ]
-      },
-      "historyCardCompactPressed": {
-        "fill": [255, 255, 255, 230],
-        "text": [29, 29, 31, 255],
-        "border": [59, 59, 68, 56],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 24,
-        "marginTop": 0,
-        "padding": [2, 4, 2, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [13, 13, 26, 20],
-            "values": [0, 2, 8, 0]
-          }
-        ]
       },
       "historyActionCompactHover": {
         "fill": [255, 255, 255, 242],
@@ -55303,29 +53621,6 @@
         "uppercase": false,
         "opacity": 1
       },
-      "historyCard": {
-        "fill": [56, 58, 67, 168],
-        "text": [245, 245, 247, 255],
-        "border": [255, 255, 255, 36],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [0, 0, 0, 51],
-            "values": [0, 3, 10, 0]
-          }
-        ]
-      },
       "historyMeta": {
         "fill": [0, 0, 0, 0],
         "text": [168, 171, 180, 255],
@@ -55542,34 +53837,6 @@
         "weight": 700,
         "uppercase": false,
         "opacity": 1
-      },
-      "historyCardSelected": {
-        "fill": [10, 130, 255, 51],
-        "text": [245, 245, 247, 255],
-        "border": [112, 191, 255, 112],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [0, 0, 0, 61],
-            "values": [0, 3, 12, 0]
-          },
-          {
-            "color": [110, 190, 255, 51],
-            "values": [0, 0, 0, 1],
-            "inset": true
-          }
-        ]
       },
       "historyConcealed": {
         "fill": [0, 0, 0, 0],
@@ -55799,52 +54066,6 @@
         "uppercase": true,
         "opacity": 1
       },
-      "historyCardHover": {
-        "fill": [62, 64, 74, 199],
-        "text": [245, 245, 247, 255],
-        "border": [255, 255, 255, 36],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [0, 0, 0, 61],
-            "values": [0, 4, 14, 0]
-          }
-        ]
-      },
-      "historyCardPressed": {
-        "fill": [62, 64, 74, 199],
-        "text": [245, 245, 247, 255],
-        "border": [255, 255, 255, 36],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [0, 0, 0, 61],
-            "values": [0, 2, 8, 0]
-          }
-        ]
-      },
       "historyActionHover": {
         "fill": [86, 89, 99, 230],
         "text": [127, 194, 255, 255],
@@ -55936,29 +54157,6 @@
         "weight": 400,
         "uppercase": false,
         "opacity": 1
-      },
-      "historyCardCompact": {
-        "fill": [56, 58, 67, 168],
-        "text": [245, 245, 247, 255],
-        "border": [255, 255, 255, 36],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 24,
-        "marginTop": 0,
-        "padding": [2, 4, 2, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [0, 0, 0, 51],
-            "values": [0, 3, 10, 0]
-          }
-        ]
       },
       "historyContentCompact": {
         "fill": [0, 0, 0, 0],
@@ -56082,52 +54280,6 @@
         "weight": 400,
         "uppercase": false,
         "opacity": 1
-      },
-      "historyCardCompactHover": {
-        "fill": [62, 64, 74, 199],
-        "text": [245, 245, 247, 255],
-        "border": [255, 255, 255, 36],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 24,
-        "marginTop": 0,
-        "padding": [2, 4, 2, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [0, 0, 0, 61],
-            "values": [0, 4, 14, 0]
-          }
-        ]
-      },
-      "historyCardCompactPressed": {
-        "fill": [62, 64, 74, 199],
-        "text": [245, 245, 247, 255],
-        "border": [255, 255, 255, 36],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 24,
-        "marginTop": 0,
-        "padding": [2, 4, 2, 10],
-        "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [0, 0, 0, 61],
-            "values": [0, 2, 8, 0]
-          }
-        ]
       },
       "historyActionCompactHover": {
         "fill": [86, 89, 99, 230],
@@ -60384,29 +58536,6 @@
         "uppercase": false,
         "opacity": 1
       },
-      "historyCard": {
-        "fill": [235, 246, 255, 191],
-        "text": [10, 39, 70, 255],
-        "border": [43, 231, 184, 65],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [17, 187, 136, 15],
-            "values": [0, 8, 18, 0]
-          }
-        ]
-      },
       "historyMeta": {
         "fill": [0, 0, 0, 0],
         "text": [63, 109, 149, 255],
@@ -60628,38 +58757,6 @@
         "weight": 700,
         "uppercase": false,
         "opacity": 1
-      },
-      "historyCardSelected": {
-        "fill": [204, 244, 243, 247],
-        "text": [10, 39, 70, 255],
-        "border": [44, 234, 184, 133],
-        "borderWidth": 1,
-        "radius": 12,
-        "outline": {
-          "width": 2,
-          "color": [45, 233, 184, 255]
-        },
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [45, 235, 185, 51],
-            "values": [0, 10, 24, 0]
-          },
-          {
-            "color": [46, 232, 185, 77],
-            "values": [0, 0, 0, 1],
-            "inset": true
-          }
-        ]
       },
       "historyConcealed": {
         "fill": [0, 0, 0, 0],
@@ -60889,52 +58986,6 @@
         "uppercase": true,
         "opacity": 1
       },
-      "historyCardHover": {
-        "fill": [235, 246, 255, 225],
-        "text": [10, 39, 70, 255],
-        "border": [43, 231, 184, 65],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [14, 184, 142, 18],
-            "values": [0, 10, 22, 0]
-          }
-        ]
-      },
-      "historyCardPressed": {
-        "fill": [235, 246, 255, 225],
-        "text": [10, 39, 70, 255],
-        "border": [43, 231, 184, 65],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [14, 184, 142, 18],
-            "values": [0, 10, 22, 0]
-          }
-        ]
-      },
       "historyActionHover": {
         "fill": [0, 0, 0, 0],
         "text": [79, 237, 195, 255],
@@ -61052,29 +59103,6 @@
           {
             "color": [47, 233, 183, 71],
             "values": [0, 6, 14, 0]
-          }
-        ]
-      },
-      "historyCardCompact": {
-        "fill": [235, 246, 255, 191],
-        "text": [10, 39, 70, 255],
-        "border": [43, 231, 184, 65],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 24,
-        "marginTop": 0,
-        "padding": [2, 4, 2, 10],
-        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [17, 187, 136, 15],
-            "values": [0, 8, 18, 0]
           }
         ]
       },
@@ -61205,52 +59233,6 @@
         "weight": 400,
         "uppercase": false,
         "opacity": 1
-      },
-      "historyCardCompactHover": {
-        "fill": [235, 246, 255, 225],
-        "text": [10, 39, 70, 255],
-        "border": [43, 231, 184, 65],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 24,
-        "marginTop": 0,
-        "padding": [2, 4, 2, 10],
-        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [14, 184, 142, 18],
-            "values": [0, 10, 22, 0]
-          }
-        ]
-      },
-      "historyCardCompactPressed": {
-        "fill": [235, 246, 255, 225],
-        "text": [10, 39, 70, 255],
-        "border": [43, 231, 184, 65],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 24,
-        "marginTop": 0,
-        "padding": [2, 4, 2, 10],
-        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [14, 184, 142, 18],
-            "values": [0, 10, 22, 0]
-          }
-        ]
       },
       "historyActionCompactHover": {
         "fill": [0, 0, 0, 0],
@@ -65551,29 +63533,6 @@
         "uppercase": false,
         "opacity": 1
       },
-      "historyCard": {
-        "fill": [17, 31, 58, 175],
-        "text": [220, 251, 255, 255],
-        "border": [45, 234, 255, 62],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [12, 185, 255, 22],
-            "values": [0, 8, 18, 0]
-          }
-        ]
-      },
       "historyMeta": {
         "fill": [0, 0, 0, 0],
         "text": [127, 197, 223, 255],
@@ -65795,38 +63754,6 @@
         "weight": 700,
         "uppercase": false,
         "opacity": 1
-      },
-      "historyCardSelected": {
-        "fill": [23, 66, 94, 229],
-        "text": [220, 251, 255, 255],
-        "border": [44, 234, 255, 133],
-        "borderWidth": 1,
-        "radius": 12,
-        "outline": {
-          "width": 2,
-          "color": [45, 233, 255, 255]
-        },
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [45, 235, 255, 51],
-            "values": [0, 10, 24, 0]
-          },
-          {
-            "color": [46, 232, 255, 77],
-            "values": [0, 0, 0, 1],
-            "inset": true
-          }
-        ]
       },
       "historyConcealed": {
         "fill": [0, 0, 0, 0],
@@ -66056,52 +63983,6 @@
         "uppercase": true,
         "opacity": 1
       },
-      "historyCardHover": {
-        "fill": [19, 30, 58, 206],
-        "text": [220, 251, 255, 255],
-        "border": [45, 234, 255, 62],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [9, 191, 255, 28],
-            "values": [0, 10, 22, 0]
-          }
-        ]
-      },
-      "historyCardPressed": {
-        "fill": [19, 30, 58, 206],
-        "text": [220, 251, 255, 255],
-        "border": [45, 234, 255, 62],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 58,
-        "marginTop": 0,
-        "padding": [6, 10, 4, 10],
-        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [9, 191, 255, 28],
-            "values": [0, 10, 22, 0]
-          }
-        ]
-      },
       "historyActionHover": {
         "fill": [0, 0, 0, 0],
         "text": [79, 237, 255, 255],
@@ -66219,29 +64100,6 @@
           {
             "color": [47, 233, 255, 71],
             "values": [0, 6, 14, 0]
-          }
-        ]
-      },
-      "historyCardCompact": {
-        "fill": [17, 31, 58, 175],
-        "text": [220, 251, 255, 255],
-        "border": [45, 234, 255, 62],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 24,
-        "marginTop": 0,
-        "padding": [2, 4, 2, 10],
-        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [12, 185, 255, 22],
-            "values": [0, 8, 18, 0]
           }
         ]
       },
@@ -66372,52 +64230,6 @@
         "weight": 400,
         "uppercase": false,
         "opacity": 1
-      },
-      "historyCardCompactHover": {
-        "fill": [19, 30, 58, 206],
-        "text": [220, 251, 255, 255],
-        "border": [45, 234, 255, 62],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 24,
-        "marginTop": 0,
-        "padding": [2, 4, 2, 10],
-        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [9, 191, 255, 28],
-            "values": [0, 10, 22, 0]
-          }
-        ]
-      },
-      "historyCardCompactPressed": {
-        "fill": [19, 30, 58, 206],
-        "text": [220, 251, 255, 255],
-        "border": [45, 234, 255, 62],
-        "borderWidth": 1,
-        "radius": 12,
-        "margin": [0, 8, 0, 8],
-        "width": 502,
-        "height": 24,
-        "marginTop": 0,
-        "padding": [2, 4, 2, 10],
-        "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "size": 16,
-        "weight": 400,
-        "uppercase": false,
-        "opacity": 1,
-        "shadows": [
-          {
-            "color": [9, 191, 255, 28],
-            "values": [0, 10, 22, 0]
-          }
-        ]
       },
       "historyActionCompactHover": {
         "fill": [0, 0, 0, 0],

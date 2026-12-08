@@ -1,0 +1,1526 @@
+{
+  "acrylic": {
+    "light": {
+      "historyCard": {
+        "margin": [0, 8, 2, 8],
+        "padding": [8, 12, 6, 12],
+        "borderWidth": 1,
+        "radius": 14,
+        "fill": [255, 255, 255, 140],
+        "border": [128, 128, 128, 38],
+        "opacity": 1
+      },
+      "historyCardSelected": {
+        "margin": [0, 8, 2, 8],
+        "padding": [8, 12, 6, 12],
+        "borderWidth": 1,
+        "radius": 14,
+        "fill": [255, 255, 255, 217],
+        "border": [128, 128, 128, 38],
+        "opacity": 1,
+        "outline": {
+          "width": 2,
+          "color": [72, 123, 219, 255]
+        }
+      },
+      "historyCardHover": {
+        "margin": [0, 8, 2, 8],
+        "padding": [8, 12, 6, 12],
+        "borderWidth": 1,
+        "radius": 14,
+        "translateY": -2,
+        "fill": [255, 255, 255, 209],
+        "border": [128, 128, 128, 38],
+        "opacity": 1
+      },
+      "historyCardPressed": {
+        "margin": [0, 8, 2, 8],
+        "padding": [8, 12, 6, 12],
+        "borderWidth": 1,
+        "radius": 14,
+        "translateY": -2,
+        "fill": [255, 255, 255, 209],
+        "border": [128, 128, 128, 38],
+        "opacity": 1
+      },
+      "historyCardCompact": {
+        "margin": [0, 8, 2, 8],
+        "padding": [1, 12, 1, 12],
+        "borderWidth": 1,
+        "radius": 10,
+        "fill": [255, 255, 255, 140],
+        "border": [128, 128, 128, 38],
+        "opacity": 1
+      },
+      "historyCardCompactHover": {
+        "margin": [0, 8, 2, 8],
+        "padding": [1, 12, 1, 12],
+        "borderWidth": 1,
+        "radius": 10,
+        "translateY": -2,
+        "fill": [255, 255, 255, 209],
+        "border": [128, 128, 128, 38],
+        "opacity": 1
+      },
+      "historyCardCompactPressed": {
+        "margin": [0, 8, 2, 8],
+        "padding": [1, 12, 1, 12],
+        "borderWidth": 1,
+        "radius": 10,
+        "translateY": -2,
+        "fill": [255, 255, 255, 209],
+        "border": [128, 128, 128, 38],
+        "opacity": 1
+      }
+    },
+    "dark": {
+      "historyCard": {
+        "margin": [0, 8, 2, 8],
+        "padding": [8, 12, 6, 12],
+        "borderWidth": 1,
+        "radius": 14,
+        "fill": [0, 0, 0, 0],
+        "border": [255, 255, 255, 26],
+        "opacity": 1,
+        "gradient": {
+          "angle": 135,
+          "from": [55, 55, 55, 140],
+          "to": [40, 40, 40, 140]
+        }
+      },
+      "historyCardSelected": {
+        "margin": [0, 8, 2, 8],
+        "padding": [8, 12, 6, 12],
+        "borderWidth": 1,
+        "radius": 14,
+        "fill": [45, 45, 45, 204],
+        "border": [255, 255, 255, 26],
+        "opacity": 1,
+        "outline": {
+          "width": 2,
+          "color": [72, 123, 219, 255]
+        }
+      },
+      "historyCardHover": {
+        "margin": [0, 8, 2, 8],
+        "padding": [8, 12, 6, 12],
+        "borderWidth": 1,
+        "radius": 14,
+        "translateY": -2,
+        "fill": [0, 0, 0, 0],
+        "border": [255, 255, 255, 38],
+        "opacity": 1,
+        "gradient": {
+          "angle": 135,
+          "from": [66, 66, 66, 179],
+          "to": [50, 50, 50, 179]
+        }
+      },
+      "historyCardPressed": {
+        "margin": [0, 8, 2, 8],
+        "padding": [8, 12, 6, 12],
+        "borderWidth": 1,
+        "radius": 14,
+        "translateY": -2,
+        "fill": [0, 0, 0, 0],
+        "border": [255, 255, 255, 38],
+        "opacity": 1,
+        "gradient": {
+          "angle": 135,
+          "from": [66, 66, 66, 179],
+          "to": [50, 50, 50, 179]
+        }
+      },
+      "historyCardCompact": {
+        "margin": [0, 8, 2, 8],
+        "padding": [1, 12, 1, 12],
+        "borderWidth": 1,
+        "radius": 10,
+        "fill": [0, 0, 0, 0],
+        "border": [255, 255, 255, 26],
+        "opacity": 1,
+        "gradient": {
+          "angle": 135,
+          "from": [55, 55, 55, 140],
+          "to": [40, 40, 40, 140]
+        }
+      },
+      "historyCardCompactHover": {
+        "margin": [0, 8, 2, 8],
+        "padding": [1, 12, 1, 12],
+        "borderWidth": 1,
+        "radius": 10,
+        "translateY": -2,
+        "fill": [0, 0, 0, 0],
+        "border": [255, 255, 255, 38],
+        "opacity": 1,
+        "gradient": {
+          "angle": 135,
+          "from": [66, 66, 66, 179],
+          "to": [50, 50, 50, 179]
+        }
+      },
+      "historyCardCompactPressed": {
+        "margin": [0, 8, 2, 8],
+        "padding": [1, 12, 1, 12],
+        "borderWidth": 1,
+        "radius": 10,
+        "translateY": -2,
+        "fill": [0, 0, 0, 0],
+        "border": [255, 255, 255, 38],
+        "opacity": 1,
+        "gradient": {
+          "angle": 135,
+          "from": [66, 66, 66, 179],
+          "to": [50, 50, 50, 179]
+        }
+      }
+    }
+  },
+  "macos": {
+    "light": {
+      "historyCard": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [255, 255, 255, 194],
+        "border": [59, 59, 68, 56],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [17, 17, 34, 15],
+            "values": [0, 2, 8, 0]
+          }
+        ]
+      },
+      "historyCardSelected": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [8, 132, 255, 31],
+        "border": [9, 132, 255, 87],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [7, 135, 255, 36],
+            "values": [0, 3, 10, 0]
+          },
+          {
+            "color": [10, 132, 255, 77],
+            "values": [0, 0, 0, 1],
+            "inset": true
+          }
+        ]
+      },
+      "historyCardHover": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [255, 255, 255, 230],
+        "border": [59, 59, 68, 56],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [20, 20, 29, 26],
+            "values": [0, 4, 12, 0]
+          }
+        ]
+      },
+      "historyCardPressed": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [255, 255, 255, 230],
+        "border": [59, 59, 68, 56],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [13, 13, 26, 20],
+            "values": [0, 2, 8, 0]
+          }
+        ]
+      },
+      "historyCardCompact": {
+        "margin": [0, 8, 0, 8],
+        "padding": [2, 4, 2, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [255, 255, 255, 194],
+        "border": [59, 59, 68, 56],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [17, 17, 34, 15],
+            "values": [0, 2, 8, 0]
+          }
+        ]
+      },
+      "historyCardCompactHover": {
+        "margin": [0, 8, 0, 8],
+        "padding": [2, 4, 2, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [255, 255, 255, 230],
+        "border": [59, 59, 68, 56],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [20, 20, 29, 26],
+            "values": [0, 4, 12, 0]
+          }
+        ]
+      },
+      "historyCardCompactPressed": {
+        "margin": [0, 8, 0, 8],
+        "padding": [2, 4, 2, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [255, 255, 255, 230],
+        "border": [59, 59, 68, 56],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [13, 13, 26, 20],
+            "values": [0, 2, 8, 0]
+          }
+        ]
+      }
+    },
+    "dark": {
+      "historyCard": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [56, 58, 67, 168],
+        "border": [255, 255, 255, 36],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 51],
+            "values": [0, 3, 10, 0]
+          }
+        ]
+      },
+      "historyCardSelected": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [10, 130, 255, 51],
+        "border": [112, 191, 255, 112],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 61],
+            "values": [0, 3, 12, 0]
+          },
+          {
+            "color": [110, 190, 255, 51],
+            "values": [0, 0, 0, 1],
+            "inset": true
+          }
+        ]
+      },
+      "historyCardHover": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [62, 64, 74, 199],
+        "border": [255, 255, 255, 36],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 61],
+            "values": [0, 4, 14, 0]
+          }
+        ]
+      },
+      "historyCardPressed": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [62, 64, 74, 199],
+        "border": [255, 255, 255, 36],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 61],
+            "values": [0, 2, 8, 0]
+          }
+        ]
+      },
+      "historyCardCompact": {
+        "margin": [0, 8, 0, 8],
+        "padding": [2, 4, 2, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [56, 58, 67, 168],
+        "border": [255, 255, 255, 36],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 51],
+            "values": [0, 3, 10, 0]
+          }
+        ]
+      },
+      "historyCardCompactHover": {
+        "margin": [0, 8, 0, 8],
+        "padding": [2, 4, 2, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [62, 64, 74, 199],
+        "border": [255, 255, 255, 36],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 61],
+            "values": [0, 4, 14, 0]
+          }
+        ]
+      },
+      "historyCardCompactPressed": {
+        "margin": [0, 8, 0, 8],
+        "padding": [2, 4, 2, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [62, 64, 74, 199],
+        "border": [255, 255, 255, 36],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 61],
+            "values": [0, 2, 8, 0]
+          }
+        ]
+      }
+    }
+  },
+  "liquid-glass": {
+    "light": {
+      "historyCard": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [255, 255, 255, 156],
+        "border": [59, 59, 69, 26],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 8],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 128],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [17, 34, 68, 15],
+            "values": [0, 2, 8, 0]
+          }
+        ],
+        "fillRange": {
+          "clear": [255, 255, 255, 128],
+          "full": [255, 255, 255, 171],
+          "stops": [
+            {
+              "percent": 0,
+              "rgba": [255, 255, 255, 128]
+            },
+            {
+              "percent": 65,
+              "rgba": [255, 255, 255, 156]
+            },
+            {
+              "percent": 100,
+              "rgba": [255, 255, 255, 171]
+            }
+          ]
+        }
+      },
+      "historyCardSelected": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [10, 128, 255, 26],
+        "border": [10, 131, 255, 107],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [255, 255, 255, 89],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [10, 128, 255, 26],
+            "values": [0, 4, 16, 0]
+          },
+          {
+            "color": [8, 134, 255, 61],
+            "values": [0, 0, 0, 1],
+            "inset": true
+          }
+        ]
+      },
+      "historyCardHover": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [255, 255, 255, 122],
+        "border": [59, 59, 69, 26],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 8],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 128],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [20, 29, 59, 26],
+            "values": [0, 6, 20, 0]
+          }
+        ]
+      },
+      "historyCardPressed": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [255, 255, 255, 122],
+        "border": [59, 59, 69, 26],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 8],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 128],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [17, 34, 68, 15],
+            "values": [0, 2, 8, 0]
+          }
+        ]
+      },
+      "historyCardCompact": {
+        "margin": [0, 8, 0, 8],
+        "padding": [2, 4, 2, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [255, 255, 255, 156],
+        "border": [59, 59, 69, 26],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 8],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 128],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [17, 34, 68, 15],
+            "values": [0, 2, 8, 0]
+          }
+        ],
+        "fillRange": {
+          "clear": [255, 255, 255, 128],
+          "full": [255, 255, 255, 171],
+          "stops": [
+            {
+              "percent": 0,
+              "rgba": [255, 255, 255, 128]
+            },
+            {
+              "percent": 65,
+              "rgba": [255, 255, 255, 156]
+            },
+            {
+              "percent": 100,
+              "rgba": [255, 255, 255, 171]
+            }
+          ]
+        }
+      },
+      "historyCardCompactHover": {
+        "margin": [0, 8, 0, 8],
+        "padding": [2, 4, 2, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [255, 255, 255, 122],
+        "border": [59, 59, 69, 26],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 8],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 128],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [20, 29, 59, 26],
+            "values": [0, 6, 20, 0]
+          }
+        ]
+      },
+      "historyCardCompactPressed": {
+        "margin": [0, 8, 0, 8],
+        "padding": [2, 4, 2, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [255, 255, 255, 122],
+        "border": [59, 59, 69, 26],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 8],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 128],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [17, 34, 68, 15],
+            "values": [0, 2, 8, 0]
+          }
+        ]
+      }
+    },
+    "dark": {
+      "historyCard": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [30, 33, 41, 185],
+        "border": [255, 255, 255, 15],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 38],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 20],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [0, 0, 0, 46],
+            "values": [0, 2, 8, 0]
+          }
+        ],
+        "fillRange": {
+          "clear": [30, 33, 42, 168],
+          "full": [30, 33, 42, 194],
+          "stops": [
+            {
+              "percent": 0,
+              "rgba": [30, 33, 42, 168]
+            },
+            {
+              "percent": 19,
+              "rgba": [29, 32, 41, 173]
+            },
+            {
+              "percent": 22,
+              "rgba": [29, 32, 43, 173]
+            },
+            {
+              "percent": 27,
+              "rgba": [29, 34, 42, 175]
+            },
+            {
+              "percent": 28,
+              "rgba": [31, 34, 42, 175]
+            },
+            {
+              "percent": 42,
+              "rgba": [30, 33, 41, 179]
+            },
+            {
+              "percent": 43,
+              "rgba": [30, 33, 43, 179]
+            },
+            {
+              "percent": 65,
+              "rgba": [30, 33, 41, 185]
+            },
+            {
+              "percent": 66,
+              "rgba": [30, 33, 43, 185]
+            },
+            {
+              "percent": 100,
+              "rgba": [30, 33, 42, 194]
+            }
+          ]
+        }
+      },
+      "historyCardSelected": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [7, 135, 255, 36],
+        "border": [9, 132, 255, 112],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [255, 255, 255, 15],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [8, 132, 255, 31],
+            "values": [0, 4, 16, 0]
+          },
+          {
+            "color": [11, 133, 255, 71],
+            "values": [0, 0, 0, 1],
+            "inset": true
+          }
+        ]
+      },
+      "historyCardHover": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [44, 49, 58, 115],
+        "border": [255, 255, 255, 15],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 38],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 20],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [0, 0, 0, 71],
+            "values": [0, 6, 20, 0]
+          }
+        ]
+      },
+      "historyCardPressed": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [44, 49, 58, 115],
+        "border": [255, 255, 255, 15],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 38],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 20],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [0, 0, 0, 46],
+            "values": [0, 2, 8, 0]
+          }
+        ]
+      },
+      "historyCardCompact": {
+        "margin": [0, 8, 0, 8],
+        "padding": [2, 4, 2, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [30, 33, 41, 185],
+        "border": [255, 255, 255, 15],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 38],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 20],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [0, 0, 0, 46],
+            "values": [0, 2, 8, 0]
+          }
+        ],
+        "fillRange": {
+          "clear": [30, 33, 42, 168],
+          "full": [30, 33, 42, 194],
+          "stops": [
+            {
+              "percent": 0,
+              "rgba": [30, 33, 42, 168]
+            },
+            {
+              "percent": 19,
+              "rgba": [29, 32, 41, 173]
+            },
+            {
+              "percent": 22,
+              "rgba": [29, 32, 43, 173]
+            },
+            {
+              "percent": 27,
+              "rgba": [29, 34, 42, 175]
+            },
+            {
+              "percent": 28,
+              "rgba": [31, 34, 42, 175]
+            },
+            {
+              "percent": 42,
+              "rgba": [30, 33, 41, 179]
+            },
+            {
+              "percent": 43,
+              "rgba": [30, 33, 43, 179]
+            },
+            {
+              "percent": 65,
+              "rgba": [30, 33, 41, 185]
+            },
+            {
+              "percent": 66,
+              "rgba": [30, 33, 43, 185]
+            },
+            {
+              "percent": 100,
+              "rgba": [30, 33, 42, 194]
+            }
+          ]
+        }
+      },
+      "historyCardCompactHover": {
+        "margin": [0, 8, 0, 8],
+        "padding": [2, 4, 2, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [44, 49, 58, 115],
+        "border": [255, 255, 255, 15],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 38],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 20],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [0, 0, 0, 71],
+            "values": [0, 6, 20, 0]
+          }
+        ]
+      },
+      "historyCardCompactPressed": {
+        "margin": [0, 8, 0, 8],
+        "padding": [2, 4, 2, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [44, 49, 58, 115],
+        "border": [255, 255, 255, 15],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 38],
+            "values": [0, -1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [255, 255, 255, 20],
+            "values": [0, 1, 0, 0],
+            "inset": true
+          },
+          {
+            "color": [0, 0, 0, 46],
+            "values": [0, 2, 8, 0]
+          }
+        ]
+      }
+    }
+  },
+  "mica": {
+    "light": {
+      "historyCard": {
+        "margin": [0, 8, 2, 8],
+        "padding": [8, 12, 6, 12],
+        "borderWidth": 1,
+        "radius": 14,
+        "fill": [255, 255, 255, 179],
+        "border": [128, 128, 128, 38],
+        "opacity": 1
+      },
+      "historyCardSelected": {
+        "margin": [0, 8, 2, 8],
+        "padding": [8, 12, 6, 12],
+        "borderWidth": 1,
+        "radius": 14,
+        "fill": [255, 255, 255, 217],
+        "border": [128, 128, 128, 38],
+        "opacity": 1,
+        "outline": {
+          "width": 2,
+          "color": [72, 123, 219, 255]
+        }
+      },
+      "historyCardHover": {
+        "margin": [0, 8, 2, 8],
+        "padding": [8, 12, 6, 12],
+        "borderWidth": 1,
+        "radius": 14,
+        "translateY": -2,
+        "fill": [255, 255, 255, 230],
+        "border": [128, 128, 128, 38],
+        "opacity": 1
+      },
+      "historyCardPressed": {
+        "margin": [0, 8, 2, 8],
+        "padding": [8, 12, 6, 12],
+        "borderWidth": 1,
+        "radius": 14,
+        "translateY": -2,
+        "fill": [255, 255, 255, 230],
+        "border": [128, 128, 128, 38],
+        "opacity": 1
+      },
+      "historyCardCompact": {
+        "margin": [0, 8, 2, 8],
+        "padding": [1, 12, 1, 12],
+        "borderWidth": 1,
+        "radius": 10,
+        "fill": [255, 255, 255, 179],
+        "border": [128, 128, 128, 38],
+        "opacity": 1
+      },
+      "historyCardCompactHover": {
+        "margin": [0, 8, 2, 8],
+        "padding": [1, 12, 1, 12],
+        "borderWidth": 1,
+        "radius": 10,
+        "translateY": -2,
+        "fill": [255, 255, 255, 230],
+        "border": [128, 128, 128, 38],
+        "opacity": 1
+      },
+      "historyCardCompactPressed": {
+        "margin": [0, 8, 2, 8],
+        "padding": [1, 12, 1, 12],
+        "borderWidth": 1,
+        "radius": 10,
+        "translateY": -2,
+        "fill": [255, 255, 255, 230],
+        "border": [128, 128, 128, 38],
+        "opacity": 1
+      }
+    },
+    "dark": {
+      "historyCard": {
+        "margin": [0, 8, 2, 8],
+        "padding": [8, 12, 6, 12],
+        "borderWidth": 1,
+        "radius": 14,
+        "fill": [0, 0, 0, 0],
+        "border": [255, 255, 255, 26],
+        "opacity": 1,
+        "gradient": {
+          "angle": 135,
+          "from": [45, 45, 45, 166],
+          "to": [35, 35, 35, 166]
+        }
+      },
+      "historyCardSelected": {
+        "margin": [0, 8, 2, 8],
+        "padding": [8, 12, 6, 12],
+        "borderWidth": 1,
+        "radius": 14,
+        "fill": [45, 45, 45, 204],
+        "border": [255, 255, 255, 26],
+        "opacity": 1,
+        "outline": {
+          "width": 2,
+          "color": [72, 123, 219, 255]
+        }
+      },
+      "historyCardHover": {
+        "margin": [0, 8, 2, 8],
+        "padding": [8, 12, 6, 12],
+        "borderWidth": 1,
+        "radius": 14,
+        "translateY": -2,
+        "fill": [0, 0, 0, 0],
+        "border": [255, 255, 255, 38],
+        "opacity": 1,
+        "gradient": {
+          "angle": 135,
+          "from": [55, 55, 55, 191],
+          "to": [45, 45, 45, 191]
+        }
+      },
+      "historyCardPressed": {
+        "margin": [0, 8, 2, 8],
+        "padding": [8, 12, 6, 12],
+        "borderWidth": 1,
+        "radius": 14,
+        "translateY": -2,
+        "fill": [0, 0, 0, 0],
+        "border": [255, 255, 255, 38],
+        "opacity": 1,
+        "gradient": {
+          "angle": 135,
+          "from": [55, 55, 55, 191],
+          "to": [45, 45, 45, 191]
+        }
+      },
+      "historyCardCompact": {
+        "margin": [0, 8, 2, 8],
+        "padding": [1, 12, 1, 12],
+        "borderWidth": 1,
+        "radius": 10,
+        "fill": [0, 0, 0, 0],
+        "border": [255, 255, 255, 26],
+        "opacity": 1,
+        "gradient": {
+          "angle": 135,
+          "from": [45, 45, 45, 166],
+          "to": [35, 35, 35, 166]
+        }
+      },
+      "historyCardCompactHover": {
+        "margin": [0, 8, 2, 8],
+        "padding": [1, 12, 1, 12],
+        "borderWidth": 1,
+        "radius": 10,
+        "translateY": -2,
+        "fill": [0, 0, 0, 0],
+        "border": [255, 255, 255, 38],
+        "opacity": 1,
+        "gradient": {
+          "angle": 135,
+          "from": [55, 55, 55, 191],
+          "to": [45, 45, 45, 191]
+        }
+      },
+      "historyCardCompactPressed": {
+        "margin": [0, 8, 2, 8],
+        "padding": [1, 12, 1, 12],
+        "borderWidth": 1,
+        "radius": 10,
+        "translateY": -2,
+        "fill": [0, 0, 0, 0],
+        "border": [255, 255, 255, 38],
+        "opacity": 1,
+        "gradient": {
+          "angle": 135,
+          "from": [55, 55, 55, 191],
+          "to": [45, 45, 45, 191]
+        }
+      }
+    }
+  },
+  "retro": {
+    "light": {
+      "historyCard": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 3,
+        "radius": 0,
+        "fill": [243, 243, 243, 255],
+        "border": [55, 55, 55, 255],
+        "opacity": 1
+      },
+      "historyCardSelected": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 3,
+        "radius": 0,
+        "fill": [232, 232, 232, 255],
+        "border": [72, 123, 219, 255],
+        "opacity": 1,
+        "outline": {
+          "width": 2,
+          "color": [72, 123, 219, 255]
+        },
+        "shadows": [
+          {
+            "color": [55, 55, 55, 255],
+            "values": [4, 4, 0, 0]
+          },
+          {
+            "color": [73, 123, 219, 77],
+            "values": [0, 0, 10, 0]
+          }
+        ]
+      },
+      "historyCardHover": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 3,
+        "radius": 0,
+        "translateX": -1,
+        "translateY": -1,
+        "fill": [255, 255, 255, 255],
+        "border": [55, 55, 55, 255],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [55, 55, 55, 255],
+            "values": [5, 5, 0, 0]
+          }
+        ]
+      },
+      "historyCardPressed": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 3,
+        "radius": 0,
+        "translateX": 2,
+        "translateY": 2,
+        "fill": [255, 255, 255, 255],
+        "border": [55, 55, 55, 255],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [55, 55, 55, 255],
+            "values": [2, 2, 0, 0]
+          }
+        ]
+      },
+      "historyCardCompact": {
+        "margin": [0, 8, 0, 8],
+        "padding": [2, 4, 2, 10],
+        "borderWidth": 3,
+        "radius": 0,
+        "fill": [243, 243, 243, 255],
+        "border": [55, 55, 55, 255],
+        "opacity": 1
+      },
+      "historyCardCompactHover": {
+        "margin": [0, 8, 0, 8],
+        "padding": [2, 4, 2, 10],
+        "borderWidth": 3,
+        "radius": 0,
+        "translateX": -1,
+        "translateY": -1,
+        "fill": [243, 243, 243, 255],
+        "border": [55, 55, 55, 255],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [55, 55, 55, 255],
+            "values": [5, 5, 0, 0]
+          }
+        ]
+      },
+      "historyCardCompactPressed": {
+        "margin": [0, 8, 0, 8],
+        "padding": [2, 4, 2, 10],
+        "borderWidth": 3,
+        "radius": 0,
+        "translateX": 2,
+        "translateY": 2,
+        "fill": [243, 243, 243, 255],
+        "border": [55, 55, 55, 255],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [55, 55, 55, 255],
+            "values": [2, 2, 0, 0]
+          }
+        ]
+      }
+    },
+    "dark": {
+      "historyCard": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 3,
+        "radius": 0,
+        "fill": [44, 44, 44, 255],
+        "border": [0, 0, 0, 255],
+        "opacity": 1
+      },
+      "historyCardSelected": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 3,
+        "radius": 0,
+        "fill": [31, 31, 31, 255],
+        "border": [72, 123, 219, 255],
+        "opacity": 1,
+        "outline": {
+          "width": 2,
+          "color": [72, 123, 219, 255]
+        },
+        "shadows": [
+          {
+            "color": [0, 0, 0, 255],
+            "values": [4, 4, 0, 0]
+          },
+          {
+            "color": [73, 123, 219, 77],
+            "values": [0, 0, 10, 0]
+          }
+        ]
+      },
+      "historyCardHover": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 3,
+        "radius": 0,
+        "translateX": -1,
+        "translateY": -1,
+        "fill": [32, 32, 32, 255],
+        "border": [0, 0, 0, 255],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 255],
+            "values": [5, 5, 0, 0]
+          }
+        ]
+      },
+      "historyCardPressed": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 3,
+        "radius": 0,
+        "translateX": 2,
+        "translateY": 2,
+        "fill": [32, 32, 32, 255],
+        "border": [0, 0, 0, 255],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 255],
+            "values": [2, 2, 0, 0]
+          }
+        ]
+      },
+      "historyCardCompact": {
+        "margin": [0, 8, 0, 8],
+        "padding": [2, 4, 2, 10],
+        "borderWidth": 3,
+        "radius": 0,
+        "fill": [44, 44, 44, 255],
+        "border": [0, 0, 0, 255],
+        "opacity": 1
+      },
+      "historyCardCompactHover": {
+        "margin": [0, 8, 0, 8],
+        "padding": [2, 4, 2, 10],
+        "borderWidth": 3,
+        "radius": 0,
+        "translateX": -1,
+        "translateY": -1,
+        "fill": [44, 44, 44, 255],
+        "border": [0, 0, 0, 255],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 255],
+            "values": [5, 5, 0, 0]
+          }
+        ]
+      },
+      "historyCardCompactPressed": {
+        "margin": [0, 8, 0, 8],
+        "padding": [2, 4, 2, 10],
+        "borderWidth": 3,
+        "radius": 0,
+        "translateX": 2,
+        "translateY": 2,
+        "fill": [44, 44, 44, 255],
+        "border": [0, 0, 0, 255],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [0, 0, 0, 255],
+            "values": [2, 2, 0, 0]
+          }
+        ]
+      }
+    }
+  },
+  "scifi": {
+    "light": {
+      "historyCard": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [235, 246, 255, 191],
+        "border": [43, 231, 184, 65],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [17, 187, 136, 15],
+            "values": [0, 8, 18, 0]
+          }
+        ]
+      },
+      "historyCardSelected": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [204, 244, 243, 247],
+        "border": [44, 234, 184, 133],
+        "opacity": 1,
+        "outline": {
+          "width": 2,
+          "color": [45, 233, 184, 255]
+        },
+        "shadows": [
+          {
+            "color": [45, 235, 185, 51],
+            "values": [0, 10, 24, 0]
+          },
+          {
+            "color": [46, 232, 185, 77],
+            "values": [0, 0, 0, 1],
+            "inset": true
+          }
+        ]
+      },
+      "historyCardHover": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [235, 246, 255, 225],
+        "border": [43, 231, 184, 65],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [14, 184, 142, 18],
+            "values": [0, 10, 22, 0]
+          }
+        ]
+      },
+      "historyCardPressed": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [235, 246, 255, 225],
+        "border": [43, 231, 184, 65],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [14, 184, 142, 18],
+            "values": [0, 10, 22, 0]
+          }
+        ]
+      },
+      "historyCardCompact": {
+        "margin": [0, 8, 0, 8],
+        "padding": [2, 4, 2, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [235, 246, 255, 191],
+        "border": [43, 231, 184, 65],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [17, 187, 136, 15],
+            "values": [0, 8, 18, 0]
+          }
+        ]
+      },
+      "historyCardCompactHover": {
+        "margin": [0, 8, 0, 8],
+        "padding": [2, 4, 2, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [235, 246, 255, 225],
+        "border": [43, 231, 184, 65],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [14, 184, 142, 18],
+            "values": [0, 10, 22, 0]
+          }
+        ]
+      },
+      "historyCardCompactPressed": {
+        "margin": [0, 8, 0, 8],
+        "padding": [2, 4, 2, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [235, 246, 255, 225],
+        "border": [43, 231, 184, 65],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [14, 184, 142, 18],
+            "values": [0, 10, 22, 0]
+          }
+        ]
+      }
+    },
+    "dark": {
+      "historyCard": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [17, 31, 58, 175],
+        "border": [45, 234, 255, 62],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [12, 185, 255, 22],
+            "values": [0, 8, 18, 0]
+          }
+        ]
+      },
+      "historyCardSelected": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [23, 66, 94, 229],
+        "border": [44, 234, 255, 133],
+        "opacity": 1,
+        "outline": {
+          "width": 2,
+          "color": [45, 233, 255, 255]
+        },
+        "shadows": [
+          {
+            "color": [45, 235, 255, 51],
+            "values": [0, 10, 24, 0]
+          },
+          {
+            "color": [46, 232, 255, 77],
+            "values": [0, 0, 0, 1],
+            "inset": true
+          }
+        ]
+      },
+      "historyCardHover": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [19, 30, 58, 206],
+        "border": [45, 234, 255, 62],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [9, 191, 255, 28],
+            "values": [0, 10, 22, 0]
+          }
+        ]
+      },
+      "historyCardPressed": {
+        "margin": [0, 8, 0, 8],
+        "padding": [6, 10, 4, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [19, 30, 58, 206],
+        "border": [45, 234, 255, 62],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [9, 191, 255, 28],
+            "values": [0, 10, 22, 0]
+          }
+        ]
+      },
+      "historyCardCompact": {
+        "margin": [0, 8, 0, 8],
+        "padding": [2, 4, 2, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [17, 31, 58, 175],
+        "border": [45, 234, 255, 62],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [12, 185, 255, 22],
+            "values": [0, 8, 18, 0]
+          }
+        ]
+      },
+      "historyCardCompactHover": {
+        "margin": [0, 8, 0, 8],
+        "padding": [2, 4, 2, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [19, 30, 58, 206],
+        "border": [45, 234, 255, 62],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [9, 191, 255, 28],
+            "values": [0, 10, 22, 0]
+          }
+        ]
+      },
+      "historyCardCompactPressed": {
+        "margin": [0, 8, 0, 8],
+        "padding": [2, 4, 2, 10],
+        "borderWidth": 1,
+        "radius": 12,
+        "fill": [19, 30, 58, 206],
+        "border": [45, 234, 255, 62],
+        "opacity": 1,
+        "shadows": [
+          {
+            "color": [9, 191, 255, 28],
+            "values": [0, 10, 22, 0]
+          }
+        ]
+      }
+    }
+  }
+}

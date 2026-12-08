@@ -341,6 +341,20 @@ responsive settings tests for DezirClip `3d7ff122` passed on Windows
 and WSL. The render manifest SHA-256 is
 `d52b9f452e735cbaf13acaae7dae19f120ad6be09a00aac0317b9905ea7a57e8`.
 
+### Authored Native shortcut controls
+
+The shortcut source moves eight roles for the recorder, list editor,
+keycaps, conflict status and remove button. Its 96 theme-mode records
+match the values read by these controls. The other 1,488 records in
+the shortcut migration baseline retain their existing values.
+
+The 3,024 rendered comparisons matched pixels, accessibility trees and
+cursor shapes, including Windows Win and Linux Super labels, retained
+recorder focus, conflict announcements, and disabled and enabled remove
+actions. DezirClip `3d7ff122` shortcut and hotkey tests passed on Windows
+and WSL. The render manifest SHA-256 is
+`08d56677cffb775e0cf35a634f6e419c423077a319fb41be144665403bec19fc`.
+
 ### Portable Native entry editor
 
 DezirClip `3d7ff122` uses the scoped multiline field and dialog actions

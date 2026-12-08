@@ -183,6 +183,10 @@ defines rule cards, inline confirmation actions, detection options, and
 the resizable application exclusion and pattern editors. The host owns
 rule confirmation, preference updates and protection decisions.
 
+The [shortcut appearance source](../design/native-hotkey-appearance.json)
+defines recorder rows, keycaps, conflict messages and the dedicated
+remove control. The host owns shortcut capture, registration and removal.
+
 All six recipes cover the scoped Button, Field, Card, Dialog, Menu and Tabs.
 Tabs use their own `tab` recipe for the fill, text and border at rest,
 when selected, hovered or pressed, and when disabled. Set the corner radius

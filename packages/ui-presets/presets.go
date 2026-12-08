@@ -73,6 +73,9 @@ var historyDetailsJSON []byte
 //go:embed builtin-privacy-appearance.json
 var privacyJSON []byte
 
+//go:embed builtin-hotkey-appearance.json
+var hotkeyJSON []byte
+
 type palette struct {
 	theme.Tokens
 	SurfaceTint             string
@@ -88,6 +91,7 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 		searchJSON, backupJSON, headerJSON, switchJSON, cardJSON, cardActionsJSON,
 		characterJSON, fieldJSON, modalJSON, menuJSON, tagJSON, previewJSON,
 		settingsJSON, mediaJSON, selectJSON, feedbackJSON, historyDetailsJSON, privacyJSON,
+		hotkeyJSON,
 	} {
 		for name, modes := range decode[map[string]theme.WidgetStyle](authored) {
 			for mode, styles := range modes {

@@ -1,0 +1,606 @@
+{
+  "common": {
+    "hotkeyEditor": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "radius": 0,
+      "rowGap": 6,
+      "margin": [0, 0, 0, 0],
+      "padding": [6, 0, 0, 0],
+      "opacity": 1
+    },
+    "hotkeyEditorHeader": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "radius": 0,
+      "columnGap": 12,
+      "rowGap": 8,
+      "padding": [0, 0, 0, 0],
+      "font": "$interface",
+      "size": 14,
+      "uppercase": false,
+      "opacity": 1
+    },
+    "hotkeyRemove": {
+      "width": 24,
+      "height": 24,
+      "padding": [0, 0, 0, 0],
+      "opacity": 1
+    },
+    "hotkeyRow": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "radius": 0,
+      "borderWidths": [0, 0, 2, 0],
+      "rowGap": 6,
+      "margin": [0, 0, 0, 18],
+      "padding": [6, 0, 6, 0],
+      "opacity": 1
+    },
+    "hotkeyGroup": {
+      "fill": "#00000000",
+      "borderWidth": 0,
+      "opacity": 1
+    },
+    "hotkeyCap": {
+      "font": "$interface",
+      "size": 11,
+      "uppercase": true,
+      "opacity": 1
+    },
+    "hotkeyCapRecording": {},
+    "hotkeyError": {
+      "text": "#dc3545",
+      "margin": [4, 0, 4, 0],
+      "font": "$interface",
+      "size": 12,
+      "weight": 400,
+      "uppercase": false
+    }
+  },
+  "variants": {
+    "hotkeyCapRecording": "hotkeyCap"
+  },
+  "themes": {
+    "retro": {
+      "common": {
+        "hotkeyEditorHeader": {
+          "text": "$text",
+          "height": 36,
+          "weight": 700
+        },
+        "hotkeyRemove": {
+          "text": "$text",
+          "border": "$border",
+          "borderWidth": 2,
+          "radius": 6
+        },
+        "hotkeyRow": {
+          "border": "#0000000d"
+        },
+        "hotkeyGroup": {
+          "radius": 4,
+          "columnGap": 6,
+          "rowGap": 6,
+          "margin": [4, 0, 0, 0],
+          "height": 32,
+          "padding": [4, 4, 4, 4]
+        },
+        "hotkeyCap": {
+          "text": "$text",
+          "border": "$border",
+          "borderWidth": 2,
+          "radius": 4,
+          "borderWidths": [2, 2, 5, 2],
+          "margin": [0, 3, 0, 3],
+          "height": 24,
+          "padding": [0, 5.5, 0, 5.5],
+          "weight": 800
+        },
+        "hotkeyCapRecording": {
+          "borderWidths": null
+        }
+      },
+      "light": {
+        "hotkeyEditor": {
+          "border": "$border"
+        },
+        "hotkeyEditorHeader": {
+          "border": "$border"
+        },
+        "hotkeyRemove": {
+          "fill": "#e0e0e0",
+          "shadows": [
+            { "color": "#373737", "x": 2, "y": 2, "blur": 0, "spread": 0 }
+          ]
+        },
+        "hotkeyGroup": {
+          "border": "$border"
+        },
+        "hotkeyCap": {
+          "fill": "#f3f3f3"
+        },
+        "hotkeyCapRecording": {
+          "fill": "#e0e0e0"
+        }
+      },
+      "dark": {
+        "hotkeyEditor": {
+          "border": "#ededed"
+        },
+        "hotkeyEditorHeader": {
+          "border": "#ededed"
+        },
+        "hotkeyRemove": {
+          "fill": "#383838",
+          "shadows": [
+            { "color": "#000000", "x": 2, "y": 2, "blur": 0, "spread": 0 }
+          ]
+        },
+        "hotkeyGroup": {
+          "border": "#ededed"
+        },
+        "hotkeyCap": {
+          "fill": "#2c2c2c"
+        },
+        "hotkeyCapRecording": {
+          "fill": "#383838"
+        }
+      }
+    },
+    "mica": {
+      "common": {
+        "hotkeyEditorHeader": {
+          "height": 34,
+          "weight": 500
+        },
+        "hotkeyRemove": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            { "color": "#0000000d", "x": 0, "y": 1, "blur": 2, "spread": 0 }
+          ]
+        },
+        "hotkeyGroup": {
+          "radius": 4,
+          "columnGap": 6,
+          "rowGap": 6,
+          "margin": [4, 0, 0, 0],
+          "height": 30,
+          "padding": [4, 4, 4, 4]
+        },
+        "hotkeyCap": {
+          "fill": "#ffffff99",
+          "border": "#8181814d",
+          "borderWidth": 1,
+          "radius": 4,
+          "margin": [0, 3, 0, 3],
+          "height": 22,
+          "padding": [0, 5.5, 0, 5.5],
+          "weight": 600,
+          "shadows": [
+            { "color": "#0000000d", "x": 0, "y": 1, "blur": 2, "spread": 0 }
+          ]
+        }
+      },
+      "light": {
+        "hotkeyEditor": {
+          "border": "#373737"
+        },
+        "hotkeyEditorHeader": {
+          "text": "$text",
+          "border": "#373737"
+        },
+        "hotkeyRemove": {
+          "fill": "#ffffff66",
+          "border": "#82828233"
+        },
+        "hotkeyRow": {
+          "border": "#0000000d"
+        },
+        "hotkeyGroup": {
+          "border": "#373737"
+        },
+        "hotkeyCap": {
+          "text": "$text"
+        }
+      },
+      "dark": {
+        "hotkeyEditor": {
+          "border": "#f6f7fb"
+        },
+        "hotkeyEditorHeader": {
+          "text": "#f6f7fb",
+          "border": "#f6f7fb"
+        },
+        "hotkeyRemove": {
+          "fill": "#ffffff0d",
+          "border": "#ffffff1f"
+        },
+        "hotkeyRow": {
+          "border": "#ffffff0d"
+        },
+        "hotkeyGroup": {
+          "border": "#f6f7fb"
+        },
+        "hotkeyCap": {
+          "text": "#f6f7fb"
+        }
+      }
+    },
+    "acrylic": {
+      "common": {
+        "hotkeyEditorHeader": {
+          "height": 34,
+          "weight": 500
+        },
+        "hotkeyRemove": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 6,
+          "shadows": [
+            { "color": "#0000000d", "x": 0, "y": 1, "blur": 2, "spread": 0 }
+          ]
+        },
+        "hotkeyGroup": {
+          "radius": 4,
+          "columnGap": 6,
+          "rowGap": 6,
+          "margin": [4, 0, 0, 0],
+          "height": 30,
+          "padding": [4, 4, 4, 4]
+        },
+        "hotkeyCap": {
+          "fill": "#ffffff99",
+          "border": "#8181814d",
+          "borderWidth": 1,
+          "radius": 4,
+          "margin": [0, 3, 0, 3],
+          "height": 22,
+          "padding": [0, 5.5, 0, 5.5],
+          "weight": 600,
+          "shadows": [
+            { "color": "#0000000d", "x": 0, "y": 1, "blur": 2, "spread": 0 }
+          ]
+        }
+      },
+      "light": {
+        "hotkeyEditor": {
+          "border": "#373737"
+        },
+        "hotkeyEditorHeader": {
+          "text": "$text",
+          "border": "#373737"
+        },
+        "hotkeyRemove": {
+          "fill": "#ffffff52",
+          "border": "#82828233"
+        },
+        "hotkeyRow": {
+          "border": "#0000000d"
+        },
+        "hotkeyGroup": {
+          "border": "#373737"
+        },
+        "hotkeyCap": {
+          "text": "$text"
+        }
+      },
+      "dark": {
+        "hotkeyEditor": {
+          "border": "#f6f7fb"
+        },
+        "hotkeyEditorHeader": {
+          "text": "#f6f7fb",
+          "border": "#f6f7fb"
+        },
+        "hotkeyRemove": {
+          "fill": "#ffffff0a",
+          "border": "#ffffff1f"
+        },
+        "hotkeyRow": {
+          "border": "#ffffff0d"
+        },
+        "hotkeyGroup": {
+          "border": "#f6f7fb"
+        },
+        "hotkeyCap": {
+          "text": "#f6f7fb"
+        }
+      }
+    },
+    "liquid-glass": {
+      "common": {
+        "hotkeyEditorHeader": {
+          "height": 34,
+          "weight": 700
+        },
+        "hotkeyRemove": {
+          "border": "$border",
+          "borderWidth": 2,
+          "radius": 9
+        },
+        "hotkeyRow": {
+          "border": "#0000000d"
+        },
+        "hotkeyGroup": {
+          "radius": 10,
+          "columnGap": 8,
+          "rowGap": 8,
+          "margin": [2, 0, 0, 0],
+          "height": 26,
+          "padding": [2, 2, 2, 2]
+        },
+        "hotkeyCap": {
+          "border": "$border",
+          "borderWidth": 1,
+          "radius": 8,
+          "letterSpacing": 0.22,
+          "margin": [0, 0, 0, 0],
+          "height": 22,
+          "padding": [0, 7.15, 0, 7.15],
+          "weight": 700
+        }
+      },
+      "light": {
+        "hotkeyEditor": {
+          "border": "#1d1d1f"
+        },
+        "hotkeyEditorHeader": {
+          "text": "$text",
+          "border": "#1d1d1f"
+        },
+        "hotkeyRemove": {
+          "fill": "#ffffffd9",
+          "text": "$text",
+          "shadows": [
+            { "color": "#00000008", "x": 0, "y": -1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#ffffff80", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 65, "color": "#ffffffd9" },
+            { "percent": 77, "color": "#ffffff" },
+            { "percent": 100, "color": "#ffffff" }
+          ]
+        },
+        "hotkeyGroup": {
+          "border": "#1d1d1f"
+        },
+        "hotkeyCap": {
+          "fill": "#ffffff85",
+          "text": "$text",
+          "shadows": [
+            { "color": "#00000008", "x": 0, "y": -1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#ffffff99", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#1122440f", "x": 0, "y": 1, "blur": 2, "spread": 0 }
+          ]
+        },
+        "hotkeyCapRecording": {
+          "fill": "#ffffff61",
+          "border": "#3d3d432e",
+          "shadows": [
+            { "color": "#1a1a4014", "x": 0, "y": 1, "blur": 3, "spread": 0, "inset": true }
+          ]
+        }
+      },
+      "dark": {
+        "hotkeyEditor": {
+          "border": "#f5f5f7"
+        },
+        "hotkeyEditorHeader": {
+          "text": "#f5f5f7",
+          "border": "#f5f5f7"
+        },
+        "hotkeyRemove": {
+          "fill": "#282b36eb",
+          "text": "#f5f5f7",
+          "shadows": [
+            { "color": "#00000026", "x": 0, "y": -1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#ffffff14", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true }
+          ],
+          "fillOpacity": [
+            { "percent": 0, "color": "#00000000" },
+            { "percent": 65, "color": "#282b36eb" },
+            { "percent": 71, "color": "#282b36" },
+            { "percent": 100, "color": "#282b36" }
+          ]
+        },
+        "hotkeyGroup": {
+          "border": "#f5f5f7"
+        },
+        "hotkeyCap": {
+          "fill": "#2e303a80",
+          "text": "#f5f5f7",
+          "shadows": [
+            { "color": "#0000000f", "x": 0, "y": -1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#ffffff0a", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#00000029", "x": 0, "y": 1, "blur": 2, "spread": 0 }
+          ]
+        },
+        "hotkeyCapRecording": {
+          "fill": "#2e313959",
+          "border": "#ffffff1f",
+          "shadows": [
+            { "color": "#00000033", "x": 0, "y": 1, "blur": 3, "spread": 0, "inset": true }
+          ]
+        }
+      }
+    },
+    "macos": {
+      "common": {
+        "hotkeyEditorHeader": {
+          "text": "$text",
+          "height": 34,
+          "weight": 700
+        },
+        "hotkeyRemove": {
+          "text": "$text",
+          "borderWidth": 2,
+          "radius": 9
+        },
+        "hotkeyRow": {
+          "border": "#0000000d"
+        },
+        "hotkeyGroup": {
+          "radius": 10,
+          "columnGap": 8,
+          "rowGap": 8,
+          "margin": [2, 0, 0, 0],
+          "height": 26,
+          "padding": [2, 2, 2, 2]
+        },
+        "hotkeyCap": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 8,
+          "letterSpacing": 0.22,
+          "margin": [0, 0, 0, 0],
+          "height": 22,
+          "padding": [0, 7.15, 0, 7.15],
+          "weight": 700
+        }
+      },
+      "light": {
+        "hotkeyEditor": {
+          "border": "#1d1d1f"
+        },
+        "hotkeyEditorHeader": {
+          "border": "#1d1d1f"
+        },
+        "hotkeyRemove": {
+          "fill": "#ffffffb3",
+          "border": "#3b3b433d"
+        },
+        "hotkeyGroup": {
+          "border": "#1d1d1f"
+        },
+        "hotkeyCap": {
+          "fill": "#ffffffe0",
+          "border": "#3e3e4242",
+          "shadows": [
+            { "color": "#ffffffe6", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#1010191f", "x": 0, "y": 1, "blur": 2, "spread": 0 }
+          ]
+        },
+        "hotkeyCapRecording": {
+          "fill": "#0787ff24",
+          "border": "#0b85ff5c",
+          "shadows": [
+            { "color": "#0a82ff33", "x": 0, "y": 0, "blur": 0, "spread": 1, "inset": true }
+          ]
+        }
+      },
+      "dark": {
+        "hotkeyEditor": {
+          "border": "#f5f5f7"
+        },
+        "hotkeyEditorHeader": {
+          "border": "#f5f5f7"
+        },
+        "hotkeyRemove": {
+          "fill": "#3d4049b8",
+          "border": "#ffffff24"
+        },
+        "hotkeyGroup": {
+          "border": "#f5f5f7"
+        },
+        "hotkeyCap": {
+          "fill": "#4a4c56d6",
+          "border": "#ffffff33",
+          "shadows": [
+            { "color": "#ffffff14", "x": 0, "y": 1, "blur": 0, "spread": 0, "inset": true },
+            { "color": "#00000047", "x": 0, "y": 1, "blur": 4, "spread": 0 }
+          ]
+        },
+        "hotkeyCapRecording": {
+          "fill": "#0b85ff47",
+          "border": "#70bfff94",
+          "shadows": [
+            { "color": "#6ebeff33", "x": 0, "y": 0, "blur": 0, "spread": 1, "inset": true }
+          ]
+        }
+      }
+    },
+    "scifi": {
+      "common": {
+        "hotkeyEditorHeader": {
+          "text": "$text",
+          "height": 34,
+          "weight": 700
+        },
+        "hotkeyRemove": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 9
+        },
+        "hotkeyRow": {
+          "border": "#0000000d"
+        },
+        "hotkeyGroup": {
+          "radius": 10,
+          "columnGap": 8,
+          "rowGap": 8,
+          "margin": [2, 0, 0, 0],
+          "height": 28,
+          "padding": [2, 2, 2, 2]
+        },
+        "hotkeyCap": {
+          "text": "$text",
+          "borderWidth": 1,
+          "radius": 8,
+          "letterSpacing": 0.22,
+          "margin": [0, 3, 0, 3],
+          "height": 24,
+          "padding": [0, 5.5, 0, 5.5],
+          "weight": 800
+        }
+      },
+      "light": {
+        "hotkeyEditor": {
+          "border": "#0a2746"
+        },
+        "hotkeyEditorHeader": {
+          "border": "#0a2746"
+        },
+        "hotkeyRemove": {
+          "fill": "#deefffd0",
+          "border": "#2de9b950"
+        },
+        "hotkeyGroup": {
+          "border": "#0a2746"
+        },
+        "hotkeyCap": {
+          "fill": "#ffffffd2",
+          "border": "#7fffdd3c",
+          "shadows": [
+            { "color": "#11bb880f", "x": 0, "y": 4, "blur": 10, "spread": 0 }
+          ]
+        }
+      },
+      "dark": {
+        "hotkeyEditor": {
+          "border": "#dcfbff"
+        },
+        "hotkeyEditorHeader": {
+          "border": "#dcfbff"
+        },
+        "hotkeyRemove": {
+          "fill": "#182750bc",
+          "border": "#2ce8ff4c"
+        },
+        "hotkeyGroup": {
+          "border": "#dcfbff"
+        },
+        "hotkeyCap": {
+          "fill": "#091122c8",
+          "border": "#73fff92a",
+          "shadows": [
+            { "color": "#0bbcff17", "x": 0, "y": 4, "blur": 10, "spread": 0 }
+          ]
+        }
+      }
+    }
+  }
+}

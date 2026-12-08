@@ -1,10 +1,5 @@
 const samples = [
   ["surface-opacity", "65", { windowContent: [".main-content"] }],
-  ["hotkey-list", "multiple", {
-    hotkeyEditor: [".hotkey-list-editor"],
-    hotkeyEditorHeader: [".hotkey-list-editor > .hotkey-recorder", ".hotkey-list-editor .item-label"],
-    hotkeyRemove: [".hotkey-list .btn-icon"],
-  }],
   ["scroll-to-top", "default", { scrollToTop: [".scroll-top-button"] }],
   ["scroll-to-top", "hover", { scrollToTopHover: [".scroll-top-button"] }],
   ["settings-slider", "keyboard", { settingsRangeFocus: [".settings-view input[type=range]"] }],
@@ -12,11 +7,6 @@ const samples = [
     settingsRangeTrack: ["[data-slider-sample=track]"], settingsRangeThumb: ["[data-slider-sample=thumb]"],
     settingsRangeFill: ["[data-slider-sample=fill]"],
   }],
-  ["hotkey-binding", "default", {
-    hotkeyRow: [".hotkey-recorder"], hotkeyGroup: [".key-group"], hotkeyCap: [".key-cap"],
-  }],
-  ["hotkey-binding", "recording", { hotkeyCapRecording: [".key-cap"] }],
-  ["hotkey-binding", "conflict", { hotkeyError: [".hotkey-recording-error"] }],
   ["clipboard-search", "default", {
     headerSearch: [".search-container"], headerFilters: [".clipboard-search-types"],
     headerFilter: [".clipboard-search-types .btn-icon"],
@@ -160,8 +150,6 @@ function readStyles(sample) {
       ...(top ? { top } : {}),
       ...(id.endsWith("InputIcon") ? { left } : {}),
       ...(marginBottom ? { marginBottom } : {}),
-      ...(id.startsWith("hotkey")
-        ? { margin: sides.map(side => number(style["margin" + side])) } : {}),
       width: pseudo && pseudo !== "::backdrop" ? number(style.width) : element.offsetWidth ?? bounds.width,
       height: pseudo && pseudo !== "::backdrop" ? number(style.height) : element.offsetHeight ?? bounds.height,
       marginTop: number(style.marginTop),

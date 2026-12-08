@@ -252,7 +252,10 @@ QR body and fixed actions and binds copy permission to the current entry
 and privacy epoch. The production-view test in a 300×206 window verifies
 authored button paint, Tab focus, visibility of both actions, busy Escape
 handling, stale-copy feedback and clearing the QR content on close.
-The legacy QR and portable backup tests passed in the same test run.
+Windows and Linux also passed the legacy QR, QR controller and portable
+backup tests. The 144 built-in and stored CSS before-and-after renders
+matched exactly. The render digest manifest SHA-256 is
+`09e3f88e0199d10ad4ff3a075c335d58e8ccf8d584cc2001f53322768c698c25`.
 
 ### Integrated follow-on verification
 

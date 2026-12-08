@@ -73,6 +73,25 @@ There are still 54 non-test Go files that import `uikit`. The independent
 verification uses local candidate modules and archives. The publicly
 released SDK version remains v0.6.2.
 
+The library and product galleries now own their fixture padding. Rendered
+geometry, text inspection and PNG bytes matched in 112 cases, covering
+the six built-ins and the unknown-theme fallback, both modes and four
+gallery fixtures in the two repositories. The deprecated
+`Preset.ShowcasePadding` method remains callable for older consumers.
+
+### Published DezirClip preview
+
+The beta.2 release attempt stopped in the GTK3 directory chooser probe
+before publication. The beta.3 fixture uses the focused chooser's Home
+shortcut to leave Recent, then enters and verifies the actual directory
+before checking restart and data migration. The beta.3 first attempt passed
+the complete source, package and desktop runtime gates at
+`328d7c1afeb31fd94b1fc11a5382a26042226fa7`. The public Preview channel
+contained eight signed edition and platform entries after 19 minutes
+54 seconds. Stable still resolves to v0.2.0.
+[First attempt](https://github.com/qiyuanhuakai/dezirclip/actions/runs/47989842859) ·
+[Preview release](https://github.com/qiyuanhuakai/dezirclip/releases/tag/v0.3.0-beta.3)
+
 ## Six built-in recipes
 
 The six descriptors in `design/theme-recipes` each compile light and dark

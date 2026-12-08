@@ -166,8 +166,12 @@ reviewed portable theme resolves. A fresh production build using SDK
 archive SHA-256 `2ed37d4742d4896298dbff60a48632a13f54ccc7ffc0569bfde65ee0a2a543f7`
 passed the complete browser smoke. The smoke verifies the pending
 catalog, authored paint, keyboard focus, Escape, and deferred overlay
-styles. The MyGo Web build used the same archive. Forty-two built-in and saved CSS cases matched their previous
-PNG bytes and computed paint and dimensions.
+styles. The MyGo Web build used the same archive. Forty-two built-in and
+saved CSS cases matched their previous PNG bytes and computed paint and
+dimensions. The Ubuntu archive from hosted SDK source `5310eb2` matched
+all 433 file paths and contents from the product-tested archive. Its
+archive SHA-256 is `dd8f575e53cc0c1e0fe5bc80cf7d3d4406c48bae932fd37d334893608b13cf9e`.
+[Windows and Ubuntu consumer results](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48012585957)
 
 ### Authored Native backup appearance
 

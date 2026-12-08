@@ -36,8 +36,16 @@ Escape restored the same UI Automation runtime ID that opened the dialog.
 
 This run covers the Windows Native provider, real IME composition, and focus
 round-trip. The [WebView2 acceptance record](webview2-live-acceptance.md) covers
-the same composition flow with the published React package. Windows
-screen-reader speech output remains open.
+the same composition flow with the published React package.
+
+## Built-in Narrator on Windows Server 2025 x64
+
+The isolated [`windows-narrator` verification](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47980633875)
+built the fixture against the published Native `v0.6.2` module. Microsoft's
+Narrator process owned the Speech Recap window. Its recap contained the
+fixture window title and the spoken **Composition target** edit label.
+The **Open confirmation** button label did not appear and still requires
+speech acceptance. The Windows 11 ARM64 runs did not reach speech capture.
 
 The [Linux Native acceptance record](native-linux-acceptance.md) covers actual
 GTK preedit and AT-SPI on isolated X11 and Sway sessions.

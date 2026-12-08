@@ -172,9 +172,18 @@ try {
 
     foreach ($label in @('Composition target', 'Open confirmation')) {
         $element = Wait-For { Find-Control $window $label } "Native control '$label' is missing"
-        $element.SetFocus()
-        Wait-For { $element.Current.HasKeyboardFocus -and [NarratorKeys]::GetForegroundWindow() -eq $handle } `
-            "Native control '$label' did not take keyboard focus" | Out-Null
+        if ($label -eq 'Composition target') {
+            $element.SetFocus()
+        } else {
+            if ([NarratorKeys]::GetForegroundWindow() -ne $handle) { throw 'The Native fixture lost foreground before Tab' }
+            [NarratorKeys]::Chord([byte[]]@(0x09))
+        }
+        Wait-For {
+            $focused = [Windows.Automation.AutomationElement]::FocusedElement
+            $focused -and [NarratorKeys]::GetForegroundWindow() -eq $handle -and $element.Current.HasKeyboardFocus -and
+                ($focused.GetRuntimeId() -join ',') -eq ($element.GetRuntimeId() -join ',')
+        } "Native control '$label' was not the global UI Automation keyboard focus" | Out-Null
+        "Native keyboard focus verified for '$label'."
         # Narrator+[ synchronizes its reader cursor to the system focus.
         [NarratorKeys]::Chord([byte[]]@(0x2D, 0xDB))
         Start-Sleep -Milliseconds 200
@@ -196,9 +205,9 @@ try {
     try {
         Wait-For {
             $speech = (Read-Recap $recap $narrator.Id) -join "`n"
-            $checks.own_window_title = $speech -match '(?i)(?<!\p{L})Windows IME Acceptance(?!\p{L})'
-            $checks.composition_target = $speech -match '(?i)(?<!\p{L})Composition target(?!\p{L})'
-            $checks.open_confirmation = $speech -match '(?i)(?<!\p{L})Open confirmation(?!\p{L})'
+            $checks.own_window_title = $speech -match '(?i)(?<!\p{L})Windows\s+IME\s+Acceptance(?!\p{L})'
+            $checks.composition_target = $speech -match '(?i)(?<!\p{L})Composition\s+target(?!\p{L})'
+            $checks.open_confirmation = $speech -match '(?i)(?<!\p{L})Open\s+confirmation(?!\p{L})'
             $checks.recap_text_length = $speech.Length
             return $checks.composition_target -and $checks.open_confirmation
         } 'Narrator Speech Recap did not contain both exact Native control labels' | Out-Null

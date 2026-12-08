@@ -1,12 +1,14 @@
 package uikit
 
 import (
-	"fmt"
+	"strings"
 	"time"
 
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/viewertoolbar"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
 type PreviewToolbarOptions struct {
@@ -46,14 +48,6 @@ type ViewerMagnification struct {
 	Change func(scale float32)
 }
 
-var (
-	previewGrip  = icon("GripHorizontal")
-	previewBlend = icon("Blend")
-	previewPlus  = icon("Plus")
-	previewMinus = icon("Minus")
-	previewFit   = icon("Scan")
-)
-
 // PreviewToolbar preserves the compact and pinned preview composition for
 // callers of the compatibility kit.
 func (k Kit) PreviewToolbar(c *ui.Context, options PreviewToolbarOptions) ui.Element {
@@ -83,72 +77,70 @@ func (k Kit) PreviewToolbar(c *ui.Context, options PreviewToolbarOptions) ui.Ele
 // ViewerToolbar renders caller-supplied actions and controls in the themed
 // window toolbar. The optional magnification row stacks in narrow windows.
 func (k Kit) ViewerToolbar(c *ui.Context, options ViewerToolbarOptions) ui.Element {
-	viewport := c.Size()
-	stackZoom := func() bool { return options.Zoom != nil && viewport.Get().Width <= 420 }
-	drawRow := func() {
-		title := ui.Row().Style(s.MinWidth(20), s.Grow(1), s.Shrink(1), s.Gap(6), s.Align(s.Center), s.AlignSelf(s.Stretch), s.Overflow(s.Clip))
-		if options.Movable {
-			title.DragWindow().Tooltip(options.DragLabel)
+	view := viewertoolbar.Options{
+		Title: options.Title, DragLabel: options.DragLabel, OpacityLabel: options.OpacityLabel,
+		Movable: options.Movable, Opacity: options.Opacity, OnOpacityChange: options.OnOpacityChange,
+	}
+	for _, action := range options.Actions {
+		symbol := headerIcons[action.Icon]
+		if action.Icon == "close" {
+			symbol = closeIcon
 		}
-		title.Children(func() {
-			style := k.style("previewToolbarTitle")
-			ui.Icon(previewGrip).Style(s.Width(14), s.Height(14), s.TextColor(s.Palette.TextMuted)).PassThrough(true)
-			text(c, options.Title, style).Style(s.SingleLine(true), s.MinWidth(0), s.Shrink(1)).PassThrough(true)
-		})
-		if options.Opacity != nil {
-			k.previewOpacity(c, options)
-		}
-		if options.Zoom != nil {
-			ui.Show(func() bool { return !stackZoom() }, func() { k.viewerMagnification(c, *options.Zoom) })
-		}
-		ui.Row().Style(s.Shrink(0), s.Gap(6), s.Align(s.Center)).Children(func() {
-			for _, action := range options.Actions {
-				if action.Label == "" {
-					continue
-				}
-				symbol := headerIcons[action.Icon]
-				if action.Icon == "close" {
-					symbol = closeIcon
-				}
-				button := k.previewButton(c, action.Label, action.Label, symbol, func() bool { return action.Active },
-					func() bool { return action.Disabled || action.DisabledWhen != nil && action.DisabledWhen() })
-				if action.Run != nil {
-					button.OnClick(action.Run)
-				}
-			}
+		view.Actions = append(view.Actions, viewertoolbar.Action{
+			Label: action.Label, Icon: symbol, Active: action.Active, Disabled: action.Disabled,
+			DisabledWhen: action.DisabledWhen, Run: action.Run,
 		})
 	}
-	toolbar := ui.Column().Style(s.Width(s.Percent(100)), s.MinWidth(0), s.Gap(6)).Role(ui.RoleToolbar).Label(options.Title)
-	paint(toolbar, k.style("previewToolbar")).Children(func() {
-		ui.Row().Style(s.Width(s.Percent(100)), s.Gap(4), s.Align(s.Center)).Children(drawRow)
-		if options.Zoom != nil {
-			ui.Show(stackZoom, func() {
-				ui.Row().Style(s.Width(s.Percent(100)), s.Justify(s.End)).Children(func() { k.viewerMagnification(c, *options.Zoom) })
-			})
+	if zoom := options.Zoom; zoom != nil {
+		view.Zoom = &viewertoolbar.Magnification{
+			Labels: viewertoolbar.ZoomLabels(zoom.Labels), Scale: zoom.Scale, Fit: zoom.Fit,
+			Change: zoom.Change, Bound: controls.BoundMagnification,
 		}
-	})
-	return toolbar
+	}
+	return viewertoolbar.Draw(c, view, k.viewerToolbarAppearance())
 }
 
 // PreviewAction draws a toolbar icon in compact or floating previews.
 func (k Kit) PreviewAction(c *ui.Context, name, label string, active, disabled bool) ui.Element {
-	return k.previewButton(c, label, "", headerIcons[name], func() bool { return active }, func() bool { return disabled })
+	return viewertoolbar.Button(label, "", headerIcons[name], func() bool { return active },
+		func() bool { return disabled }, k.viewerToolbarAppearance())
 }
 
-func (k Kit) previewButton(c *ui.Context, label, value string, symbol *ui.SVG, active, disabled func() bool) ui.Element {
-	widget := func() string {
-		if symbol == nil {
-			return "previewToolbarActual"
-		}
-		if active() {
-			return "previewToolbarActive"
-		}
-		return "previewToolbarButton"
+func (k Kit) viewerToolbarAppearance() viewertoolbar.Appearance {
+	label := func(widget string) func(ui.Element) ui.Element {
+		return func(element ui.Element) ui.Element { return styledText(element, k.style(widget)) }
 	}
-	button := ui.ButtonBase().Label(label).Tooltip(label).AccessSelected(active).Disabled(disabled).FocusRing(true).
-		Style(s.Cursor(func() s.CursorShape { return actionCursor(disabled()) }))
+	caption := func(widget string) func(string) string {
+		return func(value string) string {
+			if k.style(widget).Uppercase {
+				return strings.ToUpper(value)
+			}
+			return value
+		}
+	}
+	part := func(widget theme.WidgetStyle) viewertoolbar.Part {
+		return viewertoolbar.Part{
+			Width: widget.Width, Height: widget.Height, Radius: widget.Radius, BorderWidth: widget.BorderWidth,
+			Fill: styleColor(widget.Fill), Border: styleColor(widget.Border),
+		}
+	}
+	return viewertoolbar.Appearance{
+		Panel: func(element ui.Element) ui.Element { return paint(element, k.style("previewToolbar")) },
+		Title: label("previewToolbarTitle"), Actual: label("previewToolbarActual"),
+		Caption: caption("previewToolbarTitle"), ActualCaption: caption("previewToolbarActual"),
+		Button: k.paintViewerButton,
+		Track:  part(k.style("previewOpacityTrack")), Thumb: part(k.style("previewOpacityThumb")),
+	}
+}
+
+func (k Kit) paintViewerButton(button ui.Element, actual bool, active func() bool) {
 	button.Style(s.Dynamic(func() s.Attr {
-		name := widget()
+		name := "previewToolbarButton"
+		if actual {
+			name = "previewToolbarActual"
+		} else if active() {
+			name = "previewToolbarActive"
+		}
 		appearance := k.style(name)
 		attrs := []s.Attr{widgetPaint(appearance), s.MinWidth(appearance.Width), s.Height(appearance.Height),
 			s.X(appearance.TranslateX), s.Y(appearance.TranslateY), s.TextColor(styleColor(appearance.Text))}
@@ -163,73 +155,4 @@ func (k Kit) previewButton(c *ui.Context, label, value string, symbol *ui.SVG, a
 	if duration := time.Duration(k.palette().TransitionMs) * time.Millisecond; duration > 0 {
 		button.Style(ui.Animate(&ui.Transition{Colors: true, Pose: true, Animation: ui.Animation{Duration: duration}}))
 	}
-	button.Children(func() {
-		if symbol != nil {
-			ui.Icon(symbol).Style(s.Width(14), s.Height(14)).PassThrough(true)
-		} else {
-			text(c, value, k.style("previewToolbarActual"))
-		}
-	})
-	return button
-}
-
-func (k Kit) previewOpacity(c *ui.Context, options ViewerToolbarOptions) {
-	trackStyle, thumbStyle := k.style("previewOpacityTrack"), k.style("previewOpacityThumb")
-	ui.Row().Style(s.Grow(1), s.MinWidth(90), s.MaxWidth(220), s.Gap(6), s.Align(s.Center)).Children(func() {
-		ui.Icon(previewBlend).Style(s.Width(14), s.Height(14), s.TextColor(s.Palette.TextMuted))
-		slider := ui.SliderBase(options.Opacity, 0, 100, ui.SliderOptions{Step: 1}).
-			Style(s.Grow(1), s.MinWidth(40), s.MaxWidth(160), s.Height(18), s.PaddingX(thumbStyle.Width/2)).
-			FocusRing(true).Label(options.OpacityLabel).Tooltip(options.OpacityLabel)
-		before := options.Opacity.Peek()
-		ui.Watch(options.Opacity.Get, func(value, _ float64) {
-			slider.Repaint()
-			if value != before {
-				before = value
-				if options.OnOpacityChange != nil {
-					options.OnOpacityChange(value)
-				}
-			}
-		})
-		slider.Draw(func(p *ui.Painter, r ui.Rect) {
-			track := ui.Rect{X: r.X, Y: r.Y + (r.H-trackStyle.Height)/2, W: r.W, H: trackStyle.Height}
-			p.Fill(track, styleColor(trackStyle.Fill), trackStyle.Radius)
-			p.Border(track, styleColor(trackStyle.Border), trackStyle.BorderWidth, trackStyle.Radius)
-			thumb := ui.Rect{X: r.X + max(0, r.W-thumbStyle.Width)*float32(options.Opacity.Peek()/100),
-				Y: r.Y + (r.H-thumbStyle.Height)/2, W: thumbStyle.Width, H: thumbStyle.Height}
-			p.Fill(thumb, styleColor(thumbStyle.Fill), thumbStyle.Radius)
-			p.Border(thumb, styleColor(thumbStyle.Border), thumbStyle.BorderWidth, thumbStyle.Radius)
-		})
-		ui.Row().Style(s.Width(32), s.Shrink(0), s.Justify(s.End)).Children(func() {
-			styledText(ui.Text(func() string { return fmt.Sprintf("%.0f%%", options.Opacity.Get()) }), k.style("previewToolbarTitle"))
-		})
-	})
-}
-
-func (k Kit) viewerMagnification(c *ui.Context, zoom ViewerMagnification) {
-	ui.Row().Style(s.Shrink(0), s.Gap(4), s.Align(s.Center)).Children(func() {
-		scale := func() float32 {
-			if zoom.Scale == nil {
-				return 1
-			}
-			return controls.BoundMagnification(zoom.Scale())
-		}
-		fitted := func() bool { return zoom.Fit != nil && zoom.Fit() }
-		unselected := func() bool { return false }
-		disabled := func() bool { return zoom.Change == nil }
-		labels := zoom.Labels
-		k.previewButton(c, labels.Out, "", previewMinus, unselected, func() bool { return scale() <= .1 || disabled() }).
-			OnClick(func() { zoom.Change(controls.BoundMagnification(scale() * .8)) })
-		ui.Row().Style(s.Width(35), s.Align(s.Center), s.Justify(s.Center)).Children(func() {
-			styledText(ui.Text(func() string {
-				if fitted() {
-					return labels.FitLabel
-				}
-				return fmt.Sprintf("%.0f%%", float64(scale())*100)
-			}), k.style("previewToolbarTitle"))
-		})
-		k.previewButton(c, labels.In, "", previewPlus, unselected, func() bool { return scale() >= 8 || disabled() }).
-			OnClick(func() { zoom.Change(controls.BoundMagnification(scale() * 1.25)) })
-		k.previewButton(c, labels.Fit, "", previewFit, fitted, disabled).OnClick(func() { zoom.Change(0) })
-		k.previewButton(c, labels.Actual, "100%", nil, unselected, disabled).OnClick(func() { zoom.Change(1) })
-	})
 }

@@ -39,6 +39,14 @@ theme. Load this preset after the generic scrollbar stylesheet so it can set
 the theme's default thumb color while individual views keep their own scrollbar
 styles.
 
+Opt into capability report and disabled fieldset styles with
+`@deziro/ui-react/styles/capability-status.css`. Apply
+`data-deziro-capability-report` to a report that can contain a definition list,
+`data-deziro-capability-boundary` to a fieldset, and
+`data-deziro-capability-reason` to its accompanying explanation. The document
+or nearest theme supplies the colors. The host supplies the labels, platform
+state and native fieldset behavior.
+
 `Field` applies the scoped defaults for a labelled input. Use `FieldView`
 when your form supplies the layout classes or an adjacent action, such as a
 file picker. The shared field still associates its label, description and

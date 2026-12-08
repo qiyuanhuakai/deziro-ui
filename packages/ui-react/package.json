@@ -73,6 +73,7 @@
       "import": "./dist/patterns.js",
       "default": "./dist/patterns.js"
     },
+    "./styles/capability-status.css": "./dist/styles/capability-status.css",
     "./styles/core.css": "./dist/styles/core.css",
     "./styles/field.css": "./dist/styles/field.css",
     "./styles/preset-menu.css": "./dist/styles/preset-menu.css",

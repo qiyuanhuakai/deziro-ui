@@ -1,0 +1,15 @@
+[data-deziro-capability-report] {
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border-color, var(--text-secondary, var(--deziro-border)));
+  color: var(--text-primary, var(--deziro-text));
+  font-size: 12px;
+  line-height: 1.6;
+}
+[data-deziro-capability-report] p + p, [data-deziro-capability-report] dl { margin-top: 8px; }
+[data-deziro-capability-report] dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; }
+[data-deziro-capability-report] dd { overflow-wrap: anywhere; }
+[data-deziro-capability-boundary] { border: 0; padding: 0; margin: 0; min-width: 0; }
+[data-deziro-capability-boundary]:disabled { opacity: .55; }
+[data-deziro-capability-boundary]:disabled .key-group { pointer-events: none; }
+[data-deziro-capability-reason] { color: var(--text-secondary, var(--deziro-muted)); font-size: 12px; padding: 8px 0; line-height: 1.6; }

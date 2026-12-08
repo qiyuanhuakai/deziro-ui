@@ -22,5 +22,14 @@ if (!fieldRules.length || controlPaint.slice(offset).trim()) {
 
 await cp(new URL("../src/styles", import.meta.url), new URL("../dist/styles", import.meta.url), { recursive: true });
 await writeFile(new URL("../dist/styles/field.css", import.meta.url), fieldRules.join("\n\n") + "\n");
+const capabilityStyle = await readFile(new URL("../src/styles/capability-status.css", import.meta.url), "utf8");
+const legacyWaylandStyle = capabilityStyle
+  .replaceAll("[data-deziro-capability-report]", ".wayland-capabilities")
+  .replaceAll("[data-deziro-capability-boundary]", ".native-feature-boundary")
+  .replaceAll("[data-deziro-capability-reason]", ".native-feature-reason")
+  .replaceAll("var(--text-secondary, var(--deziro-border))", "var(--text-secondary)")
+  .replaceAll("var(--text-primary, var(--deziro-text))", "var(--text-primary)")
+  .replaceAll("var(--text-secondary, var(--deziro-muted))", "var(--text-secondary)");
+await writeFile(new URL("../dist/styles/components/wayland.css", import.meta.url), legacyWaylandStyle);
 await cp(new URL("../src/recipes", import.meta.url), new URL("../dist/recipes", import.meta.url), { recursive: true });
 await copyFile(new URL("../src/base.css", import.meta.url), new URL("../dist/base.css", import.meta.url));

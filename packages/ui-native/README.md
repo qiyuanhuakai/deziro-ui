@@ -31,6 +31,9 @@ technology, and prevents copying its contents.
 Tab enters the selected radio and arrow keys skip disabled choices.
 `controls.RadioGroup` accepts optional appearance callbacks for hosts with
 their own labels and paint, while preserving the same focus and selection.
+`kit.Checkbox` applies local theme paint to a boolean input. It supports
+a caller-supplied disabled state and keeps one keyboard focus target for
+the mark and label.
 
 The scoped `controls.Kit` applies the same menu paint and interaction to
 `Menu` and `ContextMenu`. Set `MenuChoice.Children` on a branch and use

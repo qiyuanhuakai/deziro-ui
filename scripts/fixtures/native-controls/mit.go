@@ -873,6 +873,7 @@ func verifyProjectPreferences() {
 func verifyExportChoices() {
 	kit := controls.NewKit(theme.Select("light"), false)
 	format, changes := ui.NewSignal("pdf"), 0
+	overwrite, confirmed := ui.NewSignal(false), 0
 	view := ui.NewTester(func() {
 		c := ui.Current()
 		ui.Column().Children(func() {
@@ -885,12 +886,19 @@ func verifyExportChoices() {
 				},
 				OnChange: func() { changes++ },
 			})
+			kit.Checkbox(c, overwrite, controls.CheckboxOptions{
+				Label: "Replace previous export", Disabled: func() bool { return format.Get() != "svg" },
+				OnChange: func() { confirmed++ },
+			})
 			kit.Button(c, controls.ButtonOptions{Label: "Start export"})
 		})
 	}, 340, 160)
 	view.Key(0, ui.KeyTab)
 	if !view.Focused("PDF") {
 		panic("Tab did not enter the selected radio")
+	}
+	if info, ok := view.AccessByRole(ui.RoleCheckBox, "Replace previous export"); !ok || !info.Disabled || info.Checked {
+		panic(fmt.Sprintf("Checkbox did not reflect the caller's disabled state: %+v", info))
 	}
 	view.Key(0, ui.KeyRight)
 	if info, ok := view.AccessByRole(ui.RoleRadio, "SVG"); !ok || !info.Focused || !info.Checked || format.Peek() != "svg" || changes != 1 {
@@ -900,10 +908,18 @@ func verifyExportChoices() {
 		panic(fmt.Sprintf("Disabled radio became selectable: %+v", info))
 	}
 	view.Key(0, ui.KeyTab)
-	if !view.Focused("Start export") {
-		panic("Radio choices created multiple Tab stops")
+	if !view.Focused("Replace previous export") {
+		panic("Radio choices created multiple Tab stops or left the enabled checkbox unreachable")
 	}
-	fmt.Println("Verified Native export radio group arrows, single Tab stop and disabled option")
+	view.Key(0, ui.KeySpace)
+	if info, ok := view.AccessByRole(ui.RoleCheckBox, "Replace previous export"); !ok || !info.Checked || !overwrite.Peek() || confirmed != 1 {
+		panic(fmt.Sprintf("Space did not activate the checkbox once: %+v", info))
+	}
+	view.Key(0, ui.KeyTab)
+	if !view.Focused("Start export") {
+		panic("Checkbox created multiple Tab stops")
+	}
+	fmt.Println("Verified Native export choices and overwrite checkbox with keyboard, disabled state and one Tab stop each")
 }
 
 func verifyScopes() {

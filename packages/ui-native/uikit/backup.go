@@ -93,38 +93,38 @@ func (k Kit) BackupChoices(c *ui.Context, label string, selected *ui.Signal[stri
 
 // BackupReplaceConfirmation is the explicit opt-in before replacing clipboard history.
 func (k Kit) BackupReplaceConfirmation(c *ui.Context, checked *ui.Signal[bool], label string, disabled bool) ui.Element {
-	rest, selected := k.style("backupReplaceConfirmation"), k.style("backupReplaceConfirmationChecked")
-	row := ui.CheckboxBase(checked).Label(label).Disabled(disabled).FocusRing(true).
-		Style(style.Width(style.Fill), style.Align(style.Center), style.Cursor(actionCursor(disabled)),
+	return controls.Checkbox(checked, controls.CheckboxOptions{Label: label, Disabled: func() bool { return disabled }}, func(row ui.Element) {
+		rest, selected := k.style("backupReplaceConfirmation"), k.style("backupReplaceConfirmationChecked")
+		row.Style(style.Width(style.Fill), style.Align(style.Center),
 			style.MinHeight(rest.MinHeight), style.MarginBottom(rest.MarginBottom), style.Gap(rest.ColumnGap),
 			widgetStatePaint(style.Checked, selected))
-	paint(row, rest)
-	k.animatePaint(row, rest)
-	row.Children(func() {
-		mark, checkedMark := k.style("backupReplaceMark"), k.style("backupReplaceMarkChecked")
-		box := ui.Box().Style(style.Width(mark.Width), style.Height(mark.Height), style.Shrink(0),
-			style.Align(style.Center), style.Justify(style.Center)).PassThrough(true)
-		paint(box, mark).Style(style.Dynamic(func() style.Attr {
-			if checked.Get() {
-				return widgetPaint(checkedMark)
-			}
-			return style.Hover(widgetPaint(k.style("backupReplaceMarkHover")))
-		}))
-		k.animatePaint(box, mark)
-		box.Children(func() {
-			ui.Show(checked, func() {
-				ui.Icon(backupConfirmationCheck).Style(style.Width(12), style.Height(12), style.TextColor(styleColor(checkedMark.Text))).
-					PassThrough(true)
+		paint(row, rest)
+		k.animatePaint(row, rest)
+		row.Children(func() {
+			mark, checkedMark := k.style("backupReplaceMark"), k.style("backupReplaceMarkChecked")
+			box := ui.Box().Style(style.Width(mark.Width), style.Height(mark.Height), style.Shrink(0),
+				style.Align(style.Center), style.Justify(style.Center)).PassThrough(true)
+			paint(box, mark).Style(style.Dynamic(func() style.Attr {
+				if checked.Get() {
+					return widgetPaint(checkedMark)
+				}
+				return style.Hover(widgetPaint(k.style("backupReplaceMarkHover")))
+			}))
+			k.animatePaint(box, mark)
+			box.Children(func() {
+				ui.Show(checked, func() {
+					ui.Icon(backupConfirmationCheck).Style(style.Width(12), style.Height(12), style.TextColor(styleColor(checkedMark.Text))).
+						PassThrough(true)
+				})
 			})
+			text(c, label, rest).Style(style.Grow(1), style.TextColor(func() style.Color {
+				if checked.Get() {
+					return styleColor(selected.Text)
+				}
+				return styleColor(rest.Text)
+			})).PassThrough(true)
 		})
-		text(c, label, rest).Style(style.Grow(1), style.TextColor(func() style.Color {
-			if checked.Get() {
-				return styleColor(selected.Text)
-			}
-			return styleColor(rest.Text)
-		})).PassThrough(true)
 	})
-	return row
 }
 
 var backupConfirmationCheck = icon("Check")

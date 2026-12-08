@@ -127,3 +127,13 @@ first candidate remained showing when the scope switched from dark to light,
 and focus stayed in **Filter records**. Pressing `1` committed `你好` to the
 fixture signal and AT-SPI text. The same run exercised the nested menu and
 dialog and confirmed Escape returned focus to **Actions**.
+
+## Published v0.6.2 repeat
+
+Both native Wayland checks passed again using one independent binary linked
+to published Native and Presets `v0.6.2`, with no Go module replacements.
+GNOME Orca announced both controls and synthesized 584,298 bytes of PCM.
+Sway showed the five Pinyin candidates, retained preedit and focus through
+the theme change, and committed `你好`. The same Sway run exercised the
+nested menu and dialog and verified focus restoration. The fixture SHA-256
+was `cefdf66f459226ae6dffda39ec5d2316901b1b8803bf4e1edfaf7a6dee1634fc`.

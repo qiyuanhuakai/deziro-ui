@@ -93,7 +93,7 @@ func (k Kit) ItemCard(c *ui.Context, options ItemCardOptions) ui.Element {
 						width-appearance.Margin[1]-appearance.Margin[3]-horizontalBorders(appearance))
 				}
 				if len(options.Actions) != 0 {
-					k.compactItemCardActions(c, card, options.Actions, options.First)
+					k.compactItemCardActions(c, card, options.Actions, options.First, options.Selected)
 				}
 			}
 		}

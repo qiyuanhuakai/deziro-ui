@@ -96,17 +96,23 @@ func (k Kit) paintViewerButton(c *ui.Context, button ui.Element, actual bool, ac
 		width = 40
 	}
 	button.Style(style.MinWidth(width), style.Height(26), style.PaddingX(4),
-		style.Align(style.Center), style.Justify(style.Center), style.Dynamic(func() style.Attr {
-			palette := k.Theme(c)
-			primary := active()
-			component := "button"
-			if primary {
-				component = "primaryButton"
-			}
-			contrast := k.recipes != nil && c.Preferences().HighContrast
-			return style.Of(style.Radius(k.componentRadius(component, palette.Radius)),
-				interactivePaint(controlState{}, func(state controlState) style.Attr {
-					return k.buttonPaint(palette, component, primary, false, contrast, state)
-				}))
-		}))
+		style.Align(style.Center), style.Justify(style.Center), k.ActionButtonPaint(c, active))
+}
+
+// ActionButtonPaint applies the scoped button or primary button recipe to an
+// existing action. The host owns its geometry, content, role, and callbacks.
+func (k Kit) ActionButtonPaint(c *ui.Context, active func() bool) style.Attr {
+	return style.Dynamic(func() style.Attr {
+		palette := k.Theme(c)
+		primary := active != nil && active()
+		component := "button"
+		if primary {
+			component = "primaryButton"
+		}
+		contrast := k.recipes != nil && c.Preferences().HighContrast
+		return style.Of(style.Radius(k.componentRadius(component, palette.Radius)),
+			interactivePaint(controlState{}, func(state controlState) style.Attr {
+				return k.buttonPaint(palette, component, primary, false, contrast, state)
+			}))
+	})
 }

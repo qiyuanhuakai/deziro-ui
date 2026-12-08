@@ -5,8 +5,18 @@ import (
 
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
+
+// WithCardActionTheme uses the scoped button recipes on history card actions.
+// The card and toolbars keep their catalog geometry. An optional keyboardFocus
+// exposes the selected compact card's actions while its viewport holds focus.
+func (k Kit) WithCardActionTheme(recipe controls.Kit, keyboardFocus func() bool) Kit {
+	k.cardActionTheme, k.cardActionFocus = &recipe, keyboardFocus
+	return k
+}
 
 // HistoryCardActions draws inline or compact card actions using the matching theme styles.
 func (k Kit) HistoryCardActions(c *ui.Context, actions []HeaderAction, compact bool) ui.Element {
@@ -14,92 +24,95 @@ func (k Kit) HistoryCardActions(c *ui.Context, actions []HeaderAction, compact b
 }
 
 func (k Kit) ItemCardActions(c *ui.Context, actions []HeaderAction, compact bool) ui.Element {
-	return k.itemCardActions(c, ui.Row(), actions, compact, func() bool { return false })
+	return patterns.CardActions(cardActions(actions), k.cardActionAppearance(c, actions, compact))
 }
 
-func (k Kit) compactItemCardActions(c *ui.Context, card ui.Element, actions []HeaderAction, first bool) {
+func (k Kit) compactItemCardActions(c *ui.Context, card ui.Element, actions []HeaderAction, first, selected bool) {
 	anchor := k.style("historyActionsCompactAnchor")
 	top := anchor.Top
 	if first {
 		top = max(top, -4)
 	}
-	row := ui.Row().Style(s.Position(s.Absolute), s.Right(anchor.Right), s.Top(top)).PassThrough(true)
-	cardHovered, toolbarHovered, focusVisible := ui.NewSignal(false), ui.NewSignal(false), ui.NewSignal(false)
-	card.OnHover(cardHovered.Set).OnFocus(func(focused bool) {
-		focusVisible.Set(focused && card.FocusVisible())
-	})
-	row.OnHover(toolbarHovered.Set)
-	visible := func() bool { return cardHovered.Get() || toolbarHovered.Get() || focusVisible.Get() }
-	hidden := k.style("historyActionsCompact").TranslateY
-	k.itemCardActions(c, row, actions, true, func() bool { return !visible() }).Style(
-		s.Opacity(func() float32 {
-			if visible() {
-				return 1
-			}
-			return 0
-		}),
-		s.Y(func() float32 {
-			if visible() {
-				return 0
-			}
-			return hidden
-		}),
-		ui.Animate(&ui.Transition{
-			Opacity: true, Pose: true,
-			Animation: ui.Animation{Duration: time.Duration(k.palette().TransitionMs) * time.Millisecond},
-		}),
-	)
+	var keyboardFocus func() bool
+	if selected {
+		keyboardFocus = k.cardActionFocus
+	}
+	patterns.CompactCardActions(card, cardActions(actions), patterns.CardActionOverlay{
+		Top: top, Right: anchor.Right, HiddenOffset: k.style("historyActionsCompact").TranslateY,
+		Transition: time.Duration(k.palette().TransitionMs) * time.Millisecond,
+		KeepFocus:  k.cardActionTheme != nil, KeyboardFocus: keyboardFocus,
+	}, k.cardActionAppearance(c, actions, true))
 }
 
-func (k Kit) itemCardActions(c *ui.Context, row ui.Element, actions []HeaderAction, compact bool, fading func() bool) ui.Element {
-	group, widget := "historyActions", "historyAction"
-	iconWidget := "historyActionIcon"
+func cardActions(actions []HeaderAction) []patterns.CardAction {
+	result := make([]patterns.CardAction, len(actions))
+	for index, action := range actions {
+		result[index] = patterns.CardAction{
+			Label: action.Label, Selected: action.Active, Disabled: action.Disabled, OnActivate: action.Run,
+		}
+	}
+	return result
+}
+
+func (k Kit) cardActionAppearance(c *ui.Context, actions []HeaderAction, compact bool) patterns.CardActionsAppearance {
+	group, widget, iconWidget := "historyActions", "historyAction", "historyActionIcon"
 	if compact {
 		group, widget, iconWidget = "historyActionsCompact", "historyActionCompact", "historyActionCompactIcon"
 	}
-	style, glyph := k.style(group), k.style(iconWidget)
-	style.Opacity = 1
+	groupStyle, glyph := k.style(group), k.style(iconWidget)
+	groupStyle.Opacity = 1
 	duration := time.Duration(k.palette().TransitionMs) * time.Millisecond
-	return paint(row.Style(s.Gap(style.ColumnGap), s.Align(s.Center)), style).Children(func() {
-		for _, action := range actions {
+	return patterns.CardActionsAppearance{
+		HandleEnter: true,
+		Row:         func(row ui.Element) { paint(row.Style(s.Gap(groupStyle.ColumnGap), s.Align(s.Center)), groupStyle) },
+		Button: func(button ui.Element, index int) {
+			action := actions[index]
 			geometry := k.style(widget)
-			disabled := func() bool { return action.Disabled || fading() }
-			button := ui.ButtonBase().Label(action.Label).Tooltip(action.Label).Disabled(disabled).AccessSelected(action.Active).FocusRing(true).
-				Style(s.Width(geometry.Width), s.Height(geometry.Height), s.Cursor(func() s.CursorShape { return actionCursor(disabled()) }))
-			name := widget
-			if action.Active {
-				name += "Active"
-			}
-			style := geometry
-			if _, exists := k.widgets[name]; exists || compact {
-				style = k.style(name)
-			} else if action.Active {
-				style.Fill, style.Border = rgba(c.Theme().Selection), rgba(c.Theme().Accent)
-			}
-			attributes := func(widget theme.WidgetStyle) s.Attr {
-				return s.Of(widgetPaint(widget), s.X(widget.TranslateX), s.Y(widget.TranslateY), s.TextColor(styleColor(widget.Text)))
-			}
-			paint(button, style).Style(attributes(style))
-			if !action.Disabled {
-				k.interactive(c, button, style, action.Active)
-				if _, exists := k.widgets[name+"Hover"]; exists || compact {
-					button.Style(s.Hover(attributes(k.style(name + "Hover"))))
-				}
-				if _, exists := k.widgets[name+"Pressed"]; exists {
-					button.Style(s.Pressed(attributes(k.style(name + "Pressed"))))
-				}
+			button.Style(s.Width(geometry.Width), s.Height(geometry.Height))
+			var caption func()
+			if k.cardActionTheme != nil {
+				button.Style(s.Align(s.Center), s.Justify(s.Center),
+					k.cardActionTheme.ActionButtonPaint(c, func() bool { return action.Active }))
+				caption = func() { ui.Text(action.Label).PassThrough(true) }
+			} else {
+				captionStyle := k.paintCardAction(c, button, action, geometry, widget, compact)
+				caption = func() { text(c, action.Label, captionStyle) }
 			}
 			button.Style(ui.Animate(&ui.Transition{Colors: true, Pose: true, Animation: ui.Animation{Duration: duration}}))
 			button.Children(func() {
 				if image := headerIcons[action.Icon]; image != nil {
 					ui.Icon(image).Style(s.Width(glyph.Width), s.Height(glyph.Height)).PassThrough(true)
 				} else {
-					text(c, action.Label, style)
+					caption()
 				}
 			})
-			if action.Run != nil {
-				button.OnClick(action.Run)
-			}
+		},
+	}
+}
+
+func (k Kit) paintCardAction(c *ui.Context, button ui.Element, action HeaderAction, geometry theme.WidgetStyle, widget string, compact bool) theme.WidgetStyle {
+	name := widget
+	if action.Active {
+		name += "Active"
+	}
+	style := geometry
+	if _, exists := k.widgets[name]; exists || compact {
+		style = k.style(name)
+	} else if action.Active {
+		style.Fill, style.Border = rgba(c.Theme().Selection), rgba(c.Theme().Accent)
+	}
+	attributes := func(widget theme.WidgetStyle) s.Attr {
+		return s.Of(widgetPaint(widget), s.X(widget.TranslateX), s.Y(widget.TranslateY), s.TextColor(styleColor(widget.Text)))
+	}
+	paint(button, style).Style(attributes(style))
+	if !action.Disabled {
+		k.interactive(c, button, style, action.Active)
+		if _, exists := k.widgets[name+"Hover"]; exists || compact {
+			button.Style(s.Hover(attributes(k.style(name + "Hover"))))
 		}
-	})
+		if _, exists := k.widgets[name+"Pressed"]; exists {
+			button.Style(s.Pressed(attributes(k.style(name + "Pressed"))))
+		}
+	}
+	return style
 }

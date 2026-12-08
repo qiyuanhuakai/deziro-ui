@@ -7,6 +7,7 @@ import (
 
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
@@ -21,6 +22,8 @@ type Kit struct {
 	hotkeyPlatform       string
 	floatingTheme        string
 	backdropPower        float64
+	cardActionTheme      *controls.Kit
+	cardActionFocus      func() bool
 }
 
 // NewKit sets a palette and a catalog of widget styles supplied by the caller.

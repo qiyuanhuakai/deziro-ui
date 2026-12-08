@@ -47,6 +47,11 @@ backdrop dismissal. The caller decides when a confirmed action closes.
 or blur. Bind its read-only predicate to pending saves. The caller validates,
 normalizes and persists the committed value.
 
+`patterns.CardActions` and `patterns.CompactCardActions` render action triggers
+with an optional focus-aware overlay. The host supplies the row actions and
+their geometry. `kit.ActionButtonPaint` supplies portable themed paint for an
+existing action button.
+
 `kit.ViewerToolbar` draws a named toolbar with momentary or selected
 actions, an optional opacity slider, and magnification controls. The
 toolbar stacks magnification below the title and actions on narrow

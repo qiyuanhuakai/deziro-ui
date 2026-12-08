@@ -16,11 +16,49 @@ $systemNarrator = Join-Path $env:WINDIR 'System32\Narrator.exe'
 if (-not (Test-Path -LiteralPath $systemNarrator -PathType Leaf)) { throw 'Windows Narrator is unavailable' }
 if (Get-Process -Name Narrator -ErrorAction SilentlyContinue) { throw 'Narrator is already running' }
 
-Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
-Add-Type @'
+Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, WindowsBase
+$referenceAssemblies = @(
+    [System.Windows.Automation.AutomationElement].Assembly.Location
+    [System.Windows.Automation.AutomationEventArgs].Assembly.Location
+    [System.Windows.Rect].Assembly.Location
+    [Diagnostics.Process].Assembly.Location
+    [Linq.Enumerable].Assembly.Location
+)
+Add-Type -ReferencedAssemblies $referenceAssemblies -TypeDefinition @'
 using System;
+using System.Collections.Concurrent;
 using System.Text;
 using System.Runtime.InteropServices;
+using System.Windows.Automation;
+
+public sealed class NarratorFocusWitness : IDisposable {
+    private readonly int processId;
+    private readonly ConcurrentDictionary<string, int> events = new ConcurrentDictionary<string, int>(StringComparer.Ordinal);
+    private readonly AutomationFocusChangedEventHandler handler;
+
+    public NarratorFocusWitness(int processId, string[] labels) {
+        this.processId = processId;
+        foreach (string label in labels) events.TryAdd(label, 0);
+        handler = OnFocus;
+        Automation.AddAutomationFocusChangedEventHandler(handler);
+    }
+
+    private void OnFocus(object sender, AutomationFocusChangedEventArgs args) {
+        var item = sender as AutomationElement;
+        if (item == null) return;
+        try {
+            var state = item.Current;
+            if (state.ProcessId != processId || String.IsNullOrEmpty(state.Name) || !events.ContainsKey(state.Name)) return;
+            events.AddOrUpdate(state.Name, 1, (label, count) => count + 1);
+        } catch (ElementNotAvailableException) {
+            // A window can retire its prior accessible element before the observer runs.
+        }
+    }
+
+    public int Count(string label) { return events[label]; }
+    public void Dispose() { Automation.RemoveAutomationFocusChangedEventHandler(handler); }
+}
+
 public static class NarratorKeys {
     [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
     [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hwnd);
@@ -136,6 +174,9 @@ function Read-Recap($Window, [int]$NarratorProcessId) {
 
 $narrator = $null
 $fixture = $null
+$witness = $null
+$labels = @('Composition target', 'Open confirmation', 'Reference action')
+$focusChecks = [ordered]@{}
 try {
     # Use the system shortcut so Windows launches its built-in UIAccess reader.
     [NarratorKeys]::Chord([byte[]]@(0x5B, 0x11, 0x0D))
@@ -145,10 +186,12 @@ try {
     } 'The Windows Narrator process did not start'
 
     $env:DZC_IME_FIXTURE_CONTROL = Join-Path $directory 'control.txt'
+    $env:DZC_NARRATOR_REFERENCE = '1'
     Set-Content -LiteralPath $env:DZC_IME_FIXTURE_CONTROL -Value ''
     $fixture = Start-Process -FilePath (Join-Path $directory 'probe.exe') -PassThru -WindowStyle Hidden `
         -RedirectStandardOutput (Join-Path $directory 'fixture.stdout') `
         -RedirectStandardError (Join-Path $directory 'fixture.stderr')
+    $witness = [NarratorFocusWitness]::new($fixture.Id, [string[]]$labels)
     $handle = Wait-For {
         $fixture.Refresh()
         if ($fixture.HasExited) { throw 'Native fixture exited while opening its window' }
@@ -170,7 +213,7 @@ try {
     [NarratorKeys]::Chord([byte[]]@(0x2D, 0x54))
     Start-Sleep -Milliseconds 750
 
-    foreach ($label in @('Composition target', 'Open confirmation')) {
+    foreach ($label in $labels) {
         $element = Wait-For { Find-Control $window $label } "Native control '$label' is missing"
         if ($label -eq 'Composition target') {
             $element.SetFocus()
@@ -184,12 +227,18 @@ try {
                 ($focused.GetRuntimeId() -join ',') -eq ($element.GetRuntimeId() -join ',')
         } "Native control '$label' was not the global UI Automation keyboard focus" | Out-Null
         "Native keyboard focus verified for '$label'."
+        $focusChecks[$label] = [ordered]@{
+            control_type = $element.Current.ControlType.ProgrammaticName
+            content = $element.Current.IsContentElement
+            control = $element.Current.IsControlElement
+        }
         # Narrator+[ synchronizes its reader cursor to the system focus.
         [NarratorKeys]::Chord([byte[]]@(0x2D, 0xDB))
         Start-Sleep -Milliseconds 200
         # Narrator+Tab asks Narrator to speak the focused control.
         [NarratorKeys]::Chord([byte[]]@(0x2D, 0x09))
-        Start-Sleep -Milliseconds 750
+        # Give the short label and its role time to finish before moving the focus again.
+        Start-Sleep -Milliseconds 1800
     }
 
     if ([NarratorKeys]::GetForegroundWindow() -ne $handle) { throw 'The Native fixture lost foreground' }
@@ -200,14 +249,17 @@ try {
             Select-Object -First 1
     } 'Windows Narrator did not expose its Speech Recap window'
 
-    $labels = @('Composition target', 'Open confirmation')
-    $checks = [ordered]@{ own_window_title = $false; composition_target = $false; open_confirmation = $false; recap_text_length = 0 }
+    $checks = [ordered]@{
+        own_window_title = $false; composition_target = $false; open_confirmation = $false
+        reference_action = $false; recap_text_length = 0
+    }
     try {
         Wait-For {
             $speech = (Read-Recap $recap $narrator.Id) -join "`n"
             $checks.own_window_title = $speech -match '(?i)(?<!\p{L})Windows\s+IME\s+Acceptance(?!\p{L})'
             $checks.composition_target = $speech -match '(?i)(?<!\p{L})Composition\s+target(?!\p{L})'
             $checks.open_confirmation = $speech -match '(?i)(?<!\p{L})Open\s+confirmation(?!\p{L})'
+            $checks.reference_action = $speech -match '(?i)(?<!\p{L})Reference\s+action(?!\p{L})'
             $checks.recap_text_length = $speech.Length
             return $checks.composition_target -and $checks.open_confirmation
         } 'Narrator Speech Recap did not contain both exact Native control labels' | Out-Null
@@ -224,10 +276,15 @@ try {
         narrator_process_id = $narrator.Id
         recap_process_id = $recap.Current.ProcessId
         fixture_process_id = $fixture.Id
-        spoken_labels = $labels
+        spoken_labels = @('Composition target', 'Open confirmation')
     } | ConvertTo-Json | Set-Content -Encoding UTF8 -LiteralPath (Join-Path $directory 'speech-receipt.json')
     'Windows Narrator Speech Recap contains both exact Native control labels.'
 } finally {
+    if ($witness) {
+        foreach ($label in $focusChecks.Keys) { $focusChecks[$label]['focus_changed_events'] = $witness.Count($label) }
+        $witness.Dispose()
+        $focusChecks | ConvertTo-Json | Set-Content -Encoding UTF8 -LiteralPath (Join-Path $directory 'focus-checks.json')
+    }
     if ($fixture -and -not $fixture.HasExited) { Stop-Process -Id $fixture.Id -ErrorAction SilentlyContinue }
     if ($narrator -and -not $narrator.HasExited) { Stop-Process -Id $narrator.Id -ErrorAction SilentlyContinue }
 }

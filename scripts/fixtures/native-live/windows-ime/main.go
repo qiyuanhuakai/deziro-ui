@@ -12,6 +12,7 @@ import (
 )
 
 func main() {
+	narratorReference := os.Getenv("DZC_NARRATOR_REFERENCE") == "1"
 	value := ui.NewSignal("")
 	dark := ui.NewSignal(false)
 	modal := ui.NewSignal(false)
@@ -33,6 +34,10 @@ func main() {
 					}).Children(func() {
 						kit.Field(c, value, controls.FieldOptions{Label: "Composition target", Description: "Windows IME test input"}).AutoFocus()
 						kit.Button(c, controls.ButtonOptions{Label: "Open confirmation"}).OnClick(func() { modal.Set(true) })
+						if narratorReference {
+							ui.ButtonBase().Label("Reference action").Style(style.Height(32)).
+								OnClick(func() { log("reference", "activated") }).Children(func() { ui.Text("Reference action") })
+						}
 						kit.Dialog(c, modal, "IME confirmation", func() {
 							controls.DialogActions(controls.DialogActionsOptions{CancelLabel: "Cancel", ConfirmLabel: "Confirm", FocusCancel: true,
 								OnCancel: func() { modal.Set(false) }, OnConfirm: func() { log("confirmed", "true"); modal.Set(false) }}, controls.DialogActionsAppearance{})

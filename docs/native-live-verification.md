@@ -44,8 +44,10 @@ The isolated [`windows-narrator` verification](https://github.com/qiyuanhuakai/d
 built the fixture against the published Native `v0.6.2` module. Microsoft's
 Narrator process owned the Speech Recap window. Its recap contained the
 fixture window title and the spoken **Composition target** edit label.
-The **Open confirmation** button label did not appear and still requires
-speech acceptance. The Windows 11 ARM64 runs did not reach speech capture.
+The [physical Tab follow-up](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47981666807)
+also confirmed both controls' exact global UI Automation focused runtime IDs.
+The **Open confirmation** button label again did not appear. The Windows 11
+ARM64 runs did not reach speech capture.
 
 The [Linux Native acceptance record](native-linux-acceptance.md) covers actual
 GTK preedit and AT-SPI on isolated X11 and Sway sessions.

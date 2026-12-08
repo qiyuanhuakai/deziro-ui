@@ -3,6 +3,7 @@ package uikit
 import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
@@ -57,18 +58,34 @@ type HeaderOptions struct {
 }
 
 func (k Kit) Header(c *ui.Context, options HeaderOptions) {
-	style := k.style("header")
-	paint(ui.Column().Style(s.Gap(style.RowGap)), style).Children(func() {
+	k.drawHeader(func(style theme.WidgetStyle) {
 		if options.Chrome == nil {
 			k.headerToolbar(c, HeaderChrome{Title: options.Title, Draggable: options.Draggable, Back: options.Back, Actions: options.Actions}, style)
 		} else {
 			ui.Dynamic(func() { k.headerToolbar(c, options.Chrome(), style) })
 		}
+	}, func() {
 		if options.ShowSearch == nil {
 			k.ClipboardSearch(c, options)
 		} else {
 			ui.Show(options.ShowSearch, func() { k.ClipboardSearch(c, options) })
 		}
+	})
+}
+
+// HeaderWithBody keeps the compatibility shell paint while the caller owns
+// the controls beneath the window toolbar.
+func (k Kit) HeaderWithBody(c *ui.Context, chrome func() HeaderChrome, body func()) {
+	k.drawHeader(func(style theme.WidgetStyle) {
+		ui.Dynamic(func() { k.headerToolbar(c, chrome(), style) })
+	}, body)
+}
+
+func (k Kit) drawHeader(toolbar func(theme.WidgetStyle), body func()) {
+	style := k.style("header")
+	paint(ui.Column().Style(s.Gap(style.RowGap)), style).Children(func() {
+		toolbar(style)
+		body()
 	})
 }
 
@@ -170,16 +187,40 @@ func (k Kit) ClipboardSearch(c *ui.Context, options HeaderOptions) {
 	if options.Query == nil {
 		return
 	}
-	style := k.style("headerSearch")
-	paint(ui.Column(), style).Style(s.MarginTop(style.MarginTop)).Children(func() {
-		k.searchField(c, options, "header")
+	appearance := k.ClipboardSearchAppearance(c)
+	frame := ui.Column()
+	appearance.Frame(frame)
+	frame.Children(func() {
+		controls.SearchField(options.Query, searchOptions(options), appearance.Field)
 		if len(options.Filters) == 0 || options.Filter == nil {
 			return
 		}
-		filters := k.style("headerFilters")
-		paint(ui.Row().Style(s.Overflow(s.ScrollX), s.Width(s.Percent(100)), s.Gap(filters.ColumnGap), s.Align(s.Center)), filters).Children(func() {
-			for _, filter := range options.Filters {
-				selected := func() bool { return options.Filter.Get() == filter.ID }
+		filters := make([]controls.FilterOption, len(options.Filters))
+		for index, filter := range options.Filters {
+			filters[index] = controls.FilterOption{ID: filter.ID, Label: filter.Label}
+		}
+		controls.FilterGroup(options.Filter, filters, appearance.Filters)
+	})
+}
+
+type ClipboardSearchAppearance struct {
+	Frame   func(ui.Element)
+	Field   controls.SearchFieldAppearance
+	Filters controls.FilterGroupAppearance
+}
+
+// ClipboardSearchAppearance adapts the existing desktop paint to the shared
+// search field and filter group.
+func (k Kit) ClipboardSearchAppearance(c *ui.Context) ClipboardSearchAppearance {
+	frame, filters := k.style("headerSearch"), k.style("headerFilters")
+	return ClipboardSearchAppearance{
+		Frame: func(element ui.Element) {
+			paint(element, frame).Style(s.MarginTop(frame.MarginTop))
+		},
+		Field: k.searchFieldAppearance("header"),
+		Filters: controls.FilterGroupAppearance{
+			Group: func(row ui.Element) { paint(row.Style(s.Gap(filters.ColumnGap)), filters) },
+			Choice: func(button ui.Element, filter controls.FilterOption, selected func() bool) {
 				style, active := k.style("headerFilter"), k.style("headerFilterSelected")
 				appearance := func() theme.WidgetStyle {
 					if selected() {
@@ -187,7 +228,6 @@ func (k Kit) ClipboardSearch(c *ui.Context, options HeaderOptions) {
 					}
 					return style
 				}
-				button := ui.ButtonBase().Label(filter.Label).AccessSelected(selected).Style(s.Cursor(s.CursorPointer))
 				k.animatePaint(button, style)
 				button.Style(s.Dynamic(func() s.Attr {
 					current, palette := appearance(), c.Theme()
@@ -203,16 +243,10 @@ func (k Kit) ClipboardSearch(c *ui.Context, options HeaderOptions) {
 						s.Pressed(s.Background(fill.Mix(palette.Selection, .8))))
 				})).Children(func() {
 					text(c, filter.Label, style).Style(s.TextColor(func() s.Color { return styleColor(appearance().Text) }))
-				}).OnClick(func() {
-					if selected() {
-						options.Filter.Set("")
-					} else {
-						options.Filter.Set(filter.ID)
-					}
 				})
-			}
-		})
-	})
+			},
+		},
+	}
 }
 
 // CharacterSearch draws an accessible field for finding emoji and Unicode symbols.
@@ -222,45 +256,32 @@ func (k Kit) CharacterSearch(c *ui.Context, query *ui.Signal[string], label stri
 	}
 }
 
-func (k Kit) searchField(c *ui.Context, options HeaderOptions, prefix string) *ui.TextInputElement {
-	var input *ui.TextInputElement
+func searchOptions(options HeaderOptions) controls.SearchFieldOptions {
+	return controls.SearchFieldOptions{
+		Label: options.Placeholder, Placeholder: options.Placeholder,
+		Focus: options.FocusQuery, OnEdit: options.OnQueryEdit, OnKey: options.OnQueryKey,
+		OnFocus: options.QueryFocus, Popup: options.QueryPopup,
+	}
+}
+
+func (k Kit) searchField(_ *ui.Context, options HeaderOptions, prefix string) *ui.TextInputElement {
+	return controls.SearchField(options.Query, searchOptions(options), k.searchFieldAppearance(prefix))
+}
+
+func (k Kit) searchFieldAppearance(prefix string) controls.SearchFieldAppearance {
 	field := k.style(prefix + "Input")
-	ui.Box().Style(s.Height(field.Height)).Children(func() {
-		input = ui.TextInputBase(options.Query).Placeholder(options.Placeholder)
-		fieldElement := input.Element.Label(options.Placeholder).Style(s.Width(s.Percent(100)), s.Height(s.Percent(100)))
-		placeholder := k.style(prefix + "InputPlaceholder")
-		styledText(paintTextField(fieldElement, field), field).Style(s.PlaceholderColor(styleColor(placeholder.Text)))
-		if options.OnQueryKey != nil {
-			input.OnTextKey(options.OnQueryKey)
-		}
-		if options.QueryFocus != nil {
-			input.OnFocus(options.QueryFocus)
-		}
-		if options.FocusQuery != nil {
-			ui.Watch(options.FocusQuery.Get, func(focus, _ bool) {
-				if focus {
-					input.Focus()
-					options.FocusQuery.Set(false)
-				}
-			})
-		}
-		if options.OnQueryEdit != nil {
-			type edit struct {
-				text      string
-				composing bool
-			}
-			ui.Watch(func() edit { return edit{options.Query.Get(), input.Composing()} },
-				func(value, _ edit) { options.OnQueryEdit(value.composing) })
-		}
-		icon := k.style(prefix + "InputIcon")
-		if prefix == string(TagContentsSearch) {
-			icon.Left = max(0, icon.Left-3)
-		}
-		ui.Icon(headerIcons["search"]).Style(s.Position(s.Absolute), s.Left(icon.Left), s.Top((field.Height-icon.Height)/2),
-			s.Width(icon.Width), s.Height(icon.Height), s.TextColor(styleColor(icon.Text))).PassThrough(true)
-		if options.QueryPopup != nil {
-			options.QueryPopup(fieldElement)
-		}
-	})
-	return input
+	placeholder, icon := k.style(prefix+"InputPlaceholder"), k.style(prefix+"InputIcon")
+	if prefix == string(TagContentsSearch) {
+		icon.Left = max(0, icon.Left-3)
+	}
+	return controls.SearchFieldAppearance{
+		Frame: func(box ui.Element) { box.Style(s.Height(field.Height)) },
+		Input: func(element ui.Element) {
+			styledText(paintTextField(element, field), field).Style(s.PlaceholderColor(styleColor(placeholder.Text)))
+		},
+		Icon: func() {
+			ui.Icon(headerIcons["search"]).Style(s.Position(s.Absolute), s.Left(icon.Left), s.Top((field.Height-icon.Height)/2),
+				s.Width(icon.Width), s.Height(icon.Height), s.TextColor(styleColor(icon.Text))).PassThrough(true)
+		},
+	}
 }

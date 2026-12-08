@@ -35,6 +35,12 @@ their own labels and paint, while preserving the same focus and selection.
 a caller-supplied disabled state and keeps one keyboard focus target for
 the mark and label.
 
+`kit.SearchField` binds caller-owned text and returns the native editor.
+Use `OnEdit` to defer queries during IME composition and `Popup` to anchor
+suggestions to the field. `kit.FilterGroup` binds an exclusive filter to a
+separate signal. Activating the selected option clears the filter. Both
+controls take their paint from the current kit.
+
 The scoped `controls.Kit` applies the same menu paint and interaction to
 `Menu` and `ContextMenu`. Set `MenuChoice.Children` on a branch and use
 the callback for the selected leaf ID. Call `ContextMenu` with an existing

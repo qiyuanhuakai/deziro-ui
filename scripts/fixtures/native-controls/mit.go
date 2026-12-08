@@ -106,11 +106,67 @@ func main() {
 	verifyControlledDisclosure()
 	verifyVirtualList()
 	verifyRadialMenu()
+	verifySearchField()
 	verifySearchablePicker()
 	verifyAnchoredPicker()
 	verifyStatusActions()
 	verifyItemCard()
 	verifyRecipe()
+}
+
+func verifySearchField() {
+	kit := controls.NewKit(theme.Select("light"), false)
+	query, selected, focus := ui.NewSignal("Draft"), ui.NewSignal(""), ui.NewSignal(false)
+	var composing, focused bool
+	var commits int
+	view := ui.NewTester(func() {
+		c := ui.Current()
+		kit.Scope(c).Children(func() {
+			kit.SearchField(c, query, controls.SearchFieldOptions{
+				Label: "Find a drawing", Placeholder: "Search project files", Focus: focus,
+				OnEdit:  func(active bool) { composing = active },
+				OnFocus: func(active bool) { focused = active },
+				OnKey: func(event ui.TextKey) bool {
+					if event.Key != ui.KeyEnter || composing {
+						return false
+					}
+					commits++
+					return true
+				},
+			})
+			kit.FilterGroup(c, selected, []controls.FilterOption{
+				{ID: "sketch", Label: "Sketches"}, {ID: "plan", Label: "Plans"},
+			})
+		})
+	}, 320, 140)
+	focus.Set(true)
+	view.Frame()
+	if !focused || !view.Focused("Find a drawing") || focus.Peek() {
+		panic("search field did not consume and apply the caller's focus request")
+	}
+	view.Key(0, ui.KeyEnd)
+	view.Compose("中文", 2)
+	if !composing || query.Peek() != "Draft" {
+		panic("search field lost or prematurely committed the preedit")
+	}
+	view.Type("中文")
+	view.Key(0, ui.KeyEnter)
+	if composing || query.Peek() != "Draft中文" || commits != 1 {
+		panic("search field did not preserve the committed text and Enter action")
+	}
+	view.Key(0, ui.KeyTab)
+	if focused || !view.Focused("Sketches") {
+		panic("search filter was not available in the keyboard focus order")
+	}
+	view.Key(0, ui.KeySpace)
+	info, found := view.AccessByRole(ui.RoleButton, "Sketches")
+	if selected.Peek() != "sketch" || !found || !info.Selected {
+		panic("search filter did not expose the selected option")
+	}
+	view.Key(0, ui.KeySpace)
+	if selected.Peek() != "" {
+		panic("activating the selected filter did not clear it")
+	}
 }
 
 func verifyItemCard() {

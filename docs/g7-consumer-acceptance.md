@@ -29,6 +29,29 @@ still open. The preview contains the portable-theme and first-paint
 changes, while the follow-on source work has its own candidate evidence.
 The A22 performance comparison is outside this preview's scope.
 
+## Follow-on built-in renderer verification
+
+The follow-on product at `d827ccec` includes beta.5 and the candidate
+component library at `59bd39e`. Native numeric fields, history context
+menus, tag suggestions, and both history card action layouts use the
+scoped API for built-in presets. Each family was compared with the
+previous production path on Windows and WSL. The number field comparison
+matched 144 image and accessibility pairs per platform. The other three
+families each matched 168 pairs per platform, including saved CSS themes.
+
+The known built-in Tauri main window loads its authored shell and
+component styles without the old whole-theme stylesheet. The comparison
+covered all six themes in both modes, including Linux borderless outer
+corners and scrollbar colors. A WebKitGTK window verified the fallback
+scrollbar styles and saved CSS behavior. Platform capability styles use
+an explicit opt-in scope with a test for unmarked content.
+
+The candidate source requires a matching library package for delivery.
+Remaining consumers include Native settings and history compositions
+that use `uikit`, several static React compatibility component sheets,
+and the MyGo Web and unknown-theme routes. The optional adapter still
+serves saved CSS themes.
+
 ## Compatibility window
 
 The published `v0.5.0` and `v0.6.0` tags resolve to

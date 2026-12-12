@@ -130,14 +130,13 @@ func (k Kit) WithSurfaceOpacityReader(read func() int) Kit {
 }
 
 var (
-	paint              = widgetpaint.Paint
-	materialPaintColor = widgetpaint.MaterialColorReader
-	materialColor      = widgetpaint.MaterialColor
-	styleColor         = widgetpaint.Color
-	boundWidgetPaint   = widgetpaint.Bound
-	widgetPaint        = widgetpaint.Attrs
-	widgetStatePaint   = widgetpaint.State
-	widgetText         = widgetpaint.Text
+	paint            = widgetpaint.Paint
+	materialColor    = widgetpaint.MaterialColor
+	styleColor       = widgetpaint.Color
+	boundWidgetPaint = widgetpaint.Bound
+	widgetPaint      = widgetpaint.Attrs
+	widgetStatePaint = widgetpaint.State
+	widgetText       = widgetpaint.Text
 )
 
 func paintTextField(element ui.Element, style theme.WidgetStyle) ui.Element {

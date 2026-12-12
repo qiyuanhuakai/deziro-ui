@@ -201,39 +201,16 @@ func (k Kit) TagSearch(c *ui.Context, options TagSearchOptions) ui.Element {
 }
 
 func (k Kit) tagSearch(c *ui.Context, options TagSearchOptions) *ui.TextInputElement {
-	if options.Query == nil {
-		return nil
+	placement := patterns.ContentSearch
+	switch options.Variant {
+	case TagRailSearch:
+		placement = patterns.RailSearch
+	case TagPickerSearch:
+		placement = patterns.PopupSearch
 	}
-	var input *ui.TextInputElement
-	container := ui.Column().Style(s.Width(s.Percent(100)), s.MinWidth(0))
-	if options.Variant == TagContentsSearch || options.Variant == "" {
-		options.Variant = TagContentsSearch
-		container.Style(s.Padding(2, 7, 6, 3))
-	}
-	container.Children(func() {
-		input = k.searchField(c, HeaderOptions{
-			Query: options.Query, Placeholder: options.Label, OnQueryKey: options.OnKey,
-			QueryPopup: func(field ui.Element) {
-				if options.Disabled || options.ClearLabel == "" {
-					return
-				}
-				style := k.style("tagSearchClear")
-				button := ui.ButtonBase().Style(s.Position(s.Absolute), s.Right(4), s.Top(4), s.Width(style.Width),
-					s.Height(style.Height), s.Cursor(s.CursorPointer)).Label(options.ClearLabel).
-					Hidden(func() bool { return options.Query.Get() == "" })
-				paint(button, k.interactive(c, button, style, false)).Children(func() {
-					size := k.style("tagSearchClearIcon")
-					ui.Icon(closeIcon).Style(s.Width(size.Width), s.Height(size.Height), s.TextColor(styleColor(style.Text))).PassThrough(true)
-				})
-				button.OnClick(func() {
-					options.Query.Set("")
-					field.Focus()
-				})
-			},
-		}, string(options.Variant))
-		input.Disabled(options.Disabled)
+	return k.Toolbar().NavigationSearch(c, patterns.NavigationSearchOptions{
+		Placement: placement, Query: options.Query, Label: options.Label, ClearLabel: options.ClearLabel, Disabled: options.Disabled, OnKey: options.OnKey,
 	})
-	return input
 }
 
 type TagChoice struct {

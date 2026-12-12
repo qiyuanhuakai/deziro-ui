@@ -1,0 +1,19 @@
+// SPDX-License-Identifier: MIT
+
+package theme
+
+// QueryAppearance keeps an input, its placeholder and inline icon together.
+type QueryAppearance struct {
+	Field, Placeholder, Icon WidgetStyle
+}
+
+// ToolbarAppearance describes a toolbar with optional search and navigation
+// slots. A nil interaction style leaves the base button paint unchanged.
+type ToolbarAppearance struct {
+	Frame, Row, Title, Button, Selected                    WidgetStyle
+	Hover, Pressed, SelectedHover, SelectedPressed         *WidgetStyle
+	Search, Filters, Filter, SelectedFilter                WidgetStyle
+	Panel, Jump, JumpHover, Clear, ClearIcon               WidgetStyle
+	Query, PanelQuery, ContentQuery, RailQuery, PopupQuery QueryAppearance
+	TransitionMs                                           int
+}

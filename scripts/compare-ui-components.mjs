@@ -687,7 +687,8 @@ try {
             }
             if (fixture === "character-search") {
               const field = page.getByRole("searchbox", { name: "Search symbols" });
-              if (await field.inputValue() !== (state === "filled" ? "Clipboard" : "")) throw Error("Wrong character search query");
+              const expected = state === "filled" ? "Clipboard" : "";
+              if (await field.inputValue() !== expected || inspection.Query !== expected) throw Error("Wrong character search query");
               webText += await field.getAttribute("aria-label");
             }
             const comparable = (value, expected) => value.toLowerCase().includes(expected.toLowerCase());

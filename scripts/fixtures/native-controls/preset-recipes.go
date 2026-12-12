@@ -27,6 +27,7 @@ func verifyProjectForm(id, mode string) {
 	verifyReportActions(form, fail)
 	verifyReportShortcuts(form, fail)
 	verifyReportQueue(form, fail)
+	verifyReportToolbar(id, mode, fail)
 	expanded, enabled, locked := ui.NewSignal(false), ui.NewSignal(false), ui.NewSignal(false)
 	active := ui.NewSignal("files")
 	choice := ui.NewSignal("list")
@@ -273,5 +274,66 @@ func verifyReportQueue(form *patterns.Form, fail func(string)) {
 	click("Stop")
 	if open.Peek() || !duplex.Peek() || notes.Peek() != "Front desk" || !slices.Equal(calls, []string{"keep", "pause", "stop"}) {
 		fail("queue actions or field state")
+	}
+}
+
+// An external state change must not disturb a search that is composing text.
+func verifyReportToolbar(id, mode string, fail func(string)) {
+	toolbar := patterns.NewToolbar(native.Toolbar(id, mode), "", nil)
+	pinned, locked := ui.NewSignal(false), ui.NewSignal(true)
+	query, filter, folder := ui.NewSignal(""), ui.NewSignal(""), ui.NewSignal("Archive")
+	builds, calls := 0, 0
+	composing := false
+	view := ui.NewTester(func() {
+		c := ui.Current()
+		toolbar.Header(c, func() patterns.ToolbarOptions {
+			return patterns.ToolbarOptions{
+				Title: "Reports", Draggable: true,
+				Leading: &patterns.ToolbarAction{Icon: controls.Glyph("ChevronLeft"), Label: "Previous report", Disabled: true, Run: func() { fail("disabled navigation fired") }},
+				Actions: []patterns.ToolbarAction{{Icon: controls.Glyph("Pin"), Label: "Bookmark", Active: pinned.Get(), Run: func() { calls++; pinned.Set(!pinned.Peek()) }}},
+			}
+		}, func() {
+			builds++
+			toolbar.Search(c, query, controls.SearchFieldOptions{Label: "Find report", Placeholder: "Title", OnEdit: func(active bool) { composing = active }}, filter, []controls.FilterOption{{ID: "annual", Label: "Annual"}, {ID: "monthly", Label: "Monthly"}})
+		})
+		toolbar.WindowContent(c, func() {
+			toolbar.NavigationSearch(c, patterns.NavigationSearchOptions{Query: folder, Label: "Folder", ClearLabel: "Clear folder", DisabledWhen: locked.Get})
+		})
+	}, 410, 440)
+	click := func(name string) {
+		if err := view.Click(name); err != nil {
+			fail(err.Error())
+		}
+		view.Advance(time.Second)
+	}
+	click("Find report")
+	view.Compose("bao", 3)
+	pinned.Set(true)
+	view.Advance(time.Second)
+	if !composing || !view.Focused("Find report") || builds != 1 {
+		fail("toolbar state interrupted search composition")
+	}
+	view.Type("报告")
+	if composing || query.Peek() != "报告" {
+		fail("composed report title did not commit")
+	}
+	click("Previous report")
+	click("Bookmark")
+	click("Monthly")
+	if builds != 1 || calls != 1 || pinned.Peek() || filter.Peek() != "monthly" || query.Peek() != "报告" {
+		fail("toolbar lost controlled state or repeated an action")
+	}
+	if _, visible := view.Find("Clear folder"); visible {
+		fail("locked folder offers a clear action")
+	}
+	locked.Set(false)
+	view.Advance(time.Second)
+	click("Clear folder")
+	if !view.Focused("Folder") || folder.Peek() != "" {
+		fail("clearing a folder did not return focus")
+	}
+	view.Type("Drafts")
+	if folder.Peek() != "Drafts" {
+		fail("search did not accept text after clearing")
 	}
 }

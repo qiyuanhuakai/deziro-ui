@@ -91,7 +91,7 @@ const tagSource = new URL("../design/native-tag-appearance.json", import.meta.ur
 const { tags, suggestions } = compileNativeTagAppearance(JSON.parse(readFileSync(tagSource, "utf8")), recipes, palette);
 // Form paint belongs to a single optional Native entry. Keep each authored
 // widget in one compiled catalog, also consumed by the compatibility kit.
-const formSources = { tag: tags };
+const widgetSources = { tag: tags };
 writeNativeAppearance("internal/tagsuggestionsappearance/appearance.json", suggestions);
 
 const cardActionsSource = new URL("../design/native-card-actions-appearance.json", import.meta.url);
@@ -122,8 +122,8 @@ for (const [family, compile, destination] of [
 ]) {
   const source = new URL(`../design/native-${family}-appearance.json`, import.meta.url);
   const appearance = compile(JSON.parse(readFileSync(source, "utf8")), recipes, family);
-  if (family === "privacy" || family === "hotkey" || family === "settings" || family === "feedback" || family === "support" || family === "switch") {
-    formSources[family] = appearance;
+  if (["privacy", "hotkey", "settings", "feedback", "support", "switch", "header", "search", "search-compatibility"].includes(family)) {
+    widgetSources[family] = appearance;
     continue;
   }
   writeNativeAppearance(destination ?? `builtin-${family}-appearance.json`, appearance);
@@ -215,22 +215,69 @@ const formParts = {
   HelpHover: ["support", "helpActive"],
   HelpText: ["support", "helpText"],
 };
+const toolbarParts = {
+  Frame: ["header", "header"],
+  Row: ["header", "headerTop"],
+  Title: ["header", "headerTitle"],
+  Button: ["header", "headerButton"],
+  Hover: ["header", "headerButtonHover"],
+  Pressed: ["header", "headerButtonPressed"],
+  Selected: ["header", "headerButtonActive"],
+  SelectedHover: ["header", "headerButtonActiveHover"],
+  SelectedPressed: ["header", "headerButtonActivePressed"],
+  Panel: ["support", "windowContent"],
+  Jump: ["support", "scrollToTop"],
+  JumpHover: ["support", "scrollToTopHover"],
+  Search: ["search-compatibility", "headerSearch"],
+  Filters: ["search-compatibility", "headerFilters"],
+  Filter: ["search-compatibility", "headerFilter"],
+  SelectedFilter: ["search-compatibility", "headerFilterSelected"],
+  Clear: ["tag", "tagSearchClear"],
+  ClearIcon: ["tag", "tagSearchClearIcon"],
+};
+const querySlots = {
+  Query: "header",
+  PanelQuery: "character",
+  ContentQuery: "tagSearch",
+  RailQuery: "tagRailSearch",
+  PopupQuery: "tagPickerSearch",
+};
+
+// Each widget is emitted once, even when its author source also supplies
+// the optional CSS adapter. Reject accidental ownership overlaps.
+function takeParts(id, mode, parts) {
+  const result = {};
+  for (const [part, [family, name]] of Object.entries(parts)) {
+    const source = widgetSources[family][id][mode];
+    if (!source[name]) throw new Error("Missing widget " + [id, mode, name].join("/"));
+    result[part] = source[name];
+    delete source[name];
+  }
+  return result;
+}
+
 const forms = {};
+const toolbars = {};
 for (const id of recipes.keys()) {
   forms[id] = {};
+  toolbars[id] = {};
   for (const mode of ["light", "dark"]) {
-    const form = { TransitionMs: palette[id][mode].TransitionMs };
-    for (const [part, [family, name]] of Object.entries(formParts)) {
-      const source = formSources[family][id][mode];
-      if (!source[name]) throw new Error("Missing form widget " + [id, mode, name].join("/"));
-      form[part] = source[name];
-      delete source[name];
+    const TransitionMs = palette[id][mode].TransitionMs;
+    forms[id][mode] = { TransitionMs, ...takeParts(id, mode, formParts) };
+    const toolbar = { TransitionMs, ...takeParts(id, mode, toolbarParts) };
+    for (const [part, prefix] of Object.entries(querySlots)) {
+      toolbar[part] = takeParts(id, mode, {
+        Field: ["search", prefix + "Input"],
+        Placeholder: ["search", prefix + "InputPlaceholder"],
+        Icon: ["search", prefix + "InputIcon"],
+      });
     }
-    forms[id][mode] = form;
+    toolbars[id][mode] = toolbar;
   }
 }
-for (const [family, data] of Object.entries(formSources)) {
-  if (family === "switch" || family === "settings" || family === "hotkey" || family === "privacy") {
+writeNativeAppearance("internal/toolbarappearance/appearance.json", toolbars);
+for (const [family, data] of Object.entries(widgetSources)) {
+  if (["switch", "settings", "hotkey", "privacy", "header", "search"].includes(family)) {
     for (const modes of Object.values(data)) {
       for (const parts of Object.values(modes)) {
         if (Object.keys(parts).length) throw new Error("Unassigned " + family + " paint");

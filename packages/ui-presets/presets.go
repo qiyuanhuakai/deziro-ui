@@ -16,22 +16,17 @@ import (
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/formappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/menuappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/tagsuggestionsappearance"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/toolbarappearance"
 )
 
 //go:embed builtin-presets.json
 var paletteJSON []byte
-
-//go:embed builtin-search-appearance.json
-var searchJSON []byte
 
 //go:embed builtin-search-compatibility-appearance.json
 var searchCompatibilityJSON []byte
 
 //go:embed builtin-backup-appearance.json
 var backupJSON []byte
-
-//go:embed builtin-header-appearance.json
-var headerJSON []byte
 
 //go:embed builtin-card-appearance.json
 var cardJSON []byte
@@ -94,6 +89,54 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 				panic(fmt.Errorf("duplicate %s appearance for theme %s/%s", key, name, mode))
 			}
 			builtin[key] = style
+		}
+	}
+	for name, modes := range toolbarappearance.Catalog() {
+		for mode, toolbar := range modes {
+			styles := map[string]theme.WidgetStyle{
+				"header":                          toolbar.Frame,
+				"headerTop":                       toolbar.Row,
+				"headerTitle":                     toolbar.Title,
+				"headerButton":                    toolbar.Button,
+				"headerButtonActive":              toolbar.Selected,
+				"windowContent":                   toolbar.Panel,
+				"scrollToTop":                     toolbar.Jump,
+				"scrollToTopHover":                toolbar.JumpHover,
+				"headerSearch":                    toolbar.Search,
+				"headerFilters":                   toolbar.Filters,
+				"headerFilter":                    toolbar.Filter,
+				"headerFilterSelected":            toolbar.SelectedFilter,
+				"tagSearchClear":                  toolbar.Clear,
+				"tagSearchClearIcon":              toolbar.ClearIcon,
+				"headerInput":                     toolbar.Query.Field,
+				"headerInputPlaceholder":          toolbar.Query.Placeholder,
+				"headerInputIcon":                 toolbar.Query.Icon,
+				"characterInput":                  toolbar.PanelQuery.Field,
+				"characterInputPlaceholder":       toolbar.PanelQuery.Placeholder,
+				"characterInputIcon":              toolbar.PanelQuery.Icon,
+				"tagSearchInput":                  toolbar.ContentQuery.Field,
+				"tagSearchInputPlaceholder":       toolbar.ContentQuery.Placeholder,
+				"tagSearchInputIcon":              toolbar.ContentQuery.Icon,
+				"tagRailSearchInput":              toolbar.RailQuery.Field,
+				"tagRailSearchInputPlaceholder":   toolbar.RailQuery.Placeholder,
+				"tagRailSearchInputIcon":          toolbar.RailQuery.Icon,
+				"tagPickerSearchInput":            toolbar.PopupQuery.Field,
+				"tagPickerSearchInputPlaceholder": toolbar.PopupQuery.Placeholder,
+				"tagPickerSearchInputIcon":        toolbar.PopupQuery.Icon,
+			}
+			if toolbar.Hover != nil {
+				styles["headerButtonHover"] = *toolbar.Hover
+			}
+			if toolbar.Pressed != nil {
+				styles["headerButtonPressed"] = *toolbar.Pressed
+			}
+			if toolbar.SelectedHover != nil {
+				styles["headerButtonActiveHover"] = *toolbar.SelectedHover
+			}
+			if toolbar.SelectedPressed != nil {
+				styles["headerButtonActivePressed"] = *toolbar.SelectedPressed
+			}
+			add(name, mode, styles)
 		}
 	}
 	for name, modes := range formappearance.Catalog() {
@@ -230,7 +273,7 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 		}
 	}
 	for _, authored := range [][]byte{
-		searchJSON, searchCompatibilityJSON, backupJSON, headerJSON, cardJSON, cardActionsJSON,
+		searchCompatibilityJSON, backupJSON, cardJSON, cardActionsJSON,
 		characterJSON, modalJSON, tagJSON, previewJSON, mediaJSON, selectJSON,
 		feedbackJSON, historyDetailsJSON, supportJSON,
 	} {

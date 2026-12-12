@@ -53,10 +53,11 @@ their button states to `patterns.StyledCardActions` and
 
 Use `patterns.NewForm(native.Form(id, mode), font, opacityReader)` for
 a navigation rail, collapsible sections, responsive grids and labeled
-rows. Import `native` from `ui-presets/recipes/native`. Keep the selected
+rows, toggles, wrapping choices and segmented controls. Import `native` from `ui-presets/recipes/native`. Keep the selected
 page, column count, open signals and field values in the host. The
 [project settings example](../../scripts/fixtures/native-controls/preset-recipes.go)
-exercises all six built-ins with independent help and keyboard actions.
+exercises all six built-ins with independent help, selection, group and
+option disabling, and keyboard actions.
 
 ## Legacy catalogs
 

@@ -6,6 +6,7 @@ import (
 
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
@@ -110,75 +111,11 @@ func (k Kit) SettingsSectionGrid(c *ui.Context, title string, viewportWidth func
 }
 
 func (k Kit) SettingsChoices(c *ui.Context, label string, active func() string, options []SelectOption, segmented bool, disabled func() bool, selectValue func(string)) {
-	container, widget := "settingsChoiceCards", "settingsChoiceCard"
-	if segmented {
-		container, widget = "settingsSegments", "settingsSegment"
+	items := make([]controls.RadioOption, len(options))
+	for i, option := range options {
+		items[i] = controls.RadioOption{Value: option.Value, Label: option.Label, Disabled: option.Disabled}
 	}
-	style := k.style(container)
-	row := ui.Row().Role(ui.RoleGroup).Label(label).
-		Style(s.Align(s.Stretch), s.Gap(style.ColumnGap), s.MinWidth(0), s.MaxWidth(s.Percent(100)))
-	if !segmented {
-		row.Style(s.Width(s.Fill), s.Wrap(true))
-	}
-	paint(row, style).Children(func() {
-		for _, option := range options {
-			k.settingsChoiceButton(c, widget, active, option, !segmented, disabled, selectValue)
-		}
-	})
-}
-
-func (k Kit) settingsChoiceButton(c *ui.Context, widget string, active func() string, option SelectOption, wrapCard bool, disabled func() bool, onSelect func(string)) {
-	selected := func() bool { return active != nil && option.Value == active() }
-	unavailable := func() bool { return option.Disabled || disabled != nil && disabled() }
-	normal, selectedStyle, hover := k.style(widget), k.style(widget+"Active"), k.style(widget+"Hover")
-	current := func() theme.WidgetStyle {
-		if selected() {
-			return selectedStyle
-		}
-		return normal
-	}
-	button := ui.ButtonBase().Key(option.Value).Label(option.Label).Role(ui.RoleToggleButton).Checked(selected).
-		Disabled(unavailable).FocusRing(true).
-		Style(s.Align(s.Center), s.Justify(s.Center), s.MinWidth(0), s.MaxWidth(s.Percent(100)), s.Grow(1),
-			s.Cursor(s.CursorPointer), s.Disabled(s.Cursor(s.CursorDefault)))
-	width := func(style theme.WidgetStyle) float32 {
-		return settingsTextWidth(c, option.Label, style) + style.Padding[1] + style.Padding[3] + horizontalBorders(style)
-	}
-	if widget == "settingsSegment" {
-		button.Style(s.Width(max(64, width(normal), width(selectedStyle))), s.Shrink(1))
-	}
-	if wrapCard {
-		// Use the unwrapped label to choose a row, then allow text to wrap within a full-width card.
-		button.Style(s.Basis(func() float32 { return width(current()) }), s.NoShrink(true))
-	}
-	button.Style(s.Dynamic(func() s.Attr {
-		skin := current()
-		attrs := s.Of(s.MinHeight(skin.Height), widgetPaint(skin), s.TextColor(styleColor(skin.Text)))
-		if !selected() {
-			attrs = s.Of(attrs, s.Hover(widgetPaint(hover), s.TextColor(styleColor(hover.Text))))
-		}
-		return s.Of(attrs, s.Disabled(widgetPaint(skin), s.TextColor(styleColor(skin.Text))))
-	}))
-	k.animatePaint(button, normal)
-	button.Children(func() {
-		ui.Text(func() string {
-			if current().Uppercase {
-				return strings.ToUpper(option.Label)
-			}
-			return option.Label
-		}).PassThrough(true).Style(s.MinWidth(0), s.MaxWidth(s.Percent(100)), s.Wrap(true), s.TextAlign(s.Center),
-			s.Dynamic(func() s.Attr {
-				skin := current()
-				return s.Of(s.Font(skin.Font), s.FontSize(skin.Size), s.FontWeight(s.Weight(skin.Weight)), s.LetterSpacing(skin.LetterSpacing))
-			}))
-	})
-	if onSelect != nil {
-		button.OnClick(func() {
-			if !selected() {
-				onSelect(option.Value)
-			}
-		})
-	}
+	k.Form().Choices(c, label, active, items, segmented, disabled, selectValue)
 }
 
 func settingsTextWidth(_ *ui.Context, label string, style theme.WidgetStyle) float32 {

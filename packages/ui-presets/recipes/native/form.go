@@ -14,6 +14,14 @@ func Form(id, mode string) theme.FormAppearance {
 	id, mode = builtinMode(catalog, id, mode)
 	a := catalog[id][mode]
 	return theme.FormAppearance{
+		Cards:            cloneWidgetStyle(a.Cards),
+		Card:             cloneWidgetStyle(a.Card),
+		CardHover:        cloneWidgetStyle(a.CardHover),
+		SelectedCard:     cloneWidgetStyle(a.SelectedCard),
+		Segments:         cloneWidgetStyle(a.Segments),
+		Segment:          cloneWidgetStyle(a.Segment),
+		SegmentHover:     cloneWidgetStyle(a.SegmentHover),
+		SelectedSegment:  cloneWidgetStyle(a.SelectedSegment),
 		Switch:           cloneWidgetStyle(a.Switch),
 		SwitchDisabled:   cloneWidgetStyle(a.SwitchDisabled),
 		Track:            cloneWidgetStyle(a.Track),

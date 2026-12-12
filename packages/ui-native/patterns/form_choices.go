@@ -1,0 +1,108 @@
+// SPDX-License-Identifier: MIT
+
+package patterns
+
+import (
+	"strings"
+
+	s "github.com/egoist/mygo/style"
+	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/widgetpaint"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
+)
+
+// Choices shows wrapping cards or a single segmented row. The caller owns
+// selection and can defer a change until it has been confirmed.
+func (k *Form) Choices(_ *ui.Context, label string, active func() string, options []controls.RadioOption, segmented bool, disabled func() bool, selectValue func(string)) {
+	style, layout := k.look.Cards, choiceWrap
+	if segmented {
+		style, layout = k.look.Segments, choiceSegment
+	}
+	row := ui.Row().Role(ui.RoleGroup).Label(label).
+		Style(s.Align(s.Stretch), s.Gap(style.ColumnGap), s.MinWidth(0), s.MaxWidth(s.Percent(100)))
+	if !segmented {
+		row.Style(s.Width(s.Fill), s.Wrap(true))
+	}
+	widgetpaint.Paint(row, style).Children(func() {
+		for _, option := range options {
+			k.choiceButton(active, option, layout, disabled, selectValue)
+		}
+	})
+}
+
+// ChoiceCard places a single option in a caller-sized grid cell. The
+// enclosing group owns its accessible label and column layout.
+func (k *Form) ChoiceCard(active func() string, option controls.RadioOption, disabled func() bool, onSelect func(string)) {
+	k.choiceButton(active, option, choiceCell, disabled, onSelect)
+}
+
+type choiceLayout uint8
+
+const (
+	choiceCell choiceLayout = iota
+	choiceWrap
+	choiceSegment
+)
+
+func (k *Form) choiceButton(active func() string, option controls.RadioOption, layout choiceLayout, disabled func() bool, onSelect func(string)) {
+	normal, selectedStyle, hover := k.look.Card, k.look.SelectedCard, k.look.CardHover
+	if layout == choiceSegment {
+		normal, selectedStyle, hover = k.look.Segment, k.look.SelectedSegment, k.look.SegmentHover
+	}
+	selected := func() bool { return active != nil && option.Value == active() }
+	unavailable := func() bool { return option.Disabled || disabled != nil && disabled() }
+
+	current := func() theme.WidgetStyle {
+		if selected() {
+			return selectedStyle
+		}
+		return normal
+	}
+	button := ui.ButtonBase().Key(option.Value).Label(option.Label).Role(ui.RoleToggleButton).Checked(selected).
+		Disabled(unavailable).FocusRing(true).
+		Style(s.Align(s.Center), s.Justify(s.Center), s.MinWidth(0), s.MaxWidth(s.Percent(100)), s.Grow(1),
+			s.Cursor(s.CursorPointer), s.Disabled(s.Cursor(s.CursorDefault)))
+	width := func(style theme.WidgetStyle) float32 {
+		text := option.Label
+		if style.Uppercase {
+			text = strings.ToUpper(text)
+		}
+		return ui.ShapeText(text, widgetpaint.Text(style), 0).Width + style.Padding[1] + style.Padding[3] + horizontalBorders(style)
+	}
+	if layout == choiceSegment {
+		button.Style(s.Width(max(64, width(normal), width(selectedStyle))), s.Shrink(1))
+	}
+	if layout == choiceWrap {
+		// Use the unwrapped label to choose a row, then allow text to wrap within a full-width card.
+		button.Style(s.Basis(func() float32 { return width(current()) }), s.NoShrink(true))
+	}
+	button.Style(s.Dynamic(func() s.Attr {
+		skin := current()
+		attrs := s.Of(s.MinHeight(skin.Height), widgetpaint.Attrs(skin), s.TextColor(widgetpaint.Color(skin.Text)))
+		if !selected() {
+			attrs = s.Of(attrs, s.Hover(widgetpaint.Attrs(hover), s.TextColor(widgetpaint.Color(hover.Text))))
+		}
+		return s.Of(attrs, s.Disabled(widgetpaint.Attrs(skin), s.TextColor(widgetpaint.Color(skin.Text))))
+	}))
+	widgetpaint.Animate(button, normal, k.look.TransitionMs)
+	button.Children(func() {
+		ui.Text(func() string {
+			if current().Uppercase {
+				return strings.ToUpper(option.Label)
+			}
+			return option.Label
+		}).PassThrough(true).Style(s.MinWidth(0), s.MaxWidth(s.Percent(100)), s.Wrap(true), s.TextAlign(s.Center),
+			s.Dynamic(func() s.Attr {
+				skin := current()
+				return s.Of(s.Font(skin.Font), s.FontSize(skin.Size), s.FontWeight(s.Weight(skin.Weight)), s.LetterSpacing(skin.LetterSpacing))
+			}))
+	})
+	if onSelect != nil {
+		button.OnClick(func() {
+			if !selected() && !unavailable() {
+				onSelect(option.Value)
+			}
+		})
+	}
+}

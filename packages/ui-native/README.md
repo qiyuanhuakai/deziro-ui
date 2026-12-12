@@ -23,6 +23,15 @@ view := func() {
 }
 ```
 
+Use `patterns.NewForm(appearance, font, opacityReader)` to scope a form
+to its own navigation, section, label, switch and option styles. Provide
+`theme.FormAppearance` from your own code or the optional Presets module.
+`form.Choices` shows wrapping buttons or a segmented row. Pass the current
+value as a reader and commit the requested value in the host after any
+confirmation. `form.ChoiceCard` places one of those buttons in a grid
+whose columns and accessible group label belong to the host. For immediate
+radio selection with arrow keys, use `kit.RadioGroup`.
+
 Use `kit.PasswordField` for a masked single-line editor. It uses the same
 theme and field options as `Field`, reports a password input to assistive
 technology, and prevents copying its contents.

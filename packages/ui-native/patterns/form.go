@@ -28,6 +28,14 @@ func NewForm(appearance theme.FormAppearance, font string, opacity func() int) *
 	font = strings.TrimSpace(font)
 	if font != "" || opacity != nil {
 		for _, part := range []*theme.WidgetStyle{
+			&appearance.Cards,
+			&appearance.Card,
+			&appearance.CardHover,
+			&appearance.SelectedCard,
+			&appearance.Segments,
+			&appearance.Segment,
+			&appearance.SegmentHover,
+			&appearance.SelectedSegment,
 			&appearance.Switch,
 			&appearance.SwitchDisabled,
 			&appearance.Track,

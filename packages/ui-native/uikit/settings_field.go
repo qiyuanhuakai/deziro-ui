@@ -20,6 +20,14 @@ func (k Kit) Form() *patterns.Form {
 		disabled.Opacity = 0.56
 	}
 	return patterns.NewForm(theme.FormAppearance{
+		Cards:            k.style("settingsChoiceCards"),
+		Card:             k.style("settingsChoiceCard"),
+		CardHover:        k.style("settingsChoiceCardHover"),
+		SelectedCard:     k.style("settingsChoiceCardActive"),
+		Segments:         k.style("settingsSegments"),
+		Segment:          k.style("settingsSegment"),
+		SegmentHover:     k.style("settingsSegmentHover"),
+		SelectedSegment:  k.style("settingsSegmentActive"),
 		SwitchDisabled:   disabled,
 		Switch:           k.style("settingsSwitch"),
 		Track:            k.style("settingsSwitchTrack"),

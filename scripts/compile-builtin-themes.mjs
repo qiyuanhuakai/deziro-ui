@@ -130,6 +130,14 @@ for (const [family, compile, destination] of [
 }
 
 const formParts = {
+  Cards: ["settings", "settingsChoiceCards"],
+  Card: ["settings", "settingsChoiceCard"],
+  CardHover: ["settings", "settingsChoiceCardHover"],
+  SelectedCard: ["settings", "settingsChoiceCardActive"],
+  Segments: ["settings", "settingsSegments"],
+  Segment: ["settings", "settingsSegment"],
+  SegmentHover: ["settings", "settingsSegmentHover"],
+  SelectedSegment: ["settings", "settingsSegmentActive"],
   Switch: ["switch", "settingsSwitch"],
   SwitchDisabled: ["switch", "settingsSwitchDisabled"],
   Track: ["switch", "settingsSwitchTrack"],

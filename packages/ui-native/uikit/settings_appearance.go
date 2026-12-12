@@ -5,6 +5,7 @@ import (
 
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
@@ -68,14 +69,15 @@ func (k Kit) SettingsThemeManager(c *ui.Context, width func() float32, options T
 	})
 }
 
-func (k Kit) themeChoices(c *ui.Context, width func() float32, label string, active func() string, options []SelectOption, disabled func() bool, onChange func(string)) {
+func (k Kit) themeChoices(_ *ui.Context, width func() float32, label string, active func() string, options []SelectOption, disabled func() bool, onChange func(string)) {
 	const gap, minWidth = 8, 110
+	form := k.Form()
 	ui.Box().Style(s.Width(s.Fill), s.Columns(func() s.TrackList {
 		columns := min(len(options), max(1, int(width()+gap)/(minWidth+gap)))
 		return s.Repeat(columns, s.Fr(1))
 	}), s.Gap(gap)).Role(ui.RoleGroup).Label(label).Children(func() {
 		for _, option := range options {
-			k.settingsChoiceButton(c, "settingsChoiceCard", active, option, false, disabled, onChange)
+			form.ChoiceCard(active, controls.RadioOption{Value: option.Value, Label: option.Label, Disabled: option.Disabled}, disabled, onChange)
 		}
 	})
 }

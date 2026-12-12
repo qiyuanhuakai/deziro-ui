@@ -160,10 +160,34 @@ on each system. Windows passed 152 compatibility cases and three
 independent consumer profiles. The sample office picker checked initial
 query focus, filtering, keyboard selection and single command dispatch.
 
+DezirClip `40462100` and Deziro UI `f2755cc` corrected the compact
+toolbar visibility check. MyGo keeps the transparent row mounted while it
+animates. Its hidden children now ignore input and leave the accessibility
+tree. All 600 Windows pixel hashes stayed the same. The 132 accessibility
+changes occurred in the 11 hidden compact cases per theme and mode. The
+pointer regression test clicks a preceding row under the hidden toolbar,
+then reveals the commands by hover and keyboard selection.
+
+DezirClip `a6872b49` and Deziro UI `875d195` moved ordinary, compact
+and selectable cards onto a shared renderer. The 43 style slots matched
+all 516 pre-migration values. With the visibility fix in both baselines,
+Windows and WSL each matched pixels and accessibility trees in 660 gallery
+cases and 384 product settings cases. Both systems passed the desktop,
+Native and Presets Go suites. On Windows the three consumer profiles,
+152 compatibility cases and 106 additional light/dark FlatWhite card
+comparisons passed. The independent report example toggled a disclosure
+and invoked a compact command without activating its containing card.
+These are local renderer checks. The cross-renderer comparisons check
+fixture expectations and do not imply identical pixels across renderers.
+
 The candidate still requires matching library artifacts for delivery.
-Native settings and history compositions retain `uikit` consumers.
-Several static React compatibility component sheets remain. The optional
-adapter still serves saved CSS themes and auxiliary documents.
+At `a6872b49`, 46 non-test files under `frontends/dzc-surface` imported
+`uikit` directly. Of these, 31 were in the desktop command, four in its
+internal helpers, three in Quick Paste and eight in the gallery. These
+include saved-theme adapters as well as live built-in paths. Remaining
+work includes attachments, preview windows, character views, dialogs,
+settings controls, Quick Paste and compatibility stylesheets. Review
+the imported CSS path separately before retiring public entry points.
 
 ## Compatibility window
 

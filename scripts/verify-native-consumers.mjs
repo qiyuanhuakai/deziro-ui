@@ -73,8 +73,12 @@ function verify(profile) {
   });
   if (published) runGo("mod", "verify");
   const graph = runGo("list", "-mod=readonly", "-deps", ".").trim().split(/\r?\n/);
-  if (!legacy) {
-    const forbidden = ["github.com/qiyuanhuakai/dezirclip", `${prefix}/ui-native/uikit`, `${prefix}/ui-native/csscompat`, "github.com/tdewolff/parse/v2"];
+  const retired = prefix + "/ui-native/uikit";
+  assert.ok(!graph.includes(retired), "Native consumers must not import the retired uikit package");
+  if (legacy) {
+    assert.ok(graph.includes(prefix + "/ui-native/csscompat"), "The CSS import fixture must exercise the saved style adapter");
+  } else {
+    const forbidden = ["github.com/qiyuanhuakai/dezirclip", `${prefix}/ui-native/csscompat`, "github.com/tdewolff/parse/v2"];
     assert.ok(graph.every(name => forbidden.every(path => name !== path && !name.startsWith(path + "/"))),
       "The scoped consumer pulled in a product, legacy controls or CSS parser");
     assert.ok(!graph.includes(`${prefix}/ui-presets`), "The scoped consumer loads the legacy preset catalog");

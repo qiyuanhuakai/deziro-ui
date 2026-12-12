@@ -60,7 +60,7 @@ a live desktop session.
 ## Independent consumers
 
 Run `pnpm run verify:consumers` after the React build. It compiles and runs
-separate Go modules for the MIT controls and the legacy Kit with presets. The
+separate Go consumers for MIT controls, preset recipes and saved CSS. The
 MIT dependency graph excludes both the legacy UI and the GPL preset module.
 The React fixture installs a locally packed archive, checks the exported
 TypeScript declarations and edits a project form in a browser. It also checks
@@ -304,8 +304,8 @@ and malformed inputs. Both Windows and Ubuntu passed on the first attempt.
 ## Implementation status
 
 The original scoped source `51fd991` passed both profiles on Windows and
-Ubuntu. Current release evidence below uses the immutable v0.6.1 tags and
-assets. Changes described as source candidates have their own verification.
+Ubuntu. Earlier release receipts below refer to their own immutable tags and
+assets. See the [v0.7 migration guide](migration-0.7.md) for current APIs.
 [Original scoped verification](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47405376813)
 
 | Stage | Evidence and remaining scope |
@@ -314,10 +314,10 @@ assets. Changes described as source candidates have their own verification.
 | G1 | Independent React and MIT Native consumers and the GPL presets consumer pass. The published-package check resolves the v0.6.4 Go modules without replacements. [Native migration](mygo-native-migration.md) |
 | G2 | The independent consumers cover sibling and nested themes, popup scope, cleanup and logical scroll position. Actual Native, WebView2 and WebKitGTK windows retain field focus during live composition and theme changes. [Native Windows](native-live-verification.md) · [Native Linux](native-linux-acceptance.md) · [WebView2](webview2-live-acceptance.md) · [WebKitGTK](webkitgtk-input-acceptance.md) |
 | G3 | Live Windows UI Automation and Linux AT-SPI cover focus, text and checked controls. The published Native v0.6.2 passed Orca synthesis on pure GNOME Wayland and IBus candidate display, composition and commit on Sway. Windows x64 Narrator read the Native title and edit label. In the same-session button comparison it read the stock Windows button and omitted both Native buttons despite their UIA focus notifications. A GTK4 probe verified direct AT-SPI edits for a single-line widget proxy. Safe deployment requires resolving the GTK asynchronous clipboard operation's widget lifetime. [Native Windows](native-live-verification.md) · [Native Linux](native-linux-acceptance.md) |
-| G4 | Six packaged light/dark recipes and separate author examples work in both renderers. The legacy CSS review preserves the source and reports unsupported rules. The source candidate adds scoped window paint, component text and notification roles, capability fallbacks, and per-instance and desktop motion settings for Native library patterns. Product layout and compatibility-specific effects still require migration. [Font verification run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47729790732) · [Consumer evidence](g7-consumer-acceptance.md#authored-desktop-notification-paint) |
-| G5 | [DezirClip at 0ef25bda](https://github.com/qiyuanhuakai/dezirclip/tree/0ef25bdabae4595f174804baf643f00645606610) pins public v0.6.4 React, Native and Presets. Native uses the scoped controls and a separate adapter for saved CSS. The browser checks cover the main window, Quick Paste, capture, floating previews and imported themes. The Web host still imports desktop and compatibility styles. [Main branch CI](https://github.com/qiyuanhuakai/dezirclip/actions/runs/48972733799) · [Consumer evidence](g7-consumer-acceptance.md) |
-| G6 | The React archive came from the first successful Verify attempt for `636fe95ec56c42e0546059c7fa3dbd699942aacd`. Ubuntu and Windows passed. The three v0.6.4 tags resolve to this source. Independent consumers verified both public Go modules without replacements. The public React archive matched SHA-256 `14bdfcc896fda31f27095e3036f9a98269b78ad1e7a2a1a538a3b95f721dcc82`. [Verify](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48971285905) · [Public readback](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48971632276) · [Release](https://github.com/qiyuanhuakai/deziro-ui/releases/tag/v0.6.4) |
-| G7 | The published v0.5.0 and v0.6.0 migration guides satisfy the two-minor compatibility window. DezirClip still uses compatibility entries, and the breaking retirement remains open. Runtime limits and representative product checks remain visible in the consumer evidence. The separate A22 comparison is deferred for the preview. [Public API inventory](library-inventory.md) · [Consumer evidence](g7-consumer-acceptance.md) |
+| G4 | Six packaged light/dark recipes and separate author examples work in both renderers. The legacy CSS review preserves the source and reports unsupported rules. The source candidate adds scoped window paint, component text and notification roles, capability fallbacks, and per-instance and desktop motion settings for Native library patterns. The product owns page layout and saved stylesheet effects. [Font verification run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47729790732) · [Consumer evidence](g7-consumer-acceptance.md#authored-desktop-notification-paint) |
+| G5 | [DezirClip 4331dc44](g7-consumer-acceptance.md#transition-to-v070) migrated the remaining page styles and restricts SDK imports in CI. |
+| G6 | Verify builds the candidate, checks the installed archive and three Go dependency graphs, then retains the exact React archive. The publication workflow verifies immutable tags, downloaded assets and externally resolved Go modules. [Release checks](#release-package-verification) |
+| G7 | The v0.5 and v0.6 migration guides, [consumer migration](library-inventory.md#retirement-status) and [breaking changes](migration-0.7.md) document retirement in v0.7.0. The gallery and 57 historical Native tests remain in verification. Native Narrator button announcements and asynchronous GTK clipboard proxy edits are experimental. The performance measurements below belong to earlier versions. |
 
 The v0.6.1 readback passed in the hosted Ubuntu 24.04 job on its first attempt
 and locally on Windows with Edge. Both ran against the original source

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CLISettings } from "../src";
+import { CLISettings } from "./desktop-fixtures";
 
 export function CLISettingsFixture({ state }: { state: string }) {
   const [registered, setRegistered] = useState(state === "registered");

@@ -1,22 +1,13 @@
-import { StrictMode, useRef, useState } from "react";
+import { StrictMode, useId, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { OverlayHost } from "@deziro/ui-react/theme";
-import { AnchoredMenu, Button, DialogActions, DialogView, Field, FieldView, SearchInput } from "@deziro/ui-react/controls";
+import { AnchoredMenu, Button, Dialog, DialogActions, DialogView, DisclosureView, Field, FieldView, SearchInput } from "@deziro/ui-react/controls";
 import {
   AttachmentGallery, BatchToolbar, CharacterGrid, ChoiceButtons, FieldGroup, FilterGroup, Header, ImageViewer, InlineConfirmation, ProgressToastStack,
   SearchField, SelectableRow, StatusActions, ToastStack, ViewerAction, ViewerMagnification, ViewerPercentage, ViewerToolbar,
   VideoPlayer, VirtualPicker, type ProgressToastItem, type ViewerZoom,
 } from "@deziro/ui-react/patterns";
-import { TextField } from "@deziro/ui-react/components/TextField";
-import { BackupActions, BackupDialog } from "@deziro/ui-react/components/BackupDialog";
-import ConfirmDialog from "@deziro/ui-react/components/ConfirmDialog";
-import { TagDialog } from "@deziro/ui-react/components/TagDialog";
-import { SettingsSectionCard } from "@deziro/ui-react/components/SettingsSectionCard";
 import "@deziro/ui-react/styles/core.css";
-import "@deziro/ui-react/styles/components/modal.css";
-import "@deziro/ui-react/styles/components/data-settings.css";
-import "@deziro/ui-react/styles/components/tags.css";
-import "@deziro/ui-react/styles/components/settings.css";
 
 function ProjectEditor() {
   const [name, setName] = useState("Orchard");
@@ -29,7 +20,7 @@ function ProjectEditor() {
       <Button type="submit" tone="primary">Save project</Button>
       <Button busy>Uploading project</Button>
     </FieldGroup>
-    <TextField aria-label="Legacy field" defaultValue="Compatibility sample" />
+    <Field label="Workspace alias" defaultValue="Orchard team" />
     <output aria-label="Saved project">{saved}</output>
   </form>;
 }
@@ -63,27 +54,40 @@ function DocumentSearch() {
   </section>;
 }
 
-function CompatibilityDialogs() {
+function WorkspaceDialogs() {
   const [panel, setPanel] = useState<"backup" | "tags" | "confirm" | null>(null);
   const [busy, setBusy] = useState(false);
   const [tag, setTag] = useState("Original");
   const [confirmed, setConfirmed] = useState(0);
+  const exportTitle = useRef<HTMLHeadingElement>(null);
+  const cancel = useRef<HTMLButtonElement>(null);
+  const message = useId();
   const first = useRef<HTMLInputElement>(null);
   const close = () => setPanel(null);
-  return <section aria-label="Compatibility dialogs">
+  return <section aria-label="Workspace dialogs">
     <button type="button" onClick={() => setPanel("backup")}>Open backup</button>
     <button type="button" onClick={() => setPanel("tags")}>Open tag editor</button>
     <button type="button" onClick={() => setPanel("confirm")}>Open confirmation</button>
     <output aria-label="Confirmations">{confirmed}</output>
-    {panel === "backup" && <BackupDialog title="Export workspace" busy={busy} onClose={close}
-      footer={<BackupActions cancel="Cancel export" submit="Export" busy={busy} onCancel={close} onSubmit={close} />}>
-      <button type="button" onClick={() => setBusy(value => !value)}>{busy ? "Finish export" : "Start export"}</button>
-    </BackupDialog>}
-    {panel === "tags" && <TagDialog title="Edit tag" closeLabel="Close tag editor" busy={false} onClose={close} initialFocus={first}>
-      <input aria-label="Tag name" ref={first} value={tag} onChange={event => setTag(event.currentTarget.value)} />
-    </TagDialog>}
-    <ConfirmDialog open={panel === "confirm"} title="Clear workspace" message="Remove all drafts?" cancelLabel="Cancel clear"
-      confirmLabel="Clear" onClose={close} onConfirm={() => { setConfirmed(value => value + 1); close(); }} />
+    {panel === "backup" && <DialogView scoped busy={busy} onDismiss={close} initialFocus={exportTitle} dismissOnBackdrop>
+      {titleId => <div className="deziro-dialog-content">
+        <h2 id={titleId} tabIndex={-1} ref={exportTitle}>Export workspace</h2>
+        <Button onClick={() => setBusy(value => !value)}>{busy ? "Finish export" : "Start export"}</Button>
+        <DialogActions cancelLabel="Cancel export" confirmLabel="Export" busy={busy} onCancel={close} onConfirm={close} />
+      </div>}
+    </DialogView>}
+    <Dialog open={panel === "tags"} title="Edit tag" onDismiss={close} initialFocus={first}>
+      <Field label="Tag name" ref={first} value={tag} onChange={event => setTag(event.currentTarget.value)} />
+      <Button onClick={close}>Close tag editor</Button>
+    </Dialog>
+    {panel === "confirm" && <DialogView scoped onDismiss={close} initialFocus={cancel} aria-describedby={message} dismissOnBackdrop>
+      {titleId => <div className="deziro-dialog-content">
+        <h2 id={titleId}>Clear workspace</h2>
+        <p id={message}>Remove all drafts?</p>
+        <DialogActions cancelLabel="Cancel clear" cancelRef={cancel} confirmLabel="Clear" onCancel={close}
+          onConfirm={() => { setConfirmed(value => value + 1); close(); }} />
+      </div>}
+    </DialogView>}
   </section>;
 }
 
@@ -215,17 +219,19 @@ function BlueprintLibrary() {
 }
 
 function DocumentSettings() {
-  const [collapsed, setCollapsed] = useState(true);
-  const [indexClosed, setIndexClosed] = useState(true);
+  const [sharing, setSharing] = useState(false);
+  const [indexing, setIndexing] = useState(false);
   return <section aria-label="Document settings" style={{ width: 178, zoom: 2 }}>
-    <button type="button" onClick={() => setCollapsed(true)}>Collapse sharing</button>
-    <SettingsSectionCard title="Sharing and review preferences" collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)}>
-      <Field label="Project reviewer" />
-    </SettingsSectionCard>
-    <SettingsSectionCard title="文件索引与搜索选项" collapsed={indexClosed} onToggle={() => setIndexClosed(!indexClosed)}>
-      <Field label="Index prefix" />
-    </SettingsSectionCard>
-    <SettingsSectionCard title="Workspace limits" collapsed={false}><p>100 folders</p></SettingsSectionCard>
+    <Button onClick={() => setSharing(false)}>Collapse sharing</Button>
+    <DisclosureView label="Sharing and review preferences" open={sharing} onOpenChange={setSharing}
+      labelledPanel renderTrigger={props => <Button {...props} />}>
+      {sharing && <Field label="Project reviewer" />}
+    </DisclosureView>
+    <DisclosureView label="文件索引与搜索选项" open={indexing} onOpenChange={setIndexing}
+      labelledPanel renderTrigger={props => <Button {...props} />}>
+      {indexing && <Field label="Index prefix" />}
+    </DisclosureView>
+    <h3>Workspace limits</h3><p>100 folders</p>
   </section>;
 }
 
@@ -273,4 +279,4 @@ function SurveyVideo() {
   </section>;
 }
 
-createRoot(document.getElementById("root")!).render(<OverlayHost><ProjectHeader /><DocumentSearch /><ProjectEditor /><BlueprintViewer /><BlueprintSelection /><BlueprintLibrary /><RevisionDialog /><SavedFilters /><CompatibilityDialogs /><DocumentSettings /><BlueprintNotifications /><SurveyImage /><StrictMode><SurveyVideo /></StrictMode></OverlayHost>);
+createRoot(document.getElementById("root")!).render(<OverlayHost><ProjectHeader /><DocumentSearch /><ProjectEditor /><BlueprintViewer /><BlueprintSelection /><BlueprintLibrary /><RevisionDialog /><SavedFilters /><WorkspaceDialogs /><DocumentSettings /><BlueprintNotifications /><SurveyImage /><StrictMode><SurveyVideo /></StrictMode></OverlayHost>);

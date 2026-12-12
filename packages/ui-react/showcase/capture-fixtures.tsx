@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CaptureEngineStatus, CaptureSettingsActions, CaptureSettingsHeading, FixedCaptureRenderer } from "../src";
+import { CaptureEngineStatus, CaptureSettingsActions, CaptureSettingsHeading, FixedCaptureRenderer } from "./desktop-fixtures";
 
 export function CaptureActionsFixture({ state }: { state: string }) {
   const [action, setAction] = useState("");

@@ -3,7 +3,7 @@ import { useRecipeStyle } from "./recipe.js";
 
 export { VirtualList } from "./virtual-list.js";
 export type { VirtualListContext, VirtualListHandle, VirtualListPage, VirtualListProps } from "./virtual-list.js";
-export { Header, type HeaderProps } from "./components/Header.js";
+export { Header, type HeaderProps } from "./header.js";
 export { FilterGroup, SearchField } from "./search.js";
 export { ChoiceButtons, type ButtonChoice, type ChoiceButtonsProps } from "./choice-buttons.js";
 export type { FilterGroupProps, SearchFieldProps, SearchSuggestionHandle, SearchSuggestionSlot } from "./search.js";

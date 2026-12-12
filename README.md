@@ -2,7 +2,7 @@
 
 从 DezirClip 提取的 React WebView 和 MyGo Native 组件。两套库提供独立的导出，可在同一个仓库里查看源码、主题和渲染对照。
 
-通用化与多主题演进见 [DUI-ARCH-001](docs/specs/general-purpose-multitheme-library.md) 和 [G0–G7 验收进度](docs/verification.md#implementation-status)。下方安装示例固定到 v0.6.4。
+通用化与多主题演进见 [DUI-ARCH-001](docs/specs/general-purpose-multitheme-library.md) 和 [G0–G7 验收进度](docs/verification.md#implementation-status)。下方安装示例固定到 v0.7.0。此版移除了 React 根导出、产品专用页面、全局样式加载器和 Native 的 `uikit`。升级前请查看[迁移表](docs/migration-0.7.md)。
 
 | 导出 | 用途 | 许可证 |
 | --- | --- | --- |
@@ -16,7 +16,7 @@
 ### React WebView
 
 ```sh
-pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.6.4/deziro-ui-react-0.6.4.tgz
+pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.7.0/deziro-ui-react-0.7.0.tgz
 ```
 
 ```tsx
@@ -37,7 +37,7 @@ export function ProjectActions({ onSave }: { onSave: () => void }) {
 ### MyGo Native
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls@v0.6.4
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls@v0.7.0
 ```
 
 ```go
@@ -60,7 +60,7 @@ func view() {
 使用自己的主题时，向 `controls.NewKit` 传入语义颜色，也可以通过 `controls.ReadCompiledTheme` 读取配方。应用需要下方的对照主题时，可以额外导入 GPL 预设模块，通过 `presets.ReadRecipe("macos")` 读取配方，再以 `Kit("light")` 选择浅色模式。
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.6.4
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.7.0
 ```
 
 ## 主题
@@ -71,7 +71,7 @@ go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.6.4
 
 每张图左侧是 React WebView，右侧是 MyGo Native。对照覆盖平白（FlatWhite）与 Liquid Glass 的浅色和深色。输入框使用带内容的示例，简洁卡片操作栏和右键菜单展示悬浮后的状态。
 
-剪贴板搜索与类型筛选图使用 DezirClip 主界面的同一组件。一个完整的输入框，下方是七种内容类型。新应用可以用通用搜索框与筛选组组合自己的页面。高级搜索栏和搜索历史也提供独立示例。双环快贴的内环是内容类型，外环是待粘贴的条目。双环直接显示在桌面上。适配左、右和顶部贴靠，展开的半环朝向屏幕内侧。
+剪贴板搜索与类型筛选图沿用 DezirClip 的页面布局，示例组合只用于展示。一个完整的输入框，下方是七种内容类型。新应用可以用通用搜索框与筛选组组合自己的页面。高级搜索栏和搜索历史也提供独立示例。双环快贴的内环是内容类型，外环是待粘贴的条目。双环直接显示在桌面上。适配左、右和顶部贴靠，展开的半环朝向屏幕内侧。
 
 <details open>
 <summary>平白（FlatWhite）深色</summary>

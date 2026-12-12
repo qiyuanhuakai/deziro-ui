@@ -1,6 +1,6 @@
 {
   "name": "@deziro/ui-react",
-  "version": "0.6.5",
+  "version": "0.7.0",
   "license": "GPL-3.0-only",
   "type": "module",
   "sideEffects": [
@@ -15,38 +15,21 @@
     "tsconfig.build.json"
   ],
   "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "default": "./dist/index.js"
-    },
     "./themes": {
-      "types": "./dist/themes.d.ts",
-      "import": "./dist/themes.js",
-      "default": "./dist/themes.js"
+      "types": "./dist/theme-ids.d.ts",
+      "import": "./dist/theme-ids.js",
+      "default": "./dist/theme-ids.js"
     },
     "./theme-ids": {
       "types": "./dist/theme-ids.d.ts",
       "import": "./dist/theme-ids.js",
       "default": "./dist/theme-ids.js"
     },
-    "./styles/base.css": "./dist/base.css",
-    "./styles/*": "./dist/styles/*",
     "./recipes/*.json": "./dist/recipes/*.json",
     "./fuzzy": {
       "types": "./dist/fuzzy.d.ts",
       "import": "./dist/fuzzy.js",
       "default": "./dist/fuzzy.js"
-    },
-    "./components/*": {
-      "types": "./dist/components/*.d.ts",
-      "import": "./dist/components/*.js",
-      "default": "./dist/components/*.js"
-    },
-    "./native-appearance": {
-      "types": "./dist/native-appearance.d.ts",
-      "import": "./dist/native-appearance.js",
-      "default": "./dist/native-appearance.js"
     },
     "./preview-image-geometry": {
       "types": "./dist/preview-image-geometry.d.ts",
@@ -91,7 +74,13 @@
       "import": "./dist/dialog.js",
       "default": "./dist/dialog.js"
     },
-    "./styles/desktop-shell.css": "./dist/styles/desktop-shell.css"
+    "./styles/desktop-shell.css": "./dist/styles/desktop-shell.css",
+    "./styles/desktop-widgets.css": "./dist/styles/desktop-widgets.css",
+    "./styles/components/buttons.css": "./dist/styles/components/buttons.css",
+    "./styles/components/desktop-select.css": "./dist/styles/components/desktop-select.css",
+    "./styles/components/header-layout.css": "./dist/styles/components/header-layout.css",
+    "./styles/components/shortcut-keys.css": "./dist/styles/components/shortcut-keys.css",
+    "./styles/components/viewer-toolbar.css": "./dist/styles/components/viewer-toolbar.css"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -109,10 +98,9 @@
     "@types/react-dom": "19.2.3",
     "react": "19.2.6",
     "react-dom": "19.2.6",
-    "postcss": "8.5.33",
     "typescript": "~5.8.3"
   },
-  "description": "React WebView components and themes extracted from DezirClip",
+  "description": "Scoped React controls, patterns and optional desktop themes",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/qiyuanhuakai/deziro-ui.git",

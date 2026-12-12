@@ -12,7 +12,6 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/csscompat"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
-	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/uikit"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/cardactionsappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/cardappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/charactersappearance"
@@ -518,12 +517,6 @@ func (p Preset) CSSStyles(host csscompat.Options) csscompat.Styles {
 	return csscompat.New(p.colors.Tokens, p.widgetCatalog(), host)
 }
 
-// Kit applies this catalog to the independent native components.
-// Deprecated: use recipes/native for built-ins and CSSStyles for saved CSS.
-func (p Preset) Kit() uikit.Kit {
-	return uikit.NewKit(p.mode, p.colors.Tokens, p.widgetCatalog()).WithFloatingTheme(p.name).WithBackdropTintPower(p.colors.SystemBackdropTintPower)
-}
-
 // Tokens returns the semantic palette for associated native windows.
 func (p Preset) Tokens() theme.Tokens {
 	tokens := p.colors.Tokens
@@ -553,19 +546,4 @@ func (p Preset) windowBackground(percent int, systemBackdrop bool) style.Color {
 		return style.Hex(tint).Alpha(float32(alpha))
 	}
 	return style.Hex(p.colors.Background)
-}
-
-// ShowcasePadding reproduces the Web fixture's viewport in the native gallery.
-// Deprecated: galleries should own their fixture layout.
-func (p Preset) ShowcasePadding() [4]float32 {
-	switch p.name {
-	case "retro":
-		return [4]float32{22, 22, 20, 22}
-	case "liquid-glass", "macos", "scifi":
-		return [4]float32{21, 21, 20, 21}
-	case "mica", "acrylic":
-		return [4]float32{20, 20, 20, 20}
-	default:
-		return [4]float32{}
-	}
 }

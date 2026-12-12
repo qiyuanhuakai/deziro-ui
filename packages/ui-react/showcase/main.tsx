@@ -1,20 +1,20 @@
 import { useRef, useState, type CSSProperties } from "react";
-import "../src/styles/components/privacy.css";
+import "./styles/components/privacy.css";
 import { Pin, Tag, X } from "lucide-react";
 import { createRoot } from "react-dom/client";
 import { AppHeader, CharacterPanel, CharacterSearch, ClipboardSearch, ConfirmDialog, EmojiGrid, EmojiTabs, FilterChips, HistoryCard, HistoryCardAction, HistoryCardContent, HistoryCardMeta, HistoryCardTag, HistoryCardTags, HistoryPreviewPlaceholder, HotkeyBinding, MatchHighlight,
   PreviewText, ProgressToast, QuickPastePanel, QuickPasteRings, QuickPasteRow, QuickPasteSearch, ScrollToTopButton, SearchBar, SearchHistory, SettingHelp, SettingsDisclosure, SettingsFooter, SettingsRail, SettingsSectionCard,
-  SettingsSlider, SettingsToggle, SettingsToggleField, TagConfirmation, TagDialog, TagHistoryEntry, ThemedSelect, ToastContainer, VirtualClipboardList, type EmojiTab, type SearchMode } from "../src";
-import { isBuiltinTheme, loadBuiltinTheme } from "../src/themes";
+  SettingsSlider, SettingsToggle, SettingsToggleField, TagConfirmation, TagDialog, TagHistoryEntry, ThemedSelect, ToastContainer, VirtualClipboardList, type EmojiTab, type SearchMode } from "./desktop-fixtures";
+import { isBuiltinTheme, loadBuiltinTheme } from "./desktop-themes";
 import { BackgroundSettingsFixture, ThemeManagerFixture } from "./appearance-fixtures";
 import { CaptureActionsFixture, CaptureEngineFixture, FixedCaptureRendererFixture } from "./capture-fixtures";
-import { TagSuggestion, TagSuggestions, TagSuggestionRetry, TagSuggestionStatus } from "../src/components/TagSuggestions";
+import { TagSuggestion, TagSuggestions, TagSuggestionRetry, TagSuggestionStatus } from "./components/TagSuggestions";
 import { CLISettingsFixture } from "./cli-fixture";
 import { AttachmentFixture, HistoryImageFixture, HistoryOCRFixture, HistoryRichTextFixture, PreviewImageFixture, PreviewToolbarFixture, ResizeFixture, WheelFixture } from "./preview-fixtures";
 import { BackupDialogFixture, ContextMenuFixture, EmojiFavoritesFixture, HotkeyListFixture, SettingsChoicesFixture, SettingsUpdateFixture,
   PrivacyDetectionFixture, PrivacyRulesFixture, SettingsDataFixture, SettingsFieldsFixture, SettingsRemoveFixture, SettingsSectionFixture, SettingsSectionGridFixture, SearchSelectFixture, TagBatchToolbarFixture, TagSearchFixture, TagToolbarFixture, TextFieldsFixture, UpdateActionsFixture } from "./form-menu-fixtures";
-import "../src/base.css";
-import "../src/styles/components/index.css";
+import "./base.css";
+import "./styles/components/index.css";
 import "./showcase.css";
 
 const labels = [

@@ -4,7 +4,7 @@ import { Button, ComboBox, ContextMenu, Dialog, Disclosure, DisclosureView, Fiel
 import { Card, ItemCard, ItemCardAction, ItemCardBadge, ItemCardBadges, ItemCardContent, ItemCardMeta, RadialMenu, SearchablePicker, SearchField, ShortcutKeys, ShortcutRemove, StatusActions, VirtualList, type RadialDock, type VirtualListHandle, type VirtualListPage } from "@deziro/ui-react/patterns";
 import { ThemeRoot, WindowSurface, type ResolvedTheme } from "@deziro/ui-react/theme";
 import { BUILTIN_THEMES, isBuiltinTheme } from "@deziro/ui-react/theme-ids";
-import ThemedSelect from "@deziro/ui-react/components/ThemedSelect";
+import * as metadata from "@deziro/ui-react/themes";
 import switchyard from "./switchyard.json";
 import plain from "./plain.json";
 import migrated from "./legacy-rail-sample.json";
@@ -128,7 +128,7 @@ function EdgeTools() {
   const [queue, setQueue] = useState("todo");
   return <ThemeRoot theme={dusk} dir="rtl">
     <Select label="Edge status" options={states} value={state} onChange={setState} />
-    <ThemedSelect ariaLabel="Edge queue" options={queueOptions} value={queue} onChange={setQueue} />
+    <ComboBox label="Edge queue" emptyMessage="No matching stages" options={queueOptions} value={queue} onChange={setQueue} />
     <output aria-label="Selected edge queue">{queue}</output>
   </ThemeRoot>;
 }
@@ -152,6 +152,7 @@ const builtinRecipes = [
   ["FlatWhite", flatWhite], ["Liquid Glass", liquidGlass], ["Sci-Fi", scifi],
   ["Retro", retro], ["Mica", mica], ["Acrylic", acrylic],
 ] as const;
+if ("loadBuiltinTheme" in metadata || metadata.BUILTIN_THEMES !== BUILTIN_THEMES) throw new Error("Expected metadata-only theme exports");
 if (builtinRecipes.length !== BUILTIN_THEMES.length ||
     !builtinRecipes.every(([, recipe]) => isBuiltinTheme(recipe.id)) || isBuiltinTheme("fixture-only")) {
   throw new Error("Built-in recipe exports disagree with the packaged theme IDs");

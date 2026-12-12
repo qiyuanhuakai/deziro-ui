@@ -1,11 +1,11 @@
 import { useState, type CSSProperties } from "react";
-import ThemedSelect from "../src/components/ThemedSelect";
-import { EmojiFavoritesPanel } from "../src/components/EmojiFavoriteTiles";
+import ThemedSelect from "./components/ThemedSelect";
+import { EmojiFavoritesPanel } from "./components/EmojiFavoriteTiles";
 import { BackupActions, BackupChoices, BackupDialog, BackupField, BackupPreview, BackupReplaceConfirmation, ContextMenuItem, ContextMenuSurface, EmojiAddTile, EmojiFavoriteTile, HotkeyBinding, HotkeyList, HotkeyListLayout, NumberField,
-  PrivacyDetectionOptions, PrivacyPatternsField, PrivacyRuleCard, PrivacyRuleGrid, PrivacyRulesHeading, SourceExclusionField, SettingHelp, SettingsChoices, SettingsDataAction, SettingsDataPath, SettingsField, SettingsRemoveButton, SettingsSectionCard, TagBatchToolbar, TagPickerTrigger, TagSearchField, TagToolbar, TagToolbarTitle, TextArea, TextField } from "../src";
+  PrivacyDetectionOptions, PrivacyPatternsField, PrivacyRuleCard, PrivacyRuleGrid, PrivacyRulesHeading, SourceExclusionField, SettingHelp, SettingsChoices, SettingsDataAction, SettingsDataPath, SettingsField, SettingsRemoveButton, SettingsSectionCard, TagBatchToolbar, TagPickerTrigger, TagSearchField, TagToolbar, TagToolbarTitle, TextArea, TextField } from "./desktop-fixtures";
 import { Ellipsis, EyeOff, ListChecks, ListCollapse, Plus } from "lucide-react";
-import { settingsPaneColumns } from "../src/components/SettingsSectionCard";
-import { UpdateAction, UpdateActions, UpdateProgress, UpdateVersionRow } from "../src/components/SettingsUpdate";
+import { settingsPaneColumns } from "./components/SettingsSectionCard";
+import { UpdateAction, UpdateActions, UpdateProgress, UpdateVersionRow } from "./components/SettingsUpdate";
 
 export function TextFieldsFixture() {
   return <div className="showcase-fields">

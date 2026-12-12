@@ -12,6 +12,8 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/csscompat"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 	nativerecipes "github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/recipes/native"
 )
 
@@ -28,8 +30,9 @@ func TestBuiltinNumberFieldPreservesPaintAndCommitBehavior(t *testing.T) {
 					value := ui.NewSignal("30")
 					return ui.NewTester(func() {
 						c := ui.Current()
-						kit := preset.Kit().WithInterfaceFont("sans-serif").WithSurfaceOpacityReader(opacity.Get)
-						kit.Apply(c)
+						palette := preset.Tokens()
+						palette.FontFamilies = []string{"sans-serif"}
+						c.SetTheme(theme.Window(palette, mode == "dark"))
 						commit := func(text string) { *commits = append(*commits, text) }
 						ui.Column().Style(style.Padding(12)).Children(func() {
 							if scoped {
@@ -38,7 +41,8 @@ func TestBuiltinNumberFieldPreservesPaintAndCommitBehavior(t *testing.T) {
 									InterfaceFont: "sans-serif", SurfaceOpacity: opacity.Get,
 								}, readOnly.Get, commit).Style(style.Width(112))
 							} else {
-								kit.SettingsNumberField(c, value, label, readOnly.Get, commit).Style(style.Width(112))
+								inputs := preset.CSSStyles(csscompat.Options{InterfaceFont: "sans-serif", SurfaceOpacity: opacity.Get}).Inputs()
+								controls.BindFieldCommit(c, inputs.NumberField(c, value, label), value, readOnly.Get, commit).Style(style.Width(112))
 							}
 							ui.Button("Next")
 						})

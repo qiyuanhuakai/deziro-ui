@@ -184,20 +184,13 @@ The root and submenu each fit their own scroll region within the window.
 
 `controls.DisclosureView` connects a custom trigger to caller-owned expanded
 content. The callback requests a change, and the content becomes visible
-when the caller updates the `Expanded` signal. Native history cards accept
-`MetaTrailing` and `Details` slots. `uikit.ItemCardStatus` and
-`uikit.ItemCardTextDetails` give those slots the established card styles.
+when the caller updates the `Expanded` signal.
 
 `patterns.ItemCard` provides an accessible card with independent header,
 body, details, footer, and overlay slots. Its body receives the width left
 after the frame and leading control. Callers supply the text, state, and
-callbacks. The `uikit.Kit` methods `ItemCard`, `InsetItemCard`, and `SelectableItemCard` use
-the desktop catalog for the frame, badges, metadata, reordering grip, and
-compact hover toolbar. Existing HistoryCard callers use the same layout.
-
-`uikit.Kit.AttachContextMenu` uses the same menu behavior with a legacy
-Kit's widget styles. Its action callback runs while the menu is open so
-callers can refresh availability without building choices for every row.
+callbacks. See the [v0.7 migration guide](../../docs/migration-0.7.md)
+for the retired façade and the saved CSS adapter.
 
 The separate GPL ui-presets module contains six compiled palettes and
 their authored control appearances. These commands check generation and

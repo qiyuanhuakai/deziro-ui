@@ -1,5 +1,20 @@
 # G7 consumer and performance evidence
 
+## Transition to v0.7.0
+
+[DezirClip 4331dc44](https://github.com/qiyuanhuakai/dezirclip/commit/4331dc44c34f3ba9ee0bd8beb03062571e7686f5)
+migrated its last product styles while pinned to 0.6.5.
+[Master CI](https://github.com/qiyuanhuakai/dezirclip/actions/runs/48982712708)
+passed both Go and Rust platforms and the frontend checks. In the local
+production comparison against 7b5deca1, 24 of 25 CSS assets were identical.
+The history pagination error now uses the declared `--dc-surface-raised`
+token. The browser suite passed 31 groups. No legacy loader, product export
+or Native façade is required by this checkout.
+
+The [breaking release guide](migration-0.7.md) replaces the outstanding
+consumer lists below. Earlier measurements and outstanding work describe
+the revisions named in each section.
+
 ## Published v0.6.4 and the beta.6 source
 
 Deziro UI v0.6.4 uses commit `636fe95ec56c42e0546059c7fa3dbd699942aacd`

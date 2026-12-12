@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Pin, Tag, X } from "lucide-react";
 import { AttachmentPreview, HistoryCard, HistoryCardAction, HistoryCardContent, HistoryCardMeta, HistoryImagePreview, HistoryOCRBadge, HistoryOCRResult, HistoryRichTextPreview, PreviewImage, PreviewResizeHandles, PreviewToolbar, WheelHotZone,
-  type PreviewZoom } from "../src";
+  type PreviewZoom } from "./desktop-fixtures";
 
 const filenameList = ["Project.png", "Screenshot.png", "Notes.pdf", "Planning.xlsx", "Desktop.zip", "Summary.txt", "Log.txt"];
 function sampleImage(width = 160, height = 96): string {

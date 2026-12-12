@@ -26,6 +26,7 @@ runPackage("typescript", "check:types");
 runPackage("reactBuild", "build:react");
 runPackage("generatedTokens", "surface:tokens", "--check");
 run("nativeTests", go, ["-C", "packages/ui-native", "test", "./..."]);
+run("nativeBaseline", process.execPath, ["scripts/verify-native-baseline.mjs"]);
 run("presetTests", go, ["-C", "packages/ui-presets", "test", "./..."]);
 run("galleryBuild", go, ["-C", "packages/ui-presets", "build", "-o", gallery, "./cmd/dzc-ui-gallery"]);
 run("legacyGallery", process.execPath, [

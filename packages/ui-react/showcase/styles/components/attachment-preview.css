@@ -1,0 +1,14 @@
+@import "../../../src/styles/components/attachment-gallery.css";
+
+.content-preview:has(> .attachment-gallery) {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  max-height: none;
+}
+
+.legacy-attachment-gallery,
+.attachment-gallery:where(:not(.deziro-attachment-gallery)) {
+  --deziro-attachment-text: var(--text-primary, currentColor);
+  --deziro-attachment-muted: var(--text-secondary, currentColor);
+}

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { constants, copyFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
+import { constants, existsSync, copyFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { basename, isAbsolute, join, relative, resolve } from "node:path";
@@ -67,6 +67,14 @@ assert.deepEqual(
   [expected.name, expected.version, expected.license, expected.exports],
   "The installed package does not match the candidate's public package metadata",
 );
+for (const entry of [".", "./components/*", "./styles/*", "./styles/base.css", "./native-appearance"]) {
+  assert.ok(!Object.hasOwn(installed.exports, entry), "Retired export in the archive " + entry);
+}
+for (const path of ["showcase", "dist/index.js", "dist/themes.js", "dist/components", "dist/native-appearance.js",
+  "src/index.ts", "src/components", "src/base.css", "dist/base.css", "dist/styles/themes", "dist/styles/theme-core",
+  "dist/styles/tokens", "dist/styles/base.css", "dist/styles/components/clipboard-search.css"]) {
+  assert.ok(!existsSync(join(installedPath, path)), "Retired page dependency in the archive " + path);
+}
 for (const name of ["LICENSE", "NOTICE"]) {
   assert.ok(readFileSync(join(installedPath, name)).length > 0, `The package is missing ${name}`);
 }
@@ -82,8 +90,8 @@ const config = {
   resolve: { dedupe: ["react", "react-dom"] },
 };
 
-async function verifyCompatibilityDialogs(page) {
-  const scope = page.getByRole("region", { name: "Compatibility dialogs" });
+async function verifyWorkspaceDialogs(page) {
+  const scope = page.getByRole("region", { name: "Workspace dialogs" });
   const launch = name => scope.getByRole("button", { name, exact: true });
   const focusIsOn = element => element.evaluate(node => node === node.ownerDocument.activeElement);
   const backup = page.getByRole("dialog", { name: "Export workspace" });
@@ -97,10 +105,10 @@ async function verifyCompatibilityDialogs(page) {
   assert.equal(await backup.getAttribute("aria-busy"), "true");
   assert.equal(await backup.getByRole("button", { name: "Cancel export" }).isDisabled(), true);
   await page.keyboard.press("Escape");
-  await backup.click({ position: { x: 3, y: 3 } });
+  await page.mouse.click(3, 3);
   assert.equal(await backup.isVisible(), true);
   await backup.getByRole("button", { name: "Finish export" }).click();
-  await backup.click({ position: { x: 3, y: 3 } });
+  await page.mouse.click(3, 3);
   await backup.waitFor({ state: "hidden" });
   assert.equal(await focusIsOn(backupTrigger), true);
 
@@ -129,7 +137,7 @@ async function verifyCompatibilityDialogs(page) {
   await page.keyboard.press("Escape");
   assert.equal(await focusIsOn(confirmTrigger), true);
   await confirmTrigger.click();
-  await confirm.click({ position: { x: 3, y: 3 } });
+  await page.mouse.click(3, 3);
   await confirm.waitFor({ state: "hidden" });
   assert.equal(await focusIsOn(confirmTrigger), true);
   const count = scope.getByRole("status", { name: "Confirmations" });
@@ -261,7 +269,7 @@ try {
   await page.getByRole("button", { name: "Save project" }).click();
   assert.equal(await saved.textContent(), "Orchard map");
   assert.ok(await page.getByRole("button", { name: "Uploading project" }).isDisabled());
-  assert.equal(await page.getByRole("textbox", { name: "Legacy field" }).inputValue(), "Compatibility sample");
+  assert.equal(await page.getByRole("textbox", { name: "Workspace alias" }).inputValue(), "Orchard team");
   assert.equal(await page.locator("body").evaluate(body => getComputedStyle(body).margin), "8px");
   const header = page.getByRole("banner", { name: "Workspace" });
   assert.equal(await header.getByText("Orchard", { exact: true }).textContent(), "Orchard");
@@ -448,7 +456,7 @@ try {
   assert.equal(await drawing.getAttribute("aria-pressed"), "false");
   await verifyRevisionDialog(page);
   await verifyInlineConfirmation(page);
-  await verifyCompatibilityDialogs(page);
+  await verifyWorkspaceDialogs(page);
   await verifySettingsCards(page);
   await verifyReactScopes(page, server.resolvedUrls.local[0]);
   await verifyReactRecipe(page);
@@ -492,7 +500,7 @@ try {
   await page.waitForFunction(radius => getComputedStyle(document.querySelector("button")).borderTopLeftRadius === radius, unmarked[1]);
   assert.deepEqual(await widgetPaint(), unmarked);
   assert.deepEqual(errors, []);
-  console.log("Verified packed React controls, stylesheet, legacy fields and dialogs in an independent project");
+  console.log("Verified packed React controls, stylesheet, workspace fields and dialogs in an independent project");
 } finally {
   await browser?.close();
   await server.close();

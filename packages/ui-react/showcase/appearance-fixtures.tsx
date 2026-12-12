@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { SettingsBackground, SettingsThemeManager, SettingsSlider } from "../src";
+import { SettingsBackground, SettingsThemeManager, SettingsSlider } from "./desktop-fixtures";
 
 export function ThemeManagerFixture({ state }: { state: string }) {
   const narrow = state === "narrow";

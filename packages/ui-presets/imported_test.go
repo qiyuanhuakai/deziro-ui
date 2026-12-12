@@ -6,7 +6,9 @@ import (
 
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
-	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/uikit"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/csscompat"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
 const widgetTheme = `
@@ -60,17 +62,17 @@ func TestImportedWidgetStyles(t *testing.T) {
 
 func TestImportedCardPaintsHoverAndCompactSelection(t *testing.T) {
 	preset := Imported("mica", "light", widgetTheme)
-	kit := preset.Kit()
+	styles := preset.CSSStyles(csscompat.Options{})
 	duration := time.Duration(preset.Tokens().TransitionMs) * time.Millisecond
 	compact := ui.NewSignal(false)
 	tester := ui.NewTester(func() {
 		c := ui.Current()
-		kit.Apply(c)
+		c.SetTheme(theme.Window(preset.Tokens(), false))
 		ui.Column().Style(style.Width(style.Percent(100)), style.Height(style.Percent(100))).Children(func() {
-			kit.Header(c, uikit.HeaderOptions{Title: "Forest"})
+			styles.Toolbar().Header(c, func() patterns.ToolbarOptions { return patterns.ToolbarOptions{Title: "Forest"} }, nil)
 			ui.Dynamic(func() {
 				selected := compact.Get()
-				kit.HistoryCard(c, uikit.HistoryCardOptions{Summary: "Forest entry", Compact: selected, Selected: selected})
+				styles.Cards().ItemCard(c, patterns.ContentCardOptions{Summary: "Forest entry", Compact: selected, Selected: selected})
 			})
 		})
 	}, 360, 240)

@@ -40,12 +40,12 @@ schedule of the consumers that own the surrounding behavior.
 
 ## Public entry points and migration
 
-| Status in v0.6.4 | React | Native | Consumer contract |
+| Status in v0.7.0 | React | Native | Consumer contract |
 | --- | --- | --- | --- |
 | Stable scoped entry points | [`/controls`](../packages/ui-react/src/controls.tsx), [`/patterns`](../packages/ui-react/src/patterns.tsx), [`/theme`](../packages/ui-react/src/theme.tsx), `/dialog`, `/styles/core.css` | [`controls`](../packages/ui-native/controls), [`patterns`](../packages/ui-native/patterns), [`theme`](../packages/ui-native/theme) | The host supplies state, translated copy, media and actions. An overlay uses the nearest `ThemeRoot` or a captured Go `controls.Kit` for deferred presentation. |
-| Stable opt-in | `/styles/desktop-shell.css`, `/recipes/*.json`, `/theme-ids`, the theme identifiers and types from `/themes` | [`ui-presets`](../packages/ui-presets) recipe and palette access via `ReadRecipe`, `Select` and `Preset.Tokens`, [recipes](../packages/ui-presets/recipes) and [Native appearances](../packages/ui-presets/recipes/native) | The desktop shell applies to the declared host. Native consumers can load a caller-owned recipe using the MIT controls or import one of the six optional GPL recipes. |
+| Stable opt-in | Named CSS entries in the [export map](../packages/ui-react/package.json), `/recipes/*.json`, `/theme-ids`, the theme identifiers and types from `/themes` | [`ui-presets`](../packages/ui-presets) recipe and palette access via `ReadRecipe`, `Select` and `Preset.Tokens`, [recipes](../packages/ui-presets/recipes) and [Native appearances](../packages/ui-presets/recipes/native) | The desktop shell applies to the declared host. Native consumers can load a caller-owned recipe using the MIT controls or import one of the six optional GPL recipes. |
 | Stable utilities | `/fuzzy`, `/attachment-layout`, `/preview-image-geometry`, `/scroll-coalesce` | [`searchtext`](../packages/ui-native/searchtext) | Keep query interpretation, media policy and scroll behavior in the consuming feature. |
-| Deprecated product compatibility | Package root, `/components/*`, `/styles/base.css`, remaining `/styles/*`, `/native-appearance`, and `loadBuiltinTheme` from `/themes` | `uikit`, `Preset.Kit` and the fixture-only `Preset.ShowcasePadding` | Map views to scoped controls and patterns using the component inventory above. Resolve paint in `ThemeRoot` or `controls.Kit`, move the shell to the explicit desktop entry or product shell, and keep gallery padding in fixtures. DezirClip uses compatibility routes in live views. |
+| Removed product compatibility | Package root, `/components/*`, `/styles/base.css`, wildcard `/styles/*`, `/native-appearance`, and `loadBuiltinTheme` from `/themes` | `uikit`, `Preset.Kit` and the fixture-only `Preset.ShowcasePadding` | Map views to scoped controls and patterns using the component inventory above. Resolve paint in `ThemeRoot` or `controls.Kit`, move the shell to the explicit desktop entry or product shell, and keep gallery padding in fixtures. |
 | Stable legacy theme adapter | The legacy stylesheet path in a host document that explicitly opts into imported CSS | `presets.Imported`, `Preset.CSSStyles` and `ui-native/csscompat` | Saved CSS stays in the product's storage and retains its current behavior through the optional adapter. New scoped views use the compiled-recipe entry. |
 | Experimental capabilities | The legacy CSS recipe review tool and cross-platform transparent window effects | The legacy CSS recipe review tool and `Preset.SurfaceTint`, `Preset.WindowBackground` and `Preset.SystemBackdropBackground` material results | Review conversion diagnostics and choose the fallback. Verify the host's transparent window and system backdrop on the target platform. |
 
@@ -59,19 +59,13 @@ views. [DezirClip at 0ef25bda](https://github.com/qiyuanhuakai/dezirclip/tree/0e
 pins the public v0.6.4 packages. It removes the React `/components/*`
 imports and all direct Go `uikit` imports, including gallery and test
 files. The remaining `recipe.Kit(mode)` builds a scoped kit from a
-compiled theme. This is separate from the deprecated `Preset.Kit()`.
+compiled theme. This is separate from the removed `Preset.Kit()`.
 
-The Web host still loads styles under `/styles/components/*` for the
-main shell, settings, tags, Quick Paste and preview content. Saved CSS
-also uses the legacy history, notification and modal styles. Keep those
-dependencies until each built-in view has a verified replacement and the
-saved CSS entry can be used separately.
-The remaining compatibility dependencies and migrated scenes are tracked
-in the [consumer evidence](g7-consumer-acceptance.md#known-consumers).
-The component owners above can use the [React](../packages/ui-react/README.md)
-and [Native](../packages/ui-native/README.md) consumer examples and the
-[published package verification](verification.md#release-package-verification) to review
-the replacement paths.
+[DezirClip at 4331dc44](https://github.com/qiyuanhuakai/dezirclip/tree/4331dc44c34f3ba9ee0bd8beb03062571e7686f5)
+also owns page layout and saved CSS. Its theme audit rejects imports outside
+the named widget, shell and preset entries. The five explicit component
+stylesheets are buttons, desktop-select, header-layout, shortcut-keys and
+viewer-toolbar. See the [v0.7 upgrade table](migration-0.7.md).
 
 The [v0.5.0 inventory](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.5.0/docs/library-inventory.md#public-entry-points-and-migration)
 documents the migration to scoped entry points. The
@@ -83,11 +77,9 @@ artifact provenance. The retained-view guide supplements the API migration and
 the [v0.6.1 release](https://github.com/qiyuanhuakai/deziro-ui/releases/tag/v0.6.1)
 is a patch in the same minor series.
 
-Removal remains unscheduled. The [published compatibility policy](specs/general-purpose-multitheme-library.md#8-兼容与版本政策)
-requires two consecutive minor releases carrying migration guidance, migrated
-known consumers, working replacements, and a breaking release announcement.
-The optional adapter keeps original user CSS available while hosts accept
-conversions and can continue independently of the deprecated product views.
+Version 0.7.0 retires the product entry points under the
+[published compatibility policy](specs/general-purpose-multitheme-library.md#8-兼容与版本政策).
+The optional saved CSS adapter remains available.
 
 [React consumer guide](../packages/ui-react/README.md) · [Native consumer guide](../packages/ui-native/README.md) · [Theme authoring and migration](legacy-theme-migration.md) · [Verification](verification.md)
 
@@ -98,7 +90,7 @@ conversions and can continue independently of the deprecated product views.
 | Standard roles in `design/tokens.json` | Shared design source. The generated Native defaults are MIT. | Generates the default Native palette and the React surface variables. Used by an independent MIT runtime without presets. |
 | FlatWhite (`macos`), Liquid Glass and Sci-Fi | Original styles by qiyuanhuakai. The distributed React CSS and sampled Native package retain GPL-3.0. | The author descriptors supply scoped recipes in light and dark. Legacy CSS supplies the compatibility output and its widget samples. |
 | Retro, Mica and Acrylic | Styles derived from the upstream theme work. The distributed React CSS and sampled Native package retain GPL-3.0. | The author descriptors supply scoped recipes in light and dark. Legacy CSS supplies the compatibility output and its widget samples. |
-| `builtin-presets.json` and `builtin-*-appearance.json` | Generated GPL Native data | The compiler uses the shared theme descriptors, Native palette overrides and appearance sources. `presets.Select(...).Kit()` combines the generated data with the MIT renderer. The G0 baseline used 338 browser-sampled widget records per theme and mode. |
+| `builtin-presets.json` and `builtin-*-appearance.json` | Generated GPL Native data | The compiler uses the shared theme descriptors, Native palette overrides and appearance sources. `presets.ReadRecipe` loads compiled data for the MIT renderer. The G0 baseline used 338 browser-sampled widget records per theme and mode. |
 | `theme.WidgetStyle` | MIT drawing interface with no built-in sampled data | Covers fill ranges, borders, corners, outlines, gradients, shadows, blur, fonts and motion. Layout constraints such as max lines and min dimensions are mixed with computed coordinates, entrance geometry and gallery padding. The recipe transition needs to keep useful constraints and move gallery-only measurements into fixtures. |
 | Scoped `ResolvedTheme` and `Kit.Scope` | Scoped render APIs in their existing package licenses | All six compiled recipes style Button, Field, Dialog, Menu, Card and Tabs in both modes. The remaining component recipes and legacy CSS migration are tracked in the [verification status](verification.md#implementation-status). |
 | DezirClip `dezirclip-theme` version 1 | DezirClip owns import, storage and the saved source | The JSON carries the identifier, display metadata, base theme and CSS. It allows at most 32 catalog entries and 256 KiB per package. Web consumes the CSS using the legacy path. Native `presets.Imported` interprets the supported CSS declarations for the selected base and mode. |

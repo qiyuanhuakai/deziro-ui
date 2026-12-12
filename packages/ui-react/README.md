@@ -19,9 +19,10 @@ import liquidGlass from "@deziro/ui-react/recipes/liquid-glass.json";
 The recipe export IDs are `retro`, `mica`, `acrylic`, `macos` (FlatWhite),
 `liquid-glass` and `scifi`.
 Import `BUILTIN_THEMES` and `isBuiltinTheme` from
-`@deziro/ui-react/theme-ids` to read this list without depending on the
-legacy CSS loader. The existing `@deziro/ui-react/themes` entry also
-exports the metadata alongside `loadBuiltinTheme`.
+`@deziro/ui-react/theme-ids` to read this list without depending on a
+CSS loader. The `@deziro/ui-react/themes` entry exports the same metadata.
+See the [v0.7 migration guide](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.7.0/docs/migration-0.7.md)
+for the removed root, page and stylesheet imports.
 
 A desktop document can opt into the built-in semantic colors, default fonts
 and control radius with `@deziro/ui-react/styles/preset-semantic.css`. Set

@@ -59,19 +59,14 @@ page, column count, open signals and field values in the host. The
 exercises all six built-ins with independent help, selection, group and
 option disabling, and keyboard actions.
 
-## Legacy catalogs
+## Catalogs and imported CSS
 
-The top-level `presets` package provides the built-in catalogs and the
-adapter for imported CSS. Its palettes and widget appearance are compiled
-from the shared theme descriptors and Native author files. Existing callers
-can apply the catalog's Kit to the current MyGo UI context.
-
-```go
-import presets "github.com/qiyuanhuakai/deziro-ui/packages/ui-presets"
-
-kit := presets.Select("macos", "light").Kit()
-kit.Apply(c)
-```
+Use `presets.Select(id, mode).Tokens()` for palette access. For saved CSS,
+use `presets.Imported(id, mode, css)` and pass `csscompat.Options` to
+`Preset.CSSStyles`. The [imported form](../../scripts/fixtures/native-controls/legacy.go)
+uses this path and checks the input, toggle and commit behavior.
+See the [v0.7 migration guide](../../docs/migration-0.7.md) for alternatives
+to `Preset.Kit()`.
 
 `retro`, `mica`, `acrylic`, `liquid-glass`, `macos`, and `scifi` each accept
 `light` and `dark`. FlatWhite, Liquid Glass, and Sci-Fi are original

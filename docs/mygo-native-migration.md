@@ -1,5 +1,7 @@
 # Migrate Deziro UI Native from v0.5 to v0.6.1
 
+This historical example targets v0.6.1. See the [v0.7 migration guide](migration-0.7.md) before updating again.
+
 Version 0.6.1 uses MyGo v1.0.0-beta.2 and requires Go 1.27.3. Upgrade the
 MIT component module, and upgrade the optional GPL presets module if your
 application already uses the built-in DezirClip themes.

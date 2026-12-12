@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { compileDesktopWidgets } from "./compile-desktop-widgets.mjs";
 import { compileTheme } from "./compile-theme.mjs";
 import { compileWebMenuAppearance } from "./compile-web-menu-appearance.mjs";
 import { compileWebScrollbarAppearance, replaceLegacyScrollbarAppearance } from "./compile-web-scrollbar-appearance.mjs";
@@ -60,15 +61,22 @@ const semanticSource = new URL("../design/web-semantic-appearance.json", import.
 const { stylesheet, compat } = compileWebSemanticAppearance(JSON.parse(readFileSync(semanticSource, "utf8")), recipes);
 writeAppearance(new URL("../packages/ui-react/src/styles/preset-semantic.css", import.meta.url), stylesheet);
 for (const [id, rules] of compat) {
-  const output = new URL(`../packages/ui-react/src/styles/themes/${id}.css`, import.meta.url);
+  const output = new URL(`../design/web-desktop/${id}.css`, import.meta.url);
   writeAppearance(output, replaceLegacySemanticAppearance(readFileSync(output, "utf8"), id, rules));
 }
 
 const scrollbarSource = new URL("../design/web-scrollbar-appearance.json", import.meta.url);
 const scrollbar = compileWebScrollbarAppearance(JSON.parse(readFileSync(scrollbarSource, "utf8")));
 writeAppearance(new URL("../packages/ui-react/src/styles/preset-scrollbar.css", import.meta.url), scrollbar.stylesheet);
-const legacyGlass = new URL("../packages/ui-react/src/styles/themes/liquid-glass.css", import.meta.url);
+const legacyGlass = new URL("../design/web-desktop/liquid-glass.css", import.meta.url);
 writeAppearance(legacyGlass, replaceLegacyScrollbarAppearance(readFileSync(legacyGlass, "utf8"), scrollbar.compatibility));
+const widgetThemes = ["retro", "macos", "liquid-glass", "scifi", "mica", "acrylic"];
+if (recipes.size !== widgetThemes.length || !widgetThemes.every(id => recipes.has(id))) {
+  throw new Error("Desktop widget paint must cover all built-in recipes");
+}
+writeAppearance(new URL("../packages/ui-react/src/styles/desktop-widgets.css", import.meta.url),
+  compileDesktopWidgets(widgetThemes.map(id => [id, readFileSync(new URL("../design/web-desktop/" + id + ".css", import.meta.url), "utf8")])));
+
 
 for (const [family, compile] of [
   ["menu", compileWebMenuAppearance],

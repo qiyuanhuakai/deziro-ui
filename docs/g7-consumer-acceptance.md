@@ -96,6 +96,26 @@ independent Windows consumer ran in MIT, recipe and compatibility
 configurations. The legacy gallery passed 38 cases, including narrow,
 disabled and default channel selectors in both FlatWhite modes.
 
+DezirClip `1d4230f0` and Deziro UI `be28ac1` share the scoped form
+for file selection, option libraries, disclosures, actions and footers.
+The 20 paint roles matched their earlier source in all 12 combinations.
+The Windows and WSL runs compared 324 gallery frames and 384 product
+settings frames per system before and after the change. Pixel and
+accessibility tree hashes matched within each system. An independent
+report editor checked action counts, disabling and cleanup on removal.
+The compatibility gallery passed 82 cases.
+
+DezirClip `85851ea6` and Deziro UI `33e76f5` use the same form for
+shortcut rows, error feedback, recording and keycaps. The product keeps
+its minimum binding count and Win+V protection. The independent report
+editor removed its last binding and received the canonical chord once.
+Windows and WSL each matched all 120 shortcut gallery frames and 384
+product settings frames against their respective baselines, including
+the accessibility trees. The desktop, Native and Presets Go suites
+passed on both systems. The three independent Windows consumer profiles
+and 102 compatibility gallery cases passed. These local checks use the
+candidate sources. They do not register a live system shortcut.
+
 The candidate still requires matching library artifacts for delivery.
 Native settings and history compositions retain `uikit` consumers.
 Several static React compatibility component sheets remain. The optional

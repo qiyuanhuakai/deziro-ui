@@ -5,6 +5,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
@@ -31,6 +32,7 @@ func verifyProjectForm(id, mode string) {
 	verifyReportToolbar(id, mode, fail)
 	verifyReportNavigation(id, mode, fail)
 	verifyReportCards(id, mode, fail)
+	verifyReportViewer(id, mode, fail)
 	expanded, enabled, locked := ui.NewSignal(false), ui.NewSignal(false), ui.NewSignal(false)
 	active := ui.NewSignal("files")
 	choice := ui.NewSignal("list")
@@ -438,5 +440,62 @@ func verifyReportCards(id, mode string, fail func(string)) {
 	}
 	if exported != 1 || opened != 0 {
 		fail("compact action failed or activated its card")
+	}
+}
+
+func verifyReportViewer(id, mode string, fail func(string)) {
+	look := native.Viewer(id, mode)
+	if look.Frame != native.FloatingPanel(id, mode) {
+		fail("viewer edges differ from panel edges")
+	}
+	if look.ButtonHover == nil {
+		fail("missing hover appearance")
+	}
+	width := look.ButtonHover.Width
+	look.ButtonHover.Width++
+	if native.Viewer(id, mode).ButtonHover.Width != width {
+		fail("viewer mutated another host")
+	}
+	look.ButtonHover.Width = width
+	viewer := controls.NewViewer(look, "")
+	viewer.Icon = func(string) *ui.SVG { return controls.Glyph("ExternalLink") }
+	cards := patterns.NewCards(native.Cards(id, mode), patterns.CardHost{})
+	opacity := ui.NewSignal(63.0)
+	busy := ui.NewSignal(true)
+	var viewport controls.ImageViewport
+	calls := 0
+	v := ui.NewTester(func() {
+		c := ui.Current()
+		controls.FloatingPanelShade(c, look.Frame, func() style.Color { return c.Theme().Surface }, 8, 4).Children(func() {
+			viewer.Toolbar(c, controls.ViewerToolbarOptions{
+				Title: "Report", OpacityLabel: "Opacity", Opacity: opacity,
+				Actions: []controls.ViewerToolbarAction{{Icon: "export", Label: "Export PDF", DisabledWhen: busy.Get, Run: func() { calls++ }}},
+				Zoom:    viewport.Magnification(controls.ViewerZoomLabels{In: "Larger", Out: "Smaller", Fit: "Fit page", Actual: "Actual", FitLabel: "Fit"}),
+			})
+			cards.AttachmentGallery(c, []patterns.PreviewAttachment{{Name: "chart.png"}, {Name: "summary.pdf"}}, patterns.AttachmentGalleryOptions{Width: 302, Label: "Appendix"})
+		})
+	}, 320, 360)
+	if _, ok := v.Find("summary.pdf"); !ok {
+		fail("file gallery lost the document")
+	}
+	_ = v.Click("Export PDF")
+	if calls != 0 {
+		fail("busy action ran")
+	}
+	if err := v.Click("Larger"); err != nil {
+		fail(err.Error())
+	}
+	busy.Set(false)
+	v.Frame()
+	if err := v.Focus("Opacity"); err != nil {
+		fail(err.Error())
+	}
+	v.Key(0, ui.KeyRight)
+	v.Frame()
+	if scale, fit := viewport.Zoom(); fit || scale != 1.25 || opacity.Peek() != 64 || !v.Focused("Opacity") {
+		fail("opacity changed zoom or lost keyboard focus")
+	}
+	if err := v.Click("Export PDF"); err != nil || calls != 1 {
+		fail("export command did not fire once")
 	}
 }

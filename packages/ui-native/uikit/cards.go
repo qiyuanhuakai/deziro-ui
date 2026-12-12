@@ -19,6 +19,9 @@ func (k Kit) Cards() *patterns.Cards {
 	}
 	return patterns.NewCards(theme.CardAppearance{
 		TransitionMs: k.palette().TransitionMs, CompactSelected: optional("historyCardCompactSelected"),
+		Filename:                k.style("attachmentName"),
+		CompactFilename:         k.style("attachmentNameCompact"),
+		FileIcon:                k.style("attachmentIcon"),
 		Frame:                   k.style("historyCard"),
 		Selected:                k.style("historyCardSelected"),
 		Hover:                   optional("historyCardHover"),

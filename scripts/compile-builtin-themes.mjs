@@ -122,7 +122,7 @@ for (const [family, compile, destination] of [
 ]) {
   const source = new URL(`../design/native-${family}-appearance.json`, import.meta.url);
   const appearance = compile(JSON.parse(readFileSync(source, "utf8")), recipes, family);
-  if (["privacy", "hotkey", "settings", "feedback", "support", "switch", "header", "search", "search-compatibility", "card", "history-details", "media"].includes(family)) {
+  if (["privacy", "hotkey", "settings", "feedback", "support", "switch", "header", "search", "search-compatibility", "card", "history-details", "media", "preview"].includes(family)) {
     widgetSources[family] = appearance;
     continue;
   }
@@ -245,7 +245,23 @@ const toolbarParts = {
   Clear: ["tag", "tagSearchClear"],
   ClearIcon: ["tag", "tagSearchClearIcon"],
 };
+const viewerParts = {
+  Panel: ["preview", "previewToolbar"],
+  Title: ["preview", "previewToolbarTitle"],
+  Button: ["preview", "previewToolbarButton"],
+  ButtonHover: ["preview", "previewToolbarButtonHover"],
+  Selected: ["preview", "previewToolbarActive"],
+  SelectedHover: ["preview", "previewToolbarActiveHover"],
+  Actual: ["preview", "previewToolbarActual"],
+  ActualHover: ["preview", "previewToolbarActualHover"],
+  Track: ["preview", "previewOpacityTrack"],
+  Thumb: ["preview", "previewOpacityThumb"],
+  Frame: ["preview", "frame"],
+};
 const cardParts = {
+  Filename: ["media", "attachmentName"],
+  CompactFilename: ["media", "attachmentNameCompact"],
+  FileIcon: ["media", "attachmentIcon"],
   Frame: ["card", "historyCard"],
   Selected: ["card", "historyCardSelected"],
   Hover: ["card", "historyCardHover"],
@@ -312,15 +328,20 @@ function takeParts(id, mode, parts) {
 }
 
 const forms = {};
+const viewers = {};
 const cards = {};
 const toolbars = {};
 for (const id of recipes.keys()) {
   forms[id] = {};
+  viewers[id] = {};
   cards[id] = {};
   toolbars[id] = {};
   for (const mode of ["light", "dark"]) {
     const TransitionMs = palette[id][mode].TransitionMs;
     forms[id][mode] = { TransitionMs, ...takeParts(id, mode, formParts) };
+    const viewer = { TransitionMs, ...takeParts(id, mode, viewerParts) };
+    viewer.Frame.BackdropTintPower = palette[id][mode].SystemBackdropTintPower ?? 0;
+    viewers[id][mode] = viewer;
     cards[id][mode] = { TransitionMs, ...takeParts(id, mode, cardParts) };
     const toolbar = { TransitionMs, ...takeParts(id, mode, toolbarParts) };
     for (const [part, prefix] of Object.entries(querySlots)) {
@@ -333,10 +354,11 @@ for (const id of recipes.keys()) {
     toolbars[id][mode] = toolbar;
   }
 }
+writeNativeAppearance("internal/viewerappearance/appearance.json", viewers);
 writeNativeAppearance("internal/cardappearance/appearance.json", cards);
 writeNativeAppearance("internal/toolbarappearance/appearance.json", toolbars);
 for (const [family, data] of Object.entries(widgetSources)) {
-  if (["switch", "settings", "hotkey", "privacy", "header", "search", "card", "card-actions", "history-details", "tag"].includes(family)) {
+  if (["switch", "settings", "hotkey", "privacy", "header", "search", "card", "card-actions", "history-details", "tag", "media", "preview"].includes(family)) {
     for (const modes of Object.values(data)) {
       for (const parts of Object.values(modes)) {
         if (Object.keys(parts).length) throw new Error("Unassigned " + family + " paint");

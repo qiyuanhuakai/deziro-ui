@@ -39,12 +39,16 @@ export function compileNativePreviewAppearance({ common, themes }, recipes) {
       if (appearance.some(layer => !layer || Object.keys(layer).some(part => !Object.hasOwn(parts, part)))) {
         throw new Error(`Invalid Native preview toolbar parts for ${id}/${mode}`);
       }
+      if (themes[id].squareFrame !== undefined && typeof themes[id].squareFrame !== "boolean") {
+        throw new Error("Invalid preview frame for " + id);
+      }
       const font = recipe.modes[mode].tokens.fontFamilies.join(", ");
       output[id][mode] = Object.fromEntries(Object.entries(parts).map(([part, name]) => [
         name, compilePart(Object.assign(
           part === "title" || part === "actualSize" ? { font } : {}, ...appearance.map(layer => layer[part]),
         )),
       ]));
+      output[id][mode].frame = { Square: themes[id].squareFrame ?? false };
     }
   }
   return output;

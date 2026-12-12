@@ -1,7 +1,8 @@
 {
   "acrylic": {
     "light": {
-      "previewToolbar": {
+      "TransitionMs": 120,
+      "Panel": {
         "borderWidth": 0,
         "borderWidths": [0, 0, 1, 0],
         "radius": 0,
@@ -10,7 +11,7 @@
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0]
       },
-      "previewToolbarTitle": {
+      "Title": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
         "weight": 400,
@@ -18,7 +19,7 @@
         "uppercase": false,
         "text": [55, 55, 55, 255]
       },
-      "previewToolbarButton": {
+      "Button": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "width": 26,
@@ -35,7 +36,7 @@
           }
         ]
       },
-      "previewToolbarButtonHover": {
+      "ButtonHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 1,
@@ -49,7 +50,7 @@
           }
         ]
       },
-      "previewToolbarActive": {
+      "Selected": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "width": 26,
@@ -66,7 +67,7 @@
           }
         ]
       },
-      "previewToolbarActiveHover": {
+      "SelectedHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 1,
@@ -80,7 +81,7 @@
           }
         ]
       },
-      "previewToolbarActual": {
+      "Actual": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "padding": [4, 4, 4, 4],
         "opacity": 1,
@@ -101,7 +102,7 @@
           }
         ]
       },
-      "previewToolbarActualHover": {
+      "ActualHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 1,
@@ -115,24 +116,29 @@
           }
         ]
       },
-      "previewOpacityTrack": {
+      "Track": {
         "borderWidth": 1,
         "radius": 4,
         "height": 6,
         "fill": [220, 220, 220, 255],
         "border": [0, 0, 0, 0]
       },
-      "previewOpacityThumb": {
+      "Thumb": {
         "borderWidth": 2,
         "radius": 4,
         "height": 14,
         "width": 14,
         "fill": [243, 243, 243, 255],
         "border": [0, 0, 0, 0]
+      },
+      "Frame": {
+        "Square": false,
+        "BackdropTintPower": 3
       }
     },
     "dark": {
-      "previewToolbar": {
+      "TransitionMs": 120,
+      "Panel": {
         "borderWidth": 0,
         "borderWidths": [0, 0, 1, 0],
         "radius": 0,
@@ -141,7 +147,7 @@
         "fill": [0, 0, 0, 0],
         "border": [255, 255, 255, 33]
       },
-      "previewToolbarTitle": {
+      "Title": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
         "weight": 400,
@@ -149,7 +155,7 @@
         "uppercase": false,
         "text": [246, 247, 251, 255]
       },
-      "previewToolbarButton": {
+      "Button": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "width": 26,
@@ -166,7 +172,7 @@
           }
         ]
       },
-      "previewToolbarButtonHover": {
+      "ButtonHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 1,
@@ -180,7 +186,7 @@
           }
         ]
       },
-      "previewToolbarActive": {
+      "Selected": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "width": 26,
@@ -197,7 +203,7 @@
           }
         ]
       },
-      "previewToolbarActiveHover": {
+      "SelectedHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 1,
@@ -211,7 +217,7 @@
           }
         ]
       },
-      "previewToolbarActual": {
+      "Actual": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "padding": [4, 4, 4, 4],
         "opacity": 1,
@@ -232,7 +238,7 @@
           }
         ]
       },
-      "previewToolbarActualHover": {
+      "ActualHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 1,
@@ -246,26 +252,31 @@
           }
         ]
       },
-      "previewOpacityTrack": {
+      "Track": {
         "borderWidth": 1,
         "radius": 4,
         "height": 6,
         "fill": [24, 24, 24, 255],
         "border": [255, 255, 255, 33]
       },
-      "previewOpacityThumb": {
+      "Thumb": {
         "borderWidth": 2,
         "radius": 4,
         "height": 14,
         "width": 14,
         "fill": [255, 255, 255, 23],
         "border": [255, 255, 255, 33]
+      },
+      "Frame": {
+        "Square": false,
+        "BackdropTintPower": 3
       }
     }
   },
   "macos": {
     "light": {
-      "previewToolbar": {
+      "TransitionMs": 120,
+      "Panel": {
         "borderWidth": 0,
         "borderWidths": [0, 0, 1, 0],
         "radius": 0,
@@ -274,7 +285,7 @@
         "fill": [0, 0, 0, 0],
         "border": [59, 59, 67, 61]
       },
-      "previewToolbarTitle": {
+      "Title": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
         "weight": 400,
@@ -282,7 +293,7 @@
         "uppercase": false,
         "text": [29, 29, 31, 255]
       },
-      "previewToolbarButton": {
+      "Button": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "width": 26,
@@ -293,7 +304,7 @@
         "border": [59, 59, 67, 61],
         "text": [29, 29, 31, 255]
       },
-      "previewToolbarButtonHover": {
+      "ButtonHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 2,
@@ -301,7 +312,7 @@
         "fill": [13, 128, 255, 20],
         "border": [8, 134, 255, 61]
       },
-      "previewToolbarActive": {
+      "Selected": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "width": 26,
@@ -320,7 +331,7 @@
           }
         ]
       },
-      "previewToolbarActiveHover": {
+      "SelectedHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 2,
@@ -334,7 +345,7 @@
           }
         ]
       },
-      "previewToolbarActual": {
+      "Actual": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "padding": [4, 4, 4, 4],
         "opacity": 1,
@@ -349,7 +360,7 @@
         "border": [59, 59, 67, 61],
         "text": [29, 29, 31, 255]
       },
-      "previewToolbarActualHover": {
+      "ActualHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 2,
@@ -357,24 +368,29 @@
         "fill": [13, 128, 255, 20],
         "border": [8, 134, 255, 61]
       },
-      "previewOpacityTrack": {
+      "Track": {
         "borderWidth": 1,
         "radius": 4,
         "height": 6,
         "fill": [236, 239, 243, 255],
         "border": [59, 59, 67, 61]
       },
-      "previewOpacityThumb": {
+      "Thumb": {
         "borderWidth": 2,
         "radius": 4,
         "height": 14,
         "width": 14,
         "fill": [255, 255, 255, 204],
         "border": [59, 59, 67, 61]
+      },
+      "Frame": {
+        "Square": false,
+        "BackdropTintPower": 0
       }
     },
     "dark": {
-      "previewToolbar": {
+      "TransitionMs": 120,
+      "Panel": {
         "borderWidth": 0,
         "borderWidths": [0, 0, 1, 0],
         "radius": 0,
@@ -383,7 +399,7 @@
         "fill": [0, 0, 0, 0],
         "border": [255, 255, 255, 36]
       },
-      "previewToolbarTitle": {
+      "Title": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
         "weight": 400,
@@ -391,7 +407,7 @@
         "uppercase": false,
         "text": [245, 245, 247, 255]
       },
-      "previewToolbarButton": {
+      "Button": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "width": 26,
@@ -402,7 +418,7 @@
         "border": [255, 255, 255, 36],
         "text": [245, 245, 247, 255]
       },
-      "previewToolbarButtonHover": {
+      "ButtonHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 2,
@@ -410,7 +426,7 @@
         "fill": [86, 89, 99, 230],
         "border": [112, 191, 255, 128]
       },
-      "previewToolbarActive": {
+      "Selected": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "width": 26,
@@ -423,7 +439,7 @@
         "border": [111, 190, 255, 158],
         "text": [169, 215, 255, 255]
       },
-      "previewToolbarActiveHover": {
+      "SelectedHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 2,
@@ -431,7 +447,7 @@
         "fill": [11, 133, 255, 71],
         "border": [111, 190, 255, 158]
       },
-      "previewToolbarActual": {
+      "Actual": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "padding": [4, 4, 4, 4],
         "opacity": 1,
@@ -446,7 +462,7 @@
         "border": [255, 255, 255, 36],
         "text": [245, 245, 247, 255]
       },
-      "previewToolbarActualHover": {
+      "ActualHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 2,
@@ -454,26 +470,31 @@
         "fill": [86, 89, 99, 230],
         "border": [112, 191, 255, 128]
       },
-      "previewOpacityTrack": {
+      "Track": {
         "borderWidth": 1,
         "radius": 4,
         "height": 6,
         "fill": [20, 21, 24, 255],
         "border": [255, 255, 255, 36]
       },
-      "previewOpacityThumb": {
+      "Thumb": {
         "borderWidth": 2,
         "radius": 4,
         "height": 14,
         "width": 14,
         "fill": [55, 60, 68, 184],
         "border": [255, 255, 255, 36]
+      },
+      "Frame": {
+        "Square": false,
+        "BackdropTintPower": 0
       }
     }
   },
   "liquid-glass": {
     "light": {
-      "previewToolbar": {
+      "TransitionMs": 120,
+      "Panel": {
         "borderWidth": 0,
         "borderWidths": [0, 0, 1, 0],
         "radius": 0,
@@ -482,7 +503,7 @@
         "fill": [0, 0, 0, 0],
         "border": [58, 58, 66, 31]
       },
-      "previewToolbarTitle": {
+      "Title": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
         "weight": 400,
@@ -490,7 +511,7 @@
         "uppercase": false,
         "text": [29, 29, 31, 255]
       },
-      "previewToolbarButton": {
+      "Button": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "width": 26,
@@ -535,7 +556,7 @@
           }
         ]
       },
-      "previewToolbarButtonHover": {
+      "ButtonHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 2,
@@ -555,7 +576,7 @@
           }
         ]
       },
-      "previewToolbarActive": {
+      "Selected": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "width": 26,
@@ -584,7 +605,7 @@
           }
         ]
       },
-      "previewToolbarActiveHover": {
+      "SelectedHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 2,
@@ -608,7 +629,7 @@
           }
         ]
       },
-      "previewToolbarActual": {
+      "Actual": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "padding": [4, 4, 4, 4],
         "opacity": 1,
@@ -657,7 +678,7 @@
           }
         ]
       },
-      "previewToolbarActualHover": {
+      "ActualHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 2,
@@ -677,7 +698,7 @@
           }
         ]
       },
-      "previewOpacityTrack": {
+      "Track": {
         "borderWidth": 1,
         "radius": 4,
         "height": 6,
@@ -790,7 +811,7 @@
           ]
         }
       },
-      "previewOpacityThumb": {
+      "Thumb": {
         "borderWidth": 2,
         "radius": 4,
         "height": 14,
@@ -819,10 +840,15 @@
             }
           ]
         }
+      },
+      "Frame": {
+        "Square": false,
+        "BackdropTintPower": 0
       }
     },
     "dark": {
-      "previewToolbar": {
+      "TransitionMs": 120,
+      "Panel": {
         "borderWidth": 0,
         "borderWidths": [0, 0, 1, 0],
         "radius": 0,
@@ -831,7 +857,7 @@
         "fill": [0, 0, 0, 0],
         "border": [255, 255, 255, 20]
       },
-      "previewToolbarTitle": {
+      "Title": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
         "weight": 400,
@@ -839,7 +865,7 @@
         "uppercase": false,
         "text": [245, 245, 247, 255]
       },
-      "previewToolbarButton": {
+      "Button": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "width": 26,
@@ -884,7 +910,7 @@
           }
         ]
       },
-      "previewToolbarButtonHover": {
+      "ButtonHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 2,
@@ -904,7 +930,7 @@
           }
         ]
       },
-      "previewToolbarActive": {
+      "Selected": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "width": 26,
@@ -933,7 +959,7 @@
           }
         ]
       },
-      "previewToolbarActiveHover": {
+      "SelectedHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 2,
@@ -957,7 +983,7 @@
           }
         ]
       },
-      "previewToolbarActual": {
+      "Actual": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "padding": [4, 4, 4, 4],
         "opacity": 1,
@@ -1006,7 +1032,7 @@
           }
         ]
       },
-      "previewToolbarActualHover": {
+      "ActualHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 2,
@@ -1026,7 +1052,7 @@
           }
         ]
       },
-      "previewOpacityTrack": {
+      "Track": {
         "borderWidth": 1,
         "radius": 4,
         "height": 6,
@@ -1055,7 +1081,7 @@
           ]
         }
       },
-      "previewOpacityThumb": {
+      "Thumb": {
         "borderWidth": 2,
         "radius": 4,
         "height": 14,
@@ -1088,12 +1114,17 @@
             }
           ]
         }
+      },
+      "Frame": {
+        "Square": false,
+        "BackdropTintPower": 0
       }
     }
   },
   "mica": {
     "light": {
-      "previewToolbar": {
+      "TransitionMs": 120,
+      "Panel": {
         "borderWidth": 0,
         "borderWidths": [0, 0, 1, 0],
         "radius": 0,
@@ -1102,7 +1133,7 @@
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0]
       },
-      "previewToolbarTitle": {
+      "Title": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
         "weight": 400,
@@ -1110,7 +1141,7 @@
         "uppercase": false,
         "text": [55, 55, 55, 255]
       },
-      "previewToolbarButton": {
+      "Button": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "width": 26,
@@ -1127,7 +1158,7 @@
           }
         ]
       },
-      "previewToolbarButtonHover": {
+      "ButtonHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 1,
@@ -1141,7 +1172,7 @@
           }
         ]
       },
-      "previewToolbarActive": {
+      "Selected": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "width": 26,
@@ -1158,7 +1189,7 @@
           }
         ]
       },
-      "previewToolbarActiveHover": {
+      "SelectedHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 1,
@@ -1172,7 +1203,7 @@
           }
         ]
       },
-      "previewToolbarActual": {
+      "Actual": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "padding": [4, 4, 4, 4],
         "opacity": 1,
@@ -1193,7 +1224,7 @@
           }
         ]
       },
-      "previewToolbarActualHover": {
+      "ActualHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 1,
@@ -1207,24 +1238,29 @@
           }
         ]
       },
-      "previewOpacityTrack": {
+      "Track": {
         "borderWidth": 1,
         "radius": 4,
         "height": 6,
         "fill": [220, 220, 220, 255],
         "border": [0, 0, 0, 0]
       },
-      "previewOpacityThumb": {
+      "Thumb": {
         "borderWidth": 2,
         "radius": 4,
         "height": 14,
         "width": 14,
         "fill": [243, 243, 243, 255],
         "border": [0, 0, 0, 0]
+      },
+      "Frame": {
+        "Square": false,
+        "BackdropTintPower": 2
       }
     },
     "dark": {
-      "previewToolbar": {
+      "TransitionMs": 120,
+      "Panel": {
         "borderWidth": 0,
         "borderWidths": [0, 0, 1, 0],
         "radius": 0,
@@ -1233,7 +1269,7 @@
         "fill": [0, 0, 0, 0],
         "border": [255, 255, 255, 36]
       },
-      "previewToolbarTitle": {
+      "Title": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
         "weight": 400,
@@ -1241,7 +1277,7 @@
         "uppercase": false,
         "text": [246, 247, 251, 255]
       },
-      "previewToolbarButton": {
+      "Button": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "width": 26,
@@ -1258,7 +1294,7 @@
           }
         ]
       },
-      "previewToolbarButtonHover": {
+      "ButtonHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 1,
@@ -1272,7 +1308,7 @@
           }
         ]
       },
-      "previewToolbarActive": {
+      "Selected": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "width": 26,
@@ -1289,7 +1325,7 @@
           }
         ]
       },
-      "previewToolbarActiveHover": {
+      "SelectedHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 1,
@@ -1303,7 +1339,7 @@
           }
         ]
       },
-      "previewToolbarActual": {
+      "Actual": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "padding": [4, 4, 4, 4],
         "opacity": 1,
@@ -1324,7 +1360,7 @@
           }
         ]
       },
-      "previewToolbarActualHover": {
+      "ActualHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 1,
@@ -1338,26 +1374,31 @@
           }
         ]
       },
-      "previewOpacityTrack": {
+      "Track": {
         "borderWidth": 1,
         "radius": 4,
         "height": 6,
         "fill": [24, 24, 24, 255],
         "border": [255, 255, 255, 36]
       },
-      "previewOpacityThumb": {
+      "Thumb": {
         "borderWidth": 2,
         "radius": 4,
         "height": 14,
         "width": 14,
         "fill": [255, 255, 255, 27],
         "border": [255, 255, 255, 36]
+      },
+      "Frame": {
+        "Square": false,
+        "BackdropTintPower": 2
       }
     }
   },
   "retro": {
     "light": {
-      "previewToolbar": {
+      "TransitionMs": 120,
+      "Panel": {
         "borderWidth": 0,
         "borderWidths": [0, 0, 1, 0],
         "radius": 0,
@@ -1366,7 +1407,7 @@
         "fill": [0, 0, 0, 0],
         "border": [55, 55, 55, 255]
       },
-      "previewToolbarTitle": {
+      "Title": {
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "size": 12,
         "weight": 400,
@@ -1374,7 +1415,7 @@
         "uppercase": false,
         "text": [55, 55, 55, 255]
       },
-      "previewToolbarButton": {
+      "Button": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "width": 26,
@@ -1391,7 +1432,7 @@
           }
         ]
       },
-      "previewToolbarButtonHover": {
+      "ButtonHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 2,
@@ -1405,7 +1446,7 @@
           }
         ]
       },
-      "previewToolbarActive": {
+      "Selected": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "width": 26,
@@ -1425,7 +1466,7 @@
           }
         ]
       },
-      "previewToolbarActiveHover": {
+      "SelectedHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 2,
@@ -1440,7 +1481,7 @@
           }
         ]
       },
-      "previewToolbarActual": {
+      "Actual": {
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "padding": [4, 4, 4, 4],
         "opacity": 1,
@@ -1461,7 +1502,7 @@
           }
         ]
       },
-      "previewToolbarActualHover": {
+      "ActualHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 2,
@@ -1475,24 +1516,29 @@
           }
         ]
       },
-      "previewOpacityTrack": {
+      "Track": {
         "borderWidth": 1,
         "radius": 4,
         "height": 6,
         "fill": [220, 220, 220, 255],
         "border": [55, 55, 55, 255]
       },
-      "previewOpacityThumb": {
+      "Thumb": {
         "borderWidth": 2,
         "radius": 4,
         "height": 14,
         "width": 14,
         "fill": [243, 243, 243, 255],
         "border": [55, 55, 55, 255]
+      },
+      "Frame": {
+        "Square": true,
+        "BackdropTintPower": 0
       }
     },
     "dark": {
-      "previewToolbar": {
+      "TransitionMs": 120,
+      "Panel": {
         "borderWidth": 0,
         "borderWidths": [0, 0, 1, 0],
         "radius": 0,
@@ -1501,7 +1547,7 @@
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 255]
       },
-      "previewToolbarTitle": {
+      "Title": {
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "size": 12,
         "weight": 400,
@@ -1509,7 +1555,7 @@
         "uppercase": false,
         "text": [237, 237, 237, 255]
       },
-      "previewToolbarButton": {
+      "Button": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "width": 26,
@@ -1526,7 +1572,7 @@
           }
         ]
       },
-      "previewToolbarButtonHover": {
+      "ButtonHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 2,
@@ -1540,7 +1586,7 @@
           }
         ]
       },
-      "previewToolbarActive": {
+      "Selected": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "width": 26,
@@ -1560,7 +1606,7 @@
           }
         ]
       },
-      "previewToolbarActiveHover": {
+      "SelectedHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 2,
@@ -1575,7 +1621,7 @@
           }
         ]
       },
-      "previewToolbarActual": {
+      "Actual": {
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "padding": [4, 4, 4, 4],
         "opacity": 1,
@@ -1596,7 +1642,7 @@
           }
         ]
       },
-      "previewToolbarActualHover": {
+      "ActualHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 2,
@@ -1610,26 +1656,31 @@
           }
         ]
       },
-      "previewOpacityTrack": {
+      "Track": {
         "borderWidth": 1,
         "radius": 4,
         "height": 6,
         "fill": [24, 24, 24, 255],
         "border": [0, 0, 0, 255]
       },
-      "previewOpacityThumb": {
+      "Thumb": {
         "borderWidth": 2,
         "radius": 4,
         "height": 14,
         "width": 14,
         "fill": [44, 44, 44, 255],
         "border": [0, 0, 0, 255]
+      },
+      "Frame": {
+        "Square": true,
+        "BackdropTintPower": 0
       }
     }
   },
   "scifi": {
     "light": {
-      "previewToolbar": {
+      "TransitionMs": 120,
+      "Panel": {
         "borderWidth": 0,
         "borderWidths": [0, 0, 1, 0],
         "radius": 0,
@@ -1638,7 +1689,7 @@
         "fill": [0, 0, 0, 0],
         "border": [45, 232, 185, 102]
       },
-      "previewToolbarTitle": {
+      "Title": {
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
         "weight": 400,
@@ -1646,7 +1697,7 @@
         "uppercase": false,
         "text": [10, 39, 70, 255]
       },
-      "previewToolbarButton": {
+      "Button": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "width": 26,
@@ -1657,7 +1708,7 @@
         "border": [45, 233, 185, 80],
         "text": [10, 39, 70, 255]
       },
-      "previewToolbarButtonHover": {
+      "ButtonHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 1,
@@ -1665,7 +1716,7 @@
         "fill": [255, 255, 255, 203],
         "border": [128, 255, 220, 72]
       },
-      "previewToolbarActive": {
+      "Selected": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "width": 26,
@@ -1684,7 +1735,7 @@
           }
         ]
       },
-      "previewToolbarActiveHover": {
+      "SelectedHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 1,
@@ -1698,7 +1749,7 @@
           }
         ]
       },
-      "previewToolbarActual": {
+      "Actual": {
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "padding": [4, 4, 4, 4],
         "opacity": 1,
@@ -1713,7 +1764,7 @@
         "border": [45, 233, 185, 80],
         "text": [10, 39, 70, 255]
       },
-      "previewToolbarActualHover": {
+      "ActualHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 1,
@@ -1721,24 +1772,29 @@
         "fill": [255, 255, 255, 203],
         "border": [128, 255, 220, 72]
       },
-      "previewOpacityTrack": {
+      "Track": {
         "borderWidth": 1,
         "radius": 4,
         "height": 6,
         "fill": [234, 243, 255, 255],
         "border": [45, 232, 185, 102]
       },
-      "previewOpacityThumb": {
+      "Thumb": {
         "borderWidth": 2,
         "radius": 4,
         "height": 14,
         "width": 14,
         "fill": [235, 246, 255, 245],
         "border": [45, 232, 185, 102]
+      },
+      "Frame": {
+        "Square": false,
+        "BackdropTintPower": 0
       }
     },
     "dark": {
-      "previewToolbar": {
+      "TransitionMs": 120,
+      "Panel": {
         "borderWidth": 0,
         "borderWidths": [0, 0, 1, 0],
         "radius": 0,
@@ -1747,7 +1803,7 @@
         "fill": [0, 0, 0, 0],
         "border": [45, 234, 255, 97]
       },
-      "previewToolbarTitle": {
+      "Title": {
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
         "weight": 400,
@@ -1755,7 +1811,7 @@
         "uppercase": false,
         "text": [220, 251, 255, 255]
       },
-      "previewToolbarButton": {
+      "Button": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "width": 26,
@@ -1766,7 +1822,7 @@
         "border": [44, 232, 255, 76],
         "text": [220, 251, 255, 255]
       },
-      "previewToolbarButtonHover": {
+      "ButtonHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 1,
@@ -1774,7 +1830,7 @@
         "fill": [9, 16, 34, 193],
         "border": [117, 255, 245, 50]
       },
-      "previewToolbarActive": {
+      "Selected": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "width": 26,
@@ -1793,7 +1849,7 @@
           }
         ]
       },
-      "previewToolbarActiveHover": {
+      "SelectedHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 1,
@@ -1807,7 +1863,7 @@
           }
         ]
       },
-      "previewToolbarActual": {
+      "Actual": {
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "padding": [4, 4, 4, 4],
         "opacity": 1,
@@ -1822,7 +1878,7 @@
         "border": [44, 232, 255, 76],
         "text": [220, 251, 255, 255]
       },
-      "previewToolbarActualHover": {
+      "ActualHover": {
         "padding": [4, 4, 4, 4],
         "opacity": 1,
         "borderWidth": 1,
@@ -1830,20 +1886,24 @@
         "fill": [9, 16, 34, 193],
         "border": [117, 255, 245, 50]
       },
-      "previewOpacityTrack": {
+      "Track": {
         "borderWidth": 1,
         "radius": 4,
         "height": 6,
         "fill": [5, 8, 16, 255],
         "border": [45, 234, 255, 97]
       },
-      "previewOpacityThumb": {
+      "Thumb": {
         "borderWidth": 2,
         "radius": 4,
         "height": 14,
         "width": 14,
         "fill": [18, 30, 58, 224],
         "border": [45, 234, 255, 97]
+      },
+      "Frame": {
+        "Square": false,
+        "BackdropTintPower": 0
       }
     }
   }

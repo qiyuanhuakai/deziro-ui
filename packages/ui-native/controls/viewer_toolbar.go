@@ -43,13 +43,21 @@ var viewerActionGlyphs = map[string]*ui.SVG{
 // live opacity and image zoom controls. Action icons may be pin, unpin, or close.
 // The caller owns window lifetime, user preferences, and image state.
 func (k Kit) ViewerToolbar(c *ui.Context, options ViewerToolbarOptions) ui.Element {
+	return drawViewerToolbar(c, options, k.viewerToolbarAppearance(c), nil)
+}
+
+func drawViewerToolbar(c *ui.Context, options ViewerToolbarOptions, look viewertoolbar.Appearance, icon func(string) *ui.SVG) ui.Element {
 	view := viewertoolbar.Options{
 		Title: options.Title, DragLabel: options.DragLabel, OpacityLabel: options.OpacityLabel,
 		Movable: options.Movable, Opacity: options.Opacity, OnOpacityChange: options.OnOpacityChange,
 	}
 	for _, action := range options.Actions {
+		symbol := viewerActionGlyphs[action.Icon]
+		if icon != nil {
+			symbol = icon(action.Icon)
+		}
 		view.Actions = append(view.Actions, viewertoolbar.Action{
-			Label: action.Label, Icon: viewerActionGlyphs[action.Icon], Active: action.Active,
+			Label: action.Label, Icon: symbol, Active: action.Active,
 			Disabled: action.Disabled, DisabledWhen: action.DisabledWhen, Run: action.Run,
 		})
 	}
@@ -59,7 +67,7 @@ func (k Kit) ViewerToolbar(c *ui.Context, options ViewerToolbarOptions) ui.Eleme
 			Change: zoom.Change, Bound: BoundMagnification,
 		}
 	}
-	return viewertoolbar.Draw(c, view, k.viewerToolbarAppearance(c))
+	return viewertoolbar.Draw(c, view, look)
 }
 
 func (k Kit) viewerToolbarAppearance(c *ui.Context) viewertoolbar.Appearance {

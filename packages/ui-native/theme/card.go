@@ -5,6 +5,8 @@ package theme
 // CardAppearance describes regular and compact cards. Optional interaction
 // states may be omitted for a palette-derived highlight.
 type CardAppearance struct {
+	Filename, CompactFilename, FileIcon WidgetStyle
+
 	Frame, Selected, Compact                                      WidgetStyle
 	Hover, Pressed, CompactHover, CompactPressed, CompactSelected *WidgetStyle
 

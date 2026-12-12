@@ -61,6 +61,7 @@
   },
   "themes": {
     "retro": {
+      "squareFrame": true,
       "common": {
         "action": {
           "borderWidth": 2,

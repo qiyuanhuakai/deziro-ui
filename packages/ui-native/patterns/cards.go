@@ -35,6 +35,9 @@ func NewCards(a theme.CardAppearance, host CardHost) *Cards {
 			}
 		}
 		for _, part := range []*theme.WidgetStyle{
+			&a.Filename,
+			&a.CompactFilename,
+			&a.FileIcon,
 			&a.Frame,
 			&a.Selected,
 			&a.Compact,

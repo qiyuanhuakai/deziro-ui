@@ -18,6 +18,7 @@ import (
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/menuappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/tagsuggestionsappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/toolbarappearance"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/viewerappearance"
 )
 
 //go:embed builtin-presets.json
@@ -34,12 +35,6 @@ var characterJSON []byte
 
 //go:embed builtin-modal-appearance.json
 var modalJSON []byte
-
-//go:embed builtin-preview-appearance.json
-var previewJSON []byte
-
-//go:embed builtin-media-appearance.json
-var mediaJSON []byte
 
 //go:embed builtin-select-appearance.json
 var selectJSON []byte
@@ -80,9 +75,28 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 			builtin[key] = style
 		}
 	}
+	for name, modes := range viewerappearance.Catalog() {
+		for mode, viewer := range modes {
+			add(name, mode, map[string]theme.WidgetStyle{
+				"previewToolbar":            viewer.Panel,
+				"previewToolbarTitle":       viewer.Title,
+				"previewToolbarButton":      viewer.Button,
+				"previewToolbarButtonHover": *viewer.ButtonHover,
+				"previewToolbarActive":      viewer.Selected,
+				"previewToolbarActiveHover": *viewer.SelectedHover,
+				"previewToolbarActual":      viewer.Actual,
+				"previewToolbarActualHover": *viewer.ActualHover,
+				"previewOpacityTrack":       viewer.Track,
+				"previewOpacityThumb":       viewer.Thumb,
+			})
+		}
+	}
 	for name, modes := range cardappearance.Catalog() {
 		for mode, card := range modes {
 			add(name, mode, map[string]theme.WidgetStyle{
+				"attachmentName":                    card.Filename,
+				"attachmentNameCompact":             card.CompactFilename,
+				"attachmentIcon":                    card.FileIcon,
 				"historyCard":                       card.Frame,
 				"historyCardSelected":               card.Selected,
 				"historyCardHover":                  *card.Hover,
@@ -322,7 +336,7 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 	}
 	for _, authored := range [][]byte{
 		searchCompatibilityJSON, backupJSON,
-		characterJSON, modalJSON, previewJSON, mediaJSON, selectJSON,
+		characterJSON, modalJSON, selectJSON,
 		feedbackJSON, supportJSON,
 	} {
 		for name, modes := range decode[map[string]theme.WidgetStyle](authored) {

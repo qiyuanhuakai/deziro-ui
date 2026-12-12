@@ -1,13 +1,8 @@
 package uikit
 
 import (
-	"strings"
-	"time"
-
-	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
-	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/viewertoolbar"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
@@ -22,31 +17,9 @@ type PreviewToolbarOptions struct {
 	OnOpacityChange                           func(float64)
 }
 
-// ViewerToolbarOptions lets the caller choose the window actions and which
-// controls are available. A nil opacity or zoom omits that control.
-type ViewerToolbarOptions struct {
-	Title, DragLabel, OpacityLabel string
-	Movable                        bool
-	Actions                        []ViewerToolbarAction
-	Opacity                        *ui.Signal[float64]
-	Zoom                           *ViewerMagnification
-	OnOpacityChange                func(float64)
-}
-
-type ViewerToolbarAction struct {
-	Label            string
-	Icon             string
-	Active, Disabled bool
-	DisabledWhen     func() bool
-	Run              func()
-}
-
-type ViewerMagnification struct {
-	Labels ImageZoomLabels
-	Scale  func() float32
-	Fit    func() bool
-	Change func(scale float32)
-}
+type ViewerToolbarOptions = controls.ViewerToolbarOptions
+type ViewerToolbarAction = controls.ViewerToolbarAction
+type ViewerMagnification = controls.ViewerMagnification
 
 // PreviewToolbar preserves the compact and pinned preview composition for
 // callers of the compatibility kit.
@@ -65,11 +38,7 @@ func (k Kit) PreviewToolbar(c *ui.Context, options PreviewToolbarOptions) ui.Ele
 		view.Actions = append(view.Actions, ViewerToolbarAction{Label: options.CloseLabel, Icon: "close", Run: options.OnClose})
 	}
 	if options.Image != nil {
-		view.Zoom = &ViewerMagnification{
-			Labels: options.ImageLabels, Change: options.Image.SetZoom,
-			Scale: func() float32 { scale, _ := options.Image.Zoom(); return scale },
-			Fit:   func() bool { _, fit := options.Image.Zoom(); return fit },
-		}
+		view.Zoom = options.Image.Magnification(options.ImageLabels)
 	}
 	return k.ViewerToolbar(c, view)
 }
@@ -77,82 +46,43 @@ func (k Kit) PreviewToolbar(c *ui.Context, options PreviewToolbarOptions) ui.Ele
 // ViewerToolbar renders caller-supplied actions and controls in the themed
 // window toolbar. The optional magnification row stacks in narrow windows.
 func (k Kit) ViewerToolbar(c *ui.Context, options ViewerToolbarOptions) ui.Element {
-	view := viewertoolbar.Options{
-		Title: options.Title, DragLabel: options.DragLabel, OpacityLabel: options.OpacityLabel,
-		Movable: options.Movable, Opacity: options.Opacity, OnOpacityChange: options.OnOpacityChange,
-	}
-	for _, action := range options.Actions {
-		symbol := headerIcons[action.Icon]
-		if action.Icon == "close" {
-			symbol = closeIcon
-		}
-		view.Actions = append(view.Actions, viewertoolbar.Action{
-			Label: action.Label, Icon: symbol, Active: action.Active, Disabled: action.Disabled,
-			DisabledWhen: action.DisabledWhen, Run: action.Run,
-		})
-	}
-	if zoom := options.Zoom; zoom != nil {
-		view.Zoom = &viewertoolbar.Magnification{
-			Labels: viewertoolbar.ZoomLabels(zoom.Labels), Scale: zoom.Scale, Fit: zoom.Fit,
-			Change: zoom.Change, Bound: controls.BoundMagnification,
-		}
-	}
-	return viewertoolbar.Draw(c, view, k.viewerToolbarAppearance())
+	return k.Viewer().Toolbar(c, options)
 }
 
 // PreviewAction draws a toolbar icon in compact or floating previews.
 func (k Kit) PreviewAction(c *ui.Context, name, label string, active, disabled bool) ui.Element {
-	return viewertoolbar.Button(label, "", headerIcons[name], func() bool { return active },
-		func() bool { return disabled }, k.viewerToolbarAppearance())
+	return k.Viewer().Action(headerIcons[name], label, active, disabled)
 }
 
-func (k Kit) viewerToolbarAppearance() viewertoolbar.Appearance {
-	label := func(widget string) func(ui.Element) ui.Element {
-		return func(element ui.Element) ui.Element { return styledText(element, k.style(widget)) }
-	}
-	caption := func(widget string) func(string) string {
-		return func(value string) string {
-			if k.style(widget).Uppercase {
-				return strings.ToUpper(value)
-			}
-			return value
+// Viewer translates an imported toolbar and its custom icons.
+func (k Kit) Viewer() *controls.Viewer {
+	optional := func(name string) *theme.WidgetStyle {
+		if _, ok := k.widgets[name]; !ok {
+			return nil
 		}
+		style := k.style(name)
+		return &style
 	}
-	part := func(widget theme.WidgetStyle) viewertoolbar.Part {
-		return viewertoolbar.Part{
-			Width: widget.Width, Height: widget.Height, Radius: widget.Radius, BorderWidth: widget.BorderWidth,
-			Fill: styleColor(widget.Fill), Border: styleColor(widget.Border),
+	view := controls.NewViewer(theme.ViewerAppearance{TransitionMs: k.palette().TransitionMs,
+		Panel:           k.style("previewToolbar"),
+		Title:           k.style("previewToolbarTitle"),
+		Button:          k.style("previewToolbarButton"),
+		ButtonHover:     optional("previewToolbarButtonHover"),
+		Selected:        k.style("previewToolbarActive"),
+		SelectedHover:   optional("previewToolbarActiveHover"),
+		Actual:          k.style("previewToolbarActual"),
+		ActualHover:     optional("previewToolbarActualHover"),
+		Track:           k.style("previewOpacityTrack"),
+		Thumb:           k.style("previewOpacityThumb"),
+		ButtonPressed:   optional("previewToolbarButtonPressed"),
+		SelectedPressed: optional("previewToolbarActivePressed"),
+		ActualPressed:   optional("previewToolbarActualPressed"),
+	}, "")
+	view.Icon = func(name string) *ui.SVG {
+		if name == "close" {
+			return closeIcon
 		}
+		return headerIcons[name]
 	}
-	return viewertoolbar.Appearance{
-		Panel: func(element ui.Element) ui.Element { return paint(element, k.style("previewToolbar")) },
-		Title: label("previewToolbarTitle"), Actual: label("previewToolbarActual"),
-		Caption: caption("previewToolbarTitle"), ActualCaption: caption("previewToolbarActual"),
-		Button: k.paintViewerButton,
-		Track:  part(k.style("previewOpacityTrack")), Thumb: part(k.style("previewOpacityThumb")),
-	}
-}
-
-func (k Kit) paintViewerButton(button ui.Element, actual bool, active func() bool) {
-	button.Style(s.Dynamic(func() s.Attr {
-		name := "previewToolbarButton"
-		if actual {
-			name = "previewToolbarActual"
-		} else if active() {
-			name = "previewToolbarActive"
-		}
-		appearance := k.style(name)
-		attrs := []s.Attr{widgetPaint(appearance), s.MinWidth(appearance.Width), s.Height(appearance.Height),
-			s.X(appearance.TranslateX), s.Y(appearance.TranslateY), s.TextColor(styleColor(appearance.Text))}
-		if _, ok := k.widgets[name+"Hover"]; ok {
-			attrs = append(attrs, s.Hover(widgetPaint(k.style(name+"Hover"))))
-		}
-		if _, ok := k.widgets[name+"Pressed"]; ok {
-			attrs = append(attrs, s.Pressed(widgetPaint(k.style(name+"Pressed"))))
-		}
-		return s.Of(attrs...)
-	}))
-	if duration := time.Duration(k.palette().TransitionMs) * time.Millisecond; duration > 0 {
-		button.Style(ui.Animate(&ui.Transition{Colors: true, Pose: true, Animation: ui.Animation{Duration: duration}}))
-	}
+	return view
 }

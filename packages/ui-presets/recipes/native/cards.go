@@ -20,6 +20,9 @@ func Cards(id, mode string) theme.CardAppearance {
 		return &style
 	}
 	return theme.CardAppearance{TransitionMs: a.TransitionMs, CompactSelected: optional(a.CompactSelected),
+		Filename:                cloneWidgetStyle(a.Filename),
+		CompactFilename:         cloneWidgetStyle(a.CompactFilename),
+		FileIcon:                cloneWidgetStyle(a.FileIcon),
 		Frame:                   cloneWidgetStyle(a.Frame),
 		Selected:                cloneWidgetStyle(a.Selected),
 		Hover:                   optional(a.Hover),

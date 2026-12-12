@@ -226,10 +226,38 @@ Both migrations passed 384 settings comparisons and all three Go suites
 on Windows and WSL, plus three consumer profiles and 152 compatibility
 checks on Windows.
 
-The candidate still requires matching library artifacts for delivery.
-At `5184a61a`, eight non-test files under `frontends/dzc-surface` imported
-`uikit` directly for window styling, menus, suggestions and gallery fixtures.
-Review the imported CSS path separately before retiring public entry points.
+### Window, gallery and imported CSS
+
+DezirClip `27a78563` and Deziro UI `b16bf3c` established the first
+keyboard focus after a pointer right click. A pointer-opened menu can
+start with no focused row. Two Down events from that position reached
+Text processing instead of Privacy. The gallery now checks Copy first
+and verifies keyboard focus on Ignore this source in the submenu.
+
+DezirClip `c2fde528` and Deziro UI `470f0fe` removed the compatibility
+kit from built-in window rendering and both gallery commands. The
+search and notification catalogs preserved all 348 authored entries.
+Windows passed 44 additional FlatWhite comparisons and all 152 legacy
+gallery checks. The report fixture covers a host-formatted result
+count, changing a search mode, clearing the query and dismissing an error.
+
+DezirClip `05413fed` and Deziro UI `a938412` moved saved CSS to the
+optional adapter. No Go source or test under `frontends/dzc-surface`
+imports `ui-native/uikit` or calls `Preset.Kit`. The top-level Presets
+package still exports that method for existing consumers. The separate
+MIT and scoped presets fixtures check their dependency graphs for both
+`uikit` and `csscompat`. The built-in palette and picker test fails on
+any request for the name-indexed compatibility catalog. A separate test
+mutates the returned corner, shadow and opacity-stop data and checks
+that a sibling window retains its own paint and font.
+
+Both stages matched all 264 gallery pixel and accessibility comparisons
+and all 384 product settings comparisons on each of Windows and WSL.
+The desktop, Native and Presets Go suites passed on each system. The
+three independent Native profiles passed on Windows with local modules.
+These are source checks. The release check resolves the public tags
+separately. Explicit Web desktop styles and saved CSS remain opt-in
+compatibility surfaces for the product.
 
 ## Compatibility window
 

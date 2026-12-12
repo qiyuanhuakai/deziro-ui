@@ -46,7 +46,7 @@ schedule of the consumers that own the surrounding behavior.
 | Stable opt-in | `/styles/desktop-shell.css`, `/recipes/*.json`, the theme identifiers and types from `/themes` | [`ui-presets`](../packages/ui-presets) recipe and palette access via `ReadRecipe`, `Select` and `Preset.Tokens` | The desktop shell applies to the declared host. Native consumers can load a caller-owned recipe using the MIT controls or import one of the six optional GPL recipes. |
 | Stable utilities | `/fuzzy`, `/attachment-layout`, `/preview-image-geometry`, `/scroll-coalesce` | [`searchtext`](../packages/ui-native/searchtext) | Keep query interpretation, media policy and scroll behavior in the consuming feature. |
 | Deprecated product compatibility | Package root, `/components/*`, `/styles/base.css`, remaining `/styles/*`, `/native-appearance`, and `loadBuiltinTheme` from `/themes` | `uikit`, `Preset.Kit` and the fixture-only `Preset.ShowcasePadding` | Map views to scoped controls and patterns using the component inventory above. Resolve paint in `ThemeRoot` or `controls.Kit`, move the shell to the explicit desktop entry or product shell, and keep gallery padding in fixtures. DezirClip uses compatibility routes in live views. |
-| Stable legacy theme adapter | The legacy stylesheet path in a host document that explicitly opts into imported CSS | `presets.Imported` | Saved CSS stays in the product's storage and retains its current behavior through the optional adapter. New scoped views use the compiled-recipe entry. |
+| Stable legacy theme adapter | The legacy stylesheet path in a host document that explicitly opts into imported CSS | `presets.Imported`, `Preset.CSSStyles` and `ui-native/csscompat` | Saved CSS stays in the product's storage and retains its current behavior through the optional adapter. New scoped views use the compiled-recipe entry. |
 | Experimental capabilities | The legacy CSS recipe review tool and cross-platform transparent window effects | The legacy CSS recipe review tool and `Preset.SurfaceTint`, `Preset.WindowBackground` and `Preset.SystemBackdropBackground` material results | Review conversion diagnostics and choose the fallback. Verify the host's transparent window and system backdrop on the target platform. |
 
 ### Retirement status
@@ -55,7 +55,7 @@ The React and Native source manifests in [DezirClip's v0.6.1 migration](https://
 pin the released packages. [DezirClip v0.3.0-beta.3](https://github.com/qiyuanhuakai/dezirclip/releases/tag/v0.3.0-beta.3)
 pins the released React, Native and Presets `v0.6.2` packages. It still
 uses `/components/*`, explicit legacy styles and `uikit` in production
-views. The follow-on source removes the React `/components/*` imports.
+views. The follow-on source removes the React `/components/*` imports and all direct Go `uikit` imports, including gallery and test files.
 The remaining compatibility dependencies and migrated scenes are tracked
 in the [consumer evidence](g7-consumer-acceptance.md#known-consumers).
 The component owners above can use the [React](../packages/ui-react/README.md)

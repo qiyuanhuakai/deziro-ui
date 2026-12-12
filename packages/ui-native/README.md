@@ -113,6 +113,21 @@ with an optional focus-aware overlay. The host supplies the row actions and
 their geometry. `kit.ActionButtonPaint` supplies portable themed paint for an
 existing action button.
 
+Use `theme.Window(tokens, dark)` for a new window palette. For an
+existing CSS theme, pass the saved source to `presets.Imported` and call
+`CSSStyles(csscompat.Options{InterfaceFont: font, SurfaceOpacity: opacity})`.
+Use the resulting `Toolbar`, `Form`, `Cards`, `Characters`, `Dialogs` or
+`Inputs` with the same host callbacks as built-in themes. Keep the
+original CSS in host storage. The scoped control and preset recipe
+entries have no dependency on this adapter.
+
+`patterns.NewSearchTools(native.SearchTools(id, mode), font, opacity)`
+provides an optional mode selector, match highlighting and recent
+queries. The caller formats result counts. For a single search field
+use `Toolbar.Search`. Use `Form.ToolSettings` for installed tools and
+their guides. `patterns.NewFeedback(native.Feedback(id, mode), font, opacity)`
+renders a toast or progress with a caller-supplied dismissal label.
+
 Build `patterns.NewInputs(native.Inputs(id, mode), font, opacity)` for
 text and number fields, searchable selectors, checkboxes and sliders.
 The caller owns the values, validation, available width and action handlers.

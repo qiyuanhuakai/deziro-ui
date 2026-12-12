@@ -475,6 +475,22 @@ try {
   assert.equal(await optInField.evaluate(node => node.matches(":focus-visible") && getComputedStyle(node).outlineWidth === "2px"), true);
   await optInField.evaluate(node => { node.disabled = true; });
   assert.equal(await optInField.evaluate(node => getComputedStyle(node).backgroundColor), "rgb(9, 10, 11)");
+  await page.goto("about:blank");
+  await page.setContent('<html class="theme-macos"><body class="theme-macos"><main id="root"><button class="btn-icon">Action</button><input class="search-input"></main></body></html>');
+  const widgetPaint = () => page.evaluate(() => {
+    const read = selector => getComputedStyle(document.querySelector(selector)).borderTopLeftRadius;
+    return [read("#root"), read("button"), read("input")];
+  });
+  await page.addStyleTag({ path: resolveFromConsumer("@deziro/ui-react/styles/components/buttons.css") });
+  const unmarked = await widgetPaint();
+  await page.addStyleTag({ path: resolveFromConsumer("@deziro/ui-react/styles/desktop-widgets.css") });
+  assert.deepEqual(await widgetPaint(), unmarked);
+  await page.evaluate(() => { document.documentElement.dataset.deziroDesktopWidgets = "macos"; });
+  await page.waitForFunction(() => getComputedStyle(document.querySelector("button")).borderTopLeftRadius === "9px");
+  assert.deepEqual(await widgetPaint(), [unmarked[0], "9px", "10px"]);
+  await page.evaluate(() => { delete document.documentElement.dataset.deziroDesktopWidgets; });
+  await page.waitForFunction(radius => getComputedStyle(document.querySelector("button")).borderTopLeftRadius === radius, unmarked[1]);
+  assert.deepEqual(await widgetPaint(), unmarked);
   assert.deepEqual(errors, []);
   console.log("Verified packed React controls, stylesheet, legacy fields and dialogs in an independent project");
 } finally {

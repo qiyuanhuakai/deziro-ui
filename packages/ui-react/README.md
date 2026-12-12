@@ -39,6 +39,14 @@ theme. Load this preset after the generic scrollbar stylesheet so it can set
 the theme's default thumb color while individual views keep their own scrollbar
 styles.
 
+Desktop hosts migrating existing icon buttons, search inputs and dialogs
+can load `@deziro/ui-react/styles/desktop-widgets.css` alongside the
+component styles. Set `data-deziro-desktop-widgets` on `html` to the
+built-in theme ID and keep the matching `theme-<id>` and mode classes on
+`html` and `body`. Remove the attribute when applying a user theme.
+The build selects widget rules and palette variables from the corresponding
+theme source. This entry leaves window geometry and wallpaper to the host.
+
 Opt into capability report and disabled fieldset styles with
 `@deziro/ui-react/styles/capability-status.css`. Apply
 `data-deziro-capability-report` to a report that can contain a definition list,

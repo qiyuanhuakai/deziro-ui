@@ -113,6 +113,13 @@ with an optional focus-aware overlay. The host supplies the row actions and
 their geometry. `kit.ActionButtonPaint` supplies portable themed paint for an
 existing action button.
 
+Use `controls.NewViewer(native.Viewer(id, mode), font)` for the full
+preset toolbar. The host supplies commands, optional icons and opacity.
+Keep one `controls.ImageViewport` per open image and bind its zoom to
+the toolbar. `patterns.Cards.AttachmentGallery` shares file styles with
+the list. The host owns the lifetime of the player passed to the video
+surface, including shutdown when the viewer closes.
+
 `kit.ViewerToolbar` draws a named toolbar with momentary or selected
 actions, an optional opacity slider, and magnification controls. The
 toolbar stacks magnification below the title and actions on narrow

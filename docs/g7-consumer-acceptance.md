@@ -180,12 +180,20 @@ and invoked a compact command without activating its containing card.
 These are local renderer checks. The cross-renderer comparisons check
 fixture expectations and do not imply identical pixels across renderers.
 
+DezirClip `0e8e3ea2` and Deziro UI `b1405f9` moved viewer controls,
+attachments and video playback into the public packages. The 120 toolbar
+and 36 file style values matched the previous catalogs. Windows and WSL
+each matched all 324 gallery and 384 settings pixel and accessibility
+hashes, and passed the desktop, Native and Presets Go suites. Pinned
+previews cover six themes in both modes at widths 280, 320 and 480.
+Windows also passed the three consumer profiles, 152 compatibility cases
+and 50 additional light/dark FlatWhite comparisons. An in-memory decoder
+exercised playback, pause, looping, mute and keyboard adjustment. This
+does not test system codecs or window manager behavior.
+
 The candidate still requires matching library artifacts for delivery.
-At `a6872b49`, 46 non-test files under `frontends/dzc-surface` imported
-`uikit` directly. Of these, 31 were in the desktop command, four in its
-internal helpers, three in Quick Paste and eight in the gallery. These
-include saved-theme adapters as well as live built-in paths. Remaining
-work includes attachments, preview windows, character views, dialogs,
+At `0e8e3ea2`, 38 non-test files under `frontends/dzc-surface` imported
+`uikit` directly. Remaining paths include character views, dialogs,
 settings controls, Quick Paste and compatibility stylesheets. Review
 the imported CSS path separately before retiring public entry points.
 

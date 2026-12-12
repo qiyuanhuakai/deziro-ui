@@ -250,6 +250,7 @@ function Showcase() {
   const tagName = useRef<HTMLInputElement>(null);
   const [selection, setSelection] = useState("system");
   const [query, setQuery] = useState(state === "filled" ? "Clipboard" : "");
+  const [historySelections, setHistorySelections] = useState(0);
   const [searchMode, setSearchMode] = useState<SearchMode>("fts");
   const [filters, setFilters] = useState(["text"]);
   const [opened, setOpened] = useState(true);
@@ -370,8 +371,10 @@ function Showcase() {
       allLabel="All" clearLabel="Clear" set={setFilters} clear={() => setFilters([])}
       toggle={id => setFilters(previous => previous.includes(id) ? previous.filter(item => item !== id) : [...previous, id])} />,
     highlight: <MatchHighlight text="Clipboard history" query="history" />,
-    "search-history": <div className="showcase-search-history"><SearchHistory items={state === "empty" ? [] : ["Clipboard", "Documents"]}
-      emptyLabel="No recent searches" onSelect={setQuery} /></div>,
+    "search-history": <div className="showcase-search-history" data-selected={query} data-selections={historySelections}>
+      <SearchHistory items={state === "empty" ? [] : ["Clipboard", "Documents"]}
+        emptyLabel="No recent searches" onSelect={term => { setQuery(term); setHistorySelections(count => count + 1); }} />
+    </div>,
     disclosure: <SettingsDisclosure title="Software updates">Preview channel</SettingsDisclosure>,
     help: <div className="settings-label-line"><SettingHelp helpLabel="Setting help" label="Software updates">
       Updates are checked when the app starts.

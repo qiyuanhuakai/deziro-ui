@@ -404,6 +404,24 @@ try {
                 if (await image.getAttribute("aria-pressed") !== "true") throw Error("Image filter did not become selected");
               }
             }
+            if (fixture === "search-history") {
+              const history = page.locator(".showcase-search-history");
+              const items = history.getByRole("button");
+              if (state === "empty") {
+                if (await items.count() || await history.innerText() !== "No recent searches") {
+                  throw Error("Empty search history still contains actions or lost its label");
+                }
+              } else {
+                if ((await items.allTextContents()).join("|") !== "Clipboard|Documents") {
+                  throw Error("Search history item order changed");
+                }
+                await items.nth(1).click();
+                if (await history.getAttribute("data-selected") !== "Documents" ||
+                    await history.getAttribute("data-selections") !== "1") {
+                  throw Error("Search history did not dispatch the selected query once");
+                }
+              }
+            }
             if (theme === "macos" && fixture === "search-history") {
               const control = page.locator(".search-history");
               const radius = await control.evaluate(element => getComputedStyle(element).borderTopLeftRadius);

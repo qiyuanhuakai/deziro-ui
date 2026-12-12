@@ -56,6 +56,18 @@ both tab states, search, glyph hover and favorite actions. The production
 browser suite and the independent React consumer also passed. This is
 local integration evidence. Published v0.6.3 lacks the new sheet.
 
+The form migration in DezirClip `c563a451` and Deziro UI `ca784d8`
+replaced the settings rail, section frames, field labels, help and switches
+in the main settings view and both Native galleries. A local Go workspace
+compared the product against `b1431315` and library `8d75736`. The rendered
+RGBA frames and accessibility trees matched for 384 cases per platform
+on Windows and Linux under WSL. Each matrix includes all six presets in
+both modes, built-in and saved CSS, widths 360, 670, 760 and 1050, and
+initial, opened, wheel-down and wheel-up states. The independent project
+form also verifies the disabled checkbox, keyboard toggle, help and
+navigation without importing the legacy Kit. These checks use the candidate
+checkout and the MyGo tester, separate from live assistive technology.
+
 The candidate source requires a matching library package for delivery.
 Remaining consumers include Native settings and history compositions
 that use `uikit`, several static React compatibility component sheets,

@@ -13,6 +13,7 @@ import (
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/uikit"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/cardactionsappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/fieldappearance"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/formappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/menuappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/tagsuggestionsappearance"
 )
@@ -31,9 +32,6 @@ var backupJSON []byte
 
 //go:embed builtin-header-appearance.json
 var headerJSON []byte
-
-//go:embed builtin-switch-appearance.json
-var switchJSON []byte
 
 //go:embed builtin-card-appearance.json
 var cardJSON []byte
@@ -107,6 +105,37 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 			builtin[key] = style
 		}
 	}
+	for name, modes := range formappearance.Catalog() {
+		for mode, form := range modes {
+			add(name, mode, map[string]theme.WidgetStyle{
+				"settingsSwitch":          form.Switch,
+				"settingsSwitchDisabled":  form.SwitchDisabled,
+				"settingsSwitchTrack":     form.Track,
+				"settingsSwitchTrackOn":   form.TrackOn,
+				"settingsSwitchThumb":     form.Thumb,
+				"settingsSwitchThumbOn":   form.ThumbOn,
+				"settingsSwitchLeft":      form.Left,
+				"settingsSwitchLeftOn":    form.LeftOn,
+				"settingsSwitchRight":     form.Right,
+				"settingsSwitchRightOn":   form.RightOn,
+				"settingsGroup":           form.Frame,
+				"settingsGroupOpen":       form.ExpandedFrame,
+				"settingsGroupHeader":     form.Heading,
+				"settingsGroupHeaderOpen": form.ExpandedHeading,
+				"settingsGroupChevron":    form.Chevron,
+				"settingsGroupContent":    form.Body,
+				"settingsLabel":           form.Label,
+				"settingsToggleRow":       form.Row,
+				"settingsFieldHelpText":   form.Description,
+				"settingsRail":            form.Rail,
+				"settingsRailItem":        form.RailItem,
+				"settingsRailActive":      form.SelectedRailItem,
+				"help":                    form.HelpButton,
+				"helpActive":              form.HelpHover,
+				"helpText":                form.HelpText,
+			})
+		}
+	}
 	for name, modes := range fieldappearance.Catalog() {
 		for mode, fields := range modes {
 			add(name, mode, map[string]theme.WidgetStyle{
@@ -151,7 +180,7 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 		}
 	}
 	for _, authored := range [][]byte{
-		searchJSON, searchCompatibilityJSON, backupJSON, headerJSON, switchJSON, cardJSON, cardActionsJSON,
+		searchJSON, searchCompatibilityJSON, backupJSON, headerJSON, cardJSON, cardActionsJSON,
 		characterJSON, modalJSON, tagJSON, previewJSON, settingsJSON, mediaJSON, selectJSON,
 		feedbackJSON, historyDetailsJSON, privacyJSON, hotkeyJSON, supportJSON,
 	} {

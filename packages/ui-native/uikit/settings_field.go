@@ -1,73 +1,61 @@
 package uikit
 
 import (
-	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
-type SettingsFieldOptions struct {
-	Stacked bool
-	Last    bool
-	Detail  bool
+type SettingsFieldOptions = patterns.FormRowOptions
+
+// Form adapts an existing widget catalog, including imported CSS themes.
+func (k Kit) Form() *patterns.Form {
+	description := k.style("helpText")
+	if _, ok := k.widgets["settingsFieldHelpText"]; ok {
+		description = k.style("settingsFieldHelpText")
+	}
+	disabled, ok := k.widgets["settingsSwitchDisabled"]
+	if !ok {
+		disabled.Opacity = 0.56
+	}
+	return patterns.NewForm(theme.FormAppearance{
+		SwitchDisabled:   disabled,
+		Switch:           k.style("settingsSwitch"),
+		Track:            k.style("settingsSwitchTrack"),
+		TrackOn:          k.style("settingsSwitchTrackOn"),
+		Thumb:            k.style("settingsSwitchThumb"),
+		ThumbOn:          k.style("settingsSwitchThumbOn"),
+		Left:             k.style("settingsSwitchLeft"),
+		LeftOn:           k.style("settingsSwitchLeftOn"),
+		Right:            k.style("settingsSwitchRight"),
+		RightOn:          k.style("settingsSwitchRightOn"),
+		Frame:            k.style("settingsGroup"),
+		ExpandedFrame:    k.style("settingsGroupOpen"),
+		Heading:          k.style("settingsGroupHeader"),
+		ExpandedHeading:  k.style("settingsGroupHeaderOpen"),
+		Chevron:          k.style("settingsGroupChevron"),
+		Body:             k.style("settingsGroupContent"),
+		Label:            k.style("settingsLabel"),
+		Row:              k.style("settingsToggleRow"),
+		Rail:             k.style("settingsRail"),
+		RailItem:         k.style("settingsRailItem"),
+		SelectedRailItem: k.style("settingsRailActive"),
+		HelpButton:       k.style("help"),
+		HelpHover:        k.style("helpActive"),
+		HelpText:         k.style("helpText"),
+		Description:      description, TransitionMs: k.palette().TransitionMs,
+	}, "", nil)
 }
 
-// SettingsField lays out a setting and its control with the theme's row padding and divider.
-func (k Kit) SettingsField(_ *ui.Context, options SettingsFieldOptions) ui.Element {
-	style := k.style("settingsToggleRow")
-	if options.Last {
-		style.Padding[2], style.BorderWidth, style.BorderWidths = 0, 0, nil
-	}
-	var field ui.Element
-	if options.Stacked {
-		field = ui.Column().Style(s.Gap(6))
-	} else {
-		field = ui.Row().Style(s.GapX(12), s.GapY(8), s.Wrap(true), s.Align(s.Center), s.Justify(s.SpaceBetween))
-	}
-	field = paint(field.Style(s.AlignSelf(s.Stretch), s.MinWidth(0), s.MinHeight(style.Height)), style)
-	if options.Detail {
-		field.Style(s.MarginStart(18))
-	}
-	return field
+func (k Kit) SettingsField(c *ui.Context, options SettingsFieldOptions) ui.Element {
+	return k.Form().Row(c, options)
 }
-
-// SettingsFieldLabel shows a setting name and an optional expandable description.
 func (k Kit) SettingsFieldLabel(c *ui.Context, label, helpLabel, description string) ui.Element {
-	return k.settingsFieldLabel(c, label, helpLabel, description, nil)
+	return k.Form().FieldLabel(c, label, helpLabel, description)
 }
-
-// SettingsInlineLabel keeps nine ems for the label before its row wraps the control.
 func (k Kit) SettingsInlineLabel(c *ui.Context, label, helpLabel, description string) ui.Element {
-	basis := 9 * k.style("settingsToggleRow").Size
-	return k.SettingsFieldLabel(c, label, helpLabel, description).
-		Style(s.Basis(basis), s.Grow(1), s.NoShrink(true), s.MaxWidth(s.Percent(100)))
-}
-
-func (k Kit) settingsFieldLabel(c *ui.Context, label, helpLabel, description string, action func()) ui.Element {
-	if description == "" && action == nil {
-		return k.SettingsLabel(c, label).Style(s.MinWidth(0), s.Wrap(true))
-	}
-	column := ui.Column().Style(s.MinWidth(0), s.Gap(4))
-	open := ui.NewSignal(false)
-	column.Children(func() {
-		ui.Row().Style(s.Wrap(true), s.MinWidth(0), s.GapX(6), s.GapY(4), s.Align(s.Center)).Children(func() {
-			k.SettingsLabel(c, label).Style(s.MinWidth(0), s.Wrap(true))
-			k.settingsHelpButton(c, helpLabel, open)
-		})
-		ui.Show(open, func() {
-			widget := "helpText"
-			if _, themed := k.widgets["settingsFieldHelpText"]; themed {
-				widget = "settingsFieldHelpText"
-			}
-			if description != "" {
-				text(c, description, k.style(widget)).Style(s.Width(s.Fill), s.MinWidth(0), s.Wrap(true))
-			}
-			if action != nil {
-				action()
-			}
-		})
-	})
-	return column
+	return k.Form().InlineLabel(c, label, helpLabel, description)
 }
 
 // SettingsNumberField selects the value on focus and commits on Enter or blur.
@@ -76,19 +64,5 @@ func (k Kit) SettingsNumberField(c *ui.Context, value *ui.Signal[string], label 
 }
 
 func (k Kit) SettingHelp(c *ui.Context, label string, open *ui.Signal[bool], help string) {
-	ui.Column().Style(s.Gap(4)).Children(func() {
-		k.settingsHelpButton(c, label, open)
-		ui.Show(open, func() { text(c, help, k.style("helpText")).Style(s.LineHeight(1.5)) })
-	})
-}
-
-func (k Kit) settingsHelpButton(_ *ui.Context, label string, open *ui.Signal[bool]) {
-	normal, hover := k.style("help"), k.style("helpActive")
-	control := ui.ButtonBase().Label(label).Expanded(open).FocusRing(true).
-		Style(s.NoShrink(true), s.Cursor(s.CursorPointer), s.Width(normal.Width), s.Height(normal.Height),
-			s.AlignSelf(s.Start), s.Align(s.Center), s.Justify(s.Center), widgetStatePaint(s.Hover, hover)).
-		OnClick(func() { open.Set(!open.Peek()) })
-	paint(control, normal).Children(func() {
-		ui.Icon(circleHelp).Style(s.Width(15), s.Height(15), s.TextColor(styleColor(normal.Text))).PassThrough(true)
-	})
+	k.Form().Help(c, label, open, help)
 }

@@ -6,33 +6,17 @@ import (
 
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
-type SettingsSection struct {
-	ID    string
-	Label string
-}
+type SettingsSection = patterns.FormSection
 
-const SettingsStackMaxWidth = 420
+const SettingsStackMaxWidth = patterns.FormStackMaxWidth
 
-// SettingsSectionStack centers the narrow layout and applies its inter-card gap.
-func SettingsSectionStack(_ *ui.Context, content func()) {
-	ui.Column().Style(s.Width(s.Fill), s.Align(s.Center)).Children(func() {
-		ui.Column().Style(s.Width(s.Fill), s.MaxWidth(SettingsStackMaxWidth), s.Gap(4)).Children(content)
-	})
-}
-
-// SettingsSectionContentWidth accounts for the card frame and its content padding.
-func (k Kit) SettingsSectionContentWidth(cardWidth float32) float32 {
-	frame := k.style("settingsGroupOpen")
-	content := k.style("settingsGroupContent")
-	return cardWidth - horizontalBorders(frame) - frame.Padding[1] - frame.Padding[3] - content.Padding[1] - content.Padding[3]
-}
-
-func (k Kit) SettingsRailWidth() float32 {
-	return k.style("settingsRail").Width
-}
+func SettingsSectionStack(c *ui.Context, content func())        { patterns.FormStack(c, content) }
+func (k Kit) SettingsSectionContentWidth(width float32) float32 { return k.Form().ContentWidth(width) }
+func (k Kit) SettingsRailWidth() float32                        { return k.style("settingsRail").Width }
 
 func (k Kit) SettingsDataPath(c *ui.Context, label string, path func() string, actions func()) {
 	block, header := k.style("settingsDataBlock"), k.style("settingsDataHeader")
@@ -106,7 +90,7 @@ func (k Kit) paintRemoveButton(c *ui.Context, button ui.Element, label string, i
 
 // SettingsSectionCard paints an accordion card, or a fixed section when open is nil.
 func (k Kit) SettingsSectionCard(c *ui.Context, title string, open *ui.Signal[bool], content func()) {
-	k.settingsSectionCard(c, title, open, nil, content)
+	k.Form().Section(c, title, open, nil, content)
 }
 
 // SettingsSectionGrid paints an open settings card with responsive field columns.
@@ -122,91 +106,7 @@ func (k Kit) SettingsSectionGrid(c *ui.Context, title string, viewportWidth func
 		}
 		return 1
 	}
-	k.settingsSectionCard(c, title, nil, columns, content)
-}
-
-func (k Kit) settingsSectionCard(_ *ui.Context, title string, open *ui.Signal[bool], columns func() int, content func()) {
-	expanded := func() bool { return open == nil || open.Get() }
-	part := func(widget string) theme.WidgetStyle {
-		if expanded() {
-			widget += "Open"
-		}
-		return k.style(widget)
-	}
-	card := ui.Column().Style(s.Width(s.Fill), s.Dynamic(func() s.Attr {
-		surface := part("settingsGroup")
-		return s.Of(s.Margin(surface.MarginTop, 0, surface.MarginBottom, 0), widgetPaint(surface))
-	}))
-	duration := time.Duration(k.palette().TransitionMs) * time.Millisecond
-	if open != nil && duration > 0 {
-		card.Style(ui.Animate(&ui.Transition{Position: true, Size: true, Animation: ui.Animation{Duration: duration}}))
-	}
-	header := func(row ui.Element) {
-		row.Style(s.Width(s.Fill), s.Align(s.Center), s.Gap(8), s.Dynamic(func() s.Attr {
-			skin := part("settingsGroupHeader")
-			return s.Of(s.Height(skin.Height), widgetPaint(skin))
-		}))
-		k.animatePaint(row, theme.WidgetStyle{})
-		row.Children(func() {
-			ui.Text(func() string {
-				if part("settingsGroupHeader").Uppercase {
-					return strings.ToUpper(title)
-				}
-				return title
-			}).PassThrough(true).Style(s.Grow(1), s.Wrap(true), s.Dynamic(func() s.Attr {
-				skin := part("settingsGroupHeader")
-				return s.Of(widgetText(skin), s.Y(skin.TranslateY))
-			}))
-			if open == nil {
-				return
-			}
-			glyph := k.style("settingsGroupChevron")
-			ui.Dynamic(func() {
-				arrow := chevronRight
-				if open.Get() {
-					arrow = chevronDown
-				}
-				ui.Icon(arrow).Style(s.Width(16), s.Height(16), s.NoShrink(true), s.TextColor(styleColor(glyph.Text)),
-					s.Opacity(glyph.Opacity)).PassThrough(true)
-			})
-		})
-	}
-	body := func(element ui.Element) {
-		contentStyle := k.style("settingsGroupContent")
-		paint(element.Style(s.Width(s.Fill), s.GapY(contentStyle.RowGap)), contentStyle)
-		if columns != nil {
-			element.Style(s.Columns(func() s.TrackList { return s.Repeat(columns(), s.Fr(1)) }),
-				s.Align(s.Start), s.GapX(20))
-		}
-		if open != nil && duration > 0 {
-			transition := &ui.Transition{Size: true, Animation: ui.Animation{Duration: duration}}
-			if entrance := contentStyle.Enter; entrance != nil {
-				animation := ui.Animation{Duration: time.Duration(entrance.DurationMs) * time.Millisecond}
-				if ease := entrance.Ease; ease != nil {
-					animation.Ease = ui.CubicBezier(ease[0], ease[1], ease[2], ease[3])
-				}
-				transition.Animation, transition.Opacity, transition.Pose = animation, true, true
-				element.Style(s.Enter(s.Y(entrance.Y), s.ScaleY(entrance.ScaleY), s.Opacity(contentStyle.Opacity*entrance.Opacity)))
-			}
-			element.Style(ui.Animate(transition))
-		}
-		content()
-	}
-	card.Children(func() {
-		if open == nil {
-			header(ui.Row())
-			element := ui.Column()
-			element.Children(func() { body(element) })
-			return
-		}
-		section := ui.CollapsibleBase(open)
-		header(section.Trigger.Label(title).FocusRing(true).Style(s.Cursor(s.CursorPointer)))
-		section.Panel(func(panel ui.Element) {
-			panel.Role(ui.RoleGroup).Label(title)
-			section.Trigger.Controls(panel)
-			body(panel)
-		})
-	})
+	k.Form().Section(c, title, nil, columns, content)
 }
 
 func (k Kit) SettingsChoices(c *ui.Context, label string, active func() string, options []SelectOption, segmented bool, disabled func() bool, selectValue func(string)) {
@@ -289,35 +189,8 @@ func settingsTextWidth(_ *ui.Context, label string, style theme.WidgetStyle) flo
 }
 
 // SettingsRail renders the wide settings navigation with application-owned selection.
-func (k Kit) SettingsRail(_ *ui.Context, label string, active func() string, sections []SettingsSection, onSelect func(string)) {
-	rail := k.style("settingsRail")
-	paint(ui.Column().Style(s.Width(rail.Width), s.Gap(4)).Label(label), rail).Children(func() {
-		for _, section := range sections {
-			selected := func() bool { return active != nil && section.ID == active() }
-			normal, selectedStyle := k.style("settingsRailItem"), k.style("settingsRailActive")
-			current := func() theme.WidgetStyle {
-				if selected() {
-					return selectedStyle
-				}
-				return normal
-			}
-			button := ui.ButtonBase().Key(section.ID).Label(section.Label).Checked(selected).
-				Style(s.Width(s.Fill), s.Cursor(s.CursorPointer), s.Dynamic(func() s.Attr {
-					skin := current()
-					return s.Of(s.MinHeight(skin.Height), widgetPaint(skin), s.X(skin.TranslateX), s.Y(skin.TranslateY))
-				}))
-			k.animatePaint(button, normal)
-			button.Children(func() {
-				ui.Row().Style(s.Width(s.Fill)).Children(func() {
-					ui.Text(section.Label).PassThrough(true).
-						Style(s.MinWidth(0), s.Wrap(true), s.Dynamic(func() s.Attr { return widgetText(current()) }))
-				})
-			})
-			if onSelect != nil {
-				button.OnClick(func() { onSelect(section.ID) })
-			}
-		}
-	})
+func (k Kit) SettingsRail(c *ui.Context, label string, active func() string, sections []SettingsSection, onSelect func(string)) {
+	k.Form().Rail(c, label, active, sections, onSelect)
 }
 
 type SettingsFooterOptions struct {

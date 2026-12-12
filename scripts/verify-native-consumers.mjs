@@ -83,6 +83,7 @@ function verify(profile) {
     const moduleGraph = runGo("list", "-mod=readonly", "-m", "-f", "{{.Path}}", "all").split(/\r?\n/);
     assert.ok(!moduleGraph.includes(`${prefix}/ui-presets`), "The MIT consumer requires the GPL preset module");
   } else if (!legacy) {
+    assert.ok(graph.includes(`${prefix}/ui-presets/recipes/native`), "The form must consume the scoped native appearance");
     assert.ok(graph.includes(`${prefix}/ui-presets/recipes`), "The scoped presets consumer must use the packaged recipe entry");
   }
   console.log(JSON.stringify({

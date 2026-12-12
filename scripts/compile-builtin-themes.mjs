@@ -89,7 +89,9 @@ function writeNativeAppearance(destination, appearance) {
 
 const tagSource = new URL("../design/native-tag-appearance.json", import.meta.url);
 const { tags, suggestions } = compileNativeTagAppearance(JSON.parse(readFileSync(tagSource, "utf8")), recipes, palette);
-writeNativeAppearance("builtin-tag-appearance.json", tags);
+// Form paint belongs to a single optional Native entry. Keep each authored
+// widget in one compiled catalog, also consumed by the compatibility kit.
+const formSources = { tag: tags };
 writeNativeAppearance("internal/tagsuggestionsappearance/appearance.json", suggestions);
 
 const cardActionsSource = new URL("../design/native-card-actions-appearance.json", import.meta.url);
@@ -120,8 +122,66 @@ for (const [family, compile, destination] of [
 ]) {
   const source = new URL(`../design/native-${family}-appearance.json`, import.meta.url);
   const appearance = compile(JSON.parse(readFileSync(source, "utf8")), recipes, family);
+  if (family === "settings" || family === "support" || family === "switch") {
+    formSources[family] = appearance;
+    continue;
+  }
   writeNativeAppearance(destination ?? `builtin-${family}-appearance.json`, appearance);
 }
+
+const formParts = {
+  Switch: ["switch", "settingsSwitch"],
+  SwitchDisabled: ["switch", "settingsSwitchDisabled"],
+  Track: ["switch", "settingsSwitchTrack"],
+  TrackOn: ["switch", "settingsSwitchTrackOn"],
+  Thumb: ["switch", "settingsSwitchThumb"],
+  ThumbOn: ["switch", "settingsSwitchThumbOn"],
+  Left: ["switch", "settingsSwitchLeft"],
+  LeftOn: ["switch", "settingsSwitchLeftOn"],
+  Right: ["switch", "settingsSwitchRight"],
+  RightOn: ["switch", "settingsSwitchRightOn"],
+  Frame: ["settings", "settingsGroup"],
+  ExpandedFrame: ["settings", "settingsGroupOpen"],
+  Heading: ["settings", "settingsGroupHeader"],
+  ExpandedHeading: ["settings", "settingsGroupHeaderOpen"],
+  Chevron: ["settings", "settingsGroupChevron"],
+  Body: ["settings", "settingsGroupContent"],
+  Label: ["settings", "settingsLabel"],
+  Row: ["settings", "settingsToggleRow"],
+  Description: ["settings", "settingsFieldHelpText"],
+  Rail: ["settings", "settingsRail"],
+  RailItem: ["tag", "settingsRailItem"],
+  SelectedRailItem: ["tag", "settingsRailActive"],
+  HelpButton: ["support", "help"],
+  HelpHover: ["support", "helpActive"],
+  HelpText: ["support", "helpText"],
+};
+const forms = {};
+for (const id of recipes.keys()) {
+  forms[id] = {};
+  for (const mode of ["light", "dark"]) {
+    const form = { TransitionMs: palette[id][mode].TransitionMs };
+    for (const [part, [family, name]] of Object.entries(formParts)) {
+      const source = formSources[family][id][mode];
+      if (!source[name]) throw new Error("Missing form widget " + [id, mode, name].join("/"));
+      form[part] = source[name];
+      delete source[name];
+    }
+    forms[id][mode] = form;
+  }
+}
+for (const [family, data] of Object.entries(formSources)) {
+  if (family === "switch") {
+    for (const modes of Object.values(data)) {
+      for (const parts of Object.values(modes)) {
+        if (Object.keys(parts).length) throw new Error("Unassigned switch paint");
+      }
+    }
+    continue;
+  }
+  writeNativeAppearance("builtin-" + family + "-appearance.json", data);
+}
+writeNativeAppearance("internal/formappearance/appearance.json", forms);
 
 for (const destination of destinations) {
   if (!check) mkdirSync(destination, { recursive: true });

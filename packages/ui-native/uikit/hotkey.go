@@ -39,7 +39,7 @@ func (k Kit) HotkeyRowWithOptions(c *ui.Context, label string, options HotkeyRow
 					})
 				}
 			}
-			k.settingsFieldLabel(c, label, options.HelpLabel, options.Description, clear).Style(s.Grow(1), s.MinWidth(100))
+			k.Form().FieldLabelWithAction(c, label, options.HelpLabel, options.Description, clear).Style(s.Grow(1), s.MinWidth(100))
 			if controls != nil {
 				controls()
 			}

@@ -140,7 +140,7 @@ func (k Kit) SettingsSwitchGroup(c *ui.Context, options controls.SwitchGroupOpti
 				control.Style(style.Align(style.Center), style.Gap(optionStyle.ColumnGap)).Children(func() {
 					track := ui.Box().PassThrough(true).
 						Style(style.Width(switchStyle.Width), style.Height(switchStyle.Height), style.Shrink(0))
-					k.paintSettingsSwitch(track, option.Checked.Get)
+					k.Form().SwitchFace(track, option.Checked.Get)
 					if option.Disabled {
 						track.Style(style.Opacity(k.style("settingsSwitchDisabled").Opacity))
 					}

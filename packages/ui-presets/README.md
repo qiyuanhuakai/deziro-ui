@@ -51,6 +51,13 @@ panel's heading, row, status and retry styles.
 their button states to `patterns.StyledCardActions` and
 `patterns.StyledCompactCardActions`.
 
+Use `patterns.NewForm(native.Form(id, mode), font, opacityReader)` for
+a navigation rail, collapsible sections, responsive grids and labeled
+rows. Import `native` from `ui-presets/recipes/native`. Keep the selected
+page, column count, open signals and field values in the host. The
+[project settings example](../../scripts/fixtures/native-controls/preset-recipes.go)
+exercises all six built-ins with independent help and keyboard actions.
+
 ## Legacy catalogs
 
 The top-level `presets` package provides the built-in catalogs and the

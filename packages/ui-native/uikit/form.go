@@ -2,97 +2,31 @@ package uikit
 
 import (
 	"strings"
-	"time"
 
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/rangecontrol"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/widgetpaint"
-	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
 // SettingsToggle preserves checkbox accessibility while drawing a switch.
 func (k Kit) SettingsToggle(c *ui.Context, on *ui.Signal[bool], label string) ui.Element {
-	rowStyle := k.style("settingsToggleRow")
-	switchStyle := k.style("settingsSwitch")
-	row := paint(ui.CheckboxBase(on).Label(label).FocusRing(true).
-		Style(s.Width(s.Fill), s.MinHeight(rowStyle.Height), s.Gap(10), s.Align(s.Center), s.Cursor(s.CursorPointer)), rowStyle)
-	row.Children(func() {
-		k.SettingsLabel(c, label).Style(s.Grow(1), s.Wrap(true)).PassThrough(true)
-		track := ui.Box().Style(s.Width(switchStyle.Width), s.Height(switchStyle.Height), s.NoShrink(true)).PassThrough(true)
-		k.paintSettingsSwitch(track, on.Get)
-	})
-	return row
+	return k.Form().Toggle(c, on, label)
 }
 
 // SettingsToggleField places an accessible switch beside an optional expandable description.
 func (k Kit) SettingsToggleField(c *ui.Context, on *ui.Signal[bool], label, helpLabel, description string, disabled func() bool) ui.Element {
-	return k.settingsToggleField(c, on, label, helpLabel, description, disabled, SettingsFieldOptions{})
+	return k.Form().ToggleField(c, SettingsFieldOptions{}, on, label, helpLabel, description, disabled)
 }
 
 // SettingsDetailToggle aligns a switch under its parent setting.
 func (k Kit) SettingsDetailToggle(c *ui.Context, on *ui.Signal[bool], label, helpLabel, description string, disabled func() bool) ui.Element {
-	return k.settingsToggleField(c, on, label, helpLabel, description, disabled, SettingsFieldOptions{Detail: true})
-}
-
-func (k Kit) settingsToggleField(c *ui.Context, on *ui.Signal[bool], label, helpLabel, description string, disabled func() bool, field SettingsFieldOptions) ui.Element {
-	switchStyle := k.style("settingsSwitch")
-	var control ui.Element
-	locked := func() bool { return disabled != nil && disabled() }
-	k.SettingsField(c, field).Children(func() {
-		k.SettingsInlineLabel(c, label, helpLabel, description)
-		ui.Box().Style(s.Width(switchStyle.Width), s.Height(switchStyle.Height), s.MarginStart(12), s.NoShrink(true)).Children(func() {
-			control = ui.CheckboxBase(on).Label(label).Disabled(locked).FocusRing(true).DimDisabled(false).
-				Style(s.Width(s.Fill), s.Height(s.Fill), s.Cursor(s.CursorPointer), s.Disabled(s.Cursor(s.CursorDefault)))
-			control.Children(func() {
-				opacity := float32(0.56)
-				if style, themed := k.widgets["settingsSwitchDisabled"]; themed {
-					opacity = style.Opacity
-				}
-				face := ui.Box().Style(s.Position(s.Absolute), s.Top(0), s.Right(0), s.Bottom(0), s.Left(0)).PassThrough(true)
-				k.paintSettingsSwitch(face, on.Get)
-				face.Style(s.When(locked, s.Opacity(opacity)))
-			})
-		})
-	})
-	return control
-}
-
-func (k Kit) paintSettingsSwitch(track ui.Element, on func() bool) {
-	skin := func(name string) theme.WidgetStyle {
-		if on() {
-			name += "On"
-		}
-		return k.style(name)
-	}
-	track.Style(s.Dynamic(func() s.Attr { return widgetPaint(skin("settingsSwitchTrack")) }))
-	k.animatePaint(track, theme.WidgetStyle{})
-	track.Children(func() {
-		thumb := ui.Box().PassThrough(true).Style(s.Position(s.Absolute), s.Left(0), s.Dynamic(func() s.Attr {
-			style := skin("settingsSwitchThumb")
-			return s.Of(s.Top(style.Top), s.X(style.Left), s.Width(style.Width), s.Height(style.Height), widgetPaint(style))
-		}))
-		if duration := time.Duration(k.palette().TransitionMs) * time.Millisecond; duration > 0 {
-			thumb.Style(ui.Animate(&ui.Transition{Pose: true, Colors: true, Animation: ui.Animation{Duration: duration}}))
-		}
-		for _, name := range []string{"settingsSwitchLeft", "settingsSwitchRight"} {
-			element := ui.Box().PassThrough(true).Style(s.Position(s.Absolute), s.Align(s.Center), s.Justify(s.Center),
-				s.Dynamic(func() s.Attr {
-					face := skin(name)
-					return s.Of(s.Left(face.Left), s.Top(face.Top), s.Width(face.Width), s.Height(face.Height), widgetPaint(face))
-				})).Hidden(func() bool { face := skin(name); return face.Width <= 0 || face.Height <= 0 })
-			k.animatePaint(element, theme.WidgetStyle{})
-			element.Children(func() {
-				ui.Text(func() string { return skin(name).Caption }).PassThrough(true).
-					Style(s.Dynamic(func() s.Attr { return widgetText(skin(name)) }))
-			})
-		}
-	})
+	return k.Form().ToggleField(c, SettingsFieldOptions{Detail: true}, on, label, helpLabel, description, disabled)
 }
 
 // SettingsLabel paints the visible label of a settings row.
 func (k Kit) SettingsLabel(c *ui.Context, label string) ui.Element {
-	return text(c, label, k.style("settingsLabel"))
+	return k.Form().Label(c, label)
 }
 
 // Checkbox draws the themed control on MyGo's accessible toggle primitive.

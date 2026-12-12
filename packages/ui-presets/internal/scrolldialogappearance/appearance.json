@@ -1,10 +1,11 @@
 {
   "acrylic": {
     "light": {
-      "backupBackdrop": {
+      "TransitionMs": 120,
+      "Backdrop": {
         "fill": [0, 0, 0, 51]
       },
-      "backupDialog": {
+      "Panel": {
         "opacity": 1,
         "width": 500,
         "borderWidth": 4,
@@ -19,7 +20,7 @@
           }
         ]
       },
-      "backupTitle": {
+      "Title": {
         "borderWidth": 0,
         "radius": 4,
         "opacity": 1,
@@ -33,10 +34,10 @@
         "uppercase": true,
         "marginBottom": 16
       },
-      "backupField": {
+      "Field": {
         "marginBottom": 12
       },
-      "backupLabel": {
+      "Label": {
         "borderWidth": 0,
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -50,10 +51,10 @@
         "border": [55, 55, 55, 255],
         "text": [55, 55, 55, 255]
       },
-      "backupChoices": {
+      "Choices": {
         "columnGap": 12
       },
-      "backupChoice": {
+      "Choice": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -67,7 +68,7 @@
         "border": [243, 243, 243, 255],
         "text": [55, 55, 55, 255]
       },
-      "backupChoiceSelected": {
+      "ChoiceSelected": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -77,7 +78,7 @@
         "border": [243, 243, 243, 255],
         "text": [55, 55, 55, 255]
       },
-      "backupChoiceHover": {
+      "ChoiceHover": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -85,7 +86,7 @@
         "fill": [224, 224, 224, 255],
         "border": [72, 123, 219, 255]
       },
-      "backupChoiceSelectedHover": {
+      "ChoiceSelectedHover": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -93,7 +94,7 @@
         "fill": [224, 224, 224, 255],
         "border": [72, 123, 219, 255]
       },
-      "backupRadio": {
+      "Radio": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 1,
         "radius": 50,
@@ -103,7 +104,7 @@
         "height": 13,
         "border": [112, 112, 112, 255]
       },
-      "backupRadioChecked": {
+      "RadioChecked": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 4,
         "radius": 50,
@@ -112,7 +113,7 @@
         "width": 13,
         "border": [72, 123, 219, 255]
       },
-      "backupInput": {
+      "Input": {
         "padding": [6, 8, 6, 8],
         "opacity": 1,
         "font": "Cascadia Code, Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, monospace",
@@ -134,7 +135,7 @@
         "border": [55, 55, 55, 255],
         "text": [55, 55, 55, 255]
       },
-      "backupInputFocus": {
+      "InputFocus": {
         "padding": [6, 8, 6, 8],
         "opacity": 1,
         "borderWidth": 0,
@@ -149,10 +150,10 @@
         "border": [72, 123, 219, 255],
         "text": [55, 55, 55, 255]
       },
-      "backupPathRow": {
+      "PathRow": {
         "columnGap": 8
       },
-      "backupBrowse": {
+      "Browse": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -172,7 +173,7 @@
         "fill": [255, 255, 255, 82],
         "border": [130, 130, 130, 51]
       },
-      "backupBrowseHover": {
+      "BrowseHover": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "borderWidth": 1,
@@ -186,11 +187,11 @@
         "fill": [255, 255, 255, 158],
         "border": [128, 128, 128, 102]
       },
-      "backupActions": {
+      "Actions": {
         "columnGap": 8,
         "marginTop": 4
       },
-      "backupCancel": {
+      "Cancel": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -210,7 +211,7 @@
         "border": [55, 55, 55, 255],
         "text": [55, 55, 55, 255]
       },
-      "backupCancelHover": {
+      "CancelHover": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "borderWidth": 0,
@@ -224,7 +225,7 @@
         "fill": [255, 255, 255, 255],
         "border": [55, 55, 55, 255]
       },
-      "backupSubmit": {
+      "Submit": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "text": [255, 255, 255, 255],
@@ -244,7 +245,7 @@
         "uppercase": true,
         "height": 32
       },
-      "backupSubmitHover": {
+      "SubmitHover": {
         "padding": [8, 16, 8, 16],
         "opacity": 0.9,
         "fill": [61, 105, 188, 255],
@@ -258,7 +259,7 @@
           }
         ]
       },
-      "backupSubmitDisabled": {
+      "SubmitDisabled": {
         "padding": [8, 16, 8, 16],
         "opacity": 0.5,
         "fill": [72, 123, 219, 255],
@@ -272,7 +273,7 @@
           }
         ]
       },
-      "backupPreview": {
+      "Preview": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "height": 150,
@@ -281,7 +282,7 @@
         "fill": [255, 255, 255, 255],
         "border": [55, 55, 55, 255]
       },
-      "backupPreviewRow": {
+      "PreviewRow": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -295,7 +296,7 @@
         "border": [243, 243, 243, 255],
         "text": [112, 112, 112, 255]
       },
-      "backupReplaceConfirmation": {
+      "Check": {
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
@@ -311,7 +312,7 @@
         "border": [55, 55, 55, 255],
         "text": [55, 55, 55, 255]
       },
-      "backupReplaceConfirmationChecked": {
+      "CheckSelected": {
         "opacity": 1,
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
@@ -320,7 +321,7 @@
         "border": [55, 55, 55, 255],
         "text": [55, 55, 55, 255]
       },
-      "backupReplaceMark": {
+      "Mark": {
         "border": [255, 255, 255, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -330,7 +331,7 @@
         "height": 17,
         "fill": [255, 255, 255, 255]
       },
-      "backupReplaceMarkChecked": {
+      "MarkChecked": {
         "border": [72, 123, 219, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -339,7 +340,7 @@
         "fill": [72, 123, 219, 255],
         "text": [255, 255, 255, 255]
       },
-      "backupReplaceMarkHover": {
+      "MarkHover": {
         "border": [72, 123, 219, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -347,7 +348,7 @@
         "opacity": 1,
         "fill": [255, 255, 255, 255]
       },
-      "backupError": {
+      "Error": {
         "borderWidth": 0,
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -362,10 +363,11 @@
       }
     },
     "dark": {
-      "backupBackdrop": {
+      "TransitionMs": 120,
+      "Backdrop": {
         "fill": [0, 0, 0, 158]
       },
-      "backupDialog": {
+      "Panel": {
         "opacity": 1,
         "width": 500,
         "borderWidth": 4,
@@ -385,7 +387,7 @@
           }
         ]
       },
-      "backupTitle": {
+      "Title": {
         "borderWidth": 0,
         "radius": 4,
         "opacity": 1,
@@ -399,10 +401,10 @@
         "uppercase": true,
         "marginBottom": 16
       },
-      "backupField": {
+      "Field": {
         "marginBottom": 12
       },
-      "backupLabel": {
+      "Label": {
         "borderWidth": 0,
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -416,10 +418,10 @@
         "border": [246, 247, 251, 255],
         "text": [246, 247, 251, 255]
       },
-      "backupChoices": {
+      "Choices": {
         "columnGap": 12
       },
-      "backupChoice": {
+      "Choice": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -433,7 +435,7 @@
         "border": [255, 255, 255, 23],
         "text": [246, 247, 251, 255]
       },
-      "backupChoiceSelected": {
+      "ChoiceSelected": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -443,7 +445,7 @@
         "border": [255, 255, 255, 23],
         "text": [246, 247, 251, 255]
       },
-      "backupChoiceHover": {
+      "ChoiceHover": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -451,7 +453,7 @@
         "fill": [255, 255, 255, 26],
         "border": [72, 123, 219, 255]
       },
-      "backupChoiceSelectedHover": {
+      "ChoiceSelectedHover": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -459,7 +461,7 @@
         "fill": [255, 255, 255, 26],
         "border": [72, 123, 219, 255]
       },
-      "backupRadio": {
+      "Radio": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 1,
         "radius": 50,
@@ -469,7 +471,7 @@
         "height": 13,
         "border": [199, 204, 216, 255]
       },
-      "backupRadioChecked": {
+      "RadioChecked": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 4,
         "radius": 50,
@@ -478,7 +480,7 @@
         "width": 13,
         "border": [72, 123, 219, 255]
       },
-      "backupInput": {
+      "Input": {
         "padding": [6, 8, 6, 8],
         "opacity": 1,
         "font": "Cascadia Code, Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, monospace",
@@ -500,7 +502,7 @@
         "border": [246, 247, 251, 255],
         "text": [246, 247, 251, 255]
       },
-      "backupInputFocus": {
+      "InputFocus": {
         "padding": [6, 8, 6, 8],
         "opacity": 1,
         "borderWidth": 0,
@@ -515,10 +517,10 @@
         "border": [72, 123, 219, 255],
         "text": [246, 247, 251, 255]
       },
-      "backupPathRow": {
+      "PathRow": {
         "columnGap": 8
       },
-      "backupBrowse": {
+      "Browse": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -538,7 +540,7 @@
         "fill": [255, 255, 255, 10],
         "border": [255, 255, 255, 31]
       },
-      "backupBrowseHover": {
+      "BrowseHover": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "borderWidth": 1,
@@ -552,11 +554,11 @@
         "fill": [255, 255, 255, 26],
         "border": [255, 255, 255, 51]
       },
-      "backupActions": {
+      "Actions": {
         "columnGap": 8,
         "marginTop": 4
       },
-      "backupCancel": {
+      "Cancel": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -576,7 +578,7 @@
         "border": [246, 247, 251, 255],
         "text": [246, 247, 251, 255]
       },
-      "backupCancelHover": {
+      "CancelHover": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "borderWidth": 0,
@@ -590,7 +592,7 @@
         "fill": [255, 255, 255, 27],
         "border": [246, 247, 251, 255]
       },
-      "backupSubmit": {
+      "Submit": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "text": [255, 255, 255, 255],
@@ -610,7 +612,7 @@
         "uppercase": true,
         "height": 32
       },
-      "backupSubmitHover": {
+      "SubmitHover": {
         "padding": [8, 16, 8, 16],
         "opacity": 0.9,
         "fill": [61, 105, 188, 255],
@@ -624,7 +626,7 @@
           }
         ]
       },
-      "backupSubmitDisabled": {
+      "SubmitDisabled": {
         "padding": [8, 16, 8, 16],
         "opacity": 0.5,
         "fill": [72, 123, 219, 255],
@@ -638,7 +640,7 @@
           }
         ]
       },
-      "backupPreview": {
+      "Preview": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "height": 150,
@@ -647,7 +649,7 @@
         "fill": [255, 255, 255, 27],
         "border": [246, 247, 251, 255]
       },
-      "backupPreviewRow": {
+      "PreviewRow": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -661,7 +663,7 @@
         "border": [255, 255, 255, 23],
         "text": [199, 204, 216, 255]
       },
-      "backupReplaceConfirmation": {
+      "Check": {
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
@@ -677,7 +679,7 @@
         "border": [246, 247, 251, 255],
         "text": [246, 247, 251, 255]
       },
-      "backupReplaceConfirmationChecked": {
+      "CheckSelected": {
         "opacity": 1,
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
@@ -686,7 +688,7 @@
         "border": [246, 247, 251, 255],
         "text": [246, 247, 251, 255]
       },
-      "backupReplaceMark": {
+      "Mark": {
         "border": [255, 255, 255, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -696,7 +698,7 @@
         "height": 17,
         "fill": [255, 255, 255, 27]
       },
-      "backupReplaceMarkChecked": {
+      "MarkChecked": {
         "border": [72, 123, 219, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -705,7 +707,7 @@
         "fill": [72, 123, 219, 255],
         "text": [255, 255, 255, 255]
       },
-      "backupReplaceMarkHover": {
+      "MarkHover": {
         "border": [72, 123, 219, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -713,7 +715,7 @@
         "opacity": 1,
         "fill": [255, 255, 255, 27]
       },
-      "backupError": {
+      "Error": {
         "borderWidth": 0,
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -730,10 +732,11 @@
   },
   "macos": {
     "light": {
-      "backupBackdrop": {
+      "TransitionMs": 120,
+      "Backdrop": {
         "fill": [0, 0, 0, 46]
       },
-      "backupDialog": {
+      "Panel": {
         "opacity": 1,
         "width": 500,
         "borderWidth": 1,
@@ -748,7 +751,7 @@
           }
         ]
       },
-      "backupTitle": {
+      "Title": {
         "borderWidth": 0,
         "radius": 4,
         "opacity": 1,
@@ -763,10 +766,10 @@
         "marginBottom": 14,
         "border": [29, 29, 31, 255]
       },
-      "backupField": {
+      "Field": {
         "marginBottom": 12
       },
-      "backupLabel": {
+      "Label": {
         "borderWidth": 0,
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -780,10 +783,10 @@
         "uppercase": false,
         "border": [29, 29, 31, 255]
       },
-      "backupChoices": {
+      "Choices": {
         "columnGap": 12
       },
-      "backupChoice": {
+      "Choice": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -797,7 +800,7 @@
         "fill": [255, 255, 255, 199],
         "border": [59, 59, 68, 56]
       },
-      "backupChoiceSelected": {
+      "ChoiceSelected": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -807,7 +810,7 @@
         "fill": [219, 236, 255, 206],
         "border": [17, 121, 228, 167]
       },
-      "backupChoiceHover": {
+      "ChoiceHover": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -815,7 +818,7 @@
         "fill": [255, 255, 255, 242],
         "border": [9, 131, 255, 82]
       },
-      "backupChoiceSelectedHover": {
+      "ChoiceSelectedHover": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -823,7 +826,7 @@
         "fill": [206, 231, 255, 244],
         "border": [9, 131, 255, 82]
       },
-      "backupRadio": {
+      "Radio": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 1,
         "radius": 50,
@@ -833,7 +836,7 @@
         "height": 13,
         "border": [99, 99, 102, 255]
       },
-      "backupRadioChecked": {
+      "RadioChecked": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 4,
         "radius": 50,
@@ -842,7 +845,7 @@
         "width": 13,
         "border": [10, 132, 255, 255]
       },
-      "backupInput": {
+      "Input": {
         "padding": [6, 8, 6, 8],
         "opacity": 1,
         "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace",
@@ -857,7 +860,7 @@
         "fill": [255, 255, 255, 199],
         "border": [59, 59, 68, 56]
       },
-      "backupInputFocus": {
+      "InputFocus": {
         "padding": [6, 8, 6, 8],
         "opacity": 1,
         "borderWidth": 1,
@@ -872,10 +875,10 @@
           }
         ]
       },
-      "backupPathRow": {
+      "PathRow": {
         "columnGap": 8
       },
-      "backupBrowse": {
+      "Browse": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -889,7 +892,7 @@
         "fill": [255, 255, 255, 199],
         "border": [59, 59, 68, 56]
       },
-      "backupBrowseHover": {
+      "BrowseHover": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "borderWidth": 1,
@@ -897,11 +900,11 @@
         "fill": [255, 255, 255, 242],
         "border": [9, 131, 255, 82]
       },
-      "backupActions": {
+      "Actions": {
         "columnGap": 8,
         "marginTop": 4
       },
-      "backupCancel": {
+      "Cancel": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -915,7 +918,7 @@
         "fill": [255, 255, 255, 199],
         "border": [59, 59, 68, 56]
       },
-      "backupCancelHover": {
+      "CancelHover": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "borderWidth": 1,
@@ -923,7 +926,7 @@
         "fill": [255, 255, 255, 242],
         "border": [9, 131, 255, 82]
       },
-      "backupSubmit": {
+      "Submit": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "text": [255, 255, 255, 255],
@@ -937,7 +940,7 @@
         "fill": [10, 132, 255, 255],
         "border": [8, 111, 229, 235]
       },
-      "backupSubmitHover": {
+      "SubmitHover": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "borderWidth": 1,
@@ -945,7 +948,7 @@
         "fill": [51, 149, 255, 255],
         "border": [8, 111, 229, 235]
       },
-      "backupSubmitDisabled": {
+      "SubmitDisabled": {
         "padding": [8, 16, 8, 16],
         "opacity": 0.5,
         "borderWidth": 1,
@@ -953,7 +956,7 @@
         "fill": [10, 132, 255, 255],
         "border": [8, 111, 229, 235]
       },
-      "backupPreview": {
+      "Preview": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "height": 150,
@@ -962,7 +965,7 @@
         "fill": [255, 255, 255, 199],
         "border": [59, 59, 68, 56]
       },
-      "backupPreviewRow": {
+      "PreviewRow": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -976,7 +979,7 @@
         "border": [255, 255, 255, 163],
         "text": [99, 99, 102, 255]
       },
-      "backupReplaceConfirmation": {
+      "Check": {
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
@@ -992,7 +995,7 @@
         "fill": [255, 255, 255, 199],
         "border": [59, 59, 68, 56]
       },
-      "backupReplaceConfirmationChecked": {
+      "CheckSelected": {
         "opacity": 1,
         "borderWidth": 1,
         "radius": 8,
@@ -1001,7 +1004,7 @@
         "fill": [219, 236, 255, 206],
         "border": [17, 121, 228, 167]
       },
-      "backupReplaceMark": {
+      "Mark": {
         "border": [255, 255, 255, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -1011,7 +1014,7 @@
         "height": 17,
         "fill": [255, 255, 255, 230]
       },
-      "backupReplaceMarkChecked": {
+      "MarkChecked": {
         "border": [10, 132, 255, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -1020,7 +1023,7 @@
         "fill": [10, 132, 255, 255],
         "text": [255, 255, 255, 255]
       },
-      "backupReplaceMarkHover": {
+      "MarkHover": {
         "border": [10, 132, 255, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -1028,7 +1031,7 @@
         "opacity": 1,
         "fill": [255, 255, 255, 230]
       },
-      "backupError": {
+      "Error": {
         "borderWidth": 0,
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -1043,10 +1046,11 @@
       }
     },
     "dark": {
-      "backupBackdrop": {
+      "TransitionMs": 120,
+      "Backdrop": {
         "fill": [0, 0, 0, 92]
       },
-      "backupDialog": {
+      "Panel": {
         "opacity": 1,
         "width": 500,
         "borderWidth": 1,
@@ -1061,7 +1065,7 @@
           }
         ]
       },
-      "backupTitle": {
+      "Title": {
         "borderWidth": 0,
         "radius": 4,
         "opacity": 1,
@@ -1076,10 +1080,10 @@
         "marginBottom": 14,
         "border": [245, 245, 247, 255]
       },
-      "backupField": {
+      "Field": {
         "marginBottom": 12
       },
-      "backupLabel": {
+      "Label": {
         "borderWidth": 0,
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -1093,10 +1097,10 @@
         "uppercase": false,
         "border": [245, 245, 247, 255]
       },
-      "backupChoices": {
+      "Choices": {
         "columnGap": 12
       },
-      "backupChoice": {
+      "Choice": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -1110,7 +1114,7 @@
         "fill": [74, 76, 85, 209],
         "border": [255, 255, 255, 46]
       },
-      "backupChoiceSelected": {
+      "ChoiceSelected": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -1120,7 +1124,7 @@
         "fill": [65, 84, 110, 215],
         "border": [41, 147, 255, 163]
       },
-      "backupChoiceHover": {
+      "ChoiceHover": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -1128,7 +1132,7 @@
         "fill": [86, 89, 99, 230],
         "border": [112, 191, 255, 128]
       },
-      "backupChoiceSelectedHover": {
+      "ChoiceSelectedHover": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -1136,7 +1140,7 @@
         "fill": [71, 98, 131, 235],
         "border": [112, 191, 255, 128]
       },
-      "backupRadio": {
+      "Radio": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 1,
         "radius": 50,
@@ -1146,7 +1150,7 @@
         "height": 13,
         "border": [168, 171, 180, 255]
       },
-      "backupRadioChecked": {
+      "RadioChecked": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 4,
         "radius": 50,
@@ -1155,7 +1159,7 @@
         "width": 13,
         "border": [10, 132, 255, 255]
       },
-      "backupInput": {
+      "Input": {
         "padding": [6, 8, 6, 8],
         "opacity": 1,
         "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace",
@@ -1170,7 +1174,7 @@
         "fill": [74, 76, 85, 209],
         "border": [255, 255, 255, 46]
       },
-      "backupInputFocus": {
+      "InputFocus": {
         "padding": [6, 8, 6, 8],
         "opacity": 1,
         "borderWidth": 1,
@@ -1185,10 +1189,10 @@
           }
         ]
       },
-      "backupPathRow": {
+      "PathRow": {
         "columnGap": 8
       },
-      "backupBrowse": {
+      "Browse": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -1202,7 +1206,7 @@
         "fill": [74, 76, 85, 209],
         "border": [255, 255, 255, 46]
       },
-      "backupBrowseHover": {
+      "BrowseHover": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "borderWidth": 1,
@@ -1210,11 +1214,11 @@
         "fill": [86, 89, 99, 230],
         "border": [112, 191, 255, 128]
       },
-      "backupActions": {
+      "Actions": {
         "columnGap": 8,
         "marginTop": 4
       },
-      "backupCancel": {
+      "Cancel": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -1228,7 +1232,7 @@
         "fill": [74, 76, 85, 209],
         "border": [255, 255, 255, 46]
       },
-      "backupCancelHover": {
+      "CancelHover": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "borderWidth": 1,
@@ -1236,7 +1240,7 @@
         "fill": [86, 89, 99, 230],
         "border": [112, 191, 255, 128]
       },
-      "backupSubmit": {
+      "Submit": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "text": [255, 255, 255, 255],
@@ -1250,7 +1254,7 @@
         "fill": [11, 132, 255, 217],
         "border": [111, 190, 255, 158]
       },
-      "backupSubmitHover": {
+      "SubmitHover": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "borderWidth": 1,
@@ -1258,7 +1262,7 @@
         "fill": [51, 149, 255, 255],
         "border": [111, 190, 255, 158]
       },
-      "backupSubmitDisabled": {
+      "SubmitDisabled": {
         "padding": [8, 16, 8, 16],
         "opacity": 0.5,
         "borderWidth": 1,
@@ -1266,7 +1270,7 @@
         "fill": [11, 132, 255, 217],
         "border": [111, 190, 255, 158]
       },
-      "backupPreview": {
+      "Preview": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "height": 150,
@@ -1275,7 +1279,7 @@
         "fill": [74, 76, 85, 209],
         "border": [255, 255, 255, 46]
       },
-      "backupPreviewRow": {
+      "PreviewRow": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -1289,7 +1293,7 @@
         "border": [255, 255, 255, 163],
         "text": [168, 171, 180, 255]
       },
-      "backupReplaceConfirmation": {
+      "Check": {
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
@@ -1305,7 +1309,7 @@
         "fill": [74, 76, 85, 209],
         "border": [255, 255, 255, 46]
       },
-      "backupReplaceConfirmationChecked": {
+      "CheckSelected": {
         "opacity": 1,
         "borderWidth": 1,
         "radius": 8,
@@ -1314,7 +1318,7 @@
         "fill": [65, 84, 110, 215],
         "border": [41, 147, 255, 163]
       },
-      "backupReplaceMark": {
+      "Mark": {
         "border": [255, 255, 255, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -1324,7 +1328,7 @@
         "height": 17,
         "fill": [53, 54, 62, 199]
       },
-      "backupReplaceMarkChecked": {
+      "MarkChecked": {
         "border": [10, 132, 255, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -1333,7 +1337,7 @@
         "fill": [10, 132, 255, 255],
         "text": [255, 255, 255, 255]
       },
-      "backupReplaceMarkHover": {
+      "MarkHover": {
         "border": [10, 132, 255, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -1341,7 +1345,7 @@
         "opacity": 1,
         "fill": [53, 54, 62, 199]
       },
-      "backupError": {
+      "Error": {
         "borderWidth": 0,
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -1358,10 +1362,11 @@
   },
   "liquid-glass": {
     "light": {
-      "backupBackdrop": {
+      "TransitionMs": 120,
+      "Backdrop": {
         "fill": [0, 0, 0, 0]
       },
-      "backupDialog": {
+      "Panel": {
         "opacity": 1,
         "width": 500,
         "borderWidth": 1,
@@ -1401,7 +1406,7 @@
           ]
         }
       },
-      "backupTitle": {
+      "Title": {
         "borderWidth": 0,
         "radius": 4,
         "opacity": 1,
@@ -1416,10 +1421,10 @@
         "border": [17, 18, 23, 255],
         "text": [17, 18, 23, 255]
       },
-      "backupField": {
+      "Field": {
         "marginBottom": 12
       },
-      "backupLabel": {
+      "Label": {
         "borderWidth": 0,
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -1433,10 +1438,10 @@
         "border": [17, 18, 23, 255],
         "text": [17, 18, 23, 255]
       },
-      "backupChoices": {
+      "Choices": {
         "columnGap": 12
       },
-      "backupChoice": {
+      "Choice": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -1462,7 +1467,7 @@
         ],
         "text": [17, 18, 23, 255]
       },
-      "backupChoiceSelected": {
+      "ChoiceSelected": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -1484,7 +1489,7 @@
         ],
         "text": [17, 18, 23, 255]
       },
-      "backupChoiceHover": {
+      "ChoiceHover": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -1504,7 +1509,7 @@
           }
         ]
       },
-      "backupChoiceSelectedHover": {
+      "ChoiceSelectedHover": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -1524,7 +1529,7 @@
           }
         ]
       },
-      "backupRadio": {
+      "Radio": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 1,
         "radius": 50,
@@ -1534,7 +1539,7 @@
         "height": 13,
         "border": [99, 99, 102, 255]
       },
-      "backupRadioChecked": {
+      "RadioChecked": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 4,
         "radius": 50,
@@ -1543,7 +1548,7 @@
         "width": 13,
         "border": [10, 132, 255, 255]
       },
-      "backupInput": {
+      "Input": {
         "padding": [6, 8, 6, 8],
         "opacity": 1,
         "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace",
@@ -1570,7 +1575,7 @@
         ],
         "text": [17, 18, 23, 255]
       },
-      "backupInputFocus": {
+      "InputFocus": {
         "padding": [6, 8, 6, 8],
         "opacity": 1,
         "borderWidth": 1,
@@ -1585,10 +1590,10 @@
         ],
         "text": [17, 18, 23, 255]
       },
-      "backupPathRow": {
+      "PathRow": {
         "columnGap": 8
       },
-      "backupBrowse": {
+      "Browse": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -1614,7 +1619,7 @@
         ],
         "text": [17, 18, 23, 255]
       },
-      "backupBrowseHover": {
+      "BrowseHover": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "borderWidth": 1,
@@ -1634,11 +1639,11 @@
           }
         ]
       },
-      "backupActions": {
+      "Actions": {
         "columnGap": 8,
         "marginTop": 4
       },
-      "backupCancel": {
+      "Cancel": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -1664,7 +1669,7 @@
         ],
         "text": [17, 18, 23, 255]
       },
-      "backupCancelHover": {
+      "CancelHover": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "borderWidth": 1,
@@ -1684,7 +1689,7 @@
           }
         ]
       },
-      "backupSubmit": {
+      "Submit": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "text": [255, 255, 255, 255],
@@ -1710,7 +1715,7 @@
           }
         ]
       },
-      "backupSubmitHover": {
+      "SubmitHover": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "fill": [0, 100, 196, 255],
@@ -1730,7 +1735,7 @@
           }
         ]
       },
-      "backupSubmitDisabled": {
+      "SubmitDisabled": {
         "padding": [8, 16, 8, 16],
         "opacity": 0.5,
         "fill": [0, 113, 227, 255],
@@ -1750,7 +1755,7 @@
           }
         ]
       },
-      "backupPreview": {
+      "Preview": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "height": 150,
@@ -1771,7 +1776,7 @@
           }
         ]
       },
-      "backupPreviewRow": {
+      "PreviewRow": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -1785,7 +1790,7 @@
         "border": [255, 255, 255, 128],
         "text": [17, 18, 23, 255]
       },
-      "backupReplaceConfirmation": {
+      "Check": {
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
@@ -1813,7 +1818,7 @@
         ],
         "text": [17, 18, 23, 255]
       },
-      "backupReplaceConfirmationChecked": {
+      "CheckSelected": {
         "opacity": 1,
         "borderWidth": 1,
         "radius": 10,
@@ -1834,7 +1839,7 @@
         ],
         "text": [17, 18, 23, 255]
       },
-      "backupReplaceMark": {
+      "Mark": {
         "border": [255, 255, 255, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -1866,7 +1871,7 @@
           ]
         }
       },
-      "backupReplaceMarkChecked": {
+      "MarkChecked": {
         "border": [0, 113, 227, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -1875,7 +1880,7 @@
         "fill": [0, 113, 227, 255],
         "text": [255, 255, 255, 255]
       },
-      "backupReplaceMarkHover": {
+      "MarkHover": {
         "border": [10, 132, 255, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -1905,7 +1910,7 @@
           ]
         }
       },
-      "backupError": {
+      "Error": {
         "borderWidth": 0,
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -1920,10 +1925,11 @@
       }
     },
     "dark": {
-      "backupBackdrop": {
+      "TransitionMs": 120,
+      "Backdrop": {
         "fill": [0, 0, 0, 0]
       },
-      "backupDialog": {
+      "Panel": {
         "opacity": 1,
         "width": 500,
         "borderWidth": 1,
@@ -1963,7 +1969,7 @@
           ]
         }
       },
-      "backupTitle": {
+      "Title": {
         "borderWidth": 0,
         "radius": 4,
         "opacity": 1,
@@ -1978,10 +1984,10 @@
         "border": [249, 250, 255, 255],
         "text": [249, 250, 255, 255]
       },
-      "backupField": {
+      "Field": {
         "marginBottom": 12
       },
-      "backupLabel": {
+      "Label": {
         "borderWidth": 0,
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -1995,10 +2001,10 @@
         "border": [249, 250, 255, 255],
         "text": [249, 250, 255, 255]
       },
-      "backupChoices": {
+      "Choices": {
         "columnGap": 12
       },
-      "backupChoice": {
+      "Choice": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -2024,7 +2030,7 @@
         ],
         "text": [249, 250, 255, 255]
       },
-      "backupChoiceSelected": {
+      "ChoiceSelected": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -2046,7 +2052,7 @@
         ],
         "text": [249, 250, 255, 255]
       },
-      "backupChoiceHover": {
+      "ChoiceHover": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -2066,7 +2072,7 @@
           }
         ]
       },
-      "backupChoiceSelectedHover": {
+      "ChoiceSelectedHover": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -2086,7 +2092,7 @@
           }
         ]
       },
-      "backupRadio": {
+      "Radio": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 1,
         "radius": 50,
@@ -2096,7 +2102,7 @@
         "height": 13,
         "border": [161, 161, 166, 255]
       },
-      "backupRadioChecked": {
+      "RadioChecked": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 4,
         "radius": 50,
@@ -2105,7 +2111,7 @@
         "width": 13,
         "border": [10, 132, 255, 255]
       },
-      "backupInput": {
+      "Input": {
         "padding": [6, 8, 6, 8],
         "opacity": 1,
         "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace",
@@ -2132,7 +2138,7 @@
         ],
         "text": [249, 250, 255, 255]
       },
-      "backupInputFocus": {
+      "InputFocus": {
         "padding": [6, 8, 6, 8],
         "opacity": 1,
         "borderWidth": 1,
@@ -2147,10 +2153,10 @@
         ],
         "text": [249, 250, 255, 255]
       },
-      "backupPathRow": {
+      "PathRow": {
         "columnGap": 8
       },
-      "backupBrowse": {
+      "Browse": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -2176,7 +2182,7 @@
         ],
         "text": [249, 250, 255, 255]
       },
-      "backupBrowseHover": {
+      "BrowseHover": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "borderWidth": 1,
@@ -2196,11 +2202,11 @@
           }
         ]
       },
-      "backupActions": {
+      "Actions": {
         "columnGap": 8,
         "marginTop": 4
       },
-      "backupCancel": {
+      "Cancel": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -2226,7 +2232,7 @@
         ],
         "text": [249, 250, 255, 255]
       },
-      "backupCancelHover": {
+      "CancelHover": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "borderWidth": 1,
@@ -2246,7 +2252,7 @@
           }
         ]
       },
-      "backupSubmit": {
+      "Submit": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "text": [255, 255, 255, 255],
@@ -2272,7 +2278,7 @@
           }
         ]
       },
-      "backupSubmitHover": {
+      "SubmitHover": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "fill": [0, 100, 196, 255],
@@ -2292,7 +2298,7 @@
           }
         ]
       },
-      "backupSubmitDisabled": {
+      "SubmitDisabled": {
         "padding": [8, 16, 8, 16],
         "opacity": 0.5,
         "fill": [0, 113, 227, 255],
@@ -2312,7 +2318,7 @@
           }
         ]
       },
-      "backupPreview": {
+      "Preview": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "height": 150,
@@ -2333,7 +2339,7 @@
           }
         ]
       },
-      "backupPreviewRow": {
+      "PreviewRow": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -2347,7 +2353,7 @@
         "border": [255, 255, 255, 15],
         "text": [249, 250, 255, 255]
       },
-      "backupReplaceConfirmation": {
+      "Check": {
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
@@ -2375,7 +2381,7 @@
         ],
         "text": [249, 250, 255, 255]
       },
-      "backupReplaceConfirmationChecked": {
+      "CheckSelected": {
         "opacity": 1,
         "borderWidth": 1,
         "radius": 10,
@@ -2396,7 +2402,7 @@
         ],
         "text": [249, 250, 255, 255]
       },
-      "backupReplaceMark": {
+      "Mark": {
         "border": [255, 255, 255, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -2428,7 +2434,7 @@
           ]
         }
       },
-      "backupReplaceMarkChecked": {
+      "MarkChecked": {
         "border": [0, 113, 227, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -2437,7 +2443,7 @@
         "fill": [0, 113, 227, 255],
         "text": [255, 255, 255, 255]
       },
-      "backupReplaceMarkHover": {
+      "MarkHover": {
         "border": [10, 132, 255, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -2467,7 +2473,7 @@
           ]
         }
       },
-      "backupError": {
+      "Error": {
         "borderWidth": 0,
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -2484,10 +2490,11 @@
   },
   "mica": {
     "light": {
-      "backupBackdrop": {
+      "TransitionMs": 120,
+      "Backdrop": {
         "fill": [0, 0, 0, 51]
       },
-      "backupDialog": {
+      "Panel": {
         "opacity": 1,
         "width": 500,
         "borderWidth": 4,
@@ -2502,7 +2509,7 @@
           }
         ]
       },
-      "backupTitle": {
+      "Title": {
         "borderWidth": 0,
         "radius": 4,
         "opacity": 1,
@@ -2516,10 +2523,10 @@
         "uppercase": true,
         "marginBottom": 16
       },
-      "backupField": {
+      "Field": {
         "marginBottom": 12
       },
-      "backupLabel": {
+      "Label": {
         "borderWidth": 0,
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -2533,10 +2540,10 @@
         "border": [55, 55, 55, 255],
         "text": [55, 55, 55, 255]
       },
-      "backupChoices": {
+      "Choices": {
         "columnGap": 12
       },
-      "backupChoice": {
+      "Choice": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -2550,7 +2557,7 @@
         "border": [243, 243, 243, 255],
         "text": [55, 55, 55, 255]
       },
-      "backupChoiceSelected": {
+      "ChoiceSelected": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -2560,7 +2567,7 @@
         "border": [243, 243, 243, 255],
         "text": [55, 55, 55, 255]
       },
-      "backupChoiceHover": {
+      "ChoiceHover": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -2568,7 +2575,7 @@
         "fill": [224, 224, 224, 255],
         "border": [72, 123, 219, 255]
       },
-      "backupChoiceSelectedHover": {
+      "ChoiceSelectedHover": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -2576,7 +2583,7 @@
         "fill": [224, 224, 224, 255],
         "border": [72, 123, 219, 255]
       },
-      "backupRadio": {
+      "Radio": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 1,
         "radius": 50,
@@ -2586,7 +2593,7 @@
         "height": 13,
         "border": [112, 112, 112, 255]
       },
-      "backupRadioChecked": {
+      "RadioChecked": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 4,
         "radius": 50,
@@ -2595,7 +2602,7 @@
         "width": 13,
         "border": [72, 123, 219, 255]
       },
-      "backupInput": {
+      "Input": {
         "padding": [6, 8, 6, 8],
         "opacity": 1,
         "font": "Cascadia Code, Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, monospace",
@@ -2617,7 +2624,7 @@
         "border": [55, 55, 55, 255],
         "text": [55, 55, 55, 255]
       },
-      "backupInputFocus": {
+      "InputFocus": {
         "padding": [6, 8, 6, 8],
         "opacity": 1,
         "borderWidth": 0,
@@ -2632,10 +2639,10 @@
         "border": [72, 123, 219, 255],
         "text": [55, 55, 55, 255]
       },
-      "backupPathRow": {
+      "PathRow": {
         "columnGap": 8
       },
-      "backupBrowse": {
+      "Browse": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -2655,7 +2662,7 @@
         "fill": [255, 255, 255, 102],
         "border": [130, 130, 130, 51]
       },
-      "backupBrowseHover": {
+      "BrowseHover": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "borderWidth": 1,
@@ -2669,11 +2676,11 @@
         "fill": [255, 255, 255, 179],
         "border": [128, 128, 128, 102]
       },
-      "backupActions": {
+      "Actions": {
         "columnGap": 8,
         "marginTop": 4
       },
-      "backupCancel": {
+      "Cancel": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -2693,7 +2700,7 @@
         "border": [55, 55, 55, 255],
         "text": [55, 55, 55, 255]
       },
-      "backupCancelHover": {
+      "CancelHover": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "borderWidth": 0,
@@ -2707,7 +2714,7 @@
         "fill": [255, 255, 255, 255],
         "border": [55, 55, 55, 255]
       },
-      "backupSubmit": {
+      "Submit": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "text": [255, 255, 255, 255],
@@ -2727,7 +2734,7 @@
         "uppercase": true,
         "height": 32
       },
-      "backupSubmitHover": {
+      "SubmitHover": {
         "padding": [8, 16, 8, 16],
         "opacity": 0.9,
         "fill": [61, 105, 188, 255],
@@ -2741,7 +2748,7 @@
           }
         ]
       },
-      "backupSubmitDisabled": {
+      "SubmitDisabled": {
         "padding": [8, 16, 8, 16],
         "opacity": 0.5,
         "fill": [72, 123, 219, 255],
@@ -2755,7 +2762,7 @@
           }
         ]
       },
-      "backupPreview": {
+      "Preview": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "height": 150,
@@ -2764,7 +2771,7 @@
         "fill": [255, 255, 255, 255],
         "border": [55, 55, 55, 255]
       },
-      "backupPreviewRow": {
+      "PreviewRow": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -2778,7 +2785,7 @@
         "border": [243, 243, 243, 255],
         "text": [112, 112, 112, 255]
       },
-      "backupReplaceConfirmation": {
+      "Check": {
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
@@ -2794,7 +2801,7 @@
         "border": [55, 55, 55, 255],
         "text": [55, 55, 55, 255]
       },
-      "backupReplaceConfirmationChecked": {
+      "CheckSelected": {
         "opacity": 1,
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
@@ -2803,7 +2810,7 @@
         "border": [55, 55, 55, 255],
         "text": [55, 55, 55, 255]
       },
-      "backupReplaceMark": {
+      "Mark": {
         "border": [255, 255, 255, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -2813,7 +2820,7 @@
         "height": 17,
         "fill": [255, 255, 255, 255]
       },
-      "backupReplaceMarkChecked": {
+      "MarkChecked": {
         "border": [72, 123, 219, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -2822,7 +2829,7 @@
         "fill": [72, 123, 219, 255],
         "text": [255, 255, 255, 255]
       },
-      "backupReplaceMarkHover": {
+      "MarkHover": {
         "border": [72, 123, 219, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -2830,7 +2837,7 @@
         "opacity": 1,
         "fill": [255, 255, 255, 255]
       },
-      "backupError": {
+      "Error": {
         "borderWidth": 0,
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -2845,10 +2852,11 @@
       }
     },
     "dark": {
-      "backupBackdrop": {
+      "TransitionMs": 120,
+      "Backdrop": {
         "fill": [0, 0, 0, 148]
       },
-      "backupDialog": {
+      "Panel": {
         "opacity": 1,
         "width": 500,
         "borderWidth": 4,
@@ -2868,7 +2876,7 @@
           }
         ]
       },
-      "backupTitle": {
+      "Title": {
         "borderWidth": 0,
         "radius": 4,
         "opacity": 1,
@@ -2882,10 +2890,10 @@
         "uppercase": true,
         "marginBottom": 16
       },
-      "backupField": {
+      "Field": {
         "marginBottom": 12
       },
-      "backupLabel": {
+      "Label": {
         "borderWidth": 0,
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -2899,10 +2907,10 @@
         "border": [246, 247, 251, 255],
         "text": [246, 247, 251, 255]
       },
-      "backupChoices": {
+      "Choices": {
         "columnGap": 12
       },
-      "backupChoice": {
+      "Choice": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -2916,7 +2924,7 @@
         "border": [255, 255, 255, 26],
         "text": [246, 247, 251, 255]
       },
-      "backupChoiceSelected": {
+      "ChoiceSelected": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -2926,7 +2934,7 @@
         "border": [255, 255, 255, 26],
         "text": [246, 247, 251, 255]
       },
-      "backupChoiceHover": {
+      "ChoiceHover": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -2934,7 +2942,7 @@
         "fill": [255, 255, 255, 28],
         "border": [72, 123, 219, 255]
       },
-      "backupChoiceSelectedHover": {
+      "ChoiceSelectedHover": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -2942,7 +2950,7 @@
         "fill": [255, 255, 255, 28],
         "border": [72, 123, 219, 255]
       },
-      "backupRadio": {
+      "Radio": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 1,
         "radius": 50,
@@ -2952,7 +2960,7 @@
         "height": 13,
         "border": [199, 204, 216, 255]
       },
-      "backupRadioChecked": {
+      "RadioChecked": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 4,
         "radius": 50,
@@ -2961,7 +2969,7 @@
         "width": 13,
         "border": [72, 123, 219, 255]
       },
-      "backupInput": {
+      "Input": {
         "padding": [6, 8, 6, 8],
         "opacity": 1,
         "font": "Cascadia Code, Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, monospace",
@@ -2983,7 +2991,7 @@
         "border": [246, 247, 251, 255],
         "text": [246, 247, 251, 255]
       },
-      "backupInputFocus": {
+      "InputFocus": {
         "padding": [6, 8, 6, 8],
         "opacity": 1,
         "borderWidth": 0,
@@ -2998,10 +3006,10 @@
         "border": [72, 123, 219, 255],
         "text": [246, 247, 251, 255]
       },
-      "backupPathRow": {
+      "PathRow": {
         "columnGap": 8
       },
-      "backupBrowse": {
+      "Browse": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -3021,7 +3029,7 @@
         "fill": [255, 255, 255, 13],
         "border": [255, 255, 255, 31]
       },
-      "backupBrowseHover": {
+      "BrowseHover": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "borderWidth": 1,
@@ -3035,11 +3043,11 @@
         "fill": [255, 255, 255, 31],
         "border": [255, 255, 255, 51]
       },
-      "backupActions": {
+      "Actions": {
         "columnGap": 8,
         "marginTop": 4
       },
-      "backupCancel": {
+      "Cancel": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -3059,7 +3067,7 @@
         "border": [246, 247, 251, 255],
         "text": [246, 247, 251, 255]
       },
-      "backupCancelHover": {
+      "CancelHover": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "borderWidth": 0,
@@ -3073,7 +3081,7 @@
         "fill": [255, 255, 255, 31],
         "border": [246, 247, 251, 255]
       },
-      "backupSubmit": {
+      "Submit": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "text": [255, 255, 255, 255],
@@ -3093,7 +3101,7 @@
         "uppercase": true,
         "height": 32
       },
-      "backupSubmitHover": {
+      "SubmitHover": {
         "padding": [8, 16, 8, 16],
         "opacity": 0.9,
         "fill": [61, 105, 188, 255],
@@ -3107,7 +3115,7 @@
           }
         ]
       },
-      "backupSubmitDisabled": {
+      "SubmitDisabled": {
         "padding": [8, 16, 8, 16],
         "opacity": 0.5,
         "fill": [72, 123, 219, 255],
@@ -3121,7 +3129,7 @@
           }
         ]
       },
-      "backupPreview": {
+      "Preview": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "height": 150,
@@ -3130,7 +3138,7 @@
         "fill": [255, 255, 255, 31],
         "border": [246, 247, 251, 255]
       },
-      "backupPreviewRow": {
+      "PreviewRow": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -3144,7 +3152,7 @@
         "border": [255, 255, 255, 26],
         "text": [199, 204, 216, 255]
       },
-      "backupReplaceConfirmation": {
+      "Check": {
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
@@ -3160,7 +3168,7 @@
         "border": [246, 247, 251, 255],
         "text": [246, 247, 251, 255]
       },
-      "backupReplaceConfirmationChecked": {
+      "CheckSelected": {
         "opacity": 1,
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
@@ -3169,7 +3177,7 @@
         "border": [246, 247, 251, 255],
         "text": [246, 247, 251, 255]
       },
-      "backupReplaceMark": {
+      "Mark": {
         "border": [255, 255, 255, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -3179,7 +3187,7 @@
         "height": 17,
         "fill": [255, 255, 255, 31]
       },
-      "backupReplaceMarkChecked": {
+      "MarkChecked": {
         "border": [72, 123, 219, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -3188,7 +3196,7 @@
         "fill": [72, 123, 219, 255],
         "text": [255, 255, 255, 255]
       },
-      "backupReplaceMarkHover": {
+      "MarkHover": {
         "border": [72, 123, 219, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -3196,7 +3204,7 @@
         "opacity": 1,
         "fill": [255, 255, 255, 31]
       },
-      "backupError": {
+      "Error": {
         "borderWidth": 0,
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -3213,10 +3221,11 @@
   },
   "retro": {
     "light": {
-      "backupBackdrop": {
+      "TransitionMs": 120,
+      "Backdrop": {
         "fill": [0, 0, 0, 115]
       },
-      "backupDialog": {
+      "Panel": {
         "opacity": 1,
         "width": 500,
         "borderWidth": 4,
@@ -3231,7 +3240,7 @@
           }
         ]
       },
-      "backupTitle": {
+      "Title": {
         "borderWidth": 0,
         "radius": 4,
         "opacity": 1,
@@ -3245,10 +3254,10 @@
         "uppercase": true,
         "marginBottom": 16
       },
-      "backupField": {
+      "Field": {
         "marginBottom": 12
       },
-      "backupLabel": {
+      "Label": {
         "borderWidth": 0,
         "opacity": 1,
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
@@ -3262,10 +3271,10 @@
         "uppercase": true,
         "border": [55, 55, 55, 255]
       },
-      "backupChoices": {
+      "Choices": {
         "columnGap": 12
       },
-      "backupChoice": {
+      "Choice": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -3279,7 +3288,7 @@
         "fill": [255, 255, 255, 255],
         "border": [243, 243, 243, 255]
       },
-      "backupChoiceSelected": {
+      "ChoiceSelected": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -3289,7 +3298,7 @@
         "fill": [255, 255, 255, 255],
         "border": [243, 243, 243, 255]
       },
-      "backupChoiceHover": {
+      "ChoiceHover": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -3297,7 +3306,7 @@
         "fill": [224, 224, 224, 255],
         "border": [72, 123, 219, 255]
       },
-      "backupChoiceSelectedHover": {
+      "ChoiceSelectedHover": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -3305,7 +3314,7 @@
         "fill": [224, 224, 224, 255],
         "border": [72, 123, 219, 255]
       },
-      "backupRadio": {
+      "Radio": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 1,
         "radius": 50,
@@ -3315,7 +3324,7 @@
         "height": 13,
         "border": [112, 112, 112, 255]
       },
-      "backupRadioChecked": {
+      "RadioChecked": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 4,
         "radius": 50,
@@ -3324,7 +3333,7 @@
         "width": 13,
         "border": [72, 123, 219, 255]
       },
-      "backupInput": {
+      "Input": {
         "padding": [6, 8, 6, 8],
         "opacity": 1,
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, Courier New, monospace",
@@ -3346,7 +3355,7 @@
         "fill": [255, 255, 255, 255],
         "border": [55, 55, 55, 255]
       },
-      "backupInputFocus": {
+      "InputFocus": {
         "padding": [6, 8, 6, 8],
         "opacity": 1,
         "borderWidth": 0,
@@ -3361,10 +3370,10 @@
         "fill": [255, 255, 255, 255],
         "border": [72, 123, 219, 255]
       },
-      "backupPathRow": {
+      "PathRow": {
         "columnGap": 8
       },
-      "backupBrowse": {
+      "Browse": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
@@ -3384,7 +3393,7 @@
           }
         ]
       },
-      "backupBrowseHover": {
+      "BrowseHover": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "borderWidth": 2,
@@ -3398,11 +3407,11 @@
           }
         ]
       },
-      "backupActions": {
+      "Actions": {
         "columnGap": 8,
         "marginTop": 4
       },
-      "backupCancel": {
+      "Cancel": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
@@ -3422,7 +3431,7 @@
         "fill": [224, 224, 224, 255],
         "border": [55, 55, 55, 255]
       },
-      "backupCancelHover": {
+      "CancelHover": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "borderWidth": 0,
@@ -3436,7 +3445,7 @@
         "fill": [255, 255, 255, 255],
         "border": [55, 55, 55, 255]
       },
-      "backupSubmit": {
+      "Submit": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "text": [255, 255, 255, 255],
@@ -3456,7 +3465,7 @@
         "uppercase": true,
         "height": 30
       },
-      "backupSubmitHover": {
+      "SubmitHover": {
         "padding": [8, 16, 8, 16],
         "opacity": 0.9,
         "fill": [61, 105, 188, 255],
@@ -3470,7 +3479,7 @@
           }
         ]
       },
-      "backupSubmitDisabled": {
+      "SubmitDisabled": {
         "padding": [8, 16, 8, 16],
         "opacity": 0.5,
         "fill": [72, 123, 219, 255],
@@ -3484,7 +3493,7 @@
           }
         ]
       },
-      "backupPreview": {
+      "Preview": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "height": 150,
@@ -3493,7 +3502,7 @@
         "fill": [255, 255, 255, 255],
         "border": [55, 55, 55, 255]
       },
-      "backupPreviewRow": {
+      "PreviewRow": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -3507,7 +3516,7 @@
         "border": [243, 243, 243, 255],
         "text": [112, 112, 112, 255]
       },
-      "backupReplaceConfirmation": {
+      "Check": {
         "opacity": 1,
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "size": 12,
@@ -3523,7 +3532,7 @@
         "text": [55, 55, 55, 255],
         "border": [55, 55, 55, 255]
       },
-      "backupReplaceConfirmationChecked": {
+      "CheckSelected": {
         "opacity": 1,
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
@@ -3532,7 +3541,7 @@
         "text": [55, 55, 55, 255],
         "border": [55, 55, 55, 255]
       },
-      "backupReplaceMark": {
+      "Mark": {
         "border": [255, 255, 255, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -3542,7 +3551,7 @@
         "height": 17,
         "fill": [255, 255, 255, 255]
       },
-      "backupReplaceMarkChecked": {
+      "MarkChecked": {
         "border": [72, 123, 219, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -3551,7 +3560,7 @@
         "fill": [72, 123, 219, 255],
         "text": [255, 255, 255, 255]
       },
-      "backupReplaceMarkHover": {
+      "MarkHover": {
         "border": [72, 123, 219, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -3559,7 +3568,7 @@
         "opacity": 1,
         "fill": [255, 255, 255, 255]
       },
-      "backupError": {
+      "Error": {
         "borderWidth": 0,
         "opacity": 1,
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
@@ -3574,10 +3583,11 @@
       }
     },
     "dark": {
-      "backupBackdrop": {
+      "TransitionMs": 120,
+      "Backdrop": {
         "fill": [0, 0, 0, 163]
       },
-      "backupDialog": {
+      "Panel": {
         "opacity": 1,
         "width": 500,
         "borderWidth": 4,
@@ -3592,7 +3602,7 @@
           }
         ]
       },
-      "backupTitle": {
+      "Title": {
         "borderWidth": 0,
         "radius": 4,
         "opacity": 1,
@@ -3606,10 +3616,10 @@
         "uppercase": true,
         "marginBottom": 16
       },
-      "backupField": {
+      "Field": {
         "marginBottom": 12
       },
-      "backupLabel": {
+      "Label": {
         "borderWidth": 0,
         "opacity": 1,
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
@@ -3623,10 +3633,10 @@
         "uppercase": true,
         "border": [237, 237, 237, 255]
       },
-      "backupChoices": {
+      "Choices": {
         "columnGap": 12
       },
-      "backupChoice": {
+      "Choice": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -3640,7 +3650,7 @@
         "fill": [32, 32, 32, 255],
         "border": [69, 69, 69, 255]
       },
-      "backupChoiceSelected": {
+      "ChoiceSelected": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -3650,7 +3660,7 @@
         "fill": [32, 32, 32, 255],
         "border": [69, 69, 69, 255]
       },
-      "backupChoiceHover": {
+      "ChoiceHover": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -3658,7 +3668,7 @@
         "fill": [56, 56, 56, 255],
         "border": [72, 123, 219, 255]
       },
-      "backupChoiceSelectedHover": {
+      "ChoiceSelectedHover": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -3666,7 +3676,7 @@
         "fill": [56, 56, 56, 255],
         "border": [72, 123, 219, 255]
       },
-      "backupRadio": {
+      "Radio": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 1,
         "radius": 50,
@@ -3676,7 +3686,7 @@
         "height": 13,
         "border": [160, 160, 160, 255]
       },
-      "backupRadioChecked": {
+      "RadioChecked": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 4,
         "radius": 50,
@@ -3685,7 +3695,7 @@
         "width": 13,
         "border": [72, 123, 219, 255]
       },
-      "backupInput": {
+      "Input": {
         "padding": [6, 8, 6, 8],
         "opacity": 1,
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, Courier New, monospace",
@@ -3707,7 +3717,7 @@
         "fill": [32, 32, 32, 255],
         "border": [237, 237, 237, 255]
       },
-      "backupInputFocus": {
+      "InputFocus": {
         "padding": [6, 8, 6, 8],
         "opacity": 1,
         "borderWidth": 0,
@@ -3722,10 +3732,10 @@
         "fill": [32, 32, 32, 255],
         "border": [72, 123, 219, 255]
       },
-      "backupPathRow": {
+      "PathRow": {
         "columnGap": 8
       },
-      "backupBrowse": {
+      "Browse": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
@@ -3745,7 +3755,7 @@
           }
         ]
       },
-      "backupBrowseHover": {
+      "BrowseHover": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "borderWidth": 2,
@@ -3759,11 +3769,11 @@
           }
         ]
       },
-      "backupActions": {
+      "Actions": {
         "columnGap": 8,
         "marginTop": 4
       },
-      "backupCancel": {
+      "Cancel": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
@@ -3783,7 +3793,7 @@
         "fill": [56, 56, 56, 255],
         "border": [237, 237, 237, 255]
       },
-      "backupCancelHover": {
+      "CancelHover": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "borderWidth": 0,
@@ -3797,7 +3807,7 @@
         "fill": [32, 32, 32, 255],
         "border": [237, 237, 237, 255]
       },
-      "backupSubmit": {
+      "Submit": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "text": [255, 255, 255, 255],
@@ -3817,7 +3827,7 @@
         "uppercase": true,
         "height": 30
       },
-      "backupSubmitHover": {
+      "SubmitHover": {
         "padding": [8, 16, 8, 16],
         "opacity": 0.9,
         "fill": [61, 105, 188, 255],
@@ -3831,7 +3841,7 @@
           }
         ]
       },
-      "backupSubmitDisabled": {
+      "SubmitDisabled": {
         "padding": [8, 16, 8, 16],
         "opacity": 0.5,
         "fill": [72, 123, 219, 255],
@@ -3845,7 +3855,7 @@
           }
         ]
       },
-      "backupPreview": {
+      "Preview": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "height": 150,
@@ -3854,7 +3864,7 @@
         "fill": [32, 32, 32, 255],
         "border": [237, 237, 237, 255]
       },
-      "backupPreviewRow": {
+      "PreviewRow": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -3868,7 +3878,7 @@
         "border": [69, 69, 69, 255],
         "text": [160, 160, 160, 255]
       },
-      "backupReplaceConfirmation": {
+      "Check": {
         "opacity": 1,
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "size": 12,
@@ -3884,7 +3894,7 @@
         "text": [237, 237, 237, 255],
         "border": [237, 237, 237, 255]
       },
-      "backupReplaceConfirmationChecked": {
+      "CheckSelected": {
         "opacity": 1,
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
@@ -3893,7 +3903,7 @@
         "text": [237, 237, 237, 255],
         "border": [237, 237, 237, 255]
       },
-      "backupReplaceMark": {
+      "Mark": {
         "border": [255, 255, 255, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -3903,7 +3913,7 @@
         "height": 17,
         "fill": [32, 32, 32, 255]
       },
-      "backupReplaceMarkChecked": {
+      "MarkChecked": {
         "border": [72, 123, 219, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -3912,7 +3922,7 @@
         "fill": [72, 123, 219, 255],
         "text": [255, 255, 255, 255]
       },
-      "backupReplaceMarkHover": {
+      "MarkHover": {
         "border": [72, 123, 219, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -3920,7 +3930,7 @@
         "opacity": 1,
         "fill": [32, 32, 32, 255]
       },
-      "backupError": {
+      "Error": {
         "borderWidth": 0,
         "opacity": 1,
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
@@ -3937,10 +3947,11 @@
   },
   "scifi": {
     "light": {
-      "backupBackdrop": {
+      "TransitionMs": 120,
+      "Backdrop": {
         "fill": [0, 0, 0, 115]
       },
-      "backupDialog": {
+      "Panel": {
         "opacity": 1,
         "width": 500,
         "borderWidth": 4,
@@ -3955,7 +3966,7 @@
         "fill": [255, 255, 255, 204],
         "border": [255, 255, 255, 51]
       },
-      "backupTitle": {
+      "Title": {
         "borderWidth": 0,
         "radius": 4,
         "opacity": 1,
@@ -3969,10 +3980,10 @@
         "marginBottom": 16,
         "fill": [45, 233, 184, 255]
       },
-      "backupField": {
+      "Field": {
         "marginBottom": 12
       },
-      "backupLabel": {
+      "Label": {
         "borderWidth": 0,
         "opacity": 1,
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -3986,10 +3997,10 @@
         "uppercase": true,
         "border": [10, 39, 70, 255]
       },
-      "backupChoices": {
+      "Choices": {
         "columnGap": 12
       },
-      "backupChoice": {
+      "Choice": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -4003,7 +4014,7 @@
         "fill": [255, 255, 255, 247],
         "border": [128, 255, 219, 92]
       },
-      "backupChoiceSelected": {
+      "ChoiceSelected": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -4013,7 +4024,7 @@
         "fill": [255, 255, 255, 247],
         "border": [128, 255, 219, 92]
       },
-      "backupChoiceHover": {
+      "ChoiceHover": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -4021,7 +4032,7 @@
         "fill": [222, 239, 255, 242],
         "border": [45, 233, 184, 255]
       },
-      "backupChoiceSelectedHover": {
+      "ChoiceSelectedHover": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -4029,7 +4040,7 @@
         "fill": [222, 239, 255, 242],
         "border": [45, 233, 184, 255]
       },
-      "backupRadio": {
+      "Radio": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 1,
         "radius": 50,
@@ -4039,7 +4050,7 @@
         "height": 13,
         "border": [63, 109, 149, 255]
       },
-      "backupRadioChecked": {
+      "RadioChecked": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 4,
         "radius": 50,
@@ -4048,7 +4059,7 @@
         "width": 13,
         "border": [45, 233, 184, 255]
       },
-      "backupInput": {
+      "Input": {
         "padding": [6, 8, 6, 8],
         "opacity": 1,
         "font": "JetBrains Mono, Cascadia Code, Noto Sans Mono, Consolas, monospace",
@@ -4070,7 +4081,7 @@
         "fill": [255, 255, 255, 247],
         "border": [10, 39, 70, 255]
       },
-      "backupInputFocus": {
+      "InputFocus": {
         "padding": [6, 8, 6, 8],
         "opacity": 1,
         "borderWidth": 0,
@@ -4085,10 +4096,10 @@
         "fill": [255, 255, 255, 247],
         "border": [45, 233, 184, 255]
       },
-      "backupPathRow": {
+      "PathRow": {
         "columnGap": 8
       },
-      "backupBrowse": {
+      "Browse": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -4102,7 +4113,7 @@
         "fill": [222, 239, 255, 208],
         "border": [45, 233, 185, 80]
       },
-      "backupBrowseHover": {
+      "BrowseHover": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "borderWidth": 1,
@@ -4110,11 +4121,11 @@
         "fill": [255, 255, 255, 203],
         "border": [128, 255, 220, 72]
       },
-      "backupActions": {
+      "Actions": {
         "columnGap": 8,
         "marginTop": 4
       },
-      "backupCancel": {
+      "Cancel": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -4134,7 +4145,7 @@
         "fill": [222, 239, 255, 242],
         "border": [10, 39, 70, 255]
       },
-      "backupCancelHover": {
+      "CancelHover": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "borderWidth": 0,
@@ -4148,7 +4159,7 @@
         "fill": [255, 255, 255, 247],
         "border": [10, 39, 70, 255]
       },
-      "backupSubmit": {
+      "Submit": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "text": [255, 255, 255, 255],
@@ -4168,7 +4179,7 @@
         "fill": [45, 233, 184, 255],
         "border": [45, 233, 184, 255]
       },
-      "backupSubmitHover": {
+      "SubmitHover": {
         "padding": [8, 16, 8, 16],
         "opacity": 0.9,
         "borderWidth": 0,
@@ -4182,7 +4193,7 @@
         "fill": [113, 255, 217, 255],
         "border": [45, 233, 184, 255]
       },
-      "backupSubmitDisabled": {
+      "SubmitDisabled": {
         "padding": [8, 16, 8, 16],
         "opacity": 0.5,
         "borderWidth": 0,
@@ -4196,7 +4207,7 @@
         "fill": [45, 233, 184, 255],
         "border": [45, 233, 184, 255]
       },
-      "backupPreview": {
+      "Preview": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "height": 150,
@@ -4205,7 +4216,7 @@
         "fill": [255, 255, 255, 247],
         "border": [10, 39, 70, 255]
       },
-      "backupPreviewRow": {
+      "PreviewRow": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -4219,7 +4230,7 @@
         "border": [128, 255, 219, 92],
         "text": [63, 109, 149, 255]
       },
-      "backupReplaceConfirmation": {
+      "Check": {
         "opacity": 1,
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
@@ -4235,7 +4246,7 @@
         "text": [10, 39, 70, 255],
         "border": [10, 39, 70, 255]
       },
-      "backupReplaceConfirmationChecked": {
+      "CheckSelected": {
         "opacity": 1,
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
@@ -4244,7 +4255,7 @@
         "text": [10, 39, 70, 255],
         "border": [10, 39, 70, 255]
       },
-      "backupReplaceMark": {
+      "Mark": {
         "border": [255, 255, 255, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -4254,7 +4265,7 @@
         "height": 17,
         "fill": [255, 255, 255, 247]
       },
-      "backupReplaceMarkChecked": {
+      "MarkChecked": {
         "border": [45, 233, 184, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -4263,7 +4274,7 @@
         "fill": [45, 233, 184, 255],
         "text": [255, 255, 255, 255]
       },
-      "backupReplaceMarkHover": {
+      "MarkHover": {
         "border": [45, 233, 184, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -4271,7 +4282,7 @@
         "opacity": 1,
         "fill": [255, 255, 255, 247]
       },
-      "backupError": {
+      "Error": {
         "borderWidth": 0,
         "opacity": 1,
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -4286,10 +4297,11 @@
       }
     },
     "dark": {
-      "backupBackdrop": {
+      "TransitionMs": 120,
+      "Backdrop": {
         "fill": [0, 0, 0, 115]
       },
-      "backupDialog": {
+      "Panel": {
         "opacity": 1,
         "width": 500,
         "borderWidth": 4,
@@ -4304,7 +4316,7 @@
         "fill": [30, 30, 30, 204],
         "border": [255, 255, 255, 26]
       },
-      "backupTitle": {
+      "Title": {
         "borderWidth": 0,
         "radius": 4,
         "opacity": 1,
@@ -4318,10 +4330,10 @@
         "marginBottom": 16,
         "fill": [45, 233, 255, 255]
       },
-      "backupField": {
+      "Field": {
         "marginBottom": 12
       },
-      "backupLabel": {
+      "Label": {
         "borderWidth": 0,
         "opacity": 1,
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -4335,10 +4347,10 @@
         "uppercase": true,
         "border": [220, 251, 255, 255]
       },
-      "backupChoices": {
+      "Choices": {
         "columnGap": 12
       },
-      "backupChoice": {
+      "Choice": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -4352,7 +4364,7 @@
         "fill": [9, 16, 35, 235],
         "border": [120, 255, 247, 64]
       },
-      "backupChoiceSelected": {
+      "ChoiceSelected": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -4362,7 +4374,7 @@
         "fill": [9, 16, 35, 235],
         "border": [120, 255, 247, 64]
       },
-      "backupChoiceHover": {
+      "ChoiceHover": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -4370,7 +4382,7 @@
         "fill": [24, 38, 80, 219],
         "border": [45, 233, 255, 255]
       },
-      "backupChoiceSelectedHover": {
+      "ChoiceSelectedHover": {
         "borderWidth": 1,
         "padding": [6, 10, 6, 10],
         "opacity": 1,
@@ -4378,7 +4390,7 @@
         "fill": [24, 38, 80, 219],
         "border": [45, 233, 255, 255]
       },
-      "backupRadio": {
+      "Radio": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 1,
         "radius": 50,
@@ -4388,7 +4400,7 @@
         "height": 13,
         "border": [127, 197, 223, 255]
       },
-      "backupRadioChecked": {
+      "RadioChecked": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 4,
         "radius": 50,
@@ -4397,7 +4409,7 @@
         "width": 13,
         "border": [45, 233, 255, 255]
       },
-      "backupInput": {
+      "Input": {
         "padding": [6, 8, 6, 8],
         "opacity": 1,
         "font": "JetBrains Mono, Cascadia Code, Noto Sans Mono, Consolas, monospace",
@@ -4419,7 +4431,7 @@
         "fill": [9, 16, 35, 235],
         "border": [220, 251, 255, 255]
       },
-      "backupInputFocus": {
+      "InputFocus": {
         "padding": [6, 8, 6, 8],
         "opacity": 1,
         "borderWidth": 0,
@@ -4434,10 +4446,10 @@
         "fill": [9, 16, 35, 235],
         "border": [45, 233, 255, 255]
       },
-      "backupPathRow": {
+      "PathRow": {
         "columnGap": 8
       },
-      "backupBrowse": {
+      "Browse": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -4451,7 +4463,7 @@
         "fill": [24, 39, 80, 188],
         "border": [44, 232, 255, 76]
       },
-      "backupBrowseHover": {
+      "BrowseHover": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "borderWidth": 1,
@@ -4459,11 +4471,11 @@
         "fill": [9, 16, 34, 193],
         "border": [117, 255, 245, 50]
       },
-      "backupActions": {
+      "Actions": {
         "columnGap": 8,
         "marginTop": 4
       },
-      "backupCancel": {
+      "Cancel": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -4483,7 +4495,7 @@
         "fill": [24, 38, 80, 219],
         "border": [220, 251, 255, 255]
       },
-      "backupCancelHover": {
+      "CancelHover": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "borderWidth": 0,
@@ -4497,7 +4509,7 @@
         "fill": [9, 16, 35, 235],
         "border": [220, 251, 255, 255]
       },
-      "backupSubmit": {
+      "Submit": {
         "padding": [8, 16, 8, 16],
         "opacity": 1,
         "text": [255, 255, 255, 255],
@@ -4517,7 +4529,7 @@
         "fill": [45, 233, 255, 255],
         "border": [45, 233, 255, 255]
       },
-      "backupSubmitHover": {
+      "SubmitHover": {
         "padding": [8, 16, 8, 16],
         "opacity": 0.9,
         "borderWidth": 0,
@@ -4531,7 +4543,7 @@
         "fill": [116, 244, 255, 255],
         "border": [45, 233, 255, 255]
       },
-      "backupSubmitDisabled": {
+      "SubmitDisabled": {
         "padding": [8, 16, 8, 16],
         "opacity": 0.5,
         "borderWidth": 0,
@@ -4545,7 +4557,7 @@
         "fill": [45, 233, 255, 255],
         "border": [45, 233, 255, 255]
       },
-      "backupPreview": {
+      "Preview": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "height": 150,
@@ -4554,7 +4566,7 @@
         "fill": [9, 16, 35, 235],
         "border": [220, 251, 255, 255]
       },
-      "backupPreviewRow": {
+      "PreviewRow": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -4568,7 +4580,7 @@
         "border": [120, 255, 247, 64],
         "text": [127, 197, 223, 255]
       },
-      "backupReplaceConfirmation": {
+      "Check": {
         "opacity": 1,
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
@@ -4584,7 +4596,7 @@
         "text": [220, 251, 255, 255],
         "border": [220, 251, 255, 255]
       },
-      "backupReplaceConfirmationChecked": {
+      "CheckSelected": {
         "opacity": 1,
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
@@ -4593,7 +4605,7 @@
         "text": [220, 251, 255, 255],
         "border": [220, 251, 255, 255]
       },
-      "backupReplaceMark": {
+      "Mark": {
         "border": [255, 255, 255, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -4603,7 +4615,7 @@
         "height": 17,
         "fill": [9, 16, 35, 235]
       },
-      "backupReplaceMarkChecked": {
+      "MarkChecked": {
         "border": [45, 233, 255, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -4612,7 +4624,7 @@
         "fill": [45, 233, 255, 255],
         "text": [255, 255, 255, 255]
       },
-      "backupReplaceMarkHover": {
+      "MarkHover": {
         "border": [45, 233, 255, 255],
         "borderWidth": 0,
         "radius": 4,
@@ -4620,7 +4632,7 @@
         "opacity": 1,
         "fill": [9, 16, 35, 235]
       },
-      "backupError": {
+      "Error": {
         "borderWidth": 0,
         "opacity": 1,
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",

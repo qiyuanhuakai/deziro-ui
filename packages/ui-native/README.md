@@ -113,6 +113,15 @@ with an optional focus-aware overlay. The host supplies the row actions and
 their geometry. `kit.ActionButtonPaint` supplies portable themed paint for an
 existing action button.
 
+Use `patterns.NewPickerSurface` for a query, selectable results and retry
+action in one window. The host decides when to focus the query. For a
+pointer-only launcher, omit autofocus and focus it on an explicit edit.
+
+`patterns.NewDialogs(native.Dialog(id, mode), native.ScrollDialog(id, mode), font, opacity)`
+binds the editor, confirmation and scrollable layouts. Supply the open
+signal and busy state. `Confirmation` initially focuses Cancel. For longer
+forms, keep the actions in the footer and put the fields in the body.
+
 Use `controls.NewViewer(native.Viewer(id, mode), font)` for the full
 preset toolbar. The host supplies commands, optional icons and opacity.
 Keep one `controls.ImageViewport` per open image and bind its zoom to

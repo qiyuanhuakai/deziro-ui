@@ -17,6 +17,7 @@ import (
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/fieldappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/formappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/menuappearance"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/scrolldialogappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/tagsuggestionsappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/toolbarappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/viewerappearance"
@@ -27,9 +28,6 @@ var paletteJSON []byte
 
 //go:embed builtin-search-compatibility-appearance.json
 var searchCompatibilityJSON []byte
-
-//go:embed builtin-backup-appearance.json
-var backupJSON []byte
 
 //go:embed builtin-character-appearance.json
 var characterJSON []byte
@@ -95,6 +93,43 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 				"tagConfirmActions": look.PromptActions,
 				"tagConfirmCancel":  look.PromptCancel,
 				"tagConfirmPrimary": look.PromptPrimary,
+			})
+		}
+	}
+	for name, modes := range scrolldialogappearance.Catalog() {
+		for mode, look := range modes {
+			add(name, mode, map[string]theme.WidgetStyle{
+				"backupBackdrop":                   look.Backdrop,
+				"backupDialog":                     look.Panel,
+				"backupTitle":                      look.Title,
+				"backupField":                      look.Field,
+				"backupLabel":                      look.Label,
+				"backupChoices":                    look.Choices,
+				"backupChoice":                     look.Choice,
+				"backupChoiceSelected":             look.ChoiceSelected,
+				"backupChoiceHover":                look.ChoiceHover,
+				"backupChoiceSelectedHover":        look.ChoiceSelectedHover,
+				"backupRadio":                      look.Radio,
+				"backupRadioChecked":               look.RadioChecked,
+				"backupInput":                      look.Input,
+				"backupInputFocus":                 look.InputFocus,
+				"backupPathRow":                    look.PathRow,
+				"backupBrowse":                     look.Browse,
+				"backupBrowseHover":                look.BrowseHover,
+				"backupActions":                    look.Actions,
+				"backupCancel":                     look.Cancel,
+				"backupCancelHover":                look.CancelHover,
+				"backupSubmit":                     look.Submit,
+				"backupSubmitHover":                look.SubmitHover,
+				"backupSubmitDisabled":             look.SubmitDisabled,
+				"backupPreview":                    look.Preview,
+				"backupPreviewRow":                 look.PreviewRow,
+				"backupReplaceConfirmation":        look.Check,
+				"backupReplaceConfirmationChecked": look.CheckSelected,
+				"backupReplaceMark":                look.Mark,
+				"backupReplaceMarkChecked":         look.MarkChecked,
+				"backupReplaceMarkHover":           look.MarkHover,
+				"backupError":                      look.Error,
 			})
 		}
 	}
@@ -358,7 +393,7 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 		}
 	}
 	for _, authored := range [][]byte{
-		searchCompatibilityJSON, backupJSON,
+		searchCompatibilityJSON,
 		characterJSON, selectJSON,
 		feedbackJSON, supportJSON,
 	} {

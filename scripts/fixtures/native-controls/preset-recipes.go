@@ -35,6 +35,7 @@ func verifyProjectForm(id, mode string) {
 	verifyReportCards(id, mode, fail)
 	verifyReportViewer(id, mode, fail)
 	verifyReportPicker(id, mode, fail)
+	verifyReportDialog(id, mode, fail)
 	expanded, enabled, locked := ui.NewSignal(false), ui.NewSignal(false), ui.NewSignal(false)
 	active := ui.NewSignal("files")
 	choice := ui.NewSignal("list")
@@ -527,5 +528,43 @@ func verifyReportPicker(id, mode string, fail func(string)) {
 	}
 	if refreshes != 1 || query.Peek() != "April" {
 		fail("picker refresh changed the query or missed a command")
+	}
+}
+
+func verifyReportDialog(id, mode string, fail func(string)) {
+	dialogs := patterns.NewDialogs(native.Dialog(id, mode), native.ScrollDialog(id, mode), "", nil)
+	open, busy := ui.NewSignal(false), ui.NewSignal(false)
+	exports := 0
+	view := ui.NewTester(func() {
+		c := ui.Current()
+		dialogs.Button(c, controls.CommandOptions{Label: "Export report"}).OnClick(func() { open.Set(true) })
+		dialogs.Confirmation(c, open, patterns.ConfirmationOptions{
+			DialogViewOptions: patterns.DialogViewOptions{Title: "Replace report", Layout: patterns.ConfirmationDialog, Busy: busy.Get},
+			Message:           "Overwrite last month’s report?", CancelLabel: "Keep", ConfirmLabel: "Overwrite",
+			Confirm: func() { exports++; busy.Set(true) },
+		})
+	}, 520, 360)
+	if err := view.Focus("Export report"); err != nil {
+		fail(err.Error())
+	}
+	view.Key(0, ui.KeyEnter)
+	view.Frame()
+	if !view.Focused("Keep") {
+		fail("confirmation did not start on the safe action")
+	}
+	if err := view.Click("Overwrite"); err != nil {
+		fail(err.Error())
+	}
+	view.Frame()
+	view.Key(0, ui.KeyEscape)
+	if exports != 1 || !open.Peek() {
+		fail("busy export lost its dialog")
+	}
+	busy.Set(false)
+	view.Frame()
+	view.Key(0, ui.KeyEscape)
+	view.Frame()
+	if open.Peek() || !view.Focused("Export report") {
+		fail("dialog did not restore its opener")
 	}
 }

@@ -122,7 +122,7 @@ for (const [family, compile, destination] of [
 ]) {
   const source = new URL(`../design/native-${family}-appearance.json`, import.meta.url);
   const appearance = compile(JSON.parse(readFileSync(source, "utf8")), recipes, family);
-  if (["privacy", "hotkey", "settings", "feedback", "support", "switch", "header", "search", "search-compatibility", "card", "history-details", "media", "preview", "modal"].includes(family)) {
+  if (["privacy", "hotkey", "settings", "feedback", "support", "switch", "header", "search", "search-compatibility", "card", "history-details", "media", "preview", "modal", "backup"].includes(family)) {
     widgetSources[family] = appearance;
     continue;
   }
@@ -266,6 +266,39 @@ const dialogParts = {
   PromptCancel: ["modal", "tagConfirmCancel"],
   PromptPrimary: ["modal", "tagConfirmPrimary"],
 };
+const scrolldialogParts = {
+  Backdrop: ["backup", "backupBackdrop"],
+  Panel: ["backup", "backupDialog"],
+  Title: ["backup", "backupTitle"],
+  Field: ["backup", "backupField"],
+  Label: ["backup", "backupLabel"],
+  Choices: ["backup", "backupChoices"],
+  Choice: ["backup", "backupChoice"],
+  ChoiceSelected: ["backup", "backupChoiceSelected"],
+  ChoiceHover: ["backup", "backupChoiceHover"],
+  ChoiceSelectedHover: ["backup", "backupChoiceSelectedHover"],
+  Radio: ["backup", "backupRadio"],
+  RadioChecked: ["backup", "backupRadioChecked"],
+  Input: ["backup", "backupInput"],
+  InputFocus: ["backup", "backupInputFocus"],
+  PathRow: ["backup", "backupPathRow"],
+  Browse: ["backup", "backupBrowse"],
+  BrowseHover: ["backup", "backupBrowseHover"],
+  Actions: ["backup", "backupActions"],
+  Cancel: ["backup", "backupCancel"],
+  CancelHover: ["backup", "backupCancelHover"],
+  Submit: ["backup", "backupSubmit"],
+  SubmitHover: ["backup", "backupSubmitHover"],
+  SubmitDisabled: ["backup", "backupSubmitDisabled"],
+  Preview: ["backup", "backupPreview"],
+  PreviewRow: ["backup", "backupPreviewRow"],
+  Check: ["backup", "backupReplaceConfirmation"],
+  CheckSelected: ["backup", "backupReplaceConfirmationChecked"],
+  Mark: ["backup", "backupReplaceMark"],
+  MarkChecked: ["backup", "backupReplaceMarkChecked"],
+  MarkHover: ["backup", "backupReplaceMarkHover"],
+  Error: ["backup", "backupError"],
+};
 const viewerParts = {
   Panel: ["preview", "previewToolbar"],
   Title: ["preview", "previewToolbarTitle"],
@@ -350,12 +383,14 @@ function takeParts(id, mode, parts) {
 
 const forms = {};
 const dialogStyles = {};
+const scrolldialogStyles = {};
 const viewers = {};
 const cards = {};
 const toolbars = {};
 for (const id of recipes.keys()) {
   forms[id] = {};
   dialogStyles[id] = {};
+  scrolldialogStyles[id] = {};
   viewers[id] = {};
   cards[id] = {};
   toolbars[id] = {};
@@ -363,6 +398,7 @@ for (const id of recipes.keys()) {
     const TransitionMs = palette[id][mode].TransitionMs;
     forms[id][mode] = { TransitionMs, ...takeParts(id, mode, formParts) };
     dialogStyles[id][mode] = { TransitionMs, ...takeParts(id, mode, dialogParts) };
+    scrolldialogStyles[id][mode] = { TransitionMs, ...takeParts(id, mode, scrolldialogParts) };
     const viewer = { TransitionMs, ...takeParts(id, mode, viewerParts) };
     viewer.Frame.BackdropTintPower = palette[id][mode].SystemBackdropTintPower ?? 0;
     viewers[id][mode] = viewer;
@@ -379,11 +415,12 @@ for (const id of recipes.keys()) {
   }
 }
 writeNativeAppearance("internal/dialogappearance/appearance.json", dialogStyles);
+writeNativeAppearance("internal/scrolldialogappearance/appearance.json", scrolldialogStyles);
 writeNativeAppearance("internal/viewerappearance/appearance.json", viewers);
 writeNativeAppearance("internal/cardappearance/appearance.json", cards);
 writeNativeAppearance("internal/toolbarappearance/appearance.json", toolbars);
 for (const [family, data] of Object.entries(widgetSources)) {
-  if (["switch", "settings", "hotkey", "privacy", "header", "search", "card", "card-actions", "history-details", "tag", "media", "preview", "modal"].includes(family)) {
+  if (["switch", "settings", "hotkey", "privacy", "header", "search", "card", "card-actions", "history-details", "tag", "media", "preview", "modal", "backup"].includes(family)) {
     for (const modes of Object.values(data)) {
       for (const parts of Object.values(modes)) {
         if (Object.keys(parts).length) throw new Error("Unassigned " + family + " paint");

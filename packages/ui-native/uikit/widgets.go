@@ -217,18 +217,7 @@ func (k Kit) TagConfirmation(c *ui.Context, open *ui.Signal[bool], options TagCo
 
 // TagNameField renders a labeled name editor in a tag dialog.
 func (k Kit) TagNameField(c *ui.Context, value *ui.Signal[string], label string, readOnly func() bool) *ui.TextInputElement {
-	field, labelStyle, style := k.style("tagField"), k.style("tagFieldLabel"), k.style("tagInput")
-	var input *ui.TextInputElement
-	ui.Column().Style(s.Width(s.Percent(100)), s.Gap(field.RowGap), s.MarginBottom(field.MarginBottom)).Children(func() {
-		text(c, label, labelStyle)
-		input = ui.TextInputBase(value)
-		if readOnly != nil {
-			input.ReadOnly(readOnly)
-		}
-		input.Label(label).Style(s.Width(s.Percent(100)), s.Height(style.Height))
-		styledText(paintTextField(input.Element, style), style)
-	})
-	return input
+	return k.Dialogs().NameField(c, value, label, readOnly)
 }
 
 func (k Kit) ConfirmDialog(c *ui.Context, open *ui.Signal[bool], title, message, cancelLabel, confirmLabel string, confirm func()) {

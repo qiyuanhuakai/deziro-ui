@@ -53,7 +53,11 @@ func CompactCardActions(card ui.Element, actions []CardAction, overlay CardActio
 	}
 	row.OnHover(toolbarHovered.Set)
 	visible := func() bool { return cardHovered.Get() || toolbarHovered.Get() || keyboard() }
-	drawCardActions(row, actions, func() bool { return !visible() }, appearance).Style(
+	// Keep the row mounted for its exit animation. Its transparent controls
+	// must not intercept neighboring rows or be announced as disabled actions.
+	hidden := func() bool { return !visible() }
+	row.IgnoreInput(hidden).AccessHidden(hidden)
+	drawCardActions(row, actions, hidden, appearance).Style(
 		style.Opacity(func() float32 {
 			if visible() {
 				return 1

@@ -608,7 +608,7 @@ func (g *gallery) prepare(tester *ui.Tester) error {
 		}
 		const duration = 250 * time.Millisecond
 		if strings.HasPrefix(g.state, "compact") {
-			if _, ok := tester.Find("Pin"); ok {
+			if _, ok := tester.AccessNamed("Pin"); ok {
 				return fmt.Errorf("compact toolbar was present before hovering")
 			}
 			if g.state == "compact" {
@@ -622,7 +622,8 @@ func (g *gallery) prepare(tester *ui.Tester) error {
 			tester.Advance(duration)
 		}
 		pin, ok := tester.Find("Pin")
-		if !ok {
+		action, exposed := tester.AccessNamed("Pin")
+		if !ok || !exposed || action.Disabled {
 			return fmt.Errorf("toolbar was absent in %s", g.state)
 		}
 		if g.state != "compact-hover" {

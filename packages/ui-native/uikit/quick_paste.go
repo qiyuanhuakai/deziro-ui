@@ -10,7 +10,7 @@ import (
 
 // QuickPastePanel keeps the theme's tint legible across the window opacity range.
 func (k Kit) QuickPastePanel(background style.Color) ui.Element {
-	background.A = uint8(0.82*255 + 0.18*float32(background.A) + 0.5)
+	background = patterns.PickerTint(background)
 	return k.FloatingPanel(ui.Current(), background, 12, 8)
 }
 

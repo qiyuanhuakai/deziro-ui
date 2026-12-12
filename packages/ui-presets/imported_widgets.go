@@ -11,6 +11,7 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/uikit"
+	nativerecipes "github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/recipes/native"
 )
 
 type widgetRule struct {
@@ -351,4 +352,17 @@ func widgetParts(value string, comma bool) []string {
 		parts = append(parts, part)
 	}
 	return parts
+}
+
+// Picker returns picker geometry for a built-in or an imported CSS palette.
+// Imported colors replace captured widget paints with semantic defaults.
+func (p Preset) Picker() theme.PickerAppearance {
+	look := nativerecipes.Picker(p.name, p.mode)
+	if _, ok := p.widgets["tag"]; !ok {
+		look.Radius = float32(p.colors.Radius)
+	}
+	if _, ok := p.widgets["confirmCancel"]; !ok {
+		look.Action = uikit.DefaultWidgetStyle("confirmCancel", p.colors.Tokens)
+	}
+	return look
 }

@@ -13,6 +13,7 @@ import (
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/uikit"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/cardactionsappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/cardappearance"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/dialogappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/fieldappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/formappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/menuappearance"
@@ -32,9 +33,6 @@ var backupJSON []byte
 
 //go:embed builtin-character-appearance.json
 var characterJSON []byte
-
-//go:embed builtin-modal-appearance.json
-var modalJSON []byte
 
 //go:embed builtin-select-appearance.json
 var selectJSON []byte
@@ -73,6 +71,31 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 				panic(fmt.Errorf("duplicate %s appearance for theme %s/%s", key, name, mode))
 			}
 			builtin[key] = style
+		}
+	}
+	for name, modes := range dialogappearance.Catalog() {
+		for mode, look := range modes {
+			add(name, mode, map[string]theme.WidgetStyle{
+				"confirm":           look.Confirmation,
+				"confirmBackdrop":   look.ConfirmationBackdrop,
+				"confirmTitle":      look.ConfirmationTitle,
+				"confirmMessage":    look.ConfirmationMessage,
+				"confirmCancel":     look.Cancel,
+				"confirmPrimary":    look.Primary,
+				"tag":               look.Editor,
+				"tagBackdrop":       look.EditorBackdrop,
+				"tagTitle":          look.EditorTitle,
+				"tagHeading":        look.Heading,
+				"tagClose":          look.Close,
+				"tagCloseIcon":      look.CloseIcon,
+				"tagField":          look.Field,
+				"tagFieldLabel":     look.FieldLabel,
+				"tagInput":          look.Input,
+				"tagConfirmMessage": look.Prompt,
+				"tagConfirmActions": look.PromptActions,
+				"tagConfirmCancel":  look.PromptCancel,
+				"tagConfirmPrimary": look.PromptPrimary,
+			})
 		}
 	}
 	for name, modes := range viewerappearance.Catalog() {
@@ -336,7 +359,7 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 	}
 	for _, authored := range [][]byte{
 		searchCompatibilityJSON, backupJSON,
-		characterJSON, modalJSON, selectJSON,
+		characterJSON, selectJSON,
 		feedbackJSON, supportJSON,
 	} {
 		for name, modes := range decode[map[string]theme.WidgetStyle](authored) {

@@ -9,6 +9,7 @@ import (
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/recipes"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/recipes/native"
 )
@@ -33,6 +34,7 @@ func verifyProjectForm(id, mode string) {
 	verifyReportNavigation(id, mode, fail)
 	verifyReportCards(id, mode, fail)
 	verifyReportViewer(id, mode, fail)
+	verifyReportPicker(id, mode, fail)
 	expanded, enabled, locked := ui.NewSignal(false), ui.NewSignal(false), ui.NewSignal(false)
 	active := ui.NewSignal("files")
 	choice := ui.NewSignal("list")
@@ -497,5 +499,33 @@ func verifyReportViewer(id, mode string, fail func(string)) {
 	}
 	if err := v.Click("Export PDF"); err != nil || calls != 1 {
 		fail("export command did not fire once")
+	}
+}
+
+func verifyReportPicker(id, mode string, fail func(string)) {
+	query := ui.NewSignal("")
+	refreshes := 0
+	tokens := theme.Select(mode)
+	picker := patterns.NewPickerSurface(native.Picker(id, mode), tokens, "", nil)
+	view := ui.NewTester(func() {
+		c := ui.Current()
+		picker.Panel(c, style.Hex(tokens.Background), 12, 8).Children(func() {
+			picker.Query(c, query, "Find reports")
+			picker.Action(c, "Refresh reports").OnClick(func() { refreshes++ })
+		})
+	}, 360, 180)
+	view.Frame()
+	if view.Focused("Find reports") {
+		fail("picker grabbed focus")
+	}
+	if err := view.Click("Find reports"); err != nil {
+		fail(err.Error())
+	}
+	view.Type("April")
+	if err := view.Click("Refresh reports"); err != nil {
+		fail(err.Error())
+	}
+	if refreshes != 1 || query.Peek() != "April" {
+		fail("picker refresh changed the query or missed a command")
 	}
 }

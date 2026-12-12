@@ -1,7 +1,8 @@
 {
   "acrylic": {
     "light": {
-      "confirm": {
+      "TransitionMs": 120,
+      "Confirmation": {
         "opacity": 1,
         "width": 400,
         "borderWidth": 1,
@@ -17,10 +18,10 @@
           }
         ]
       },
-      "confirmBackdrop": {
+      "ConfirmationBackdrop": {
         "fill": [0, 0, 0, 51]
       },
-      "confirmTitle": {
+      "ConfirmationTitle": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 18,
         "weight": 800,
@@ -28,7 +29,7 @@
         "uppercase": true,
         "text": [55, 55, 55, 255]
       },
-      "confirmMessage": {
+      "ConfirmationMessage": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "weight": 400,
         "uppercase": false,
@@ -36,7 +37,7 @@
         "lineHeight": 1.6,
         "text": [55, 55, 55, 255]
       },
-      "confirmCancel": {
+      "Cancel": {
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 14,
@@ -56,7 +57,7 @@
         ],
         "text": [55, 55, 55, 255]
       },
-      "confirmPrimary": {
+      "Primary": {
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 14,
@@ -76,7 +77,7 @@
         ],
         "text": [255, 255, 255, 255]
       },
-      "tag": {
+      "Editor": {
         "opacity": 1,
         "width": 400,
         "borderWidth": 1,
@@ -92,10 +93,10 @@
           }
         ]
       },
-      "tagBackdrop": {
+      "EditorBackdrop": {
         "fill": [0, 0, 0, 51]
       },
-      "tagTitle": {
+      "EditorTitle": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 15,
         "weight": 800,
@@ -103,11 +104,11 @@
         "uppercase": true,
         "text": [55, 55, 55, 255]
       },
-      "tagHeading": {
+      "Heading": {
         "columnGap": 6,
         "height": 24
       },
-      "tagClose": {
+      "Close": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "width": 24,
@@ -123,23 +124,23 @@
         "fill": [255, 255, 255, 82],
         "border": [130, 130, 130, 51]
       },
-      "tagCloseIcon": {
+      "CloseIcon": {
         "height": 18,
         "width": 10,
         "text": [55, 55, 55, 255]
       },
-      "tagField": {
+      "Field": {
         "rowGap": 7,
         "marginBottom": 16
       },
-      "tagFieldLabel": {
+      "FieldLabel": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
         "weight": 400,
         "uppercase": false,
         "text": [55, 55, 55, 255]
       },
-      "tagInput": {
+      "Input": {
         "padding": [8, 8, 8, 8],
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -153,7 +154,7 @@
         "height": 37,
         "fill": [255, 255, 255, 199]
       },
-      "tagConfirmMessage": {
+      "Prompt": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "weight": 400,
         "uppercase": false,
@@ -162,10 +163,10 @@
         "text": [55, 55, 55, 255],
         "marginBottom": 16
       },
-      "tagConfirmActions": {
+      "PromptActions": {
         "columnGap": 8
       },
-      "tagConfirmCancel": {
+      "PromptCancel": {
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
@@ -185,7 +186,7 @@
         ],
         "text": [55, 55, 55, 255]
       },
-      "tagConfirmPrimary": {
+      "PromptPrimary": {
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
@@ -207,7 +208,8 @@
       }
     },
     "dark": {
-      "confirm": {
+      "TransitionMs": 120,
+      "Confirmation": {
         "opacity": 1,
         "width": 400,
         "borderWidth": 1,
@@ -228,10 +230,10 @@
           }
         ]
       },
-      "confirmBackdrop": {
+      "ConfirmationBackdrop": {
         "fill": [0, 0, 0, 158]
       },
-      "confirmTitle": {
+      "ConfirmationTitle": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 18,
         "weight": 800,
@@ -239,7 +241,7 @@
         "uppercase": true,
         "text": [246, 247, 251, 255]
       },
-      "confirmMessage": {
+      "ConfirmationMessage": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "weight": 400,
         "uppercase": false,
@@ -247,7 +249,7 @@
         "lineHeight": 1.6,
         "text": [199, 204, 216, 255]
       },
-      "confirmCancel": {
+      "Cancel": {
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 14,
@@ -261,7 +263,7 @@
         "border": [255, 255, 255, 33],
         "text": [246, 247, 251, 255]
       },
-      "confirmPrimary": {
+      "Primary": {
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 14,
@@ -275,7 +277,7 @@
         "border": [255, 255, 255, 33],
         "text": [246, 247, 251, 255]
       },
-      "tag": {
+      "Editor": {
         "opacity": 1,
         "width": 400,
         "borderWidth": 1,
@@ -296,10 +298,10 @@
           }
         ]
       },
-      "tagBackdrop": {
+      "EditorBackdrop": {
         "fill": [0, 0, 0, 158]
       },
-      "tagTitle": {
+      "EditorTitle": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 15,
         "weight": 800,
@@ -307,11 +309,11 @@
         "uppercase": true,
         "text": [246, 247, 251, 255]
       },
-      "tagHeading": {
+      "Heading": {
         "columnGap": 6,
         "height": 24
       },
-      "tagClose": {
+      "Close": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "width": 24,
@@ -327,23 +329,23 @@
         "fill": [255, 255, 255, 10],
         "border": [255, 255, 255, 31]
       },
-      "tagCloseIcon": {
+      "CloseIcon": {
         "height": 18,
         "width": 10,
         "text": [232, 232, 232, 255]
       },
-      "tagField": {
+      "Field": {
         "rowGap": 7,
         "marginBottom": 16
       },
-      "tagFieldLabel": {
+      "FieldLabel": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
         "weight": 400,
         "uppercase": false,
         "text": [246, 247, 251, 255]
       },
-      "tagInput": {
+      "Input": {
         "padding": [8, 8, 8, 8],
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -357,7 +359,7 @@
         "height": 37,
         "fill": [255, 255, 255, 51]
       },
-      "tagConfirmMessage": {
+      "Prompt": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "weight": 400,
         "uppercase": false,
@@ -366,10 +368,10 @@
         "text": [199, 204, 216, 255],
         "marginBottom": 16
       },
-      "tagConfirmActions": {
+      "PromptActions": {
         "columnGap": 8
       },
-      "tagConfirmCancel": {
+      "PromptCancel": {
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
@@ -383,7 +385,7 @@
         "border": [255, 255, 255, 33],
         "text": [246, 247, 251, 255]
       },
-      "tagConfirmPrimary": {
+      "PromptPrimary": {
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
@@ -401,7 +403,8 @@
   },
   "macos": {
     "light": {
-      "confirm": {
+      "TransitionMs": 120,
+      "Confirmation": {
         "opacity": 1,
         "width": 400,
         "borderWidth": 1,
@@ -417,17 +420,17 @@
           }
         ]
       },
-      "confirmBackdrop": {
+      "ConfirmationBackdrop": {
         "fill": [21, 21, 29, 61]
       },
-      "confirmTitle": {
+      "ConfirmationTitle": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "text": [29, 29, 31, 255],
         "size": 18,
         "weight": 800,
         "uppercase": false
       },
-      "confirmMessage": {
+      "ConfirmationMessage": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "weight": 400,
         "uppercase": false,
@@ -435,7 +438,7 @@
         "lineHeight": 1.6,
         "text": [99, 99, 102, 255]
       },
-      "confirmCancel": {
+      "Cancel": {
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 14,
@@ -449,7 +452,7 @@
         "fill": [255, 255, 255, 199],
         "border": [59, 59, 68, 56]
       },
-      "confirmPrimary": {
+      "Primary": {
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 14,
@@ -463,7 +466,7 @@
         "fill": [10, 132, 255, 255],
         "border": [8, 111, 229, 235]
       },
-      "tag": {
+      "Editor": {
         "opacity": 1,
         "width": 400,
         "borderWidth": 1,
@@ -479,21 +482,21 @@
           }
         ]
       },
-      "tagBackdrop": {
+      "EditorBackdrop": {
         "fill": [0, 0, 0, 115]
       },
-      "tagTitle": {
+      "EditorTitle": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "text": [29, 29, 31, 255],
         "size": 15,
         "weight": 800,
         "uppercase": false
       },
-      "tagHeading": {
+      "Heading": {
         "columnGap": 6,
         "height": 24
       },
-      "tagClose": {
+      "Close": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "width": 24,
@@ -503,23 +506,23 @@
         "fill": [255, 255, 255, 179],
         "border": [59, 59, 67, 61]
       },
-      "tagCloseIcon": {
+      "CloseIcon": {
         "height": 18,
         "width": 8,
         "text": [29, 29, 31, 255]
       },
-      "tagField": {
+      "Field": {
         "rowGap": 7,
         "marginBottom": 16
       },
-      "tagFieldLabel": {
+      "FieldLabel": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
         "weight": 400,
         "uppercase": false,
         "text": [29, 29, 31, 255]
       },
-      "tagInput": {
+      "Input": {
         "padding": [8, 8, 8, 8],
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -539,7 +542,7 @@
         "height": 37,
         "fill": [255, 255, 255, 230]
       },
-      "tagConfirmMessage": {
+      "Prompt": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "weight": 400,
         "uppercase": false,
@@ -548,10 +551,10 @@
         "text": [99, 99, 102, 255],
         "marginBottom": 16
       },
-      "tagConfirmActions": {
+      "PromptActions": {
         "columnGap": 8
       },
-      "tagConfirmCancel": {
+      "PromptCancel": {
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
@@ -565,7 +568,7 @@
         "fill": [255, 255, 255, 199],
         "border": [59, 59, 68, 56]
       },
-      "tagConfirmPrimary": {
+      "PromptPrimary": {
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
@@ -581,7 +584,8 @@
       }
     },
     "dark": {
-      "confirm": {
+      "TransitionMs": 120,
+      "Confirmation": {
         "opacity": 1,
         "width": 400,
         "borderWidth": 1,
@@ -597,17 +601,17 @@
           }
         ]
       },
-      "confirmBackdrop": {
+      "ConfirmationBackdrop": {
         "fill": [0, 0, 0, 143]
       },
-      "confirmTitle": {
+      "ConfirmationTitle": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "text": [245, 245, 247, 255],
         "size": 18,
         "weight": 800,
         "uppercase": false
       },
-      "confirmMessage": {
+      "ConfirmationMessage": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "weight": 400,
         "uppercase": false,
@@ -615,7 +619,7 @@
         "lineHeight": 1.6,
         "text": [168, 171, 180, 255]
       },
-      "confirmCancel": {
+      "Cancel": {
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 14,
@@ -629,7 +633,7 @@
         "fill": [74, 76, 85, 209],
         "border": [255, 255, 255, 46]
       },
-      "confirmPrimary": {
+      "Primary": {
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 14,
@@ -643,7 +647,7 @@
         "fill": [11, 132, 255, 217],
         "border": [111, 190, 255, 158]
       },
-      "tag": {
+      "Editor": {
         "opacity": 1,
         "width": 400,
         "borderWidth": 1,
@@ -659,21 +663,21 @@
           }
         ]
       },
-      "tagBackdrop": {
+      "EditorBackdrop": {
         "fill": [0, 0, 0, 115]
       },
-      "tagTitle": {
+      "EditorTitle": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "text": [245, 245, 247, 255],
         "size": 15,
         "weight": 800,
         "uppercase": false
       },
-      "tagHeading": {
+      "Heading": {
         "columnGap": 6,
         "height": 24
       },
-      "tagClose": {
+      "Close": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "width": 24,
@@ -683,23 +687,23 @@
         "fill": [61, 64, 73, 184],
         "border": [255, 255, 255, 36]
       },
-      "tagCloseIcon": {
+      "CloseIcon": {
         "height": 18,
         "width": 8,
         "text": [245, 245, 247, 255]
       },
-      "tagField": {
+      "Field": {
         "rowGap": 7,
         "marginBottom": 16
       },
-      "tagFieldLabel": {
+      "FieldLabel": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
         "weight": 400,
         "uppercase": false,
         "text": [245, 245, 247, 255]
       },
-      "tagInput": {
+      "Input": {
         "padding": [8, 8, 8, 8],
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -719,7 +723,7 @@
         "height": 37,
         "fill": [58, 60, 68, 179]
       },
-      "tagConfirmMessage": {
+      "Prompt": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "weight": 400,
         "uppercase": false,
@@ -728,10 +732,10 @@
         "text": [168, 171, 180, 255],
         "marginBottom": 16
       },
-      "tagConfirmActions": {
+      "PromptActions": {
         "columnGap": 8
       },
-      "tagConfirmCancel": {
+      "PromptCancel": {
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
@@ -745,7 +749,7 @@
         "fill": [74, 76, 85, 209],
         "border": [255, 255, 255, 46]
       },
-      "tagConfirmPrimary": {
+      "PromptPrimary": {
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
@@ -763,7 +767,8 @@
   },
   "liquid-glass": {
     "light": {
-      "confirm": {
+      "TransitionMs": 120,
+      "Confirmation": {
         "opacity": 1,
         "width": 400,
         "borderWidth": 1,
@@ -818,17 +823,17 @@
           ]
         }
       },
-      "confirmBackdrop": {
+      "ConfirmationBackdrop": {
         "fill": [0, 0, 0, 46]
       },
-      "confirmTitle": {
+      "ConfirmationTitle": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 17,
         "weight": 700,
         "uppercase": false,
         "text": [29, 29, 31, 255]
       },
-      "confirmMessage": {
+      "ConfirmationMessage": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "weight": 400,
         "uppercase": false,
@@ -836,7 +841,7 @@
         "lineHeight": 1.55,
         "text": [29, 29, 31, 255]
       },
-      "confirmCancel": {
+      "Cancel": {
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 14,
@@ -862,7 +867,7 @@
         ],
         "text": [29, 29, 31, 255]
       },
-      "confirmPrimary": {
+      "Primary": {
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 14,
@@ -888,7 +893,7 @@
         ],
         "text": [255, 255, 255, 255]
       },
-      "tag": {
+      "Editor": {
         "opacity": 1,
         "width": 400,
         "borderWidth": 1,
@@ -943,21 +948,21 @@
           ]
         }
       },
-      "tagBackdrop": {
+      "EditorBackdrop": {
         "fill": [0, 0, 0, 51]
       },
-      "tagTitle": {
+      "EditorTitle": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 17,
         "weight": 700,
         "uppercase": false,
         "text": [29, 29, 31, 255]
       },
-      "tagHeading": {
+      "Heading": {
         "columnGap": 6,
         "height": 30
       },
-      "tagClose": {
+      "Close": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "width": 24,
@@ -1001,23 +1006,23 @@
           ]
         }
       },
-      "tagCloseIcon": {
+      "CloseIcon": {
         "height": 18,
         "width": 8,
         "text": [29, 29, 31, 255]
       },
-      "tagField": {
+      "Field": {
         "rowGap": 7,
         "marginBottom": 16
       },
-      "tagFieldLabel": {
+      "FieldLabel": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
         "weight": 400,
         "uppercase": false,
         "text": [29, 29, 31, 255]
       },
-      "tagInput": {
+      "Input": {
         "padding": [8, 8, 8, 8],
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -1055,7 +1060,7 @@
           ]
         }
       },
-      "tagConfirmMessage": {
+      "Prompt": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "weight": 400,
         "uppercase": false,
@@ -1064,10 +1069,10 @@
         "text": [29, 29, 31, 255],
         "marginBottom": 18
       },
-      "tagConfirmActions": {
+      "PromptActions": {
         "columnGap": 10
       },
-      "tagConfirmCancel": {
+      "PromptCancel": {
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
@@ -1093,7 +1098,7 @@
         ],
         "text": [29, 29, 31, 255]
       },
-      "tagConfirmPrimary": {
+      "PromptPrimary": {
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
@@ -1121,7 +1126,8 @@
       }
     },
     "dark": {
-      "confirm": {
+      "TransitionMs": 120,
+      "Confirmation": {
         "opacity": 1,
         "width": 400,
         "borderWidth": 1,
@@ -1248,17 +1254,17 @@
           ]
         }
       },
-      "confirmBackdrop": {
+      "ConfirmationBackdrop": {
         "fill": [0, 0, 0, 107]
       },
-      "confirmTitle": {
+      "ConfirmationTitle": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 17,
         "weight": 700,
         "uppercase": false,
         "text": [245, 245, 247, 255]
       },
-      "confirmMessage": {
+      "ConfirmationMessage": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "weight": 400,
         "uppercase": false,
@@ -1266,7 +1272,7 @@
         "lineHeight": 1.55,
         "text": [245, 245, 247, 255]
       },
-      "confirmCancel": {
+      "Cancel": {
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 14,
@@ -1292,7 +1298,7 @@
         ],
         "text": [245, 245, 247, 255]
       },
-      "confirmPrimary": {
+      "Primary": {
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 14,
@@ -1318,7 +1324,7 @@
         ],
         "text": [255, 255, 255, 255]
       },
-      "tag": {
+      "Editor": {
         "opacity": 1,
         "width": 400,
         "borderWidth": 1,
@@ -1445,21 +1451,21 @@
           ]
         }
       },
-      "tagBackdrop": {
+      "EditorBackdrop": {
         "fill": [0, 0, 0, 51]
       },
-      "tagTitle": {
+      "EditorTitle": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 17,
         "weight": 700,
         "uppercase": false,
         "text": [245, 245, 247, 255]
       },
-      "tagHeading": {
+      "Heading": {
         "columnGap": 6,
         "height": 30
       },
-      "tagClose": {
+      "Close": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "width": 24,
@@ -1503,23 +1509,23 @@
           ]
         }
       },
-      "tagCloseIcon": {
+      "CloseIcon": {
         "height": 18,
         "width": 8,
         "text": [245, 245, 247, 255]
       },
-      "tagField": {
+      "Field": {
         "rowGap": 7,
         "marginBottom": 16
       },
-      "tagFieldLabel": {
+      "FieldLabel": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
         "weight": 400,
         "uppercase": false,
         "text": [245, 245, 247, 255]
       },
-      "tagInput": {
+      "Input": {
         "padding": [8, 8, 8, 8],
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -1593,7 +1599,7 @@
           ]
         }
       },
-      "tagConfirmMessage": {
+      "Prompt": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "weight": 400,
         "uppercase": false,
@@ -1602,10 +1608,10 @@
         "text": [245, 245, 247, 255],
         "marginBottom": 18
       },
-      "tagConfirmActions": {
+      "PromptActions": {
         "columnGap": 10
       },
-      "tagConfirmCancel": {
+      "PromptCancel": {
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
@@ -1631,7 +1637,7 @@
         ],
         "text": [245, 245, 247, 255]
       },
-      "tagConfirmPrimary": {
+      "PromptPrimary": {
         "opacity": 1,
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
@@ -1661,7 +1667,8 @@
   },
   "mica": {
     "light": {
-      "confirm": {
+      "TransitionMs": 120,
+      "Confirmation": {
         "opacity": 1,
         "width": 400,
         "borderWidth": 1,
@@ -1677,10 +1684,10 @@
           }
         ]
       },
-      "confirmBackdrop": {
+      "ConfirmationBackdrop": {
         "fill": [0, 0, 0, 51]
       },
-      "confirmTitle": {
+      "ConfirmationTitle": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 18,
         "weight": 800,
@@ -1688,7 +1695,7 @@
         "uppercase": true,
         "text": [55, 55, 55, 255]
       },
-      "confirmMessage": {
+      "ConfirmationMessage": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "weight": 400,
         "uppercase": false,
@@ -1696,7 +1703,7 @@
         "lineHeight": 1.6,
         "text": [55, 55, 55, 255]
       },
-      "confirmCancel": {
+      "Cancel": {
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 14,
@@ -1716,7 +1723,7 @@
         ],
         "text": [55, 55, 55, 255]
       },
-      "confirmPrimary": {
+      "Primary": {
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 14,
@@ -1736,7 +1743,7 @@
         ],
         "text": [255, 255, 255, 255]
       },
-      "tag": {
+      "Editor": {
         "opacity": 1,
         "width": 400,
         "borderWidth": 1,
@@ -1752,10 +1759,10 @@
           }
         ]
       },
-      "tagBackdrop": {
+      "EditorBackdrop": {
         "fill": [0, 0, 0, 51]
       },
-      "tagTitle": {
+      "EditorTitle": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 15,
         "weight": 800,
@@ -1763,11 +1770,11 @@
         "uppercase": true,
         "text": [55, 55, 55, 255]
       },
-      "tagHeading": {
+      "Heading": {
         "columnGap": 6,
         "height": 24
       },
-      "tagClose": {
+      "Close": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "width": 24,
@@ -1783,23 +1790,23 @@
         "fill": [255, 255, 255, 102],
         "border": [130, 130, 130, 51]
       },
-      "tagCloseIcon": {
+      "CloseIcon": {
         "height": 18,
         "width": 10,
         "text": [55, 55, 55, 255]
       },
-      "tagField": {
+      "Field": {
         "rowGap": 7,
         "marginBottom": 16
       },
-      "tagFieldLabel": {
+      "FieldLabel": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
         "weight": 400,
         "uppercase": false,
         "text": [55, 55, 55, 255]
       },
-      "tagInput": {
+      "Input": {
         "padding": [8, 8, 8, 8],
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -1813,7 +1820,7 @@
         "height": 37,
         "fill": [255, 255, 255, 217]
       },
-      "tagConfirmMessage": {
+      "Prompt": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "weight": 400,
         "uppercase": false,
@@ -1822,10 +1829,10 @@
         "text": [55, 55, 55, 255],
         "marginBottom": 16
       },
-      "tagConfirmActions": {
+      "PromptActions": {
         "columnGap": 8
       },
-      "tagConfirmCancel": {
+      "PromptCancel": {
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
@@ -1845,7 +1852,7 @@
         ],
         "text": [55, 55, 55, 255]
       },
-      "tagConfirmPrimary": {
+      "PromptPrimary": {
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
@@ -1867,7 +1874,8 @@
       }
     },
     "dark": {
-      "confirm": {
+      "TransitionMs": 120,
+      "Confirmation": {
         "opacity": 1,
         "width": 400,
         "borderWidth": 1,
@@ -1888,10 +1896,10 @@
           }
         ]
       },
-      "confirmBackdrop": {
+      "ConfirmationBackdrop": {
         "fill": [0, 0, 0, 148]
       },
-      "confirmTitle": {
+      "ConfirmationTitle": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 18,
         "weight": 800,
@@ -1899,7 +1907,7 @@
         "uppercase": true,
         "text": [246, 247, 251, 255]
       },
-      "confirmMessage": {
+      "ConfirmationMessage": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "weight": 400,
         "uppercase": false,
@@ -1907,7 +1915,7 @@
         "lineHeight": 1.6,
         "text": [199, 204, 216, 255]
       },
-      "confirmCancel": {
+      "Cancel": {
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 14,
@@ -1921,7 +1929,7 @@
         "border": [255, 255, 255, 38],
         "text": [246, 247, 251, 255]
       },
-      "confirmPrimary": {
+      "Primary": {
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 14,
@@ -1935,7 +1943,7 @@
         "border": [255, 255, 255, 38],
         "text": [246, 247, 251, 255]
       },
-      "tag": {
+      "Editor": {
         "opacity": 1,
         "width": 400,
         "borderWidth": 1,
@@ -1956,10 +1964,10 @@
           }
         ]
       },
-      "tagBackdrop": {
+      "EditorBackdrop": {
         "fill": [0, 0, 0, 148]
       },
-      "tagTitle": {
+      "EditorTitle": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 15,
         "weight": 800,
@@ -1967,11 +1975,11 @@
         "uppercase": true,
         "text": [246, 247, 251, 255]
       },
-      "tagHeading": {
+      "Heading": {
         "columnGap": 6,
         "height": 24
       },
-      "tagClose": {
+      "Close": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "width": 24,
@@ -1987,23 +1995,23 @@
         "fill": [255, 255, 255, 13],
         "border": [255, 255, 255, 31]
       },
-      "tagCloseIcon": {
+      "CloseIcon": {
         "height": 18,
         "width": 10,
         "text": [232, 232, 232, 255]
       },
-      "tagField": {
+      "Field": {
         "rowGap": 7,
         "marginBottom": 16
       },
-      "tagFieldLabel": {
+      "FieldLabel": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
         "weight": 400,
         "uppercase": false,
         "text": [246, 247, 251, 255]
       },
-      "tagInput": {
+      "Input": {
         "padding": [8, 8, 8, 8],
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -2017,7 +2025,7 @@
         "height": 37,
         "fill": [255, 255, 255, 61]
       },
-      "tagConfirmMessage": {
+      "Prompt": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "weight": 400,
         "uppercase": false,
@@ -2026,10 +2034,10 @@
         "text": [199, 204, 216, 255],
         "marginBottom": 16
       },
-      "tagConfirmActions": {
+      "PromptActions": {
         "columnGap": 8
       },
-      "tagConfirmCancel": {
+      "PromptCancel": {
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
@@ -2043,7 +2051,7 @@
         "border": [255, 255, 255, 38],
         "text": [246, 247, 251, 255]
       },
-      "tagConfirmPrimary": {
+      "PromptPrimary": {
         "opacity": 1,
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
@@ -2061,7 +2069,8 @@
   },
   "retro": {
     "light": {
-      "confirm": {
+      "TransitionMs": 120,
+      "Confirmation": {
         "opacity": 1,
         "width": 400,
         "borderWidth": 4,
@@ -2077,10 +2086,10 @@
           }
         ]
       },
-      "confirmBackdrop": {
+      "ConfirmationBackdrop": {
         "fill": [0, 0, 0, 115]
       },
-      "confirmTitle": {
+      "ConfirmationTitle": {
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "text": [55, 55, 55, 255],
         "size": 18,
@@ -2088,7 +2097,7 @@
         "letterSpacing": 0.5,
         "uppercase": true
       },
-      "confirmMessage": {
+      "ConfirmationMessage": {
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "weight": 400,
         "uppercase": false,
@@ -2096,7 +2105,7 @@
         "size": 14,
         "lineHeight": 1.6
       },
-      "confirmCancel": {
+      "Cancel": {
         "opacity": 1,
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "size": 14,
@@ -2116,7 +2125,7 @@
         "fill": [255, 255, 255, 128],
         "border": [130, 130, 130, 51]
       },
-      "confirmPrimary": {
+      "Primary": {
         "opacity": 1,
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "size": 14,
@@ -2136,7 +2145,7 @@
         "fill": [72, 123, 219, 255],
         "border": [72, 123, 219, 255]
       },
-      "tag": {
+      "Editor": {
         "opacity": 1,
         "width": 400,
         "borderWidth": 4,
@@ -2152,10 +2161,10 @@
           }
         ]
       },
-      "tagBackdrop": {
+      "EditorBackdrop": {
         "fill": [0, 0, 0, 115]
       },
-      "tagTitle": {
+      "EditorTitle": {
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "text": [55, 55, 55, 255],
         "size": 15,
@@ -2163,11 +2172,11 @@
         "letterSpacing": 0.5,
         "uppercase": true
       },
-      "tagHeading": {
+      "Heading": {
         "columnGap": 6,
         "height": 24
       },
-      "tagClose": {
+      "Close": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "width": 24,
@@ -2183,23 +2192,23 @@
           }
         ]
       },
-      "tagCloseIcon": {
+      "CloseIcon": {
         "height": 18,
         "width": 8,
         "text": [55, 55, 55, 255]
       },
-      "tagField": {
+      "Field": {
         "rowGap": 7,
         "marginBottom": 16
       },
-      "tagFieldLabel": {
+      "FieldLabel": {
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "size": 12,
         "weight": 400,
         "uppercase": false,
         "text": [55, 55, 55, 255]
       },
-      "tagInput": {
+      "Input": {
         "padding": [8, 8, 8, 8],
         "opacity": 1,
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
@@ -2220,7 +2229,7 @@
         "height": 38,
         "fill": [255, 255, 255, 255]
       },
-      "tagConfirmMessage": {
+      "Prompt": {
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "weight": 400,
         "uppercase": false,
@@ -2229,10 +2238,10 @@
         "lineHeight": 1.6,
         "marginBottom": 16
       },
-      "tagConfirmActions": {
+      "PromptActions": {
         "columnGap": 8
       },
-      "tagConfirmCancel": {
+      "PromptCancel": {
         "opacity": 1,
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "size": 12,
@@ -2252,7 +2261,7 @@
         "fill": [255, 255, 255, 128],
         "border": [130, 130, 130, 51]
       },
-      "tagConfirmPrimary": {
+      "PromptPrimary": {
         "opacity": 1,
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "size": 12,
@@ -2274,7 +2283,8 @@
       }
     },
     "dark": {
-      "confirm": {
+      "TransitionMs": 120,
+      "Confirmation": {
         "opacity": 1,
         "width": 400,
         "borderWidth": 4,
@@ -2290,10 +2300,10 @@
           }
         ]
       },
-      "confirmBackdrop": {
+      "ConfirmationBackdrop": {
         "fill": [0, 0, 0, 163]
       },
-      "confirmTitle": {
+      "ConfirmationTitle": {
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "text": [237, 237, 237, 255],
         "size": 18,
@@ -2301,7 +2311,7 @@
         "letterSpacing": 0.5,
         "uppercase": true
       },
-      "confirmMessage": {
+      "ConfirmationMessage": {
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "weight": 400,
         "uppercase": false,
@@ -2309,7 +2319,7 @@
         "size": 14,
         "lineHeight": 1.6
       },
-      "confirmCancel": {
+      "Cancel": {
         "opacity": 1,
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "size": 14,
@@ -2329,7 +2339,7 @@
         "fill": [42, 42, 42, 255],
         "border": [74, 74, 74, 255]
       },
-      "confirmPrimary": {
+      "Primary": {
         "opacity": 1,
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "size": 14,
@@ -2349,7 +2359,7 @@
         "fill": [72, 123, 219, 255],
         "border": [72, 123, 219, 255]
       },
-      "tag": {
+      "Editor": {
         "opacity": 1,
         "width": 400,
         "borderWidth": 4,
@@ -2365,10 +2375,10 @@
           }
         ]
       },
-      "tagBackdrop": {
+      "EditorBackdrop": {
         "fill": [0, 0, 0, 163]
       },
-      "tagTitle": {
+      "EditorTitle": {
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "text": [237, 237, 237, 255],
         "size": 15,
@@ -2376,11 +2386,11 @@
         "letterSpacing": 0.5,
         "uppercase": true
       },
-      "tagHeading": {
+      "Heading": {
         "columnGap": 6,
         "height": 24
       },
-      "tagClose": {
+      "Close": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "width": 24,
@@ -2396,23 +2406,23 @@
           }
         ]
       },
-      "tagCloseIcon": {
+      "CloseIcon": {
         "height": 18,
         "width": 8,
         "text": [237, 237, 237, 255]
       },
-      "tagField": {
+      "Field": {
         "rowGap": 7,
         "marginBottom": 16
       },
-      "tagFieldLabel": {
+      "FieldLabel": {
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "size": 12,
         "weight": 400,
         "uppercase": false,
         "text": [237, 237, 237, 255]
       },
-      "tagInput": {
+      "Input": {
         "padding": [8, 8, 8, 8],
         "opacity": 1,
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
@@ -2433,7 +2443,7 @@
         "height": 38,
         "fill": [32, 32, 32, 255]
       },
-      "tagConfirmMessage": {
+      "Prompt": {
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "weight": 400,
         "uppercase": false,
@@ -2442,10 +2452,10 @@
         "lineHeight": 1.6,
         "marginBottom": 16
       },
-      "tagConfirmActions": {
+      "PromptActions": {
         "columnGap": 8
       },
-      "tagConfirmCancel": {
+      "PromptCancel": {
         "opacity": 1,
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "size": 12,
@@ -2465,7 +2475,7 @@
         "fill": [42, 42, 42, 255],
         "border": [74, 74, 74, 255]
       },
-      "tagConfirmPrimary": {
+      "PromptPrimary": {
         "opacity": 1,
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "size": 12,
@@ -2489,7 +2499,8 @@
   },
   "scifi": {
     "light": {
-      "confirm": {
+      "TransitionMs": 120,
+      "Confirmation": {
         "opacity": 1,
         "width": 400,
         "borderWidth": 1,
@@ -2509,10 +2520,10 @@
           }
         ]
       },
-      "confirmBackdrop": {
+      "ConfirmationBackdrop": {
         "fill": [1, 7, 19, 173]
       },
-      "confirmTitle": {
+      "ConfirmationTitle": {
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "text": [10, 39, 70, 255],
         "size": 18,
@@ -2520,7 +2531,7 @@
         "letterSpacing": 0.5,
         "uppercase": true
       },
-      "confirmMessage": {
+      "ConfirmationMessage": {
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "weight": 400,
         "uppercase": false,
@@ -2528,7 +2539,7 @@
         "size": 14,
         "lineHeight": 1.6
       },
-      "confirmCancel": {
+      "Cancel": {
         "opacity": 1,
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 14,
@@ -2542,7 +2553,7 @@
         "fill": [221, 239, 255, 213],
         "border": [45, 234, 185, 73]
       },
-      "confirmPrimary": {
+      "Primary": {
         "opacity": 1,
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 14,
@@ -2556,7 +2567,7 @@
         "fill": [0, 0, 0, 0],
         "border": [150, 255, 227, 255]
       },
-      "tag": {
+      "Editor": {
         "opacity": 1,
         "width": 400,
         "borderWidth": 1,
@@ -2576,10 +2587,10 @@
           }
         ]
       },
-      "tagBackdrop": {
+      "EditorBackdrop": {
         "fill": [0, 0, 0, 115]
       },
-      "tagTitle": {
+      "EditorTitle": {
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "text": [10, 39, 70, 255],
         "size": 15,
@@ -2587,11 +2598,11 @@
         "letterSpacing": 0.5,
         "uppercase": true
       },
-      "tagHeading": {
+      "Heading": {
         "columnGap": 6,
         "height": 24
       },
-      "tagClose": {
+      "Close": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "width": 24,
@@ -2601,23 +2612,23 @@
         "fill": [222, 239, 255, 208],
         "border": [45, 233, 185, 80]
       },
-      "tagCloseIcon": {
+      "CloseIcon": {
         "height": 18,
         "width": 10,
         "text": [10, 39, 70, 255]
       },
-      "tagField": {
+      "Field": {
         "rowGap": 7,
         "marginBottom": 16
       },
-      "tagFieldLabel": {
+      "FieldLabel": {
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
         "weight": 400,
         "uppercase": false,
         "text": [10, 39, 70, 255]
       },
-      "tagInput": {
+      "Input": {
         "padding": [8, 8, 8, 8],
         "opacity": 1,
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -2641,7 +2652,7 @@
           }
         ]
       },
-      "tagConfirmMessage": {
+      "Prompt": {
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "weight": 400,
         "uppercase": false,
@@ -2650,10 +2661,10 @@
         "lineHeight": 1.6,
         "marginBottom": 16
       },
-      "tagConfirmActions": {
+      "PromptActions": {
         "columnGap": 8
       },
-      "tagConfirmCancel": {
+      "PromptCancel": {
         "opacity": 1,
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
@@ -2667,7 +2678,7 @@
         "fill": [221, 239, 255, 213],
         "border": [45, 234, 185, 73]
       },
-      "tagConfirmPrimary": {
+      "PromptPrimary": {
         "opacity": 1,
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
@@ -2683,7 +2694,8 @@
       }
     },
     "dark": {
-      "confirm": {
+      "TransitionMs": 120,
+      "Confirmation": {
         "opacity": 1,
         "width": 400,
         "borderWidth": 1,
@@ -2703,10 +2715,10 @@
           }
         ]
       },
-      "confirmBackdrop": {
+      "ConfirmationBackdrop": {
         "fill": [1, 7, 19, 173]
       },
-      "confirmTitle": {
+      "ConfirmationTitle": {
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "text": [220, 251, 255, 255],
         "size": 18,
@@ -2714,7 +2726,7 @@
         "letterSpacing": 0.5,
         "uppercase": true
       },
-      "confirmMessage": {
+      "ConfirmationMessage": {
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "weight": 400,
         "uppercase": false,
@@ -2722,7 +2734,7 @@
         "size": 14,
         "lineHeight": 1.6
       },
-      "confirmCancel": {
+      "Cancel": {
         "opacity": 1,
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 14,
@@ -2736,7 +2748,7 @@
         "fill": [24, 40, 81, 193],
         "border": [44, 233, 255, 70]
       },
-      "confirmPrimary": {
+      "Primary": {
         "opacity": 1,
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 14,
@@ -2750,7 +2762,7 @@
         "fill": [0, 0, 0, 0],
         "border": [152, 247, 255, 255]
       },
-      "tag": {
+      "Editor": {
         "opacity": 1,
         "width": 400,
         "borderWidth": 1,
@@ -2770,10 +2782,10 @@
           }
         ]
       },
-      "tagBackdrop": {
+      "EditorBackdrop": {
         "fill": [0, 0, 0, 115]
       },
-      "tagTitle": {
+      "EditorTitle": {
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "text": [220, 251, 255, 255],
         "size": 15,
@@ -2781,11 +2793,11 @@
         "letterSpacing": 0.5,
         "uppercase": true
       },
-      "tagHeading": {
+      "Heading": {
         "columnGap": 6,
         "height": 24
       },
-      "tagClose": {
+      "Close": {
         "padding": [6, 6, 6, 6],
         "opacity": 1,
         "width": 24,
@@ -2795,23 +2807,23 @@
         "fill": [24, 39, 80, 188],
         "border": [44, 232, 255, 76]
       },
-      "tagCloseIcon": {
+      "CloseIcon": {
         "height": 18,
         "width": 10,
         "text": [220, 251, 255, 255]
       },
-      "tagField": {
+      "Field": {
         "rowGap": 7,
         "marginBottom": 16
       },
-      "tagFieldLabel": {
+      "FieldLabel": {
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
         "weight": 400,
         "uppercase": false,
         "text": [220, 251, 255, 255]
       },
-      "tagInput": {
+      "Input": {
         "padding": [8, 8, 8, 8],
         "opacity": 1,
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -2835,7 +2847,7 @@
           }
         ]
       },
-      "tagConfirmMessage": {
+      "Prompt": {
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "weight": 400,
         "uppercase": false,
@@ -2844,10 +2856,10 @@
         "lineHeight": 1.6,
         "marginBottom": 16
       },
-      "tagConfirmActions": {
+      "PromptActions": {
         "columnGap": 8
       },
-      "tagConfirmCancel": {
+      "PromptCancel": {
         "opacity": 1,
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
@@ -2861,7 +2873,7 @@
         "fill": [24, 40, 81, 193],
         "border": [44, 233, 255, 70]
       },
-      "tagConfirmPrimary": {
+      "PromptPrimary": {
         "opacity": 1,
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,

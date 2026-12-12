@@ -189,8 +189,10 @@ func (k *Dialogs) Preview(c *ui.Context, label string, entries []string) {
 }
 
 func (k *Dialogs) paintAction(c *ui.Context, button ui.Element, rest, hover, disabled theme.WidgetStyle, label string) ui.Element {
-	// The native disabled state already dims the entire control.
-	disabled.Opacity = 1
+	// Browse and cancel reuse the enabled skin. Submit has its own disabled paint.
+	if disabled.Opacity == rest.Opacity {
+		disabled.Opacity *= .5
+	}
 	widgetpaint.Paint(button, rest).Style(style.Height(rest.Height), style.Align(style.Center), style.Cursor(style.CursorPointer),
 		widgetpaint.State(style.Hover, hover), widgetpaint.State(style.Disabled, disabled, style.Cursor(style.CursorDefault)))
 	widgetpaint.Animate(button, rest, k.scroll.TransitionMs)

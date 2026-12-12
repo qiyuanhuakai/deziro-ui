@@ -3,6 +3,8 @@
 package patterns
 
 import (
+	"math"
+	"runtime"
 	"strings"
 	"time"
 
@@ -121,6 +123,19 @@ func NewForm(appearance theme.FormAppearance, font string, opacity func() int) *
 			&appearance.HelpText,
 		} {
 			*part = widgetpaint.WithHost(*part, font, opacity)
+		}
+	}
+	// Pango rounds each glyph advance to whole pixels. Preserve the 0.6 em
+	// cells of the built-in monospace stack when laying out tight form rows.
+	if runtime.GOOS == "linux" && font == "" {
+		for _, part := range []*theme.WidgetStyle{
+			&appearance.Keycap, &appearance.RecordingKeycap, &appearance.Command,
+			&appearance.InformationBody, &appearance.InformationDetail,
+		} {
+			if part.LetterSpacing == 0 && strings.Contains(part.Font, "Noto Sans Mono,") {
+				advance := float64(part.Size) * 0.6
+				part.LetterSpacing = float32(advance - math.Round(advance))
+			}
 		}
 	}
 	return &Form{look: appearance}

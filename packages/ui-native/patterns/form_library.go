@@ -159,7 +159,13 @@ func (k *Form) settingsAction(c *ui.Context, label string, disabled func() bool,
 	}
 	// MyGo respects an explicit disabled opacity and skips its automatic dimming.
 	normal, hover, muted := skin(k.look.Command), skin(k.look.CommandHover), skin(k.look.CommandDisabled)
-	button.Style(s.Height(normal.Height), s.Gap(normal.ColumnGap), widgetpaint.State(s.Hover, hover),
+	// A command with no fixed host height must fit the platform's font metrics.
+	if height > 0 {
+		button.Style(s.Height(height))
+	} else {
+		button.Style(s.MinHeight(normal.Height))
+	}
+	button.Style(s.Gap(normal.ColumnGap), widgetpaint.State(s.Hover, hover),
 		widgetpaint.State(s.Disabled, muted, s.Cursor(s.CursorDefault)))
 	widgetpaint.Paint(button, widgetpaint.Animate(button, normal, k.look.TransitionMs)).Children(func() {
 		if glyph != nil {

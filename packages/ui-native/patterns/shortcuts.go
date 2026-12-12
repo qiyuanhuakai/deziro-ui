@@ -3,7 +3,6 @@
 package patterns
 
 import (
-	"math"
 	"runtime"
 	"strings"
 
@@ -218,7 +217,9 @@ func (k Shortcuts) keycaps(c *ui.Context, field ui.Element, value func() string,
 					chord = strings.ToUpper(chord)
 				}
 				labelWidth := formTextWidth(chord, cap)
-				width := float32(math.Ceil(float64(max(minimum, labelWidth+horizontalBorders(cap)+cap.Padding[1]+cap.Padding[3]))))
+				// Let the layout engine round the whole row. Rounding each cap
+				// separately can push the last modifier onto the next line.
+				width := max(minimum, labelWidth+horizontalBorders(cap)+cap.Padding[1]+cap.Padding[3])
 				keycap := ui.Box().Style(s.Width(width), s.Height(cap.Height), s.NoShrink(true),
 					s.Align(s.Center), s.Justify(s.Center), s.Margin(cap.Margin[0], cap.Margin[1:]...)).PassThrough(true)
 				widgetpaint.Paint(keycap, widgetpaint.Animate(keycap, cap, k.form.look.TransitionMs)).Children(func() {

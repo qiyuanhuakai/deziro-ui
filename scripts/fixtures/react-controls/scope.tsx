@@ -14,6 +14,7 @@ import scifi from "@deziro/ui-react/recipes/scifi.json";
 import retro from "@deziro/ui-react/recipes/retro.json";
 import mica from "@deziro/ui-react/recipes/mica.json";
 import acrylic from "@deziro/ui-react/recipes/acrylic.json";
+import "@deziro/ui-react/styles/reset.css";
 import "@deziro/ui-react/styles/core.css";
 import "@deziro/ui-react/styles/desktop-shell.css";
 import "@deziro/ui-react/styles/components/shortcut-keys.css";

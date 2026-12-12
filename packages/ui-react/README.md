@@ -24,6 +24,14 @@ CSS loader. The `@deziro/ui-react/themes` entry exports the same metadata.
 See the [v0.7 migration guide](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.7.0/docs/migration-0.7.md)
 for the removed root, page and stylesheet imports.
 
+For an optional reset, import `@deziro/ui-react/styles/reset.css` and set
+`data-deziro-reset` on an explicitly owned container. That subtree uses
+border-box sizing, form controls inherit fonts and lose margins, and
+headings, paragraphs and figures lose their block margins. The reset leaves
+focus outlines, text selection, scrolling and all other subtrees alone.
+The desktop shell in `styles/desktop-shell.css` applies only to
+`.deziro-desktop-shell`. Neither stylesheet is loaded by `styles/core.css`.
+
 A desktop document can opt into the built-in semantic colors, default fonts
 and control radius with `@deziro/ui-react/styles/preset-semantic.css`. Set
 `data-deziro-preset-semantic` to the selected recipe ID on the document

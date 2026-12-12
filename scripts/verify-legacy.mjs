@@ -40,8 +40,8 @@ if (process.argv.includes("--all-themes")) {
     "scripts/compare-ui-components.mjs", `native=${gallery}`, "theme=macos", "required=152", "fixture=" + fixtures,
   ]);
   run("themeGallery", process.execPath, [
-    "scripts/compare-ui-components.mjs", `native=${gallery}`, "required=120",
-    "fixture=hotkey-binding,privacy-rules,capture-actions",
+    "scripts/compare-ui-components.mjs", `native=${gallery}`, "required=156",
+    "fixture=hotkey-binding,privacy-rules,capture-actions,settings-choices",
   ]);
 }
 console.log(JSON.stringify({ profile: "legacy", elapsedMs: elapsed, gallery }, null, 2));

@@ -38,8 +38,8 @@ This checks 1,080 cases across 35 components, six themes and two modes.
 It expands the original set with OCR, preview toolbar, emoji tabs, grid and
 character panel. The comparison uses the same thresholds in both profiles.
 
-The six-theme check in the default profile also runs 120 comparisons of shortcut binding, privacy cards
-and capture commands, including 20 FlatWhite cases from the first pass.
+The six-theme check in the default profile also runs 156 comparisons of shortcut binding, privacy cards,
+choices and capture commands, including 26 FlatWhite cases from the first pass.
 All comparisons require the React browser and the Native gallery.
 The check rejects an empty or incomplete plan, duplicate cases and
 missing results. Update the expected count with any intentional changes

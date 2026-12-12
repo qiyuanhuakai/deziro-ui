@@ -80,10 +80,11 @@ func (k *Form) choiceButton(active func() string, option controls.RadioOption, l
 	button.Style(s.Dynamic(func() s.Attr {
 		skin := current()
 		attrs := s.Of(s.MinHeight(skin.Height), widgetpaint.Attrs(skin), s.TextColor(widgetpaint.Color(skin.Text)))
-		if !selected() {
+		if !selected() && !unavailable() {
 			attrs = s.Of(attrs, s.Hover(widgetpaint.Attrs(hover), s.TextColor(widgetpaint.Color(hover.Text))))
 		}
-		return s.Of(attrs, s.Disabled(widgetpaint.Attrs(skin), s.TextColor(widgetpaint.Color(skin.Text))))
+		// A disabled opacity override would suppress MyGo's built-in dimming.
+		return attrs
 	}))
 	widgetpaint.Animate(button, normal, k.look.TransitionMs)
 	button.Children(func() {

@@ -1,0 +1,14 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Hosts opt in per subtree. Leave focus, selection and scrolling to the user agent. */
+:where([data-deziro-reset], [data-deziro-reset] *) {
+  box-sizing: border-box;
+}
+
+:where([data-deziro-reset] :is(button, input, textarea, select)) {
+  font: inherit;
+  margin: 0;
+}
+
+:where([data-deziro-reset] :is(h1, h2, h3, h4, h5, h6, p, figure)) {
+  margin-block: 0;
+}

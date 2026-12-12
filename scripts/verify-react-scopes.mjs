@@ -9,6 +9,21 @@ export async function verifyReactScopes(page, baseURL) {
   assert.equal(await button("Host button").evaluate(element => element.className), "");
   assert.equal(await page.getByRole("textbox", { name: "Host field" }).evaluate(element =>
     getComputedStyle(element).getPropertyValue("--deziro-surface")), "");
+  assert.deepEqual(await page.evaluate(() => {
+    const region = document.createElement("section");
+    const paragraph = document.createElement("p");
+    region.append(paragraph);
+    document.body.append(region);
+    const read = () => [getComputedStyle(paragraph).boxSizing, getComputedStyle(paragraph).marginBlockStart];
+    const before = read();
+    region.setAttribute("data-deziro-reset", "");
+    const during = read();
+    const outside = getComputedStyle(document.querySelector("#unthemed")).marginBlockStart;
+    region.removeAttribute("data-deziro-reset");
+    const after = read();
+    region.remove();
+    return [before[0], before[1] !== "0px", ...during, outside === before[1], ...after.map((x, i) => x === before[i])];
+  }), ["content-box", true, "border-box", "0px", true, true, true]);
   assert.equal(await background(button("Paper action")), "rgb(172, 33, 66)");
   assert.equal(await background(button("Sibling action")), "rgb(66, 32, 117)");
   assert.equal(await background(button("Inspector action")), "rgb(173, 203, 255)");

@@ -10,10 +10,15 @@ type QueryAppearance struct {
 // ToolbarAppearance describes a toolbar with optional search and navigation
 // slots. A nil interaction style leaves the base button paint unchanged.
 type ToolbarAppearance struct {
-	Frame, Row, Title, Button, Selected                    WidgetStyle
-	Hover, Pressed, SelectedHover, SelectedPressed         *WidgetStyle
-	Search, Filters, Filter, SelectedFilter                WidgetStyle
-	Panel, Jump, JumpHover, Clear, ClearIcon               WidgetStyle
-	Query, PanelQuery, ContentQuery, RailQuery, PopupQuery QueryAppearance
-	TransitionMs                                           int
+	Navigation, NavigationButton, NavigationSelected, NavigationTitle, NavigationIcon WidgetStyle
+	PickerTrigger, RailItem, RailSelected, Empty                                      WidgetStyle
+	OptionRadius                                                                      float32
+	Menu                                                                              ContextMenuAppearance
+	Batch, BatchSelect, BatchCount, BatchAction                                       WidgetStyle
+	Frame, Row, Title, Button, Selected                                               WidgetStyle
+	Hover, Pressed, SelectedHover, SelectedPressed                                    *WidgetStyle
+	Search, Filters, Filter, SelectedFilter                                           WidgetStyle
+	Panel, Jump, JumpHover, Clear, ClearIcon                                          WidgetStyle
+	Query, PanelQuery, ContentQuery, RailQuery, PopupQuery                            QueryAppearance
+	TransitionMs                                                                      int
 }

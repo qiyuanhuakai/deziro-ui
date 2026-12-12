@@ -11,6 +11,29 @@ import (
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
+// MenuState keeps the open state of a menu independently of its window view.
+type MenuState struct {
+	open *ui.Signal[bool]
+}
+
+func (m *MenuState) Active() bool { return m.open != nil && m.open.Get() }
+
+func (m *MenuState) Close() {
+	if m.open != nil {
+		m.open.Set(false)
+	}
+}
+
+// ButtonMenu opens a styled menu from a caller-painted trigger.
+func (m *MenuState) ButtonMenu(c *ui.Context, trigger func(ui.Element), paint func() theme.ContextMenuAppearance, actions func() []ContextAction) {
+	if m.open == nil {
+		m.open = ui.NewSignal(false)
+	}
+	menu := ui.MenuBase(m.open)
+	trigger(menu.Trigger)
+	menutree.PaintedPopup(c, menu, ui.Placement{Offset: 4, EdgeMargin: 6}, paint, func() []menutree.Action { return contextActions(actions()) })
+}
+
 // ContextMenuOptions resolves both levels' appearance when the menu opens.
 type ContextMenuOptions struct {
 	Appearance     func() theme.ContextMenuAppearance

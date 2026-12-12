@@ -27,6 +27,21 @@ func NewToolbar(appearance theme.ToolbarAppearance, font string, opacity func() 
 			}
 		}
 		for _, part := range []*theme.WidgetStyle{
+			&appearance.Navigation,
+			&appearance.NavigationButton,
+			&appearance.NavigationSelected,
+			&appearance.NavigationTitle,
+			&appearance.NavigationIcon,
+			&appearance.PickerTrigger,
+			&appearance.Batch,
+			&appearance.BatchSelect,
+			&appearance.BatchCount,
+			&appearance.BatchAction,
+			&appearance.RailItem,
+			&appearance.RailSelected,
+			&appearance.Empty,
+			&appearance.Menu.Root.Panel, &appearance.Menu.Root.Item, &appearance.Menu.Root.ActiveItem,
+			&appearance.Menu.Submenu.Panel, &appearance.Menu.Submenu.Item, &appearance.Menu.Submenu.ActiveItem,
 			&appearance.Frame,
 			&appearance.Row,
 			&appearance.Title,

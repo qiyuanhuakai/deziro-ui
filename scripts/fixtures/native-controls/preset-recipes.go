@@ -2,6 +2,7 @@ package main
 
 import (
 	"slices"
+	"strings"
 	"time"
 
 	"github.com/egoist/mygo/ui"
@@ -28,6 +29,7 @@ func verifyProjectForm(id, mode string) {
 	verifyReportShortcuts(form, fail)
 	verifyReportQueue(form, fail)
 	verifyReportToolbar(id, mode, fail)
+	verifyReportNavigation(id, mode, fail)
 	expanded, enabled, locked := ui.NewSignal(false), ui.NewSignal(false), ui.NewSignal(false)
 	active := ui.NewSignal("files")
 	choice := ui.NewSignal("list")
@@ -335,5 +337,56 @@ func verifyReportToolbar(id, mode string, fail func(string)) {
 	view.Type("Drafts")
 	if folder.Peek() != "Drafts" {
 		fail("search did not accept text after clearing")
+	}
+}
+
+func verifyReportNavigation(id, mode string, fail func(string)) {
+	toolbar := patterns.NewToolbar(native.Toolbar(id, mode), "", nil)
+	active := ui.NewSignal("north")
+	var open *ui.Signal[bool]
+	var menu controls.MenuState
+	selected, run := 0, 0
+	view := ui.NewTester(func() {
+		c := ui.Current()
+		toolbar.Navigation(c, func() {
+			_, open = toolbar.NavigationPicker(c, patterns.NavigationPickerOptions{
+				Label: "Office", SearchLabel: "Find office", EmptyLabel: "No offices", Selected: active.Get,
+				Choices: []patterns.PickerChoice{
+					{ID: "north", PickerItem: patterns.PickerItem{Label: "North", Detail: "2"}},
+					{ID: "south", PickerItem: patterns.PickerItem{Label: "South", Detail: "17"}},
+				},
+				Match:    func(item patterns.PickerChoice, q string) bool { return strings.Contains(item.Label, q) },
+				OnChoose: func(id string) { selected++; active.Set(id) },
+			})
+		}, nil, func() {
+			toolbar.NavigationMenu(c, &menu, patterns.ToolbarAction{Icon: controls.Glyph("Ellipsis"), Label: "Office actions"}, func() []controls.ContextAction {
+				return []controls.ContextAction{{Label: "Export report", Run: func() { run++ }}}
+			})
+		})
+	}, 410, 440)
+	click := func(label string) {
+		if err := view.Click(label); err != nil {
+			fail(err.Error())
+		}
+		view.Advance(time.Second)
+	}
+	click("Office: North")
+	if !open.Peek() || !view.Focused("Find office") {
+		fail("office filter did not take focus")
+	}
+	view.Type("Sou")
+	view.Advance(time.Second)
+	view.Key(0, ui.KeyEnter)
+	view.Advance(time.Second)
+	if open.Peek() || active.Peek() != "south" || selected != 1 {
+		fail("office filter did not select the matching office once")
+	}
+	click("Office actions")
+	if !menu.Active() {
+		fail("office menu did not open")
+	}
+	click("Export report")
+	if menu.Active() || run != 1 {
+		fail("office action did not close the menu or ran more than once")
 	}
 }

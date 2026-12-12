@@ -209,10 +209,26 @@ Native and Presets Go suites per system. Windows also passed three
 consumer profiles, 152 compatibility checks and additional FlatWhite
 comparisons for the picker (14) and dialogs (26).
 
+DezirClip `590fa259` and Deziro UI `d3d4eeb` matched 252 character
+styles and 120 rendered and accessibility comparisons per system. The
+gallery now covers all three tabs, including Symbols. Windows verified
+the three selected states in both modes of all six themes and passed 20
+FlatWhite comparisons. A separate math picker kept the selected value
+when displaying alternate glyph previews.
+
+DezirClip `e40301ce` and Deziro UI `93c3f1c` corrected the gallery to
+verify the displayed 73% after a right arrow from 72%. Against that
+baseline DezirClip `5184a61a` and Deziro UI `b8d12ac` matched 312 input
+comparisons per system and 192 selector and slider styles. Windows
+passed 52 FlatWhite comparisons. An independent report form verified
+selection between same-label options without changing adjacent fields.
+Both migrations passed 384 settings comparisons and all three Go suites
+on Windows and WSL, plus three consumer profiles and 152 compatibility
+checks on Windows.
+
 The candidate still requires matching library artifacts for delivery.
-At `2e66555d`, 27 non-test files under `frontends/dzc-surface` imported
-`uikit` directly. Remaining paths include character views, editor
-fields, settings controls, galleries and compatibility stylesheets.
+At `5184a61a`, eight non-test files under `frontends/dzc-surface` imported
+`uikit` directly for window styling, menus, suggestions and gallery fixtures.
 Review the imported CSS path separately before retiring public entry points.
 
 ## Compatibility window

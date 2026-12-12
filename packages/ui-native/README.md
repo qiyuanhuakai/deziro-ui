@@ -113,6 +113,11 @@ with an optional focus-aware overlay. The host supplies the row actions and
 their geometry. `kit.ActionButtonPaint` supplies portable themed paint for an
 existing action button.
 
+Build `patterns.NewInputs(native.Inputs(id, mode), font, opacity)` for
+text and number fields, searchable selectors, checkboxes and sliders.
+The caller owns the values, validation, available width and action handlers.
+Keep stable option identifiers even when the displayed labels match.
+
 Build `patterns.NewCharacters(native.Characters(id, mode), font, opacity)`
 once per picker. `CharacterList` draws visible groups and preserves the
 original selection value when a glyph uses a bitmap, font or code preview.

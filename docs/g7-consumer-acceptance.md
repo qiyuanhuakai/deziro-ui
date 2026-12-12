@@ -46,6 +46,16 @@ corners and scrollbar colors. A WebKitGTK window verified the fallback
 scrollbar styles and saved CSS behavior. Platform capability styles use
 an explicit opt-in scope with a test for unmarked content.
 
+A second pass compared the Emoji page with DezirClip v0.2.0. Checking
+the window shell alone missed controls that fell back to Retro when
+the full theme sheet was removed. The opt-in desktop widget sheet in
+`145510f` restored the affected controls. With the locally packed library
+and product `1dea3a37`, the measured styles matched across all 12
+theme and mode pairs. The checks included the settings help button,
+both tab states, search, glyph hover and favorite actions. The production
+browser suite and the independent React consumer also passed. This is
+local integration evidence. Published v0.6.3 lacks the new sheet.
+
 The candidate source requires a matching library package for delivery.
 Remaining consumers include Native settings and history compositions
 that use `uikit`, several static React compatibility component sheets,

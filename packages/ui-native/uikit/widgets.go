@@ -1,11 +1,10 @@
 package uikit
 
 import (
-	"fmt"
-
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
 type SelectOption = patterns.SelectOption
@@ -21,114 +20,29 @@ func SearchField(c *ui.Context, value *ui.Signal[string], label, placeholder str
 			s.BorderWidth(1), s.BorderColor(s.Palette.Border))
 }
 
-type FilterOption struct {
-	ID    string
-	Label string
-	Count int
-}
-
-func (k Kit) Filters(c *ui.Context, options []FilterOption, active *ui.Set[string], allLabel, clearLabel string) {
-	ui.Row().Style(s.Gap(6), s.Wrap(true)).Children(func() {
-		k.button(c, allLabel, "filterAction").OnClick(func() {
-			for _, option := range options {
-				active.Add(option.ID)
-			}
-		})
-		for _, option := range options {
-			label := option.Label
-			if option.Count >= 0 {
-				label = fmt.Sprintf("%s %d", label, option.Count)
-			}
-			selected := k.style("filterSelected")
-			k.button(c, label, "filter").Checked(func() bool { return active.Has(option.ID) }).
-				Style(widgetStatePaint(s.Checked, selected, s.Height(selected.Height))).
-				OnClick(func() { active.Toggle(option.ID) })
-		}
-		k.button(c, clearLabel, "filterAction").OnClick(func() { active.Clear() })
-	})
-}
-
-func (k Kit) MatchHighlight(_ *ui.Context, text, query string) {
-	if spans := patterns.HighlightSpans(text, query, k.style("mark")); spans != nil {
-		styledText(ui.Spans(spans), k.style("match"))
-	} else {
-		ui.Text(text)
-	}
-}
-
-func (k Kit) SearchHistory(c *ui.Context, entries []string, emptyLabel string, onSelect func(string)) {
-	panel := k.style("history")
-	paint(ui.Column().Style(s.Width(panel.Width), s.MarginTop(panel.Top)), panel).Children(func() {
-		if len(entries) == 0 {
-			style := k.style("historyEmpty")
-			paint(ui.Row().Style(s.Align(s.Center), s.Justify(s.Center), s.Height(style.Height)), style).
-				Children(func() { text(c, emptyLabel, style) })
-			return
-		}
-		style := k.style("historyItem")
-		symbol := k.style("historyIcon")
-		for _, entry := range entries {
-			row := paint(ui.ButtonBase().Label(entry).Style(s.Justify(s.Start), s.Height(style.Height), s.Gap(style.ColumnGap),
-				s.Cursor(s.CursorPointer)), style)
-			row.Children(func() {
-				ui.Icon(historyClock).Style(s.Width(symbol.Width), s.Height(symbol.Height), s.TextColor(styleColor(symbol.Text)), s.Opacity(symbol.Opacity))
-				text(c, entry, style)
-			})
-			row.OnClick(func() { onSelect(entry) })
-		}
-	})
-}
-
 func (k Kit) SettingsDisclosure(c *ui.Context, title string, open *ui.Signal[bool], content func()) {
 	k.Form().Disclosure(c, title, open, content)
 }
 
+func (k Kit) Feedback() *patterns.Feedback {
+	return patterns.NewFeedback(theme.FeedbackAppearance{TransitionMs: k.palette().TransitionMs,
+		Progress:        k.style("progress"),
+		ProgressMessage: k.style("progressMessage"),
+		ProgressLabel:   k.style("progressLabel"),
+		ProgressTrack:   k.style("progressTrack"),
+		ProgressFill:    k.style("progressFill"),
+		ProgressError:   k.style("progressError"),
+		ProgressClose:   k.style("progressClose"),
+		ProgressDone:    k.style("progressDone"),
+		ProgressStatus:  k.style("progressStatus"),
+		Toast:           k.style("toast"),
+	}, "", nil)
+}
+
 func (k Kit) ProgressToast(c *ui.Context, message string, progress float64, status string, dismiss func()) {
-	style := k.style("progress")
-	switch status {
-	case "error":
-		style = k.style("progressError")
-		progress = 0
-	case "done":
-		style = k.style("progressDone")
-		progress = 1
-	}
-	progress = min(1, max(0, progress))
-	ui.Overlay(func() {
-		card := paint(ui.Column().Style(s.Position(s.Absolute), s.Top(60), s.Right(16), s.Width(style.Width), s.Height(style.Height), s.Gap(6)), style)
-		card.Children(func() {
-			ui.Row().Style(s.Align(s.Center), s.Gap(8)).Children(func() {
-				text(c, message, k.style("progressMessage")).Style(s.Grow(1))
-				switch status {
-				case "error":
-					k.button(c, "×", "progressClose").Label("Dismiss").OnClick(dismiss)
-				case "done":
-					text(c, "✓", k.style("progressStatus"))
-				default:
-					text(c, fmt.Sprintf("%.0f%%", progress*100), k.style("progressLabel"))
-				}
-			})
-			track := k.style("progressTrack")
-			ui.Box().Style(s.Height(track.Height), s.Background(styleColor(track.Fill)), s.Radius(track.Radius)).Draw(func(p *ui.Painter, r ui.Rect) {
-				if progress > 0 {
-					r.W *= float32(progress)
-					p.Fill(r, styleColor(k.style("progressFill").Fill), track.Radius)
-				}
-			})
-		})
-	})
+	k.Feedback().ProgressToast(c, message, progress, status, "Dismiss", dismiss)
 }
-
-func (k Kit) Toast(c *ui.Context, message string) {
-	style := k.style("toast")
-	size := c.Size()
-	ui.Overlay(func() {
-		paint(ui.Row().Style(s.Position(s.Absolute), s.Top(60), s.Left(func() float32 { return (size.Get().Width - style.Width) / 2 }),
-			s.Width(style.Width), s.Height(style.Height), s.Align(s.Center), s.Justify(s.Center)), style).
-			Children(func() { text(c, message, style) })
-	})
-}
-
+func (k Kit) Toast(c *ui.Context, message string) { k.Feedback().Toast(c, message) }
 func (k Kit) Dialog(c *ui.Context, open *ui.Signal[bool], title, closeLabel string, busy func() bool, body func()) {
 	k.DialogView(c, open, DialogViewOptions{Title: title, CloseLabel: closeLabel, Busy: busy}, body, nil)
 }

@@ -15,11 +15,13 @@ import (
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/cardappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/charactersappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/dialogappearance"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/feedbackappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/fieldappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/formappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/inputsappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/menuappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/scrolldialogappearance"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/searchtoolsappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/tagsuggestionsappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/toolbarappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/viewerappearance"
@@ -27,12 +29,6 @@ import (
 
 //go:embed builtin-presets.json
 var paletteJSON []byte
-
-//go:embed builtin-search-compatibility-appearance.json
-var searchCompatibilityJSON []byte
-
-//go:embed builtin-feedback-appearance.json
-var feedbackJSON []byte
 
 type palette struct {
 	theme.Tokens
@@ -172,6 +168,47 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 				"settingsRangeTrack":   look.SliderTrack,
 				"settingsRangeThumb":   look.SliderThumb,
 				"settingsRangeFill":    look.SliderFill,
+			})
+		}
+	}
+	for name, modes := range feedbackappearance.Catalog() {
+		for mode, look := range modes {
+			add(name, mode, map[string]theme.WidgetStyle{
+				"progress":        look.Progress,
+				"progressMessage": look.ProgressMessage,
+				"progressLabel":   look.ProgressLabel,
+				"progressTrack":   look.ProgressTrack,
+				"progressFill":    look.ProgressFill,
+				"progressError":   look.ProgressError,
+				"progressClose":   look.ProgressClose,
+				"progressDone":    look.ProgressDone,
+				"progressStatus":  look.ProgressStatus,
+				"toast":           look.Toast,
+			})
+		}
+	}
+	for name, modes := range searchtoolsappearance.Catalog() {
+		for mode, look := range modes {
+			add(name, mode, map[string]theme.WidgetStyle{
+				"filter":             look.Filter,
+				"filterSelected":     look.FilterSelected,
+				"filterAction":       look.FilterAction,
+				"searchInput":        look.SearchInput,
+				"searchIcon":         look.SearchIcon,
+				"searchModes":        look.SearchModes,
+				"searchMode":         look.SearchMode,
+				"searchModeSelected": look.SearchModeSelected,
+				"searchModeIcon":     look.SearchModeIcon,
+				"searchModeLabel":    look.SearchModeLabel,
+				"searchSpinner":      look.SearchSpinner,
+				"searchError":        look.SearchError,
+				"searchCount":        look.SearchCount,
+				"searchClear":        look.SearchClear,
+				"match":              look.Match,
+				"history":            look.History,
+				"historyItem":        look.HistoryItem,
+				"historyIcon":        look.HistoryIcon,
+				"historyEmpty":       look.HistoryEmpty,
 			})
 		}
 	}
@@ -432,15 +469,6 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 				"historyActionCompactActiveHover": card.HistoryActionCompactActiveHover, "historyActionCompactActivePressed": card.HistoryActionCompactActivePressed,
 				"historyActionsCompactAnchor": card.HistoryActionsCompactAnchor,
 			})
-		}
-	}
-	for _, authored := range [][]byte{
-		searchCompatibilityJSON, feedbackJSON,
-	} {
-		for name, modes := range decode[map[string]theme.WidgetStyle](authored) {
-			for mode, widgets := range modes {
-				add(name, mode, widgets)
-			}
 		}
 	}
 	return catalog

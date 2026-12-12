@@ -49,3 +49,17 @@ func Apply(t *ui.Theme, tokens Tokens) {
 		t.Font = strings.Join(tokens.FontFamilies, ", ")
 	}
 }
+
+// Window returns a fresh root palette for a native window. Descendants can
+// override its appearance without changing the host or sibling windows.
+func Window(palette Tokens, dark bool) *ui.Theme {
+	appearance := ui.LightTheme()
+	if dark {
+		appearance = ui.DarkTheme()
+	}
+	Apply(appearance, palette)
+	appearance.Focus = appearance.Accent
+	appearance.SurfaceHover = appearance.Selection
+	appearance.SurfacePressed = appearance.Selection
+	return appearance
+}

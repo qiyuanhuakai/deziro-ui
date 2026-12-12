@@ -6,6 +6,5 @@ var (
 	icon         = glyphs.Load
 	chevronRight = icon("ChevronRight")
 	circleHelp   = icon("CircleHelp")
-	historyClock = icon("Clock")
 	closeIcon    = icon("X")
 )

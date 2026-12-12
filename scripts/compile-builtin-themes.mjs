@@ -122,11 +122,8 @@ for (const [family, compile, destination] of [
 ]) {
   const source = new URL(`../design/native-${family}-appearance.json`, import.meta.url);
   const appearance = compile(JSON.parse(readFileSync(source, "utf8")), recipes, family);
-  if (["privacy", "hotkey", "settings", "feedback", "switch", "header", "search", "search-compatibility", "card", "history-details", "media", "preview", "modal", "backup", "character", "select", "support"].includes(family)) {
-    widgetSources[family] = appearance;
-    continue;
-  }
-  writeNativeAppearance(destination ?? `builtin-${family}-appearance.json`, appearance);
+  if (destination) writeNativeAppearance(destination, appearance);
+  else widgetSources[family] = appearance;
 }
 
 const formParts = {
@@ -340,6 +337,39 @@ const inputsParts = {
   SliderThumb: ["support", "settingsRangeThumb"],
   SliderFill: ["support", "settingsRangeFill"],
 };
+const feedbackParts = {
+  Progress: ["feedback", "progress"],
+  ProgressMessage: ["feedback", "progressMessage"],
+  ProgressLabel: ["feedback", "progressLabel"],
+  ProgressTrack: ["feedback", "progressTrack"],
+  ProgressFill: ["feedback", "progressFill"],
+  ProgressError: ["feedback", "progressError"],
+  ProgressClose: ["feedback", "progressClose"],
+  ProgressDone: ["feedback", "progressDone"],
+  ProgressStatus: ["feedback", "progressStatus"],
+  Toast: ["feedback", "toast"],
+};
+const searchtoolsParts = {
+  Filter: ["search-compatibility", "filter"],
+  FilterSelected: ["search-compatibility", "filterSelected"],
+  FilterAction: ["search-compatibility", "filterAction"],
+  SearchInput: ["search-compatibility", "searchInput"],
+  SearchIcon: ["search-compatibility", "searchIcon"],
+  SearchModes: ["search-compatibility", "searchModes"],
+  SearchMode: ["search-compatibility", "searchMode"],
+  SearchModeSelected: ["search-compatibility", "searchModeSelected"],
+  SearchModeIcon: ["search-compatibility", "searchModeIcon"],
+  SearchModeLabel: ["search-compatibility", "searchModeLabel"],
+  SearchSpinner: ["search-compatibility", "searchSpinner"],
+  SearchError: ["search-compatibility", "searchError"],
+  SearchCount: ["search-compatibility", "searchCount"],
+  SearchClear: ["search-compatibility", "searchClear"],
+  Match: ["search-compatibility", "match"],
+  History: ["search-compatibility", "history"],
+  HistoryItem: ["search-compatibility", "historyItem"],
+  HistoryIcon: ["search-compatibility", "historyIcon"],
+  HistoryEmpty: ["search-compatibility", "historyEmpty"],
+};
 const viewerParts = {
   Panel: ["preview", "previewToolbar"],
   Title: ["preview", "previewToolbarTitle"],
@@ -427,6 +457,8 @@ const dialogStyles = {};
 const scrolldialogStyles = {};
 const charactersStyles = {};
 const inputsStyles = {};
+const feedbackStyles = {};
+const searchtoolsStyles = {};
 const viewers = {};
 const cards = {};
 const toolbars = {};
@@ -436,6 +468,8 @@ for (const id of recipes.keys()) {
   scrolldialogStyles[id] = {};
   charactersStyles[id] = {};
   inputsStyles[id] = {};
+  feedbackStyles[id] = {};
+  searchtoolsStyles[id] = {};
   viewers[id] = {};
   cards[id] = {};
   toolbars[id] = {};
@@ -446,6 +480,8 @@ for (const id of recipes.keys()) {
     scrolldialogStyles[id][mode] = { TransitionMs, ...takeParts(id, mode, scrolldialogParts) };
     charactersStyles[id][mode] = { TransitionMs, ...takeParts(id, mode, charactersParts) };
     inputsStyles[id][mode] = { TransitionMs, ...takeParts(id, mode, inputsParts) };
+    feedbackStyles[id][mode] = { TransitionMs, ...takeParts(id, mode, feedbackParts) };
+    searchtoolsStyles[id][mode] = { TransitionMs, ...takeParts(id, mode, searchtoolsParts) };
     const viewer = { TransitionMs, ...takeParts(id, mode, viewerParts) };
     viewer.Frame.BackdropTintPower = palette[id][mode].SystemBackdropTintPower ?? 0;
     viewers[id][mode] = viewer;
@@ -465,19 +501,17 @@ writeNativeAppearance("internal/dialogappearance/appearance.json", dialogStyles)
 writeNativeAppearance("internal/scrolldialogappearance/appearance.json", scrolldialogStyles);
 writeNativeAppearance("internal/charactersappearance/appearance.json", charactersStyles);
 writeNativeAppearance("internal/inputsappearance/appearance.json", inputsStyles);
+writeNativeAppearance("internal/feedbackappearance/appearance.json", feedbackStyles);
+writeNativeAppearance("internal/searchtoolsappearance/appearance.json", searchtoolsStyles);
 writeNativeAppearance("internal/viewerappearance/appearance.json", viewers);
 writeNativeAppearance("internal/cardappearance/appearance.json", cards);
 writeNativeAppearance("internal/toolbarappearance/appearance.json", toolbars);
 for (const [family, data] of Object.entries(widgetSources)) {
-  if (["switch", "settings", "hotkey", "privacy", "header", "search", "card", "card-actions", "history-details", "tag", "media", "preview", "modal", "backup", "character", "select", "support"].includes(family)) {
-    for (const modes of Object.values(data)) {
-      for (const parts of Object.values(modes)) {
-        if (Object.keys(parts).length) throw new Error("Unassigned " + family + " paint");
-      }
+  for (const modes of Object.values(data)) {
+    for (const parts of Object.values(modes)) {
+      if (Object.keys(parts).length) throw new Error("Unassigned " + family + " paint");
     }
-    continue;
   }
-  writeNativeAppearance("builtin-" + family + "-appearance.json", data);
 }
 writeNativeAppearance("internal/formappearance/appearance.json", forms);
 

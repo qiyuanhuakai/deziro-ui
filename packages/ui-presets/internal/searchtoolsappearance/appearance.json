@@ -1,7 +1,8 @@
 {
   "acrylic": {
     "light": {
-      "filter": {
+      "TransitionMs": 120,
+      "Filter": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -17,7 +18,7 @@
         "text": [55, 55, 55, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "filterSelected": {
+      "FilterSelected": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -32,7 +33,7 @@
           }
         ]
       },
-      "filterAction": {
+      "FilterAction": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -47,7 +48,7 @@
         "text": [55, 55, 55, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "searchInput": {
+      "SearchInput": {
         "padding": [8, 32, 8, 34],
         "opacity": 1,
         "size": 14,
@@ -62,12 +63,12 @@
         "text": [55, 55, 55, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "searchIcon": {
+      "SearchIcon": {
         "width": 14,
         "height": 14,
         "text": [112, 112, 112, 255]
       },
-      "searchModes": {
+      "SearchModes": {
         "borderWidth": 1,
         "padding": [2, 2, 2, 2],
         "opacity": 1,
@@ -77,7 +78,7 @@
         "fill": [128, 128, 128, 20],
         "border": [128, 128, 128, 26]
       },
-      "searchMode": {
+      "SearchMode": {
         "borderWidth": 1,
         "padding": [4, 8, 4, 8],
         "opacity": 1,
@@ -88,7 +89,7 @@
         "border": [0, 0, 0, 0],
         "text": [112, 112, 112, 255]
       },
-      "searchModeSelected": {
+      "SearchModeSelected": {
         "borderWidth": 1,
         "padding": [4, 8, 4, 8],
         "opacity": 1,
@@ -103,7 +104,7 @@
           }
         ]
       },
-      "searchModeIcon": {
+      "SearchModeIcon": {
         "size": 13,
         "weight": 700,
         "lineHeight": 1,
@@ -111,7 +112,7 @@
         "text": [0, 0, 0, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "searchModeLabel": {
+      "SearchModeLabel": {
         "size": 10,
         "weight": 400,
         "uppercase": false,
@@ -119,14 +120,14 @@
         "text": [112, 112, 112, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "searchSpinner": {
+      "SearchSpinner": {
         "width": 14,
         "height": 14,
         "borderWidth": 2,
         "radius": 50,
         "border": [72, 123, 219, 255]
       },
-      "searchError": {
+      "SearchError": {
         "size": 12,
         "weight": 400,
         "uppercase": false,
@@ -134,7 +135,7 @@
         "text": [220, 53, 69, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "searchCount": {
+      "SearchCount": {
         "size": 11,
         "weight": 400,
         "uppercase": false,
@@ -142,7 +143,7 @@
         "text": [112, 112, 112, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "searchClear": {
+      "SearchClear": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [2, 2, 2, 2],
@@ -158,14 +159,14 @@
         "text": [112, 112, 112, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "match": {
+      "Match": {
         "size": 16,
         "weight": 400,
         "uppercase": false,
         "text": [55, 55, 55, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "history": {
+      "History": {
         "borderWidth": 1,
         "padding": [0, 0, 0, 0],
         "opacity": 1,
@@ -180,7 +181,7 @@
           }
         ]
       },
-      "historyItem": {
+      "HistoryItem": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [6, 16, 6, 16],
@@ -195,13 +196,13 @@
         "text": [55, 55, 55, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "historyIcon": {
+      "HistoryIcon": {
         "width": 14,
         "height": 14,
         "opacity": 1,
         "text": [112, 112, 112, 255]
       },
-      "historyEmpty": {
+      "HistoryEmpty": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [8, 16, 8, 16],
@@ -217,7 +218,8 @@
       }
     },
     "dark": {
-      "filter": {
+      "TransitionMs": 120,
+      "Filter": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -233,7 +235,7 @@
         "text": [246, 247, 251, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "filterSelected": {
+      "FilterSelected": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -248,7 +250,7 @@
           }
         ]
       },
-      "filterAction": {
+      "FilterAction": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -263,7 +265,7 @@
         "text": [246, 247, 251, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "searchInput": {
+      "SearchInput": {
         "padding": [8, 32, 8, 34],
         "opacity": 1,
         "size": 14,
@@ -278,12 +280,12 @@
         "text": [246, 247, 251, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "searchIcon": {
+      "SearchIcon": {
         "width": 14,
         "height": 14,
         "text": [199, 204, 216, 255]
       },
-      "searchModes": {
+      "SearchModes": {
         "borderWidth": 1,
         "padding": [2, 2, 2, 2],
         "opacity": 1,
@@ -293,7 +295,7 @@
         "fill": [128, 128, 128, 20],
         "border": [128, 128, 128, 26]
       },
-      "searchMode": {
+      "SearchMode": {
         "borderWidth": 1,
         "padding": [4, 8, 4, 8],
         "opacity": 1,
@@ -304,7 +306,7 @@
         "border": [0, 0, 0, 0],
         "text": [199, 204, 216, 255]
       },
-      "searchModeSelected": {
+      "SearchModeSelected": {
         "borderWidth": 1,
         "padding": [4, 8, 4, 8],
         "opacity": 1,
@@ -319,7 +321,7 @@
           }
         ]
       },
-      "searchModeIcon": {
+      "SearchModeIcon": {
         "size": 13,
         "weight": 700,
         "lineHeight": 1,
@@ -327,7 +329,7 @@
         "text": [255, 255, 255, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "searchModeLabel": {
+      "SearchModeLabel": {
         "size": 10,
         "weight": 400,
         "uppercase": false,
@@ -335,14 +337,14 @@
         "text": [199, 204, 216, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "searchSpinner": {
+      "SearchSpinner": {
         "width": 14,
         "height": 14,
         "borderWidth": 2,
         "radius": 50,
         "border": [72, 123, 219, 255]
       },
-      "searchError": {
+      "SearchError": {
         "size": 12,
         "weight": 400,
         "uppercase": false,
@@ -350,7 +352,7 @@
         "text": [220, 53, 69, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "searchCount": {
+      "SearchCount": {
         "size": 11,
         "weight": 400,
         "uppercase": false,
@@ -358,7 +360,7 @@
         "text": [199, 204, 216, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "searchClear": {
+      "SearchClear": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [2, 2, 2, 2],
@@ -374,14 +376,14 @@
         "text": [199, 204, 216, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "match": {
+      "Match": {
         "size": 16,
         "weight": 400,
         "uppercase": false,
         "text": [246, 247, 251, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "history": {
+      "History": {
         "borderWidth": 1,
         "padding": [0, 0, 0, 0],
         "opacity": 1,
@@ -396,7 +398,7 @@
           }
         ]
       },
-      "historyItem": {
+      "HistoryItem": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [6, 16, 6, 16],
@@ -411,13 +413,13 @@
         "text": [246, 247, 251, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "historyIcon": {
+      "HistoryIcon": {
         "width": 14,
         "height": 14,
         "opacity": 1,
         "text": [199, 204, 216, 255]
       },
-      "historyEmpty": {
+      "HistoryEmpty": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [8, 16, 8, 16],
@@ -435,7 +437,8 @@
   },
   "macos": {
     "light": {
-      "filter": {
+      "TransitionMs": 120,
+      "Filter": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -462,7 +465,7 @@
         ],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "filterSelected": {
+      "FilterSelected": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -482,7 +485,7 @@
           }
         ]
       },
-      "filterAction": {
+      "FilterAction": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -508,7 +511,7 @@
         ],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchInput": {
+      "SearchInput": {
         "padding": [8, 32, 8, 34],
         "opacity": 1,
         "size": 14,
@@ -530,12 +533,12 @@
         ],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchIcon": {
+      "SearchIcon": {
         "width": 14,
         "height": 14,
         "text": [99, 99, 102, 255]
       },
-      "searchModes": {
+      "SearchModes": {
         "borderWidth": 1,
         "padding": [2, 2, 2, 2],
         "opacity": 1,
@@ -545,7 +548,7 @@
         "fill": [128, 128, 128, 20],
         "border": [128, 128, 128, 26]
       },
-      "searchMode": {
+      "SearchMode": {
         "borderWidth": 1,
         "padding": [4, 8, 4, 8],
         "opacity": 1,
@@ -556,7 +559,7 @@
         "border": [0, 0, 0, 0],
         "text": [99, 99, 102, 255]
       },
-      "searchModeSelected": {
+      "SearchModeSelected": {
         "borderWidth": 1,
         "padding": [4, 8, 4, 8],
         "opacity": 1,
@@ -565,7 +568,7 @@
         "border": [10, 132, 255, 255],
         "text": [0, 0, 0, 255]
       },
-      "searchModeIcon": {
+      "SearchModeIcon": {
         "size": 13,
         "weight": 700,
         "lineHeight": 1,
@@ -573,7 +576,7 @@
         "text": [0, 0, 0, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchModeLabel": {
+      "SearchModeLabel": {
         "size": 10,
         "weight": 400,
         "uppercase": false,
@@ -581,14 +584,14 @@
         "text": [99, 99, 102, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchSpinner": {
+      "SearchSpinner": {
         "width": 14,
         "height": 14,
         "borderWidth": 2,
         "radius": 50,
         "border": [10, 132, 255, 255]
       },
-      "searchError": {
+      "SearchError": {
         "size": 12,
         "weight": 400,
         "uppercase": false,
@@ -596,7 +599,7 @@
         "text": [220, 53, 69, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchCount": {
+      "SearchCount": {
         "size": 11,
         "weight": 400,
         "uppercase": false,
@@ -604,7 +607,7 @@
         "text": [99, 99, 102, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchClear": {
+      "SearchClear": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [2, 2, 2, 2],
@@ -620,14 +623,14 @@
         "text": [99, 99, 102, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "match": {
+      "Match": {
         "size": 16,
         "weight": 400,
         "uppercase": false,
         "text": [29, 29, 31, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "history": {
+      "History": {
         "borderWidth": 1,
         "padding": [0, 0, 0, 0],
         "opacity": 1,
@@ -642,7 +645,7 @@
           }
         ]
       },
-      "historyItem": {
+      "HistoryItem": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [6, 16, 6, 16],
@@ -657,13 +660,13 @@
         "text": [29, 29, 31, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "historyIcon": {
+      "HistoryIcon": {
         "width": 14,
         "height": 14,
         "opacity": 1,
         "text": [99, 99, 102, 255]
       },
-      "historyEmpty": {
+      "HistoryEmpty": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [8, 16, 8, 16],
@@ -679,7 +682,8 @@
       }
     },
     "dark": {
-      "filter": {
+      "TransitionMs": 120,
+      "Filter": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -706,7 +710,7 @@
         ],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "filterSelected": {
+      "FilterSelected": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -726,7 +730,7 @@
           }
         ]
       },
-      "filterAction": {
+      "FilterAction": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -752,7 +756,7 @@
         ],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchInput": {
+      "SearchInput": {
         "padding": [8, 32, 8, 34],
         "opacity": 1,
         "size": 14,
@@ -774,12 +778,12 @@
         ],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchIcon": {
+      "SearchIcon": {
         "width": 14,
         "height": 14,
         "text": [168, 171, 180, 255]
       },
-      "searchModes": {
+      "SearchModes": {
         "borderWidth": 1,
         "padding": [2, 2, 2, 2],
         "opacity": 1,
@@ -789,7 +793,7 @@
         "fill": [128, 128, 128, 20],
         "border": [128, 128, 128, 26]
       },
-      "searchMode": {
+      "SearchMode": {
         "borderWidth": 1,
         "padding": [4, 8, 4, 8],
         "opacity": 1,
@@ -800,7 +804,7 @@
         "border": [0, 0, 0, 0],
         "text": [168, 171, 180, 255]
       },
-      "searchModeSelected": {
+      "SearchModeSelected": {
         "borderWidth": 1,
         "padding": [4, 8, 4, 8],
         "opacity": 1,
@@ -809,7 +813,7 @@
         "border": [10, 132, 255, 255],
         "text": [255, 255, 255, 255]
       },
-      "searchModeIcon": {
+      "SearchModeIcon": {
         "size": 13,
         "weight": 700,
         "lineHeight": 1,
@@ -817,7 +821,7 @@
         "text": [255, 255, 255, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchModeLabel": {
+      "SearchModeLabel": {
         "size": 10,
         "weight": 400,
         "uppercase": false,
@@ -825,14 +829,14 @@
         "text": [168, 171, 180, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchSpinner": {
+      "SearchSpinner": {
         "width": 14,
         "height": 14,
         "borderWidth": 2,
         "radius": 50,
         "border": [10, 132, 255, 255]
       },
-      "searchError": {
+      "SearchError": {
         "size": 12,
         "weight": 400,
         "uppercase": false,
@@ -840,7 +844,7 @@
         "text": [220, 53, 69, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchCount": {
+      "SearchCount": {
         "size": 11,
         "weight": 400,
         "uppercase": false,
@@ -848,7 +852,7 @@
         "text": [168, 171, 180, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchClear": {
+      "SearchClear": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [2, 2, 2, 2],
@@ -864,14 +868,14 @@
         "text": [168, 171, 180, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "match": {
+      "Match": {
         "size": 16,
         "weight": 400,
         "uppercase": false,
         "text": [245, 245, 247, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "history": {
+      "History": {
         "borderWidth": 1,
         "padding": [0, 0, 0, 0],
         "opacity": 1,
@@ -886,7 +890,7 @@
           }
         ]
       },
-      "historyItem": {
+      "HistoryItem": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [6, 16, 6, 16],
@@ -901,13 +905,13 @@
         "text": [245, 245, 247, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "historyIcon": {
+      "HistoryIcon": {
         "width": 14,
         "height": 14,
         "opacity": 1,
         "text": [168, 171, 180, 255]
       },
-      "historyEmpty": {
+      "HistoryEmpty": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [8, 16, 8, 16],
@@ -925,7 +929,8 @@
   },
   "liquid-glass": {
     "light": {
-      "filter": {
+      "TransitionMs": 120,
+      "Filter": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -959,7 +964,7 @@
         ],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "filterSelected": {
+      "FilterSelected": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -986,7 +991,7 @@
           }
         ]
       },
-      "filterAction": {
+      "FilterAction": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -1019,7 +1024,7 @@
         ],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchInput": {
+      "SearchInput": {
         "padding": [8, 32, 8, 34],
         "opacity": 1,
         "size": 14,
@@ -1056,12 +1061,12 @@
         },
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchIcon": {
+      "SearchIcon": {
         "width": 14,
         "height": 14,
         "text": [99, 99, 102, 255]
       },
-      "searchModes": {
+      "SearchModes": {
         "borderWidth": 1,
         "padding": [2, 2, 2, 2],
         "opacity": 1,
@@ -1071,7 +1076,7 @@
         "fill": [128, 128, 128, 20],
         "border": [128, 128, 128, 26]
       },
-      "searchMode": {
+      "SearchMode": {
         "borderWidth": 1,
         "padding": [4, 8, 4, 8],
         "opacity": 1,
@@ -1082,7 +1087,7 @@
         "border": [0, 0, 0, 0],
         "text": [99, 99, 102, 255]
       },
-      "searchModeSelected": {
+      "SearchModeSelected": {
         "borderWidth": 1,
         "padding": [4, 8, 4, 8],
         "opacity": 1,
@@ -1091,7 +1096,7 @@
         "border": [10, 132, 255, 255],
         "text": [0, 0, 0, 255]
       },
-      "searchModeIcon": {
+      "SearchModeIcon": {
         "size": 13,
         "weight": 700,
         "lineHeight": 1,
@@ -1099,7 +1104,7 @@
         "text": [0, 0, 0, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchModeLabel": {
+      "SearchModeLabel": {
         "size": 10,
         "weight": 400,
         "uppercase": false,
@@ -1107,14 +1112,14 @@
         "text": [99, 99, 102, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchSpinner": {
+      "SearchSpinner": {
         "width": 14,
         "height": 14,
         "borderWidth": 2,
         "radius": 50,
         "border": [10, 132, 255, 255]
       },
-      "searchError": {
+      "SearchError": {
         "size": 12,
         "weight": 400,
         "uppercase": false,
@@ -1122,7 +1127,7 @@
         "text": [220, 53, 69, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchCount": {
+      "SearchCount": {
         "size": 11,
         "weight": 400,
         "uppercase": false,
@@ -1130,7 +1135,7 @@
         "text": [99, 99, 102, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchClear": {
+      "SearchClear": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [2, 2, 2, 2],
@@ -1146,14 +1151,14 @@
         "text": [99, 99, 102, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "match": {
+      "Match": {
         "size": 16,
         "weight": 400,
         "uppercase": false,
         "text": [29, 29, 31, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "history": {
+      "History": {
         "borderWidth": 1,
         "padding": [0, 0, 0, 0],
         "opacity": 1,
@@ -1193,7 +1198,7 @@
           }
         ]
       },
-      "historyItem": {
+      "HistoryItem": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [6, 16, 6, 16],
@@ -1208,13 +1213,13 @@
         "text": [29, 29, 31, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "historyIcon": {
+      "HistoryIcon": {
         "width": 14,
         "height": 14,
         "opacity": 1,
         "text": [99, 99, 102, 255]
       },
-      "historyEmpty": {
+      "HistoryEmpty": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [8, 16, 8, 16],
@@ -1230,7 +1235,8 @@
       }
     },
     "dark": {
-      "filter": {
+      "TransitionMs": 120,
+      "Filter": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -1264,7 +1270,7 @@
         ],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "filterSelected": {
+      "FilterSelected": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -1291,7 +1297,7 @@
           }
         ]
       },
-      "filterAction": {
+      "FilterAction": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -1324,7 +1330,7 @@
         ],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchInput": {
+      "SearchInput": {
         "padding": [8, 32, 8, 34],
         "opacity": 1,
         "size": 14,
@@ -1361,12 +1367,12 @@
         },
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchIcon": {
+      "SearchIcon": {
         "width": 14,
         "height": 14,
         "text": [161, 161, 166, 255]
       },
-      "searchModes": {
+      "SearchModes": {
         "borderWidth": 1,
         "padding": [2, 2, 2, 2],
         "opacity": 1,
@@ -1376,7 +1382,7 @@
         "fill": [128, 128, 128, 20],
         "border": [128, 128, 128, 26]
       },
-      "searchMode": {
+      "SearchMode": {
         "borderWidth": 1,
         "padding": [4, 8, 4, 8],
         "opacity": 1,
@@ -1387,7 +1393,7 @@
         "border": [0, 0, 0, 0],
         "text": [161, 161, 166, 255]
       },
-      "searchModeSelected": {
+      "SearchModeSelected": {
         "borderWidth": 1,
         "padding": [4, 8, 4, 8],
         "opacity": 1,
@@ -1396,7 +1402,7 @@
         "border": [10, 132, 255, 255],
         "text": [255, 255, 255, 255]
       },
-      "searchModeIcon": {
+      "SearchModeIcon": {
         "size": 13,
         "weight": 700,
         "lineHeight": 1,
@@ -1404,7 +1410,7 @@
         "text": [255, 255, 255, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchModeLabel": {
+      "SearchModeLabel": {
         "size": 10,
         "weight": 400,
         "uppercase": false,
@@ -1412,14 +1418,14 @@
         "text": [161, 161, 166, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchSpinner": {
+      "SearchSpinner": {
         "width": 14,
         "height": 14,
         "borderWidth": 2,
         "radius": 50,
         "border": [10, 132, 255, 255]
       },
-      "searchError": {
+      "SearchError": {
         "size": 12,
         "weight": 400,
         "uppercase": false,
@@ -1427,7 +1433,7 @@
         "text": [220, 53, 69, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchCount": {
+      "SearchCount": {
         "size": 11,
         "weight": 400,
         "uppercase": false,
@@ -1435,7 +1441,7 @@
         "text": [161, 161, 166, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchClear": {
+      "SearchClear": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [2, 2, 2, 2],
@@ -1451,14 +1457,14 @@
         "text": [161, 161, 166, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "match": {
+      "Match": {
         "size": 16,
         "weight": 400,
         "uppercase": false,
         "text": [245, 245, 247, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "history": {
+      "History": {
         "borderWidth": 1,
         "padding": [0, 0, 0, 0],
         "opacity": 1,
@@ -1546,7 +1552,7 @@
           }
         ]
       },
-      "historyItem": {
+      "HistoryItem": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [6, 16, 6, 16],
@@ -1561,13 +1567,13 @@
         "text": [245, 245, 247, 255],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "historyIcon": {
+      "HistoryIcon": {
         "width": 14,
         "height": 14,
         "opacity": 1,
         "text": [161, 161, 166, 255]
       },
-      "historyEmpty": {
+      "HistoryEmpty": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [8, 16, 8, 16],
@@ -1585,7 +1591,8 @@
   },
   "mica": {
     "light": {
-      "filter": {
+      "TransitionMs": 120,
+      "Filter": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -1601,7 +1608,7 @@
         "text": [55, 55, 55, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "filterSelected": {
+      "FilterSelected": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -1616,7 +1623,7 @@
           }
         ]
       },
-      "filterAction": {
+      "FilterAction": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -1631,7 +1638,7 @@
         "text": [55, 55, 55, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "searchInput": {
+      "SearchInput": {
         "padding": [8, 32, 8, 34],
         "opacity": 1,
         "size": 14,
@@ -1646,12 +1653,12 @@
         "text": [55, 55, 55, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "searchIcon": {
+      "SearchIcon": {
         "width": 14,
         "height": 14,
         "text": [112, 112, 112, 255]
       },
-      "searchModes": {
+      "SearchModes": {
         "borderWidth": 1,
         "padding": [2, 2, 2, 2],
         "opacity": 1,
@@ -1661,7 +1668,7 @@
         "fill": [128, 128, 128, 20],
         "border": [128, 128, 128, 26]
       },
-      "searchMode": {
+      "SearchMode": {
         "borderWidth": 1,
         "padding": [4, 8, 4, 8],
         "opacity": 1,
@@ -1672,7 +1679,7 @@
         "border": [0, 0, 0, 0],
         "text": [112, 112, 112, 255]
       },
-      "searchModeSelected": {
+      "SearchModeSelected": {
         "borderWidth": 1,
         "padding": [4, 8, 4, 8],
         "opacity": 1,
@@ -1687,7 +1694,7 @@
           }
         ]
       },
-      "searchModeIcon": {
+      "SearchModeIcon": {
         "size": 13,
         "weight": 700,
         "lineHeight": 1,
@@ -1695,7 +1702,7 @@
         "text": [0, 0, 0, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "searchModeLabel": {
+      "SearchModeLabel": {
         "size": 10,
         "weight": 400,
         "uppercase": false,
@@ -1703,14 +1710,14 @@
         "text": [112, 112, 112, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "searchSpinner": {
+      "SearchSpinner": {
         "width": 14,
         "height": 14,
         "borderWidth": 2,
         "radius": 50,
         "border": [72, 123, 219, 255]
       },
-      "searchError": {
+      "SearchError": {
         "size": 12,
         "weight": 400,
         "uppercase": false,
@@ -1718,7 +1725,7 @@
         "text": [220, 53, 69, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "searchCount": {
+      "SearchCount": {
         "size": 11,
         "weight": 400,
         "uppercase": false,
@@ -1726,7 +1733,7 @@
         "text": [112, 112, 112, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "searchClear": {
+      "SearchClear": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [2, 2, 2, 2],
@@ -1742,14 +1749,14 @@
         "text": [112, 112, 112, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "match": {
+      "Match": {
         "size": 16,
         "weight": 400,
         "uppercase": false,
         "text": [55, 55, 55, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "history": {
+      "History": {
         "borderWidth": 1,
         "padding": [0, 0, 0, 0],
         "opacity": 1,
@@ -1764,7 +1771,7 @@
           }
         ]
       },
-      "historyItem": {
+      "HistoryItem": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [6, 16, 6, 16],
@@ -1779,13 +1786,13 @@
         "text": [55, 55, 55, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "historyIcon": {
+      "HistoryIcon": {
         "width": 14,
         "height": 14,
         "opacity": 1,
         "text": [112, 112, 112, 255]
       },
-      "historyEmpty": {
+      "HistoryEmpty": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [8, 16, 8, 16],
@@ -1801,7 +1808,8 @@
       }
     },
     "dark": {
-      "filter": {
+      "TransitionMs": 120,
+      "Filter": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -1817,7 +1825,7 @@
         "text": [246, 247, 251, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "filterSelected": {
+      "FilterSelected": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -1832,7 +1840,7 @@
           }
         ]
       },
-      "filterAction": {
+      "FilterAction": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -1847,7 +1855,7 @@
         "text": [246, 247, 251, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "searchInput": {
+      "SearchInput": {
         "padding": [8, 32, 8, 34],
         "opacity": 1,
         "size": 14,
@@ -1862,12 +1870,12 @@
         "text": [246, 247, 251, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "searchIcon": {
+      "SearchIcon": {
         "width": 14,
         "height": 14,
         "text": [199, 204, 216, 255]
       },
-      "searchModes": {
+      "SearchModes": {
         "borderWidth": 1,
         "padding": [2, 2, 2, 2],
         "opacity": 1,
@@ -1877,7 +1885,7 @@
         "fill": [128, 128, 128, 20],
         "border": [128, 128, 128, 26]
       },
-      "searchMode": {
+      "SearchMode": {
         "borderWidth": 1,
         "padding": [4, 8, 4, 8],
         "opacity": 1,
@@ -1888,7 +1896,7 @@
         "border": [0, 0, 0, 0],
         "text": [199, 204, 216, 255]
       },
-      "searchModeSelected": {
+      "SearchModeSelected": {
         "borderWidth": 1,
         "padding": [4, 8, 4, 8],
         "opacity": 1,
@@ -1903,7 +1911,7 @@
           }
         ]
       },
-      "searchModeIcon": {
+      "SearchModeIcon": {
         "size": 13,
         "weight": 700,
         "lineHeight": 1,
@@ -1911,7 +1919,7 @@
         "text": [255, 255, 255, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "searchModeLabel": {
+      "SearchModeLabel": {
         "size": 10,
         "weight": 400,
         "uppercase": false,
@@ -1919,14 +1927,14 @@
         "text": [199, 204, 216, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "searchSpinner": {
+      "SearchSpinner": {
         "width": 14,
         "height": 14,
         "borderWidth": 2,
         "radius": 50,
         "border": [72, 123, 219, 255]
       },
-      "searchError": {
+      "SearchError": {
         "size": 12,
         "weight": 400,
         "uppercase": false,
@@ -1934,7 +1942,7 @@
         "text": [220, 53, 69, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "searchCount": {
+      "SearchCount": {
         "size": 11,
         "weight": 400,
         "uppercase": false,
@@ -1942,7 +1950,7 @@
         "text": [199, 204, 216, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "searchClear": {
+      "SearchClear": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [2, 2, 2, 2],
@@ -1958,14 +1966,14 @@
         "text": [199, 204, 216, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "match": {
+      "Match": {
         "size": 16,
         "weight": 400,
         "uppercase": false,
         "text": [246, 247, 251, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "history": {
+      "History": {
         "borderWidth": 1,
         "padding": [0, 0, 0, 0],
         "opacity": 1,
@@ -1980,7 +1988,7 @@
           }
         ]
       },
-      "historyItem": {
+      "HistoryItem": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [6, 16, 6, 16],
@@ -1995,13 +2003,13 @@
         "text": [246, 247, 251, 255],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif"
       },
-      "historyIcon": {
+      "HistoryIcon": {
         "width": 14,
         "height": 14,
         "opacity": 1,
         "text": [199, 204, 216, 255]
       },
-      "historyEmpty": {
+      "HistoryEmpty": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [8, 16, 8, 16],
@@ -2019,7 +2027,8 @@
   },
   "retro": {
     "light": {
-      "filter": {
+      "TransitionMs": 120,
+      "Filter": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -2041,7 +2050,7 @@
         ],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
       },
-      "filterSelected": {
+      "FilterSelected": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -2057,7 +2066,7 @@
           }
         ]
       },
-      "filterAction": {
+      "FilterAction": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -2078,7 +2087,7 @@
         ],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
       },
-      "searchInput": {
+      "SearchInput": {
         "padding": [8, 32, 8, 34],
         "opacity": 1,
         "size": 14,
@@ -2093,12 +2102,12 @@
         "text": [55, 55, 55, 255],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
       },
-      "searchIcon": {
+      "SearchIcon": {
         "width": 14,
         "height": 14,
         "text": [112, 112, 112, 255]
       },
-      "searchModes": {
+      "SearchModes": {
         "borderWidth": 1,
         "padding": [2, 2, 2, 2],
         "opacity": 1,
@@ -2108,7 +2117,7 @@
         "fill": [128, 128, 128, 20],
         "border": [128, 128, 128, 26]
       },
-      "searchMode": {
+      "SearchMode": {
         "borderWidth": 1,
         "padding": [4, 8, 4, 8],
         "opacity": 1,
@@ -2119,7 +2128,7 @@
         "border": [0, 0, 0, 0],
         "text": [112, 112, 112, 255]
       },
-      "searchModeSelected": {
+      "SearchModeSelected": {
         "borderWidth": 1,
         "padding": [4, 8, 4, 8],
         "opacity": 1,
@@ -2128,7 +2137,7 @@
         "border": [72, 123, 219, 255],
         "text": [0, 0, 0, 255]
       },
-      "searchModeIcon": {
+      "SearchModeIcon": {
         "size": 13,
         "weight": 700,
         "lineHeight": 1,
@@ -2136,7 +2145,7 @@
         "text": [0, 0, 0, 255],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
       },
-      "searchModeLabel": {
+      "SearchModeLabel": {
         "size": 10,
         "weight": 400,
         "uppercase": false,
@@ -2144,14 +2153,14 @@
         "text": [112, 112, 112, 255],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
       },
-      "searchSpinner": {
+      "SearchSpinner": {
         "width": 14,
         "height": 14,
         "borderWidth": 2,
         "radius": 50,
         "border": [72, 123, 219, 255]
       },
-      "searchError": {
+      "SearchError": {
         "size": 12,
         "weight": 400,
         "uppercase": false,
@@ -2159,7 +2168,7 @@
         "text": [220, 53, 69, 255],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
       },
-      "searchCount": {
+      "SearchCount": {
         "size": 11,
         "weight": 400,
         "uppercase": false,
@@ -2167,7 +2176,7 @@
         "text": [112, 112, 112, 255],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
       },
-      "searchClear": {
+      "SearchClear": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [2, 2, 2, 2],
@@ -2183,14 +2192,14 @@
         "text": [112, 112, 112, 255],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
       },
-      "match": {
+      "Match": {
         "size": 16,
         "weight": 400,
         "uppercase": false,
         "text": [55, 55, 55, 255],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
       },
-      "history": {
+      "History": {
         "borderWidth": 1,
         "padding": [0, 0, 0, 0],
         "opacity": 1,
@@ -2205,7 +2214,7 @@
           }
         ]
       },
-      "historyItem": {
+      "HistoryItem": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [6, 16, 6, 16],
@@ -2220,13 +2229,13 @@
         "text": [55, 55, 55, 255],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
       },
-      "historyIcon": {
+      "HistoryIcon": {
         "width": 14,
         "height": 14,
         "opacity": 1,
         "text": [112, 112, 112, 255]
       },
-      "historyEmpty": {
+      "HistoryEmpty": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [8, 16, 8, 16],
@@ -2242,7 +2251,8 @@
       }
     },
     "dark": {
-      "filter": {
+      "TransitionMs": 120,
+      "Filter": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -2264,7 +2274,7 @@
         ],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
       },
-      "filterSelected": {
+      "FilterSelected": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -2280,7 +2290,7 @@
           }
         ]
       },
-      "filterAction": {
+      "FilterAction": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -2301,7 +2311,7 @@
         ],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
       },
-      "searchInput": {
+      "SearchInput": {
         "padding": [8, 32, 8, 34],
         "opacity": 1,
         "size": 14,
@@ -2316,12 +2326,12 @@
         "text": [237, 237, 237, 255],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
       },
-      "searchIcon": {
+      "SearchIcon": {
         "width": 14,
         "height": 14,
         "text": [160, 160, 160, 255]
       },
-      "searchModes": {
+      "SearchModes": {
         "borderWidth": 1,
         "padding": [2, 2, 2, 2],
         "opacity": 1,
@@ -2331,7 +2341,7 @@
         "fill": [128, 128, 128, 20],
         "border": [128, 128, 128, 26]
       },
-      "searchMode": {
+      "SearchMode": {
         "borderWidth": 1,
         "padding": [4, 8, 4, 8],
         "opacity": 1,
@@ -2342,7 +2352,7 @@
         "border": [0, 0, 0, 0],
         "text": [160, 160, 160, 255]
       },
-      "searchModeSelected": {
+      "SearchModeSelected": {
         "borderWidth": 1,
         "padding": [4, 8, 4, 8],
         "opacity": 1,
@@ -2351,7 +2361,7 @@
         "border": [72, 123, 219, 255],
         "text": [255, 255, 255, 255]
       },
-      "searchModeIcon": {
+      "SearchModeIcon": {
         "size": 13,
         "weight": 700,
         "lineHeight": 1,
@@ -2359,7 +2369,7 @@
         "text": [255, 255, 255, 255],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
       },
-      "searchModeLabel": {
+      "SearchModeLabel": {
         "size": 10,
         "weight": 400,
         "uppercase": false,
@@ -2367,14 +2377,14 @@
         "text": [160, 160, 160, 255],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
       },
-      "searchSpinner": {
+      "SearchSpinner": {
         "width": 14,
         "height": 14,
         "borderWidth": 2,
         "radius": 50,
         "border": [72, 123, 219, 255]
       },
-      "searchError": {
+      "SearchError": {
         "size": 12,
         "weight": 400,
         "uppercase": false,
@@ -2382,7 +2392,7 @@
         "text": [220, 53, 69, 255],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
       },
-      "searchCount": {
+      "SearchCount": {
         "size": 11,
         "weight": 400,
         "uppercase": false,
@@ -2390,7 +2400,7 @@
         "text": [160, 160, 160, 255],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
       },
-      "searchClear": {
+      "SearchClear": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [2, 2, 2, 2],
@@ -2406,14 +2416,14 @@
         "text": [160, 160, 160, 255],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
       },
-      "match": {
+      "Match": {
         "size": 16,
         "weight": 400,
         "uppercase": false,
         "text": [237, 237, 237, 255],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
       },
-      "history": {
+      "History": {
         "borderWidth": 1,
         "padding": [0, 0, 0, 0],
         "opacity": 1,
@@ -2428,7 +2438,7 @@
           }
         ]
       },
-      "historyItem": {
+      "HistoryItem": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [6, 16, 6, 16],
@@ -2443,13 +2453,13 @@
         "text": [237, 237, 237, 255],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif"
       },
-      "historyIcon": {
+      "HistoryIcon": {
         "width": 14,
         "height": 14,
         "opacity": 1,
         "text": [160, 160, 160, 255]
       },
-      "historyEmpty": {
+      "HistoryEmpty": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [8, 16, 8, 16],
@@ -2467,7 +2477,8 @@
   },
   "scifi": {
     "light": {
-      "filter": {
+      "TransitionMs": 120,
+      "Filter": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -2489,7 +2500,7 @@
         ],
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "filterSelected": {
+      "FilterSelected": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -2509,7 +2520,7 @@
           }
         ]
       },
-      "filterAction": {
+      "FilterAction": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -2530,7 +2541,7 @@
         ],
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchInput": {
+      "SearchInput": {
         "padding": [8, 32, 8, 34],
         "opacity": 1,
         "size": 14,
@@ -2545,12 +2556,12 @@
         "text": [10, 39, 70, 255],
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchIcon": {
+      "SearchIcon": {
         "width": 14,
         "height": 14,
         "text": [63, 109, 149, 255]
       },
-      "searchModes": {
+      "SearchModes": {
         "borderWidth": 1,
         "padding": [2, 2, 2, 2],
         "opacity": 1,
@@ -2560,7 +2571,7 @@
         "fill": [128, 128, 128, 20],
         "border": [128, 128, 128, 26]
       },
-      "searchMode": {
+      "SearchMode": {
         "borderWidth": 1,
         "padding": [4, 8, 4, 8],
         "opacity": 1,
@@ -2571,7 +2582,7 @@
         "border": [0, 0, 0, 0],
         "text": [63, 109, 149, 255]
       },
-      "searchModeSelected": {
+      "SearchModeSelected": {
         "borderWidth": 1,
         "padding": [4, 8, 4, 8],
         "opacity": 1,
@@ -2580,7 +2591,7 @@
         "border": [45, 233, 184, 255],
         "text": [0, 0, 0, 255]
       },
-      "searchModeIcon": {
+      "SearchModeIcon": {
         "size": 13,
         "weight": 700,
         "lineHeight": 1,
@@ -2588,7 +2599,7 @@
         "text": [0, 0, 0, 255],
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchModeLabel": {
+      "SearchModeLabel": {
         "size": 10,
         "weight": 400,
         "uppercase": false,
@@ -2596,14 +2607,14 @@
         "text": [63, 109, 149, 255],
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchSpinner": {
+      "SearchSpinner": {
         "width": 14,
         "height": 14,
         "borderWidth": 2,
         "radius": 50,
         "border": [45, 233, 184, 255]
       },
-      "searchError": {
+      "SearchError": {
         "size": 12,
         "weight": 400,
         "uppercase": false,
@@ -2611,7 +2622,7 @@
         "text": [220, 53, 69, 255],
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchCount": {
+      "SearchCount": {
         "size": 11,
         "weight": 400,
         "uppercase": false,
@@ -2619,7 +2630,7 @@
         "text": [63, 109, 149, 255],
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchClear": {
+      "SearchClear": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [2, 2, 2, 2],
@@ -2635,14 +2646,14 @@
         "text": [63, 109, 149, 255],
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "match": {
+      "Match": {
         "size": 16,
         "weight": 400,
         "uppercase": false,
         "text": [10, 39, 70, 255],
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "history": {
+      "History": {
         "borderWidth": 1,
         "padding": [0, 0, 0, 0],
         "opacity": 1,
@@ -2657,7 +2668,7 @@
           }
         ]
       },
-      "historyItem": {
+      "HistoryItem": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [6, 16, 6, 16],
@@ -2672,13 +2683,13 @@
         "text": [10, 39, 70, 255],
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "historyIcon": {
+      "HistoryIcon": {
         "width": 14,
         "height": 14,
         "opacity": 1,
         "text": [63, 109, 149, 255]
       },
-      "historyEmpty": {
+      "HistoryEmpty": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [8, 16, 8, 16],
@@ -2694,7 +2705,8 @@
       }
     },
     "dark": {
-      "filter": {
+      "TransitionMs": 120,
+      "Filter": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -2716,7 +2728,7 @@
         ],
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "filterSelected": {
+      "FilterSelected": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -2736,7 +2748,7 @@
           }
         ]
       },
-      "filterAction": {
+      "FilterAction": {
         "borderWidth": 1,
         "padding": [4, 10, 4, 10],
         "opacity": 1,
@@ -2757,7 +2769,7 @@
         ],
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchInput": {
+      "SearchInput": {
         "padding": [8, 32, 8, 34],
         "opacity": 1,
         "size": 14,
@@ -2772,12 +2784,12 @@
         "text": [220, 251, 255, 255],
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchIcon": {
+      "SearchIcon": {
         "width": 14,
         "height": 14,
         "text": [127, 197, 223, 255]
       },
-      "searchModes": {
+      "SearchModes": {
         "borderWidth": 1,
         "padding": [2, 2, 2, 2],
         "opacity": 1,
@@ -2787,7 +2799,7 @@
         "fill": [128, 128, 128, 20],
         "border": [128, 128, 128, 26]
       },
-      "searchMode": {
+      "SearchMode": {
         "borderWidth": 1,
         "padding": [4, 8, 4, 8],
         "opacity": 1,
@@ -2798,7 +2810,7 @@
         "border": [0, 0, 0, 0],
         "text": [127, 197, 223, 255]
       },
-      "searchModeSelected": {
+      "SearchModeSelected": {
         "borderWidth": 1,
         "padding": [4, 8, 4, 8],
         "opacity": 1,
@@ -2807,7 +2819,7 @@
         "border": [45, 233, 255, 255],
         "text": [255, 255, 255, 255]
       },
-      "searchModeIcon": {
+      "SearchModeIcon": {
         "size": 13,
         "weight": 700,
         "lineHeight": 1,
@@ -2815,7 +2827,7 @@
         "text": [255, 255, 255, 255],
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchModeLabel": {
+      "SearchModeLabel": {
         "size": 10,
         "weight": 400,
         "uppercase": false,
@@ -2823,14 +2835,14 @@
         "text": [127, 197, 223, 255],
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchSpinner": {
+      "SearchSpinner": {
         "width": 14,
         "height": 14,
         "borderWidth": 2,
         "radius": 50,
         "border": [45, 233, 255, 255]
       },
-      "searchError": {
+      "SearchError": {
         "size": 12,
         "weight": 400,
         "uppercase": false,
@@ -2838,7 +2850,7 @@
         "text": [220, 53, 69, 255],
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchCount": {
+      "SearchCount": {
         "size": 11,
         "weight": 400,
         "uppercase": false,
@@ -2846,7 +2858,7 @@
         "text": [127, 197, 223, 255],
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "searchClear": {
+      "SearchClear": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [2, 2, 2, 2],
@@ -2862,14 +2874,14 @@
         "text": [127, 197, 223, 255],
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "match": {
+      "Match": {
         "size": 16,
         "weight": 400,
         "uppercase": false,
         "text": [220, 251, 255, 255],
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "history": {
+      "History": {
         "borderWidth": 1,
         "padding": [0, 0, 0, 0],
         "opacity": 1,
@@ -2884,7 +2896,7 @@
           }
         ]
       },
-      "historyItem": {
+      "HistoryItem": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [6, 16, 6, 16],
@@ -2899,13 +2911,13 @@
         "text": [220, 251, 255, 255],
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif"
       },
-      "historyIcon": {
+      "HistoryIcon": {
         "width": 14,
         "height": 14,
         "opacity": 1,
         "text": [127, 197, 223, 255]
       },
-      "historyEmpty": {
+      "HistoryEmpty": {
         "borderWidth": 0,
         "radius": 0,
         "padding": [8, 16, 8, 16],

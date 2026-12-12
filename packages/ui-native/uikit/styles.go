@@ -82,15 +82,7 @@ func (k Kit) Apply(c *ui.Context) {
 
 // ApplyAppearance sets the theme used by the window's native components.
 func ApplyAppearance(c *ui.Context, palette theme.Tokens, dark bool) {
-	appearance := ui.LightTheme()
-	if dark {
-		appearance = ui.DarkTheme()
-	}
-	theme.Apply(appearance, palette)
-	appearance.Focus = appearance.Accent
-	appearance.SurfaceHover = appearance.Selection
-	appearance.SurfacePressed = appearance.Selection
-	c.SetTheme(appearance)
+	c.SetTheme(theme.Window(palette, dark))
 }
 
 func (k Kit) style(widget string) theme.WidgetStyle {

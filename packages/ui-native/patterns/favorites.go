@@ -1,35 +1,37 @@
-package uikit
+// SPDX-License-Identifier: MIT
+
+package patterns
 
 import (
 	"time"
 
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
-	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/widgetpaint"
 )
 
-type EmojiFavoritesOptions struct {
-	ContentWidth                              func() float32
-	Count                                     func() int
+type FavoritesOptions struct {
+	ContentWidth                                 func() float32
+	Count                                        func() int
 	Label, AddLabel, EmptyTitle, Hint, EmptyHint string
-	Status                                    func() string
-	DropLabel                                 string
-	Disabled, Dragging                        func() bool
-	OnAdd                                     func()
-	OnDrop                                    func([]string)
-	Item                                      func(c *ui.Context, index int, width float32)
+	Status                                       func() string
+	DropLabel                                    string
+	Disabled, Dragging                           func() bool
+	OnAdd                                        func()
+	OnDrop                                       func([]string)
+	Item                                         func(c *ui.Context, index int, width float32)
 }
 
-// EmojiFavorites draws a scrollable favorite gallery with an add tile and local file drop feedback.
-func (k Kit) EmojiFavorites(c *ui.Context, list *patterns.VirtualListState, options EmojiFavoritesOptions) {
-	content, grid := k.style("emojiContent"), k.style("emojiFavoriteGrid")
+// Favorites draws a scrollable favorite gallery with an add tile and local file drop feedback.
+func (k *Characters) Favorites(c *ui.Context, list *VirtualListState, options FavoritesOptions) {
+	content, grid := k.look.Content, k.look.FavoriteGrid
 	disabled := func() bool { return options.Disabled != nil && options.Disabled() }
 	over := ui.NewSignal(false)
 	dragging := func() bool {
 		return !disabled() && (over.Get() || options.Dragging != nil && options.Dragging())
 	}
 	type layout struct {
-		cellWidth, gap float32
+		cellWidth, gap       float32
 		columns, rows, total int
 	}
 	current := ui.NewMemo(func() layout {
@@ -55,7 +57,7 @@ func (k Kit) EmojiFavorites(c *ui.Context, list *patterns.VirtualListState, opti
 		})
 	}
 	zone.Children(func() {
-		patterns.VirtualList(list, patterns.VirtualListOptions{
+		VirtualList(list, VirtualListOptions{
 			Label: options.Label,
 			Items: func() []any {
 				rowCount := current.Get().rows
@@ -78,7 +80,7 @@ func (k Kit) EmojiFavorites(c *ui.Context, list *patterns.VirtualListState, opti
 					}
 					if index == layout.rows {
 						margin := max(0, content.RowGap-layout.gap) + grid.Padding[2]
-						k.emojiFavoritesMessage(c, options, layout.total-1, margin)
+						k.favoritesMessage(c, options, layout.total-1, margin)
 						return
 					}
 					start := index * layout.columns
@@ -90,7 +92,7 @@ func (k Kit) EmojiFavorites(c *ui.Context, list *patterns.VirtualListState, opti
 					line.Children(func() {
 						for index := start; index < end; index++ {
 							if index == 0 {
-								k.EmojiAddTile(c, options.AddLabel, layout.cellWidth, disabled).OnClick(options.OnAdd)
+								k.AddTile(c, options.AddLabel, layout.cellWidth, disabled).OnClick(options.OnAdd)
 							} else if options.Item != nil {
 								options.Item(c, index-1, layout.cellWidth)
 							}
@@ -104,17 +106,17 @@ func (k Kit) EmojiFavorites(c *ui.Context, list *patterns.VirtualListState, opti
 		})
 		list.List.Style(s.Padding(content.Padding[0], content.Padding[1:]...), s.Gap(func() float32 { return current.Get().gap }))
 		ui.Show(dragging, func() {
-			style := k.style("emojiFavoriteDrop")
+			style := k.look.FavoriteDrop
 			box := ui.Box().Style(s.Position(s.Absolute), s.Left(4), s.Right(4), s.Top(4), s.Bottom(4),
 				s.Align(s.Center), s.Justify(s.Center)).PassThrough(true)
-			paint(box, style).Children(func() {
-				text(c, options.DropLabel, style).Style(s.TextAlign(s.Center), s.Wrap(true)).PassThrough(true)
+			widgetpaint.Paint(box, style).Children(func() {
+				formText(c, options.DropLabel, style).Style(s.TextAlign(s.Center), s.Wrap(true)).PassThrough(true)
 			})
 		})
 	})
 }
 
-func (k Kit) emojiFavoritesMessage(c *ui.Context, options EmojiFavoritesOptions, count int, margin float32) {
+func (k *Characters) favoritesMessage(c *ui.Context, options FavoritesOptions, count int, margin float32) {
 	status := ""
 	if options.Status != nil {
 		status = options.Status()
@@ -124,26 +126,26 @@ func (k Kit) emojiFavoritesMessage(c *ui.Context, options EmojiFavoritesOptions,
 		hint = options.EmptyHint
 	}
 	if status == "" && count == 0 && options.EmptyTitle != "" {
-		panel, title, description := k.style("emojiFavoriteEmpty"), k.style("emojiFavoriteEmptyTitle"), k.style("emojiFavoriteEmptyHint")
-		paint(ui.Column().Style(s.Width(s.Fill), s.Margin(margin, 0, 0), s.Align(s.Center), s.Gap(panel.RowGap)), panel).Children(func() {
-			paint(text(c, options.EmptyTitle, title).Style(s.TextAlign(s.Center), s.Wrap(true)), title)
-			paint(text(c, hint, description).Style(s.MaxWidth(description.Width), s.TextAlign(s.Center), s.Wrap(true)), description)
+		panel, title, description := k.look.FavoriteEmpty, k.look.FavoriteEmptyTitle, k.look.FavoriteEmptyHint
+		widgetpaint.Paint(ui.Column().Style(s.Width(s.Fill), s.Margin(margin, 0, 0), s.Align(s.Center), s.Gap(panel.RowGap)), panel).Children(func() {
+			widgetpaint.Paint(formText(c, options.EmptyTitle, title).Style(s.TextAlign(s.Center), s.Wrap(true)), title)
+			widgetpaint.Paint(formText(c, hint, description).Style(s.MaxWidth(description.Width), s.TextAlign(s.Center), s.Wrap(true)), description)
 		})
 		return
 	}
 	if status != "" {
 		hint = status
 	}
-	style := k.style("emojiFavoriteTip")
-	paint(text(c, hint, style).Style(s.Width(s.Fill), s.Margin(margin+style.MarginTop, 0, 0), s.TextAlign(s.Center), s.Wrap(true)), style)
+	style := k.look.FavoriteTip
+	widgetpaint.Paint(formText(c, hint, style).Style(s.Width(s.Fill), s.Margin(margin+style.MarginTop, 0, 0), s.TextAlign(s.Center), s.Wrap(true)), style)
 }
 
-func (k Kit) emojiFavoriteFrame(c *ui.Context, width float32, draw func(ui.Element, float32)) {
-	style := k.style("emojiFavoriteFrame")
+func (k *Characters) favoriteFrame(c *ui.Context, width float32, draw func(ui.Element, float32)) {
+	style := k.look.FavoriteFrame
 	cell := max(1, width-style.Padding[1]-style.Padding[3]-2*style.BorderWidth)
 	height := cell + style.Padding[0] + style.Padding[2] + 2*style.BorderWidth
-	lift := s.Of(s.BorderColor(styleColor(k.style("emojiFavoriteTile").Border)), s.Y(-2))
+	lift := s.Of(s.BorderColor(widgetpaint.Color(k.look.FavoriteTile.Border)), s.Y(-2))
 	frame := ui.Box().Style(s.Width(width), s.Height(height), s.Hover(lift), s.FocusWithin(lift),
 		ui.Animate(&ui.Transition{Animation: ui.Animation{Duration: 100 * time.Millisecond}, Colors: true, Pose: true}))
-	paint(frame, style).Children(func() { draw(frame, cell) })
+	widgetpaint.Paint(frame, style).Children(func() { draw(frame, cell) })
 }

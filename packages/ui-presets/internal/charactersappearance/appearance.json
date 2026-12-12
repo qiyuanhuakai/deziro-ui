@@ -1,7 +1,8 @@
 {
   "acrylic": {
     "light": {
-      "emojiTabs": {
+      "TransitionMs": 120,
+      "Tabs": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -10,7 +11,7 @@
         "columnGap": 6,
         "border": [55, 55, 55, 255]
       },
-      "emojiTab": {
+      "Tab": {
         "opacity": 1,
         "padding": [6, 6, 6, 6],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -31,7 +32,7 @@
         "fill": [255, 255, 255, 82],
         "border": [130, 130, 130, 51]
       },
-      "emojiTabActive": {
+      "TabActive": {
         "opacity": 1,
         "padding": [6, 6, 6, 6],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -52,14 +53,14 @@
         "fill": [72, 123, 219, 255],
         "border": [72, 123, 219, 255]
       },
-      "emojiContent": {
+      "Content": {
         "padding": [4, 4, 4, 4],
         "rowGap": 12
       },
-      "emojiGroup": {
+      "Group": {
         "rowGap": 6
       },
-      "emojiGroupTitle": {
+      "GroupTitle": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "borderWidths": [0, 0, 2, 0],
@@ -74,10 +75,10 @@
         "border": [0, 0, 0, 0],
         "text": [55, 55, 55, 255]
       },
-      "emojiGrid": {
+      "Grid": {
         "columnGap": 6
       },
-      "emojiTile": {
+      "Tile": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -91,7 +92,7 @@
         "radius": 6,
         "text": [55, 55, 55, 255]
       },
-      "emojiTileHover": {
+      "TileHover": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -99,7 +100,7 @@
         "padding": [0, 0, 0, 0],
         "radius": 6
       },
-      "emojiTilePressed": {
+      "TilePressed": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -107,7 +108,7 @@
         "padding": [0, 0, 0, 0],
         "radius": 6
       },
-      "emojiAddTile": {
+      "AddTile": {
         "borderWidth": 2,
         "dashed": true,
         "opacity": 1,
@@ -123,7 +124,7 @@
         "border": [0, 0, 0, 0],
         "text": [55, 55, 55, 255]
       },
-      "emojiAddTileHover": {
+      "AddTileHover": {
         "borderWidth": 2,
         "dashed": true,
         "opacity": 1,
@@ -132,7 +133,7 @@
         "fill": [0, 0, 0, 0],
         "border": [72, 123, 219, 255]
       },
-      "emojiFavoriteTile": {
+      "FavoriteTile": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 1,
         "opacity": 1,
@@ -140,7 +141,7 @@
         "radius": 6,
         "border": [0, 0, 0, 0]
       },
-      "emojiFavoriteRemove": {
+      "FavoriteRemove": {
         "fill": [0, 0, 0, 217],
         "border": [255, 255, 255, 31],
         "borderWidth": 1,
@@ -154,7 +155,7 @@
           }
         ]
       },
-      "emojiFavoriteFrame": {
+      "FavoriteFrame": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -162,11 +163,11 @@
         "opacity": 1,
         "padding": [3, 3, 1, 3]
       },
-      "emojiFavoriteGrid": {
+      "FavoriteGrid": {
         "columnGap": 8,
         "padding": [4, 0, 4, 0]
       },
-      "emojiFavoriteTip": {
+      "FavoriteTip": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -180,7 +181,7 @@
         "border": [112, 112, 112, 255],
         "text": [112, 112, 112, 255]
       },
-      "emojiFavoriteEmpty": {
+      "FavoriteEmpty": {
         "borderWidth": 1,
         "radius": 10,
         "dashed": true,
@@ -190,7 +191,7 @@
         "fill": [255, 255, 255, 38],
         "border": [0, 0, 0, 0]
       },
-      "emojiFavoriteEmptyTitle": {
+      "FavoriteEmptyTitle": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -203,7 +204,7 @@
         "border": [55, 55, 55, 255],
         "text": [55, 55, 55, 255]
       },
-      "emojiFavoriteEmptyHint": {
+      "FavoriteEmptyHint": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -218,7 +219,7 @@
         "border": [55, 55, 55, 255],
         "text": [55, 55, 55, 255]
       },
-      "emojiFavoriteDrop": {
+      "FavoriteDrop": {
         "borderWidth": 2,
         "radius": 8,
         "dashed": true,
@@ -235,7 +236,8 @@
       }
     },
     "dark": {
-      "emojiTabs": {
+      "TransitionMs": 120,
+      "Tabs": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -244,7 +246,7 @@
         "columnGap": 6,
         "border": [246, 247, 251, 255]
       },
-      "emojiTab": {
+      "Tab": {
         "opacity": 1,
         "padding": [6, 6, 6, 6],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -265,7 +267,7 @@
         "fill": [255, 255, 255, 10],
         "border": [255, 255, 255, 31]
       },
-      "emojiTabActive": {
+      "TabActive": {
         "opacity": 1,
         "padding": [6, 6, 6, 6],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -286,14 +288,14 @@
         "fill": [72, 123, 219, 255],
         "border": [72, 123, 219, 255]
       },
-      "emojiContent": {
+      "Content": {
         "padding": [4, 4, 4, 4],
         "rowGap": 12
       },
-      "emojiGroup": {
+      "Group": {
         "rowGap": 6
       },
-      "emojiGroupTitle": {
+      "GroupTitle": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "borderWidths": [0, 0, 2, 0],
@@ -308,10 +310,10 @@
         "border": [255, 255, 255, 33],
         "text": [246, 247, 251, 255]
       },
-      "emojiGrid": {
+      "Grid": {
         "columnGap": 6
       },
-      "emojiTile": {
+      "Tile": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -325,7 +327,7 @@
         "radius": 6,
         "text": [246, 247, 251, 255]
       },
-      "emojiTileHover": {
+      "TileHover": {
         "fill": [0, 0, 0, 0],
         "border": [255, 255, 255, 33],
         "borderWidth": 1,
@@ -333,7 +335,7 @@
         "padding": [0, 0, 0, 0],
         "radius": 6
       },
-      "emojiTilePressed": {
+      "TilePressed": {
         "fill": [0, 0, 0, 0],
         "border": [255, 255, 255, 33],
         "borderWidth": 1,
@@ -341,7 +343,7 @@
         "padding": [0, 0, 0, 0],
         "radius": 6
       },
-      "emojiAddTile": {
+      "AddTile": {
         "borderWidth": 2,
         "dashed": true,
         "opacity": 1,
@@ -357,7 +359,7 @@
         "border": [255, 255, 255, 33],
         "text": [246, 247, 251, 255]
       },
-      "emojiAddTileHover": {
+      "AddTileHover": {
         "borderWidth": 2,
         "dashed": true,
         "opacity": 1,
@@ -366,7 +368,7 @@
         "fill": [255, 255, 255, 20],
         "border": [72, 123, 219, 255]
       },
-      "emojiFavoriteTile": {
+      "FavoriteTile": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 1,
         "opacity": 1,
@@ -374,7 +376,7 @@
         "radius": 6,
         "border": [255, 255, 255, 33]
       },
-      "emojiFavoriteRemove": {
+      "FavoriteRemove": {
         "fill": [0, 0, 0, 217],
         "border": [255, 255, 255, 31],
         "borderWidth": 1,
@@ -388,7 +390,7 @@
           }
         ]
       },
-      "emojiFavoriteFrame": {
+      "FavoriteFrame": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -396,11 +398,11 @@
         "opacity": 1,
         "padding": [3, 3, 1, 3]
       },
-      "emojiFavoriteGrid": {
+      "FavoriteGrid": {
         "columnGap": 8,
         "padding": [4, 0, 4, 0]
       },
-      "emojiFavoriteTip": {
+      "FavoriteTip": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -414,7 +416,7 @@
         "border": [199, 204, 216, 255],
         "text": [199, 204, 216, 255]
       },
-      "emojiFavoriteEmpty": {
+      "FavoriteEmpty": {
         "borderWidth": 1,
         "radius": 10,
         "dashed": true,
@@ -424,7 +426,7 @@
         "fill": [255, 255, 255, 19],
         "border": [255, 255, 255, 33]
       },
-      "emojiFavoriteEmptyTitle": {
+      "FavoriteEmptyTitle": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -437,7 +439,7 @@
         "border": [246, 247, 251, 255],
         "text": [246, 247, 251, 255]
       },
-      "emojiFavoriteEmptyHint": {
+      "FavoriteEmptyHint": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -452,7 +454,7 @@
         "border": [246, 247, 251, 255],
         "text": [246, 247, 251, 255]
       },
-      "emojiFavoriteDrop": {
+      "FavoriteDrop": {
         "borderWidth": 2,
         "radius": 8,
         "dashed": true,
@@ -471,7 +473,8 @@
   },
   "macos": {
     "light": {
-      "emojiTabs": {
+      "TransitionMs": 120,
+      "Tabs": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -480,7 +483,7 @@
         "columnGap": 6,
         "border": [29, 29, 31, 255]
       },
-      "emojiTab": {
+      "Tab": {
         "opacity": 1,
         "padding": [6, 6, 6, 6],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -495,7 +498,7 @@
         "fill": [255, 255, 255, 179],
         "border": [59, 59, 67, 61]
       },
-      "emojiTabActive": {
+      "TabActive": {
         "opacity": 1,
         "padding": [6, 6, 6, 6],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -516,14 +519,14 @@
           }
         ]
       },
-      "emojiContent": {
+      "Content": {
         "padding": [4, 4, 4, 4],
         "rowGap": 12
       },
-      "emojiGroup": {
+      "Group": {
         "rowGap": 6
       },
-      "emojiGroupTitle": {
+      "GroupTitle": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "borderWidths": [0, 0, 2, 0],
@@ -538,10 +541,10 @@
         "text": [29, 29, 31, 255],
         "border": [59, 59, 67, 61]
       },
-      "emojiGrid": {
+      "Grid": {
         "columnGap": 6
       },
-      "emojiTile": {
+      "Tile": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -555,7 +558,7 @@
         "radius": 0,
         "text": [29, 29, 31, 255]
       },
-      "emojiTileHover": {
+      "TileHover": {
         "fill": [0, 0, 0, 0],
         "border": [59, 59, 67, 61],
         "borderWidth": 1,
@@ -563,7 +566,7 @@
         "padding": [0, 0, 0, 0],
         "radius": 0
       },
-      "emojiTilePressed": {
+      "TilePressed": {
         "fill": [0, 0, 0, 0],
         "border": [59, 59, 67, 61],
         "borderWidth": 1,
@@ -571,7 +574,7 @@
         "padding": [0, 0, 0, 0],
         "radius": 0
       },
-      "emojiAddTile": {
+      "AddTile": {
         "borderWidth": 2,
         "dashed": true,
         "opacity": 1,
@@ -587,7 +590,7 @@
         "fill": [0, 0, 0, 0],
         "border": [59, 59, 67, 61]
       },
-      "emojiAddTileHover": {
+      "AddTileHover": {
         "borderWidth": 2,
         "dashed": true,
         "opacity": 1,
@@ -596,7 +599,7 @@
         "fill": [0, 0, 0, 0],
         "border": [10, 132, 255, 255]
       },
-      "emojiFavoriteTile": {
+      "FavoriteTile": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 1,
         "opacity": 1,
@@ -604,7 +607,7 @@
         "radius": 8,
         "border": [59, 59, 67, 61]
       },
-      "emojiFavoriteRemove": {
+      "FavoriteRemove": {
         "fill": [0, 0, 0, 217],
         "border": [255, 255, 255, 31],
         "borderWidth": 1,
@@ -618,7 +621,7 @@
           }
         ]
       },
-      "emojiFavoriteFrame": {
+      "FavoriteFrame": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -626,11 +629,11 @@
         "opacity": 1,
         "padding": [3, 3, 1, 3]
       },
-      "emojiFavoriteGrid": {
+      "FavoriteGrid": {
         "columnGap": 8,
         "padding": [4, 0, 4, 0]
       },
-      "emojiFavoriteTip": {
+      "FavoriteTip": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -644,7 +647,7 @@
         "border": [99, 99, 102, 255],
         "text": [99, 99, 102, 255]
       },
-      "emojiFavoriteEmpty": {
+      "FavoriteEmpty": {
         "borderWidth": 1,
         "radius": 10,
         "dashed": true,
@@ -654,7 +657,7 @@
         "fill": [255, 255, 255, 189],
         "border": [59, 59, 67, 61]
       },
-      "emojiFavoriteEmptyTitle": {
+      "FavoriteEmptyTitle": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -667,7 +670,7 @@
         "text": [29, 29, 31, 255],
         "border": [29, 29, 31, 255]
       },
-      "emojiFavoriteEmptyHint": {
+      "FavoriteEmptyHint": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -682,7 +685,7 @@
         "width": 142,
         "border": [29, 29, 31, 255]
       },
-      "emojiFavoriteDrop": {
+      "FavoriteDrop": {
         "borderWidth": 2,
         "radius": 8,
         "dashed": true,
@@ -699,7 +702,8 @@
       }
     },
     "dark": {
-      "emojiTabs": {
+      "TransitionMs": 120,
+      "Tabs": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -708,7 +712,7 @@
         "columnGap": 6,
         "border": [245, 245, 247, 255]
       },
-      "emojiTab": {
+      "Tab": {
         "opacity": 1,
         "padding": [6, 6, 6, 6],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -723,7 +727,7 @@
         "fill": [61, 64, 73, 184],
         "border": [255, 255, 255, 36]
       },
-      "emojiTabActive": {
+      "TabActive": {
         "opacity": 1,
         "padding": [6, 6, 6, 6],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -738,14 +742,14 @@
         "fill": [10, 132, 255, 255],
         "border": [111, 190, 255, 158]
       },
-      "emojiContent": {
+      "Content": {
         "padding": [4, 4, 4, 4],
         "rowGap": 12
       },
-      "emojiGroup": {
+      "Group": {
         "rowGap": 6
       },
-      "emojiGroupTitle": {
+      "GroupTitle": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "borderWidths": [0, 0, 2, 0],
@@ -760,10 +764,10 @@
         "text": [245, 245, 247, 255],
         "border": [255, 255, 255, 36]
       },
-      "emojiGrid": {
+      "Grid": {
         "columnGap": 6
       },
-      "emojiTile": {
+      "Tile": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -777,7 +781,7 @@
         "radius": 0,
         "text": [245, 245, 247, 255]
       },
-      "emojiTileHover": {
+      "TileHover": {
         "fill": [0, 0, 0, 0],
         "border": [255, 255, 255, 36],
         "borderWidth": 1,
@@ -785,7 +789,7 @@
         "padding": [0, 0, 0, 0],
         "radius": 0
       },
-      "emojiTilePressed": {
+      "TilePressed": {
         "fill": [0, 0, 0, 0],
         "border": [255, 255, 255, 36],
         "borderWidth": 1,
@@ -793,7 +797,7 @@
         "padding": [0, 0, 0, 0],
         "radius": 0
       },
-      "emojiAddTile": {
+      "AddTile": {
         "borderWidth": 2,
         "dashed": true,
         "opacity": 1,
@@ -809,7 +813,7 @@
         "fill": [255, 255, 255, 20],
         "border": [255, 255, 255, 36]
       },
-      "emojiAddTileHover": {
+      "AddTileHover": {
         "borderWidth": 2,
         "dashed": true,
         "opacity": 1,
@@ -818,7 +822,7 @@
         "fill": [255, 255, 255, 20],
         "border": [10, 132, 255, 255]
       },
-      "emojiFavoriteTile": {
+      "FavoriteTile": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 1,
         "opacity": 1,
@@ -826,7 +830,7 @@
         "radius": 8,
         "border": [255, 255, 255, 36]
       },
-      "emojiFavoriteRemove": {
+      "FavoriteRemove": {
         "fill": [0, 0, 0, 217],
         "border": [255, 255, 255, 31],
         "borderWidth": 1,
@@ -840,7 +844,7 @@
           }
         ]
       },
-      "emojiFavoriteFrame": {
+      "FavoriteFrame": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -848,11 +852,11 @@
         "opacity": 1,
         "padding": [3, 3, 1, 3]
       },
-      "emojiFavoriteGrid": {
+      "FavoriteGrid": {
         "columnGap": 8,
         "padding": [4, 0, 4, 0]
       },
-      "emojiFavoriteTip": {
+      "FavoriteTip": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -866,7 +870,7 @@
         "border": [168, 171, 180, 255],
         "text": [168, 171, 180, 255]
       },
-      "emojiFavoriteEmpty": {
+      "FavoriteEmpty": {
         "borderWidth": 1,
         "radius": 10,
         "dashed": true,
@@ -876,7 +880,7 @@
         "fill": [44, 44, 53, 184],
         "border": [255, 255, 255, 36]
       },
-      "emojiFavoriteEmptyTitle": {
+      "FavoriteEmptyTitle": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -889,7 +893,7 @@
         "text": [245, 245, 247, 255],
         "border": [245, 245, 247, 255]
       },
-      "emojiFavoriteEmptyHint": {
+      "FavoriteEmptyHint": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -904,7 +908,7 @@
         "width": 142,
         "border": [245, 245, 247, 255]
       },
-      "emojiFavoriteDrop": {
+      "FavoriteDrop": {
         "borderWidth": 2,
         "radius": 8,
         "dashed": true,
@@ -923,7 +927,8 @@
   },
   "liquid-glass": {
     "light": {
-      "emojiTabs": {
+      "TransitionMs": 120,
+      "Tabs": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -932,7 +937,7 @@
         "columnGap": 6,
         "border": [29, 29, 31, 255]
       },
-      "emojiTab": {
+      "Tab": {
         "opacity": 1,
         "padding": [6, 6, 6, 6],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -981,7 +986,7 @@
           ]
         }
       },
-      "emojiTabActive": {
+      "TabActive": {
         "opacity": 1,
         "padding": [6, 6, 6, 6],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -1012,14 +1017,14 @@
         ],
         "text": [255, 255, 255, 255]
       },
-      "emojiContent": {
+      "Content": {
         "padding": [4, 4, 4, 4],
         "rowGap": 12
       },
-      "emojiGroup": {
+      "Group": {
         "rowGap": 6
       },
-      "emojiGroupTitle": {
+      "GroupTitle": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "borderWidths": [0, 0, 2, 0],
@@ -1034,10 +1039,10 @@
         "border": [58, 58, 66, 31],
         "text": [29, 29, 31, 255]
       },
-      "emojiGrid": {
+      "Grid": {
         "columnGap": 6
       },
-      "emojiTile": {
+      "Tile": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -1051,7 +1056,7 @@
         "radius": 0,
         "text": [29, 29, 31, 255]
       },
-      "emojiTileHover": {
+      "TileHover": {
         "fill": [0, 0, 0, 0],
         "border": [58, 58, 66, 31],
         "borderWidth": 1,
@@ -1059,7 +1064,7 @@
         "padding": [0, 0, 0, 0],
         "radius": 0
       },
-      "emojiTilePressed": {
+      "TilePressed": {
         "fill": [0, 0, 0, 0],
         "border": [58, 58, 66, 31],
         "borderWidth": 1,
@@ -1067,7 +1072,7 @@
         "padding": [0, 0, 0, 0],
         "radius": 0
       },
-      "emojiAddTile": {
+      "AddTile": {
         "borderWidth": 2,
         "dashed": true,
         "opacity": 1,
@@ -1083,7 +1088,7 @@
         "border": [58, 58, 66, 31],
         "text": [29, 29, 31, 255]
       },
-      "emojiAddTileHover": {
+      "AddTileHover": {
         "borderWidth": 2,
         "dashed": true,
         "opacity": 1,
@@ -1092,7 +1097,7 @@
         "fill": [0, 0, 0, 0],
         "border": [10, 132, 255, 255]
       },
-      "emojiFavoriteTile": {
+      "FavoriteTile": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 1,
         "opacity": 1,
@@ -1100,7 +1105,7 @@
         "radius": 8,
         "border": [58, 58, 66, 31]
       },
-      "emojiFavoriteRemove": {
+      "FavoriteRemove": {
         "fill": [0, 0, 0, 217],
         "border": [255, 255, 255, 31],
         "borderWidth": 1,
@@ -1114,7 +1119,7 @@
           }
         ]
       },
-      "emojiFavoriteFrame": {
+      "FavoriteFrame": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -1122,11 +1127,11 @@
         "opacity": 1,
         "padding": [3, 3, 1, 3]
       },
-      "emojiFavoriteGrid": {
+      "FavoriteGrid": {
         "columnGap": 8,
         "padding": [4, 0, 4, 0]
       },
-      "emojiFavoriteTip": {
+      "FavoriteTip": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -1140,7 +1145,7 @@
         "border": [99, 99, 102, 255],
         "text": [99, 99, 102, 255]
       },
-      "emojiFavoriteEmpty": {
+      "FavoriteEmpty": {
         "borderWidth": 1,
         "radius": 10,
         "dashed": true,
@@ -1172,7 +1177,7 @@
           ]
         }
       },
-      "emojiFavoriteEmptyTitle": {
+      "FavoriteEmptyTitle": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -1185,7 +1190,7 @@
         "border": [29, 29, 31, 255],
         "text": [29, 29, 31, 255]
       },
-      "emojiFavoriteEmptyHint": {
+      "FavoriteEmptyHint": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -1200,7 +1205,7 @@
         "border": [29, 29, 31, 255],
         "text": [29, 29, 31, 255]
       },
-      "emojiFavoriteDrop": {
+      "FavoriteDrop": {
         "borderWidth": 2,
         "radius": 8,
         "dashed": true,
@@ -1217,7 +1222,8 @@
       }
     },
     "dark": {
-      "emojiTabs": {
+      "TransitionMs": 120,
+      "Tabs": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -1226,7 +1232,7 @@
         "columnGap": 6,
         "border": [245, 245, 247, 255]
       },
-      "emojiTab": {
+      "Tab": {
         "opacity": 1,
         "padding": [6, 6, 6, 6],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -1275,7 +1281,7 @@
           ]
         }
       },
-      "emojiTabActive": {
+      "TabActive": {
         "opacity": 1,
         "padding": [6, 6, 6, 6],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -1306,14 +1312,14 @@
         ],
         "text": [255, 255, 255, 255]
       },
-      "emojiContent": {
+      "Content": {
         "padding": [4, 4, 4, 4],
         "rowGap": 12
       },
-      "emojiGroup": {
+      "Group": {
         "rowGap": 6
       },
-      "emojiGroupTitle": {
+      "GroupTitle": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "borderWidths": [0, 0, 2, 0],
@@ -1328,10 +1334,10 @@
         "border": [255, 255, 255, 20],
         "text": [245, 245, 247, 255]
       },
-      "emojiGrid": {
+      "Grid": {
         "columnGap": 6
       },
-      "emojiTile": {
+      "Tile": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -1345,7 +1351,7 @@
         "radius": 0,
         "text": [245, 245, 247, 255]
       },
-      "emojiTileHover": {
+      "TileHover": {
         "fill": [0, 0, 0, 0],
         "border": [255, 255, 255, 20],
         "borderWidth": 1,
@@ -1353,7 +1359,7 @@
         "padding": [0, 0, 0, 0],
         "radius": 0
       },
-      "emojiTilePressed": {
+      "TilePressed": {
         "fill": [0, 0, 0, 0],
         "border": [255, 255, 255, 20],
         "borderWidth": 1,
@@ -1361,7 +1367,7 @@
         "padding": [0, 0, 0, 0],
         "radius": 0
       },
-      "emojiAddTile": {
+      "AddTile": {
         "borderWidth": 2,
         "dashed": true,
         "opacity": 1,
@@ -1377,7 +1383,7 @@
         "border": [255, 255, 255, 20],
         "text": [245, 245, 247, 255]
       },
-      "emojiAddTileHover": {
+      "AddTileHover": {
         "borderWidth": 2,
         "dashed": true,
         "opacity": 1,
@@ -1386,7 +1392,7 @@
         "fill": [255, 255, 255, 20],
         "border": [10, 132, 255, 255]
       },
-      "emojiFavoriteTile": {
+      "FavoriteTile": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 1,
         "opacity": 1,
@@ -1394,7 +1400,7 @@
         "radius": 8,
         "border": [255, 255, 255, 20]
       },
-      "emojiFavoriteRemove": {
+      "FavoriteRemove": {
         "fill": [0, 0, 0, 217],
         "border": [255, 255, 255, 31],
         "borderWidth": 1,
@@ -1408,7 +1414,7 @@
           }
         ]
       },
-      "emojiFavoriteFrame": {
+      "FavoriteFrame": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -1416,11 +1422,11 @@
         "opacity": 1,
         "padding": [3, 3, 1, 3]
       },
-      "emojiFavoriteGrid": {
+      "FavoriteGrid": {
         "columnGap": 8,
         "padding": [4, 0, 4, 0]
       },
-      "emojiFavoriteTip": {
+      "FavoriteTip": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -1434,7 +1440,7 @@
         "border": [161, 161, 166, 255],
         "text": [161, 161, 166, 255]
       },
-      "emojiFavoriteEmpty": {
+      "FavoriteEmpty": {
         "borderWidth": 1,
         "radius": 10,
         "dashed": true,
@@ -1466,7 +1472,7 @@
           ]
         }
       },
-      "emojiFavoriteEmptyTitle": {
+      "FavoriteEmptyTitle": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -1479,7 +1485,7 @@
         "border": [245, 245, 247, 255],
         "text": [245, 245, 247, 255]
       },
-      "emojiFavoriteEmptyHint": {
+      "FavoriteEmptyHint": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -1494,7 +1500,7 @@
         "border": [245, 245, 247, 255],
         "text": [245, 245, 247, 255]
       },
-      "emojiFavoriteDrop": {
+      "FavoriteDrop": {
         "borderWidth": 2,
         "radius": 8,
         "dashed": true,
@@ -1513,7 +1519,8 @@
   },
   "mica": {
     "light": {
-      "emojiTabs": {
+      "TransitionMs": 120,
+      "Tabs": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -1522,7 +1529,7 @@
         "columnGap": 6,
         "border": [55, 55, 55, 255]
       },
-      "emojiTab": {
+      "Tab": {
         "opacity": 1,
         "padding": [6, 6, 6, 6],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -1543,7 +1550,7 @@
         "fill": [255, 255, 255, 102],
         "border": [130, 130, 130, 51]
       },
-      "emojiTabActive": {
+      "TabActive": {
         "opacity": 1,
         "padding": [6, 6, 6, 6],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -1564,14 +1571,14 @@
         "fill": [72, 123, 219, 255],
         "border": [72, 123, 219, 255]
       },
-      "emojiContent": {
+      "Content": {
         "padding": [4, 4, 4, 4],
         "rowGap": 12
       },
-      "emojiGroup": {
+      "Group": {
         "rowGap": 6
       },
-      "emojiGroupTitle": {
+      "GroupTitle": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "borderWidths": [0, 0, 2, 0],
@@ -1586,10 +1593,10 @@
         "border": [0, 0, 0, 0],
         "text": [55, 55, 55, 255]
       },
-      "emojiGrid": {
+      "Grid": {
         "columnGap": 6
       },
-      "emojiTile": {
+      "Tile": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -1603,7 +1610,7 @@
         "radius": 6,
         "text": [55, 55, 55, 255]
       },
-      "emojiTileHover": {
+      "TileHover": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -1611,7 +1618,7 @@
         "padding": [0, 0, 0, 0],
         "radius": 6
       },
-      "emojiTilePressed": {
+      "TilePressed": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -1619,7 +1626,7 @@
         "padding": [0, 0, 0, 0],
         "radius": 6
       },
-      "emojiAddTile": {
+      "AddTile": {
         "borderWidth": 2,
         "dashed": true,
         "opacity": 1,
@@ -1635,7 +1642,7 @@
         "border": [0, 0, 0, 0],
         "text": [55, 55, 55, 255]
       },
-      "emojiAddTileHover": {
+      "AddTileHover": {
         "borderWidth": 2,
         "dashed": true,
         "opacity": 1,
@@ -1644,7 +1651,7 @@
         "fill": [0, 0, 0, 0],
         "border": [72, 123, 219, 255]
       },
-      "emojiFavoriteTile": {
+      "FavoriteTile": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 1,
         "opacity": 1,
@@ -1652,7 +1659,7 @@
         "radius": 6,
         "border": [0, 0, 0, 0]
       },
-      "emojiFavoriteRemove": {
+      "FavoriteRemove": {
         "fill": [0, 0, 0, 217],
         "border": [255, 255, 255, 31],
         "borderWidth": 1,
@@ -1666,7 +1673,7 @@
           }
         ]
       },
-      "emojiFavoriteFrame": {
+      "FavoriteFrame": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -1674,11 +1681,11 @@
         "opacity": 1,
         "padding": [3, 3, 1, 3]
       },
-      "emojiFavoriteGrid": {
+      "FavoriteGrid": {
         "columnGap": 8,
         "padding": [4, 0, 4, 0]
       },
-      "emojiFavoriteTip": {
+      "FavoriteTip": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -1692,7 +1699,7 @@
         "border": [112, 112, 112, 255],
         "text": [112, 112, 112, 255]
       },
-      "emojiFavoriteEmpty": {
+      "FavoriteEmpty": {
         "borderWidth": 1,
         "radius": 10,
         "dashed": true,
@@ -1702,7 +1709,7 @@
         "fill": [255, 255, 255, 38],
         "border": [0, 0, 0, 0]
       },
-      "emojiFavoriteEmptyTitle": {
+      "FavoriteEmptyTitle": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -1715,7 +1722,7 @@
         "border": [55, 55, 55, 255],
         "text": [55, 55, 55, 255]
       },
-      "emojiFavoriteEmptyHint": {
+      "FavoriteEmptyHint": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -1730,7 +1737,7 @@
         "border": [55, 55, 55, 255],
         "text": [55, 55, 55, 255]
       },
-      "emojiFavoriteDrop": {
+      "FavoriteDrop": {
         "borderWidth": 2,
         "radius": 8,
         "dashed": true,
@@ -1747,7 +1754,8 @@
       }
     },
     "dark": {
-      "emojiTabs": {
+      "TransitionMs": 120,
+      "Tabs": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -1756,7 +1764,7 @@
         "columnGap": 6,
         "border": [246, 247, 251, 255]
       },
-      "emojiTab": {
+      "Tab": {
         "opacity": 1,
         "padding": [6, 6, 6, 6],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -1777,7 +1785,7 @@
         "fill": [255, 255, 255, 13],
         "border": [255, 255, 255, 31]
       },
-      "emojiTabActive": {
+      "TabActive": {
         "opacity": 1,
         "padding": [6, 6, 6, 6],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
@@ -1798,14 +1806,14 @@
         "fill": [72, 123, 219, 255],
         "border": [72, 123, 219, 255]
       },
-      "emojiContent": {
+      "Content": {
         "padding": [4, 4, 4, 4],
         "rowGap": 12
       },
-      "emojiGroup": {
+      "Group": {
         "rowGap": 6
       },
-      "emojiGroupTitle": {
+      "GroupTitle": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "borderWidths": [0, 0, 2, 0],
@@ -1820,10 +1828,10 @@
         "border": [255, 255, 255, 36],
         "text": [246, 247, 251, 255]
       },
-      "emojiGrid": {
+      "Grid": {
         "columnGap": 6
       },
-      "emojiTile": {
+      "Tile": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -1837,7 +1845,7 @@
         "radius": 6,
         "text": [246, 247, 251, 255]
       },
-      "emojiTileHover": {
+      "TileHover": {
         "fill": [0, 0, 0, 0],
         "border": [255, 255, 255, 36],
         "borderWidth": 1,
@@ -1845,7 +1853,7 @@
         "padding": [0, 0, 0, 0],
         "radius": 6
       },
-      "emojiTilePressed": {
+      "TilePressed": {
         "fill": [0, 0, 0, 0],
         "border": [255, 255, 255, 36],
         "borderWidth": 1,
@@ -1853,7 +1861,7 @@
         "padding": [0, 0, 0, 0],
         "radius": 6
       },
-      "emojiAddTile": {
+      "AddTile": {
         "borderWidth": 2,
         "dashed": true,
         "opacity": 1,
@@ -1869,7 +1877,7 @@
         "border": [255, 255, 255, 36],
         "text": [246, 247, 251, 255]
       },
-      "emojiAddTileHover": {
+      "AddTileHover": {
         "borderWidth": 2,
         "dashed": true,
         "opacity": 1,
@@ -1878,7 +1886,7 @@
         "fill": [255, 255, 255, 20],
         "border": [72, 123, 219, 255]
       },
-      "emojiFavoriteTile": {
+      "FavoriteTile": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 1,
         "opacity": 1,
@@ -1886,7 +1894,7 @@
         "radius": 6,
         "border": [255, 255, 255, 36]
       },
-      "emojiFavoriteRemove": {
+      "FavoriteRemove": {
         "fill": [0, 0, 0, 217],
         "border": [255, 255, 255, 31],
         "borderWidth": 1,
@@ -1900,7 +1908,7 @@
           }
         ]
       },
-      "emojiFavoriteFrame": {
+      "FavoriteFrame": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -1908,11 +1916,11 @@
         "opacity": 1,
         "padding": [3, 3, 1, 3]
       },
-      "emojiFavoriteGrid": {
+      "FavoriteGrid": {
         "columnGap": 8,
         "padding": [4, 0, 4, 0]
       },
-      "emojiFavoriteTip": {
+      "FavoriteTip": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -1926,7 +1934,7 @@
         "border": [199, 204, 216, 255],
         "text": [199, 204, 216, 255]
       },
-      "emojiFavoriteEmpty": {
+      "FavoriteEmpty": {
         "borderWidth": 1,
         "radius": 10,
         "dashed": true,
@@ -1936,7 +1944,7 @@
         "fill": [255, 255, 255, 23],
         "border": [255, 255, 255, 36]
       },
-      "emojiFavoriteEmptyTitle": {
+      "FavoriteEmptyTitle": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -1949,7 +1957,7 @@
         "border": [246, 247, 251, 255],
         "text": [246, 247, 251, 255]
       },
-      "emojiFavoriteEmptyHint": {
+      "FavoriteEmptyHint": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -1964,7 +1972,7 @@
         "border": [246, 247, 251, 255],
         "text": [246, 247, 251, 255]
       },
-      "emojiFavoriteDrop": {
+      "FavoriteDrop": {
         "borderWidth": 2,
         "radius": 8,
         "dashed": true,
@@ -1983,7 +1991,8 @@
   },
   "retro": {
     "light": {
-      "emojiTabs": {
+      "TransitionMs": 120,
+      "Tabs": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -1992,7 +2001,7 @@
         "columnGap": 6,
         "border": [55, 55, 55, 255]
       },
-      "emojiTab": {
+      "Tab": {
         "opacity": 1,
         "padding": [6, 6, 6, 6],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
@@ -2013,7 +2022,7 @@
           }
         ]
       },
-      "emojiTabActive": {
+      "TabActive": {
         "opacity": 1,
         "padding": [6, 6, 6, 6],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
@@ -2035,14 +2044,14 @@
           }
         ]
       },
-      "emojiContent": {
+      "Content": {
         "padding": [4, 4, 4, 4],
         "rowGap": 12
       },
-      "emojiGroup": {
+      "Group": {
         "rowGap": 6
       },
-      "emojiGroupTitle": {
+      "GroupTitle": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "borderWidths": [0, 0, 2, 0],
@@ -2057,10 +2066,10 @@
         "text": [55, 55, 55, 255],
         "border": [55, 55, 55, 255]
       },
-      "emojiGrid": {
+      "Grid": {
         "columnGap": 6
       },
-      "emojiTile": {
+      "Tile": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -2074,7 +2083,7 @@
         "radius": 0,
         "text": [55, 55, 55, 255]
       },
-      "emojiTileHover": {
+      "TileHover": {
         "fill": [0, 0, 0, 0],
         "border": [55, 55, 55, 255],
         "borderWidth": 1,
@@ -2082,7 +2091,7 @@
         "padding": [0, 0, 0, 0],
         "radius": 0
       },
-      "emojiTilePressed": {
+      "TilePressed": {
         "fill": [0, 0, 0, 0],
         "border": [55, 55, 55, 255],
         "borderWidth": 1,
@@ -2090,7 +2099,7 @@
         "padding": [0, 0, 0, 0],
         "radius": 0
       },
-      "emojiAddTile": {
+      "AddTile": {
         "borderWidth": 2,
         "dashed": true,
         "opacity": 1,
@@ -2106,7 +2115,7 @@
         "fill": [0, 0, 0, 0],
         "border": [55, 55, 55, 255]
       },
-      "emojiAddTileHover": {
+      "AddTileHover": {
         "borderWidth": 2,
         "dashed": true,
         "opacity": 1,
@@ -2115,7 +2124,7 @@
         "fill": [0, 0, 0, 0],
         "border": [72, 123, 219, 255]
       },
-      "emojiFavoriteTile": {
+      "FavoriteTile": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 1,
         "opacity": 1,
@@ -2123,7 +2132,7 @@
         "radius": 8,
         "border": [55, 55, 55, 255]
       },
-      "emojiFavoriteRemove": {
+      "FavoriteRemove": {
         "fill": [0, 0, 0, 217],
         "border": [255, 255, 255, 31],
         "borderWidth": 1,
@@ -2137,7 +2146,7 @@
           }
         ]
       },
-      "emojiFavoriteFrame": {
+      "FavoriteFrame": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -2145,11 +2154,11 @@
         "opacity": 1,
         "padding": [3, 3, 1, 3]
       },
-      "emojiFavoriteGrid": {
+      "FavoriteGrid": {
         "columnGap": 8,
         "padding": [4, 0, 4, 0]
       },
-      "emojiFavoriteTip": {
+      "FavoriteTip": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -2163,7 +2172,7 @@
         "border": [112, 112, 112, 255],
         "text": [112, 112, 112, 255]
       },
-      "emojiFavoriteEmpty": {
+      "FavoriteEmpty": {
         "borderWidth": 1,
         "radius": 10,
         "dashed": true,
@@ -2173,7 +2182,7 @@
         "fill": [243, 243, 243, 255],
         "border": [55, 55, 55, 255]
       },
-      "emojiFavoriteEmptyTitle": {
+      "FavoriteEmptyTitle": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -2186,7 +2195,7 @@
         "text": [55, 55, 55, 255],
         "border": [55, 55, 55, 255]
       },
-      "emojiFavoriteEmptyHint": {
+      "FavoriteEmptyHint": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -2201,7 +2210,7 @@
         "width": 155,
         "border": [55, 55, 55, 255]
       },
-      "emojiFavoriteDrop": {
+      "FavoriteDrop": {
         "borderWidth": 2,
         "radius": 8,
         "dashed": true,
@@ -2218,7 +2227,8 @@
       }
     },
     "dark": {
-      "emojiTabs": {
+      "TransitionMs": 120,
+      "Tabs": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -2227,7 +2237,7 @@
         "columnGap": 6,
         "border": [237, 237, 237, 255]
       },
-      "emojiTab": {
+      "Tab": {
         "opacity": 1,
         "padding": [6, 6, 6, 6],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
@@ -2248,7 +2258,7 @@
           }
         ]
       },
-      "emojiTabActive": {
+      "TabActive": {
         "opacity": 1,
         "padding": [6, 6, 6, 6],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
@@ -2270,14 +2280,14 @@
           }
         ]
       },
-      "emojiContent": {
+      "Content": {
         "padding": [4, 4, 4, 4],
         "rowGap": 12
       },
-      "emojiGroup": {
+      "Group": {
         "rowGap": 6
       },
-      "emojiGroupTitle": {
+      "GroupTitle": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "borderWidths": [0, 0, 2, 0],
@@ -2292,10 +2302,10 @@
         "text": [237, 237, 237, 255],
         "border": [0, 0, 0, 255]
       },
-      "emojiGrid": {
+      "Grid": {
         "columnGap": 6
       },
-      "emojiTile": {
+      "Tile": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -2309,7 +2319,7 @@
         "radius": 0,
         "text": [237, 237, 237, 255]
       },
-      "emojiTileHover": {
+      "TileHover": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 255],
         "borderWidth": 1,
@@ -2317,7 +2327,7 @@
         "padding": [0, 0, 0, 0],
         "radius": 0
       },
-      "emojiTilePressed": {
+      "TilePressed": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 255],
         "borderWidth": 1,
@@ -2325,7 +2335,7 @@
         "padding": [0, 0, 0, 0],
         "radius": 0
       },
-      "emojiAddTile": {
+      "AddTile": {
         "borderWidth": 2,
         "dashed": true,
         "opacity": 1,
@@ -2341,7 +2351,7 @@
         "fill": [255, 255, 255, 20],
         "border": [0, 0, 0, 255]
       },
-      "emojiAddTileHover": {
+      "AddTileHover": {
         "borderWidth": 2,
         "dashed": true,
         "opacity": 1,
@@ -2350,7 +2360,7 @@
         "fill": [255, 255, 255, 20],
         "border": [72, 123, 219, 255]
       },
-      "emojiFavoriteTile": {
+      "FavoriteTile": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 1,
         "opacity": 1,
@@ -2358,7 +2368,7 @@
         "radius": 8,
         "border": [0, 0, 0, 255]
       },
-      "emojiFavoriteRemove": {
+      "FavoriteRemove": {
         "fill": [0, 0, 0, 217],
         "border": [255, 255, 255, 31],
         "borderWidth": 1,
@@ -2372,7 +2382,7 @@
           }
         ]
       },
-      "emojiFavoriteFrame": {
+      "FavoriteFrame": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -2380,11 +2390,11 @@
         "opacity": 1,
         "padding": [3, 3, 1, 3]
       },
-      "emojiFavoriteGrid": {
+      "FavoriteGrid": {
         "columnGap": 8,
         "padding": [4, 0, 4, 0]
       },
-      "emojiFavoriteTip": {
+      "FavoriteTip": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -2398,7 +2408,7 @@
         "border": [160, 160, 160, 255],
         "text": [160, 160, 160, 255]
       },
-      "emojiFavoriteEmpty": {
+      "FavoriteEmpty": {
         "borderWidth": 1,
         "radius": 10,
         "dashed": true,
@@ -2408,7 +2418,7 @@
         "fill": [38, 38, 38, 255],
         "border": [0, 0, 0, 255]
       },
-      "emojiFavoriteEmptyTitle": {
+      "FavoriteEmptyTitle": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -2421,7 +2431,7 @@
         "text": [237, 237, 237, 255],
         "border": [237, 237, 237, 255]
       },
-      "emojiFavoriteEmptyHint": {
+      "FavoriteEmptyHint": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -2436,7 +2446,7 @@
         "width": 155,
         "border": [237, 237, 237, 255]
       },
-      "emojiFavoriteDrop": {
+      "FavoriteDrop": {
         "borderWidth": 2,
         "radius": 8,
         "dashed": true,
@@ -2455,7 +2465,8 @@
   },
   "scifi": {
     "light": {
-      "emojiTabs": {
+      "TransitionMs": 120,
+      "Tabs": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -2464,7 +2475,7 @@
         "columnGap": 6,
         "border": [10, 39, 70, 255]
       },
-      "emojiTab": {
+      "Tab": {
         "opacity": 1,
         "padding": [6, 6, 6, 6],
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -2479,7 +2490,7 @@
         "fill": [222, 239, 255, 208],
         "border": [45, 233, 185, 80]
       },
-      "emojiTabActive": {
+      "TabActive": {
         "opacity": 1,
         "padding": [6, 6, 6, 6],
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -2500,14 +2511,14 @@
           }
         ]
       },
-      "emojiContent": {
+      "Content": {
         "padding": [4, 4, 4, 4],
         "rowGap": 12
       },
-      "emojiGroup": {
+      "Group": {
         "rowGap": 6
       },
-      "emojiGroupTitle": {
+      "GroupTitle": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "borderWidths": [0, 0, 2, 0],
@@ -2522,10 +2533,10 @@
         "text": [10, 39, 70, 255],
         "border": [45, 232, 185, 102]
       },
-      "emojiGrid": {
+      "Grid": {
         "columnGap": 6
       },
-      "emojiTile": {
+      "Tile": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -2539,7 +2550,7 @@
         "radius": 0,
         "text": [10, 39, 70, 255]
       },
-      "emojiTileHover": {
+      "TileHover": {
         "fill": [0, 0, 0, 0],
         "border": [45, 232, 185, 102],
         "borderWidth": 1,
@@ -2547,7 +2558,7 @@
         "padding": [0, 0, 0, 0],
         "radius": 0
       },
-      "emojiTilePressed": {
+      "TilePressed": {
         "fill": [0, 0, 0, 0],
         "border": [45, 232, 185, 102],
         "borderWidth": 1,
@@ -2555,7 +2566,7 @@
         "padding": [0, 0, 0, 0],
         "radius": 0
       },
-      "emojiAddTile": {
+      "AddTile": {
         "borderWidth": 2,
         "dashed": true,
         "opacity": 1,
@@ -2571,7 +2582,7 @@
         "fill": [0, 0, 0, 0],
         "border": [45, 232, 185, 102]
       },
-      "emojiAddTileHover": {
+      "AddTileHover": {
         "borderWidth": 2,
         "dashed": true,
         "opacity": 1,
@@ -2580,7 +2591,7 @@
         "fill": [0, 0, 0, 0],
         "border": [45, 233, 184, 255]
       },
-      "emojiFavoriteTile": {
+      "FavoriteTile": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 1,
         "opacity": 1,
@@ -2588,7 +2599,7 @@
         "radius": 8,
         "border": [45, 232, 185, 102]
       },
-      "emojiFavoriteRemove": {
+      "FavoriteRemove": {
         "fill": [0, 0, 0, 217],
         "border": [255, 255, 255, 31],
         "borderWidth": 1,
@@ -2602,7 +2613,7 @@
           }
         ]
       },
-      "emojiFavoriteFrame": {
+      "FavoriteFrame": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -2610,11 +2621,11 @@
         "opacity": 1,
         "padding": [3, 3, 1, 3]
       },
-      "emojiFavoriteGrid": {
+      "FavoriteGrid": {
         "columnGap": 8,
         "padding": [4, 0, 4, 0]
       },
-      "emojiFavoriteTip": {
+      "FavoriteTip": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -2628,7 +2639,7 @@
         "border": [63, 109, 149, 255],
         "text": [63, 109, 149, 255]
       },
-      "emojiFavoriteEmpty": {
+      "FavoriteEmpty": {
         "borderWidth": 1,
         "radius": 10,
         "dashed": true,
@@ -2638,7 +2649,7 @@
         "fill": [238, 248, 255, 219],
         "border": [45, 232, 185, 102]
       },
-      "emojiFavoriteEmptyTitle": {
+      "FavoriteEmptyTitle": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -2651,7 +2662,7 @@
         "text": [10, 39, 70, 255],
         "border": [10, 39, 70, 255]
       },
-      "emojiFavoriteEmptyHint": {
+      "FavoriteEmptyHint": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -2666,7 +2677,7 @@
         "width": 142,
         "border": [10, 39, 70, 255]
       },
-      "emojiFavoriteDrop": {
+      "FavoriteDrop": {
         "borderWidth": 2,
         "radius": 8,
         "dashed": true,
@@ -2683,7 +2694,8 @@
       }
     },
     "dark": {
-      "emojiTabs": {
+      "TransitionMs": 120,
+      "Tabs": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -2692,7 +2704,7 @@
         "columnGap": 6,
         "border": [220, 251, 255, 255]
       },
-      "emojiTab": {
+      "Tab": {
         "opacity": 1,
         "padding": [6, 6, 6, 6],
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -2707,7 +2719,7 @@
         "fill": [24, 39, 80, 188],
         "border": [44, 232, 255, 76]
       },
-      "emojiTabActive": {
+      "TabActive": {
         "opacity": 1,
         "padding": [6, 6, 6, 6],
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
@@ -2728,14 +2740,14 @@
           }
         ]
       },
-      "emojiContent": {
+      "Content": {
         "padding": [4, 4, 4, 4],
         "rowGap": 12
       },
-      "emojiGroup": {
+      "Group": {
         "rowGap": 6
       },
-      "emojiGroupTitle": {
+      "GroupTitle": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "borderWidths": [0, 0, 2, 0],
@@ -2750,10 +2762,10 @@
         "text": [220, 251, 255, 255],
         "border": [45, 234, 255, 97]
       },
-      "emojiGrid": {
+      "Grid": {
         "columnGap": 6
       },
-      "emojiTile": {
+      "Tile": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -2767,7 +2779,7 @@
         "radius": 0,
         "text": [220, 251, 255, 255]
       },
-      "emojiTileHover": {
+      "TileHover": {
         "fill": [0, 0, 0, 0],
         "border": [45, 234, 255, 97],
         "borderWidth": 1,
@@ -2775,7 +2787,7 @@
         "padding": [0, 0, 0, 0],
         "radius": 0
       },
-      "emojiTilePressed": {
+      "TilePressed": {
         "fill": [0, 0, 0, 0],
         "border": [45, 234, 255, 97],
         "borderWidth": 1,
@@ -2783,7 +2795,7 @@
         "padding": [0, 0, 0, 0],
         "radius": 0
       },
-      "emojiAddTile": {
+      "AddTile": {
         "borderWidth": 2,
         "dashed": true,
         "opacity": 1,
@@ -2799,7 +2811,7 @@
         "fill": [255, 255, 255, 20],
         "border": [45, 234, 255, 97]
       },
-      "emojiAddTileHover": {
+      "AddTileHover": {
         "borderWidth": 2,
         "dashed": true,
         "opacity": 1,
@@ -2808,7 +2820,7 @@
         "fill": [255, 255, 255, 20],
         "border": [45, 233, 255, 255]
       },
-      "emojiFavoriteTile": {
+      "FavoriteTile": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 1,
         "opacity": 1,
@@ -2816,7 +2828,7 @@
         "radius": 8,
         "border": [45, 234, 255, 97]
       },
-      "emojiFavoriteRemove": {
+      "FavoriteRemove": {
         "fill": [0, 0, 0, 217],
         "border": [255, 255, 255, 31],
         "borderWidth": 1,
@@ -2830,7 +2842,7 @@
           }
         ]
       },
-      "emojiFavoriteFrame": {
+      "FavoriteFrame": {
         "fill": [0, 0, 0, 0],
         "border": [0, 0, 0, 0],
         "borderWidth": 1,
@@ -2838,11 +2850,11 @@
         "opacity": 1,
         "padding": [3, 3, 1, 3]
       },
-      "emojiFavoriteGrid": {
+      "FavoriteGrid": {
         "columnGap": 8,
         "padding": [4, 0, 4, 0]
       },
-      "emojiFavoriteTip": {
+      "FavoriteTip": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -2856,7 +2868,7 @@
         "border": [127, 197, 223, 255],
         "text": [127, 197, 223, 255]
       },
-      "emojiFavoriteEmpty": {
+      "FavoriteEmpty": {
         "borderWidth": 1,
         "radius": 10,
         "dashed": true,
@@ -2866,7 +2878,7 @@
         "fill": [14, 24, 50, 230],
         "border": [45, 234, 255, 97]
       },
-      "emojiFavoriteEmptyTitle": {
+      "FavoriteEmptyTitle": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -2879,7 +2891,7 @@
         "text": [220, 251, 255, 255],
         "border": [220, 251, 255, 255]
       },
-      "emojiFavoriteEmptyHint": {
+      "FavoriteEmptyHint": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -2894,7 +2906,7 @@
         "width": 142,
         "border": [220, 251, 255, 255]
       },
-      "emojiFavoriteDrop": {
+      "FavoriteDrop": {
         "borderWidth": 2,
         "radius": 8,
         "dashed": true,

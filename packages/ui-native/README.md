@@ -113,6 +113,11 @@ with an optional focus-aware overlay. The host supplies the row actions and
 their geometry. `kit.ActionButtonPaint` supplies portable themed paint for an
 existing action button.
 
+Build `patterns.NewCharacters(native.Characters(id, mode), font, opacity)`
+once per picker. `CharacterList` draws visible groups and preserves the
+original selection value when a glyph uses a bitmap, font or code preview.
+`Favorites` accepts host-provided previews and add, drop and remove actions.
+
 Use `patterns.NewPickerSurface` for a query, selectable results and retry
 action in one window. The host decides when to focus the query. For a
 pointer-only launcher, omit autofocus and focus it on an explicit edit.

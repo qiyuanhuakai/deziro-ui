@@ -122,7 +122,7 @@ for (const [family, compile, destination] of [
 ]) {
   const source = new URL(`../design/native-${family}-appearance.json`, import.meta.url);
   const appearance = compile(JSON.parse(readFileSync(source, "utf8")), recipes, family);
-  if (["privacy", "hotkey", "settings", "feedback", "support", "switch", "header", "search", "search-compatibility", "card", "history-details", "media", "preview", "modal", "backup"].includes(family)) {
+  if (["privacy", "hotkey", "settings", "feedback", "support", "switch", "header", "search", "search-compatibility", "card", "history-details", "media", "preview", "modal", "backup", "character"].includes(family)) {
     widgetSources[family] = appearance;
     continue;
   }
@@ -299,6 +299,29 @@ const scrolldialogParts = {
   MarkHover: ["backup", "backupReplaceMarkHover"],
   Error: ["backup", "backupError"],
 };
+const charactersParts = {
+  Tabs: ["character", "emojiTabs"],
+  Tab: ["character", "emojiTab"],
+  TabActive: ["character", "emojiTabActive"],
+  Content: ["character", "emojiContent"],
+  Group: ["character", "emojiGroup"],
+  GroupTitle: ["character", "emojiGroupTitle"],
+  Grid: ["character", "emojiGrid"],
+  Tile: ["character", "emojiTile"],
+  TileHover: ["character", "emojiTileHover"],
+  TilePressed: ["character", "emojiTilePressed"],
+  AddTile: ["character", "emojiAddTile"],
+  AddTileHover: ["character", "emojiAddTileHover"],
+  FavoriteTile: ["character", "emojiFavoriteTile"],
+  FavoriteRemove: ["character", "emojiFavoriteRemove"],
+  FavoriteFrame: ["character", "emojiFavoriteFrame"],
+  FavoriteGrid: ["character", "emojiFavoriteGrid"],
+  FavoriteTip: ["character", "emojiFavoriteTip"],
+  FavoriteEmpty: ["character", "emojiFavoriteEmpty"],
+  FavoriteEmptyTitle: ["character", "emojiFavoriteEmptyTitle"],
+  FavoriteEmptyHint: ["character", "emojiFavoriteEmptyHint"],
+  FavoriteDrop: ["character", "emojiFavoriteDrop"],
+};
 const viewerParts = {
   Panel: ["preview", "previewToolbar"],
   Title: ["preview", "previewToolbarTitle"],
@@ -384,6 +407,7 @@ function takeParts(id, mode, parts) {
 const forms = {};
 const dialogStyles = {};
 const scrolldialogStyles = {};
+const charactersStyles = {};
 const viewers = {};
 const cards = {};
 const toolbars = {};
@@ -391,6 +415,7 @@ for (const id of recipes.keys()) {
   forms[id] = {};
   dialogStyles[id] = {};
   scrolldialogStyles[id] = {};
+  charactersStyles[id] = {};
   viewers[id] = {};
   cards[id] = {};
   toolbars[id] = {};
@@ -399,6 +424,7 @@ for (const id of recipes.keys()) {
     forms[id][mode] = { TransitionMs, ...takeParts(id, mode, formParts) };
     dialogStyles[id][mode] = { TransitionMs, ...takeParts(id, mode, dialogParts) };
     scrolldialogStyles[id][mode] = { TransitionMs, ...takeParts(id, mode, scrolldialogParts) };
+    charactersStyles[id][mode] = { TransitionMs, ...takeParts(id, mode, charactersParts) };
     const viewer = { TransitionMs, ...takeParts(id, mode, viewerParts) };
     viewer.Frame.BackdropTintPower = palette[id][mode].SystemBackdropTintPower ?? 0;
     viewers[id][mode] = viewer;
@@ -416,11 +442,12 @@ for (const id of recipes.keys()) {
 }
 writeNativeAppearance("internal/dialogappearance/appearance.json", dialogStyles);
 writeNativeAppearance("internal/scrolldialogappearance/appearance.json", scrolldialogStyles);
+writeNativeAppearance("internal/charactersappearance/appearance.json", charactersStyles);
 writeNativeAppearance("internal/viewerappearance/appearance.json", viewers);
 writeNativeAppearance("internal/cardappearance/appearance.json", cards);
 writeNativeAppearance("internal/toolbarappearance/appearance.json", toolbars);
 for (const [family, data] of Object.entries(widgetSources)) {
-  if (["switch", "settings", "hotkey", "privacy", "header", "search", "card", "card-actions", "history-details", "tag", "media", "preview", "modal", "backup"].includes(family)) {
+  if (["switch", "settings", "hotkey", "privacy", "header", "search", "card", "card-actions", "history-details", "tag", "media", "preview", "modal", "backup", "character"].includes(family)) {
     for (const modes of Object.values(data)) {
       for (const parts of Object.values(modes)) {
         if (Object.keys(parts).length) throw new Error("Unassigned " + family + " paint");

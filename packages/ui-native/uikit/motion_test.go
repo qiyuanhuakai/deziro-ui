@@ -104,7 +104,7 @@ func TestClickableComponentsUseHandCursor(t *testing.T) {
 		}},
 		{"Automatic updates", style.CursorPointer, func(c *ui.Context) { kit.SettingsToggle(c, on, "Automatic updates") }},
 		{"Smile", style.CursorPointer, func(c *ui.Context) {
-			kit.characterTile(c, CharacterChoice{Value: "Smile"}, 80, func() bool { return false }, nil)
+			kit.Characters().Tile(c, CharacterChoice{Value: "Smile"}, 80, func() bool { return false }, nil)
 		}},
 		{"History fixture", style.CursorPointer, func(c *ui.Context) { kit.HistoryCard(c, HistoryCardOptions{Summary: "History fixture"}) }},
 		{"Pin", style.CursorPointer, func(c *ui.Context) { kit.HistoryCardActions(c, []HeaderAction{{Icon: "pin", Label: "Pin"}}, false) }},

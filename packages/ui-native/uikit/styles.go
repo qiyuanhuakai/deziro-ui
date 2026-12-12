@@ -2,7 +2,6 @@ package uikit
 
 import (
 	"strings"
-	"time"
 
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
@@ -174,23 +173,6 @@ func (k Kit) paintButton(c *ui.Context, button ui.Element, label, widget string)
 
 func (k Kit) interactive(c *ui.Context, control ui.Element, style theme.WidgetStyle, active bool) theme.WidgetStyle {
 	return widgetpaint.Interactive(c, control, style, active, k.palette().TransitionMs)
-}
-
-func (k Kit) buttonInteraction(button ui.Element, widget string, style theme.WidgetStyle) theme.WidgetStyle {
-	if _, ok := k.widgets[widget+"Hover"]; ok {
-		button.Style(widgetStatePaint(s.Hover, k.style(widget+"Hover")))
-	}
-	if _, ok := k.widgets[widget+"Pressed"]; ok {
-		button.Style(widgetStatePaint(s.Pressed, k.style(widget+"Pressed")))
-	}
-	return k.animatePaint(button, style)
-}
-
-func (k Kit) paintTranslated(element ui.Element, style theme.WidgetStyle) ui.Element {
-	if ms := k.palette().TransitionMs; ms > 0 {
-		element.Style(ui.Animate(&ui.Transition{Animation: ui.Animation{Duration: time.Duration(ms) * time.Millisecond}, Pose: true}))
-	}
-	return paint(element, style).Style(s.X(style.TranslateX), s.Y(style.TranslateY))
 }
 
 func (k Kit) animatePaint(control ui.Element, style theme.WidgetStyle) theme.WidgetStyle {

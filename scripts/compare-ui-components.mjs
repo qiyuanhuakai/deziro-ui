@@ -229,6 +229,18 @@ try {
             await page.mouse.move(2, 2);
             await page.goto(url.href);
             await page.locator("main[data-fixture]").waitFor();
+            if (fixture === "emoji-tabs") {
+              const active = state === "symbols" ? "Symbols" : state === "favorites" ? "Favorites" : "Emoji";
+              const tabs = page.locator(".emoji-tabs button");
+              const labels = ["Emoji", "Symbols", "Favorites"];
+              if (await tabs.count() !== labels.length) throw Error("Expected all three character tabs");
+              for (const [index, label] of labels.entries()) {
+                const tab = tabs.nth(index);
+                if (await tab.textContent() !== label || await tab.getAttribute("aria-pressed") !== String(label === active)) {
+                  throw Error("Wrong character tab label or state for " + label);
+                }
+              }
+            }
             if (fixture === "emoji-favorites") {
               const add = page.getByRole("button", { name: "Add emoji", exact: true });
               if (state === "hover") await add.hover();

@@ -256,7 +256,7 @@ function Showcase() {
   const [toastVisible, setToastVisible] = useState(true);
   const [enabled, setEnabled] = useState(state === "enabled" || fixture === "settings-toggle-help");
   const [opacity, setOpacity] = useState(72);
-  const [tab, setTab] = useState<EmojiTab>(state === "favorites" ? "favorites" : "emoji");
+  const [tab, setTab] = useState<EmojiTab>(state === "favorites" || state === "symbols" ? state : "emoji");
 
   const examples = {
     "text-fields": <TextFieldsFixture />,
@@ -331,7 +331,7 @@ function Showcase() {
     "hotkey-optional": <OptionalShortcutFixture />,
     "scroll-to-top": <div className="showcase-scroll-top">Clipboard history<ScrollToTopButton label="Scroll to top" onClick={() => undefined} /></div>,
     "character-search": <CharacterSearch label="Search symbols" value={query} onChange={setQuery} />,
-    "emoji-tabs": <EmojiTabs active={tab} labels={{ emoji: "Emoji", favorites: "Favorites" }} onChange={setTab} />,
+    "emoji-tabs": <EmojiTabs active={tab} labels={{ emoji: "Emoji", symbols: "Symbols", favorites: "Favorites" }} onChange={setTab} />,
     "emoji-grid": <EmojiGrid groups={[{ name: "Frequently used", emojis: ["😀", "😄", "😂", "🤣", "😊", "😍", "😘", "😎", "🤔", "🔥", "✨", "👌"] }]}
       empty="No emoji" onSelect={() => undefined} />,
     "history-tags": <HistoryCard compact={state.startsWith("compact")} disableLayout

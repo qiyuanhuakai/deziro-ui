@@ -1,4 +1,6 @@
-package uikit
+// SPDX-License-Identifier: MIT
+
+package patterns
 
 import (
 	"math"
@@ -6,7 +8,7 @@ import (
 
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
-	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/widgetpaint"
 )
 
 type CharacterGroup struct {
@@ -23,9 +25,9 @@ type characterListRow struct {
 
 // CharacterList renders visible glyph rows across all groups in one scrollable
 // viewport. Reset state when replacing the results of a search.
-func (k Kit) CharacterList(c *ui.Context, state *patterns.VirtualListState, width func() float32, groups func() []CharacterGroup, label, empty string, disabled func() bool, onSelect func(string)) {
-	content := k.style("emojiContent")
-	title, group, grid := k.style("emojiGroupTitle"), k.style("emojiGroup"), k.style("emojiGrid")
+func (k *Characters) CharacterList(c *ui.Context, state *VirtualListState, width func() float32, groups func() []CharacterGroup, label, empty string, disabled func() bool, onSelect func(string)) {
+	content := k.look.Content
+	title, group, grid := k.look.GroupTitle, k.look.Group, k.look.Grid
 	gap := grid.ColumnGap
 	type model struct {
 		rows []characterListRow
@@ -40,11 +42,11 @@ func (k Kit) CharacterList(c *ui.Context, state *patterns.VirtualListState, widt
 		}
 		return &model{rows: rows, keys: keys}
 	})
-	patterns.VirtualList(state, patterns.VirtualListOptions{
-		Label: label,
-		Items: func() []any { return list.Get().keys },
+	VirtualList(state, VirtualListOptions{
+		Label:     label,
+		Items:     func() []any { return list.Get().keys },
 		LayoutKey: func() uint64 { return uint64(math.Float32bits(width())) },
-		Empty: func() { text(c, empty, k.style("settingsLabel")).Style(s.AlignSelf(s.Center)) },
+		Empty:     func() { formText(c, empty, k.look.EmptyLabel).Style(s.AlignSelf(s.Center)) },
 		Row: func(row ui.ListRow) {
 			ui.Dynamic(func() {
 				rows := list.Get().rows
@@ -55,13 +57,13 @@ func (k Kit) CharacterList(c *ui.Context, state *patterns.VirtualListState, widt
 				item := rows[index]
 				if len(item.choices) == 0 {
 					ui.Column().Style(s.Width(s.Fill), s.Padding(item.top, 0, group.RowGap)).Children(func() {
-						paint(text(c, item.title, title).Style(s.Width(s.Fill)), title)
+						widgetpaint.Paint(formText(c, item.title, title).Style(s.Width(s.Fill)), title)
 					})
 					return
 				}
 				ui.Row().Style(s.Width(s.Fill), s.Padding(item.top, 0, 0), s.Gap(gap)).Children(func() {
 					for _, entry := range item.choices {
-						k.characterTile(c, entry, item.cell, disabled, onSelect)
+						k.Tile(c, entry, item.cell, disabled, onSelect)
 					}
 				})
 			})

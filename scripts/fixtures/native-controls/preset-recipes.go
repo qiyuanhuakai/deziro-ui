@@ -36,6 +36,7 @@ func verifyProjectForm(id, mode string) {
 	verifyReportViewer(id, mode, fail)
 	verifyReportPicker(id, mode, fail)
 	verifyReportDialog(id, mode, fail)
+	verifyMathSymbols(id, mode, fail)
 	expanded, enabled, locked := ui.NewSignal(false), ui.NewSignal(false), ui.NewSignal(false)
 	active := ui.NewSignal("files")
 	choice := ui.NewSignal("list")
@@ -566,5 +567,39 @@ func verifyReportDialog(id, mode string, fail func(string)) {
 	view.Frame()
 	if open.Peek() || !view.Focused("Export report") {
 		fail("dialog did not restore its opener")
+	}
+}
+
+func verifyMathSymbols(id, mode string, fail func(string)) {
+	choices := patterns.NewCharacters(native.Characters(id, mode), "", nil)
+	selected := ""
+	removed := 0
+	view := ui.NewTester(func() {
+		c := ui.Current()
+		ui.Column().Children(func() {
+			choices.CharacterGrid(c, "Math symbols", []patterns.CharacterChoice{
+				{Value: "∑", Name: "Sum"},
+				{Value: "∮", Name: "Contour", Preview: &patterns.CharacterPreview{Code: "U+222E"}},
+			}, 280, nil, func(value string) { selected = value })
+			choices.FavoriteTile(c, patterns.FavoriteOptions{Name: "Saved formula", RemoveLabel: "Remove formula", Width: 80,
+				Preview: func() { ui.Text("A + B").PassThrough(true) }, OnChoose: func() { selected = "A + B" }, OnRemove: func() { removed++ }})
+		})
+	}, 300, 280)
+	if err := view.Click("∮"); err != nil {
+		fail(err.Error())
+	}
+	if selected != "∮" {
+		fail("alternate glyph preview replaced the character value")
+	}
+	if err := view.Focus("Saved formula"); err != nil {
+		fail(err.Error())
+	}
+	view.Key(ui.Shift, ui.KeyF10)
+	view.Frame()
+	if err := view.Click("Remove formula"); err != nil {
+		fail(err.Error())
+	}
+	if removed != 1 || selected != "∮" {
+		fail("favorite removal selected a formula or repeated")
 	}
 }

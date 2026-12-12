@@ -13,6 +13,7 @@ import (
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/uikit"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/cardactionsappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/cardappearance"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/charactersappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/dialogappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/fieldappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/formappearance"
@@ -28,9 +29,6 @@ var paletteJSON []byte
 
 //go:embed builtin-search-compatibility-appearance.json
 var searchCompatibilityJSON []byte
-
-//go:embed builtin-character-appearance.json
-var characterJSON []byte
 
 //go:embed builtin-select-appearance.json
 var selectJSON []byte
@@ -130,6 +128,33 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 				"backupReplaceMarkChecked":         look.MarkChecked,
 				"backupReplaceMarkHover":           look.MarkHover,
 				"backupError":                      look.Error,
+			})
+		}
+	}
+	for name, modes := range charactersappearance.Catalog() {
+		for mode, look := range modes {
+			add(name, mode, map[string]theme.WidgetStyle{
+				"emojiTabs":               look.Tabs,
+				"emojiTab":                look.Tab,
+				"emojiTabActive":          look.TabActive,
+				"emojiContent":            look.Content,
+				"emojiGroup":              look.Group,
+				"emojiGroupTitle":         look.GroupTitle,
+				"emojiGrid":               look.Grid,
+				"emojiTile":               look.Tile,
+				"emojiTileHover":          *look.TileHover,
+				"emojiTilePressed":        *look.TilePressed,
+				"emojiAddTile":            look.AddTile,
+				"emojiAddTileHover":       look.AddTileHover,
+				"emojiFavoriteTile":       look.FavoriteTile,
+				"emojiFavoriteRemove":     look.FavoriteRemove,
+				"emojiFavoriteFrame":      look.FavoriteFrame,
+				"emojiFavoriteGrid":       look.FavoriteGrid,
+				"emojiFavoriteTip":        look.FavoriteTip,
+				"emojiFavoriteEmpty":      look.FavoriteEmpty,
+				"emojiFavoriteEmptyTitle": look.FavoriteEmptyTitle,
+				"emojiFavoriteEmptyHint":  look.FavoriteEmptyHint,
+				"emojiFavoriteDrop":       look.FavoriteDrop,
 			})
 		}
 	}
@@ -394,7 +419,7 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 	}
 	for _, authored := range [][]byte{
 		searchCompatibilityJSON,
-		characterJSON, selectJSON,
+		selectJSON,
 		feedbackJSON, supportJSON,
 	} {
 		for name, modes := range decode[map[string]theme.WidgetStyle](authored) {

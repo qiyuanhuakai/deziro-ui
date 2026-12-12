@@ -46,7 +46,7 @@ func (k *Form) InformationCard(c *ui.Context, options InformationCardOptions) {
 		formText(c, options.Description, body)
 		ui.Column().Style(style.Width(style.Fill), style.Gap(4)).Children(func() {
 			for _, line := range options.Metadata {
-				formText(c, line, body)
+				formText(c, line, k.look.InformationDetail)
 			}
 		})
 		if options.Actions != nil {

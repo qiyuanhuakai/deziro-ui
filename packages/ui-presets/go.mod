@@ -4,7 +4,7 @@ go 1.27.3
 
 require (
 	github.com/egoist/mygo v1.0.0-beta.2
-	github.com/qiyuanhuakai/deziro-ui/packages/ui-native v0.7.0
+	github.com/qiyuanhuakai/deziro-ui/packages/ui-native v0.7.1
 	github.com/tdewolff/parse/v2 v2.25.0
 )
 

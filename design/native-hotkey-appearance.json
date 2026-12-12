@@ -225,7 +225,9 @@
           "border": "#f6f7fb"
         },
         "hotkeyCap": {
-          "text": "#f6f7fb"
+          "text": "#f6f7fb",
+          "fill": "#ffffff1f",
+          "border": "#ffffff33"
         }
       }
     },
@@ -306,7 +308,9 @@
           "border": "#f6f7fb"
         },
         "hotkeyCap": {
-          "text": "#f6f7fb"
+          "text": "#f6f7fb",
+          "fill": "#ffffff1f",
+          "border": "#ffffff33"
         }
       }
     },

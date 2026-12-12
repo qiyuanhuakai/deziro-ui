@@ -25,12 +25,23 @@ const runPackage = (name, ...args) => run(name, pnpmInNode ? process.execPath : 
 runPackage("typescript", "check:types");
 runPackage("reactBuild", "build:react");
 runPackage("generatedTokens", "surface:tokens", "--check");
-run("nativeTests", go, ["-C", "packages/ui-native", "test", "./..."]);
+run("nativeTests", process.execPath, ["scripts/verify-required-tests.mjs", "ui-native"]);
 run("nativeBaseline", process.execPath, ["scripts/verify-native-baseline.mjs"]);
-run("presetTests", go, ["-C", "packages/ui-presets", "test", "./..."]);
+run("presetTests", process.execPath, ["scripts/verify-required-tests.mjs", "ui-presets"]);
 run("galleryBuild", go, ["-C", "packages/ui-presets", "build", "-o", gallery, "./cmd/dzc-ui-gallery"]);
-run("legacyGallery", process.execPath, [
-  "scripts/compare-ui-components.mjs", `native=${gallery}`, "theme=macos", "required=152",
-  "fixture=app-header,clipboard-search,character-search,tag-search,tag-toolbar,tag-batch-toolbar,tag-suggestions,search-history,settings-toggle,settings-field,settings-section-card,settings-rail,settings-choices,hotkey-binding,hotkey-optional,hotkey-list,privacy-rules,privacy-detection,settings-update,settings-update-actions,settings-data,settings-remove,settings-footer,disclosure,theme-manager,background-settings,capture-actions,capture-engine,fixed-capture-renderer,scroll-to-top",
-]);
+const fixtures = "app-header,clipboard-search,character-search,tag-search,tag-toolbar,tag-batch-toolbar,tag-suggestions,search-history,settings-toggle,settings-field,settings-section-card,settings-rail,settings-choices,hotkey-binding,hotkey-optional,hotkey-list,privacy-rules,privacy-detection,settings-update,settings-update-actions,settings-data,settings-remove,settings-footer,disclosure,theme-manager,background-settings,capture-actions,capture-engine,fixed-capture-renderer,scroll-to-top";
+if (process.argv.includes("--all-themes")) {
+  run("fullGallery", process.execPath, [
+    "scripts/compare-ui-components.mjs", `native=${gallery}`, "required=1080",
+    "fixture=" + fixtures + ",history-ocr,preview-toolbar,emoji-tabs,emoji-grid,character-panel",
+  ]);
+} else {
+  run("legacyGallery", process.execPath, [
+    "scripts/compare-ui-components.mjs", `native=${gallery}`, "theme=macos", "required=152", "fixture=" + fixtures,
+  ]);
+  run("themeGallery", process.execPath, [
+    "scripts/compare-ui-components.mjs", `native=${gallery}`, "required=120",
+    "fixture=hotkey-binding,privacy-rules,capture-actions",
+  ]);
+}
 console.log(JSON.stringify({ profile: "legacy", elapsedMs: elapsed, gallery }, null, 2));

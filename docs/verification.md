@@ -17,6 +17,10 @@ for local screenshot comparisons. Set `PLAYWRIGHT_CHROMIUM_CHANNEL` to
 use an installed Chrome or Edge. Set `DEZIRO_GO` to select a Go executable
 outside PATH.
 
+The [required test inventory](../scripts/required-tests.json) names 40 Go and
+21 Node tests. Both profiles reject missing required results, skipped tests
+and empty runs. Packages without test files are excluded from the count.
+
 The legacy profile builds React, type-checks the showcase, checks the
 generated tokens and tests both Go modules. Its [fixture list](../scripts/verify-legacy.mjs)
 covers 30 components in FlatWhite light and dark. Each mode has 76 states.
@@ -29,7 +33,14 @@ covers 30 components in FlatWhite light and dark. Each mode has 76 states.
 | Appearance and tools | Theme management, background, capture actions, engines and renderer |
 | Other actions | Data, removal, footer, disclosure and scroll to top |
 
-All 152 comparisons require the React browser and the Native gallery.
+For the extended release comparison run `pnpm run verify:legacy --all-themes`.
+This checks 1,080 cases across 35 components, six themes and two modes.
+It expands the original set with OCR, preview toolbar, emoji tabs, grid and
+character panel. The comparison uses the same thresholds in both profiles.
+
+The six-theme check in the default profile also runs 120 comparisons of shortcut binding, privacy cards
+and capture commands, including 20 FlatWhite cases from the first pass.
+All comparisons require the React browser and the Native gallery.
 The check rejects an empty or incomplete plan, duplicate cases and
 missing results. Update the expected count with any intentional changes
 to the set of required scenarios.
@@ -310,7 +321,7 @@ assets. See the [v0.7 migration guide](migration-0.7.md) for current APIs.
 
 | Stage | Evidence and remaining scope |
 | --- | --- |
-| G0 | The inventory maps legacy owners. The legacy profile builds both renderers and checks 152 FlatWhite gallery scenarios. |
+| G0 | The inventory maps legacy owners. The legacy profile builds both renderers and checks 152 FlatWhite scenarios and 120 cross-theme cases. |
 | G1 | Independent React and MIT Native consumers and the GPL presets consumer pass. The published-package check resolves the v0.6.4 Go modules without replacements. [Native migration](mygo-native-migration.md) |
 | G2 | The independent consumers cover sibling and nested themes, popup scope, cleanup and logical scroll position. Actual Native, WebView2 and WebKitGTK windows retain field focus during live composition and theme changes. [Native Windows](native-live-verification.md) · [Native Linux](native-linux-acceptance.md) · [WebView2](webview2-live-acceptance.md) · [WebKitGTK](webkitgtk-input-acceptance.md) |
 | G3 | Live Windows UI Automation and Linux AT-SPI cover focus, text and checked controls. The published Native v0.6.2 passed Orca synthesis on pure GNOME Wayland and IBus candidate display, composition and commit on Sway. Windows x64 Narrator read the Native title and edit label. In the same-session button comparison it read the stock Windows button and omitted both Native buttons despite their UIA focus notifications. A GTK4 probe verified direct AT-SPI edits for a single-line widget proxy. Safe deployment requires resolving the GTK asynchronous clipboard operation's widget lifetime. [Native Windows](native-live-verification.md) · [Native Linux](native-linux-acceptance.md) |

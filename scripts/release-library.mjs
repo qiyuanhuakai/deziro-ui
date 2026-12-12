@@ -138,6 +138,7 @@ function publishingIO(version, source, dir, files) {
     draft: true, prerelease, make_latest: "false",
     body: "Verified React archive and separately versioned Native and preset modules. See release-candidate.json for the exact source and verification run.\n\n" +
       (version === "v0.7.0" ? "Breaking changes in v0.7.0\n\nThe React root export, product pages, global CSS loader and Native uikit façade have been removed. Use scoped controls, patterns and recipes. Existing imported theme data remains supported. [Migration guide](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.7.0/docs/migration-0.7.md)\n\n" : "") +
+      (version === "v0.7.1" ? "Improved dark shortcut contrast in Mica and Acrylic, restored disabled command opacity and aligned metadata spacing in Native forms. [Upgrade from 0.6](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.7.1/docs/migration-0.7.md)\n\n" : "") +
       releaseStamp(files),
   };
   return {

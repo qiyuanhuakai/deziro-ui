@@ -19,7 +19,7 @@ func (k *Form) Command(c *ui.Context, symbol *ui.SVG, label string, disabled boo
 	if disabled {
 		cursor = s.CursorDefault
 	}
-	button := ui.ButtonBase().Label(label).Disabled(disabled).FocusRing(true).Style(s.Align(s.Center), s.Cursor(cursor))
+	button := ui.ButtonBase().Label(label).Disabled(disabled).DimDisabled(false).FocusRing(true).Style(s.Align(s.Center), s.Cursor(cursor))
 	style := k.look.Command
 	if disabled {
 		style = k.look.CommandDisabled

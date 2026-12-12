@@ -6,7 +6,6 @@ import { AppHeader, CharacterPanel, CharacterSearch, ClipboardSearch, ConfirmDia
   PreviewText, ProgressToast, QuickPastePanel, QuickPasteRings, QuickPasteRow, QuickPasteSearch, ScrollToTopButton, SearchBar, SearchHistory, SettingHelp, SettingsDisclosure, SettingsFooter, SettingsRail, SettingsSectionCard,
   SettingsSlider, SettingsToggle, SettingsToggleField, TagConfirmation, TagDialog, TagHistoryEntry, ThemedSelect, ToastContainer, VirtualClipboardList, type EmojiTab, type SearchMode } from "../src";
 import { isBuiltinTheme, loadBuiltinTheme } from "../src/themes";
-import { nativeUiPalette } from "../src/native-appearance";
 import { BackgroundSettingsFixture, ThemeManagerFixture } from "./appearance-fixtures";
 import { CaptureActionsFixture, CaptureEngineFixture, FixedCaptureRendererFixture } from "./capture-fixtures";
 import { TagSuggestion, TagSuggestions, TagSuggestionRetry, TagSuggestionStatus } from "../src/components/TagSuggestions";
@@ -479,7 +478,6 @@ async function start() {
     document.documentElement.style.setProperty("--surface-opacity", fixture === "quick-paste-rings" ? "0.65" : String(Math.min(100, Math.max(0, Number(state))) / 100));
   }
   if (quickPaste) document.body.classList.add("quick-paste");
-  document.body.dataset.appearance = JSON.stringify({ Mode: mode, Tokens: nativeUiPalette() });
   createRoot(document.getElementById("root")!).render(fixture === "surface-opacity" ? <SurfaceOpacityFixture />
     : fixture === "character-panel" ? <CharacterPanelFixture />
     : quickPaste ? <QuickPasteFixture /> : <Showcase />);

@@ -5,7 +5,6 @@ import (
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
-	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
 type CharacterTab = patterns.CharacterTab
@@ -15,39 +14,7 @@ type CharacterGroup = patterns.CharacterGroup
 type EmojiFavoriteOptions = patterns.FavoriteOptions
 type EmojiFavoritesOptions = patterns.FavoritesOptions
 
-func (k Kit) Characters() *patterns.Characters {
-	optional := func(key string) *theme.WidgetStyle {
-		if _, ok := k.widgets[key]; !ok {
-			return nil
-		}
-		part := k.style(key)
-		return &part
-	}
-	return patterns.NewCharacters(theme.CharactersAppearance{
-		TransitionMs: k.palette().TransitionMs, EmptyLabel: k.style("settingsLabel"),
-		Tabs:               k.style("emojiTabs"),
-		Tab:                k.style("emojiTab"),
-		TabActive:          k.style("emojiTabActive"),
-		Content:            k.style("emojiContent"),
-		Group:              k.style("emojiGroup"),
-		GroupTitle:         k.style("emojiGroupTitle"),
-		Grid:               k.style("emojiGrid"),
-		Tile:               k.style("emojiTile"),
-		TileHover:          optional("emojiTileHover"),
-		TilePressed:        optional("emojiTilePressed"),
-		AddTile:            k.style("emojiAddTile"),
-		AddTileHover:       k.style("emojiAddTileHover"),
-		FavoriteTile:       k.style("emojiFavoriteTile"),
-		FavoriteRemove:     k.style("emojiFavoriteRemove"),
-		FavoriteFrame:      k.style("emojiFavoriteFrame"),
-		FavoriteGrid:       k.style("emojiFavoriteGrid"),
-		FavoriteTip:        k.style("emojiFavoriteTip"),
-		FavoriteEmpty:      k.style("emojiFavoriteEmpty"),
-		FavoriteEmptyTitle: k.style("emojiFavoriteEmptyTitle"),
-		FavoriteEmptyHint:  k.style("emojiFavoriteEmptyHint"),
-		FavoriteDrop:       k.style("emojiFavoriteDrop"),
-	}, "", nil)
-}
+func (k Kit) Characters() *patterns.Characters { return k.cssStyles().Characters() }
 
 func (k Kit) EmojiTabs(c *ui.Context, emojiLabel, favoritesLabel string, favorites *ui.Signal[bool], disabled func() bool, selectFavorites func(bool)) {
 	selected := ui.NewSignal("emoji")

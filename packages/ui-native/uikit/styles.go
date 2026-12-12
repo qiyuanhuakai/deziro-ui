@@ -6,6 +6,7 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/csscompat"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/widgetpaint"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
@@ -85,26 +86,11 @@ func ApplyAppearance(c *ui.Context, palette theme.Tokens, dark bool) {
 	c.SetTheme(theme.Window(palette, dark))
 }
 
-func (k Kit) style(widget string) theme.WidgetStyle {
-	style, catalog := k.widgets[widget]
-	if !catalog {
-		style = DefaultWidgetStyle(widget, k.palette())
-	}
-	if k.surfaceOpacityReader != nil && (style.FillRange != nil || style.BorderRange != nil) {
-		style = style.WithMaterialOpacity(k.surfaceOpacityReader)
-	} else if k.surfaceOpacity != nil && *k.surfaceOpacity != 65 {
-		style.Fill = materialColor(style.Fill, style.FillRange, *k.surfaceOpacity)
-		style.Border = materialColor(style.Border, style.BorderRange, *k.surfaceOpacity)
-	}
-	if style.UsesMonoFont {
-		if k.monospaceFont != "" {
-			style.Font = k.monospaceFont
-		}
-	} else if catalog && k.interfaceFont != "" && style.Font != "monospace" && !strings.HasSuffix(style.Font, ", monospace") {
-		style.Font = k.interfaceFont
-	}
-	return style
+func (k Kit) cssStyles() csscompat.Styles {
+	return csscompat.New(k.palette(), k.widgets, csscompat.Options{InterfaceFont: k.interfaceFont, MonospaceFont: k.monospaceFont, SurfaceOpacity: k.surfaceOpacityReader, Opacity: k.surfaceOpacity})
 }
+
+func (k Kit) style(widget string) theme.WidgetStyle { return k.cssStyles().Widget(widget) }
 
 // WithSurfaceOpacity adapts CSS-derived materials to the current window opacity.
 func (k Kit) WithSurfaceOpacity(percent int) Kit {

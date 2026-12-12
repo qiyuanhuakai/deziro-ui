@@ -7,8 +7,10 @@ import (
 	"fmt"
 	"math"
 	"slices"
+	"sync"
 
 	"github.com/egoist/mygo/style"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/csscompat"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/uikit"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/cardactionsappearance"
@@ -37,7 +39,9 @@ type palette struct {
 }
 
 var palettes = decode[palette](paletteJSON)
-var widgets = builtinWidgets()
+
+// Only CSS selectors and pre-migration consumers need a name-indexed view.
+var compatibilityCatalog = sync.OnceValue(builtinWidgets)
 
 func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 	catalog := make(map[string]map[string]map[string]theme.WidgetStyle, len(palettes))
@@ -483,10 +487,11 @@ func decode[T any](data []byte) map[string]map[string]T {
 }
 
 type Preset struct {
-	name    string
-	mode    string
-	colors  palette
-	widgets map[string]theme.WidgetStyle
+	name     string
+	mode     string
+	colors   palette
+	imported bool
+	widgets  map[string]theme.WidgetStyle
 }
 
 // Select returns a built-in theme. The default theme and mode are mica and light.
@@ -497,12 +502,26 @@ func Select(name, mode string) Preset {
 	if palettes[name] == nil {
 		name = "mica"
 	}
-	return Preset{name: name, mode: mode, colors: palettes[name][mode], widgets: widgets[name][mode]}
+	return Preset{name: name, mode: mode, colors: palettes[name][mode]}
+}
+
+func (p Preset) widgetCatalog() map[string]theme.WidgetStyle {
+	if p.imported || p.name == "" {
+		return p.widgets
+	}
+	return compatibilityCatalog()[p.name][p.mode]
+}
+
+// CSSStyles projects a saved stylesheet into the typed renderers.
+// Built-in windows can use recipes/native directly.
+func (p Preset) CSSStyles(host csscompat.Options) csscompat.Styles {
+	return csscompat.New(p.colors.Tokens, p.widgetCatalog(), host)
 }
 
 // Kit applies this catalog to the independent native components.
+// Deprecated: use recipes/native for built-ins and CSSStyles for saved CSS.
 func (p Preset) Kit() uikit.Kit {
-	return uikit.NewKit(p.mode, p.colors.Tokens, p.widgets).WithFloatingTheme(p.name).WithBackdropTintPower(p.colors.SystemBackdropTintPower)
+	return uikit.NewKit(p.mode, p.colors.Tokens, p.widgetCatalog()).WithFloatingTheme(p.name).WithBackdropTintPower(p.colors.SystemBackdropTintPower)
 }
 
 // Tokens returns the semantic palette for associated native windows.

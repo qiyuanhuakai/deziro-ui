@@ -19,13 +19,5 @@ func (k Kit) TagToolbarMenu(c *ui.Context, state *ContextMenu, action HeaderActi
 
 // ContextMenuAppearance preserves styles supplied by imported catalogs.
 func (k Kit) ContextMenuAppearance() theme.ContextMenuAppearance {
-	return theme.ContextMenuAppearance{
-		Root: theme.MenuLevelAppearance{
-			Panel: k.style("contextMenu"), Item: k.style("contextMenuItem"), ActiveItem: k.style("contextMenuItemActive"),
-		},
-		Submenu: theme.MenuLevelAppearance{
-			Panel: k.style("contextSubmenu"), Item: k.style("contextSubmenuItem"), ActiveItem: k.style("contextSubmenuItemActive"),
-		},
-		TransitionMs: k.palette().TransitionMs,
-	}
+	return k.cssStyles().ContextMenuAppearance()
 }

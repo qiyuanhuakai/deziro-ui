@@ -9,8 +9,8 @@ import (
 	"unicode"
 
 	"github.com/egoist/mygo/style"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/csscompat"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
-	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/uikit"
 	nativerecipes "github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/recipes/native"
 )
 
@@ -95,12 +95,12 @@ func importedWidgets(preset Preset, variables themeProperties, rules map[string]
 		}
 		style, ok := preset.widgets[rule.base]
 		if !ok {
-			style = uikit.DefaultWidgetStyle(rule.base, preset.colors.Tokens)
+			style = csscompat.DefaultWidgetStyle(rule.base, preset.colors.Tokens)
 		}
 		if rule.name == "historyCardCompactSelected" {
 			selected, ok := preset.widgets["historyCardSelected"]
 			if !ok {
-				selected = uikit.DefaultWidgetStyle("historyCardSelected", preset.colors.Tokens)
+				selected = csscompat.DefaultWidgetStyle("historyCardSelected", preset.colors.Tokens)
 			}
 			style.Fill, style.Border, style.Outline, style.Shadows = selected.Fill, selected.Border, selected.Outline, selected.Shadows
 		}
@@ -358,11 +358,14 @@ func widgetParts(value string, comma bool) []string {
 // Imported colors replace captured widget paints with semantic defaults.
 func (p Preset) Picker() theme.PickerAppearance {
 	look := nativerecipes.Picker(p.name, p.mode)
+	if !p.imported {
+		return look
+	}
 	if _, ok := p.widgets["tag"]; !ok {
 		look.Radius = float32(p.colors.Radius)
 	}
 	if _, ok := p.widgets["confirmCancel"]; !ok {
-		look.Action = uikit.DefaultWidgetStyle("confirmCancel", p.colors.Tokens)
+		look.Action = csscompat.DefaultWidgetStyle("confirmCancel", p.colors.Tokens)
 	}
 	return look
 }

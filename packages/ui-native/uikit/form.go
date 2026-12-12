@@ -3,7 +3,6 @@ package uikit
 import (
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
-	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
 // SettingsToggle preserves checkbox accessibility while drawing a switch.
@@ -26,31 +25,7 @@ func (k Kit) SettingsLabel(c *ui.Context, label string) ui.Element {
 	return k.Form().Label(c, label)
 }
 
-func (k Kit) Inputs() *patterns.Inputs {
-	return patterns.NewInputs(theme.InputsAppearance{TransitionMs: k.palette().TransitionMs,
-		Action:           k.style("confirmCancel"),
-		TextField:        k.style("textField"),
-		TextFieldFocus:   k.style("textFieldFocus"),
-		NumberField:      k.style("numberField"),
-		NumberFieldFocus: k.style("numberFieldFocus"),
-		Select:           k.style("select"),
-		Indicator:        k.style("selectIndicator"),
-		Hover:            k.style("selectHover"),
-		Focus:            k.style("selectFocus"),
-		Disabled:         k.style("selectDisabled"),
-		Menu:             k.style("selectMenu"),
-		MenuList:         k.style("selectMenuList"),
-		Option:           k.style("selectOption"),
-		Selected:         k.style("selectSelected"),
-		OptionDisabled:   k.style("selectOptionDisabled"),
-		Query:            k.style("selectSearchQuery"),
-		OptionFocused:    k.style("selectOptionFocused"),
-		SliderFocus:      k.style("settingsRangeFocus"),
-		SliderTrack:      k.style("settingsRangeTrack"),
-		SliderThumb:      k.style("settingsRangeThumb"),
-		SliderFill:       k.style("settingsRangeFill"),
-	}, "", nil)
-}
+func (k Kit) Inputs() *patterns.Inputs { return k.cssStyles().Inputs() }
 
 func (k Kit) Checkbox(c *ui.Context, checked *ui.Signal[bool], label string) ui.Element {
 	return k.Inputs().Checkbox(c, checked, label)

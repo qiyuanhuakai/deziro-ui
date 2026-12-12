@@ -1,0 +1,67 @@
+// SPDX-License-Identifier: MIT
+
+package csscompat
+
+import (
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
+)
+
+func (k Styles) Cards() *patterns.Cards {
+	optional := func(name string) *theme.WidgetStyle {
+		if _, ok := k.widgets[name]; !ok {
+			return nil
+		}
+		style := k.widget(name)
+		return &style
+	}
+	return patterns.NewCards(theme.CardAppearance{
+		TransitionMs: k.tokens.TransitionMs, CompactSelected: optional("historyCardCompactSelected"),
+		Filename:                k.widget("attachmentName"),
+		CompactFilename:         k.widget("attachmentNameCompact"),
+		FileIcon:                k.widget("attachmentIcon"),
+		Frame:                   k.widget("historyCard"),
+		Selected:                k.widget("historyCardSelected"),
+		Hover:                   optional("historyCardHover"),
+		Pressed:                 optional("historyCardPressed"),
+		Compact:                 k.widget("historyCardCompact"),
+		CompactHover:            optional("historyCardCompactHover"),
+		CompactPressed:          optional("historyCardCompactPressed"),
+		Badges:                  k.widget("historyTags"),
+		Badge:                   k.widget("historyTag"),
+		CompactBadges:           k.widget("historyTagsCompact"),
+		CompactBadge:            k.widget("historyTagCompact"),
+		Meta:                    k.widget("historyMeta"),
+		CompactMeta:             k.widget("historyMetaCompact"),
+		Heading:                 k.widget("historySource"),
+		Detail:                  k.widget("historyTime"),
+		Content:                 k.widget("historyContent"),
+		CompactContent:          k.widget("historyContentCompact"),
+		Muted:                   k.widget("historyConcealed"),
+		Marker:                  k.widget("historyCompactPin"),
+		Placeholder:             k.widget("historyPreviewPlaceholder"),
+		Rich:                    k.widget("historyRichContent"),
+		CompactRich:             k.widget("historyRichContentCompact"),
+		Code:                    k.widget("historyCode"),
+		Positive:                k.widget("historyOCRBadgeDone"),
+		Pending:                 k.widget("historyOCRBadgeProcessing"),
+		Negative:                k.widget("historyOCRBadgeFailed"),
+		Neutral:                 k.widget("historyOCRBadgeUnsupported"),
+		Section:                 k.widget("historyOCRSection"),
+		Trigger:                 k.widget("historyOCRButton"),
+		Body:                    k.widget("historyOCRContent"),
+		Inset:                   k.widget("tagHistoryEntry"),
+		Check:                   k.widget("tagHistorySelection"),
+		Checked:                 k.widget("tagHistorySelectionChecked"),
+		PlainMeta:               optional("historyMetaWithoutActions"),
+		Highlight:               k.widget("mark"),
+		Image:                   k.widget("attachmentImage"),
+		ImageLoading:            k.widget("attachmentImagePending"),
+		ImageMissing:            k.widget("attachmentImageMissing"),
+		ImageUnavailable:        k.widget("attachmentImageUnavailable"),
+		CompactImage:            k.widget("attachmentImageCompact"),
+		CompactImageLoading:     k.widget("attachmentImageCompactPending"),
+		CompactImageMissing:     k.widget("attachmentImageCompactMissing"),
+		CompactImageUnavailable: k.widget("attachmentImageCompactUnavailable"),
+	}, patterns.CardHost{})
+}

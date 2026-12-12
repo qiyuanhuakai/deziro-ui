@@ -51,11 +51,11 @@ func Imported(base, mode, source string) Preset {
 			colors.SurfaceTint = colors.Background
 		}
 	}
-	if hasOverrides {
-		// Captured built-in widget paints contain resolved colors. The
-		// semantic native styles consume the imported palette for each role.
-		preset.widgets = nil
+	// Palette overrides use semantic defaults instead of fixed built-in colors.
+	if !hasOverrides {
+		preset.widgets = preset.widgetCatalog()
 	}
+	preset.imported = true
 	preset.widgets = importedWidgets(preset, styles, rules)
 	return preset
 }

@@ -30,30 +30,30 @@ const widgetTheme = `
 func TestImportedWidgetStyles(t *testing.T) {
 	light := Imported("mica", "light", widgetTheme)
 	dark := Imported("mica", "dark", widgetTheme)
-	header := light.widgets["header"]
+	header := light.widgetCatalog()["header"]
 	if header.Padding != [4]float32{12, 0, 12, 0} || header.Gradient == nil || header.Gradient.Angle != 110 ||
 		header.Gradient.From != [4]uint8{249, 252, 247, 255} || header.Gradient.To != [4]uint8{225, 235, 225, 255} {
 		t.Fatalf("unexpected header paint: %+v", header)
 	}
-	title := light.widgets["headerTitle"]
+	title := light.widgetCatalog()["headerTitle"]
 	if title.Size != 17 || title.Weight != 650 || title.LetterSpacing != .4 {
 		t.Fatalf("unexpected title text style: %+v", title)
 	}
-	search := light.widgets["headerInput"]
-	baseSearch := Select("mica", "light").widgets["headerInput"]
+	search := light.widgetCatalog()["headerInput"]
+	baseSearch := Select("mica", "light").widgetCatalog()["headerInput"]
 	if search.CornerRadii == nil || *search.CornerRadii != [4]float32{12, 12, 4, 12} ||
 		search.Height != baseSearch.Height || search.Padding != baseSearch.Padding || baseSearch.CornerRadii != nil {
 		t.Fatalf("search override must keep the shared base geometry and leave the base intact: %+v", search)
 	}
-	card := light.widgets["historyCard"]
+	card := light.widgetCatalog()["historyCard"]
 	if card.Margin != [4]float32{7, 10, 7, 10} || card.CornerRadii == nil || *card.CornerRadii != [4]float32{4, 12, 12, 4} ||
 		card.BorderWidths == nil || *card.BorderWidths != [4]float32{1, 1, 1, 3} || len(card.Shadows) != 1 ||
 		card.Shadows[0].Color != [4]uint8{11, 36, 21, 16} {
 		t.Fatalf("unexpected card paint: %+v", card)
 	}
-	if dark.widgets["historyCard"].Fill != [4]uint8{41, 61, 48, 255} ||
-		light.widgets["historyCardCompactSelected"].Fill != [4]uint8{205, 228, 207, 255} ||
-		Select("mica", "light").widgets["historyCard"].CornerRadii != nil {
+	if dark.widgetCatalog()["historyCard"].Fill != [4]uint8{41, 61, 48, 255} ||
+		light.widgetCatalog()["historyCardCompactSelected"].Fill != [4]uint8{205, 228, 207, 255} ||
+		Select("mica", "light").widgetCatalog()["historyCard"].CornerRadii != nil {
 		t.Fatal("mode or selection colors were lost, or the built-in catalog was modified")
 	}
 }
@@ -132,7 +132,7 @@ func TestImportedPaletteHonorsModeAndScope(t *testing.T) {
 		got.Text != "#edf6eb" || got.Accent != "#28633c" || dark.SurfaceTint() != "#17251c" {
 		t.Fatalf("dark theme colors = %+v, tint = %s", got, dark.SurfaceTint())
 	}
-	if len(light.widgets) != 0 || len(mica.widgets) == 0 || mica.Tokens().Background != "#fcfcfc" {
+	if len(light.widgetCatalog()) != 0 || len(mica.widgetCatalog()) == 0 || mica.Tokens().Background != "#fcfcfc" {
 		t.Fatal("import did not isolate the semantic styles from the built-in catalog")
 	}
 }
@@ -141,7 +141,7 @@ func TestImportedPaletteBoundsVariableExpansion(t *testing.T) {
 	source := `.theme-custom { --loop: var(--loop, var(--loop)); --dc-accent: var(--loop); }`
 	base := Select("retro", "dark")
 	preset := Imported("retro", "dark", source)
-	if preset.Tokens().Accent != base.Tokens().Accent || len(preset.widgets) != len(base.widgets) {
+	if preset.Tokens().Accent != base.Tokens().Accent || len(preset.widgetCatalog()) != len(base.widgetCatalog()) {
 		t.Fatal("unsupported palette data displaced the base theme")
 	}
 }

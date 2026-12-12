@@ -4,7 +4,6 @@ import (
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
-	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
 var headerIcons = map[string]*ui.SVG{
@@ -58,59 +57,7 @@ type HeaderOptions struct {
 }
 
 // Toolbar projects an existing widget catalog into the scoped renderer.
-func (k Kit) Toolbar() *patterns.Toolbar {
-	optional := func(name string) *theme.WidgetStyle {
-		if _, ok := k.widgets[name]; !ok {
-			return nil
-		}
-		style := k.style(name)
-		return &style
-	}
-	query := func(prefix string) theme.QueryAppearance {
-		return theme.QueryAppearance{Field: k.style(prefix + "Input"), Placeholder: k.style(prefix + "InputPlaceholder"), Icon: k.style(prefix + "InputIcon")}
-	}
-	return patterns.NewToolbar(theme.ToolbarAppearance{
-		Menu:               k.ContextMenuAppearance(),
-		OptionRadius:       k.style("tagSuggestionOption").Radius,
-		TransitionMs:       k.palette().TransitionMs,
-		Navigation:         k.style("tagToolbar"),
-		NavigationButton:   k.style("tagToolbarButton"),
-		NavigationSelected: k.style("tagToolbarButtonActive"),
-		NavigationTitle:    k.style("tagToolbarTitle"),
-		NavigationIcon:     k.style("tagToolbarTitleIcon"),
-		PickerTrigger:      k.style("tagPickerTrigger"),
-		Batch:              k.style("tagBatchToolbar"),
-		BatchSelect:        k.style("tagBatchSelect"),
-		BatchCount:         k.style("tagBatchCount"),
-		BatchAction:        k.style("tagBatchDelete"),
-		RailItem:           k.style("settingsRailItem"),
-		RailSelected:       k.style("settingsRailActive"),
-		Empty:              k.style("settingsLabel"),
-		Frame:              k.style("header"),
-		Row:                k.style("headerTop"),
-		Title:              k.style("headerTitle"),
-		Button:             k.style("headerButton"),
-		Hover:              optional("headerButtonHover"),
-		Pressed:            optional("headerButtonPressed"),
-		Selected:           k.style("headerButtonActive"),
-		SelectedHover:      optional("headerButtonActiveHover"),
-		SelectedPressed:    optional("headerButtonActivePressed"),
-		Panel:              k.style("windowContent"),
-		Jump:               k.style("scrollToTop"),
-		JumpHover:          k.style("scrollToTopHover"),
-		Search:             k.style("headerSearch"),
-		Filters:            k.style("headerFilters"),
-		Filter:             k.style("headerFilter"),
-		SelectedFilter:     k.style("headerFilterSelected"),
-		Clear:              k.style("tagSearchClear"),
-		ClearIcon:          k.style("tagSearchClearIcon"),
-		Query:              query("header"),
-		PanelQuery:         query("character"),
-		ContentQuery:       query("tagSearch"),
-		RailQuery:          query("tagRailSearch"),
-		PopupQuery:         query("tagPickerSearch"),
-	}, "", nil)
-}
+func (k Kit) Toolbar() *patterns.Toolbar { return k.cssStyles().Toolbar() }
 
 func toolbarAction(a HeaderAction) patterns.ToolbarAction {
 	return patterns.ToolbarAction{Icon: headerIcons[a.Icon], Label: a.Label, Active: a.Active, Disabled: a.Disabled, Run: a.Run}

@@ -21,7 +21,7 @@ func TestBuiltinThemeCatalogs(t *testing.T) {
 					t.Fatalf("invalid palette: %+v", appearance)
 				}
 				for _, widget := range []string{"select", "filter", "searchInput", "help", "disclosure", "progress", "toast", "confirm", "tag"} {
-					style := preset.widgets[widget]
+					style := preset.widgetCatalog()[widget]
 					// The disclosure row fills its parent.
 					if (widget != "disclosure" && style.Width <= 0) || style.Height <= 0 || style.Opacity <= 0 {
 						t.Fatalf("missing geometry for %s: %+v", widget, style)
@@ -34,7 +34,7 @@ func TestBuiltinThemeCatalogs(t *testing.T) {
 
 func TestSciFiSelectedSettingCardsKeepTheirGradient(t *testing.T) {
 	for _, mode := range []string{"light", "dark"} {
-		gradient := Select("scifi", mode).widgets["settingsChoiceCardActive"].Gradient
+		gradient := Select("scifi", mode).widgetCatalog()["settingsChoiceCardActive"].Gradient
 		if gradient == nil || gradient.From[3] == 0 || gradient.To[3] == 0 || gradient.From == gradient.To {
 			t.Errorf("Sci-Fi %s selected cards lost their fill gradient: %+v", mode, gradient)
 		}
@@ -100,11 +100,29 @@ func TestProgressToastsFollowThemeShadowPolicy(t *testing.T) {
 		for _, mode := range []string{"light", "dark"} {
 			skin := Select(name, mode)
 			for _, state := range []string{"progress", "progressDone", "progressError"} {
-				hasShadow := len(skin.widgets[state].Shadows) > 0
+				hasShadow := len(skin.widgetCatalog()[state].Shadows) > 0
 				if hasShadow != wantShadow {
 					t.Errorf("%s/%s %s: can draw shadow %v, want %v", name, mode, state, hasShadow, wantShadow)
 				}
 			}
+		}
+	}
+}
+
+func TestBuiltinPalettesSkipCompatibilityCatalog(t *testing.T) {
+	before := compatibilityCatalog
+	defer func() { compatibilityCatalog = before }()
+	compatibilityCatalog = func() map[string]map[string]map[string]theme.WidgetStyle {
+		t.Fatal("palette or native picker requested the CSS widget catalog")
+		return nil
+	}
+	for id := range palettes {
+		for _, mode := range []string{"light", "dark"} {
+			p := Select(id, mode)
+			_ = p.Tokens()
+			_ = p.Picker()
+			_ = p.WindowBackground(65)
+			_ = p.SystemBackdropBackground(65)
 		}
 	}
 }

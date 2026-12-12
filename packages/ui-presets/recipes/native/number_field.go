@@ -4,8 +4,6 @@
 package native
 
 import (
-	"slices"
-
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/fieldappearance"
 )
@@ -33,35 +31,4 @@ func builtinMode[T any](catalog map[string]map[string]T, id, mode string) (strin
 	return id, mode
 }
 
-func cloneWidgetStyle(style theme.WidgetStyle) theme.WidgetStyle {
-	style.BorderWidths = cloneValue(style.BorderWidths)
-	style.CornerRadii = cloneValue(style.CornerRadii)
-	style.Outline = cloneValue(style.Outline)
-	style.Gradient = cloneValue(style.Gradient)
-	style.Shadows = slices.Clone(style.Shadows)
-	style.FillRange = cloneColorRange(style.FillRange)
-	style.BorderRange = cloneColorRange(style.BorderRange)
-	style.BackdropBlurOpacity = cloneValue(style.BackdropBlurOpacity)
-	if style.Enter != nil {
-		style.Enter = cloneValue(style.Enter)
-		style.Enter.Ease = cloneValue(style.Enter.Ease)
-	}
-	return style
-}
-
-func cloneColorRange(value *theme.ColorRange) *theme.ColorRange {
-	if value == nil {
-		return nil
-	}
-	result := *value
-	result.Stops = slices.Clone(result.Stops)
-	return &result
-}
-
-func cloneValue[T any](value *T) *T {
-	if value == nil {
-		return nil
-	}
-	result := *value
-	return &result
-}
+func cloneWidgetStyle(style theme.WidgetStyle) theme.WidgetStyle { return style.Clone() }

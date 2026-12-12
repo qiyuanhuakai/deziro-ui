@@ -38,6 +38,7 @@ func verifyProjectForm(id, mode string) {
 	verifyReportDialog(id, mode, fail)
 	verifyMathSymbols(id, mode, fail)
 	verifyReportInputs(id, mode, fail)
+	verifyReportSearch(id, mode, fail)
 	expanded, enabled, locked := ui.NewSignal(false), ui.NewSignal(false), ui.NewSignal(false)
 	active := ui.NewSignal("files")
 	choice := ui.NewSignal("list")
@@ -635,5 +636,36 @@ func verifyReportInputs(id, mode string, fail func(string)) {
 	click("Office")
 	if choice.Peek() != "west" || commits != 1 || !checked.Peek() || name.Peek() != "April" {
 		fail("same-name option lost its identity or changed another input")
+	}
+}
+
+func verifyReportSearch(id, mode string, fail func(string)) {
+	tools := patterns.NewSearchTools(native.SearchTools(id, mode), "", nil)
+	feedback := patterns.NewFeedback(native.Feedback(id, mode), "", nil)
+	query, method := ui.NewSignal("March"), ui.NewSignal("subject")
+	visible := ui.NewSignal(true)
+	view := ui.NewTester(func() {
+		c := ui.Current()
+		tools.SearchBar(c, patterns.SearchOptions{
+			Query: query, Mode: method, Modes: []patterns.SearchMode{{ID: "subject", Label: "Subject"}, {ID: "author", Label: "Author"}},
+			Label: "Query", ClearLabel: "Clear report search", Results: 2,
+		}, func(count int) string {
+			if count != 2 {
+				fail("incorrect result count")
+			}
+			return "Two reports"
+		})
+		ui.Show(visible, func() {
+			feedback.ProgressToast(c, "Export failed", 0, "error", "Dismiss export", func() { visible.Set(false) })
+		})
+	}, 640, 350)
+	if !view.HasText("Two reports") || view.Click("Dismiss export") != nil || visible.Peek() {
+		fail("missing result count or export dismissal")
+	}
+	if view.Click("Author") != nil || method.Peek() != "author" || query.Peek() != "March" {
+		fail("changing the query field changed the query")
+	}
+	if view.Click("Clear report search") != nil || query.Peek() != "" || method.Peek() != "author" {
+		fail("clearing the query changed the search method")
 	}
 }

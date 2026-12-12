@@ -7,6 +7,7 @@ import (
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/rangecontrol"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/widgetpaint"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
 // SettingsToggle preserves checkbox accessibility while drawing a switch.
@@ -80,14 +81,12 @@ func (k Kit) TextArea(c *ui.Context, value *ui.Signal[string], label string) *ui
 }
 
 func (k Kit) styleField(_ *ui.Context, field ui.Element, widget string) ui.Element {
-	appearance, focused := k.style(widget), k.style(widget+"Focus")
-	field.Style(s.Height(appearance.Height), widgetStatePaint(s.Focused, focused, s.TextColor(styleColor(focused.Text)),
-		widgetpaint.FieldPadding(focused)))
+	var hover *theme.WidgetStyle
 	if widget == "select" {
-		field.Style(widgetStatePaint(s.Hover, k.style(widget+"Hover")))
+		h := k.style(widget + "Hover")
+		hover = &h
 	}
-	k.animatePaint(field, appearance)
-	return styledText(paintTextField(field, appearance), appearance).FocusRing(true)
+	return widgetpaint.Field(field, k.style(widget), k.style(widget+"Focus"), hover, k.palette().TransitionMs)
 }
 
 func (k Kit) Combo(c *ui.Context, value *ui.Signal[string], label, placeholder string, choices []string, disabled bool) ui.Element {

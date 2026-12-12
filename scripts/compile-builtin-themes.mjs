@@ -122,7 +122,7 @@ for (const [family, compile, destination] of [
 ]) {
   const source = new URL(`../design/native-${family}-appearance.json`, import.meta.url);
   const appearance = compile(JSON.parse(readFileSync(source, "utf8")), recipes, family);
-  if (family === "hotkey" || family === "settings" || family === "feedback" || family === "support" || family === "switch") {
+  if (family === "privacy" || family === "hotkey" || family === "settings" || family === "feedback" || family === "support" || family === "switch") {
     formSources[family] = appearance;
     continue;
   }
@@ -158,6 +158,29 @@ const formParts = {
   Keycap: ["hotkey", "hotkeyCap"],
   RecordingKeycap: ["hotkey", "hotkeyCapRecording"],
   ShortcutError: ["hotkey", "hotkeyError"],
+  ListHeading: ["privacy", "privacyRulesHeading"],
+  ListHeadingLabel: ["privacy", "privacyRulesHeadingLabel"],
+  InlineAction: ["privacy", "privacyRuleAction"],
+  InlineCancel: ["privacy", "privacyRuleCancel"],
+  InformationCard: ["privacy", "privacyRuleCard"],
+  InformationTitle: ["privacy", "privacyRuleTitle"],
+  InformationDetail: ["privacy", "privacyRuleSource"],
+  InformationBody: ["privacy", "privacyRuleScope"],
+  TextArea: ["privacy", "privacySourceExclusion"],
+  TextAreaFocus: ["privacy", "privacySourceExclusionFocus"],
+  Indent: ["privacy", "privacyPatternsContainer"],
+  IndentedArea: ["privacy", "privacyPatternsField"],
+  IndentedAreaFocus: ["privacy", "privacyPatternsFieldFocus"],
+  SwitchGroup: ["privacy", "privacyDetectionOptions"],
+  SwitchItem: ["privacy", "privacyDetectionOption"],
+  SwitchLabel: ["privacy", "privacyDetectionLabel"],
+  PairLabel: ["feedback", "updateVersion"],
+  PairValue: ["feedback", "updateVersionValue"],
+  ProgressText: ["feedback", "updateProgressText"],
+  ProgressTrack: ["feedback", "updateProgressTrack"],
+  ProgressFill: ["feedback", "updateProgressFill"],
+  ProgressNote: ["feedback", "updateProgressVerified"],
+  Commands: ["feedback", "updateActions"],
   Cards: ["settings", "settingsChoiceCards"],
   Card: ["settings", "settingsChoiceCard"],
   CardHover: ["settings", "settingsChoiceCardHover"],
@@ -207,7 +230,7 @@ for (const id of recipes.keys()) {
   }
 }
 for (const [family, data] of Object.entries(formSources)) {
-  if (family === "switch" || family === "settings" || family === "hotkey") {
+  if (family === "switch" || family === "settings" || family === "hotkey" || family === "privacy") {
     for (const modes of Object.values(data)) {
       for (const parts of Object.values(modes)) {
         if (Object.keys(parts).length) throw new Error("Unassigned " + family + " paint");

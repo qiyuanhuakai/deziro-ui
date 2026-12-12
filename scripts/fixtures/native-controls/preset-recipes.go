@@ -26,6 +26,7 @@ func verifyProjectForm(id, mode string) {
 	form := patterns.NewForm(native.Form(id, mode), "", nil)
 	verifyReportActions(form, fail)
 	verifyReportShortcuts(form, fail)
+	verifyReportQueue(form, fail)
 	expanded, enabled, locked := ui.NewSignal(false), ui.NewSignal(false), ui.NewSignal(false)
 	active := ui.NewSignal("files")
 	choice := ui.NewSignal("list")
@@ -214,5 +215,63 @@ func verifyReportShortcuts(form *patterns.Form, fail func(string)) {
 	view.Advance(time.Second)
 	if button, ok := view.AccessByRole(ui.RoleButton, "Assign"); !ok || button.Description != "Press keys" {
 		fail("recorder did not announce its state")
+	}
+}
+
+func verifyReportQueue(form *patterns.Form, fail func(string)) {
+	open, busy, duplex := ui.NewSignal(false), ui.NewSignal(false), ui.NewSignal(false)
+	notes := ui.NewSignal("Front desk")
+	var calls []string
+	view := ui.NewTester(func() {
+		c := ui.Current()
+		ui.Column().Children(func() {
+			count := 1
+			form.ListHeading(c, "Print queue", &count)
+			form.CardGrid(c, 1, func() {
+				form.InformationCard(c, patterns.InformationCardOptions{
+					Title: "Monthly report", Detail: "Floor 2", Description: "Paper", Metadata: []string{"4 sheets"},
+					Actions: func() {
+						form.InlineConfirmation(c, controls.InlineConfirmationOptions{
+							Open: open.Get, Label: "Queue action", Prompt: "Cancel this job?", TriggerLabel: "Cancel job", OnRequest: func() { open.Set(true) },
+							DialogActionsOptions: controls.DialogActionsOptions{
+								Busy: busy.Get, CancelLabel: "Keep", ConfirmLabel: "Stop",
+								OnCancel:  func() { calls = append(calls, "keep"); open.Set(false) },
+								OnConfirm: func() { calls = append(calls, "stop"); open.Set(false) },
+							},
+						})
+					},
+				})
+			})
+			form.SwitchGroup(c, controls.SwitchGroupOptions{Options: []controls.SwitchOption{{ID: "duplex", Label: "Both sides", Checked: duplex}}})
+			form.ResizableTextArea(c, notes, controls.FieldOptions{Label: "Delivery notes"}, patterns.FullWidthTextArea)
+			form.ValuePair(c, "Printer", "Press A")
+			form.Progress(c, patterns.ProgressOptions{Label: "Pages", Amount: "50%", Status: "Printing", Fraction: 0.5, Note: "Two sheets left"})
+			form.Commands(c, func() {
+				form.Command(c, nil, "Pause printing", false).OnClick(func() { calls = append(calls, "pause") })
+			})
+		})
+	}, 420, 800)
+	click := func(label string) {
+		if err := view.Click(label); err != nil {
+			fail(err.Error())
+		}
+		view.Advance(time.Second)
+	}
+	click("Cancel job")
+	busy.Set(true)
+	view.Advance(time.Second)
+	click("Stop")
+	if !open.Peek() || len(calls) != 0 {
+		fail("busy confirmation accepted")
+	}
+	busy.Set(false)
+	view.Advance(time.Second)
+	click("Keep")
+	click("Both sides")
+	click("Pause printing")
+	click("Cancel job")
+	click("Stop")
+	if open.Peek() || !duplex.Peek() || notes.Peek() != "Front desk" || !slices.Equal(calls, []string{"keep", "pause", "stop"}) {
+		fail("queue actions or field state")
 	}
 }

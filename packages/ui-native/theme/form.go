@@ -5,6 +5,12 @@ package theme
 // FormAppearance supplies a responsive group, navigation rail and labeled rows.
 // The host owns the section list, breakpoints, values and translated messages.
 type FormAppearance struct {
+	ListHeading, ListHeadingLabel, InlineAction, InlineCancel                               WidgetStyle
+	InformationCard, InformationTitle, InformationDetail, InformationBody                   WidgetStyle
+	TextArea, TextAreaFocus, Indent, IndentedArea, IndentedAreaFocus                        WidgetStyle
+	SwitchGroup, SwitchItem, SwitchLabel                                                    WidgetStyle
+	PairLabel, PairValue, ProgressText, ProgressTrack, ProgressFill, ProgressNote, Commands WidgetStyle
+
 	ShortcutEditor, ShortcutHeader, ShortcutRemove, ShortcutRow WidgetStyle
 	ShortcutGroup, Keycap, RecordingKeycap, ShortcutError       WidgetStyle
 

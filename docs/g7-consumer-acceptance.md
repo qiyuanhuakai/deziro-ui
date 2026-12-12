@@ -68,11 +68,38 @@ form also verifies the disabled checkbox, keyboard toggle, help and
 navigation without importing the legacy Kit. These checks use the candidate
 checkout and the MyGo tester, separate from live assistive technology.
 
-The candidate source requires a matching library package for delivery.
-Remaining consumers include Native settings and history compositions
-that use `uikit`, several static React compatibility component sheets,
-and the MyGo Web and unknown-theme routes. The optional adapter still
-serves saved CSS themes.
+The next pass in DezirClip `f3e23dc8` and `ea3b0061` removed the
+React native-appearance dependency. The secondary MyGo Web build and
+the Tauri main window use the same initial window paint. Both retain
+desktop buttons for the built-in presets and the field recipe for
+portable themes. A missing catalog entry uses the default Mica paint
+while preserving the stored selection. CSS imports remain on the
+compatibility path. The gallery stopped sampling its unused palette
+at `c8faf07`.
+
+With the local React archive, `pnpm run build:mygo:web` followed by
+`node scripts/tests/verify-mygo-web.mjs` passed 24 Edge cases. They
+cover the six presets, portable and CSS themes, missing IDs, and late
+catalog delivery in both modes. The test loads the production bundle,
+supplies a synthetic history row, and inspects the palette sent to a
+simulated desktop receiver. The Tauri browser suite and all 661
+product unit tests also passed. These checks do not exercise an OS
+clipboard or the native window manager.
+
+DezirClip `6f5ed14c` and Deziro UI `a8f75ad` share controlled choice
+cards, segmented rows and grid cells through `patterns.Form`. The
+original eight paint roles matched the generated data for all 12
+preset and mode combinations. The 384 product form cases above matched
+the earlier form migration on each of Windows and Linux under WSL.
+The desktop and two library Go suites passed on both systems. The
+independent Windows consumer ran in MIT, recipe and compatibility
+configurations. The legacy gallery passed 38 cases, including narrow,
+disabled and default channel selectors in both FlatWhite modes.
+
+The candidate still requires matching library artifacts for delivery.
+Native settings and history compositions retain `uikit` consumers.
+Several static React compatibility component sheets remain. The optional
+adapter still serves saved CSS themes and auxiliary documents.
 
 ## Compatibility window
 

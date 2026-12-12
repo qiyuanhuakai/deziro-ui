@@ -42,7 +42,12 @@ jobs:
           cache-dependency-path: packages/*/go.sum
       - run: pnpm install --frozen-lockfile
       - if: runner.os == 'Linux'
-        run: pnpm exec playwright install --with-deps chromium
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          # Use the shared fallback fonts for both Chromium and Native screenshots.
+          sudo apt-get install -y --no-install-recommends fonts-noto-core fonts-noto-mono
+          fc-match "Noto Sans"
+          fc-match "Noto Sans Mono"
       - if: runner.os == 'Windows'
         run: pnpm exec playwright install chromium
       - name: Verify legacy consumers

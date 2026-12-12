@@ -59,3 +59,36 @@ func TestAnchoredPickerKeyboardAndPointer(t *testing.T) {
 		t.Fatalf("clicked selection = %q", chosen)
 	}
 }
+
+func TestNavigationPickerPointerActivatesRenderedChoice(t *testing.T) {
+	chosen := ""
+	calls := 0
+	tester := ui.NewTester(func() {
+		toolbar := &Toolbar{}
+		ui.Row().Style(style.Width(style.Fill)).Children(func() {
+			toolbar.NavigationPicker(ui.Current(), NavigationPickerOptions{
+				Label: "Category", SearchLabel: "Filter categories",
+				Selected: func() string { return "one" },
+				Choices: []PickerChoice{
+					{ID: "one", PickerItem: PickerItem{Label: "First"}},
+					{ID: "two", PickerItem: PickerItem{Label: "Second", Detail: "123"}},
+				},
+				OnChoose: func(id string) { chosen = id; calls++ },
+			})
+		})
+	}, 360, 380)
+	if err := tester.Click("Category: First"); err != nil {
+		t.Fatal(err)
+	}
+	tester.Frame()
+	row, found := tester.Find("Second")
+	if !found || !tester.Focused("Filter categories") {
+		t.Fatal("missing picker or search focus")
+	}
+	tester.MoveTo(row.Center())
+	tester.ClickAt(row.Center())
+	tester.Frame()
+	if calls != 1 || chosen != "two" || !tester.Focused("Category: First") {
+		t.Fatalf("click delivered %d selections of %q, expected one selection and trigger focus", calls, chosen)
+	}
+}

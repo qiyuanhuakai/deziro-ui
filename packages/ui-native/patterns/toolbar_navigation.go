@@ -171,8 +171,15 @@ func (k *Toolbar) libraryChoice(c *ui.Context, choice PickerItem, selected, acti
 		return k.look.RailItem
 	}
 	style := ui.Untrack(widget)
-	button := ui.ButtonBase().Style(s.Width(s.Percent(100)), s.Height(34), s.Align(s.Center), s.Gap(4), s.Cursor(s.CursorPointer)).
-		Label(choice.Label).Tooltip(choice.Label).AccessSelected(selected)
+	// PickerResults owns the list row's click, focus and accessible label.
+	// A nested button would capture the press before the row can activate.
+	var button ui.Element
+	if popup {
+		button = ui.Row()
+	} else {
+		button = ui.ButtonBase().Label(choice.Label).AccessSelected(selected)
+	}
+	button.Style(s.Width(s.Percent(100)), s.Height(34), s.Align(s.Center), s.Gap(4), s.Cursor(s.CursorPointer)).Tooltip(choice.Label)
 	widgetpaint.Animate(button, style, k.look.TransitionMs)
 	button.Style(s.Dynamic(func() s.Attr {
 		face := widget()

@@ -127,6 +127,19 @@ consumer exercised a print queue in all 12 combinations, including a
 busy confirmation, cancellation, submission and field state retention.
 Version formatting, update policy and privacy rules stay in DezirClip.
 
+DezirClip `64d33f08` uses `controls.MetadataIcon` from Deziro UI
+`2d3b629` for missing source images and preview metadata. Tests cover
+ordinary and tagged cards, compact and concealed entries, timestamp
+replacement, invalidation and an icon arriving after the initial paint.
+The delayed image replaced the fallback without remounting the root.
+Both systems passed the three Go suites and the eight-section wheel
+test. A separate local MyGo tester sweep at widths 360, 670 and 1050
+covered both modes of all six presets. It dispatched 9,072 wheel events
+on Windows and 8,640 on WSL over scrollable views. Each moved in the
+expected direction. Different views fit without scrolling on each
+platform. This checks synthetic input and generated image data, not
+physical wheel hardware or system icon availability.
+
 The candidate still requires matching library artifacts for delivery.
 Native settings and history compositions retain `uikit` consumers.
 Several static React compatibility component sheets remain. The optional

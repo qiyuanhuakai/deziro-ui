@@ -11,21 +11,28 @@ pnpm exec playwright install chromium
 pnpm run verify:legacy
 ```
 
-The hosted Linux job includes Chromium's system dependencies. Set
-`PLAYWRIGHT_CHROMIUM_CHANNEL` to use an installed Chrome or Edge for a local run.
-Set `DEZIRO_GO` to select a Go executable outside PATH.
+The hosted Ubuntu job installs Chromium's system dependencies and the
+`fonts-noto-core` and `fonts-noto-mono` packages. Install the same fonts
+for local screenshot comparisons. Set `PLAYWRIGHT_CHROMIUM_CHANNEL` to
+use an installed Chrome or Edge. Set `DEZIRO_GO` to select a Go executable
+outside PATH.
 
-The legacy profile builds the React package, type-checks the showcase, checks
-the generated tokens, tests both Go modules, and runs the following existing
-component comparisons in FlatWhite light and dark.
+The legacy profile builds React, type-checks the showcase, checks the
+generated tokens and tests both Go modules. Its [fixture list](../scripts/verify-legacy.mjs)
+covers 30 components in FlatWhite light and dark. Each mode has 76 states.
 
-| Fixture | States covered |
+| Group | Coverage |
 | --- | --- |
-| Clipboard search | Default and selected |
-| Settings toggle | Off and on |
-| Scroll to top | Default and hover |
+| Navigation and search | Header, clipboard, character and tag searches, tag actions, suggestions and history |
+| Settings | Switch, field, expandable section, navigation rail, choices and shortcuts |
+| Privacy and updates | Rules, detection, update details and actions |
+| Appearance and tools | Theme management, background, capture actions, engines and renderer |
+| Other actions | Data, removal, footer, disclosure and scroll to top |
 
-All twelve cases require the actual React browser and native gallery renderer.
+All 152 comparisons require the React browser and the Native gallery.
+The check rejects an empty or incomplete plan, duplicate cases and
+missing results. Update the expected count with any intentional changes
+to the set of required scenarios.
 The script prints the location of the PNGs and machine-readable comparison
 report. The native input is the compiled gallery from the current checkout.
 
@@ -303,13 +310,13 @@ assets. Changes described as source candidates have their own verification.
 
 | Stage | Evidence and remaining scope |
 | --- | --- |
-| G0 | The inventory maps legacy owners. The legacy profile builds both renderers and checks 12 FlatWhite gallery scenarios. |
-| G1 | Independent React and MIT Native consumers and the GPL presets consumer pass. The retained compatibility fixture resolves the published v0.6.2 Go modules without replacements. [Native migration](mygo-native-migration.md) |
+| G0 | The inventory maps legacy owners. The legacy profile builds both renderers and checks 152 FlatWhite gallery scenarios. |
+| G1 | Independent React and MIT Native consumers and the GPL presets consumer pass. The published-package check resolves the v0.6.4 Go modules without replacements. [Native migration](mygo-native-migration.md) |
 | G2 | The independent consumers cover sibling and nested themes, popup scope, cleanup and logical scroll position. Actual Native, WebView2 and WebKitGTK windows retain field focus during live composition and theme changes. [Native Windows](native-live-verification.md) · [Native Linux](native-linux-acceptance.md) · [WebView2](webview2-live-acceptance.md) · [WebKitGTK](webkitgtk-input-acceptance.md) |
 | G3 | Live Windows UI Automation and Linux AT-SPI cover focus, text and checked controls. The published Native v0.6.2 passed Orca synthesis on pure GNOME Wayland and IBus candidate display, composition and commit on Sway. Windows x64 Narrator read the Native title and edit label. In the same-session button comparison it read the stock Windows button and omitted both Native buttons despite their UIA focus notifications. A GTK4 probe verified direct AT-SPI edits for a single-line widget proxy. Safe deployment requires resolving the GTK asynchronous clipboard operation's widget lifetime. [Native Windows](native-live-verification.md) · [Native Linux](native-linux-acceptance.md) |
 | G4 | Six packaged light/dark recipes and separate author examples work in both renderers. The legacy CSS review preserves the source and reports unsupported rules. The source candidate adds scoped window paint, component text and notification roles, capability fallbacks, and per-instance and desktop motion settings for Native library patterns. Product layout and compatibility-specific effects still require migration. [Font verification run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47729790732) · [Consumer evidence](g7-consumer-acceptance.md#authored-desktop-notification-paint) |
-| G5 | DezirClip v0.3.0-beta.3 pins official v0.6.2 React, Native and Presets. Portable themes are previewed in both modes and applied after confirmation, independently of saved CSS. The production browser check covers the main window, Quick Paste, capture and both floating preview windows. Signed packages and the native release gates passed on Windows and Linux. The follow-on Native search and list-style Quick Paste use the new retained controls, with isolated X11 Quick Paste evidence. Built-in compatibility controls and saved CSS still have active consumers. [Product release](https://github.com/qiyuanhuakai/dezirclip/releases/tag/v0.3.0-beta.3) · [Release acceptance](https://github.com/qiyuanhuakai/dezirclip/actions/runs/47989842859) · [Consumer evidence](g7-consumer-acceptance.md) |
-| G6 | The v0.6.2 release froze the tested archive from the first main Verify attempt at `e4cba795586603af88666a5cbb42b8150ff47fb5`. Ubuntu and Windows passed. The three tags resolve to that source, both Go modules passed independent consumption without replacements, and the public archive download matched SHA-256 `2ca0aff1a55e4916245319434091bdee058418a16c8efcdd8254b47e718b0ca1`. [Verify](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47978516391) · [Public readback](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47978905254) · [Release](https://github.com/qiyuanhuakai/deziro-ui/releases/tag/v0.6.2) |
+| G5 | [DezirClip at 0ef25bda](https://github.com/qiyuanhuakai/dezirclip/tree/0ef25bdabae4595f174804baf643f00645606610) pins public v0.6.4 React, Native and Presets. Native uses the scoped controls and a separate adapter for saved CSS. The browser checks cover the main window, Quick Paste, capture, floating previews and imported themes. The Web host still imports desktop and compatibility styles. [Main branch CI](https://github.com/qiyuanhuakai/dezirclip/actions/runs/48972733799) · [Consumer evidence](g7-consumer-acceptance.md) |
+| G6 | The React archive came from the first successful Verify attempt for `636fe95ec56c42e0546059c7fa3dbd699942aacd`. Ubuntu and Windows passed. The three v0.6.4 tags resolve to this source. Independent consumers verified both public Go modules without replacements. The public React archive matched SHA-256 `14bdfcc896fda31f27095e3036f9a98269b78ad1e7a2a1a538a3b95f721dcc82`. [Verify](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48971285905) · [Public readback](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48971632276) · [Release](https://github.com/qiyuanhuakai/deziro-ui/releases/tag/v0.6.4) |
 | G7 | The published v0.5.0 and v0.6.0 migration guides satisfy the two-minor compatibility window. DezirClip still uses compatibility entries, and the breaking retirement remains open. Runtime limits and representative product checks remain visible in the consumer evidence. The separate A22 comparison is deferred for the preview. [Public API inventory](library-inventory.md) · [Consumer evidence](g7-consumer-acceptance.md) |
 
 The v0.6.1 readback passed in the hosted Ubuntu 24.04 job on its first attempt

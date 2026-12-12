@@ -29,7 +29,7 @@ run("nativeTests", go, ["-C", "packages/ui-native", "test", "./..."]);
 run("presetTests", go, ["-C", "packages/ui-presets", "test", "./..."]);
 run("galleryBuild", go, ["-C", "packages/ui-presets", "build", "-o", gallery, "./cmd/dzc-ui-gallery"]);
 run("legacyGallery", process.execPath, [
-  "scripts/compare-ui-components.mjs", `native=${gallery}`, "theme=macos",
+  "scripts/compare-ui-components.mjs", `native=${gallery}`, "theme=macos", "required=152",
   "fixture=app-header,clipboard-search,character-search,tag-search,tag-toolbar,tag-batch-toolbar,tag-suggestions,search-history,settings-toggle,settings-field,settings-section-card,settings-rail,settings-choices,hotkey-binding,hotkey-optional,hotkey-list,privacy-rules,privacy-detection,settings-update,settings-update-actions,settings-data,settings-remove,settings-footer,disclosure,theme-manager,background-settings,capture-actions,capture-engine,fixed-capture-renderer,scroll-to-top",
 ]);
 console.log(JSON.stringify({ profile: "legacy", elapsedMs: elapsed, gallery }, null, 2));

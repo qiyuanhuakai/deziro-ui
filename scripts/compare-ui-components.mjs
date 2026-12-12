@@ -94,13 +94,30 @@ const additionalExamples = {
   "emoji-grid": { states: ["default"], text: "Frequently used" },
 };
 const available = { ...cases, ...additionalExamples };
-if (selectedTheme && !(selectedTheme in presets)) throw Error("Unknown theme " + selectedTheme);
+if (selectedTheme && !Object.hasOwn(presets, selectedTheme)) throw Error("Unknown theme " + selectedTheme);
 for (const fixture of selectedFixtures ?? []) {
-  if (!(fixture in available)) throw Error("Unknown component " + fixture);
+  if (!Object.hasOwn(available, fixture)) throw Error("Unknown component " + fixture);
 }
 const fixtures = selectedFixtures
   ? selectedFixtures.map(name => [name, available[name]])
   : Object.entries(flags.get("examples") === "all" ? available : cases);
+const themes = Object.keys(presets).filter(name => !selectedTheme || name === selectedTheme);
+const planned = new Set();
+for (const theme of themes) {
+  for (const mode of ["light", "dark"]) {
+    for (const [fixture, { states }] of fixtures) {
+      if (!states.length) throw Error("Missing gallery states for " + fixture);
+      for (const state of states) {
+        const id = [theme, mode, fixture, state].join("_");
+        if (planned.has(id)) throw Error("Duplicate gallery case " + id);
+        planned.add(id);
+      }
+    }
+  }
+}
+if (!planned.size || (flags.has("required") && planned.size !== Number(flags.get("required")))) {
+  throw Error("Expected " + (flags.get("required") ?? "nonempty") + " gallery coverage, found " + planned.size);
+}
 const server = await createServer({ root, configFile: false, server: { host: "127.0.0.1", hmr: false, watch: null } });
 const output = await mkdtemp(join(tmpdir(), "deziro-ui-parity-"));
 const size = { width: 560, height: 420 };
@@ -212,7 +229,7 @@ try {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   const results = [];
-  for (const theme of Object.keys(presets).filter(name => !selectedTheme || name === selectedTheme)) {
+  for (const theme of themes) {
     for (const mode of ["light", "dark"]) {
       for (const [fixture, { states, text }] of fixtures) {
         for (const state of states) {
@@ -1126,6 +1143,10 @@ try {
       await writeFile(reportPath, JSON.stringify(results, null, 2) + "\n");
     }
   }
+  for (const result of results) {
+    if (!planned.delete(result.id)) throw Error("Unexpected or repeated gallery result " + result.id);
+  }
+  if (planned.size) throw Error("Missing gallery results: " + [...planned].join(", "));
   const failures = results.filter(result => !result.passed);
   console.log(JSON.stringify({ passed: results.length - failures.length, total: results.length, output, failures: failures.slice(0, 10) }, null, 2));
   if (failures.length) process.exitCode = 1;

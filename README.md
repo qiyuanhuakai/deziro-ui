@@ -2,7 +2,7 @@
 
 从 DezirClip 提取的 React WebView 和 MyGo Native 组件。两套库提供独立的导出，可在同一个仓库里查看源码、主题和渲染对照。
 
-通用化与多主题演进见 [DUI-ARCH-001](docs/specs/general-purpose-multitheme-library.md) 和 [G0–G7 验收进度](docs/verification.md#implementation-status)。下方安装示例固定到 v0.6.2。
+通用化与多主题演进见 [DUI-ARCH-001](docs/specs/general-purpose-multitheme-library.md) 和 [G0–G7 验收进度](docs/verification.md#implementation-status)。下方安装示例固定到 v0.6.4。
 
 | 导出 | 用途 | 许可证 |
 | --- | --- | --- |
@@ -16,7 +16,7 @@
 ### React WebView
 
 ```sh
-pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.6.2/deziro-ui-react-0.6.2.tgz
+pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.6.4/deziro-ui-react-0.6.4.tgz
 ```
 
 ```tsx
@@ -37,7 +37,7 @@ export function ProjectActions({ onSave }: { onSave: () => void }) {
 ### MyGo Native
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls@v0.6.2
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls@v0.6.4
 ```
 
 ```go
@@ -60,7 +60,7 @@ func view() {
 使用自己的主题时，向 `controls.NewKit` 传入语义颜色，也可以通过 `controls.ReadCompiledTheme` 读取配方。应用需要下方的对照主题时，可以额外导入 GPL 预设模块，通过 `presets.ReadRecipe("macos")` 读取配方，再以 `Kit("light")` 选择浅色模式。
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.6.2
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.6.4
 ```
 
 ## 主题

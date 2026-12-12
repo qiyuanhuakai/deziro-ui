@@ -1,5 +1,27 @@
 # G7 consumer and performance evidence
 
+## Published v0.6.4 and the beta.6 source
+
+Deziro UI v0.6.4 uses commit `636fe95ec56c42e0546059c7fa3dbd699942aacd`
+for the library, Native and Presets tags. The Linux and Windows jobs
+passed all 152 FlatWhite gallery comparisons. The public React archive
+matched SHA-256
+`14bdfcc896fda31f27095e3036f9a98269b78ad1e7a2a1a538a3b95f721dcc82`.
+[Verify](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48971285905) ·
+[Public readback](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/48971632276) ·
+[Release](https://github.com/qiyuanhuakai/deziro-ui/releases/tag/v0.6.4)
+
+DezirClip `33e25779` pins these three public packages. A frozen pnpm
+install, the SHA-512 archive check, 661 frontend tests, both Web
+production builds and 31 browser checks passed locally. The Go desktop
+suite passed on Windows and WSL with workspace overrides disabled.
+The [beta.6 source](https://github.com/qiyuanhuakai/dezirclip/tree/0ef25bdabae4595f174804baf643f00645606610)
+adds a correction to the Windows installer test. The pinned alpha.9
+WebView restores focus after paste. The current Native check requires
+the external editor to retain focus throughout a pointer paste.
+[Product CI](https://github.com/qiyuanhuakai/dezirclip/actions/runs/48972733799) ·
+[Package and runtime checks](https://github.com/qiyuanhuakai/dezirclip/actions/runs/48973200192)
+
 ## Published v0.6.3 and DezirClip v0.3.0-beta.5
 
 Deziro UI v0.6.3 froze the React archive from the successful Ubuntu

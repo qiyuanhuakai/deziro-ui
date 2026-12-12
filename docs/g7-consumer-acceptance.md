@@ -140,6 +140,26 @@ expected direction. Different views fit without scrolling on each
 platform. This checks synthetic input and generated image data, not
 physical wheel hardware or system icon availability.
 
+DezirClip `2d0045fe` and Deziro UI `7482435` moved the main header,
+window content, jump button, filters and five search placements onto
+the scoped toolbar. The 33 migrated slots matched the old values across
+all 12 variants. Windows and WSL each matched 144 gallery states and
+384 settings states, including accessibility trees. The independent
+consumer kept the field focused during composition while a header
+action changed state. It also checked disabled commands, retained
+filter state and focus after clearing. Windows passed all 144 legacy
+checks, including the character search field name and committed value.
+
+DezirClip `7499c9ba` and Deziro UI `0364790` share navigation, a
+filterable picker, side rail, overflow menu and batch toolbar. The host
+owns matching rules, selection, counts and commands. All 120 migrated
+style values matched. On Windows and WSL the 228 gallery cases and 384
+product settings cases per system matched their pre-migration pixel and
+accessibility hashes. The desktop, Native and Presets Go suites passed
+on each system. Windows passed 152 compatibility cases and three
+independent consumer profiles. The sample office picker checked initial
+query focus, filtering, keyboard selection and single command dispatch.
+
 The candidate still requires matching library artifacts for delivery.
 Native settings and history compositions retain `uikit` consumers.
 Several static React compatibility component sheets remain. The optional

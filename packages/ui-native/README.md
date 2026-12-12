@@ -7,6 +7,20 @@ the returned elements. A zero `controls.Kit` uses its view's theme.
 Pass a caller-supplied palette to `controls.NewKit` or load a compiled
 recipe for a separate scope.
 
+Use `patterns.NewToolbar` with a `theme.ToolbarAppearance`, an optional
+font override and a live opacity callback. The preset module supplies
+`native.Toolbar(id, mode)`. Supply header actions from a signal-reading
+function and keep the search field in the header body. Updating actions
+then leaves an active input method composition in place.
+
+For narrow layouts, `NavigationPicker` takes caller-defined IDs, labels,
+details and a match function. It returns the trigger and an open signal.
+Use `RailChoice` with the same items in wide layouts. Keep the selected ID
+and `controls.MenuState` in the host. `NavigationMenu` reads its actions
+on demand. `SelectionToolbar` takes `controls.BatchToolbarOptions` for
+both select-all and bulk operations. Text, icons and commands belong to
+the caller. See the [independent report example](../../scripts/fixtures/native-controls/preset-recipes.go).
+
 If you use v0.5, follow the [v0.6.1 migration guide](../../docs/mygo-native-migration.md)
 for the Go module upgrade, view changes, and retained input and settings examples.
 

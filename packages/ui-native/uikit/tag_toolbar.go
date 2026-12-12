@@ -11,7 +11,7 @@ import (
 
 // TagPicker provides keyboard and text filtering in a compact toolbar.
 func (k Kit) TagPicker(c *ui.Context, value *ui.Signal[string], label, placeholder string, choices []string, disabled bool) ui.Element {
-	return k.combo(c, value, label, placeholder, choices, disabled, 27)
+	return k.Inputs().ComboWithHeight(c, value, label, placeholder, choices, disabled, 27)
 }
 
 func (k Kit) TagToolbar(c *ui.Context, leading func(), actions []HeaderAction, trailing func()) {

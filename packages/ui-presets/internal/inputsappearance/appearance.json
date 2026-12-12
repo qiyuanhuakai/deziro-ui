@@ -1,7 +1,8 @@
 {
   "acrylic": {
     "light": {
-      "select": {
+      "TransitionMs": 120,
+      "Select": {
         "width": 160,
         "height": 34,
         "padding": [0, 0, 0, 0],
@@ -16,7 +17,7 @@
         "fill": [255, 255, 255, 153],
         "text": [55, 55, 55, 255]
       },
-      "selectIndicator": {
+      "Indicator": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -27,7 +28,7 @@
         "text": [55, 55, 55, 255],
         "border": [55, 55, 55, 255]
       },
-      "selectHover": {
+      "Hover": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "border": [179, 179, 179, 255],
@@ -35,7 +36,7 @@
         "radius": 8,
         "fill": [255, 255, 255, 153]
       },
-      "selectFocus": {
+      "Focus": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "border": [55, 55, 55, 255],
@@ -44,7 +45,7 @@
         "fill": [255, 255, 255, 153],
         "text": [55, 55, 55, 255]
       },
-      "selectDisabled": {
+      "Disabled": {
         "padding": [0, 0, 0, 0],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
@@ -57,7 +58,7 @@
         "fill": [255, 255, 255, 153],
         "text": [55, 55, 55, 255]
       },
-      "selectMenu": {
+      "Menu": {
         "radius": 10,
         "width": 160,
         "marginTop": 4,
@@ -73,10 +74,10 @@
           }
         ]
       },
-      "selectMenuList": {
+      "MenuList": {
         "padding": [4, 0, 4, 0]
       },
-      "selectOption": {
+      "Option": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -90,7 +91,7 @@
         "text": [55, 55, 55, 255],
         "border": [55, 55, 55, 255]
       },
-      "selectSelected": {
+      "Selected": {
         "fill": [72, 123, 219, 255],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -99,7 +100,7 @@
         "text": [255, 255, 255, 255],
         "border": [255, 255, 255, 255]
       },
-      "selectOptionDisabled": {
+      "OptionDisabled": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -113,24 +114,56 @@
         "text": [55, 55, 55, 255],
         "border": [55, 55, 55, 255]
       },
-      "selectSearchQuery": {
+      "Query": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
         "uppercase": false,
         "weight": 400,
         "text": [55, 55, 55, 255]
       },
-      "selectOptionFocused": {
+      "OptionFocused": {
         "fill": [55, 55, 55, 255],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
         "opacity": 1,
         "radius": 0,
         "border": [255, 255, 255, 255]
+      },
+      "SliderFocus": {
+        "outline": {
+          "width": 2,
+          "color": [72, 123, 219, 255],
+          "offset": 2
+        }
+      },
+      "SliderTrack": {
+        "borderWidth": 1,
+        "radius": 999,
+        "height": 8,
+        "fill": [255, 255, 255, 89],
+        "border": [130, 130, 130, 51]
+      },
+      "SliderThumb": {
+        "fill": [72, 123, 219, 255],
+        "borderWidth": 2,
+        "radius": 8,
+        "width": 16,
+        "height": 16,
+        "border": [255, 255, 255, 179],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 51],
+            "values": [0, 4, 10, 0]
+          }
+        ]
+      },
+      "SliderFill": {
+        "fill": [72, 123, 219, 255]
       }
     },
     "dark": {
-      "select": {
+      "TransitionMs": 120,
+      "Select": {
         "width": 160,
         "height": 34,
         "padding": [0, 0, 0, 0],
@@ -145,7 +178,7 @@
         "fill": [29, 29, 29, 191],
         "text": [234, 234, 234, 255]
       },
-      "selectIndicator": {
+      "Indicator": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -156,7 +189,7 @@
         "text": [246, 247, 251, 255],
         "border": [246, 247, 251, 255]
       },
-      "selectHover": {
+      "Hover": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "border": [179, 179, 179, 255],
@@ -164,7 +197,7 @@
         "radius": 8,
         "fill": [29, 29, 29, 191]
       },
-      "selectFocus": {
+      "Focus": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "border": [246, 247, 251, 255],
@@ -173,7 +206,7 @@
         "fill": [29, 29, 29, 191],
         "text": [234, 234, 234, 255]
       },
-      "selectDisabled": {
+      "Disabled": {
         "padding": [0, 0, 0, 0],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
@@ -186,7 +219,7 @@
         "fill": [29, 29, 29, 191],
         "text": [234, 234, 234, 255]
       },
-      "selectMenu": {
+      "Menu": {
         "radius": 10,
         "width": 160,
         "marginTop": 4,
@@ -202,10 +235,10 @@
           }
         ]
       },
-      "selectMenuList": {
+      "MenuList": {
         "padding": [4, 0, 4, 0]
       },
-      "selectOption": {
+      "Option": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -219,7 +252,7 @@
         "text": [234, 234, 234, 255],
         "border": [234, 234, 234, 255]
       },
-      "selectSelected": {
+      "Selected": {
         "fill": [72, 123, 219, 255],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -228,7 +261,7 @@
         "text": [255, 255, 255, 255],
         "border": [255, 255, 255, 255]
       },
-      "selectOptionDisabled": {
+      "OptionDisabled": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -242,26 +275,58 @@
         "text": [234, 234, 234, 255],
         "border": [234, 234, 234, 255]
       },
-      "selectSearchQuery": {
+      "Query": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
         "uppercase": false,
         "weight": 400,
         "text": [234, 234, 234, 255]
       },
-      "selectOptionFocused": {
+      "OptionFocused": {
         "fill": [55, 55, 55, 255],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
         "opacity": 1,
         "radius": 0,
         "border": [255, 255, 255, 255]
+      },
+      "SliderFocus": {
+        "outline": {
+          "width": 2,
+          "color": [72, 123, 219, 255],
+          "offset": 2
+        }
+      },
+      "SliderTrack": {
+        "borderWidth": 1,
+        "radius": 999,
+        "height": 8,
+        "fill": [255, 255, 255, 36],
+        "border": [255, 255, 255, 26]
+      },
+      "SliderThumb": {
+        "fill": [72, 123, 219, 255],
+        "borderWidth": 2,
+        "radius": 8,
+        "width": 16,
+        "height": 16,
+        "border": [255, 255, 255, 128],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 115],
+            "values": [0, 4, 12, 0]
+          }
+        ]
+      },
+      "SliderFill": {
+        "fill": [72, 123, 219, 255]
       }
     }
   },
   "macos": {
     "light": {
-      "select": {
+      "TransitionMs": 120,
+      "Select": {
         "width": 160,
         "height": 34,
         "padding": [0, 0, 0, 0],
@@ -276,7 +341,7 @@
         "fill": [255, 255, 255, 230],
         "border": [59, 59, 67, 61]
       },
-      "selectIndicator": {
+      "Indicator": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -287,7 +352,7 @@
         "text": [50, 58, 69, 255],
         "border": [50, 58, 69, 255]
       },
-      "selectHover": {
+      "Hover": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "borderWidth": 1,
@@ -295,7 +360,7 @@
         "fill": [255, 255, 255, 230],
         "border": [179, 179, 179, 255]
       },
-      "selectFocus": {
+      "Focus": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "text": [29, 29, 31, 255],
@@ -310,7 +375,7 @@
           }
         ]
       },
-      "selectDisabled": {
+      "Disabled": {
         "padding": [0, 0, 0, 0],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
@@ -323,7 +388,7 @@
         "fill": [255, 255, 255, 230],
         "border": [59, 59, 67, 61]
       },
-      "selectMenu": {
+      "Menu": {
         "radius": 10,
         "width": 160,
         "marginTop": 4,
@@ -339,10 +404,10 @@
           }
         ]
       },
-      "selectMenuList": {
+      "MenuList": {
         "padding": [4, 0, 4, 0]
       },
-      "selectOption": {
+      "Option": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -356,7 +421,7 @@
         "height": 32,
         "border": [29, 29, 31, 255]
       },
-      "selectSelected": {
+      "Selected": {
         "fill": [9, 132, 255, 87],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -365,7 +430,7 @@
         "radius": 0,
         "border": [29, 29, 31, 255]
       },
-      "selectOptionDisabled": {
+      "OptionDisabled": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -379,24 +444,50 @@
         "height": 32,
         "border": [29, 29, 31, 255]
       },
-      "selectSearchQuery": {
+      "Query": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
         "uppercase": false,
         "text": [29, 29, 31, 255],
         "weight": 400
       },
-      "selectOptionFocused": {
+      "OptionFocused": {
         "fill": [8, 132, 255, 31],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
         "opacity": 1,
         "radius": 0,
         "border": [29, 29, 31, 255]
+      },
+      "SliderFocus": {},
+      "SliderTrack": {
+        "borderWidth": 1,
+        "radius": 999,
+        "height": 8,
+        "fill": [255, 255, 255, 158],
+        "border": [59, 59, 68, 56]
+      },
+      "SliderThumb": {
+        "borderWidth": 1,
+        "radius": 9,
+        "width": 18,
+        "height": 18,
+        "fill": [255, 255, 255, 255],
+        "border": [61, 61, 68, 71],
+        "shadows": [
+          {
+            "color": [15, 20, 25, 51],
+            "values": [0, 2, 6, 0]
+          }
+        ]
+      },
+      "SliderFill": {
+        "fill": [10, 132, 255, 255]
       }
     },
     "dark": {
-      "select": {
+      "TransitionMs": 120,
+      "Select": {
         "width": 160,
         "height": 34,
         "padding": [0, 0, 0, 0],
@@ -411,7 +502,7 @@
         "fill": [58, 60, 68, 179],
         "border": [255, 255, 255, 41]
       },
-      "selectIndicator": {
+      "Indicator": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -422,7 +513,7 @@
         "text": [245, 245, 247, 255],
         "border": [245, 245, 247, 255]
       },
-      "selectHover": {
+      "Hover": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "borderWidth": 1,
@@ -430,7 +521,7 @@
         "fill": [58, 60, 68, 179],
         "border": [179, 179, 179, 255]
       },
-      "selectFocus": {
+      "Focus": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "text": [245, 245, 247, 255],
@@ -445,7 +536,7 @@
           }
         ]
       },
-      "selectDisabled": {
+      "Disabled": {
         "padding": [0, 0, 0, 0],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
@@ -458,7 +549,7 @@
         "fill": [58, 60, 68, 179],
         "border": [255, 255, 255, 41]
       },
-      "selectMenu": {
+      "Menu": {
         "radius": 10,
         "width": 160,
         "marginTop": 4,
@@ -474,10 +565,10 @@
           }
         ]
       },
-      "selectMenuList": {
+      "MenuList": {
         "padding": [4, 0, 4, 0]
       },
-      "selectOption": {
+      "Option": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -491,7 +582,7 @@
         "height": 32,
         "border": [245, 245, 247, 255]
       },
-      "selectSelected": {
+      "Selected": {
         "fill": [9, 132, 255, 87],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -500,7 +591,7 @@
         "radius": 0,
         "border": [245, 245, 247, 255]
       },
-      "selectOptionDisabled": {
+      "OptionDisabled": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -514,26 +605,52 @@
         "height": 32,
         "border": [245, 245, 247, 255]
       },
-      "selectSearchQuery": {
+      "Query": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
         "uppercase": false,
         "text": [245, 245, 247, 255],
         "weight": 400
       },
-      "selectOptionFocused": {
+      "OptionFocused": {
         "fill": [255, 255, 255, 20],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
         "opacity": 1,
         "radius": 0,
         "border": [245, 245, 247, 255]
+      },
+      "SliderFocus": {},
+      "SliderTrack": {
+        "borderWidth": 1,
+        "radius": 999,
+        "height": 8,
+        "fill": [255, 255, 255, 36],
+        "border": [255, 255, 255, 31]
+      },
+      "SliderThumb": {
+        "borderWidth": 1,
+        "radius": 9,
+        "width": 18,
+        "height": 18,
+        "fill": [244, 245, 247, 245],
+        "border": [255, 255, 255, 128],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 128],
+            "values": [0, 3, 10, 0]
+          }
+        ]
+      },
+      "SliderFill": {
+        "fill": [10, 132, 255, 255]
       }
     }
   },
   "liquid-glass": {
     "light": {
-      "select": {
+      "TransitionMs": 120,
+      "Select": {
         "width": 160,
         "height": 34,
         "padding": [0, 0, 0, 0],
@@ -578,7 +695,7 @@
           ]
         }
       },
-      "selectIndicator": {
+      "Indicator": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -589,7 +706,7 @@
         "text": [99, 99, 102, 255],
         "border": [99, 99, 102, 255]
       },
-      "selectHover": {
+      "Hover": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "border": [179, 179, 179, 255],
@@ -627,7 +744,7 @@
           ]
         }
       },
-      "selectFocus": {
+      "Focus": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "border": [29, 29, 31, 255],
@@ -660,7 +777,7 @@
           ]
         }
       },
-      "selectDisabled": {
+      "Disabled": {
         "padding": [0, 0, 0, 0],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
@@ -703,7 +820,7 @@
           ]
         }
       },
-      "selectMenu": {
+      "Menu": {
         "radius": 10,
         "width": 160,
         "marginTop": 4,
@@ -744,10 +861,10 @@
           ]
         }
       },
-      "selectMenuList": {
+      "MenuList": {
         "padding": [4, 4, 4, 4]
       },
-      "selectOption": {
+      "Option": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -761,7 +878,7 @@
         "text": [29, 29, 31, 255],
         "border": [29, 29, 31, 255]
       },
-      "selectSelected": {
+      "Selected": {
         "fill": [11, 133, 255, 46],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -770,7 +887,7 @@
         "text": [29, 29, 31, 255],
         "border": [29, 29, 31, 255]
       },
-      "selectOptionDisabled": {
+      "OptionDisabled": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -784,24 +901,50 @@
         "text": [29, 29, 31, 255],
         "border": [29, 29, 31, 255]
       },
-      "selectSearchQuery": {
+      "Query": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
         "uppercase": false,
         "weight": 500,
         "text": [29, 29, 31, 255]
       },
-      "selectOptionFocused": {
+      "OptionFocused": {
         "fill": [10, 128, 255, 26],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
         "opacity": 1,
         "radius": 6,
         "border": [29, 29, 31, 255]
+      },
+      "SliderFocus": {},
+      "SliderTrack": {
+        "borderWidth": 1,
+        "radius": 999,
+        "height": 8,
+        "fill": [120, 120, 128, 36],
+        "border": [64, 64, 64, 20]
+      },
+      "SliderThumb": {
+        "borderWidth": 1,
+        "radius": 9,
+        "width": 18,
+        "height": 18,
+        "fill": [255, 255, 255, 255],
+        "border": [58, 58, 66, 31],
+        "shadows": [
+          {
+            "color": [16, 33, 58, 31],
+            "values": [0, 1, 4, 0]
+          }
+        ]
+      },
+      "SliderFill": {
+        "fill": [10, 132, 255, 255]
       }
     },
     "dark": {
-      "select": {
+      "TransitionMs": 120,
+      "Select": {
         "width": 160,
         "height": 34,
         "padding": [0, 0, 0, 0],
@@ -874,7 +1017,7 @@
           ]
         }
       },
-      "selectIndicator": {
+      "Indicator": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -885,7 +1028,7 @@
         "text": [161, 161, 166, 255],
         "border": [161, 161, 166, 255]
       },
-      "selectHover": {
+      "Hover": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "border": [179, 179, 179, 255],
@@ -951,7 +1094,7 @@
           ]
         }
       },
-      "selectFocus": {
+      "Focus": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "border": [245, 245, 247, 255],
@@ -1012,7 +1155,7 @@
           ]
         }
       },
-      "selectDisabled": {
+      "Disabled": {
         "padding": [0, 0, 0, 0],
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
@@ -1083,7 +1226,7 @@
           ]
         }
       },
-      "selectMenu": {
+      "Menu": {
         "radius": 10,
         "width": 160,
         "marginTop": 4,
@@ -1136,10 +1279,10 @@
           ]
         }
       },
-      "selectMenuList": {
+      "MenuList": {
         "padding": [4, 4, 4, 4]
       },
-      "selectOption": {
+      "Option": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -1153,7 +1296,7 @@
         "text": [245, 245, 247, 255],
         "border": [245, 245, 247, 255]
       },
-      "selectSelected": {
+      "Selected": {
         "fill": [10, 132, 255, 77],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -1162,7 +1305,7 @@
         "text": [245, 245, 247, 255],
         "border": [245, 245, 247, 255]
       },
-      "selectOptionDisabled": {
+      "OptionDisabled": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -1176,26 +1319,52 @@
         "text": [245, 245, 247, 255],
         "border": [245, 245, 247, 255]
       },
-      "selectSearchQuery": {
+      "Query": {
         "font": "SF Pro Text, SF Pro Display, PingFang SC, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
         "uppercase": false,
         "weight": 500,
         "text": [245, 245, 247, 255]
       },
-      "selectOptionFocused": {
+      "OptionFocused": {
         "fill": [11, 133, 255, 46],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
         "opacity": 1,
         "radius": 6,
         "border": [245, 245, 247, 255]
+      },
+      "SliderFocus": {},
+      "SliderTrack": {
+        "borderWidth": 1,
+        "radius": 999,
+        "height": 8,
+        "fill": [122, 122, 128, 46],
+        "border": [255, 255, 255, 15]
+      },
+      "SliderThumb": {
+        "borderWidth": 1,
+        "radius": 9,
+        "width": 18,
+        "height": 18,
+        "fill": [224, 224, 229, 255],
+        "border": [255, 255, 255, 26],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 61],
+            "values": [0, 1, 4, 0]
+          }
+        ]
+      },
+      "SliderFill": {
+        "fill": [10, 132, 255, 255]
       }
     }
   },
   "mica": {
     "light": {
-      "select": {
+      "TransitionMs": 120,
+      "Select": {
         "width": 160,
         "height": 34,
         "padding": [0, 0, 0, 0],
@@ -1210,7 +1379,7 @@
         "fill": [255, 255, 255, 153],
         "text": [55, 55, 55, 255]
       },
-      "selectIndicator": {
+      "Indicator": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -1221,7 +1390,7 @@
         "text": [55, 55, 55, 255],
         "border": [55, 55, 55, 255]
       },
-      "selectHover": {
+      "Hover": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "border": [179, 179, 179, 255],
@@ -1229,7 +1398,7 @@
         "radius": 8,
         "fill": [255, 255, 255, 153]
       },
-      "selectFocus": {
+      "Focus": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "border": [55, 55, 55, 255],
@@ -1238,7 +1407,7 @@
         "fill": [255, 255, 255, 153],
         "text": [55, 55, 55, 255]
       },
-      "selectDisabled": {
+      "Disabled": {
         "padding": [0, 0, 0, 0],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
@@ -1251,7 +1420,7 @@
         "fill": [255, 255, 255, 153],
         "text": [55, 55, 55, 255]
       },
-      "selectMenu": {
+      "Menu": {
         "radius": 10,
         "width": 160,
         "marginTop": 4,
@@ -1267,10 +1436,10 @@
           }
         ]
       },
-      "selectMenuList": {
+      "MenuList": {
         "padding": [4, 0, 4, 0]
       },
-      "selectOption": {
+      "Option": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -1284,7 +1453,7 @@
         "text": [55, 55, 55, 255],
         "border": [55, 55, 55, 255]
       },
-      "selectSelected": {
+      "Selected": {
         "fill": [72, 123, 219, 255],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -1293,7 +1462,7 @@
         "text": [255, 255, 255, 255],
         "border": [255, 255, 255, 255]
       },
-      "selectOptionDisabled": {
+      "OptionDisabled": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -1307,24 +1476,56 @@
         "text": [55, 55, 55, 255],
         "border": [55, 55, 55, 255]
       },
-      "selectSearchQuery": {
+      "Query": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
         "uppercase": false,
         "weight": 400,
         "text": [55, 55, 55, 255]
       },
-      "selectOptionFocused": {
+      "OptionFocused": {
         "fill": [55, 55, 55, 255],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
         "opacity": 1,
         "radius": 0,
         "border": [255, 255, 255, 255]
+      },
+      "SliderFocus": {
+        "outline": {
+          "width": 2,
+          "color": [72, 123, 219, 255],
+          "offset": 2
+        }
+      },
+      "SliderTrack": {
+        "borderWidth": 1,
+        "radius": 999,
+        "height": 8,
+        "fill": [255, 255, 255, 89],
+        "border": [130, 130, 130, 51]
+      },
+      "SliderThumb": {
+        "fill": [72, 123, 219, 255],
+        "borderWidth": 2,
+        "radius": 8,
+        "width": 16,
+        "height": 16,
+        "border": [255, 255, 255, 179],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 51],
+            "values": [0, 4, 10, 0]
+          }
+        ]
+      },
+      "SliderFill": {
+        "fill": [72, 123, 219, 255]
       }
     },
     "dark": {
-      "select": {
+      "TransitionMs": 120,
+      "Select": {
         "width": 160,
         "height": 34,
         "padding": [0, 0, 0, 0],
@@ -1339,7 +1540,7 @@
         "fill": [29, 29, 29, 191],
         "text": [234, 234, 234, 255]
       },
-      "selectIndicator": {
+      "Indicator": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -1350,7 +1551,7 @@
         "text": [246, 247, 251, 255],
         "border": [246, 247, 251, 255]
       },
-      "selectHover": {
+      "Hover": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "border": [179, 179, 179, 255],
@@ -1358,7 +1559,7 @@
         "radius": 8,
         "fill": [29, 29, 29, 191]
       },
-      "selectFocus": {
+      "Focus": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "border": [246, 247, 251, 255],
@@ -1367,7 +1568,7 @@
         "fill": [29, 29, 29, 191],
         "text": [234, 234, 234, 255]
       },
-      "selectDisabled": {
+      "Disabled": {
         "padding": [0, 0, 0, 0],
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
@@ -1380,7 +1581,7 @@
         "fill": [29, 29, 29, 191],
         "text": [234, 234, 234, 255]
       },
-      "selectMenu": {
+      "Menu": {
         "radius": 10,
         "width": 160,
         "marginTop": 4,
@@ -1396,10 +1597,10 @@
           }
         ]
       },
-      "selectMenuList": {
+      "MenuList": {
         "padding": [4, 0, 4, 0]
       },
-      "selectOption": {
+      "Option": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -1413,7 +1614,7 @@
         "text": [234, 234, 234, 255],
         "border": [234, 234, 234, 255]
       },
-      "selectSelected": {
+      "Selected": {
         "fill": [72, 123, 219, 255],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -1422,7 +1623,7 @@
         "text": [255, 255, 255, 255],
         "border": [255, 255, 255, 255]
       },
-      "selectOptionDisabled": {
+      "OptionDisabled": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -1436,26 +1637,58 @@
         "text": [234, 234, 234, 255],
         "border": [234, 234, 234, 255]
       },
-      "selectSearchQuery": {
+      "Query": {
         "font": "Segoe UI Variable Text, Segoe UI, Inter, Noto Sans, Noto Sans CJK SC, Microsoft YaHei, sans-serif",
         "size": 12,
         "uppercase": false,
         "weight": 400,
         "text": [234, 234, 234, 255]
       },
-      "selectOptionFocused": {
+      "OptionFocused": {
         "fill": [55, 55, 55, 255],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
         "opacity": 1,
         "radius": 0,
         "border": [255, 255, 255, 255]
+      },
+      "SliderFocus": {
+        "outline": {
+          "width": 2,
+          "color": [72, 123, 219, 255],
+          "offset": 2
+        }
+      },
+      "SliderTrack": {
+        "borderWidth": 1,
+        "radius": 999,
+        "height": 8,
+        "fill": [255, 255, 255, 36],
+        "border": [255, 255, 255, 26]
+      },
+      "SliderThumb": {
+        "fill": [72, 123, 219, 255],
+        "borderWidth": 2,
+        "radius": 8,
+        "width": 16,
+        "height": 16,
+        "border": [255, 255, 255, 128],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 115],
+            "values": [0, 4, 12, 0]
+          }
+        ]
+      },
+      "SliderFill": {
+        "fill": [72, 123, 219, 255]
       }
     }
   },
   "retro": {
     "light": {
-      "select": {
+      "TransitionMs": 120,
+      "Select": {
         "width": 160,
         "height": 34,
         "padding": [0, 0, 0, 0],
@@ -1470,7 +1703,7 @@
         "text": [55, 55, 55, 255],
         "border": [55, 55, 55, 255]
       },
-      "selectIndicator": {
+      "Indicator": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -1481,7 +1714,7 @@
         "text": [55, 55, 55, 255],
         "border": [55, 55, 55, 255]
       },
-      "selectHover": {
+      "Hover": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "borderWidth": 0,
@@ -1489,7 +1722,7 @@
         "fill": [255, 255, 255, 255],
         "border": [179, 179, 179, 255]
       },
-      "selectFocus": {
+      "Focus": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "borderWidth": 0,
@@ -1498,7 +1731,7 @@
         "text": [55, 55, 55, 255],
         "border": [55, 55, 55, 255]
       },
-      "selectDisabled": {
+      "Disabled": {
         "padding": [0, 0, 0, 0],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "size": 12,
@@ -1511,7 +1744,7 @@
         "text": [55, 55, 55, 255],
         "border": [55, 55, 55, 255]
       },
-      "selectMenu": {
+      "Menu": {
         "radius": 10,
         "width": 160,
         "marginTop": 4,
@@ -1527,10 +1760,10 @@
           }
         ]
       },
-      "selectMenuList": {
+      "MenuList": {
         "padding": [4, 0, 4, 0]
       },
-      "selectOption": {
+      "Option": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -1544,7 +1777,7 @@
         "text": [55, 55, 55, 255],
         "border": [55, 55, 55, 255]
       },
-      "selectSelected": {
+      "Selected": {
         "fill": [72, 123, 219, 255],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -1553,7 +1786,7 @@
         "text": [255, 255, 255, 255],
         "border": [255, 255, 255, 255]
       },
-      "selectOptionDisabled": {
+      "OptionDisabled": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -1567,24 +1800,56 @@
         "text": [55, 55, 55, 255],
         "border": [55, 55, 55, 255]
       },
-      "selectSearchQuery": {
+      "Query": {
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "size": 12,
         "uppercase": false,
         "weight": 400,
         "text": [55, 55, 55, 255]
       },
-      "selectOptionFocused": {
+      "OptionFocused": {
         "fill": [55, 55, 55, 255],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
         "opacity": 1,
         "radius": 0,
         "border": [255, 255, 255, 255]
+      },
+      "SliderFocus": {
+        "outline": {
+          "width": 2,
+          "color": [72, 123, 219, 255],
+          "offset": 2
+        }
+      },
+      "SliderTrack": {
+        "border": [55, 55, 55, 255],
+        "borderWidth": 2,
+        "radius": 6,
+        "height": 10,
+        "fill": [220, 220, 220, 255]
+      },
+      "SliderThumb": {
+        "border": [55, 55, 55, 255],
+        "borderWidth": 2,
+        "radius": 4,
+        "width": 16,
+        "height": 16,
+        "fill": [243, 243, 243, 255],
+        "shadows": [
+          {
+            "color": [55, 55, 55, 255],
+            "values": [0, 2, 0, 0]
+          }
+        ]
+      },
+      "SliderFill": {
+        "fill": [72, 123, 219, 255]
       }
     },
     "dark": {
-      "select": {
+      "TransitionMs": 120,
+      "Select": {
         "width": 160,
         "height": 34,
         "padding": [0, 0, 0, 0],
@@ -1599,7 +1864,7 @@
         "text": [234, 234, 234, 255],
         "border": [237, 237, 237, 255]
       },
-      "selectIndicator": {
+      "Indicator": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -1610,7 +1875,7 @@
         "text": [237, 237, 237, 255],
         "border": [237, 237, 237, 255]
       },
-      "selectHover": {
+      "Hover": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "borderWidth": 0,
@@ -1618,7 +1883,7 @@
         "fill": [32, 32, 32, 255],
         "border": [179, 179, 179, 255]
       },
-      "selectFocus": {
+      "Focus": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "borderWidth": 0,
@@ -1627,7 +1892,7 @@
         "text": [234, 234, 234, 255],
         "border": [237, 237, 237, 255]
       },
-      "selectDisabled": {
+      "Disabled": {
         "padding": [0, 0, 0, 0],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "size": 12,
@@ -1640,7 +1905,7 @@
         "text": [234, 234, 234, 255],
         "border": [237, 237, 237, 255]
       },
-      "selectMenu": {
+      "Menu": {
         "radius": 10,
         "width": 160,
         "marginTop": 4,
@@ -1656,10 +1921,10 @@
           }
         ]
       },
-      "selectMenuList": {
+      "MenuList": {
         "padding": [4, 0, 4, 0]
       },
-      "selectOption": {
+      "Option": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -1673,7 +1938,7 @@
         "text": [234, 234, 234, 255],
         "border": [234, 234, 234, 255]
       },
-      "selectSelected": {
+      "Selected": {
         "fill": [72, 123, 219, 255],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -1682,7 +1947,7 @@
         "text": [255, 255, 255, 255],
         "border": [255, 255, 255, 255]
       },
-      "selectOptionDisabled": {
+      "OptionDisabled": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -1696,26 +1961,58 @@
         "text": [234, 234, 234, 255],
         "border": [234, 234, 234, 255]
       },
-      "selectSearchQuery": {
+      "Query": {
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Courier New, Courier, monospace, sans-serif",
         "size": 12,
         "uppercase": false,
         "weight": 400,
         "text": [234, 234, 234, 255]
       },
-      "selectOptionFocused": {
+      "OptionFocused": {
         "fill": [55, 55, 55, 255],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
         "opacity": 1,
         "radius": 0,
         "border": [255, 255, 255, 255]
+      },
+      "SliderFocus": {
+        "outline": {
+          "width": 2,
+          "color": [72, 123, 219, 255],
+          "offset": 2
+        }
+      },
+      "SliderTrack": {
+        "border": [0, 0, 0, 255],
+        "borderWidth": 2,
+        "radius": 6,
+        "height": 10,
+        "fill": [24, 24, 24, 255]
+      },
+      "SliderThumb": {
+        "border": [0, 0, 0, 255],
+        "borderWidth": 2,
+        "radius": 4,
+        "width": 16,
+        "height": 16,
+        "fill": [44, 44, 44, 255],
+        "shadows": [
+          {
+            "color": [0, 0, 0, 255],
+            "values": [0, 2, 0, 0]
+          }
+        ]
+      },
+      "SliderFill": {
+        "fill": [72, 123, 219, 255]
       }
     }
   },
   "scifi": {
     "light": {
-      "select": {
+      "TransitionMs": 120,
+      "Select": {
         "width": 160,
         "height": 34,
         "padding": [0, 0, 0, 0],
@@ -1730,7 +2027,7 @@
         "text": [11, 41, 71, 255],
         "border": [45, 234, 184, 107]
       },
-      "selectIndicator": {
+      "Indicator": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -1741,7 +2038,7 @@
         "text": [25, 186, 145, 235],
         "border": [25, 186, 145, 235]
       },
-      "selectHover": {
+      "Hover": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "borderWidth": 1,
@@ -1749,7 +2046,7 @@
         "fill": [252, 255, 255, 245],
         "border": [179, 179, 179, 255]
       },
-      "selectFocus": {
+      "Focus": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "borderWidth": 1,
@@ -1768,7 +2065,7 @@
           }
         ]
       },
-      "selectDisabled": {
+      "Disabled": {
         "padding": [0, 0, 0, 0],
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
@@ -1781,7 +2078,7 @@
         "text": [11, 41, 71, 255],
         "border": [45, 234, 184, 107]
       },
-      "selectMenu": {
+      "Menu": {
         "radius": 10,
         "width": 160,
         "marginTop": 4,
@@ -1801,10 +2098,10 @@
           }
         ]
       },
-      "selectMenuList": {
+      "MenuList": {
         "padding": [4, 0, 4, 0]
       },
-      "selectOption": {
+      "Option": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -1818,7 +2115,7 @@
         "text": [11, 41, 71, 255],
         "border": [11, 41, 71, 255]
       },
-      "selectSelected": {
+      "Selected": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -1827,7 +2124,7 @@
         "text": [255, 255, 255, 255],
         "border": [255, 255, 255, 255]
       },
-      "selectOptionDisabled": {
+      "OptionDisabled": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -1841,24 +2138,60 @@
         "text": [11, 41, 71, 255],
         "border": [11, 41, 71, 255]
       },
-      "selectSearchQuery": {
+      "Query": {
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
         "uppercase": false,
         "weight": 400,
         "text": [11, 41, 71, 255]
       },
-      "selectOptionFocused": {
+      "OptionFocused": {
         "fill": [42, 234, 184, 36],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
         "opacity": 1,
         "radius": 0,
         "border": [11, 41, 71, 255]
+      },
+      "SliderFocus": {
+        "outline": {
+          "width": 2,
+          "color": [45, 233, 184, 255],
+          "offset": 2
+        }
+      },
+      "SliderTrack": {
+        "borderWidth": 1,
+        "radius": 10,
+        "height": 10,
+        "fill": [234, 243, 255, 255],
+        "border": [45, 234, 185, 73]
+      },
+      "SliderThumb": {
+        "borderWidth": 1,
+        "radius": 4,
+        "width": 16,
+        "height": 16,
+        "fill": [235, 246, 255, 245],
+        "border": [129, 242, 212, 255],
+        "shadows": [
+          {
+            "color": [46, 232, 185, 66],
+            "values": [0, 4, 10, 0]
+          },
+          {
+            "color": [45, 235, 185, 51],
+            "values": [0, 0, 0, 2]
+          }
+        ]
+      },
+      "SliderFill": {
+        "fill": [45, 233, 184, 255]
       }
     },
     "dark": {
-      "select": {
+      "TransitionMs": 120,
+      "Select": {
         "width": 160,
         "height": 34,
         "padding": [0, 0, 0, 0],
@@ -1873,7 +2206,7 @@
         "text": [220, 251, 255, 255],
         "border": [45, 233, 255, 80]
       },
-      "selectIndicator": {
+      "Indicator": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "radius": 0,
@@ -1884,7 +2217,7 @@
         "text": [104, 239, 255, 255],
         "border": [104, 239, 255, 255]
       },
-      "selectHover": {
+      "Hover": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "borderWidth": 1,
@@ -1892,7 +2225,7 @@
         "fill": [8, 16, 35, 212],
         "border": [179, 179, 179, 255]
       },
-      "selectFocus": {
+      "Focus": {
         "padding": [0, 0, 0, 0],
         "opacity": 1,
         "borderWidth": 1,
@@ -1911,7 +2244,7 @@
           }
         ]
       },
-      "selectDisabled": {
+      "Disabled": {
         "padding": [0, 0, 0, 0],
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
@@ -1924,7 +2257,7 @@
         "text": [220, 251, 255, 255],
         "border": [45, 233, 255, 80]
       },
-      "selectMenu": {
+      "Menu": {
         "radius": 10,
         "width": 160,
         "marginTop": 4,
@@ -1944,10 +2277,10 @@
           }
         ]
       },
-      "selectMenuList": {
+      "MenuList": {
         "padding": [4, 0, 4, 0]
       },
-      "selectOption": {
+      "Option": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -1961,7 +2294,7 @@
         "text": [220, 251, 255, 255],
         "border": [220, 251, 255, 255]
       },
-      "selectSelected": {
+      "Selected": {
         "fill": [72, 167, 255, 255],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -1970,7 +2303,7 @@
         "text": [255, 255, 255, 255],
         "border": [255, 255, 255, 255]
       },
-      "selectOptionDisabled": {
+      "OptionDisabled": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
@@ -1984,20 +2317,55 @@
         "text": [220, 251, 255, 255],
         "border": [220, 251, 255, 255]
       },
-      "selectSearchQuery": {
+      "Query": {
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
         "uppercase": false,
         "weight": 400,
         "text": [220, 251, 255, 255]
       },
-      "selectOptionFocused": {
+      "OptionFocused": {
         "fill": [22, 62, 89, 228],
         "borderWidth": 0,
         "padding": [8, 12, 8, 12],
         "opacity": 1,
         "radius": 0,
         "border": [220, 251, 255, 255]
+      },
+      "SliderFocus": {
+        "outline": {
+          "width": 2,
+          "color": [45, 233, 255, 255],
+          "offset": 2
+        }
+      },
+      "SliderTrack": {
+        "borderWidth": 1,
+        "radius": 10,
+        "height": 10,
+        "fill": [5, 8, 16, 255],
+        "border": [44, 233, 255, 70]
+      },
+      "SliderThumb": {
+        "borderWidth": 1,
+        "radius": 4,
+        "width": 16,
+        "height": 16,
+        "fill": [18, 30, 58, 224],
+        "border": [129, 242, 255, 255],
+        "shadows": [
+          {
+            "color": [46, 232, 255, 66],
+            "values": [0, 4, 10, 0]
+          },
+          {
+            "color": [45, 235, 255, 51],
+            "values": [0, 0, 0, 2]
+          }
+        ]
+      },
+      "SliderFill": {
+        "fill": [45, 233, 255, 255]
       }
     }
   }

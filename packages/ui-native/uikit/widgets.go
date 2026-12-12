@@ -6,80 +6,12 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
-	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
-type SelectOption struct {
-	Value, Label string
-	// FontFamily previews a font in a searchable select without styling the query.
-	FontFamily string
-	Disabled   bool
-}
+type SelectOption = patterns.SelectOption
 
 func (k Kit) Select(c *ui.Context, selected *ui.Signal[string], label string, options []SelectOption, disabled bool) ui.Element {
-	name := func() string {
-		value := selected.Get()
-		for _, option := range options {
-			if option.Value == value {
-				return option.Label
-			}
-		}
-		return label
-	}
-	parts := ui.SelectBase(selected)
-	trigger := parts.Trigger.Label(label).Disabled(disabled).DimDisabled(false).FocusRing(false)
-	rest, hover, focus := k.style("select"), k.style("selectHover"), k.style("selectFocus")
-	disabledStyle := k.style("selectDisabled")
-	paint(trigger, rest).Style(s.Width(rest.Width), s.MaxWidth(s.Percent(100)), s.Height(rest.Height),
-		s.Cursor(s.CursorPointer), widgetStatePaint(s.Hover, hover), widgetStatePaint(s.Focused, focus),
-		widgetStatePaint(s.Disabled, disabledStyle, s.Cursor(s.CursorDefault)))
-	k.animatePaint(trigger, rest)
-	trigger.Children(func() {
-		appearance := rest
-		if disabled {
-			appearance = disabledStyle
-		}
-		k.selectFace(name, appearance)
-	})
-	parts.Popup(func(panel ui.Element) {
-		menu, list := k.style("selectMenu"), k.style("selectMenuList")
-		paint(panel, menu).Style(s.Width(menu.Width), s.Y(menu.MarginTop))
-		ui.Column().Style(s.Padding(list.Padding[0], list.Padding[1:]...)).Children(func() {
-			for _, option := range options {
-				rest, chosen := k.style("selectOption"), k.style("selectSelected")
-				hot := rest
-				hot.Fill = chosen.Fill
-				item := parts.Item(option.Value).Key(option.Value).Label(option.Label).Disabled(option.Disabled).
-					DimDisabled(false).Style(s.Cursor(s.CursorPointer))
-				paint(item, rest).Style(s.Height(rest.Height), widgetStatePaint(s.Hover, hot), widgetStatePaint(s.Focused, hot),
-					widgetStatePaint(s.Checked, chosen), widgetStatePaint(s.Disabled, k.style("selectOptionDisabled"), s.Cursor(s.CursorDefault)))
-				k.animatePaint(item, rest)
-				item.Children(func() {
-					styledText(ui.Text(option.Label), rest).Style(s.TextColor(func() s.Color {
-						if option.Disabled {
-							return styleColor(k.style("selectOptionDisabled").Text)
-						}
-						if selected.Get() == option.Value {
-							return styleColor(chosen.Text)
-						}
-						return styleColor(rest.Text)
-					})).PassThrough(true)
-				})
-			}
-		})
-	})
-	return trigger
-}
-
-func (k Kit) selectFace(name func() string, appearance theme.WidgetStyle) {
-	ui.Row().Style(s.Grow(1), s.PaddingX(10), s.Align(s.Center)).Children(func() {
-		styledText(ui.Text(name), appearance).Style(s.Grow(1)).PassThrough(true)
-	})
-	indicator := k.style("selectIndicator")
-	paint(ui.Row().Style(s.Width(indicator.Width), s.Height(indicator.Height), s.Align(s.Center), s.Justify(s.Center)), indicator).
-		Children(func() {
-			ui.Icon(chevronDown).Style(s.Width(20), s.Height(20), s.TextColor(styleColor(indicator.Text))).PassThrough(true)
-		})
+	return k.Inputs().Select(c, selected, label, options, disabled)
 }
 
 func SearchField(c *ui.Context, value *ui.Signal[string], label, placeholder string) ui.Element {

@@ -17,6 +17,7 @@ import (
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/dialogappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/fieldappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/formappearance"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/inputsappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/menuappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/scrolldialogappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/tagsuggestionsappearance"
@@ -30,14 +31,8 @@ var paletteJSON []byte
 //go:embed builtin-search-compatibility-appearance.json
 var searchCompatibilityJSON []byte
 
-//go:embed builtin-select-appearance.json
-var selectJSON []byte
-
 //go:embed builtin-feedback-appearance.json
 var feedbackJSON []byte
-
-//go:embed builtin-support-appearance.json
-var supportJSON []byte
 
 type palette struct {
 	theme.Tokens
@@ -155,6 +150,28 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 				"emojiFavoriteEmptyTitle": look.FavoriteEmptyTitle,
 				"emojiFavoriteEmptyHint":  look.FavoriteEmptyHint,
 				"emojiFavoriteDrop":       look.FavoriteDrop,
+			})
+		}
+	}
+	for name, modes := range inputsappearance.Catalog() {
+		for mode, look := range modes {
+			add(name, mode, map[string]theme.WidgetStyle{
+				"select":               look.Select,
+				"selectIndicator":      look.Indicator,
+				"selectHover":          look.Hover,
+				"selectFocus":          look.Focus,
+				"selectDisabled":       look.Disabled,
+				"selectMenu":           look.Menu,
+				"selectMenuList":       look.MenuList,
+				"selectOption":         look.Option,
+				"selectSelected":       look.Selected,
+				"selectOptionDisabled": look.OptionDisabled,
+				"selectSearchQuery":    look.Query,
+				"selectOptionFocused":  look.OptionFocused,
+				"settingsRangeFocus":   look.SliderFocus,
+				"settingsRangeTrack":   look.SliderTrack,
+				"settingsRangeThumb":   look.SliderThumb,
+				"settingsRangeFill":    look.SliderFill,
 			})
 		}
 	}
@@ -418,9 +435,7 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 		}
 	}
 	for _, authored := range [][]byte{
-		searchCompatibilityJSON,
-		selectJSON,
-		feedbackJSON, supportJSON,
+		searchCompatibilityJSON, feedbackJSON,
 	} {
 		for name, modes := range decode[map[string]theme.WidgetStyle](authored) {
 			for mode, widgets := range modes {

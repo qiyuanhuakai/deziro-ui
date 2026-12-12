@@ -122,7 +122,7 @@ for (const [family, compile, destination] of [
 ]) {
   const source = new URL(`../design/native-${family}-appearance.json`, import.meta.url);
   const appearance = compile(JSON.parse(readFileSync(source, "utf8")), recipes, family);
-  if (["privacy", "hotkey", "settings", "feedback", "support", "switch", "header", "search", "search-compatibility", "card", "history-details", "media", "preview", "modal", "backup", "character"].includes(family)) {
+  if (["privacy", "hotkey", "settings", "feedback", "switch", "header", "search", "search-compatibility", "card", "history-details", "media", "preview", "modal", "backup", "character", "select", "support"].includes(family)) {
     widgetSources[family] = appearance;
     continue;
   }
@@ -322,6 +322,24 @@ const charactersParts = {
   FavoriteEmptyHint: ["character", "emojiFavoriteEmptyHint"],
   FavoriteDrop: ["character", "emojiFavoriteDrop"],
 };
+const inputsParts = {
+  Select: ["select", "select"],
+  Indicator: ["select", "selectIndicator"],
+  Hover: ["select", "selectHover"],
+  Focus: ["select", "selectFocus"],
+  Disabled: ["select", "selectDisabled"],
+  Menu: ["select", "selectMenu"],
+  MenuList: ["select", "selectMenuList"],
+  Option: ["select", "selectOption"],
+  Selected: ["select", "selectSelected"],
+  OptionDisabled: ["select", "selectOptionDisabled"],
+  Query: ["select", "selectSearchQuery"],
+  OptionFocused: ["select", "selectOptionFocused"],
+  SliderFocus: ["support", "settingsRangeFocus"],
+  SliderTrack: ["support", "settingsRangeTrack"],
+  SliderThumb: ["support", "settingsRangeThumb"],
+  SliderFill: ["support", "settingsRangeFill"],
+};
 const viewerParts = {
   Panel: ["preview", "previewToolbar"],
   Title: ["preview", "previewToolbarTitle"],
@@ -408,6 +426,7 @@ const forms = {};
 const dialogStyles = {};
 const scrolldialogStyles = {};
 const charactersStyles = {};
+const inputsStyles = {};
 const viewers = {};
 const cards = {};
 const toolbars = {};
@@ -416,6 +435,7 @@ for (const id of recipes.keys()) {
   dialogStyles[id] = {};
   scrolldialogStyles[id] = {};
   charactersStyles[id] = {};
+  inputsStyles[id] = {};
   viewers[id] = {};
   cards[id] = {};
   toolbars[id] = {};
@@ -425,6 +445,7 @@ for (const id of recipes.keys()) {
     dialogStyles[id][mode] = { TransitionMs, ...takeParts(id, mode, dialogParts) };
     scrolldialogStyles[id][mode] = { TransitionMs, ...takeParts(id, mode, scrolldialogParts) };
     charactersStyles[id][mode] = { TransitionMs, ...takeParts(id, mode, charactersParts) };
+    inputsStyles[id][mode] = { TransitionMs, ...takeParts(id, mode, inputsParts) };
     const viewer = { TransitionMs, ...takeParts(id, mode, viewerParts) };
     viewer.Frame.BackdropTintPower = palette[id][mode].SystemBackdropTintPower ?? 0;
     viewers[id][mode] = viewer;
@@ -443,11 +464,12 @@ for (const id of recipes.keys()) {
 writeNativeAppearance("internal/dialogappearance/appearance.json", dialogStyles);
 writeNativeAppearance("internal/scrolldialogappearance/appearance.json", scrolldialogStyles);
 writeNativeAppearance("internal/charactersappearance/appearance.json", charactersStyles);
+writeNativeAppearance("internal/inputsappearance/appearance.json", inputsStyles);
 writeNativeAppearance("internal/viewerappearance/appearance.json", viewers);
 writeNativeAppearance("internal/cardappearance/appearance.json", cards);
 writeNativeAppearance("internal/toolbarappearance/appearance.json", toolbars);
 for (const [family, data] of Object.entries(widgetSources)) {
-  if (["switch", "settings", "hotkey", "privacy", "header", "search", "card", "card-actions", "history-details", "tag", "media", "preview", "modal", "backup", "character"].includes(family)) {
+  if (["switch", "settings", "hotkey", "privacy", "header", "search", "card", "card-actions", "history-details", "tag", "media", "preview", "modal", "backup", "character", "select", "support"].includes(family)) {
     for (const modes of Object.values(data)) {
       for (const parts of Object.values(modes)) {
         if (Object.keys(parts).length) throw new Error("Unassigned " + family + " paint");

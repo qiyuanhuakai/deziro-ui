@@ -37,6 +37,7 @@ func verifyProjectForm(id, mode string) {
 	verifyReportPicker(id, mode, fail)
 	verifyReportDialog(id, mode, fail)
 	verifyMathSymbols(id, mode, fail)
+	verifyReportInputs(id, mode, fail)
 	expanded, enabled, locked := ui.NewSignal(false), ui.NewSignal(false), ui.NewSignal(false)
 	active := ui.NewSignal("files")
 	choice := ui.NewSignal("list")
@@ -601,5 +602,38 @@ func verifyMathSymbols(id, mode string, fail func(string)) {
 	}
 	if removed != 1 || selected != "∮" {
 		fail("favorite removal selected a formula or repeated")
+	}
+}
+
+func verifyReportInputs(id, mode string, fail func(string)) {
+	fields := patterns.NewInputs(native.Inputs(id, mode), "", nil)
+	choice, name, checked := ui.NewSignal(""), ui.NewSignal("April"), ui.NewSignal(false)
+	commits := 0
+	view := ui.NewTester(func() {
+		c := ui.Current()
+		ui.Column().Style(style.Width(280), style.Gap(8)).Children(func() {
+			fields.TextField(c, name, "Report name")
+			fields.Checkbox(c, checked, "Include charts")
+			fields.SearchSelect(c, patterns.SearchSelectOptions{
+				Label: "Region", Value: choice, NoMatches: "No matching region",
+				Choices:  []patterns.SelectOption{{Value: "", Label: "All regions"}, {Value: "east", Label: "Office"}, {Value: "west", Label: "Office"}},
+				OnChange: func(string) { commits++ },
+			})
+		})
+	}, 320, 380)
+	click := func(label string) {
+		if err := view.Click(label); err != nil {
+			fail(err.Error())
+		}
+	}
+	click("Include charts")
+	click("Region")
+	view.Type("west")
+	if choice.Peek() != "" || commits != 0 {
+		fail("typing committed a region")
+	}
+	click("Office")
+	if choice.Peek() != "west" || commits != 1 || !checked.Peek() || name.Peek() != "April" {
+		fail("same-name option lost its identity or changed another input")
 	}
 }

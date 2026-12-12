@@ -191,11 +191,29 @@ and 50 additional light/dark FlatWhite comparisons. An in-memory decoder
 exercised playback, pause, looping, mute and keyboard adjustment. This
 does not test system codecs or window manager behavior.
 
+DezirClip `297cd366` and Deziro UI `46a66f3` moved the linear picker,
+status actions and radial gallery onto the public surface. All 108 cases
+matched before and after on Windows and WSL. A passive panel test across
+12 theme and mode combinations checked initial focus, hovering, clicking
+the query and suspending selection during input composition. It tests
+the rendered controls and does not establish operating system activation.
+
+DezirClip `b846f3b1` and Deziro UI `a09074f` fixed both galleries to
+check the actual checkbox and submit button before and after an overwrite
+opt-in. Against those baselines DezirClip `2e66555d` and Deziro UI
+`10053b3` matched 156 dialog pixel and accessibility hashes on each
+system. All 600 authored styles matched. The independent report dialog
+checked initial focus on Cancel, Escape during submission and return to
+the opener. Both stages passed 384 settings comparisons and the desktop,
+Native and Presets Go suites per system. Windows also passed three
+consumer profiles, 152 compatibility checks and additional FlatWhite
+comparisons for the picker (14) and dialogs (26).
+
 The candidate still requires matching library artifacts for delivery.
-At `0e8e3ea2`, 38 non-test files under `frontends/dzc-surface` imported
-`uikit` directly. Remaining paths include character views, dialogs,
-settings controls, Quick Paste and compatibility stylesheets. Review
-the imported CSS path separately before retiring public entry points.
+At `2e66555d`, 27 non-test files under `frontends/dzc-surface` imported
+`uikit` directly. Remaining paths include character views, editor
+fields, settings controls, galleries and compatibility stylesheets.
+Review the imported CSS path separately before retiring public entry points.
 
 ## Compatibility window
 

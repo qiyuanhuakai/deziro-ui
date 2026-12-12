@@ -1,12 +1,9 @@
 package uikit
 
 import (
-	"strings"
-
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
-	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
 type SettingsSection = patterns.FormSection
@@ -68,13 +65,6 @@ func (k Kit) SettingsChoices(c *ui.Context, label string, active func() string, 
 		items[i] = controls.RadioOption{Value: option.Value, Label: option.Label, Disabled: option.Disabled}
 	}
 	k.Form().Choices(c, label, active, items, segmented, disabled, selectValue)
-}
-
-func settingsTextWidth(_ *ui.Context, label string, style theme.WidgetStyle) float32 {
-	if style.Uppercase {
-		label = strings.ToUpper(label)
-	}
-	return ui.ShapeText(label, widgetText(style), 0).Width
 }
 
 // SettingsRail renders the wide settings navigation with application-owned selection.

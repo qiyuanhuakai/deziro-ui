@@ -25,6 +25,7 @@ func verifyProjectForm(id, mode string) {
 	fail := func(reason string) { panic(id + "/" + mode + ": " + reason) }
 	form := patterns.NewForm(native.Form(id, mode), "", nil)
 	verifyReportActions(form, fail)
+	verifyReportShortcuts(form, fail)
 	expanded, enabled, locked := ui.NewSignal(false), ui.NewSignal(false), ui.NewSignal(false)
 	active := ui.NewSignal("files")
 	choice := ui.NewSignal("list")
@@ -172,5 +173,46 @@ func verifyReportActions(form *patterns.Form, fail func(string)) {
 	click("Manual")
 	if !slices.Equal(calls, []string{"share", "inspect", "build", "print", "manual"}) {
 		fail("host actions were not routed exactly once")
+	}
+}
+
+// The report editor permits unbinding the final shortcut. It persists canonical
+// values even when the preview formats modifiers for a different platform.
+func verifyReportShortcuts(form *patterns.Form, fail func(string)) {
+	keys := form.Shortcuts("windows")
+	const chord = "Super+Shift+P"
+	if keys.Label(chord) != "Win+Shift+P" || form.Shortcuts("linux").Label("Win+P") != "Super+P" {
+		fail("shortcut platform aliases")
+	}
+	values := ui.NewSignalFunc([]string{chord}, slices.Equal)
+	locked, recording := ui.NewSignal(true), ui.NewSignal(false)
+	removed := ""
+	view := ui.NewTester(func() {
+		c := ui.Current()
+		keys.ListEditor(c, "Print report", func() {
+			keys.Binding(c, patterns.ShortcutBindingOptions{Label: "Assign", Placeholder: "Press keys", Value: func() string { return chord }, Recording: recording.Get}).OnClick(func() { recording.Set(true) })
+		}, func() {
+			keys.List(c, patterns.ShortcutListOptions{ReadValues: values.Get, Placeholder: "Unset", RemoveLabel: "Forget", DisabledWhen: locked.Get, OnRemove: func(value string) { removed += value; values.Set(nil) }})
+		})
+	}, 420, 300)
+	const forget = "Forget Win+Shift+P"
+	if err := view.Click(forget); err != nil || removed != "" {
+		fail("locked shortcut removal")
+	}
+	locked.Set(false)
+	view.Advance(time.Second)
+	if err := view.Click(forget); err != nil || removed != chord {
+		fail("shortcut removal changed the stored chord or ran more than once")
+	}
+	view.Advance(time.Second)
+	if _, visible := view.Find(forget); visible {
+		fail("stale shortcut action")
+	}
+	if err := view.Click("Assign"); err != nil || !recording.Peek() {
+		fail("could not start shortcut recording")
+	}
+	view.Advance(time.Second)
+	if button, ok := view.AccessByRole(ui.RoleButton, "Assign"); !ok || button.Description != "Press keys" {
+		fail("recorder did not announce its state")
 	}
 }

@@ -66,9 +66,6 @@ var historyDetailsJSON []byte
 //go:embed builtin-privacy-appearance.json
 var privacyJSON []byte
 
-//go:embed builtin-hotkey-appearance.json
-var hotkeyJSON []byte
-
 //go:embed builtin-support-appearance.json
 var supportJSON []byte
 
@@ -125,6 +122,14 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 				"updateAction":             form.Command,
 				"updateActionHover":        form.CommandHover,
 				"updateActionDisabled":     form.CommandDisabled,
+				"hotkeyEditor":             form.ShortcutEditor,
+				"hotkeyEditorHeader":       form.ShortcutHeader,
+				"hotkeyRemove":             form.ShortcutRemove,
+				"hotkeyRow":                form.ShortcutRow,
+				"hotkeyGroup":              form.ShortcutGroup,
+				"hotkeyCap":                form.Keycap,
+				"hotkeyCapRecording":       form.RecordingKeycap,
+				"hotkeyError":              form.ShortcutError,
 				"settingsChoiceCards":      form.Cards,
 				"settingsChoiceCard":       form.Card,
 				"settingsChoiceCardHover":  form.CardHover,
@@ -207,7 +212,7 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 	for _, authored := range [][]byte{
 		searchJSON, searchCompatibilityJSON, backupJSON, headerJSON, cardJSON, cardActionsJSON,
 		characterJSON, modalJSON, tagJSON, previewJSON, mediaJSON, selectJSON,
-		feedbackJSON, historyDetailsJSON, privacyJSON, hotkeyJSON, supportJSON,
+		feedbackJSON, historyDetailsJSON, privacyJSON, supportJSON,
 	} {
 		for name, modes := range decode[map[string]theme.WidgetStyle](authored) {
 			for mode, widgets := range modes {

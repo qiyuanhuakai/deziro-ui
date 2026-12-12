@@ -122,7 +122,7 @@ for (const [family, compile, destination] of [
 ]) {
   const source = new URL(`../design/native-${family}-appearance.json`, import.meta.url);
   const appearance = compile(JSON.parse(readFileSync(source, "utf8")), recipes, family);
-  if (family === "settings" || family === "feedback" || family === "support" || family === "switch") {
+  if (family === "hotkey" || family === "settings" || family === "feedback" || family === "support" || family === "switch") {
     formSources[family] = appearance;
     continue;
   }
@@ -150,6 +150,14 @@ const formParts = {
   Command: ["feedback", "updateAction"],
   CommandHover: ["feedback", "updateActionHover"],
   CommandDisabled: ["feedback", "updateActionDisabled"],
+  ShortcutEditor: ["hotkey", "hotkeyEditor"],
+  ShortcutHeader: ["hotkey", "hotkeyEditorHeader"],
+  ShortcutRemove: ["hotkey", "hotkeyRemove"],
+  ShortcutRow: ["hotkey", "hotkeyRow"],
+  ShortcutGroup: ["hotkey", "hotkeyGroup"],
+  Keycap: ["hotkey", "hotkeyCap"],
+  RecordingKeycap: ["hotkey", "hotkeyCapRecording"],
+  ShortcutError: ["hotkey", "hotkeyError"],
   Cards: ["settings", "settingsChoiceCards"],
   Card: ["settings", "settingsChoiceCard"],
   CardHover: ["settings", "settingsChoiceCardHover"],
@@ -199,7 +207,7 @@ for (const id of recipes.keys()) {
   }
 }
 for (const [family, data] of Object.entries(formSources)) {
-  if (family === "switch" || family === "settings") {
+  if (family === "switch" || family === "settings" || family === "hotkey") {
     for (const modes of Object.values(data)) {
       for (const parts of Object.values(modes)) {
         if (Object.keys(parts).length) throw new Error("Unassigned " + family + " paint");

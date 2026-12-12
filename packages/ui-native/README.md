@@ -42,6 +42,25 @@ filename with a host-provided detail slot. The caller handles all file
 access, persistence and navigation. The [report designer example](../../scripts/fixtures/native-controls/preset-recipes.go)
 exercises these APIs through a local model.
 
+Use `form.Shortcuts("")` to display local modifier names or pass a
+platform such as `"windows"` for a preview. `Binding` reads the value
+and recording state from the host. `List` sends the original chord to
+`OnRemove`. Supply `CanRemove` to protect reserved or required bindings.
+`Row` keeps an optional clear action in the field help.
+
+Use `form.ListHeading`, `form.CardGrid` and `form.InformationCard` to
+present records. `form.InlineConfirmation` delegates busy, cancel and
+confirm to the host and restores focus to the trigger on dismissal.
+`form.SwitchGroup` wraps switches with labels. `form.ResizableTextArea`
+returns the input for composition and editing callbacks. Choose
+`patterns.FullWidthTextArea` or `patterns.IndentedTextArea`.
+
+Use `form.ValuePair` with already formatted values. `form.Progress`
+accepts a fraction, an accessible label, status and an optional note
+with an icon. A negative fraction means the total is unknown.
+`form.Commands` groups individual `form.Command` buttons. The host
+supplies the icons and click handlers.
+
 Use `kit.PasswordField` for a masked single-line editor. It uses the same
 theme and field options as `Field`, reports a password input to assistive
 technology, and prevents copying its contents.

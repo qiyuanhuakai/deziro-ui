@@ -116,6 +116,17 @@ passed on both systems. The three independent Windows consumer profiles
 and 102 compatibility gallery cases passed. These local checks use the
 candidate sources. They do not register a live system shortcut.
 
+DezirClip `9e6650c8` and Deziro UI `b16226c` share information cards,
+inline confirmations, multiline fields, grouped switches and task
+progress. All 276 generated style entries matched their previous values
+across the 12 preset and mode combinations. On Windows and WSL, all 156
+gallery cases and 384 product form cases per system retained their pixel
+and accessibility tree hashes. Both systems passed the three Go suites.
+The Windows compatibility gallery passed 128 cases. The independent
+consumer exercised a print queue in all 12 combinations, including a
+busy confirmation, cancellation, submission and field state retention.
+Version formatting, update policy and privacy rules stay in DezirClip.
+
 The candidate still requires matching library artifacts for delivery.
 Native settings and history compositions retain `uikit` consumers.
 Several static React compatibility component sheets remain. The optional

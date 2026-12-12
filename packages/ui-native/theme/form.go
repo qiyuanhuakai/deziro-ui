@@ -5,6 +5,15 @@ package theme
 // FormAppearance supplies a responsive group, navigation rail and labeled rows.
 // The host owns the section list, breakpoints, values and translated messages.
 type FormAppearance struct {
+	Readout, ReadoutHeading, ReadoutLabel, Value, ValueHover WidgetStyle
+	ActionRow, Action, ActionHover, Remove, RemoveIcon       WidgetStyle
+	FooterButton, Caption, FooterLink                        WidgetStyle
+	FooterButtonHover, FooterLinkHover                       *WidgetStyle
+	Disclosure, DisclosureIcon                               WidgetStyle
+	Command, CommandHover, CommandDisabled                   WidgetStyle
+	// Optional state paint for existing host-supplied catalogs.
+	FooterButtonPressed, FooterLinkPressed *WidgetStyle
+
 	Cards, Card, CardHover, SelectedCard                   WidgetStyle
 	Segments, Segment, SegmentHover, SelectedSegment       WidgetStyle
 	Switch, SwitchDisabled, Track, TrackOn, Thumb, ThumbOn WidgetStyle

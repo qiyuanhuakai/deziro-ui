@@ -30,6 +30,6 @@ run("presetTests", go, ["-C", "packages/ui-presets", "test", "./..."]);
 run("galleryBuild", go, ["-C", "packages/ui-presets", "build", "-o", gallery, "./cmd/dzc-ui-gallery"]);
 run("legacyGallery", process.execPath, [
   "scripts/compare-ui-components.mjs", `native=${gallery}`, "theme=macos",
-  "fixture=clipboard-search,search-history,settings-toggle,settings-field,settings-section-card,settings-rail,settings-choices,scroll-to-top",
+  "fixture=clipboard-search,search-history,settings-toggle,settings-field,settings-section-card,settings-rail,settings-choices,settings-data,settings-remove,settings-footer,disclosure,theme-manager,background-settings,capture-actions,capture-engine,fixed-capture-renderer,scroll-to-top",
 ]);
 console.log(JSON.stringify({ profile: "legacy", elapsedMs: elapsed, gallery }, null, 2));

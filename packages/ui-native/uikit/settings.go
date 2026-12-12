@@ -2,9 +2,7 @@ package uikit
 
 import (
 	"strings"
-	"time"
 
-	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
@@ -20,73 +18,27 @@ func (k Kit) SettingsSectionContentWidth(width float32) float32 { return k.Form(
 func (k Kit) SettingsRailWidth() float32                        { return k.style("settingsRail").Width }
 
 func (k Kit) SettingsDataPath(c *ui.Context, label string, path func() string, actions func()) {
-	block, header := k.style("settingsDataBlock"), k.style("settingsDataHeader")
-	paint(ui.Column().Style(s.Width(s.Fill), s.Gap(block.RowGap+header.MarginBottom)), block).Children(func() {
-		paint(ui.Row().Style(s.Width(s.Fill), s.Align(s.Center), s.Gap(max(8, header.ColumnGap)), s.Wrap(true)), header).Children(func() {
-			text(c, label, k.style("settingsDataLabel")).Style(s.Grow(1), s.Wrap(true))
-			if actions != nil {
-				actions()
-			}
-		})
-		normal, hover := k.style("settingsDataPath"), k.style("settingsDataPathHover")
-		field := ui.Text(path).Style(s.Width(s.Fill), s.MinWidth(0), s.SingleLine(true), widgetStatePaint(s.Hover, hover, widgetText(hover)))
-		paint(styledText(field, normal), k.animatePaint(field, normal)).TooltipTruncated()
-	})
+	k.Form().Readout(c, label, path, actions)
 }
-
-func (k Kit) SettingsDataActions(_ *ui.Context, content func()) {
-	style := k.style("settingsDataActions")
-	paint(ui.Row().Style(s.Width(s.Fill), s.Gap(style.ColumnGap), s.Wrap(true), s.Align(s.Center)), style).
-		Style(s.Margin(style.Margin[0], style.Margin[1:]...)).Children(content)
-}
-
-func (k Kit) SettingsDataAction(c *ui.Context, label, action string, disabled bool) ui.Element {
-	style := k.style("settingsDataAction")
-	hover := k.style("settingsDataActionHover")
-	button := ui.ButtonBase().Label(label).Disabled(disabled).FocusRing(true).
-		Style(s.Height(style.Height), s.Align(s.Center), s.Gap(style.ColumnGap), s.Cursor(actionCursor(disabled)),
-			widgetStatePaint(s.Hover, hover), widgetStatePaint(s.FocusVisible, hover), widgetStatePaint(s.Disabled, style))
-	style = k.animatePaint(button, style)
-	paint(button, style).Children(func() {
-		var symbol *ui.SVG
-		switch action {
-		case "export":
-			symbol = settingsExportIcon
-		case "import":
-			symbol = settingsImportIcon
-		}
-		if symbol != nil {
-			ui.Icon(symbol).Style(s.Width(14), s.Height(14), s.TextColor(styleColor(style.Text))).PassThrough(true)
-		}
-		text(c, label, style).Style(s.SingleLine(true)).PassThrough(true)
-	})
-	return button
-}
+func (k Kit) SettingsDataActions(c *ui.Context, content func()) { k.Form().Actions(c, content) }
 
 var settingsExportIcon, settingsImportIcon = icon("Download"), icon("Upload")
 
-func (k Kit) SettingsRemoveButton(c *ui.Context, label string, iconOnly, disabled bool) ui.Element {
-	button := ui.ButtonBase().Label(label).Disabled(disabled).Style(s.Cursor(actionCursor(disabled)))
-	return k.paintRemoveButton(c, button, label, iconOnly)
+func (k Kit) SettingsDataAction(c *ui.Context, label, action string, disabled bool) ui.Element {
+	var symbol *ui.SVG
+	switch action {
+	case "export":
+		symbol = settingsExportIcon
+	case "import":
+		symbol = settingsImportIcon
+	}
+	return k.Form().Action(c, label, symbol, disabled)
 }
-
+func (k Kit) SettingsRemoveButton(c *ui.Context, label string, iconOnly, disabled bool) ui.Element {
+	return k.Form().RemoveButton(c, label, iconOnly, disabled)
+}
 func (k Kit) paintRemoveButton(c *ui.Context, button ui.Element, label string, iconOnly bool) ui.Element {
-	widget := "settingsRemove"
-	if iconOnly {
-		widget = "settingsRemoveIcon"
-	}
-	style := k.style(widget)
-	button.Tooltip(label).Style(s.Height(style.Height), s.Align(s.Center), s.Gap(5))
-	if iconOnly {
-		button.Style(s.Width(style.Width), s.Justify(s.Center))
-	}
-	paint(button, k.interactive(c, button, style, false)).Children(func() {
-		ui.Icon(icon("Trash2")).Style(s.Width(14), s.Height(14), s.TextColor(styleColor(style.Text))).PassThrough(true)
-		if !iconOnly {
-			text(c, label, style).Style(s.SingleLine(true)).PassThrough(true)
-		}
-	})
-	return button
+	return k.Form().PaintRemoveButton(c, button, label, iconOnly)
 }
 
 // SettingsSectionCard paints an accordion card, or a fixed section when open is nil.
@@ -144,71 +96,11 @@ type SettingsFooterOptions struct {
 
 // SettingsFooter displays application information and settings actions.
 func (k Kit) SettingsFooter(c *ui.Context, options SettingsFooterOptions) {
-	actions := func(gap float32) {
-		ui.Row().Style(s.Gap(gap), s.Wrap(true), s.Justify(s.Center)).Children(func() {
-			k.settingsFooterCard(c, options.Feedback, icon("MessageSquare"), false, options.OnFeedback)
-			k.settingsFooterCard(c, options.Reset, icon("RotateCcw"), options.ResetDisabled, options.OnReset)
-		})
-	}
-	links := func() {
-		ui.Row().Style(s.Gap(10), s.Wrap(true), s.Justify(s.Center)).Children(func() {
-			k.settingsFooterLink(c, options.Website, nil, options.OnWebsite)
-			k.settingsFooterLink(c, "GitHub", icon("Github"), options.OnWebsite)
-		})
-	}
-	version := func() { text(c, options.ProductName, k.style("settingsFooterVersion")) }
-	if options.Compact {
-		ui.Row().Style(s.Width(s.Fill), s.Gap(12), s.Wrap(true), s.Align(s.Center), s.Justify(s.SpaceBetween)).Children(func() {
-			actions(8)
-			ui.Row().Style(s.Gap(10), s.Wrap(true), s.Align(s.Center)).Children(func() {
-				version()
-				links()
-			})
-		})
-		return
-	}
-	ui.Column().Style(s.Width(s.Fill), s.Gap(16), s.Align(s.Center), s.Margin(16, 0, 32)).Children(func() {
-		actions(12)
-		ui.Column().Style(s.Gap(4), s.Align(s.Center)).Children(func() {
-			version()
-			links()
-		})
+	k.Form().Footer(c, options.ProductName, options.Compact, []patterns.FormCommand{
+		{Label: options.Feedback, Icon: icon("MessageSquare"), Run: options.OnFeedback},
+		{Label: options.Reset, Icon: icon("RotateCcw"), Disabled: options.ResetDisabled, Run: options.OnReset},
+	}, []patterns.FormCommand{
+		{Label: options.Website, Run: options.OnWebsite},
+		{Label: "GitHub", Icon: icon("Github"), Run: options.OnWebsite},
 	})
-}
-
-func (k Kit) settingsFooterCard(c *ui.Context, label string, symbol *ui.SVG, disabled bool, run func()) {
-	const widget = "settingsFooterCard"
-	style := k.style(widget)
-	button := ui.ButtonBase().Label(label).Disabled(disabled).Style(s.Height(style.Height), s.Cursor(actionCursor(disabled)))
-	style = k.buttonInteraction(button, widget, style)
-	k.paintTranslated(button, style)
-	button.Children(func() {
-		ui.Row().Style(s.Gap(8), s.Align(s.Center)).Children(func() {
-			ui.Icon(symbol).Style(s.Width(16), s.Height(16), s.TextColor(styleColor(style.Text)))
-			text(c, label, style).Style(s.SingleLine(true))
-		})
-	})
-	if run != nil {
-		button.OnClick(run)
-	}
-}
-
-func (k Kit) settingsFooterLink(c *ui.Context, label string, symbol *ui.SVG, run func()) {
-	const widget = "settingsFooterLink"
-	style := k.style(widget)
-	button := ui.ButtonBase().Label(label).Style(s.Height(style.Height), s.Cursor(s.CursorPointer))
-	style = k.buttonInteraction(button, widget, style)
-	button.Style(ui.Animate(&ui.Transition{Animation: ui.Animation{Duration: 120 * time.Millisecond}, Opacity: true}))
-	paint(button, style)
-	button.Children(func() {
-		ui.Row().Style(s.Gap(4), s.Align(s.Center)).Children(func() {
-			if symbol != nil {
-				ui.Icon(symbol).Style(s.Width(12), s.Height(12), s.TextColor(styleColor(style.Text)))
-			}
-			text(c, label, style).Style(s.Underline(true), s.SingleLine(true))
-		})
-	})
-	if run != nil {
-		button.OnClick(run)
-	}
 }

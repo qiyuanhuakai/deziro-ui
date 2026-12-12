@@ -51,9 +51,6 @@ var tagJSON []byte
 //go:embed builtin-preview-appearance.json
 var previewJSON []byte
 
-//go:embed builtin-settings-appearance.json
-var settingsJSON []byte
-
 //go:embed builtin-media-appearance.json
 var mediaJSON []byte
 
@@ -108,6 +105,26 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 	for name, modes := range formappearance.Catalog() {
 		for mode, form := range modes {
 			add(name, mode, map[string]theme.WidgetStyle{
+				"settingsDataBlock":        form.Readout,
+				"settingsDataHeader":       form.ReadoutHeading,
+				"settingsDataLabel":        form.ReadoutLabel,
+				"settingsDataPath":         form.Value,
+				"settingsDataPathHover":    form.ValueHover,
+				"settingsDataActions":      form.ActionRow,
+				"settingsDataAction":       form.Action,
+				"settingsDataActionHover":  form.ActionHover,
+				"settingsRemove":           form.Remove,
+				"settingsRemoveIcon":       form.RemoveIcon,
+				"settingsFooterCard":       form.FooterButton,
+				"settingsFooterCardHover":  *form.FooterButtonHover,
+				"settingsFooterVersion":    form.Caption,
+				"settingsFooterLink":       form.FooterLink,
+				"settingsFooterLinkHover":  *form.FooterLinkHover,
+				"disclosure":               form.Disclosure,
+				"disclosureChevron":        form.DisclosureIcon,
+				"updateAction":             form.Command,
+				"updateActionHover":        form.CommandHover,
+				"updateActionDisabled":     form.CommandDisabled,
 				"settingsChoiceCards":      form.Cards,
 				"settingsChoiceCard":       form.Card,
 				"settingsChoiceCardHover":  form.CardHover,
@@ -189,7 +206,7 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 	}
 	for _, authored := range [][]byte{
 		searchJSON, searchCompatibilityJSON, backupJSON, headerJSON, cardJSON, cardActionsJSON,
-		characterJSON, modalJSON, tagJSON, previewJSON, settingsJSON, mediaJSON, selectJSON,
+		characterJSON, modalJSON, tagJSON, previewJSON, mediaJSON, selectJSON,
 		feedbackJSON, historyDetailsJSON, privacyJSON, hotkeyJSON, supportJSON,
 	} {
 		for name, modes := range decode[map[string]theme.WidgetStyle](authored) {

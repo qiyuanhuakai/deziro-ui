@@ -32,6 +32,16 @@ confirmation. `form.ChoiceCard` places one of those buttons in a grid
 whose columns and accessible group label belong to the host. For immediate
 radio selection with arrow keys, use `kit.RadioGroup`.
 
+`form.Readout`, `form.Actions` and `form.Action` display a value and
+host commands. `form.CommandRow` and `form.Footer` accept
+`patterns.FormCommand` with a label, optional SVG, disabled state and
+handler. Use `controls.Glyph("Download")` for bundled artwork or supply
+your own SVG. An unknown glyph returns nil. `form.ChoiceLibrary` presents
+default and user-defined options, while `form.FileChoice` displays a
+filename with a host-provided detail slot. The caller handles all file
+access, persistence and navigation. The [report designer example](../../scripts/fixtures/native-controls/preset-recipes.go)
+exercises these APIs through a local model.
+
 Use `kit.PasswordField` for a masked single-line editor. It uses the same
 theme and field options as `Field`, reports a password input to assistive
 technology, and prevents copying its contents.

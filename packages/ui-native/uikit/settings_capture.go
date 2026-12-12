@@ -23,17 +23,10 @@ type CaptureSettingsActionsOptions struct {
 }
 
 func (k Kit) CaptureSettingsActions(c *ui.Context, options CaptureSettingsActionsOptions) {
-	k.SettingsField(c, SettingsFieldOptions{Detail: true}).Style(s.ColumnSpan(-1)).Children(func() {
-		k.SettingsDetailLabel(c, options.Label)
-		ui.Row().Style(s.Align(s.Center), s.Wrap(true), s.Gap(8), s.MinWidth(0)).Children(func() {
-			disabled := func() bool { return options.Disabled }
-			k.settingsAction(c, options.Region, disabled, 0, nil, captureCamera).OnClick(options.OnRegion)
-			k.settingsAction(c, options.Full, disabled, 0, nil, captureCamera).OnClick(options.OnFull)
-		})
+	k.Form().CommandRow(c, options.Label, options.Error, []patterns.FormCommand{
+		{Label: options.Region, Icon: captureCamera, Disabled: options.Disabled, Run: options.OnRegion},
+		{Label: options.Full, Icon: captureCamera, Disabled: options.Disabled, Run: options.OnFull},
 	})
-	if options.Error != "" {
-		ui.Text(options.Error).Style(s.ColumnSpan(-1), s.TextColor(s.Palette.Danger), s.Wrap(true))
-	}
 }
 
 type CaptureEngineStatusOptions struct {
@@ -64,6 +57,5 @@ func (k Kit) FixedCaptureRenderer(c *ui.Context, label, value string) {
 
 // SettingsDetailLabel keeps the label width consistent in horizontal detail rows.
 func (k Kit) SettingsDetailLabel(c *ui.Context, label string) {
-	// The horizontal settings label reserves the same 9 em as its Web counterpart.
-	k.SettingsLabel(c, label).Style(s.Width(144), s.MaxWidth(s.Percent(100)), s.Grow(1), s.NoShrink(true), s.Wrap(true))
+	k.Form().DetailLabel(c, label)
 }

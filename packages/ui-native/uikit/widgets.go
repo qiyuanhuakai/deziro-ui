@@ -7,7 +7,6 @@ import (
 
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
-	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
@@ -181,23 +180,7 @@ func (k Kit) SearchHistory(c *ui.Context, entries []string, emptyLabel string, o
 }
 
 func (k Kit) SettingsDisclosure(c *ui.Context, title string, open *ui.Signal[bool], content func()) {
-	style := k.style("disclosure")
-	controls.DisclosureWithStyle(c, title, open, content, func(row ui.Element) {
-		arrow := func() *ui.SVG {
-			if open.Get() {
-				return chevronDown
-			}
-			return chevronRight
-		}
-		paint(row.Style(s.Width(s.Percent(100)), s.Height(style.Height), s.Justify(s.Start), s.Gap(8)), style)
-		row.Children(func() {
-			chevron := k.style("disclosureChevron")
-			paint(ui.Row().Style(s.Width(chevron.Width), s.Height(chevron.Height), s.Align(s.Center), s.Justify(s.Center)), chevron).Children(func() {
-				ui.Icon(arrow).Style(s.Width(14), s.Height(14), s.TextColor(styleColor(chevron.Text)))
-			})
-			text(c, title, style)
-		})
-	})
+	k.Form().Disclosure(c, title, open, content)
 }
 
 func (k Kit) ProgressToast(c *ui.Context, message string, progress float64, status string, dismiss func()) {

@@ -17,6 +17,8 @@ func TestFormOwnsPaintAndUsesDocumentedFallback(t *testing.T) {
 	changed.Body.Enter.DurationMs++
 	changed.ThumbOn.Shadows[0].Color[0] ^= 255
 	changed.Row.BorderWidths[1]++
+	changed.FooterButtonHover.Text[0] ^= 255
+	changed.FooterLinkHover.Text[0] ^= 255
 	if reflect.DeepEqual(changed, original) || !reflect.DeepEqual(original, Form("liquid-glass", "light")) {
 		t.Fatal("form appearance mutated a shared preset")
 	}

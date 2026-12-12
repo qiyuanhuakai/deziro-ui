@@ -122,7 +122,7 @@ for (const [family, compile, destination] of [
 ]) {
   const source = new URL(`../design/native-${family}-appearance.json`, import.meta.url);
   const appearance = compile(JSON.parse(readFileSync(source, "utf8")), recipes, family);
-  if (family === "settings" || family === "support" || family === "switch") {
+  if (family === "settings" || family === "feedback" || family === "support" || family === "switch") {
     formSources[family] = appearance;
     continue;
   }
@@ -130,6 +130,26 @@ for (const [family, compile, destination] of [
 }
 
 const formParts = {
+  Readout: ["settings", "settingsDataBlock"],
+  ReadoutHeading: ["settings", "settingsDataHeader"],
+  ReadoutLabel: ["settings", "settingsDataLabel"],
+  Value: ["settings", "settingsDataPath"],
+  ValueHover: ["settings", "settingsDataPathHover"],
+  ActionRow: ["settings", "settingsDataActions"],
+  Action: ["settings", "settingsDataAction"],
+  ActionHover: ["settings", "settingsDataActionHover"],
+  Remove: ["settings", "settingsRemove"],
+  RemoveIcon: ["settings", "settingsRemoveIcon"],
+  FooterButton: ["settings", "settingsFooterCard"],
+  FooterButtonHover: ["settings", "settingsFooterCardHover"],
+  Caption: ["settings", "settingsFooterVersion"],
+  FooterLink: ["settings", "settingsFooterLink"],
+  FooterLinkHover: ["settings", "settingsFooterLinkHover"],
+  Disclosure: ["settings", "disclosure"],
+  DisclosureIcon: ["settings", "disclosureChevron"],
+  Command: ["feedback", "updateAction"],
+  CommandHover: ["feedback", "updateActionHover"],
+  CommandDisabled: ["feedback", "updateActionDisabled"],
   Cards: ["settings", "settingsChoiceCards"],
   Card: ["settings", "settingsChoiceCard"],
   CardHover: ["settings", "settingsChoiceCardHover"],
@@ -179,10 +199,10 @@ for (const id of recipes.keys()) {
   }
 }
 for (const [family, data] of Object.entries(formSources)) {
-  if (family === "switch") {
+  if (family === "switch" || family === "settings") {
     for (const modes of Object.values(data)) {
       for (const parts of Object.values(modes)) {
-        if (Object.keys(parts).length) throw new Error("Unassigned switch paint");
+        if (Object.keys(parts).length) throw new Error("Unassigned " + family + " paint");
       }
     }
     continue;

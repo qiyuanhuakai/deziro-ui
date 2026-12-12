@@ -1,6 +1,7 @@
 package main
 
 import (
+	"slices"
 	"time"
 
 	"github.com/egoist/mygo/ui"
@@ -23,6 +24,7 @@ func main() {
 func verifyProjectForm(id, mode string) {
 	fail := func(reason string) { panic(id + "/" + mode + ": " + reason) }
 	form := patterns.NewForm(native.Form(id, mode), "", nil)
+	verifyReportActions(form, fail)
 	expanded, enabled, locked := ui.NewSignal(false), ui.NewSignal(false), ui.NewSignal(false)
 	active := ui.NewSignal("files")
 	choice := ui.NewSignal("list")
@@ -94,5 +96,81 @@ func verifyProjectForm(id, mode string) {
 	click("Display")
 	if expanded.Peek() || view.HasText(label) {
 		fail("disclosure did not close")
+	}
+}
+
+// Exercise the composable actions with a report designer. All mutations stay
+// in the host, including removal of a saved layout and the selected file.
+func verifyReportActions(form *patterns.Form, fail func(string)) {
+	selected := ui.NewSignal("table")
+	saved := ui.NewSignal(true)
+	locked := ui.NewSignal(false)
+	filename := ui.NewSignal("ledger.csv")
+	expanded := ui.NewSignal(false)
+	calls := []string{}
+	record := func(name string) func() { return func() { calls = append(calls, name) } }
+	symbol := controls.Glyph("Download")
+	if symbol == nil || controls.Glyph("NoSuchArtwork") != nil {
+		fail("bundled artwork lookup failed")
+	}
+	view := ui.NewTester(func() {
+		c := ui.Current()
+		ui.Column().Children(func() {
+			form.ChoiceLibrary(c, func() float32 { return 340 }, patterns.ChoiceLibraryOptions{
+				Label: "Layout", DefaultLabel: "Standard", CustomLabel: "Personal", Active: selected.Get,
+				Defaults: []controls.RadioOption{{Value: "table", Label: "Table"}},
+				Custom: func() []controls.RadioOption {
+					if !saved.Get() {
+						return nil
+					}
+					return []controls.RadioOption{{Value: "mail", Label: "Mailing list"}}
+				},
+				OnChange: selected.Set, Disabled: locked.Get, AddLabel: "New layout", ShareLabel: "Share layout", RemoveLabel: "Delete layout",
+				OnAdd: record("new"), OnShare: record("share"), OnRemove: func() { saved.Set(false); selected.Set("table") },
+			})
+			form.FileChoice(c, patterns.FileChoiceOptions{Label: "Source", Filename: filename.Get, ChooseLabel: "Browse", ClearLabel: "Detach", Disabled: locked.Get, OnChoose: record("browse"), OnClear: func() { filename.Set("") }}, func() { ui.Text("Source options") })
+			form.Disclosure(c, "Output", expanded, func() {
+				form.Readout(c, "Destination", func() string { return "report.pdf" }, func() { form.Action(c, "Inspect", nil, false).OnClick(record("inspect")) })
+				form.CommandRow(c, "Actions", "", []patterns.FormCommand{{Label: "Build", Icon: symbol, Run: record("build")}})
+			})
+			form.Footer(c, "Report designer", false, []patterns.FormCommand{{Label: "Print", Run: record("print")}}, []patterns.FormCommand{{Label: "Manual", Run: record("manual")}})
+		})
+	}, 380, 780)
+	click := func(label string) {
+		if err := view.Click(label); err != nil {
+			fail(err.Error())
+		}
+		view.Advance(time.Second)
+	}
+	if view.HasText("Share layout") || view.HasText("report.pdf") {
+		fail("inactive actions visible")
+	}
+	click("Mailing list")
+	if selected.Peek() != "mail" {
+		fail("choice was not committed")
+	}
+	click("Share layout")
+	locked.Set(true)
+	view.Advance(time.Second)
+	for _, label := range []string{"Browse", "Detach", "New layout", "Delete layout"} {
+		button, ok := view.AccessByRole(ui.RoleButton, label)
+		if !ok || !button.Disabled {
+			fail("expected disabled " + label)
+		}
+	}
+	locked.Set(false)
+	view.Advance(time.Second)
+	click("Delete layout")
+	click("Detach")
+	if view.HasText("Mailing list") || view.HasText("Source options") || view.HasText("ledger.csv") {
+		fail("removed choice or file remained visible")
+	}
+	click("Output")
+	click("Inspect")
+	click("Build")
+	click("Print")
+	click("Manual")
+	if !slices.Equal(calls, []string{"share", "inspect", "build", "print", "manual"}) {
+		fail("host actions were not routed exactly once")
 	}
 }

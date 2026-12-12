@@ -27,7 +27,34 @@ type Form struct{ look theme.FormAppearance }
 func NewForm(appearance theme.FormAppearance, font string, opacity func() int) *Form {
 	font = strings.TrimSpace(font)
 	if font != "" || opacity != nil {
+		for _, part := range []**theme.WidgetStyle{&appearance.FooterButtonHover, &appearance.FooterLinkHover, &appearance.FooterButtonPressed, &appearance.FooterLinkPressed} {
+			if *part != nil {
+				skin := widgetpaint.WithHost(**part, font, opacity)
+				*part = &skin
+			}
+		}
 		for _, part := range []*theme.WidgetStyle{
+			&appearance.Readout,
+			&appearance.ReadoutHeading,
+			&appearance.ReadoutLabel,
+			&appearance.Value,
+			&appearance.ValueHover,
+			&appearance.ActionRow,
+			&appearance.Action,
+			&appearance.ActionHover,
+			&appearance.Remove,
+			&appearance.RemoveIcon,
+			&appearance.FooterButton,
+
+			&appearance.Caption,
+			&appearance.FooterLink,
+
+			&appearance.Disclosure,
+			&appearance.DisclosureIcon,
+			&appearance.Command,
+			&appearance.CommandHover,
+			&appearance.CommandDisabled,
+
 			&appearance.Cards,
 			&appearance.Card,
 			&appearance.CardHover,

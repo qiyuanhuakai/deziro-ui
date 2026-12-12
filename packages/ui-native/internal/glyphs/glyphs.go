@@ -9,10 +9,19 @@ import (
 //go:embed icons/*.svg
 var icons embed.FS
 
-func Load(name string) *ui.SVG {
+// Lookup returns an independent bundled symbol or nil for an unknown name.
+func Lookup(name string) *ui.SVG {
 	data, err := icons.ReadFile("icons/" + name + ".svg")
 	if err != nil {
-		panic(err)
+		return nil
 	}
 	return ui.MustParseSVG(data)
+}
+
+func Load(name string) *ui.SVG {
+	icon := Lookup(name)
+	if icon == nil {
+		panic("unknown bundled glyph: " + name)
+	}
+	return icon
 }

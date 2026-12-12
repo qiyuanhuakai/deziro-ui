@@ -96,7 +96,7 @@ writeNativeAppearance("internal/tagsuggestionsappearance/appearance.json", sugge
 
 const cardActionsSource = new URL("../design/native-card-actions-appearance.json", import.meta.url);
 const cardActions = compileNativeCardActionsAppearance(JSON.parse(readFileSync(cardActionsSource, "utf8")), recipes, palette);
-writeNativeAppearance("builtin-card-actions-appearance.json", cardActions.tags);
+widgetSources["card-actions"] = cardActions.tags;
 writeNativeAppearance("internal/cardactionsappearance/appearance.json", cardActions.actions);
 
 for (const [family, compile, destination] of [
@@ -122,7 +122,7 @@ for (const [family, compile, destination] of [
 ]) {
   const source = new URL(`../design/native-${family}-appearance.json`, import.meta.url);
   const appearance = compile(JSON.parse(readFileSync(source, "utf8")), recipes, family);
-  if (["privacy", "hotkey", "settings", "feedback", "support", "switch", "header", "search", "search-compatibility"].includes(family)) {
+  if (["privacy", "hotkey", "settings", "feedback", "support", "switch", "header", "search", "search-compatibility", "card", "history-details", "media"].includes(family)) {
     widgetSources[family] = appearance;
     continue;
   }
@@ -245,6 +245,51 @@ const toolbarParts = {
   Clear: ["tag", "tagSearchClear"],
   ClearIcon: ["tag", "tagSearchClearIcon"],
 };
+const cardParts = {
+  Frame: ["card", "historyCard"],
+  Selected: ["card", "historyCardSelected"],
+  Hover: ["card", "historyCardHover"],
+  Pressed: ["card", "historyCardPressed"],
+  Compact: ["card", "historyCardCompact"],
+  CompactHover: ["card", "historyCardCompactHover"],
+  CompactPressed: ["card", "historyCardCompactPressed"],
+  Badges: ["card-actions", "historyTags"],
+  Badge: ["card-actions", "historyTag"],
+  CompactBadges: ["card-actions", "historyTagsCompact"],
+  CompactBadge: ["card-actions", "historyTagCompact"],
+  Meta: ["history-details", "historyMeta"],
+  CompactMeta: ["history-details", "historyMetaCompact"],
+  Heading: ["history-details", "historySource"],
+  Detail: ["history-details", "historyTime"],
+  Content: ["history-details", "historyContent"],
+  CompactContent: ["history-details", "historyContentCompact"],
+  Muted: ["history-details", "historyConcealed"],
+  Marker: ["history-details", "historyCompactPin"],
+  Placeholder: ["history-details", "historyPreviewPlaceholder"],
+  Rich: ["history-details", "historyRichContent"],
+  CompactRich: ["history-details", "historyRichContentCompact"],
+  Code: ["history-details", "historyCode"],
+  Positive: ["history-details", "historyOCRBadgeDone"],
+  Pending: ["history-details", "historyOCRBadgeProcessing"],
+  Negative: ["history-details", "historyOCRBadgeFailed"],
+  Neutral: ["history-details", "historyOCRBadgeUnsupported"],
+  Section: ["history-details", "historyOCRSection"],
+  Trigger: ["history-details", "historyOCRButton"],
+  Body: ["history-details", "historyOCRContent"],
+  Inset: ["tag", "tagHistoryEntry"],
+  Check: ["tag", "tagHistorySelection"],
+  Checked: ["tag", "tagHistorySelectionChecked"],
+  PlainMeta: ["tag", "historyMetaWithoutActions"],
+  Highlight: ["search-compatibility", "mark"],
+  Image: ["media", "attachmentImage"],
+  ImageLoading: ["media", "attachmentImagePending"],
+  ImageMissing: ["media", "attachmentImageMissing"],
+  ImageUnavailable: ["media", "attachmentImageUnavailable"],
+  CompactImage: ["media", "attachmentImageCompact"],
+  CompactImageLoading: ["media", "attachmentImageCompactPending"],
+  CompactImageMissing: ["media", "attachmentImageCompactMissing"],
+  CompactImageUnavailable: ["media", "attachmentImageCompactUnavailable"],
+};
 const querySlots = {
   Query: "header",
   PanelQuery: "character",
@@ -267,13 +312,16 @@ function takeParts(id, mode, parts) {
 }
 
 const forms = {};
+const cards = {};
 const toolbars = {};
 for (const id of recipes.keys()) {
   forms[id] = {};
+  cards[id] = {};
   toolbars[id] = {};
   for (const mode of ["light", "dark"]) {
     const TransitionMs = palette[id][mode].TransitionMs;
     forms[id][mode] = { TransitionMs, ...takeParts(id, mode, formParts) };
+    cards[id][mode] = { TransitionMs, ...takeParts(id, mode, cardParts) };
     const toolbar = { TransitionMs, ...takeParts(id, mode, toolbarParts) };
     for (const [part, prefix] of Object.entries(querySlots)) {
       toolbar[part] = takeParts(id, mode, {
@@ -285,9 +333,10 @@ for (const id of recipes.keys()) {
     toolbars[id][mode] = toolbar;
   }
 }
+writeNativeAppearance("internal/cardappearance/appearance.json", cards);
 writeNativeAppearance("internal/toolbarappearance/appearance.json", toolbars);
 for (const [family, data] of Object.entries(widgetSources)) {
-  if (["switch", "settings", "hotkey", "privacy", "header", "search"].includes(family)) {
+  if (["switch", "settings", "hotkey", "privacy", "header", "search", "card", "card-actions", "history-details", "tag"].includes(family)) {
     for (const modes of Object.values(data)) {
       for (const parts of Object.values(modes)) {
         if (Object.keys(parts).length) throw new Error("Unassigned " + family + " paint");

@@ -2,11 +2,10 @@ package uikit
 
 import (
 	"fmt"
-	"slices"
-	"strings"
 
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
@@ -118,42 +117,11 @@ func (k Kit) Filters(c *ui.Context, options []FilterOption, active *ui.Set[strin
 }
 
 func (k Kit) MatchHighlight(_ *ui.Context, text, query string) {
-	if spans := k.matchSpans(text, query); spans != nil {
+	if spans := patterns.HighlightSpans(text, query, k.style("mark")); spans != nil {
 		styledText(ui.Spans(spans), k.style("match"))
 	} else {
 		ui.Text(text)
 	}
-}
-
-func (k Kit) matchSpans(text, query string) []ui.Span {
-	needle := []rune(strings.ToLower(query))
-	if len(needle) == 0 {
-		return nil
-	}
-	source, lower := []rune(text), []rune(strings.ToLower(text))
-	mark := k.style("mark")
-	var spans []ui.Span
-	last := 0
-	for start := 0; start+len(needle) <= len(lower); start++ {
-		if !slices.Equal(lower[start:start+len(needle)], needle) {
-			continue
-		}
-		if start < last {
-			previous := len(spans) - 1
-			spans[previous].Text += string(source[last : start+len(needle)])
-		} else {
-			if start > last {
-				spans = append(spans, ui.Span{Text: string(source[last:start])})
-			}
-			spans = append(spans, ui.Span{Text: string(source[start : start+len(needle)]),
-				Style: s.Of(s.Background(styleColor(mark.Fill)), s.TextColor(styleColor(mark.Text)), s.Radius(mark.Radius))})
-		}
-		last = start + len(needle)
-	}
-	if last < len(source) {
-		spans = append(spans, ui.Span{Text: string(source[last:])})
-	}
-	return spans
 }
 
 func (k Kit) SearchHistory(c *ui.Context, entries []string, emptyLabel string, onSelect func(string)) {

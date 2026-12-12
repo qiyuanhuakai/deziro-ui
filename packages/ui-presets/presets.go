@@ -12,6 +12,7 @@ import (
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/uikit"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/cardactionsappearance"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/cardappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/fieldappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/formappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/menuappearance"
@@ -28,20 +29,11 @@ var searchCompatibilityJSON []byte
 //go:embed builtin-backup-appearance.json
 var backupJSON []byte
 
-//go:embed builtin-card-appearance.json
-var cardJSON []byte
-
-//go:embed builtin-card-actions-appearance.json
-var cardActionsJSON []byte
-
 //go:embed builtin-character-appearance.json
 var characterJSON []byte
 
 //go:embed builtin-modal-appearance.json
 var modalJSON []byte
-
-//go:embed builtin-tag-appearance.json
-var tagJSON []byte
 
 //go:embed builtin-preview-appearance.json
 var previewJSON []byte
@@ -54,9 +46,6 @@ var selectJSON []byte
 
 //go:embed builtin-feedback-appearance.json
 var feedbackJSON []byte
-
-//go:embed builtin-history-details-appearance.json
-var historyDetailsJSON []byte
 
 //go:embed builtin-support-appearance.json
 var supportJSON []byte
@@ -89,6 +78,55 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 				panic(fmt.Errorf("duplicate %s appearance for theme %s/%s", key, name, mode))
 			}
 			builtin[key] = style
+		}
+	}
+	for name, modes := range cardappearance.Catalog() {
+		for mode, card := range modes {
+			add(name, mode, map[string]theme.WidgetStyle{
+				"historyCard":                       card.Frame,
+				"historyCardSelected":               card.Selected,
+				"historyCardHover":                  *card.Hover,
+				"historyCardPressed":                *card.Pressed,
+				"historyCardCompact":                card.Compact,
+				"historyCardCompactHover":           *card.CompactHover,
+				"historyCardCompactPressed":         *card.CompactPressed,
+				"historyTags":                       card.Badges,
+				"historyTag":                        card.Badge,
+				"historyTagsCompact":                card.CompactBadges,
+				"historyTagCompact":                 card.CompactBadge,
+				"historyMeta":                       card.Meta,
+				"historyMetaCompact":                card.CompactMeta,
+				"historySource":                     card.Heading,
+				"historyTime":                       card.Detail,
+				"historyContent":                    card.Content,
+				"historyContentCompact":             card.CompactContent,
+				"historyConcealed":                  card.Muted,
+				"historyCompactPin":                 card.Marker,
+				"historyPreviewPlaceholder":         card.Placeholder,
+				"historyRichContent":                card.Rich,
+				"historyRichContentCompact":         card.CompactRich,
+				"historyCode":                       card.Code,
+				"historyOCRBadgeDone":               card.Positive,
+				"historyOCRBadgeProcessing":         card.Pending,
+				"historyOCRBadgeFailed":             card.Negative,
+				"historyOCRBadgeUnsupported":        card.Neutral,
+				"historyOCRSection":                 card.Section,
+				"historyOCRButton":                  card.Trigger,
+				"historyOCRContent":                 card.Body,
+				"tagHistoryEntry":                   card.Inset,
+				"tagHistorySelection":               card.Check,
+				"tagHistorySelectionChecked":        card.Checked,
+				"historyMetaWithoutActions":         *card.PlainMeta,
+				"mark":                              card.Highlight,
+				"attachmentImage":                   card.Image,
+				"attachmentImagePending":            card.ImageLoading,
+				"attachmentImageMissing":            card.ImageMissing,
+				"attachmentImageUnavailable":        card.ImageUnavailable,
+				"attachmentImageCompact":            card.CompactImage,
+				"attachmentImageCompactPending":     card.CompactImageLoading,
+				"attachmentImageCompactMissing":     card.CompactImageMissing,
+				"attachmentImageCompactUnavailable": card.CompactImageUnavailable,
+			})
 		}
 	}
 	for name, modes := range toolbarappearance.Catalog() {
@@ -283,9 +321,9 @@ func builtinWidgets() map[string]map[string]map[string]theme.WidgetStyle {
 		}
 	}
 	for _, authored := range [][]byte{
-		searchCompatibilityJSON, backupJSON, cardJSON, cardActionsJSON,
-		characterJSON, modalJSON, tagJSON, previewJSON, mediaJSON, selectJSON,
-		feedbackJSON, historyDetailsJSON, supportJSON,
+		searchCompatibilityJSON, backupJSON,
+		characterJSON, modalJSON, previewJSON, mediaJSON, selectJSON,
+		feedbackJSON, supportJSON,
 	} {
 		for name, modes := range decode[map[string]theme.WidgetStyle](authored) {
 			for mode, widgets := range modes {

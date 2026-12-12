@@ -30,6 +30,7 @@ func verifyProjectForm(id, mode string) {
 	verifyReportQueue(form, fail)
 	verifyReportToolbar(id, mode, fail)
 	verifyReportNavigation(id, mode, fail)
+	verifyReportCards(id, mode, fail)
 	expanded, enabled, locked := ui.NewSignal(false), ui.NewSignal(false), ui.NewSignal(false)
 	active := ui.NewSignal("files")
 	choice := ui.NewSignal("list")
@@ -388,5 +389,54 @@ func verifyReportNavigation(id, mode string, fail func(string)) {
 	click("Export report")
 	if menu.Active() || run != 1 {
 		fail("office action did not close the menu or ran more than once")
+	}
+}
+
+func verifyReportCards(id, mode string, fail func(string)) {
+	look := native.Cards(id, mode)
+	actions := native.CardActions(id, mode)
+	cards := patterns.NewCards(look, patterns.CardHost{})
+	keyboard, expanded := ui.NewSignal(false), ui.NewSignal(false)
+	exported, opened := 0, 0
+	view := ui.NewTester(func() {
+		c := ui.Current()
+		cards.ItemCard(c, patterns.ContentCardOptions{
+			Heading: "Finance", Detail: "Draft", Summary: "Quarterly report", Match: "report",
+			MetaTrailing: func() { cards.ItemCardStatus(c, "Ready", patterns.ItemStatusPositive) },
+			Details: func() {
+				cards.ItemCardTextDetails(c, patterns.ItemCardTextDetailsOptions{
+					Label: "Summary", TriggerLabel: "Show summary", Text: "Net revenue", Expanded: expanded.Get,
+					OnToggle: func() { expanded.Set(!expanded.Peek()) },
+				})
+			},
+			Activate: func() { opened++ },
+		})
+		cards.ItemCard(c, patterns.ContentCardOptions{
+			Compact: true, Selected: true, Summary: "Annual report", Activate: func() { opened++ },
+			Actions: patterns.StyledCardCommands(c, []patterns.ToolbarAction{
+				{Icon: controls.Glyph("ExternalLink"), Label: "Export annual", Run: func() { exported++ }},
+			}, &actions, "", keyboard.Get),
+		})
+	}, 460, 500)
+	if _, ok := view.AccessNamed("Export annual"); ok {
+		fail("hidden compact command was exposed")
+	}
+	if err := view.Click("Show summary"); err != nil {
+		fail(err.Error())
+	}
+	view.Advance(time.Second)
+	if _, ok := view.Find("Net revenue"); !ok || !expanded.Peek() || opened != 0 {
+		fail("details did not expand independently")
+	}
+	keyboard.Set(true)
+	view.Advance(time.Second)
+	if b, ok := view.AccessNamed("Export annual"); !ok || b.Disabled {
+		fail("keyboard selection did not expose the compact command")
+	}
+	if err := view.Click("Export annual"); err != nil {
+		fail(err.Error())
+	}
+	if exported != 1 || opened != 0 {
+		fail("compact action failed or activated its card")
 	}
 }

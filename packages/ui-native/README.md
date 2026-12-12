@@ -21,6 +21,15 @@ on demand. `SelectionToolbar` takes `controls.BatchToolbarOptions` for
 both select-all and bulk operations. Text, icons and commands belong to
 the caller. See the [independent report example](../../scripts/fixtures/native-controls/preset-recipes.go).
 
+Build `patterns.NewCards(native.Cards(id, mode), host)` once per list.
+Use `patterns.ContentCardOptions` for headings, metadata, badges and
+optional leading, media and detail slots. The host supplies image sources,
+text and callbacks. `patterns.StyledCardCommands` draws the same commands
+inline or in a compact overlay, with a keyboard-focus callback for the
+selected row. Hidden commands ignore pointer and keyboard input and leave
+the accessibility tree until the overlay reopens. `SelectableItemCard`
+routes activation through the selection control and suppresses commands.
+
 If you use v0.5, follow the [v0.6.1 migration guide](../../docs/mygo-native-migration.md)
 for the Go module upgrade, view changes, and retained input and settings examples.
 

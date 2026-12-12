@@ -31,20 +31,28 @@ func (k Kit) HistoryCardActions(c *ui.Context, actions []HeaderAction, compact b
 }
 
 func (k Kit) ItemCardActions(c *ui.Context, actions []HeaderAction, compact bool) ui.Element {
+	return k.inlineCardActions(c, legacyCardActions(actions), compact)
+}
+
+func legacyCardActions(actions []HeaderAction) []patterns.ToolbarAction {
+	items := make([]patterns.ToolbarAction, len(actions))
+	for i, a := range actions {
+		items[i] = toolbarAction(a)
+	}
+	return items
+}
+
+func (k Kit) inlineCardActions(c *ui.Context, actions []patterns.ToolbarAction, compact bool) ui.Element {
 	if k.cardActionRecipe != nil {
-		return patterns.StyledCardActions(c, styledCardActions(actions), *k.cardActionRecipe, compact, k.interfaceFont)
+		return patterns.StyledCardActions(c, patterns.CardToolbarActions(actions), *k.cardActionRecipe, compact, k.interfaceFont)
 	}
 	return patterns.CardActions(cardActions(actions), k.cardActionAppearance(c, actions, compact))
 }
 
-func (k Kit) compactItemCardActions(c *ui.Context, card ui.Element, actions []HeaderAction, first, selected bool) {
+func (k Kit) compactItemCardActions(c *ui.Context, card ui.Element, actions []patterns.ToolbarAction, first, selected bool) {
 	var keyboardFocus func() bool
 	if selected {
 		keyboardFocus = k.cardActionFocus
-	}
-	if k.cardActionRecipe != nil {
-		patterns.StyledCompactCardActions(c, card, styledCardActions(actions), *k.cardActionRecipe, first, keyboardFocus, k.interfaceFont)
-		return
 	}
 	anchor := k.style("historyActionsCompactAnchor")
 	top := anchor.Top
@@ -58,18 +66,7 @@ func (k Kit) compactItemCardActions(c *ui.Context, card ui.Element, actions []He
 	}, k.cardActionAppearance(c, actions, true))
 }
 
-func styledCardActions(actions []HeaderAction) []patterns.StyledCardAction {
-	result := make([]patterns.StyledCardAction, len(actions))
-	for index, action := range actions {
-		result[index] = patterns.StyledCardAction{
-			CardAction: patterns.CardAction{Label: action.Label, Selected: action.Active, Disabled: action.Disabled, OnActivate: action.Run},
-			Icon:       headerIcons[action.Icon],
-		}
-	}
-	return result
-}
-
-func cardActions(actions []HeaderAction) []patterns.CardAction {
+func cardActions(actions []patterns.ToolbarAction) []patterns.CardAction {
 	result := make([]patterns.CardAction, len(actions))
 	for index, action := range actions {
 		result[index] = patterns.CardAction{
@@ -79,7 +76,7 @@ func cardActions(actions []HeaderAction) []patterns.CardAction {
 	return result
 }
 
-func (k Kit) cardActionAppearance(c *ui.Context, actions []HeaderAction, compact bool) patterns.CardActionsAppearance {
+func (k Kit) cardActionAppearance(c *ui.Context, actions []patterns.ToolbarAction, compact bool) patterns.CardActionsAppearance {
 	group, widget, iconWidget := "historyActions", "historyAction", "historyActionIcon"
 	if compact {
 		group, widget, iconWidget = "historyActionsCompact", "historyActionCompact", "historyActionCompactIcon"
@@ -105,7 +102,7 @@ func (k Kit) cardActionAppearance(c *ui.Context, actions []HeaderAction, compact
 			}
 			button.Style(ui.Animate(&ui.Transition{Colors: true, Pose: true, Animation: ui.Animation{Duration: duration}}))
 			button.Children(func() {
-				if image := headerIcons[action.Icon]; image != nil {
+				if image := action.Icon; image != nil {
 					ui.Icon(image).Style(s.Width(glyph.Width), s.Height(glyph.Height)).PassThrough(true)
 				} else {
 					caption()
@@ -115,7 +112,7 @@ func (k Kit) cardActionAppearance(c *ui.Context, actions []HeaderAction, compact
 	}
 }
 
-func (k Kit) paintCardAction(c *ui.Context, button ui.Element, action HeaderAction, geometry theme.WidgetStyle, widget string, compact bool) theme.WidgetStyle {
+func (k Kit) paintCardAction(c *ui.Context, button ui.Element, action patterns.ToolbarAction, geometry theme.WidgetStyle, widget string, compact bool) theme.WidgetStyle {
 	name := widget
 	if action.Active {
 		name += "Active"

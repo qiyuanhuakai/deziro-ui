@@ -4,7 +4,6 @@ import (
 	"strconv"
 	"strings"
 
-	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
@@ -55,8 +54,6 @@ type TagHistorySelection struct {
 	OnNavigate               func(ui.Key)
 }
 
-var tagSelectionCheck = icon("Check")
-
 // TagHistoryEntry preserves the tagged history card composition for old callers.
 func (k Kit) TagHistoryEntry(c *ui.Context, options HistoryCardOptions, selection *TagHistorySelection) ui.Element {
 	if selection == nil {
@@ -72,56 +69,16 @@ func (k Kit) InsetHistoryCard(c *ui.Context, options HistoryCardOptions) ui.Elem
 	return k.InsetItemCard(c, k.historyItemCardOptions(c, options))
 }
 
-func (k Kit) InsetItemCard(c *ui.Context, options ItemCardOptions) ui.Element {
-	style := k.style("tagHistoryEntry")
-	options = insetItemCardOptions(c, options, style.Padding[1]+style.Padding[3])
-	var card ui.Element
-	ui.Column().Style(s.Width(s.Percent(100)), s.Padding(style.Padding[0], style.Padding[1:]...)).Children(func() {
-		card = k.ItemCard(c, options).Style(s.Width(s.Percent(100)))
-	})
-	return card
+func (k Kit) InsetItemCard(c *ui.Context, o ItemCardOptions) ui.Element {
+	return k.Cards().InsetItemCard(c, k.contentCard(c, o))
 }
 
 func (k Kit) SelectableHistoryCard(c *ui.Context, options HistoryCardOptions, selection controls.RowSelection) ui.Element {
 	return k.SelectableItemCard(c, k.historyItemCardOptions(c, options), selection)
 }
 
-func (k Kit) SelectableItemCard(c *ui.Context, options ItemCardOptions, selection controls.RowSelection) ui.Element {
-	style := k.style("tagHistoryEntry")
-	check := k.style("tagHistorySelection")
-	options = insetItemCardOptions(c, options, style.Padding[1]+style.Padding[3]+check.Width+style.ColumnGap)
-	options.ReadOnly, options.Activate, options.Actions = true, nil, nil
-	var card ui.Element
-	controls.SelectableRow(c, selection, controls.SelectableRowAppearance{
-		CheckboxWidth: check.Width, Gap: style.ColumnGap, Padding: style.Padding,
-		PaintCheckbox: func(box ui.Element, checked func() bool) {
-			checkedStyle := k.style("tagHistorySelectionChecked")
-			paint(box, k.animatePaint(box, check)).Style(s.Hover(s.BorderColor(styleColor(checkedStyle.Border))),
-				widgetStatePaint(s.Checked, checkedStyle)).Children(func() {
-				ui.Show(checked, func() {
-					ui.Icon(tagSelectionCheck).Style(s.Width(11), s.Height(11), s.TextColor(styleColor(checkedStyle.Text))).PassThrough(true)
-				})
-			})
-		},
-	}, func() {
-		card = ui.Column().Style(s.Width(s.Percent(100))).Children(func() {
-			ui.Dynamic(func() {
-				current := options
-				current.Selected = selection.Checked != nil && selection.Checked()
-				k.ItemCard(c, current).Style(s.Width(s.Percent(100)))
-			})
-		})
-	})
-	return card
-}
-
-func insetItemCardOptions(c *ui.Context, options ItemCardOptions, horizontal float32) ItemCardOptions {
-	options.FlushHorizontal = true
-	if options.Width <= 0 {
-		options.Width = c.Size().Get().Width
-	}
-	options.Width -= horizontal
-	return options
+func (k Kit) SelectableItemCard(c *ui.Context, o ItemCardOptions, selection controls.RowSelection) ui.Element {
+	return k.Cards().SelectableItemCard(c, k.contentCard(c, o), selection)
 }
 
 func (k Kit) TagToolbarButton(c *ui.Context, action HeaderAction) ui.Element {

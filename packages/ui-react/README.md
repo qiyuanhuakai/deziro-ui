@@ -8,7 +8,7 @@ Use React 19 and a bundler that handles ESM, JSON and CSS imports.
 From an existing React project, install the pinned public archive.
 
 ```sh
-pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.7.2/deziro-ui-react-0.7.2.tgz
+pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.7.3/deziro-ui-react-0.7.3.tgz
 ```
 
 Use `/controls` for individual controls, `/patterns` for assembled views
@@ -176,7 +176,7 @@ to preview a typeface. Supply a localized `emptyMessage` for unmatched
 queries. The popup stays with the nearest theme or dialog. The default
 control, panel and options use `field`, `menu` and `menuItem`. Their sizes
 follow the current scope. Pass `invalid` and `aria-errormessage` for
-validation. The scoped ComboBox fixes are newer than v0.7.2. Desktop
+validation. Scoped ComboBox paint and density require v0.7.3 or later. Desktop
 hosts can set `appearance="desktop"` to use their existing select styles.
 
 ## Cards, feedback and shortcuts

@@ -15,7 +15,7 @@ for the exact builds.
 | Scope | Available behavior | Evidence boundary |
 | --- | --- | --- |
 | Published 0.7.2 | React 19, MIT Native on MyGo v1.0.0-beta.2, six optional presets, typed desktop entry and separate status label/background roles | The [starters](../examples) pin this version. Native uses the MIT module without a replace directive. |
-| Current source after 0.7.2 | Default ComboBox scope/density, desktop card, dialog and primary paint, checked package guides and starter sources | Consumer jobs install the candidate React archive and use the candidate Go checkout. Those changes require a subsequent release to reach pinned installations. |
+| 0.7.3 | Default ComboBox scope/density, desktop card, dialog and primary paint, checked package guides and starter sources | Consumer jobs install the candidate React archive and use the candidate Go checkout. Update the React archive and both Go modules to 0.7.3 to use these fixes in a pinned installation. |
 | Historical desktop reports | The specific OS, assistive technology, toolkit and version listed in each report | Use these to identify tested combinations. Repeat a live scenario on the target release before making a new platform claim. |
 
 ## Entry stability

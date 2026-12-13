@@ -31,7 +31,7 @@ Deziro UI 为 React 和 MyGo Native 提供桌面控件与组合组件。使用�
 | 桌面组合 | 按需启用桌面外观 | [desktop.FromRecipe](packages/ui-native/README.md#bind-a-portable-desktop-theme) |
 | 维护旧用户主题 | [兼容与迁移](docs/legacy-theme-migration.md) | `presets.Imported` 与 `CSSStyles` |
 
-当前源码进一步补齐了 Native 卡片、弹窗和主按钮配方，以及 React 默认 ComboBox 的局部主题与密度。下方固定版本的安装示例使用 0.7.2 已提供的接口。版本差异和实验能力见[支持矩阵](docs/support.md)。
+0.7.3 补齐了 Native 卡片、弹窗和主按钮配方，以及 React 默认 ComboBox 的局部主题与密度。版本差异和实验能力见[支持矩阵](docs/support.md)。
 
 | 导出 | 用途 | 许可证 |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ Deziro UI 为 React 和 MyGo Native 提供桌面控件与组合组件。使用�
 ### React WebView
 
 ```sh
-pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.7.2/deziro-ui-react-0.7.2.tgz
+pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.7.3/deziro-ui-react-0.7.3.tgz
 ```
 
 ```tsx
@@ -66,7 +66,7 @@ export function ProjectActions({ onSave }: { onSave: () => void }) {
 ### MyGo Native
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls@v0.7.2
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls@v0.7.3
 ```
 
 ```go
@@ -91,7 +91,7 @@ func projectField() {
 使用自己的主题时，向 `controls.NewKit` 传入语义颜色，也可以通过 `controls.ReadCompiledTheme` 读取配方。应用需要下方的对照主题时，可以额外导入 GPL 预设模块，通过 `recipes.Read("macos")` 读取配方，再以 `Kit("light")` 选择浅色模式。
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.7.2
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.7.3
 ```
 
 ## 主题

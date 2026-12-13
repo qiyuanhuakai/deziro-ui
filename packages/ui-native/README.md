@@ -8,7 +8,7 @@ All Go paths below start with `github.com/qiyuanhuakai/deziro-ui/packages/`.
 The starter pins a public version and runs outside the repository.
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.7.2
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.7.3
 ```
 
 | Need | Start here | What you supply |
@@ -17,7 +17,7 @@ go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.7.2
 | Custom local theme | `controls.ReadCompiledTheme` → `Kit(mode)` → `kit.Scope(c)` | Validated compiled JSON, either `light` or `dark`, and an error policy. |
 | A set of themed desktop composites | `ui-native/desktop.FromRecipe` | A kit, layout defaults, per-window font options and an optional keyboard-focus reader. No CSS required. |
 | One hand-styled form | `patterns.NewForm` | A `theme.FormAppearance` with host font and opacity options. |
-| The six built-in themes | Optional `ui-presets/recipes.Read` for compiled JSON or `ui-presets/recipes/native` for detailed desktop appearances | Add `github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.7.2` separately. Check the theme and module licenses. |
+| The six built-in themes | Optional `ui-presets/recipes.Read` for compiled JSON or `ui-presets/recipes/native` for detailed desktop appearances | Add `github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.7.3` separately. Check the theme and module licenses. |
 | Existing user CSS | `presets.Imported` → `CSSStyles` with `ui-native/csscompat.Options` | Retain the source and handle unsupported rules. This path is opt-in and specific to saved desktop skins. |
 
 ## Create a view

@@ -102,6 +102,9 @@ func verifyDesktopRecipes() {
 		requireInk(img, rect, rgb("#52153b"), label)
 	}
 	info := desktopBounds(view, "Station information")
+	if info.X < 12 || desktopBounds(view, "Open all year").X < 12 {
+		panic(fmt.Sprintf("information text touches the card border: %+v", info))
+	}
 	requireInk(view.Image(), info, rgb("#52153b"), "information title")
 	row := int(info.Y + info.H/2)
 	left, right := view.Image().RGBAAt(205, row), view.Image().RGBAAt(350, row)

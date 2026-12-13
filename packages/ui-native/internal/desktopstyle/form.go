@@ -24,8 +24,13 @@ func (k Styles) Form() *patterns.Form {
 		return nil
 	}
 	var status theme.StatusAppearance
+	informationCard := k.widget("privacyRuleCard")
 	if k.recipe != nil {
 		status = k.recipe.StatusAppearance()
+		// The legacy list row only has a top divider. A full card needs
+		// the same inset on the sides as it has above and below its text.
+		padding := &informationCard.Padding
+		padding[1], padding[3] = padding[0], padding[2]
 	}
 	return patterns.NewForm(theme.FormAppearance{
 		Status:              status,
@@ -63,7 +68,7 @@ func (k Styles) Form() *patterns.Form {
 		ListHeadingLabel:    k.widget("privacyRulesHeadingLabel"),
 		InlineAction:        k.widget("privacyRuleAction"),
 		InlineCancel:        k.widget("privacyRuleCancel"),
-		InformationCard:     k.widget("privacyRuleCard"),
+		InformationCard:     informationCard,
 		InformationTitle:    k.widget("privacyRuleTitle"),
 		InformationDetail:   k.widget("privacyRuleSource"),
 		InformationBody:     k.widget("privacyRuleScope"),

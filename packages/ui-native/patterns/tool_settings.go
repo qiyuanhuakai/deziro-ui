@@ -42,7 +42,7 @@ func (k *Form) ToolSettings(c *ui.Context, options ToolSettingsOptions) {
 	status := options.Status
 	k.toolSettingsRow(c).Key("cli-status").Style(s.ColumnSpan(-1)).Children(func() {
 		k.DetailLabel(c, status.Label)
-		StatusActions(status.Value, status.Available, func() {
+		k.StatusActions(status.Value, status.Available, func() {
 			if status.Action != "" {
 				k.CompactAction(c, status.Action, status.Disabled).OnClick(status.Run)
 			}

@@ -2,6 +2,13 @@
   "acrylic": {
     "light": {
       "TransitionMs": 120,
+      "Status": {
+        "PositiveText": "#105d2d",
+        "PositiveBackground": "#dcf5e2",
+        "PositiveIndicator": "#34c759",
+        "NeutralText": "#374151",
+        "NeutralBackground": "#edf0f4"
+      },
       "Readout": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
@@ -1023,6 +1030,13 @@
     },
     "dark": {
       "TransitionMs": 120,
+      "Status": {
+        "PositiveText": "#b0f7c8",
+        "PositiveBackground": "#163d2b",
+        "PositiveIndicator": "#34c759",
+        "NeutralText": "#e2e8f0",
+        "NeutralBackground": "#293342"
+      },
       "Readout": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
@@ -2066,6 +2080,13 @@
   "macos": {
     "light": {
       "TransitionMs": 120,
+      "Status": {
+        "PositiveText": "#136335",
+        "PositiveBackground": "#ddf6e5",
+        "PositiveIndicator": "#34c759",
+        "NeutralText": "#374151",
+        "NeutralBackground": "#edf0f4"
+      },
       "Readout": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
@@ -3095,6 +3116,13 @@
     },
     "dark": {
       "TransitionMs": 120,
+      "Status": {
+        "PositiveText": "#b0f7c8",
+        "PositiveBackground": "#163d2b",
+        "PositiveIndicator": "#34c759",
+        "NeutralText": "#e2e8f0",
+        "NeutralBackground": "#293342"
+      },
       "Readout": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
@@ -4093,6 +4121,13 @@
   "liquid-glass": {
     "light": {
       "TransitionMs": 120,
+      "Status": {
+        "PositiveText": "#125934",
+        "PositiveBackground": "#dcf4e9",
+        "PositiveIndicator": "#34c759",
+        "NeutralText": "#374151",
+        "NeutralBackground": "#edf0f4"
+      },
       "Readout": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
@@ -5978,6 +6013,13 @@
     },
     "dark": {
       "TransitionMs": 120,
+      "Status": {
+        "PositiveText": "#b0f7c8",
+        "PositiveBackground": "#163d2b",
+        "PositiveIndicator": "#34c759",
+        "NeutralText": "#e2e8f0",
+        "NeutralBackground": "#293342"
+      },
       "Readout": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
@@ -8425,6 +8467,13 @@
   "mica": {
     "light": {
       "TransitionMs": 120,
+      "Status": {
+        "PositiveText": "#0f622b",
+        "PositiveBackground": "#dff6dd",
+        "PositiveIndicator": "#34c759",
+        "NeutralText": "#374151",
+        "NeutralBackground": "#edf0f4"
+      },
       "Readout": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
@@ -9446,6 +9495,13 @@
     },
     "dark": {
       "TransitionMs": 120,
+      "Status": {
+        "PositiveText": "#b0f7c8",
+        "PositiveBackground": "#163d2b",
+        "PositiveIndicator": "#34c759",
+        "NeutralText": "#e2e8f0",
+        "NeutralBackground": "#293342"
+      },
       "Readout": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
@@ -10489,6 +10545,13 @@
   "retro": {
     "light": {
       "TransitionMs": 120,
+      "Status": {
+        "PositiveText": "#134d20",
+        "PositiveBackground": "#e0f0d8",
+        "PositiveIndicator": "#34c759",
+        "NeutralText": "#374151",
+        "NeutralBackground": "#edf0f4"
+      },
       "Readout": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
@@ -11624,6 +11687,13 @@
     },
     "dark": {
       "TransitionMs": 120,
+      "Status": {
+        "PositiveText": "#b0f7c8",
+        "PositiveBackground": "#163d2b",
+        "PositiveIndicator": "#34c759",
+        "NeutralText": "#e2e8f0",
+        "NeutralBackground": "#293342"
+      },
       "Readout": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
@@ -12768,6 +12838,13 @@
   "scifi": {
     "light": {
       "TransitionMs": 120,
+      "Status": {
+        "PositiveText": "#005944",
+        "PositiveBackground": "#ccf8eb",
+        "PositiveIndicator": "#34c759",
+        "NeutralText": "#374151",
+        "NeutralBackground": "#edf0f4"
+      },
       "Readout": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,
@@ -13876,6 +13953,13 @@
     },
     "dark": {
       "TransitionMs": 120,
+      "Status": {
+        "PositiveText": "#b0f7c8",
+        "PositiveBackground": "#163d2b",
+        "PositiveIndicator": "#34c759",
+        "NeutralText": "#e2e8f0",
+        "NeutralBackground": "#293342"
+      },
       "Readout": {
         "fill": [0, 0, 0, 0],
         "borderWidth": 0,

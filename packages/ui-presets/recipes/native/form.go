@@ -21,6 +21,7 @@ func Form(id, mode string) theme.FormAppearance {
 		return &style
 	}
 	return theme.FormAppearance{
+		Status:              a.Status,
 		FooterButtonPressed: optional(a.FooterButtonPressed), FooterLinkPressed: optional(a.FooterLinkPressed),
 		Readout:           cloneWidgetStyle(a.Readout),
 		ReadoutHeading:    cloneWidgetStyle(a.ReadoutHeading),

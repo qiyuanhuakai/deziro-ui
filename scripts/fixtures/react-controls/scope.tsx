@@ -176,6 +176,8 @@ function RecipeTools() {
     density={compact ? "compact" : "comfortable"}>
     <WindowSurface className="recipe-window-sample">Window material sample</WindowSurface>
     <section aria-label="Switchyard project form">
+      <StatusActions status="Healthy" positive />
+      <StatusActions status="Waiting" />
       <Card aria-label="Signal card">
         <Button tone="primary">Apply signal</Button>
         <Button tone="primary" disabled>Signal offline</Button>

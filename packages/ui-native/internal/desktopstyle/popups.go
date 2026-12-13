@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-package csscompat
+package desktopstyle
 
 import (
 	"github.com/egoist/mygo/ui"

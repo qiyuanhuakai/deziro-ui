@@ -17,7 +17,7 @@
 }
 
 .deziro-status-badge {
-  --deziro-status-color: var(--deziro-muted, var(--dc-text-secondary, #525661));
+  --deziro-status-color: var(--deziro-status-neutral-text, var(--dc-text-primary, #374151));
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -27,13 +27,18 @@
   font-weight: 600;
   line-height: 1;
   color: var(--deziro-status-color);
-  background: color-mix(in srgb, var(--deziro-status-color) 14%, transparent);
+  background: var(--deziro-status-neutral-background, var(--dc-surface-window, #edf0f4));
   border: 1px solid color-mix(in srgb, var(--deziro-status-color) 28%, transparent);
   overflow-wrap: anywhere;
 }
 
 .deziro-status-badge[data-positive] {
-  --deziro-status-color: #34c759;
+  --deziro-status-color: var(--deziro-status-positive-text, var(--dc-text-primary, #136335));
+  background: var(--deziro-status-positive-background, var(--dc-surface-window, #ddf6e5));
+}
+
+.deziro-status-badge[data-positive] .deziro-status-badge-dot {
+  background: var(--deziro-status-positive-indicator, var(--dc-success, currentColor));
 }
 
 .deziro-status-badge-dot {

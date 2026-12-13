@@ -41,6 +41,7 @@
     "./TestProgressToastsFollowThemeShadowPolicy",
     "./TestSciFiSelectedSettingCardsKeepTheirGradient",
     "recipes/native/TestFormOwnsPaintAndUsesDocumentedFallback",
+    "recipes/native/TestStatusPairsAndPortableDesktop",
     "recipes/native/TestNumberFieldReturnsOwnedPaint"
   ],
   "node": [

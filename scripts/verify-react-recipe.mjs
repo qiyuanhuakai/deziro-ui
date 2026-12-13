@@ -113,6 +113,17 @@ export async function verifyScopedContrast(page) {
         }
         const canvasColor = await scope.evaluate(element => getComputedStyle(element).getPropertyValue("--deziro-background"));
         await background(canvasColor);
+        const badges = await form.locator(".deziro-status-badge").evaluateAll(nodes => nodes.map(node => {
+          const paint = getComputedStyle(node);
+          return [node.textContent, paint.color, paint.backgroundColor, getComputedStyle(node.firstElementChild).backgroundColor];
+        }));
+        assert.deepEqual(badges.map(item => item[0]), ["Healthy", "Waiting"]);
+        assert.equal(badges[0][3], "rgb(52, 199, 89)");
+        for (const [label, text, fill] of badges) {
+          assert.equal(rgba(fill)[3], 1);
+          assert.equal(rgba(text)[3], 1);
+          measurements.push({ theme, mode, label, minimum: 4.5, ratio: contrast(rgba(text), rgba(fill)) });
+        }
         const windowPaint = await windowSurface.evaluate(element => {
           const style = getComputedStyle(element);
           return [parseFloat(style.borderTopLeftRadius), style.backdropFilter,

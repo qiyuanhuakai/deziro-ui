@@ -2,7 +2,7 @@
 
 从 DezirClip 提取的 React WebView 和 MyGo Native 组件。两套库提供独立的导出，可在同一个仓库里查看源码、主题和渲染对照。
 
-通用化与多主题演进见 [DUI-ARCH-001](docs/specs/general-purpose-multitheme-library.md) 和 [G0–G7 验收进度](docs/verification.md#implementation-status)。下方安装示例固定到 v0.7.1。从 0.7.0 起已移除 React 根导出、产品专用页面、全局样式加载器和 Native 的 `uikit`。升级前请查看[迁移表](docs/migration-0.7.md)。
+通用化与多主题演进见 [DUI-ARCH-001](docs/specs/general-purpose-multitheme-library.md) 和 [G0–G7 验收进度](docs/verification.md#implementation-status)。下方安装示例固定到 v0.7.2。从 0.7.0 起已移除 React 根导出、产品专用页面、全局样式加载器和 Native 的 `uikit`。升级前请查看[迁移表](docs/migration-0.7.md)。
 
 | 导出 | 用途 | 许可证 |
 | --- | --- | --- |
@@ -16,7 +16,7 @@
 ### React WebView
 
 ```sh
-pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.7.1/deziro-ui-react-0.7.1.tgz
+pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.7.2/deziro-ui-react-0.7.2.tgz
 ```
 
 ```tsx
@@ -37,7 +37,7 @@ export function ProjectActions({ onSave }: { onSave: () => void }) {
 ### MyGo Native
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls@v0.7.1
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls@v0.7.2
 ```
 
 ```go
@@ -60,7 +60,7 @@ func view() {
 使用自己的主题时，向 `controls.NewKit` 传入语义颜色，也可以通过 `controls.ReadCompiledTheme` 读取配方。应用需要下方的对照主题时，可以额外导入 GPL 预设模块，通过 `presets.ReadRecipe("macos")` 读取配方，再以 `Kit("light")` 选择浅色模式。
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.7.1
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.7.2
 ```
 
 ## 主题

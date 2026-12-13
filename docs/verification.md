@@ -683,3 +683,11 @@ geometry. The independent Blueprint fixtures use 1,200 choices, assert
 that mounted or drawn rows stay bounded, and select the far endpoint with
 the keyboard. The packed browser fixture also checks composition, empty
 results, Escape and a button-anchored menu with a disabled first action.
+
+## 0.7.2 desktop boundaries
+
+The optional [legacy Web desktop styles](../design/web-desktop/README.md) have their own maintenance scope. They remain CSS, outside the portable recipe and Native renderers. G4 covers the shared author model and renderer extensions, without claiming retirement of this opt-in export.
+
+G3/A13 checks both badge states in every built-in light and dark mode. The text and opaque background use separate role pairs. The bright positive indicator is decorative. The React browser test reads computed foreground, background and dot colors. The Native test compares the compiled roles with typed form paint and checks each text pair at 4.5 or higher.
+
+For G5 use `ui-native/desktop.FromRecipe` with a validated `controls.Kit`, host metrics and per-window options. The desktop renderer shares layout defaults with the saved-style adapter. It needs no selector catalog, CSS parsing, or GPL preset module. Use `Form.StatusActions` for themed status rows. The standalone helper follows the current context palette.

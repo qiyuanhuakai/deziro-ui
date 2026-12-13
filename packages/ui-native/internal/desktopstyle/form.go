@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-package csscompat
+package desktopstyle
 
 import (
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
@@ -23,7 +23,12 @@ func (k Styles) Form() *patterns.Form {
 		}
 		return nil
 	}
+	var status theme.StatusAppearance
+	if k.recipe != nil {
+		status = k.recipe.StatusAppearance()
+	}
 	return patterns.NewForm(theme.FormAppearance{
+		Status:              status,
 		FooterButtonPressed: optional("settingsFooterCardPressed"),
 		FooterLinkPressed:   optional("settingsFooterLinkPressed"),
 		Readout:             k.widget("settingsDataBlock"),

@@ -2,9 +2,16 @@
 
 package theme
 
+// StatusAppearance separates decorative indicators from the readable color pairs.
+type StatusAppearance struct {
+	PositiveText, PositiveBackground, PositiveIndicator string
+	NeutralText, NeutralBackground                      string
+}
+
 // FormAppearance supplies a responsive group, navigation rail and labeled rows.
 // The host owns the section list, breakpoints, values and translated messages.
 type FormAppearance struct {
+	Status                                                                                  StatusAppearance
 	ListHeading, ListHeadingLabel, InlineAction, InlineCancel                               WidgetStyle
 	InformationCard, InformationTitle, InformationDetail, InformationBody                   WidgetStyle
 	TextArea, TextAreaFocus, Indent, IndentedArea, IndentedAreaFocus                        WidgetStyle

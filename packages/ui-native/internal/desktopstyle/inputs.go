@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-package csscompat
+package desktopstyle
 
 import (
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"

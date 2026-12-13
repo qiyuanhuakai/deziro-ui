@@ -43,6 +43,11 @@
       "border": "#2de9b857",
       "focus": "#147560",
       "selected": "#2de9b824",
+      "statusPositiveText": "#005944",
+      "statusPositiveBackground": "#ccf8eb",
+      "statusPositiveIndicator": "#34c759",
+      "statusNeutralText": "#374151",
+      "statusNeutralBackground": "#edf0f4",
       "success": "#21c55d",
       "warning": "#976300",
       "danger": "#b02536",
@@ -88,6 +93,11 @@
     "light": {},
     "dark": {
       "colors": {
+        "statusPositiveText": "#b0f7c8",
+        "statusPositiveBackground": "#163d2b",
+        "statusPositiveIndicator": "#34c759",
+        "statusNeutralText": "#e2e8f0",
+        "statusNeutralBackground": "#293342",
         "notificationBackground": "#1e1e1e",
         "notificationBorder": "#000000",
         "notificationProgressTrack": "#76fff6",

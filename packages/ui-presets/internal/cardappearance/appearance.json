@@ -361,7 +361,7 @@
         "usesMonoFont": true,
         "maxHeight": 80,
         "marginTop": 2,
-        "fill": [137, 137, 137, 13],
+        "fill": [128, 128, 128, 13],
         "border": [112, 112, 112, 255],
         "text": [112, 112, 112, 255],
         "font": "Cascadia Code, Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
@@ -902,7 +902,7 @@
         "usesMonoFont": true,
         "maxHeight": 80,
         "marginTop": 2,
-        "fill": [137, 137, 137, 13],
+        "fill": [128, 128, 128, 13],
         "border": [199, 204, 216, 255],
         "text": [199, 204, 216, 255],
         "font": "Cascadia Code, Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
@@ -1438,7 +1438,7 @@
         "usesMonoFont": true,
         "maxHeight": 80,
         "marginTop": 2,
-        "fill": [137, 137, 137, 13],
+        "fill": [128, 128, 128, 13],
         "border": [99, 99, 102, 255],
         "text": [99, 99, 102, 255],
         "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
@@ -1972,7 +1972,7 @@
         "usesMonoFont": true,
         "maxHeight": 80,
         "marginTop": 2,
-        "fill": [137, 137, 137, 13],
+        "fill": [128, 128, 128, 13],
         "border": [168, 171, 180, 255],
         "text": [168, 171, 180, 255],
         "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
@@ -2633,7 +2633,7 @@
         "usesMonoFont": true,
         "maxHeight": 80,
         "marginTop": 2,
-        "fill": [137, 137, 137, 13],
+        "fill": [128, 128, 128, 13],
         "border": [99, 99, 102, 255],
         "text": [99, 99, 102, 255],
         "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
@@ -2811,7 +2811,7 @@
         "padding": [6, 10, 4, 10],
         "borderWidth": 1,
         "radius": 12,
-        "fill": [30, 33, 41, 185],
+        "fill": [29, 32, 42, 185],
         "border": [255, 255, 255, 15],
         "opacity": 1,
         "shadows": [
@@ -2864,7 +2864,7 @@
             },
             {
               "percent": 65,
-              "rgba": [30, 33, 41, 185]
+              "rgba": [29, 32, 42, 185]
             },
             {
               "percent": 66,
@@ -2957,7 +2957,7 @@
         "padding": [2, 4, 2, 10],
         "borderWidth": 1,
         "radius": 12,
-        "fill": [30, 33, 41, 185],
+        "fill": [29, 32, 42, 185],
         "border": [255, 255, 255, 15],
         "opacity": 1,
         "shadows": [
@@ -3010,7 +3010,7 @@
             },
             {
               "percent": 65,
-              "rgba": [30, 33, 41, 185]
+              "rgba": [29, 32, 42, 185]
             },
             {
               "percent": 66,
@@ -3348,7 +3348,7 @@
         "usesMonoFont": true,
         "maxHeight": 80,
         "marginTop": 2,
-        "fill": [137, 137, 137, 13],
+        "fill": [128, 128, 128, 13],
         "border": [161, 161, 166, 255],
         "text": [161, 161, 166, 255],
         "font": "SF Mono, Cascadia Code, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
@@ -3861,7 +3861,7 @@
         "usesMonoFont": true,
         "maxHeight": 80,
         "marginTop": 2,
-        "fill": [137, 137, 137, 13],
+        "fill": [128, 128, 128, 13],
         "border": [112, 112, 112, 255],
         "text": [112, 112, 112, 255],
         "font": "Cascadia Code, Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
@@ -4402,7 +4402,7 @@
         "usesMonoFont": true,
         "maxHeight": 80,
         "marginTop": 2,
-        "fill": [137, 137, 137, 13],
+        "fill": [128, 128, 128, 13],
         "border": [199, 204, 216, 255],
         "text": [199, 204, 216, 255],
         "font": "Cascadia Code, Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, monospace"
@@ -4955,7 +4955,7 @@
         "usesMonoFont": true,
         "maxHeight": 80,
         "marginTop": 2,
-        "fill": [137, 137, 137, 13],
+        "fill": [128, 128, 128, 13],
         "border": [112, 112, 112, 255],
         "text": [112, 112, 112, 255],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, Courier New, monospace"
@@ -5506,7 +5506,7 @@
         "usesMonoFont": true,
         "maxHeight": 80,
         "marginTop": 2,
-        "fill": [137, 137, 137, 13],
+        "fill": [128, 128, 128, 13],
         "border": [160, 160, 160, 255],
         "text": [160, 160, 160, 255],
         "font": "Cascadia Mono, JetBrains Mono, Noto Sans Mono, Consolas, Courier New, monospace"
@@ -6046,7 +6046,7 @@
         "usesMonoFont": true,
         "maxHeight": 80,
         "marginTop": 2,
-        "fill": [137, 137, 137, 13],
+        "fill": [128, 128, 128, 13],
         "border": [63, 109, 149, 255],
         "text": [63, 109, 149, 255],
         "font": "JetBrains Mono, Cascadia Code, Noto Sans Mono, Consolas, monospace"
@@ -6584,7 +6584,7 @@
         "usesMonoFont": true,
         "maxHeight": 80,
         "marginTop": 2,
-        "fill": [137, 137, 137, 13],
+        "fill": [128, 128, 128, 13],
         "border": [127, 197, 223, 255],
         "text": [127, 197, 223, 255],
         "font": "JetBrains Mono, Cascadia Code, Noto Sans Mono, Consolas, monospace"

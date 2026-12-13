@@ -15,7 +15,8 @@ func (g *gallery) themeManagerFixture(c *ui.Context) {
 	if g.state == "wide" {
 		width = 500
 	} else if g.state == "narrow" {
-		width = 220
+		// Exercise the wrapped heading even with compact monospace fallbacks.
+		width = 200
 		imported = "Studio glass with higher contrast and softer colors"
 	}
 	active := "macos"
@@ -28,7 +29,7 @@ func (g *gallery) themeManagerFixture(c *ui.Context) {
 			Label: "Visual theme", DefaultLabel: "Built-in themes", CustomLabel: "Imported themes", Active: selected.Get,
 			Defaults: []controls.RadioOption{
 				{Value: "retro", Label: "Retro"}, {Value: "mica", Label: "Mica"}, {Value: "acrylic", Label: "Acrylic"},
-				{Value: "liquid-glass", Label: "Liquid Glass"}, {Value: "macos", Label: "macOS"}, {Value: "scifi", Label: "Sci-Fi"},
+				{Value: "liquid-glass", Label: "Liquid Glass"}, {Value: "macos", Label: "FlatWhite"}, {Value: "scifi", Label: "Sci-Fi"},
 			},
 			Custom: func() []controls.RadioOption {
 				return []controls.RadioOption{{Value: "custom:studio", Label: imported}}

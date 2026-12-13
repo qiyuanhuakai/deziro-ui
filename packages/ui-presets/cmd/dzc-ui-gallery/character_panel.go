@@ -18,7 +18,8 @@ func symbolChoices(first rune, count int) []patterns.CharacterChoice {
 
 func (g *gallery) characterPanelFixture(c *ui.Context, kit *patterns.Characters) {
 	windowSize := c.Size()
-	width := func() float32 { return windowSize.Get().Width }
+	inset := g.frameInset()
+	width := func() float32 { return windowSize.Get().Width - inset*2 }
 	groups := []patterns.CharacterGroup{
 		{Label: "Arrows", Choices: symbolChoices(0x2190, 112)},
 		{Label: "Technical symbols", Choices: symbolChoices(0x2300, 104)},
@@ -27,7 +28,7 @@ func (g *gallery) characterPanelFixture(c *ui.Context, kit *patterns.Characters)
 			{Value: "∑"}, {Value: "∞"}, {Value: "√"}, {Value: "∫"}, {Value: "≈"}, {Value: "≠"}, {Value: "≤"}, {Value: "≥"},
 		}},
 	}
-	ui.Column().Style(s.Width(s.Fill), s.Height(300)).Children(func() {
+	ui.Column().Style(s.Width(s.Fill), s.Height(300+inset), s.Padding(inset, inset, 0, inset)).Children(func() {
 		kit.CharacterPanel(c, width, func(contentWidth func() float32) {
 			kit.CharacterTabs(c, []patterns.CharacterTab{
 				{ID: "emoji", Label: "Emoji"}, {ID: "symbols", Label: "Symbols"}, {ID: "favorites", Label: "Favorites"},

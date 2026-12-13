@@ -53,16 +53,21 @@ type gallery struct {
 	bindings                            []string
 }
 
-// fixturePadding matches the Web gallery layout in both color modes.
-func (g *gallery) fixturePadding() [4]float32 {
+// The Web gallery includes a themed window border around the showcase.
+func (g *gallery) frameInset() float32 {
 	switch g.theme {
 	case "retro":
-		return [4]float32{22, 22, 20, 22}
+		return 2
 	case "liquid-glass", "macos", "scifi":
-		return [4]float32{21, 21, 20, 21}
+		return 1
 	default:
-		return [4]float32{20, 20, 20, 20}
+		return 0
 	}
+}
+
+func (g *gallery) fixturePadding() [4]float32 {
+	padding := 20 + g.frameInset()
+	return [4]float32{padding, padding, 20, padding}
 }
 
 func (g *gallery) cardCommands(c *ui.Context, active bool) *patterns.CardCommands {
@@ -93,7 +98,8 @@ func (g *gallery) view() {
 		g.quickPasteFixture(c, preset)
 		return
 	}
-	g.form = patterns.NewForm(nativerecipes.Form(g.theme, g.mode), "", nil)
+	form := nativerecipes.Form(g.theme, g.mode)
+	g.form = patterns.NewForm(form, "", nil)
 	g.commands = nativerecipes.CardActions(g.theme, g.mode)
 	host := patterns.CardHost{}
 	if (g.fixture == "history-typography" && g.state == "custom") || (g.fixture == "history-rich-text" && g.state == "code-custom") {
@@ -105,7 +111,12 @@ func (g *gallery) view() {
 		g.opacityFixture(c, preset)
 		return
 	}
-	c.SetTheme(theme.Window(preset.Tokens(), g.mode == "dark"))
+	window := theme.Window(preset.Tokens(), g.mode == "dark")
+	// Inherited text needs the same fallbacks as the explicit field labels.
+	if form.Label.Font != "" {
+		window.Font = form.Label.Font
+	}
+	c.SetTheme(window)
 	if g.fixture == "character-panel" {
 		g.characterPanelFixture(c, g.characters())
 		return

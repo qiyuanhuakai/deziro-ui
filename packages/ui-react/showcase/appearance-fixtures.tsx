@@ -13,7 +13,7 @@ export function ThemeManagerFixture({ state }: { state: string }) {
     { value: "scifi", label: "Sci-Fi" },
   ];
   const imported = [{ value: "custom:studio", label: narrow ? "Studio glass with higher contrast and softer colors" : "Studio theme" }];
-  return <div style={{ width: narrow ? 220 : state === "wide" ? 500 : 330 }}>
+  return <div style={{ width: narrow ? 200 : state === "wide" ? 500 : 330 }}>
     <SettingsThemeManager label="Visual theme" builtinLabel="Built-in themes" importedLabel="Imported themes"
       value={value} builtins={builtins} imported={imported}
       importLabel="Import theme" exportLabel="Export theme" removeLabel="Remove theme"

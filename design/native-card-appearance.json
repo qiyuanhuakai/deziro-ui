@@ -409,7 +409,7 @@
       },
       "dark": {
         "rest": {
-          "fill": "#1e2129b9",
+          "fill": "#1d202ab9",
           "border": "#ffffff0f",
           "shadows": [
             {
@@ -467,7 +467,7 @@
             },
             {
               "percent": 65,
-              "color": "#1e2129b9"
+              "color": "#1d202ab9"
             },
             {
               "percent": 66,

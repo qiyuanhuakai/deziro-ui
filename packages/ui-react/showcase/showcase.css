@@ -23,6 +23,15 @@
 .showcase-character-panel > .emoji-panel {
   height: 300px;
 }
+
+/* The Retro desktop metrics assume a 14px command icon and compact labels.
+   Keep their line boxes stable across Cascadia and Noto Sans Mono. */
+.theme-retro .showcase .update-actions > .settings-action {
+  line-height: 1;
+}
+.theme-retro .showcase-character-panel :is(.emoji-tab, .search-input, .emoji-group-title) {
+  line-height: 1.2;
+}
 /* A neutral backdrop isolates opacity from changes in saturation. */
 html:root.showcase-opacity-background {
   background-color: #6c6c6c !important;

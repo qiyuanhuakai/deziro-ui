@@ -13,15 +13,23 @@ import (
 func (k *Dialogs) paintScrollableDialog(c *ui.Context, backdrop, panel ui.Element, title string, body, footer func()) {
 	appearance := k.scroll.Panel
 	backdrop.Style(style.Background(widgetpaint.Color(k.scroll.Backdrop.Fill)))
-	widgetpaint.Paint(panel, appearance).Style(style.Width(func() float32 {
+	k.paintPanel(c, panel, appearance)
+	panel.Style(style.Width(func() float32 {
 		return min(appearance.Width, max(0, c.Size().Get().Width-40))
 	}))
 	ui.Column().Style(style.Width(style.Fill), style.MaxHeight(func() float32 {
-		return max(40, c.Size().Get().Height-40-appearance.Padding[0]-appearance.Padding[2]-appearance.BorderWidth*2)
+		border := appearance.BorderWidth
+		if k.recipe != nil {
+			border = k.recipe.SurfaceBorderWidth(c)
+		}
+		return max(40, c.Size().Get().Height-40-appearance.Padding[0]-appearance.Padding[2]-border*2)
 	})).Children(func() {
 		titleStyle := k.scroll.Title
-		widgetpaint.Paint(ui.Row().Style(style.AlignSelf(style.Start), style.Shrink(0), style.MarginBottom(titleStyle.MarginBottom)), titleStyle).
-			Children(func() { formText(c, title, titleStyle) })
+		heading := ui.Row().Style(style.AlignSelf(style.Start), style.Shrink(0), style.MarginBottom(titleStyle.MarginBottom))
+		if k.recipe == nil {
+			widgetpaint.Paint(heading, titleStyle)
+		}
+		heading.Children(func() { k.title(c, title, titleStyle) })
 		ui.ScrollView().Style(style.Width(style.Fill), style.MinHeight(0), style.Shrink(1)).Children(func() {
 			ui.Column().Style(style.Width(style.Fill)).Children(body)
 		})
@@ -150,7 +158,11 @@ func (k *Dialogs) Field(c *ui.Context, options DialogFieldOptions) {
 				input = field().Style(style.Grow(1)).Tooltip(options.Value)
 				button := ui.ButtonBase().Label(options.BrowseLabel).Disabled(options.Disabled).FocusRing(true).
 					Style(style.Shrink(0))
-				k.paintAction(c, button, k.scroll.Browse, k.scroll.BrowseHover, k.scroll.Browse, options.BrowseLabel)
+				if k.recipe != nil {
+					k.recipe.PaintCommand(c, button, controls.CommandOptions{Label: options.BrowseLabel})
+				} else {
+					k.paintAction(c, button, k.scroll.Browse, k.scroll.BrowseHover, k.scroll.Browse, options.BrowseLabel)
+				}
 				if options.OnBrowse != nil {
 					button.OnClick(options.OnBrowse)
 				}

@@ -152,31 +152,37 @@ func (k *Cards) paintItemCard(c *ui.Context, card ui.Element, options ContentCar
 		return style.Of(style.Margin(widget.Margin[0], widget.Margin[1:]...),
 			style.X(widget.TranslateX), style.Y(widget.TranslateY))
 	}
-	attributes := func(widget theme.WidgetStyle) style.Attr { return style.Of(widgetpaint.Attrs(widget), layout(widget)) }
-	widgetpaint.Paint(card, appearance).Style(layout(appearance))
-	if !options.ReadOnly {
-		tinted := func(strength float32) style.Attr {
-			palette := c.Theme()
-			fill := widgetpaint.Color(appearance.Fill)
-			if fill.A == 0 {
-				fill = palette.Surface
+	if k.recipe != nil {
+		appearance.BorderWidth, appearance.BorderWidths = k.recipe.SurfaceBorderWidth(c), nil
+		card.Style(layout(appearance), style.Padding(appearance.Padding[0], appearance.Padding[1:]...))
+		k.recipe.PaintCard(c, card, func() bool { return options.Selected }, !options.ReadOnly)
+	} else {
+		attributes := func(widget theme.WidgetStyle) style.Attr { return style.Of(widgetpaint.Attrs(widget), layout(widget)) }
+		widgetpaint.Paint(card, appearance).Style(layout(appearance))
+		if !options.ReadOnly {
+			tinted := func(strength float32) style.Attr {
+				palette := c.Theme()
+				fill := widgetpaint.Color(appearance.Fill)
+				if fill.A == 0 {
+					fill = palette.Surface
+				}
+				return style.Of(style.Background(fill.Mix(palette.Selection, strength)),
+					style.BorderColor(widgetpaint.Color(appearance.Border).Mix(palette.Accent, strength)))
 			}
-			return style.Of(style.Background(fill.Mix(palette.Selection, strength)),
-				style.BorderColor(widgetpaint.Color(appearance.Border).Mix(palette.Accent, strength)))
-		}
-		if pressedStyle != nil && !options.Selected {
-			card.Style(style.Pressed(attributes(*pressedStyle)))
-		} else {
-			card.Style(style.Dynamic(func() style.Attr { return style.Pressed(tinted(.8)) }))
-		}
-		if !options.Selected {
-			if hoverStyle != nil {
-				card.Style(style.Hover(attributes(*hoverStyle)))
+			if pressedStyle != nil && !options.Selected {
+				card.Style(style.Pressed(attributes(*pressedStyle)))
 			} else {
-				card.Style(style.Dynamic(func() style.Attr {
-					hover := tinted(.45)
-					return style.Of(style.Hover(hover), style.FocusVisible(hover))
-				}))
+				card.Style(style.Dynamic(func() style.Attr { return style.Pressed(tinted(.8)) }))
+			}
+			if !options.Selected {
+				if hoverStyle != nil {
+					card.Style(style.Hover(attributes(*hoverStyle)))
+				} else {
+					card.Style(style.Dynamic(func() style.Attr {
+						hover := tinted(.45)
+						return style.Of(style.Hover(hover), style.FocusVisible(hover))
+					}))
+				}
 			}
 		}
 	}

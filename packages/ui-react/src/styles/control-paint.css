@@ -2,6 +2,7 @@
 .deziro-field-input,
 .deziro-dialog,
 .deziro-choice-popup,
+.deziro-combo-box__menu,
 .deziro-choice-item,
 .deziro-card,
 .deziro-window-surface {
@@ -59,6 +60,7 @@
   box-shadow: var(--deziro-paint-disabled-shadow, var(--deziro-paint-invalid-shadow, var(--deziro-paint-pressed-shadow,
     var(--deziro-paint-hover-shadow, var(--deziro-paint-selected-shadow, var(--deziro-recipe-default-shadow, var(--deziro-rest-shadow, none)))))));
   font: inherit;
+  letter-spacing: inherit;
 }
 
 .deziro-button {
@@ -87,13 +89,15 @@
 }
 
 .deziro-button:disabled,
-.deziro-field-input:disabled {
+.deziro-field-input:disabled,
+.deziro-field-input[aria-disabled="true"],
+.deziro-field-input[aria-busy="true"] {
   cursor: default;
   opacity: var(--deziro-disabled-opacity, 0.6);
 }
 
 .deziro-button:not(:disabled):hover,
-.deziro-field-input:not(:disabled):hover {
+.deziro-field-input:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):hover {
   --deziro-paint-hover-fill: var(--deziro-recipe-hover-fill);
   --deziro-paint-hover-text: var(--deziro-recipe-hover-text);
   --deziro-paint-hover-border: var(--deziro-recipe-hover-border);
@@ -101,7 +105,7 @@
 }
 
 .deziro-button:not(:disabled):active,
-.deziro-field-input:not(:disabled):active {
+.deziro-field-input:not(:disabled):not([aria-disabled="true"]):not([aria-busy="true"]):active {
   --deziro-paint-pressed-fill: var(--deziro-recipe-pressed-fill);
   --deziro-paint-pressed-text: var(--deziro-recipe-pressed-text);
   --deziro-paint-pressed-border: var(--deziro-recipe-pressed-border);
@@ -117,7 +121,9 @@
 }
 
 .deziro-button:disabled,
-.deziro-field-input:disabled {
+.deziro-field-input:disabled,
+.deziro-field-input[aria-disabled="true"],
+.deziro-field-input[aria-busy="true"] {
   --deziro-paint-disabled-fill: var(--deziro-recipe-disabled-fill);
   --deziro-paint-disabled-text: var(--deziro-recipe-disabled-text);
   --deziro-paint-disabled-border: var(--deziro-recipe-disabled-border);
@@ -125,7 +131,8 @@
 }
 
 .deziro-button:focus-visible,
-.deziro-field-input:focus-visible {
+.deziro-field-input:focus-visible,
+.deziro-combo-box__control:focus-within {
   outline: 2px solid var(--deziro-focus, #1757c2);
   outline-offset: 2px;
 }

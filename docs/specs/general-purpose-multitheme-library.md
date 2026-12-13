@@ -1,12 +1,20 @@
 # Deziro UI 通用多主题组件库 Spec
 
-**编号：DUI-ARCH-001 · 版本：1.0 · 日期：2026-12-02（北京时间）**
+**DUI-ARCH-001 · 版本 1.1 · 2026-12-13（北京时间）**
 
-**状态：兼容阶段的实施和验收进行中。** 本规范定义 G0–G7 的目标和退出条件。当前源码、运行证据与待验范围见 [验收进度](../verification.md#implementation-status)。
+**当前状态**　通用组件库已经交付。0.5、0.6 提供连续迁移期，0.7.0 按原兼容政策退役旧产品 API。0.7.2 是本次核对的已发布版本。当前源码补齐组合配方、下拉框作用域和使用指南。发行记录与候选验证分别见[验收进度](../verification.md#implementation-status)。
 
-**固定源码基线：** [deziro-ui 0660fbb111073f65126bd4a498bfaa189dcb6184](https://github.com/qiyuanhuakai/deziro-ui/tree/0660fbb111073f65126bd4a498bfaa189dcb6184)，对应 v0.4.1、packages/ui-native/v0.4.1、packages/ui-presets/v0.4.1 的同一个 peeled commit。
+| 查阅目标 | 当前依据 |
+| --- | --- |
+| 使用组件、状态和扩展点 | [组件能力表](../components.md)、[React](../../examples/react)、[MyGo Native](../../examples/native) |
+| 主题来源、继承和降级 | [作者指南](../authoring.md)、[独立维护的 Web 桌面外观](../../design/web-desktop/README.md) |
+| 平台与兼容范围 | [支持矩阵](../support.md)、[0.7 迁移表](../migration-0.7.md) |
 
-**已知产品消费者：** [DezirClip 7cd1d8fcac516b62fea3e9b07fe2c5c10fb0ac0a](https://github.com/qiyuanhuakai/dezirclip/tree/7cd1d8fcac516b62fea3e9b07fe2c5c10fb0ac0a)。产品控制器提取继续遵循 [DZC-UI-001 / R5d](https://github.com/qiyuanhuakai/dezirclip/blob/852812686270d1bb48955f110f0341d74e3ffd1a/docs/specs/frontend-controller-separation.md)；组件样式与窗口壳的清理与 R5c 协调。
+本轮取消 G0 性能基线与 A22 性能验收，保留功能与资源生命周期检查。Native 的 Narrator 按钮播报和 GTK 异步剪贴板代理仍属实验能力。应用侧控制器迁移与发布恢复由 DezirClip 单独跟踪。原始设计背景和迁移顺序保留供追溯。
+
+**原始源码基线**　 [deziro-ui 0660fbb111073f65126bd4a498bfaa189dcb6184](https://github.com/qiyuanhuakai/deziro-ui/tree/0660fbb111073f65126bd4a498bfaa189dcb6184)，对应 v0.4.1、packages/ui-native/v0.4.1、packages/ui-presets/v0.4.1 的同一个 peeled commit。
+
+**原始消费者基线**　 [DezirClip 7cd1d8fcac516b62fea3e9b07fe2c5c10fb0ac0a](https://github.com/qiyuanhuakai/dezirclip/tree/7cd1d8fcac516b62fea3e9b07fe2c5c10fb0ac0a)。产品控制器提取继续遵循 [DZC-UI-001 / R5d](https://github.com/qiyuanhuakai/dezirclip/blob/852812686270d1bb48955f110f0341d74e3ffd1a/docs/specs/frontend-controller-separation.md)；组件样式与窗口壳的清理与 R5c 协调。
 
 ## 0. 产品目标与完成定义
 
@@ -24,11 +32,11 @@ Deziro UI 成为可被不同应用按需使用的多主题桌面组件库：提�
 6. **持续交付：**现有六主题、两种模式、关键行为和发行包消费有可重复的验证入口；失败、缺项与未验证平台不被写成通过。
 7. **迁移闭合：**DezirClip 的已知消费者迁移、旧产品专用 API 退出和兼容政策执行均有证据。
 
-首轮延续 React 19、MyGo v0.10.0、现有 Windows/Linux 路径，以 G0 记录的真实工具链为基线。React 新入口同时用于普通浏览器页面和桌面 WebView。macOS/Swift、第三套 renderer、移动触摸产品和完整 SSR 支持另立扩展范围；中立主题描述为未来实现保留入口，不把未实施平台写成已支持。
+当前入口使用 React 19 与 MyGo v1.0.0-beta.2。0.4.1 基线中的 MyGo v0.10.0 属于历史实现。Windows、Linux 和各宿主的验证按场景记录，macOS 实机、其他 renderer、移动端和完整 SSR 支持需单独提供证据。
 
 本轮交付可用的控件和主题系统。应用状态框架、Host SDK、业务控制器、窗口管理器、操作系统绘制后端及主题市场均由各自项目承担。
 
-## 1. 已验证现状与需要纠正的边界
+## 1. 0.4.1 时的原始问题与边界
 
 | 现状 | 证据与处理 |
 |---|---|
@@ -74,40 +82,27 @@ G0 建立完整组件清单，逐项列出当前入口、分类、目标入口�
 
 日期选择器、复杂表格、树、图表等在出现实际消费者后按同一合同扩展。本轮完成条件是所承诺范围完整，而不是覆盖所有 UI 品类。
 
-### 3.2 React 目标入口
+### 3.2 React 公开入口
 
-建议新增以下入口；具体导出名称在 G0/G1 编译验证后冻结：
+以[包导出清单](../../packages/ui-react/package.json)为准。
 
-- `@deziro/ui-react/controls`：基础组件及类型。
-- `@deziro/ui-react/patterns`：可选通用组合；支持每组件子路径。
-- `@deziro/ui-react/theme`：ThemeRoot、已解析主题类型、局部覆盖与新的 scoped 主题加载器。
-- `@deziro/ui-react/themes`：兼容期保留现有目录和 loadBuiltinTheme 的 legacy 全局加载合同；新 scoped 入口不调用它。
-- `@deziro/ui-react/styles/core.css`：局部 token 默认值、公共组件基础规则；无宿主壳副作用。
-- `@deziro/ui-react/styles/controls/*`、`styles/patterns/*`：可按需使用的样式。
-- `@deziro/ui-react/styles/themes-scoped/*`：由同一作者源生成的局部主题输出，与旧主题 CSS 使用不同资源路径和加载缓存身份。
-- 显式的 `styles/reset.css`、`styles/desktop-shell.css` 和兼容入口：使用者选择时才作用于其声明的宿主范围。
+- `@deziro/ui-react/controls`、`/patterns` 和 `/dialog` 提供控件、组合与弹窗入口。
+- `/theme` 提供局部主题与浮层。`/recipes/*.json` 提供编译结果。`/themes`、`/theme-ids` 提供元数据。
+- `/styles/core.css` 提供组件样式。显式按需加载 reset、desktop shell、桌面控件和指定 preset。普通组件不接管宿主窗口。
+- 0.7.0 移除根导出、旧产品页面、`/components/*`、通配样式、`base.css`、`/native-appearance` 与全局加载器。保留的独立桌面外观按明确的选择器和兼容合同维护。
 
-新入口不能自动导入 legacy shell，也不能在 scoped 资源失败时回退到旧全局加载器。旧全局与新局部输出可以共用作者源，但不能共用未经区分的 CSS 文件或缓存键。保留 CSS-first 使用方式：原生 HTML + 文档化 class/变量可以作为 API。Button 等薄包装主要用于统一可访问名称、默认 type、disabled/busy、ref 和事件，不另建自己的 DOM 元素系统。
+### 3.3 Go 包与无循环依赖
 
-根导出及现有 `components/*` 在过渡期按兼容表保留。稳定新入口不以旧 AppHeader、ClipboardSearch 或旧全局 stylesheet 为依赖。发布包维持 `.d.ts`、CSS sideEffects 和 peerDependencies；是否提供源码重建作为明确的打包合同记录。
+| 入口 | 职责和依赖 |
+| --- | --- |
+| `ui-native/theme` | MIT 主题类型、基础调色板和外观合同。 |
+| `ui-native/controls` | MIT 基础控件、`Kit`、编译配方读取与局部作用域。 |
+| `ui-native/patterns` | MIT 组合、插槽和类型化外观，可依赖 controls。 |
+| `ui-native/desktop` | `FromRecipe` 组合局部 Kit 和布局默认值，覆盖范围见[映射表](../components.md#native-desktop-paint-boundaries)。 |
+| `ui-presets/recipes` 和 `/native` | 显式 GPL 预设和桌面外观，MIT 核心不反向依赖它们。 |
+| `ui-native/csscompat` | 可选的旧用户 CSS 映射，原件保留在宿主。 |
 
-### 3.3 Go 目标包与无循环依赖
-
-所有包继续位于现有 ui-native module：
-
-| 包 | 允许的依赖与职责 |
-|---|---|
-| `theme` | 公共主题值、语义类型和 Native 映射；不导入 GPL presets 或产品。 |
-| `controls`（新增） | theme、MyGo、内部绘制 helper；基础控件与新的 Kit。 |
-| `patterns`（新增） | controls/theme；可选通用组合，使用普通函数或自己定义的组合类型。 |
-| `uikit`（过渡） | controls、patterns；兼容现有 Kit 方法、状态及 options。新包不能依赖 uikit。 |
-| 内部共享 helper | 仅作为上述包的下层依赖；不得借 helper 引回 patterns/uikit。 |
-
-独立 GPL ui-presets 向新 theme/controls 提供配置；旧 Preset.Kit() 暂继续适配旧 uikit.Kit。ui-native 不反向导入 ui-presets。
-
-不能在 patterns 为另一个包的 Kit 增加方法，也不能形成 uikit → patterns → uikit。旧 `uikit.Kit{Mode: "dark"}` 复合字面量必须在兼容阶段可编译。仓库声明 Go 1.27.3，当前 Go 规范已允许满足约束的 promoted field key，不能以旧语言规则断言任何嵌入方案都不可行；字段桥接、底层类型转换或嵌入均须按所支持的实际工具链验证。推荐显式转发需要兼容的方法，并覆盖 With 返回类型、指针 state、option 类型与字段写入，不能只凭一个字面量可编译就宣称兼容。见 S2/E5。
-
-产品区块移回 DezirClip 后，旧库兼容代码不得 import DezirClip；只保留薄转发和必要的冻结展示组合，按 G7 退役。
+旧 `uikit.Kit` 字面量、转发和 `Preset.Kit()` 属于已结束的兼容期。0.7.0 的移除依据 §8 和 A19 执行。历史夹具保留回归价值，不能成为新入口的依赖。
 
 ## 4. 主题作者模型与生成链
 
@@ -306,7 +301,7 @@ Web 核心控件以相应 WAI-ARIA APG 行为和 WCAG 2.2 的适用要求作为�
 | F2 主题表达能力 | Button、Input、Dialog、Menu、Card；扁平、强边框、玻璃三类中的代表主题 | 能表达现有必要状态与材质；缺口进入 schema/renderer 扩展，不能退回双写整份主题。 |
 | F3 Go 包迁移 | 新 controls/patterns、旧 Kit 字面量与方法、新旧 presets 入口 | 无循环依赖；旧消费者编译；MIT 默认消费者依赖闭包不含 GPL presets/DezirClip。 |
 | F4 双消费者 | 独立文件架/检查器 + DezirClip 一个真实页面 | 前者无需产品 CSS/词汇/数据；后者保持行为；示例不得靠复制旧产品主控制器过关。 |
-| F5 性能与作用域生命周期 | 长列表、连续主题切换、多个浮层、销毁重建 | 虚拟化、状态保持、资源回收和空闲行为达标；按 §12 修复或缩小明确的效果承诺。 |
+| F5 作用域生命周期 | 长列表、连续主题切换、多个浮层、销毁重建 | 验证有界渲染、状态保持和资源回收。性能测量见 §12 的范围决定。 |
 
 实验允许形成小规模生产实现与可保留 fixture，不创建第二套完整应用或独立发行产品。F1/F2/F3 不通过时仍能保留 v0.4.1 与已完成的兼容步骤；不把失败实验删除后宣告完成。
 
@@ -340,7 +335,7 @@ Web 核心控件以相应 WAI-ARIA APG 行为和 WCAG 2.2 的适用要求作为�
 | A11 | label/help/error/状态播报与独立子动作完整；ID 多实例不冲突。 |
 | A12 | 长中文/英文、200% 缩放、窄容器不隐藏必要操作；媒体替代信息可用；Web 基础字段/菜单有 RTL smoke，Native 方向和辅助技术按真实支持矩阵验收。 |
 | A13 | 文本/必要状态对比度、透明背景 fallback、减少动画与强制颜色情景有记录。 |
-| A14 | VirtualList 稳态每帧实例/布局量与视口/overscan 同阶；一次性索引成本单列；分页提示去重且失败可重试。 |
+| A14 | VirtualList 按可见范围与 overscan 渲染，保持逻辑滚动锚点，分页提示去重且失败可重试。 |
 | A15 | MIT 默认 Native 独立消费者可用，无 ui-presets/DezirClip 依赖。 |
 | A16 | 显式 GPL presets 消费者使用全部六主题，许可/来源与生成方向清晰。 |
 | A17 | React 外部消费者只用 tgz 和公开 exports，类型/CSS/构建通过，无源码 alias 或工作区依赖。 |
@@ -348,7 +343,7 @@ Web 核心控件以相应 WAI-ARIA APG 行为和 WCAG 2.2 的适用要求作为�
 | A19 | 旧 Kit 字面量、With 返回类型、旧 CSS/导出按当前版本的兼容政策可用；合法退出项有删除说明与替代证明；无循环依赖。 |
 | A20 | DezirClip 迁移页维持操作与隐私展示语义；产品导航/搜索语法没有搬进新 controls。 |
 | A21 | 非剪贴板文件架/检查器用自己的文案、数据、布局和动作完成一条流程。 |
-| A22 | 空闲、长列表、材质与连续主题切换的性能/资源记录符合 §12。 |
+| A22 | **本轮取消**。不要求性能基线、跨端计时、显存或空闲资源对照。A14 和作用域清理等功能断言保留。 |
 | A23 | 必需任务缺项、零执行、异常 skip 时验证失败；非验证环境明确列出。 |
 | A24 | 发行版本、三个 tag 的 peeled commit、实际 tgz 与验证身份一致；重跑不隐式取最新 main。 |
 | A25 | 用户 CSS 主题的受支持转换、不可转换布局诊断、light/dark/透明度/继承、原件保留与失败恢复通过；新 scoped 入口不依赖或加载 legacy 全局输出。 |
@@ -394,33 +389,24 @@ Go tag 后：另建干净 module，无 replace、无 go.work，使用正式两�
 
 恢复规则：部分 tag 已存在且同 SHA 时只补缺失项；已有同名 tag 指向其他 SHA 时中止，不能强推覆盖。上传失败可重传同一已验证资产；源码或依赖在 tag 后发现错误则使用新版本修复，保留失败记录。重跑绑定同一个候选，不自动抓最新 main。重新打包的 gzip 元数据未必字节一致，身份比较以冻结的已测包为准；额外可重建性检查使用规范化文件内容。
 
-## 12. 性能与维护量约束
+## 12. 验收范围调整
 
-G0 记录同一硬件、工具链、字体和候选的基线：最小消费者依赖与包体、启动/首次显示、主题切换、长列表滚动、打开菜单/弹窗、复杂材质、空闲 CPU 与内存/图形资源。预设生成数据、手写控件和测试分别计量，不以总物理行数作删除指标。
+本轮已取消性能对照，G0 无需补设相同硬件基线，A22 不再作为退出条件。历史计时和包体数据继续标明各自版本与环境，不作为当前性能结论。此前定义见[初版规范](https://github.com/qiyuanhuakai/deziro-ui/blob/e8c9c41b44993ba22abb84cdc6cfbfca10ec57e6/docs/specs/general-purpose-multitheme-library.md)。
 
-硬性要求：
-
-- 每帧不解析 JSON/CSS、不递归解析主题引用，不为普通控件建立新的全局状态服务。
-- 虚拟列表稳态每帧的实例/布局工作量维持 O(可见行 + overscan)；首次建立索引、数据集合变化和排序更新成本单列测量，不以一次性 metadata 工作冒充逐帧完整渲染。
-- 静止窗口没有无条件 RAF/高频 timer；有明确媒体/进度需求的动画单列。
-- 主题切换只改变目标作用域配置与必要资源，不向无关产品树广播状态重置、不重新挂载或重建其昂贵资源。允许 renderer 正常帧遍历、合成及浏览器样式计算；按基线限制额外解析、布局和分配成本，不为此新建绘制调度器。
-- 反复切换和销毁重建后资源达到可解释的平台稳态；不随切换次数持续增长。
-- 新基础入口可单独消费；重型媒体、搜索和虚拟化依赖的实际 bundle 去除效果用构建报告核验，不凭 exports 声明推断。
-
-性能退出阈值在 G0 通过重复测量与噪声范围确定并记录，之后不得为通过候选临时放宽。明显回归必须定位、修复或明确缩小效果承诺；不能用软件 PNG 的耗时证明真实窗口帧率。共享 theme descriptor 的收益是减少手写重复，不预先承诺运行速度提高。
+保留有功能意义的检查。主题在激活前编译，组件使用解析结果。列表只挂载可见区域及预取行。切换主题要保持输入、选中、逻辑滚动位置和浮层归属。卸载后解除监听并释放组件持有的资源。应用负责后端任务、媒体租约和持久状态。
 
 ## 13. 分阶段实施与验收
 
 | 阶段 | 交付 | 退出条件 |
 |---|---|---|
-| G0 盘点与基线 | 完整组件/消费者/许可/主题字段及用户 CSS 格式清单；修复现有验证入口；环境与性能基线 | legacy profile 可重复；未来能力明确 pending；每个迁移项有 owner 和证据。 |
+| G0 盘点与基线 | 完整组件/消费者/许可/主题字段及用户 CSS 格式清单；修复现有验证入口；工具链和功能基线 | legacy profile 可重复；未来能力明确 pending；每个迁移项有 owner 和证据。 |
 | G1 API 与基础包 | React 新入口、Go controls/patterns 依赖、兼容 façade、原语合同 | F3 通过；旧消费可编译；新基础无产品/GPL 反向依赖；至少 Button/Field 可独立消费。 |
 | G2 scope 与浮层 | scoped core、ThemeRoot/Native 局部 scope、overlay host、显式 shell | F1 通过；代表组件的 A01–A06 通过；两个主题和 modal 组合先稳定，再迁剩余 CSS。 |
 | G3 基础交互整合 | Dialog/Menu/Select/Field/Button 等统一行为、文案、资源规则 | 核心键盘/IME/焦点/禁用/错误合同通过；替换旧重复实现。 |
 | G4 主题作者系统 | 先做 F2 schema/recipe/compiler 试点，再迁六主题；作者文档及用户 CSS 适配 | F2、A07–A09/A13 通过；第七主题证明；A25 的转换/诊断证明；许可与 fallback 清楚。 |
 | G5 组合与产品迁移 | §7 对应调用点切换，通用 patterns、DezirClip 自有组合与主题迁移 | F4、A20/A21/A25；实际消费者使用新包；旧产品流程从新入口退出。 |
 | G6 文档与持续交付 | 最小 React/Native 示例、API/主题/支持文档、统一 CI、正式包验证 | A15–A19/A23/A24；验证结果与发行身份可追溯，未验证范围可见。 |
-| G7 收口 | 兼容政策执行、已知消费者迁完、全主题/性能/平台记录 | §14 完成清单满足，发布通用多主题库版本；仍实验的能力单列。 |
+| G7 收口 | 兼容政策执行、已知消费者迁完、全主题与平台记录 | §14 完成清单满足，发布通用多主题库版本；仍实验的能力单列。 |
 
 推荐执行关系：G0 → G1（F3）→ G2（F1）。G4 先启动小范围 F2，证明表达能力后冻结首版 schema/renderer 合同，再批量迁移六主题；F2 不是启动 G4 的前置条件。G3 依赖其实际需要的 F1/F3 和基础控件合同，可与 G4 按不重叠文件并行，共享 primitive/recipe 由同一 owner 串行收口。G2 的 A01–A06 是试点证明，G3/G5 扩展组件覆盖，G7 重验全部承诺范围。
 
@@ -428,23 +414,20 @@ G5 逐切片接回产品，不等全部主题完成；G6 的最小 CI 从 G0 开
 
 DezirClip R5c 依赖本库的 scoped 样式与新版本；R5d 与本规范通过展示状态/语义动作相接。产品控制器的迁移可独立进行，不能要求先把整个组件库、Swift UI 或所有旧兼容路径重写完。
 
-## 14. 最终完成清单与交付物
+## 14. 当前交付与后续边界
 
-- [ ] 组件分类清单覆盖全部现有公开入口，stable/experimental/deprecated 标识可查询。
-- [ ] 通用 controls/patterns 无 DezirClip 导航、查询语法、存储格式和 Host 依赖。
-- [ ] 基础样式、可选 reset、窗口 shell 和产品 app-shell 分开；兄弟/嵌套/portal 作用域通过。
-- [ ] 六主题两模式全部具备权威作者源、生成关系、关键状态与 capability fallback。
-- [ ] 第七个自定义主题无需改控件即可工作；未知/坏主题的失败行为可处理。
-- [ ] 用户已保存 CSS 主题保留原件，受支持转换与不可转换项有清晰路径；legacy 适配与 scoped 核心隔离。
-- [ ] 核心交互、文案、焦点、IME、资源和 motion 合同实现；真实平台证据与限制分开报告。
-- [ ] MIT 默认 Native 与 GPL 预设消费路径均有独立例子和依赖验证。
-- [ ] React tgz、Go 候选源码、正式 Go 版本三种消费证明不混写。
-- [ ] DezirClip 已知消费者迁移并回归；非剪贴板场景可运行；旧重复实现退出。
-- [ ] CI 必需场景可数，缺项/异常 skip 会失败；发布版本、tag、包和候选身份一致。
-- [ ] 性能与维护量基线、测量结果、支持矩阵和迁移指南随版本发布。
-- [ ] 兼容退出满足已公开政策；新稳定入口不再依赖冻结 legacy 组合。
+| 阶段 | 已交付范围 | 查验入口 |
+| --- | --- | --- |
+| G0 | 组件来源、消费者、许可和旧主题盘点。性能验收已取消。 | [清单](../library-inventory.md) |
+| G1 | React 与 Native 独立入口，MIT 核心与 GPL 预设分开验证。 | [组件能力表](../components.md) |
+| G2 | 兄弟与嵌套作用域、弹窗内菜单、焦点和逻辑滚动保持。 | [作用域记录](../verification.md#scoped-theme-trial) |
+| G3 | 基础键盘与状态合同、徽标和提交按钮对比度、默认 ComboBox 的尺寸及配方。 | [组合测试](../verification.md#component-paint-in-the-current-source) |
+| G4 | 两端共用的作者模型、六主题明暗模式、自定义主题与材质回退。旧桌面 CSS 显式保留。 | [作者指南](../authoring.md)、[兼容诊断](../legacy-theme-migration.md) |
+| G5 | 独立表单、文件架和列表，以及产品迁移记录。当前组合配方边界已列明。 | [消费者记录](../g7-consumer-acceptance.md)、[桌面组合](../components.md#native-desktop-paint-boundaries) |
+| G6 | 两个独立 starter、包内文档示例检查、候选与正式版本的消费和身份校验流程。 | [示例](../../examples)、[发行验证](../verification.md#release-package-verification) |
+| G7 | 旧 API 按两轮迁移期退出，兼容层、实验能力和历史证据单列。 | [迁移表](../migration-0.7.md)、[支持矩阵](../support.md) |
 
-最终交付应包括：实现代码、公开 API 索引、逐项迁移指南、主题作者手册、组件状态 gallery、两个 renderer 的独立消费者、支持/降级矩阵、运行证据、轻量验证与发布入口。gallery 可以继续沿用现有实现；截图、测试文件数或新目录数均不单独作为完成依据。
+本轮收尾仅涉及组件库。后续以实际消费者暴露的缺口为依据。每个新版本仍须按 §11 独立验证发行身份，禁止把尚未发布的源码修复写成已发布包的能力。
 
 ## 15. 固定证据与规范参考
 

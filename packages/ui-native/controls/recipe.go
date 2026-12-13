@@ -66,9 +66,13 @@ func (p paint) decoration(book *recipeBook) style.Attr {
 	if p.shadow == nil {
 		return background
 	}
-	return style.Of(background, style.Shadow(style.BoxShadow{
+	return style.Of(background, style.Shadow(p.boxShadow(book)))
+}
+
+func (p paint) boxShadow(book *recipeBook) style.BoxShadow {
+	return style.BoxShadow{
 		X: *p.shadow.X, Y: *p.shadow.Y, Blur: *p.shadow.Blur, Color: book.colors[p.shadow.Color],
-	}))
+	}
 }
 
 type recipeBook struct {

@@ -16,6 +16,13 @@ import (
 var cardGrip = controls.Glyph("GripHorizontal")
 var cardFileText = controls.Glyph("FileText")
 
+func (k *Cards) contentText(appearance theme.WidgetStyle, muted bool) style.Attr {
+	if k.recipe != nil && !muted {
+		return widgetpaint.Typography(appearance)
+	}
+	return widgetpaint.Text(appearance)
+}
+
 func (k *Cards) itemCardText(c *ui.Context, options ContentCardOptions) {
 	content := k.look.Content
 	if options.Compact {
@@ -53,7 +60,9 @@ func (k *Cards) itemCardText(c *ui.Context, options ContentCardOptions) {
 	drawText := func() {
 		var label ui.Element
 		if spans := HighlightSpans(summary, options.Match, k.look.Highlight); spans != nil {
-			label = ui.Spans(spans).Style(widgetpaint.Text(content))
+			label = ui.Spans(spans).Style(k.contentText(content, options.Muted))
+		} else if k.recipe != nil && !options.Muted {
+			label = ui.Text(summary).Style(widgetpaint.Typography(content))
 		} else {
 			label = formText(c, summary, content)
 		}

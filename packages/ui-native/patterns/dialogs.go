@@ -12,6 +12,8 @@ import (
 
 // Dialogs binds dialog surfaces and actions to a single window.
 type Dialogs struct {
+	recipe *controls.Kit
+
 	look   theme.DialogAppearance
 	scroll theme.ScrollDialogAppearance
 }
@@ -82,6 +84,9 @@ func (k *Dialogs) command() controls.CommandButton {
 }
 
 func (k *Dialogs) Button(c *ui.Context, options controls.CommandOptions) ui.Element {
+	if k.recipe != nil {
+		return k.recipe.PaintCommand(c, ui.ButtonBase(), options)
+	}
 	return k.command().Button(c, options)
 }
 
@@ -97,6 +102,22 @@ type DialogViewOptions struct {
 	Title, CloseLabel string
 	Busy              func() bool
 	Layout            DialogLayout
+}
+
+// Keep host sizing and spacing. Let exactly one renderer own material and ink.
+func (k *Dialogs) paintPanel(c *ui.Context, panel ui.Element, appearance theme.WidgetStyle) {
+	if k.recipe == nil {
+		widgetpaint.Paint(panel, appearance)
+		return
+	}
+	k.recipe.PaintDialog(c, panel).Style(style.Padding(appearance.Padding[0], appearance.Padding[1:]...))
+}
+
+func (k *Dialogs) title(c *ui.Context, label string, heading theme.WidgetStyle) ui.Element {
+	if k.recipe != nil {
+		return k.recipe.DialogTitle(c, label)
+	}
+	return formText(c, label, heading)
 }
 
 // DialogView preserves preset geometry for editor, confirmation and scrollable
@@ -116,11 +137,11 @@ func (k *Dialogs) DialogView(c *ui.Context, open *ui.Signal[bool], options Dialo
 		panel.Style(style.Width(func() float32 {
 			return min(max(0, c.Size().Get().Width-24), appearance.Width)
 		}), style.MinHeight(appearance.Height))
-		widgetpaint.Paint(panel, appearance)
+		k.paintPanel(c, panel, appearance)
 		ui.Column().Style(style.Gap(12)).Children(func() {
 			if options.CloseLabel == "" {
 				ui.Row().Style(style.Align(style.Center)).Children(func() {
-					formText(c, options.Title, heading).Style(style.Grow(1))
+					k.title(c, options.Title, heading).Style(style.Grow(1))
 				})
 			} else {
 				k.dialogHeading(c, open, options.Title, options.CloseLabel, options.Busy)
@@ -136,7 +157,7 @@ func (k *Dialogs) DialogView(c *ui.Context, open *ui.Signal[bool], options Dialo
 func (k *Dialogs) dialogHeading(c *ui.Context, open *ui.Signal[bool], title, label string, busy func() bool) {
 	heading := k.look.Heading
 	ui.Row().Style(style.Width(style.Fill), style.MinHeight(heading.Height), style.Align(style.Start), style.Gap(heading.ColumnGap)).Children(func() {
-		formText(c, title, k.look.EditorTitle).Style(style.Grow(1))
+		k.title(c, title, k.look.EditorTitle).Style(style.Grow(1))
 		appearance, symbol := k.look.Close, k.look.CloseIcon
 		disabled := func() bool { return busy != nil && busy() }
 		button := ui.ButtonBase().Label(label).Tooltip(label).Disabled(disabled).
@@ -177,6 +198,11 @@ func (k *Dialogs) DialogActions(c *ui.Context, layout DialogLayout, options cont
 			},
 		}
 	}
+	if k.recipe != nil {
+		appearance.Button = func(button ui.Element, label string, confirm bool) {
+			k.recipe.PaintCommand(c, button, controls.CommandOptions{Label: label, Primary: confirm})
+		}
+	}
 	controls.DialogActions(options, appearance)
 }
 
@@ -189,6 +215,16 @@ type ConfirmationOptions struct {
 // Confirmation draws a safe, initially focused cancel action. Confirm may
 // leave the dialog open while an application completes the requested work.
 func (k *Dialogs) Confirmation(c *ui.Context, open *ui.Signal[bool], options ConfirmationOptions) {
+	actions := controls.DialogActionsOptions{
+		CancelLabel: options.CancelLabel, ConfirmLabel: options.ConfirmLabel,
+		Busy: options.Busy, FocusCancel: true, OnCancel: func() { open.Set(false) }, OnConfirm: options.Confirm,
+	}
+	if k.recipe != nil {
+		k.DialogView(c, open, options.DialogViewOptions, func() {
+			ui.Text(options.Message).Style(style.Width(style.Fill), style.Wrap(true))
+		}, func() { k.DialogActions(c, options.Layout, actions) })
+		return
+	}
 	k.DialogView(c, open, options.DialogViewOptions, func() {
 		gap := float32(12)
 		cancel, primary := k.look.Cancel, k.look.Primary
@@ -201,10 +237,7 @@ func (k *Dialogs) Confirmation(c *ui.Context, open *ui.Signal[bool], options Con
 			formText(c, options.Message, k.look.ConfirmationMessage)
 			ui.Box().Style(style.Height(0))
 		}
-		controls.DialogActions(controls.DialogActionsOptions{
-			CancelLabel: options.CancelLabel, ConfirmLabel: options.ConfirmLabel,
-			Busy: options.Busy, FocusCancel: true, OnCancel: func() { open.Set(false) }, OnConfirm: options.Confirm,
-		}, controls.DialogActionsAppearance{
+		controls.DialogActions(actions, controls.DialogActionsAppearance{
 			Row: func(row ui.Element) { row.Style(style.Width(style.Fill), style.Gap(gap)) },
 			Button: func(button ui.Element, label string, confirm bool) {
 				skin := cancel
@@ -232,4 +265,15 @@ func (k *Dialogs) NameField(c *ui.Context, value *ui.Signal[string], label strin
 		widgetpaint.Paint(input.Element, inputStyle).Style(widgetpaint.FieldPadding(inputStyle), widgetpaint.Text(inputStyle))
 	})
 	return input
+}
+
+// WithRecipe binds the scoped paint to a copy, retaining the host layout.
+// A nil kit keeps the widget catalog in charge of all paint.
+func (k *Dialogs) WithRecipe(kit *controls.Kit) *Dialogs {
+	if k.recipe == kit {
+		return k
+	}
+	bound := *k
+	bound.recipe = kit
+	return &bound
 }

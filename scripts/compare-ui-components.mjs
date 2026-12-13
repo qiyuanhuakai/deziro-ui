@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { chromium } from "playwright";
 import { createServer } from "vite";
+import { verifyCatalog } from "./verify-catalog.mjs";
 
 const execute = promisify(execFile);
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -118,7 +119,7 @@ for (const theme of themes) {
 if (!planned.size || (flags.has("required") && planned.size !== Number(flags.get("required")))) {
   throw Error("Expected " + (flags.get("required") ?? "nonempty") + " gallery coverage, found " + planned.size);
 }
-const server = await createServer({ root, configFile: false, server: { host: "127.0.0.1", hmr: false, watch: null } });
+const server = await createServer({ root, configFile: resolve(root, "vite.config.mjs"), server: { host: "127.0.0.1", hmr: false, watch: null } });
 const output = await mkdtemp(join(tmpdir(), "deziro-ui-parity-"));
 const size = { width: 560, height: 420 };
 const reportPath = join(output, "results.json");
@@ -228,6 +229,10 @@ try {
   const page = await browser.newPage({ viewport: size, locale: "en-US" });
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
+  if (flags.has("required") && !selectedTheme) {
+    await verifyCatalog(page, base);
+    if (errors.length) throw Error(errors.join("\n"));
+  }
   const results = [];
   for (const theme of themes) {
     for (const mode of ["light", "dark"]) {

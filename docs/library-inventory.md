@@ -1,5 +1,8 @@
 # Library inventory and migration ownership
 
+For new work start with [component contracts](components.md), [runnable examples](../examples)
+and [current support](support.md). This inventory records origins and migration ownership.
+
 This inventory maps the v0.4.1 compatibility components to their intended
 owners and records the independent controls tested at `4e0729a`. The DezirClip
 reference checkout is `2da6d20f`. Its Web and Native manifests both consume
@@ -42,7 +45,7 @@ schedule of the consumers that own the surrounding behavior.
 
 | Status in v0.7.0 | React | Native | Consumer contract |
 | --- | --- | --- | --- |
-| Stable scoped entry points | [`/controls`](../packages/ui-react/src/controls.tsx), [`/patterns`](../packages/ui-react/src/patterns.tsx), [`/theme`](../packages/ui-react/src/theme.tsx), `/dialog`, `/styles/core.css` | [`controls`](../packages/ui-native/controls), [`patterns`](../packages/ui-native/patterns), [`theme`](../packages/ui-native/theme) | The host supplies state, translated copy, media and actions. An overlay uses the nearest `ThemeRoot` or a captured Go `controls.Kit` for deferred presentation. |
+| Stable scoped entry points | [`/controls`](../packages/ui-react/src/controls.tsx), [`/patterns`](../packages/ui-react/src/patterns.tsx), [`/theme`](../packages/ui-react/src/theme.tsx), `/dialog`, `/styles/core.css` | [`controls`](../packages/ui-native/controls), [`patterns`](../packages/ui-native/patterns), [`theme`](../packages/ui-native/theme), [`desktop`](../packages/ui-native/desktop) | The host supplies state, translated copy, media and actions. An overlay uses the nearest `ThemeRoot` or a captured Go `controls.Kit` for deferred presentation. |
 | Stable opt-in | Named CSS entries in the [export map](../packages/ui-react/package.json), `/recipes/*.json`, `/theme-ids`, the theme identifiers and types from `/themes` | [`ui-presets`](../packages/ui-presets) recipe and palette access via `ReadRecipe`, `Select` and `Preset.Tokens`, [recipes](../packages/ui-presets/recipes) and [Native appearances](../packages/ui-presets/recipes/native) | The desktop shell applies to the declared host. Native consumers can load a caller-owned recipe using the MIT controls or import one of the six optional GPL recipes. |
 | Stable utilities | `/fuzzy`, `/attachment-layout`, `/preview-image-geometry`, `/scroll-coalesce` | [`searchtext`](../packages/ui-native/searchtext) | Keep query interpretation, media policy and scroll behavior in the consuming feature. |
 | Removed product compatibility | Package root, `/components/*`, `/styles/base.css`, wildcard `/styles/*`, `/native-appearance`, and `loadBuiltinTheme` from `/themes` | `uikit`, `Preset.Kit` and the fixture-only `Preset.ShowcasePadding` | Map views to scoped controls and patterns using the component inventory above. Resolve paint in `ThemeRoot` or `controls.Kit`, move the shell to the explicit desktop entry or product shell, and keep gallery padding in fixtures. |

@@ -8,6 +8,8 @@ import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { build, preview } from "vite";
+import { stageReactStarter, verifyReadingList } from "./verify-starters.mjs";
+import { stageReactGuide } from "./guide-examples.mjs";
 import { verifyReactScopes } from "./verify-react-scopes.mjs";
 import { writeCompiledThemes } from "./fixtures/theme-author/write-compiled.mjs";
 import { verifyReactRecipe, verifyScopedContrast } from "./verify-react-recipe.mjs";
@@ -36,6 +38,7 @@ const consumer = join(output, "app");
 mkdirSync(consumer);
 cpSync(new URL("fixtures/react-controls/", import.meta.url), consumer, { recursive: true });
 writeCompiledThemes(consumer);
+stageReactStarter(consumer);
 if (mode === "--archive") {
   assert.ok(basename(value).endsWith(".tgz"), "Expected a React .tgz archive");
   copyFileSync(resolve(value), join(output, "consumer.tgz"), constants.COPYFILE_EXCL);
@@ -78,11 +81,13 @@ for (const path of ["showcase", "dist/index.js", "dist/themes.js", "dist/compone
 for (const name of ["LICENSE", "NOTICE"]) {
   assert.ok(readFileSync(join(installedPath, name)).length > 0, `The package is missing ${name}`);
 }
+const guideFiles = stageReactGuide(consumer, installedPath);
 execFileSync(process.execPath, [join(root, "node_modules/typescript/bin/tsc"), "--noEmit", "--jsx", "react-jsx",
   "--target", "es2022", "--module", "esnext", "--moduleResolution", "bundler", "--resolveJsonModule",
-  "--strict", "--skipLibCheck", "main.tsx", "scope.tsx",
+  "--strict", "--skipLibCheck", "main.tsx", "scope.tsx", "starter/src/main.tsx", ...guideFiles,
 ], { cwd: consumer, stdio: "inherit" });
 
+console.log(`Type-checked ${guideFiles.length} README examples with the installed package`);
 const config = {
   root: realpathSync(consumer),
   configFile: false,
@@ -240,7 +245,7 @@ async function verifySettingsCards(page) {
   console.log("Verified packed settings cards at 200% zoom with keyboard, focus restoration and a fixed heading");
 }
 
-await build({ ...config, build: { minify: false, rollupOptions: { input: [join(config.root, "index.html"), join(config.root, "scope.html")] } } });
+await build({ ...config, build: { minify: false, rollupOptions: { input: [join(config.root, "index.html"), join(config.root, "scope.html"), join(config.root, "starter/index.html")] } } });
 const server = await preview({ ...config, preview: { host: "127.0.0.1", port: 0 } });
 let browser;
 try {
@@ -461,6 +466,7 @@ try {
   await verifyReactScopes(page, server.resolvedUrls.local[0]);
   await verifyReactRecipe(page);
   await verifyScopedContrast(page);
+  await verifyReadingList(page, new URL("/starter/index.html", server.resolvedUrls.local[0]).href);
   await page.goto("about:blank");
   await page.setContent(`
     <input aria-label="Existing field" class="deziro-field-input">

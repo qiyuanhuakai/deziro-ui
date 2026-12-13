@@ -63,7 +63,12 @@ func (k *Form) choiceButton(active func() string, option controls.RadioOption, l
 		Disabled(unavailable).FocusRing(true).
 		Style(s.Align(s.Center), s.Justify(s.Center), s.MinWidth(0), s.MaxWidth(s.Percent(100)), s.Grow(1),
 			s.Cursor(s.CursorPointer), s.Disabled(s.Cursor(s.CursorDefault)))
+	useRecipe := k.recipe != nil && layout != choiceSegment
+	context := ui.Current()
 	width := func(style theme.WidgetStyle) float32 {
+		if useRecipe {
+			style.BorderWidths, style.BorderWidth = nil, k.recipe.SurfaceBorderWidth(context)
+		}
 		text := option.Label
 		if style.Uppercase {
 			text = strings.ToUpper(text)
@@ -77,15 +82,23 @@ func (k *Form) choiceButton(active func() string, option controls.RadioOption, l
 		// Use the unwrapped label to choose a row, then allow text to wrap within a full-width card.
 		button.Style(s.Basis(func() float32 { return width(current()) }), s.NoShrink(true))
 	}
-	button.Style(s.Dynamic(func() s.Attr {
-		skin := current()
-		attrs := s.Of(s.MinHeight(skin.Height), widgetpaint.Attrs(skin), s.TextColor(widgetpaint.Color(skin.Text)))
-		if !selected() && !unavailable() {
-			attrs = s.Of(attrs, s.Hover(widgetpaint.Attrs(hover), s.TextColor(widgetpaint.Color(hover.Text))))
-		}
-		// A disabled opacity override would suppress MyGo's built-in dimming.
-		return attrs
-	}))
+	if useRecipe {
+		k.recipe.PaintCard(context, button, selected, true)
+		button.Style(s.Dynamic(func() s.Attr {
+			skin := current()
+			return s.Of(s.MinHeight(skin.Height), s.Padding(skin.Padding[0], skin.Padding[1:]...))
+		}))
+	} else {
+		button.Style(s.Dynamic(func() s.Attr {
+			skin := current()
+			attrs := s.Of(s.MinHeight(skin.Height), widgetpaint.Attrs(skin), s.TextColor(widgetpaint.Color(skin.Text)))
+			if !selected() && !unavailable() {
+				attrs = s.Of(attrs, s.Hover(widgetpaint.Attrs(hover), s.TextColor(widgetpaint.Color(hover.Text))))
+			}
+			// A disabled opacity override would suppress MyGo's built-in dimming.
+			return attrs
+		}))
+	}
 	widgetpaint.Animate(button, normal, k.look.TransitionMs)
 	button.Children(func() {
 		ui.Text(func() string {

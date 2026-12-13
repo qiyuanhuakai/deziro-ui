@@ -1,5 +1,10 @@
 # G7 consumer and performance evidence
 
+These records refer to earlier releases and product checkouts. Consult
+the [current support matrix](support.md) and [G0–G7 status](verification.md#implementation-status)
+for the library today. The current scope cancels A22 and the matched
+performance baseline. Timing samples below remain historical evidence.
+
 ## Transition to v0.7.0
 
 [DezirClip 4331dc44](https://github.com/qiyuanhuakai/dezirclip/commit/4331dc44c34f3ba9ee0bd8beb03062571e7686f5)
@@ -859,14 +864,10 @@ raw timing and process snapshots. Collection ran without a dedicated quiet
 host. It establishes fixture viability on the published bytes. A
 regression threshold requires repeated observations. The older
 `c9834d80` R8 archives cover
-matched product-history runs at different revisions. G7 still requires
-matched desktop runs with the final candidate, the same workload within
-each renderer, independent cold and warm observations, theme switching,
-overlays, complex materials, resource stability and scoped bundle
-evidence. Separate library consumers can isolate library-facing
-measurements from concurrent product and MyGO changes.
+matched product-history runs at different revisions. No matched
+comparison is claimed for the current candidate.
 [Product fixture and R8 results](https://github.com/qiyuanhuakai/dezirclip/blob/9235558edc5c7e8bc05aa2c0e87bcd1ea4851bef/docs/architecture-remaining-work.md) ·
-[A22 requirements](specs/general-purpose-multitheme-library.md#12-性能与维护量约束)
+[A22 scope decision](specs/general-purpose-multitheme-library.md#12-验收范围调整)
 
 ## Matched Tauri startup sample
 

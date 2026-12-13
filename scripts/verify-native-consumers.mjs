@@ -4,6 +4,8 @@ import { copyFileSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } 
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { stageNativeStarter } from "./verify-starters.mjs";
+import { stageNativeGuide, stageNativeTable } from "./guide-examples.mjs";
 import { writeCompiledThemes } from "./fixtures/theme-author/write-compiled.mjs";
 
 const go = process.env.DEZIRO_GO ?? "go";
@@ -29,6 +31,9 @@ function verify(profile) {
   if (!mit) modules.push([`${prefix}/ui-presets`, presets]);
   copyFileSync(new URL(`fixtures/native-controls/${profile}.go`, import.meta.url), join(workspace, "main.go"));
   if (mit) {
+    stageNativeGuide(workspace);
+    stageNativeTable(workspace);
+    stageNativeStarter(workspace);
     writeCompiledThemes(workspace);
     let recipes = fileURLToPath(new URL("recipes/", presets));
     if (published) {
@@ -47,7 +52,9 @@ function verify(profile) {
       const name = `${id}.json`;
       copyFileSync(join(recipes, name), join(workspace, name));
     }
-    copyFileSync(new URL("fixtures/native-controls/recipe.go", import.meta.url), join(workspace, "recipe.go"));
+    for (const file of ["recipe.go", "desktop.go"]) {
+      copyFileSync(new URL(`fixtures/native-controls/${file}`, import.meta.url), join(workspace, file));
+    }
   } else {
     copyFileSync(new URL("fixtures/native-controls/packaged-recipe.go", import.meta.url), join(workspace, "recipe.go"));
   }
@@ -59,6 +66,9 @@ function verify(profile) {
   ].join("\n"));
   const runGo = (...args) => execFileSync(go, args, { cwd: workspace, env, encoding: "utf8" });
   execFileSync(go, ["run", "-mod=mod", "."], { cwd: workspace, env, stdio: "inherit" });
+  if (mit) {
+    execFileSync(go, ["test", "-mod=mod", "./starter"], { cwd: workspace, env, stdio: "inherit" });
+  }
   const resolved = modules.map(([name, checkout]) => {
     const module = JSON.parse(runGo("list", "-mod=readonly", "-m", "-json", name));
     assert.equal(module.Path, name);

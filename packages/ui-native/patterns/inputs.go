@@ -15,7 +15,10 @@ import (
 
 // Inputs draws text editors, choice fields and range controls with one
 // window's typography, material and interactive states.
-type Inputs struct{ look theme.InputsAppearance }
+type Inputs struct {
+	recipe *controls.Kit
+	look   theme.InputsAppearance
+}
 
 func NewInputs(look theme.InputsAppearance, font string, opacity func() int) *Inputs {
 	if font != "" || opacity != nil {
@@ -130,5 +133,19 @@ func (k *Inputs) Slider(value *ui.Signal[float64], minimum, maximum, step float6
 
 // Button shares the palette and motion of its surrounding inputs.
 func (k *Inputs) Button(c *ui.Context, options controls.CommandOptions) ui.Element {
+	if k.recipe != nil {
+		return k.recipe.PaintCommand(c, ui.ButtonBase(), options)
+	}
 	return controls.CommandButton{Style: k.look.Action, TransitionMs: k.look.TransitionMs}.Button(c, options)
+}
+
+// WithRecipe binds the scoped paint to a copy, retaining the host layout.
+// A nil kit keeps the widget catalog in charge of all paint.
+func (k *Inputs) WithRecipe(kit *controls.Kit) *Inputs {
+	if k.recipe == kit {
+		return k
+	}
+	bound := *k
+	bound.recipe = kit
+	return &bound
 }

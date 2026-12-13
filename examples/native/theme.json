@@ -1,0 +1,245 @@
+{
+  "format": "deziro-compiled-theme",
+  "schemaVersion": 1,
+  "id": "harbor",
+  "revision": "1",
+  "name": "Harbor",
+  "author": "Deziro UI examples",
+  "license": "MIT",
+  "modes": {
+    "light": {
+      "id": "harbor",
+      "mode": "light",
+      "tokens": {
+        "background": "#f1f6f5",
+        "surface": "#ffffff",
+        "popup": "#ffffffeb",
+        "text": "#142f37",
+        "muted": "#4f6670",
+        "accent": "#006760",
+        "onAccent": "#ffffff",
+        "border": "#81989b",
+        "focus": "#056667",
+        "selected": "#cceee7",
+        "success": "#0e7250",
+        "warning": "#80501a",
+        "danger": "#a53838",
+        "radius": 8,
+        "blur": 12,
+        "borderWidth": 1,
+        "controlHeight": 36,
+        "controlPadding": 12,
+        "fontSize": 15,
+        "popupFallback": "#ffffff",
+        "fontFamilies": [
+          "Segoe UI",
+          "Noto Sans",
+          "sans-serif"
+        ]
+      },
+      "colors": {
+        "accent": "#006760",
+        "background": "#f1f6f5",
+        "border": "#81989b",
+        "danger": "#a53838",
+        "focus": "#056667",
+        "muted": "#4f6670",
+        "onAccent": "#ffffff",
+        "panelBorder": "#c7d9d7",
+        "popup": "#ffffffeb",
+        "popupFallback": "#ffffff",
+        "selected": "#cceee7",
+        "success": "#0e7250",
+        "surface": "#ffffff",
+        "text": "#142f37",
+        "tide": "#006760",
+        "tideDown": "#04423e",
+        "tideHover": "#005752",
+        "warning": "#80501a"
+      },
+      "recipes": {
+        "button": {
+          "hover": {
+            "fill": "selected"
+          }
+        },
+        "primaryButton": {
+          "default": {
+            "fill": "accent",
+            "text": "onAccent",
+            "border": "accent",
+            "typography": {
+              "weight": 600,
+              "lineHeight": 1.35
+            }
+          },
+          "hover": {
+            "fill": "tideHover"
+          },
+          "pressed": {
+            "fill": "tideDown"
+          },
+          "disabled": {
+            "fill": "surface",
+            "text": "muted",
+            "border": "panelBorder"
+          }
+        },
+        "field": {
+          "default": {
+            "fill": "surface"
+          },
+          "invalid": {
+            "border": "danger"
+          }
+        },
+        "dialog": {
+          "default": {
+            "fill": "popup",
+            "radius": 16,
+            "opaqueFill": "popupFallback",
+            "typography": {
+              "weight": 600,
+              "lineHeight": 1.35
+            }
+          }
+        },
+        "menu": {
+          "default": {
+            "fill": "popup",
+            "opaqueFill": "popupFallback"
+          }
+        },
+        "menuItem": {
+          "hover": {
+            "fill": "selected"
+          }
+        },
+        "card": {
+          "default": {
+            "fill": "surface",
+            "border": "panelBorder",
+            "radius": 16
+          }
+        }
+      }
+    },
+    "dark": {
+      "id": "harbor",
+      "mode": "dark",
+      "tokens": {
+        "background": "#10232b",
+        "surface": "#19333c",
+        "popup": "#19333cf2",
+        "text": "#ecf8f5",
+        "muted": "#afc8cd",
+        "accent": "#75e3c9",
+        "onAccent": "#10232b",
+        "border": "#77969b",
+        "focus": "#8debd6",
+        "selected": "#29545b",
+        "success": "#83eabd",
+        "warning": "#ffd898",
+        "danger": "#ffadac",
+        "radius": 8,
+        "blur": 12,
+        "borderWidth": 1,
+        "controlHeight": 36,
+        "controlPadding": 12,
+        "fontSize": 15,
+        "popupFallback": "#19333c",
+        "fontFamilies": [
+          "Segoe UI",
+          "Noto Sans",
+          "sans-serif"
+        ]
+      },
+      "colors": {
+        "accent": "#75e3c9",
+        "background": "#10232b",
+        "border": "#77969b",
+        "danger": "#ffadac",
+        "focus": "#8debd6",
+        "muted": "#afc8cd",
+        "onAccent": "#10232b",
+        "panelBorder": "#35545d",
+        "popup": "#19333cf2",
+        "popupFallback": "#19333c",
+        "selected": "#29545b",
+        "success": "#83eabd",
+        "surface": "#19333c",
+        "text": "#ecf8f5",
+        "tide": "#75e3c9",
+        "tideDown": "#57caaf",
+        "tideHover": "#9cefdc",
+        "warning": "#ffd898"
+      },
+      "recipes": {
+        "button": {
+          "hover": {
+            "fill": "selected"
+          }
+        },
+        "primaryButton": {
+          "default": {
+            "fill": "accent",
+            "text": "onAccent",
+            "border": "accent",
+            "typography": {
+              "weight": 600,
+              "lineHeight": 1.35
+            }
+          },
+          "hover": {
+            "fill": "tideHover"
+          },
+          "pressed": {
+            "fill": "tideDown"
+          },
+          "disabled": {
+            "fill": "surface",
+            "text": "muted",
+            "border": "panelBorder"
+          }
+        },
+        "field": {
+          "default": {
+            "fill": "surface"
+          },
+          "invalid": {
+            "border": "danger"
+          }
+        },
+        "dialog": {
+          "default": {
+            "fill": "popup",
+            "radius": 16,
+            "opaqueFill": "popupFallback",
+            "typography": {
+              "weight": 600,
+              "lineHeight": 1.35
+            }
+          }
+        },
+        "menu": {
+          "default": {
+            "fill": "popup",
+            "opaqueFill": "popupFallback"
+          }
+        },
+        "menuItem": {
+          "hover": {
+            "fill": "selected"
+          }
+        },
+        "card": {
+          "default": {
+            "fill": "surface",
+            "border": "panelBorder",
+            "radius": 16
+          }
+        }
+      }
+    }
+  }
+}

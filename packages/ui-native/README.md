@@ -1,11 +1,115 @@
 # Deziro MyGo Native components
 
+[Component contracts](https://github.com/qiyuanhuakai/deziro-ui/blob/main/docs/components.md) · [Runnable starter](https://github.com/qiyuanhuakai/deziro-ui/tree/main/examples/native) · [Author a theme](https://github.com/qiyuanhuakai/deziro-ui/blob/main/docs/authoring.md) · [Support](https://github.com/qiyuanhuakai/deziro-ui/blob/main/docs/support.md)
+
+## Choose an entry
+
+All Go paths below start with `github.com/qiyuanhuakai/deziro-ui/packages/`.
+The starter pins a public version and runs outside the repository.
+
+```sh
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.7.2
+```
+
+| Need | Start here | What you supply |
+| --- | --- | --- |
+| Standard controls or a single pattern | `ui-native/controls.Kit`, `ui-native/patterns` | Host signals, callbacks and accessible labels. A zero kit follows its context. |
+| Custom local theme | `controls.ReadCompiledTheme` → `Kit(mode)` → `kit.Scope(c)` | Validated compiled JSON, either `light` or `dark`, and an error policy. |
+| A set of themed desktop composites | `ui-native/desktop.FromRecipe` | A kit, layout defaults, per-window font options and an optional keyboard-focus reader. No CSS required. |
+| One hand-styled form | `patterns.NewForm` | A `theme.FormAppearance` with host font and opacity options. |
+| The six built-in themes | Optional `ui-presets/recipes.Read` for compiled JSON or `ui-presets/recipes/native` for detailed desktop appearances | Add `github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.7.2` separately. Check the theme and module licenses. |
+| Existing user CSS | `presets.Imported` → `CSSStyles` with `ui-native/csscompat.Options` | Retain the source and handle unsupported rules. This path is opt-in and specific to saved desktop skins. |
+
+## Create a view
+
 Import `controls` and `patterns` from this MIT Go module. This source uses
 MyGo `v1.0.0-beta.2` and its retained view API. Create application state
 once, bind editable values through `ui.Signal`, and register callbacks on
 the returned elements. A zero `controls.Kit` uses its view's theme.
 Pass a caller-supplied palette to `controls.NewKit` or load a compiled
 recipe for a separate scope.
+
+Allocate the signals outside the view. Mount the returned function with
+`ui.View(projectView())`. The [starter](https://github.com/qiyuanhuakai/deziro-ui/tree/main/examples/native) includes a complete window.
+
+```go
+package main
+
+import (
+    "github.com/egoist/mygo/ui"
+    "github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
+)
+
+func projectView() func() {
+    name := ui.NewSignal("Project")
+    return func() {
+        c := ui.Current()
+        kit := controls.Kit{}
+        ui.Column().Children(func() {
+            kit.Field(c, name, controls.FieldOptions{Label: "Project name"})
+            kit.Button(c, controls.ButtonOptions{Label: "Reset"}).
+                OnClick(func() { name.Set("Project") })
+        })
+    }
+}
+```
+
+## Bind a portable desktop theme
+
+Pass compiled JSON to the following helper once per theme change. Preserve
+signals such as `open` across changes. On a read or mode error, keep the
+last working view.
+
+```go
+package main
+
+import (
+    "io"
+
+    "github.com/egoist/mygo/ui"
+    "github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
+    "github.com/qiyuanhuakai/deziro-ui/packages/ui-native/desktop"
+    "github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
+    "github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
+)
+
+func themedView(src io.Reader, mode string, open *ui.Signal[bool]) (func(), error) {
+    compiled, err := controls.ReadCompiledTheme(src)
+    if err != nil { return nil, err }
+    kit, err := compiled.Kit(mode)
+    if err != nil { return nil, err }
+    styles := desktop.FromRecipe(kit, theme.Select(mode), desktop.Options{}, nil)
+    cards, dialogs := styles.Cards(), styles.Dialogs()
+    return func() {
+        c := ui.Current()
+        kit.Scope(c).Children(func() {
+            cards.ItemCard(c, patterns.ContentCardOptions{
+                Summary: "Review changes", Activate: func() { open.Set(true) },
+            })
+            dialogs.Confirmation(c, open, patterns.ConfirmationOptions{
+                DialogViewOptions: patterns.DialogViewOptions{Title: "Review", Layout: patterns.ConfirmationDialog},
+                Message: "Finish the review?", CancelLabel: "Cancel", ConfirmLabel: "Finish",
+                Confirm: func() { open.Set(false) },
+            })
+        })
+    }, nil
+}
+```
+
+The current source applies `card` to content cards including compact rows,
+information cards and unsegmented choices. `dialog` covers the editor,
+confirmation and scrolling panel. Confirm/submit uses `primaryButton`,
+cancel uses `button`. These mappings extend the initial v0.7.2 adapter.
+Host metrics still determine gutters, panel widths and scrolling. A card
+uses an inset interaction ring. Dialog glass uses `opaqueFill` or the
+popup fallback when transparency is reduced or `WithOpaqueOverlays()`
+is set. High contrast substitutes the contrast palette. See the
+[per-control contract](https://github.com/qiyuanhuakai/deziro-ui/blob/main/docs/components.md) for specialized parts.
+
+## Desktop appearances and interaction
+
+The following snippets use `native` for `ui-presets/recipes/native`
+and `presets` for the optional `ui-presets` module.
 
 Use `patterns.NewToolbar` with a `theme.ToolbarAppearance`, an optional
 font override and a live opacity callback. The preset module supplies
@@ -19,7 +123,7 @@ Use `RailChoice` with the same items in wide layouts. Keep the selected ID
 and `controls.MenuState` in the host. `NavigationMenu` reads its actions
 on demand. `SelectionToolbar` takes `controls.BatchToolbarOptions` for
 both select-all and bulk operations. Text, icons and commands belong to
-the caller. See the [independent report example](../../scripts/fixtures/native-controls/preset-recipes.go).
+the caller. See the [independent report example](https://github.com/qiyuanhuakai/deziro-ui/blob/main/scripts/fixtures/native-controls/preset-recipes.go).
 
 Build `patterns.NewCards(native.Cards(id, mode), host)` once per list.
 Use `patterns.ContentCardOptions` for headings, metadata, badges and
@@ -30,21 +134,8 @@ selected row. Hidden commands ignore pointer and keyboard input and leave
 the accessibility tree until the overlay reopens. `SelectableItemCard`
 routes activation through the selection control and suppresses commands.
 
-If you use v0.5, follow the [v0.6.1 migration guide](../../docs/mygo-native-migration.md)
+If you use v0.5, follow the [v0.6.1 migration guide](https://github.com/qiyuanhuakai/deziro-ui/blob/main/docs/mygo-native-migration.md)
 for the Go module upgrade, view changes, and retained input and settings examples.
-
-```go
-name := ui.NewSignal("Project")
-view := func() {
-    c := ui.Current()
-    kit := controls.Kit{}
-    ui.Column().Children(func() {
-        kit.Field(c, name, controls.FieldOptions{Label: "Project name"})
-        kit.Button(c, controls.ButtonOptions{Label: "Reset"}).
-            OnClick(func() { name.Set("Project") })
-    })
-}
-```
 
 Use `patterns.NewForm(appearance, font, opacityReader)` to scope a form
 to its own navigation, section, label, switch and option styles. Provide
@@ -62,7 +153,7 @@ handler. Use `controls.Glyph("Download")` for bundled artwork or supply
 your own SVG. An unknown glyph returns nil. `form.ChoiceLibrary` presents
 default and user-defined options, while `form.FileChoice` displays a
 filename with a host-provided detail slot. The caller handles all file
-access, persistence and navigation. The [report designer example](../../scripts/fixtures/native-controls/preset-recipes.go)
+access, persistence and navigation. The [report designer example](https://github.com/qiyuanhuakai/deziro-ui/blob/main/scripts/fixtures/native-controls/preset-recipes.go)
 exercises these APIs through a local model.
 
 Use `form.Shortcuts("")` to display local modifier names or pass a
@@ -189,7 +280,7 @@ when the caller updates the `Expanded` signal.
 `patterns.ItemCard` provides an accessible card with independent header,
 body, details, footer, and overlay slots. Its body receives the width left
 after the frame and leading control. Callers supply the text, state, and
-callbacks. See the [v0.7 migration guide](../../docs/migration-0.7.md)
+callbacks. See the [v0.7 migration guide](https://github.com/qiyuanhuakai/deziro-ui/blob/main/docs/migration-0.7.md)
 for the retired façade and the saved CSS adapter.
 
 The separate GPL ui-presets module contains six compiled palettes and

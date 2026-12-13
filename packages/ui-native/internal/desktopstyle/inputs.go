@@ -30,5 +30,5 @@ func (k Styles) Inputs() *patterns.Inputs {
 		SliderTrack:      k.widget("settingsRangeTrack"),
 		SliderThumb:      k.widget("settingsRangeThumb"),
 		SliderFill:       k.widget("settingsRangeFill"),
-	}, "", nil)
+	}, "", nil).WithRecipe(k.recipe)
 }

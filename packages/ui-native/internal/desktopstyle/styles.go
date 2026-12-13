@@ -84,6 +84,12 @@ func (k Styles) widget(widget string) theme.WidgetStyle {
 // FromRecipe never constructs a selector catalog.
 func FromRecipe(kit controls.Kit, base theme.Tokens, host Options) Styles {
 	s := New(kit.DesktopTokens(base), nil, host)
+	if s.interfaceFont != "" {
+		kit = kit.WithInterfaceFont(s.interfaceFont)
+	}
+	if s.monospaceFont != "" {
+		kit = kit.WithMonospaceFont(s.monospaceFont)
+	}
 	s.recipe = &kit
 	return s
 }

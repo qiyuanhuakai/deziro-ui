@@ -1,5 +1,10 @@
 # Verification
 
+See [current support](support.md) for the versioned evidence boundaries,
+[component contracts](components.md) for API coverage and [the starters](../examples)
+to try the public packages. Measurements in this file describe past runs.
+The matched performance comparison is cancelled for this round.
+
 The [library inventory](library-inventory.md) records public entry points,
 migration ownership, current callers and theme sources.
 
@@ -17,9 +22,15 @@ for local screenshot comparisons. Set `PLAYWRIGHT_CHROMIUM_CHANNEL` to
 use an installed Chrome or Edge. Set `DEZIRO_GO` to select a Go executable
 outside PATH.
 
-The [required test inventory](../scripts/required-tests.json) names 40 Go and
-21 Node tests. Both profiles reject missing required results, skipped tests
-and empty runs. Packages without test files are excluded from the count.
+The [required test inventory](../scripts/required-tests.json) names the Go
+and Node tests checked by each profile. Both reject missing required results,
+skipped tests and empty runs. Packages without test files are excluded.
+
+The [catalog check](../scripts/verify-catalog.mjs) opens the neutral showcase,
+checks both starter instructions and filters by React and Go names. It
+compares rendered Field and ComboBox dimensions, typography and colors
+for all six built-ins plus Harbor in both modes and densities. It saves a
+book in compact dark Sci-Fi at a narrow width and visits the migration gallery. Run `pnpm dev` to try it locally.
 
 The legacy profile builds React, type-checks the showcase, checks the
 generated tokens and tests both Go modules. Its [fixture list](../scripts/verify-legacy.mjs)
@@ -63,12 +74,44 @@ wall-clock timings for the verification commands.
 | Gallery build | 2.1 s |
 | Browser and gallery comparisons | 8.5 s |
 
-Runtime baselines for first presentation, theme switching, scroll, overlays,
-idle resources and packaged dependency size are pending. The gallery timings
-measure verification commands. Native window latency and resource use require
-a live desktop session.
+These historical timings measure verification commands. Runtime baselines
+and matched performance measurements are outside the current acceptance
+scope. For the scope decision see [§12](specs/general-purpose-multitheme-library.md#12-验收范围调整).
 
 ## Independent consumers
+
+The [guide check](../scripts/guide-examples.mjs) extracts the React TSX
+examples from the installed README and the repository guide. It resolves
+public imports including CSS, checks runtime component names against the
+[contract table](components.md) and compiles the examples alongside the
+independent application. React values must be listed in the matching
+entry column. The Go consumer also compiles each listed selector with
+its documented receiver. The Go check compiles the Native README examples
+in the MIT consumer. Both include the author guide and its minimal JSON.
+
+The [starter check](../scripts/verify-starters.mjs) verifies the two
+compiled copies of Harbor before staging their source files. The candidate
+browser and Native tests enter a book title, change mode, add the book,
+reorder entries and cancel or confirm clearing the list. To run the
+released 0.7.2 versions use the [individual starter instructions](../examples).
+
+### Component paint in the current source
+
+* [Native](../scripts/fixtures/native-controls/desktop.go) compares
+  Switchyard with a compiled variant that changes component roles while
+  retaining the palette. It samples card fills, gradients, corners,
+  selected and compact cards, information and choice cards, three dialog
+  layouts, a two-color backdrop and the opaque fallback. It exercises
+  safe focus, live busy guards, reduced transparency and high contrast.
+  A separate loop finds actual submit glyphs and samples their backgrounds
+  in six themes × two modes × three active states. The Windows and Ubuntu (WSL)
+  software runs measured a minimum sampled ratio of 4.70:1. It covers
+  these samples only.
+* [React](../scripts/verify-react-scopes.mjs) nests the default ComboBox
+  inside a desktop preset. It compares the result to Field before and
+  after a density change, checks disabled, invalid and option paint, and
+  changes mode with a filtered menu open. The desktop control beside it
+  keeps the explicit preset appearance.
 
 Run `pnpm run verify:consumers` after the React build. It compiles and runs
 separate Go consumers for MIT controls, preset recipes and saved CSS. The
@@ -314,6 +357,12 @@ and malformed inputs. Both Windows and Ubuntu passed on the first attempt.
 
 ## Implementation status
 
+For the current library scope G0–G7 are covered by the entries below,
+the [paint checks](#component-paint-in-the-current-source) and the
+[support matrix](support.md). The distinct product controller and draft
+recovery work belongs to DezirClip. A22 is cancelled. New source changes
+are candidates until published and read back.
+
 The original scoped source `51fd991` passed both profiles on Windows and
 Ubuntu. Earlier release receipts below refer to their own immutable tags and
 assets. See the [v0.7 migration guide](migration-0.7.md) for current APIs.
@@ -321,13 +370,13 @@ assets. See the [v0.7 migration guide](migration-0.7.md) for current APIs.
 
 | Stage | Evidence and remaining scope |
 | --- | --- |
-| G0 | The inventory maps legacy owners. The legacy profile builds both renderers and checks 152 FlatWhite scenarios and 120 cross-theme cases. |
-| G1 | Independent React and MIT Native consumers and the GPL presets consumer pass. The published-package check resolves the v0.6.4 Go modules without replacements. [Native migration](mygo-native-migration.md) |
+| G0 | The inventory maps legacy owners. Matched performance baselines are outside this round. The legacy profile builds both renderers and checks 152 FlatWhite scenarios and 156 cross-theme cases, including 26 shared scenarios. |
+| G1 | Independent React and MIT Native consumers and the GPL presets consumer pass. The published-package check requires exact Go versions without replacements. The Native starter pins v0.7.2. [Native migration](mygo-native-migration.md) |
 | G2 | The independent consumers cover sibling and nested themes, popup scope, cleanup and logical scroll position. Actual Native, WebView2 and WebKitGTK windows retain field focus during live composition and theme changes. [Native Windows](native-live-verification.md) · [Native Linux](native-linux-acceptance.md) · [WebView2](webview2-live-acceptance.md) · [WebKitGTK](webkitgtk-input-acceptance.md) |
 | G3 | Live Windows UI Automation and Linux AT-SPI cover focus, text and checked controls. The published Native v0.6.2 passed Orca synthesis on pure GNOME Wayland and IBus candidate display, composition and commit on Sway. Windows x64 Narrator read the Native title and edit label. In the same-session button comparison it read the stock Windows button and omitted both Native buttons despite their UIA focus notifications. A GTK4 probe verified direct AT-SPI edits for a single-line widget proxy. Safe deployment requires resolving the GTK asynchronous clipboard operation's widget lifetime. [Native Windows](native-live-verification.md) · [Native Linux](native-linux-acceptance.md) |
-| G4 | Six packaged light/dark recipes and separate author examples work in both renderers. The legacy CSS review preserves the source and reports unsupported rules. The source candidate adds scoped window paint, component text and notification roles, capability fallbacks, and per-instance and desktop motion settings for Native library patterns. The product owns page layout and saved stylesheet effects. [Font verification run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47729790732) · [Consumer evidence](g7-consumer-acceptance.md#authored-desktop-notification-paint) |
-| G5 | [DezirClip 4331dc44](g7-consumer-acceptance.md#transition-to-v070) migrated the remaining page styles and restricts SDK imports in CI. |
-| G6 | Verify builds the candidate, checks the installed archive and three Go dependency graphs, then retains the exact React archive. The publication workflow verifies immutable tags, downloaded assets and externally resolved Go modules. [Release checks](#release-package-verification) |
+| G4 | The [author workflow](authoring.md) and [Harbor source](../examples/harbor.json) exercise the v1 compiler. Six packaged light/dark recipes and separate author examples work in both renderers. The legacy CSS review preserves the source and reports unsupported rules. The source candidate adds scoped window paint, component text and notification roles, capability fallbacks, and per-instance and desktop motion settings for Native library patterns. The product owns page layout and saved stylesheet effects. [Font verification run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47729790732) · [Consumer evidence](g7-consumer-acceptance.md#authored-desktop-notification-paint) |
+| G5 | The [portable desktop paths](components.md#native-desktop-paint-boundaries) and scoped ComboBox are tested through installed consumers. [DezirClip 4331dc44](g7-consumer-acceptance.md#transition-to-v070) migrated the remaining page styles and restricts SDK imports in CI. |
+| G6 | Two runnable [starters](../examples) and compiled guide samples supplement the fixtures. Verify builds the candidate, checks the installed archive and three Go dependency graphs, then retains the exact React archive. The publication workflow verifies immutable tags, downloaded assets and externally resolved Go modules. [Release checks](#release-package-verification) |
 | G7 | The v0.5 and v0.6 migration guides, [consumer migration](library-inventory.md#retirement-status) and [breaking changes](migration-0.7.md) document retirement in v0.7.0. The gallery and 57 historical Native tests remain in verification. Native Narrator button announcements and asynchronous GTK clipboard proxy edits are experimental. The performance measurements below belong to earlier versions. |
 
 The v0.6.1 readback passed in the hosted Ubuntu 24.04 job on its first attempt
@@ -350,9 +399,7 @@ receipt as Actions artifact `16061701718`. [Hosted readback](https://github.com/
 
 The two independent package jobs run on Ubuntu and Windows. Use the release's
 `release-candidate.json` to identify the exact jobs and package bytes. The
-separate live product reports identify their desktop sessions. Runtime
-performance comparisons still require matched desktop runs on the same
-hardware, at the same scale, with the same list and theme fixtures.
+separate live product reports identify their desktop sessions. Performance acceptance was cancelled for this round.
 
 ### v0.5.0 package and list measurements
 

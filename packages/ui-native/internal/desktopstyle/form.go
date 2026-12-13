@@ -115,5 +115,5 @@ func (k Styles) Form() *patterns.Form {
 		HelpHover:           k.widget("helpActive"),
 		HelpText:            k.widget("helpText"),
 		Description:         description, TransitionMs: k.tokens.TransitionMs,
-	}, "", nil)
+	}, "", nil).WithRecipe(k.recipe)
 }

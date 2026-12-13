@@ -63,5 +63,5 @@ func (k Styles) Cards() *patterns.Cards {
 		CompactImageLoading:     k.widget("attachmentImageCompactPending"),
 		CompactImageMissing:     k.widget("attachmentImageCompactMissing"),
 		CompactImageUnavailable: k.widget("attachmentImageCompactUnavailable"),
-	}, patterns.CardHost{})
+	}, patterns.CardHost{}).WithRecipe(k.recipe)
 }

@@ -37,16 +37,28 @@ type InformationCardOptions struct {
 // InformationCard displays metadata with caller-supplied actions.
 func (k *Form) InformationCard(c *ui.Context, options InformationCardOptions) {
 	card := ui.Column().Style(style.AlignSelf(style.Stretch), style.MinWidth(0), style.Gap(8))
-	widgetpaint.Paint(card, k.look.InformationCard).Children(func() {
+	label := func(text string, skin theme.WidgetStyle) ui.Element {
+		if k.recipe != nil {
+			return ui.Text(text).Style(widgetpaint.Typography(skin))
+		}
+		return formText(c, text, skin)
+	}
+	if k.recipe != nil {
+		padding := k.look.InformationCard.Padding
+		k.recipe.PaintCard(c, card, nil, false).Style(style.Padding(padding[0], padding[1:]...))
+	} else {
+		widgetpaint.Paint(card, k.look.InformationCard)
+	}
+	card.Children(func() {
 		ui.Row().Style(style.Width(style.Fill), style.Wrap(true), style.Align(style.Center), style.GapX(10), style.GapY(4)).Children(func() {
-			formText(c, options.Title, k.look.InformationTitle)
-			formText(c, options.Detail, k.look.InformationDetail).Style(style.MinWidth(0))
+			label(options.Title, k.look.InformationTitle)
+			label(options.Detail, k.look.InformationDetail).Style(style.MinWidth(0))
 		})
 		body := k.look.InformationBody
-		formText(c, options.Description, body)
+		label(options.Description, body)
 		ui.Column().Style(style.Width(style.Fill), style.Gap(4)).Children(func() {
 			for _, line := range options.Metadata {
-				formText(c, line, k.look.InformationDetail)
+				label(line, k.look.InformationDetail)
 			}
 		})
 		if options.Actions != nil {

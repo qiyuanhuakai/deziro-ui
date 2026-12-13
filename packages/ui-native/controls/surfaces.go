@@ -20,6 +20,64 @@ func (k Kit) Card(c *ui.Context) ui.Element {
 	return k.surface(c, ui.Column().Role(ui.RoleArticle).Style(style.Padding(12), style.Gap(8)), "card", false)
 }
 
+// PaintCard applies the card surface to a host-sized article or choice.
+func (k Kit) PaintCard(c *ui.Context, card ui.Element, selected func() bool, interactive bool) ui.Element {
+	k.surface(c, card, "card", false)
+	if !interactive && selected == nil {
+		return card
+	}
+	// A card is a surface in schema v1. Indicate interaction with an inset
+	// ring, including on borderless cards, without covering its gradient.
+	return card.Style(style.Dynamic(func() style.Attr {
+		palette := k.Theme(c)
+		var surface paint
+		if k.recipes != nil && !c.Preferences().HighContrast {
+			surface = k.recipes.paint("card", surface, controlState{})
+		}
+		ring := func(width float32, color style.Color) style.Attr {
+			inset := style.BoxShadow{Inset: true, Spread: width, Color: color}
+			if surface.shadow != nil {
+				return style.Shadow(inset, surface.boxShadow(k.recipes))
+			}
+			return style.Shadow(inset)
+		}
+		var rest style.Attr
+		if selected != nil && selected() {
+			rest = ring(2, palette.Accent)
+		} else if interactive {
+			hover := ring(1, palette.Focus)
+			rest = style.Of(style.Hover(hover), style.FocusVisible(hover))
+		}
+		if !interactive {
+			return rest
+		}
+		return style.Of(rest, style.Pressed(ring(3, palette.Accent)))
+	}))
+}
+
+// PaintDialog applies the same material and accessibility fallbacks as Dialog.
+func (k Kit) PaintDialog(c *ui.Context, panel ui.Element) ui.Element {
+	return k.surface(c, panel, "dialog", true)
+}
+
+// DialogTitle inherits the dialog ink and uses the authored heading typography.
+func (k Kit) DialogTitle(c *ui.Context, title string) ui.Element {
+	return ui.Text(title).Style(k.textStyle("dialog"), style.Font(func() string { return k.Theme(c).Font }),
+		style.FontSize(func() float32 { return k.Theme(c).FontSize }))
+}
+
+// SurfaceBorderWidth is the inset used by Card and Dialog, including high contrast.
+func (k Kit) SurfaceBorderWidth(c *ui.Context) float32 {
+	if k.recipes == nil {
+		return 1
+	}
+	width := k.recipes.borderWidth
+	if c.Preferences().HighContrast {
+		width = max(1, width)
+	}
+	return width
+}
+
 // WindowSurface draws a window recipe while preserving a local theme scope.
 // The host still owns the outer window, placement, and content layout.
 func (k Kit) WindowSurface(c *ui.Context) ui.Element {
@@ -51,17 +109,17 @@ func (k Kit) dialog(c *ui.Context, open *ui.Signal[bool], options DialogOptions,
 	DialogView(open, options, func(backdrop, panel ui.Element) {
 		backdrop.Style(style.Background(style.RGBA(0, 0, 0, 0.24)))
 		width := func() float32 { return min(448, max(0, c.Size().Get().Width-24)) }
-		k.surface(c, panel.Style(style.Width(width)), "dialog", true)
+		k.PaintDialog(c, panel.Style(style.Width(width)))
 		contents := ui.Column().Style(style.Padding(16), style.Gap(8))
 		if constrainHeight {
 			contents.Style(style.MaxHeight(func() float32 { return max(0, c.Size().Get().Height-24) }))
 		}
 		contents.Children(func() {
 			if closeLabel == "" {
-				ui.Text(options.Title).Style(k.textStyle("dialog"))
+				k.DialogTitle(c, options.Title)
 			} else {
 				ui.Row().Style(style.Width(style.Fill), style.Align(style.Center), style.Gap(8)).Children(func() {
-					ui.Text(options.Title).Style(style.Grow(1), k.textStyle("dialog"))
+					k.DialogTitle(c, options.Title).Style(style.Grow(1))
 					close := k.Button(c, ButtonOptions{
 						Label: closeLabel, visualLabel: func() string { return "×" },
 					}).Tooltip(closeLabel)
@@ -237,13 +295,10 @@ func (k Kit) surface(c *ui.Context, view ui.Element, component string, backdrop 
 		if component == "window" {
 			appearance.fill = palette.Background
 		}
-		width := float32(1)
+		width := k.SurfaceBorderWidth(c)
 		if book != nil {
-			width = book.borderWidth
 			preferences := c.Preferences()
-			if preferences.HighContrast {
-				width = max(1, width)
-			} else {
+			if !preferences.HighContrast {
 				if backdrop {
 					appearance.fill = tint
 				}

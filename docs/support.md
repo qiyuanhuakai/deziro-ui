@@ -1,0 +1,69 @@
+# Support and evidence
+
+[Component contracts](components.md) · [Author guide](authoring.md) · [Migration](migration-0.7.md) · [Verification commands](verification.md)
+
+## Pick a version
+
+The reading-list starters use [v0.7.2](https://github.com/qiyuanhuakai/deziro-ui/releases/tag/v0.7.2).
+The React release archive and both Go module tags refer to
+[7776753](https://github.com/qiyuanhuakai/deziro-ui/commit/7776753ddf1006259299f29797f990a22e0bf4bc).
+The React asset `deziro-ui-react-0.7.2.tgz` has SHA-256
+`159c65e734ec0f7eddb86396e5a804ac73792c0cf828484b95d9640e327ff839`.
+Use the [release receipt](https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.7.2/release-candidate.json)
+for the exact builds.
+
+| Scope | Available behavior | Evidence boundary |
+| --- | --- | --- |
+| Published 0.7.2 | React 19, MIT Native on MyGo v1.0.0-beta.2, six optional presets, typed desktop entry and separate status label/background roles | The [starters](../examples) pin this version. Native uses the MIT module without a replace directive. |
+| Current source after 0.7.2 | Default ComboBox scope/density, desktop card, dialog and primary paint, checked package guides and starter sources | Consumer jobs install the candidate React archive and use the candidate Go checkout. Those changes require a subsequent release to reach pinned installations. |
+| Historical desktop reports | The specific OS, assistive technology, toolkit and version listed in each report | Use these to identify tested combinations. Repeat a live scenario on the target release before making a new platform claim. |
+
+## Entry stability
+
+| Scope | React | MyGo Native |
+| --- | --- | --- |
+| Supported core | `/controls`, `/patterns`, `/theme`, `/dialog`, `/styles/core.css`. CSS, JSON and ESM support required. | Go 1.27.3 or later. `controls`, `patterns`, `theme`, `desktop`. MIT core, no required preset dependency. |
+| Supported opt-ins | Metadata, compiled recipes, named CSS and helpers in the [export map](../packages/ui-react/package.json). Desktop select variables require explicit desktop appearance. | `searchtext` and optional GPL `ui-presets/recipes` and `ui-presets/recipes/native`. See [license boundaries](../LICENSE.md). |
+| Maintained compatibility | Explicit [legacy desktop styles](../design/web-desktop/README.md), CSS markers, saved user skins and historical comparison gallery. | `presets.Imported`, `CSSStyles`, `csscompat` and typed widget appearances for saved user styles. Preserve the original CSS. |
+| Experimental | Legacy conversion diagnostics and host transparent-window integration. | Narrator button speech, asynchronous GTK clipboard proxy editing, legacy conversion diagnostics and host-specific system materials. |
+| Retired in 0.7.0 | Root import, product pages, `/components/*`, base and wildcard style exports, global loader, `/native-appearance`. | `uikit`, `Preset.Kit()` and showcase-only API. See the [retirement record](library-inventory.md#retirement-status). |
+
+## Platform coverage
+
+| Environment | What is checked | Limit |
+| --- | --- | --- |
+| React in Chromium | Installed archive, nested scopes, overlays inside dialogs, focus, keyboard and composition events, zoom, RTL, theme changes, reduced motion and contrast checks. | Simulated composition cannot confirm a system IME or screen reader. |
+| Windows WebView2 and X11 WebKitGTK | [WebView2 input](webview2-live-acceptance.md) and [WebKitGTK input](webkitgtk-input-acceptance.md) record previous live host scenarios. | Window decorations, system backdrops and shortcut capture belong to the host. |
+| Native software renderer | Independent Go controls and desktop consumers, sampled paint, selection, scrolling, focus and action dispatch. | A software image does not measure GPU performance or establish platform accessibility. |
+| Windows Native | [Live UI Automation report](native-live-verification.md) covers focus, labels and edits. | **Experimental** Narrator read the edit label and window title. In the recorded comparison it omitted the two Native buttons even though UI Automation reported focus. |
+| Linux Native | GTK 4.14+ desktop. [Linux report](native-linux-acceptance.md) covers X11/Wayland scenarios including Orca and IBus. | **Experimental** direct single-line AT-SPI editing was probed. The asynchronous clipboard proxy still has a widget-lifetime constraint. Keep it out of production paths. |
+| macOS, mobile and SSR | No current library acceptance run claimed here. | Verify a real application separately. A platform backend or product build alone cannot certify the component matrix. |
+
+## Fallbacks
+
+* Dialogs and menus prefer authored `opaqueFill`, then `popupFallback`
+  and finally an opaque surface. Use `material="opaque"` or
+  `kit.WithOpaqueOverlays()` when the host cannot provide a backdrop.
+  React also handles missing backdrop CSS support and reduced transparency.
+  Native uses the renderer's preference flags. Blur is local to the
+  surface. System wallpaper and OS window effects are separate.
+* High contrast can replace colors, gradients and shadows with a
+  high-contrast palette. Forced colors and reduced motion have
+  [renderer-specific coverage](verification.md#scoped-recipe-contrast).
+  Supply reduced-motion options on patterns that expose them.
+* The schema rejects unsupported combinations at compile time. Cards
+  permit a gradient and lack backdrop settings. Dialogs accept glass and
+  cannot declare gradients. Native does not combine a window gradient
+  with a frosted backdrop. Host slots and specialized desktop parts
+  retain the boundaries in the [paint table](components.md#native-desktop-paint-boundaries).
+* The library controls editing, navigation, focus and overlays. Host
+  permissions, storage, file operations, search policy and release
+  recovery are application responsibilities.
+
+## Verification scope
+
+The G0 performance baseline and A22 performance comparison were cancelled
+for this round. Older timing samples remain historical. Functional checks
+for bounded rows, pagination, cleanup and retained state still run. See
+[the spec](specs/general-purpose-multitheme-library.md) and
+[current evidence](verification.md#implementation-status).

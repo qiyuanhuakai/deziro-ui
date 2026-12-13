@@ -115,7 +115,7 @@ func (k *Cards) itemCardRichText(_ *ui.Context, options ContentCardOptions, widt
 				case richtext.AlignEnd:
 					align = s.End
 				}
-				row := ui.Spans(spans).Style(widgetpaint.Text(style)).Style(s.Width(s.Percent(100)), s.MinWidth(0),
+				row := ui.Spans(spans).Style(k.contentText(style, options.Muted)).Style(s.Width(s.Percent(100)), s.MinWidth(0),
 					s.TextAlign(align), s.NoWrap(paragraph.Style.CodeBlock)).PassThrough(true)
 				if paragraph.Style.CodeBlock && style.LineHeight > 0 {
 					lines := 1

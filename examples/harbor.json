@@ -1,0 +1,56 @@
+{
+  "format": "deziro-theme",
+  "schemaVersion": 1,
+  "id": "harbor",
+  "revision": "1",
+  "name": "Harbor",
+  "author": "Deziro UI examples",
+  "license": "MIT",
+  "tokens": {
+    "fontFamilies": ["Segoe UI", "Noto Sans", "sans-serif"],
+    "colors": {
+      "background": "#f1f6f5", "surface": "#ffffff", "popup": "#ffffffeb",
+      "text": "#142f37", "muted": "#4f6670", "border": "#81989b",
+      "accent": { "ref": "tide" }, "onAccent": "#ffffff", "focus": "#056667",
+      "selected": "#cceee7", "success": "#0e7250", "warning": "#80501a", "danger": "#a53838",
+      "tide": "#006760", "tideHover": "#005752", "tideDown": "#04423e",
+      "panelBorder": "#c7d9d7", "popupFallback": { "ref": "surface" }
+    },
+    "lengths": {
+      "radius": { "value": 8, "unit": "dip" },
+      "panelCorner": { "value": 16, "unit": "dip" },
+      "blur": { "value": 12, "unit": "dip" },
+      "borderWidth": { "value": 1, "unit": "dip" },
+      "controlHeight": { "value": 36, "unit": "dip" },
+      "controlPadding": { "value": 12, "unit": "dip" },
+      "fontSize": { "value": 15, "unit": "dip" }
+    },
+    "typography": { "label": { "weight": 600, "lineHeight": 1.35 } }
+  },
+  "modes": {
+    "light": {},
+    "dark": {
+      "colors": {
+        "background": "#10232b", "surface": "#19333c", "popup": "#19333cf2",
+        "text": "#ecf8f5", "muted": "#afc8cd", "border": "#77969b",
+        "tide": "#75e3c9", "tideHover": "#9cefdc", "tideDown": "#57caaf",
+        "onAccent": "#10232b", "focus": "#8debd6", "selected": "#29545b",
+        "panelBorder": "#35545d", "success": "#83eabd", "warning": "#ffd898", "danger": "#ffadac"
+      }
+    }
+  },
+  "recipes": {
+    "card": { "default": { "fill": "surface", "radius": "panelCorner", "border": "panelBorder" } },
+    "dialog": { "default": { "fill": "popup", "radius": "panelCorner", "typography": "label", "opaqueFill": "popupFallback" } },
+    "menu": { "default": { "fill": "popup", "opaqueFill": "popupFallback" } },
+    "menuItem": { "hover": { "fill": "selected" } },
+    "field": { "default": { "fill": "surface" }, "invalid": { "border": "danger" } },
+    "button": { "hover": { "fill": "selected" } },
+    "primaryButton": {
+      "default": { "fill": "accent", "text": "onAccent", "border": "accent", "typography": "label" },
+      "hover": { "fill": "tideHover" },
+      "pressed": { "fill": "tideDown" },
+      "disabled": { "fill": "surface", "text": "muted", "border": "panelBorder" }
+    }
+  }
+}

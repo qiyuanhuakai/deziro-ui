@@ -10,6 +10,7 @@ import (
 
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/glyphs"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/widgetpaint"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
@@ -23,7 +24,10 @@ var (
 
 // Form paints sections, an optional navigation rail and field rows. It does
 // not own the active page, expanded values, scrolling or content lifecycle.
-type Form struct{ look theme.FormAppearance }
+type Form struct {
+	recipe *controls.Kit
+	look   theme.FormAppearance
+}
 
 // NewForm binds font and live material opacity to this form only.
 func NewForm(appearance theme.FormAppearance, font string, opacity func() int) *Form {
@@ -378,4 +382,15 @@ func (k *Form) helpButton(_ *ui.Context, label string, open *ui.Signal[bool]) {
 	widgetpaint.Paint(control, normal).Children(func() {
 		ui.Icon(helpGlyph).Style(s.Width(15), s.Height(15), s.TextColor(widgetpaint.Color(normal.Text))).PassThrough(true)
 	})
+}
+
+// WithRecipe binds the scoped paint to a copy, retaining the host layout.
+// A nil kit keeps the widget catalog in charge of all paint.
+func (k *Form) WithRecipe(kit *controls.Kit) *Form {
+	if k.recipe == kit {
+		return k
+	}
+	bound := *k
+	bound.recipe = kit
+	return &bound
 }

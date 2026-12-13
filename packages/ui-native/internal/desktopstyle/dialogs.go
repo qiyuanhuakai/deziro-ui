@@ -65,5 +65,5 @@ func (k Styles) Dialogs() *patterns.Dialogs {
 	if _, ok := k.widgets["backupSubmitDisabled"]; !ok {
 		scroll.SubmitDisabled = scroll.Submit
 	}
-	return patterns.NewDialogs(look, scroll, "", nil)
+	return patterns.NewDialogs(look, scroll, "", nil).WithRecipe(k.recipe)
 }

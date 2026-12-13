@@ -1,5 +1,21 @@
 # Deziro React components
 
+[Component contracts](https://github.com/qiyuanhuakai/deziro-ui/blob/main/docs/components.md) · [Runnable starter](https://github.com/qiyuanhuakai/deziro-ui/tree/main/examples/react) · [Author a theme](https://github.com/qiyuanhuakai/deziro-ui/blob/main/docs/authoring.md) · [Support](https://github.com/qiyuanhuakai/deziro-ui/blob/main/docs/support.md)
+
+## First view
+
+Use React 19 and a bundler that handles ESM, JSON and CSS imports.
+From an existing React project, install the pinned public archive.
+
+```sh
+pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.7.2/deziro-ui-react-0.7.2.tgz
+```
+
+Use `/controls` for individual controls, `/patterns` for assembled views
+and `/theme` for a local scope. Import `/styles/core.css` once. The
+package has no default root entry. With TypeScript, enable
+`resolveJsonModule` and the `react-jsx` transform.
+
 Components receive their state and actions through props. Applications supply
 their own host bindings and data. Start with a scope and a recipe. The package
 includes authored light and dark recipes for
@@ -7,13 +23,24 @@ Retro, Mica, Acrylic, FlatWhite, Liquid Glass and Sci-Fi.
 
 ```tsx
 import "@deziro/ui-react/styles/core.css";
-import { Button } from "@deziro/ui-react/controls";
+import { useState } from "react";
+import { Button, ComboBox, Field } from "@deziro/ui-react/controls";
+import { Card } from "@deziro/ui-react/patterns";
 import { ThemeRoot } from "@deziro/ui-react/theme";
 import liquidGlass from "@deziro/ui-react/recipes/liquid-glass.json";
 
-<ThemeRoot theme={{ ...liquidGlass.modes.dark, mode: "dark" }}>
-  <Button tone="primary">Save</Button>
-</ThemeRoot>;
+export function Project({ save }: { save: (name: string, stage: string) => void }) {
+  const [name, setName] = useState("");
+  const [stage, setStage] = useState("draft");
+  return <ThemeRoot theme={{ ...liquidGlass.modes.dark, mode: "dark" }}>
+    <Card>
+      <Field label="Project name" value={name} onChange={event => setName(event.target.value)} />
+      <ComboBox label="Stage" value={stage} onChange={setStage} emptyMessage="No stages"
+        options={[{ value: "draft", label: "Draft" }, { value: "ready", label: "Ready" }]} />
+      <Button tone="primary" disabled={!name.trim()} onClick={() => save(name, stage)}>Save</Button>
+    </Card>
+  </ThemeRoot>;
+}
 ```
 
 The recipe export IDs are `retro`, `mica`, `acrylic`, `macos` (FlatWhite),
@@ -23,6 +50,8 @@ Import `BUILTIN_THEMES` and `isBuiltinTheme` from
 CSS loader. The `@deziro/ui-react/themes` entry exports the same metadata.
 See the [v0.7 migration guide](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.7.0/docs/migration-0.7.md)
 for the removed root, page and stylesheet imports.
+
+## Optional host styles
 
 For an optional reset, import `@deziro/ui-react/styles/reset.css` and set
 `data-deziro-reset` on an explicitly owned container. That subtree uses
@@ -36,13 +65,13 @@ A desktop document can opt into the built-in semantic colors, default fonts
 and control radius with `@deziro/ui-react/styles/preset-semantic.css`. Set
 `data-deziro-preset-semantic` to the selected recipe ID on the document
 root. Toggle the existing `dark-mode` class there for dark appearance.
-The [semantic palette](../../design/web-semantic-appearance.json) is also
+The [semantic palette](https://github.com/qiyuanhuakai/deziro-ui/blob/main/design/web-semantic-appearance.json) is also
 the author source for the original CSS compatibility entries. The palette
 expects the host or shell to supply layout and window material.
 
 Opt into built-in scrollbar colors and Liquid Glass material with
 `@deziro/ui-react/styles/preset-scrollbar.css` using the same document marker
-and light/dark class. The [scrollbar appearance](../../design/web-scrollbar-appearance.json)
+and light/dark class. The [scrollbar appearance](https://github.com/qiyuanhuakai/deziro-ui/blob/main/design/web-scrollbar-appearance.json)
 also supplies the WebKit thumb, hover and track paint in the compatibility
 theme. Load this preset after the generic scrollbar stylesheet so it can set
 the theme's default thumb color while individual views keep their own scrollbar
@@ -64,6 +93,8 @@ Opt into capability report and disabled fieldset styles with
 or nearest theme supplies the colors. The host supplies the labels, platform
 state and native fieldset behavior.
 
+## Inputs, menus and media
+
 `Field` applies the scoped defaults for a labelled input. Use `FieldView`
 when your form supplies the layout classes or an adjacent action, such as a
 file picker. The shared field still associates its label, description and
@@ -78,7 +109,7 @@ and add `deziro-field-paint` to their chosen inputs. The stylesheet supplies
 field paint and interaction states without loading overlays or pattern layout.
 
 Hosts migrating existing document CSS can keep the [explicit legacy
-adapter](../../docs/legacy-theme-migration.md) while replacing their
+adapter](https://github.com/qiyuanhuakai/deziro-ui/blob/main/docs/legacy-theme-migration.md) while replacing their
 global theme loading and product-specific components.
 
 `CharacterGrid` in `patterns` displays caller-supplied Unicode characters
@@ -112,7 +143,7 @@ with `data-deziro-preset-menu`. Keep the menu and submenu in that scope's
 overlay host. The selected preset supplies the radius, layered shadow and,
 where supported, glass tint. Use the ordinary recipe path for custom themes.
 The preset stylesheet is generated from
-[Web menu appearance](../../design/web-menu-appearance.json).
+[Web menu appearance](https://github.com/qiyuanhuakai/deziro-ui/blob/main/design/web-menu-appearance.json).
 
 For a fixed set of values, `Select` renders a labelled button and opens a
 listbox in the same overlay host. It accepts disabled options and restores
@@ -123,8 +154,9 @@ opt in to its select variables with `appearance="desktop"` and
 Import `@deziro/ui-react/styles/preset-select.css` and set
 `data-deziro-preset-select` to a built-in recipe ID and `data-mode` to
 `light` or `dark` on the view containing the controls and their overlay
-host. The [authored select palette](../../design/web-select-appearance.json)
-supplies paint for both `Select` and searchable `ComboBox`. Use
+host. The [authored select palette](https://github.com/qiyuanhuakai/deziro-ui/blob/main/design/web-select-appearance.json)
+supplies paint to `Select` and searchable `ComboBox` when each opts in
+with `appearance="desktop"`. Use
 `--deziro-select-text`, `--deziro-select-muted`, `--deziro-select-accent`
 and `--deziro-select-opacity` to bind the palette to host appearance tokens.
 Opacity is a fraction from zero to one.
@@ -133,7 +165,7 @@ Hosts that render a settings section card or navigation rail can import
 `@deziro/ui-react/styles/preset-settings.css` and provide the preset ID
 through `data-deziro-preset-settings` on the view. Set `data-mode` and
 `--settings-opacity` on that view. The
-[settings appearance source](../../design/web-settings-appearance.json)
+[settings appearance source](https://github.com/qiyuanhuakai/deziro-ui/blob/main/design/web-settings-appearance.json)
 provides the card, heading, type and rail variables. The host owns the
 disclosure state, route, layout and controls inside the sections.
 
@@ -141,8 +173,13 @@ disclosure state, route, layout and controls inside the sections.
 options. It matches each option's label and value with the packaged fuzzy
 index, which is created on the first search. An option can set `fontFamily`
 to preview a typeface. Supply a localized `emptyMessage` for unmatched
-queries. The popup stays with the nearest theme or dialog. Desktop hosts
-can set `appearance="desktop"` to use their existing select styles.
+queries. The popup stays with the nearest theme or dialog. The default
+control, panel and options use `field`, `menu` and `menuItem`. Their sizes
+follow the current scope. Pass `invalid` and `aria-errormessage` for
+validation. The scoped ComboBox fixes are newer than v0.7.2. Desktop
+hosts can set `appearance="desktop"` to use their existing select styles.
+
+## Cards, feedback and shortcuts
 
 `ItemCard` from `@deziro/ui-react/patterns` lays out display content. Use
 `ItemCardMeta` for the heading, optional icon, actions, status, and detail.
@@ -161,15 +198,31 @@ adapts to its available width and supports compact and expanded views.
 notifications in the current theme. Give each notification a stable ID.
 Progress values range from zero to one. Supply a localized `dismissLabel`
 and an `onDismiss` callback for errors. Your application schedules expiry
-and positions each stack. Existing desktop themes can use
-`appearance="desktop"` with the `toast.css` and `progress-toast.css` files
-from the package's component styles.
+and positions each stack. The components import the scoped notification
+stylesheet automatically. `appearance="desktop"` emits the legacy class
+names for applications supplying their own desktop styles.
 
 `ShortcutKeys` and `ShortcutRemove` from `patterns` use
 `@deziro/ui-react/styles/components/shortcut-keys.css`. Supply display-ready
 key names and a localized remove label. The application handles recording,
-validation and persistence. Existing `HotkeyBinding` and `HotkeyList`
-consumers can opt into these styles with `appearance="scoped"`.
+validation and persistence. Map multiple bindings to these primitives
+with stable React keys.
+
+```tsx
+import "@deziro/ui-react/styles/core.css";
+import "@deziro/ui-react/styles/components/shortcut-keys.css";
+import { ProgressToastStack, ShortcutKeys, ShortcutRemove, ToastStack } from "@deziro/ui-react/patterns";
+
+export function Feedback({ remove, dismiss }: { remove: () => void; dismiss: (id: string) => void }) {
+  return <>
+    <ShortcutKeys keys={["Ctrl", "S"]} />
+    <ShortcutRemove label="Remove save shortcut" onClick={remove} />
+    <ToastStack toasts={[{ id: "ready", msg: "Ready" }]} />
+    <ProgressToastStack toasts={[{ id: "sync", status: "running", message: "Sync", progress: 0.5 }]}
+      dismissLabel="Dismiss" onDismiss={dismiss} />
+  </>;
+}
+```
 
 `StatusActions` renders a status badge by default. Use `variant="message"`
 for plain text, `leading` for controls before the status, and children
@@ -195,4 +248,6 @@ Choosing the current value leaves the selection alone. Use a `null`
 value when the group has no current choice. Desktop callers that load
 the older settings stylesheet can use `appearance="desktop"`.
 
-The gallery under showcase uses synthetic data. Run the development server and open the gallery path with theme, mode, fixture and state query parameters to see one component state.
+The [showcase](https://github.com/qiyuanhuakai/deziro-ui/tree/main/packages/ui-react/showcase) uses synthetic data.
+Run `pnpm dev` in a repository checkout. The component catalog opens first.
+The migration gallery accepts `fixture`, `theme`, `mode` and `state` query parameters.

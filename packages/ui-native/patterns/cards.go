@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/widgetpaint"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
@@ -17,7 +18,10 @@ type CardHost struct {
 }
 
 // Cards shares one appearance across all visible items in a list.
-type Cards struct{ look theme.CardAppearance }
+type Cards struct {
+	recipe *controls.Kit
+	look   theme.CardAppearance
+}
 
 func NewCards(a theme.CardAppearance, host CardHost) *Cards {
 	font, mono := strings.TrimSpace(host.InterfaceFont), strings.TrimSpace(host.MonospaceFont)
@@ -117,4 +121,15 @@ func CardToolbarActions(actions []ToolbarAction) []StyledCardAction {
 		}
 	}
 	return result
+}
+
+// WithRecipe binds the scoped paint to a copy, retaining the host layout.
+// A nil kit keeps the widget catalog in charge of all paint.
+func (k *Cards) WithRecipe(kit *controls.Kit) *Cards {
+	if k.recipe == kit {
+		return k
+	}
+	bound := *k
+	bound.recipe = kit
+	return &bound
 }

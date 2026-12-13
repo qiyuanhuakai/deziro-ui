@@ -6,6 +6,8 @@ import { ThemeRoot, WindowSurface, type ResolvedTheme } from "@deziro/ui-react/t
 import { BUILTIN_THEMES, isBuiltinTheme } from "@deziro/ui-react/theme-ids";
 import * as metadata from "@deziro/ui-react/themes";
 import switchyard from "./switchyard.json";
+import station from "./station.json";
+import "@deziro/ui-react/styles/preset-select.css";
 import plain from "./plain.json";
 import migrated from "./legacy-rail-sample.json";
 import flatWhite from "@deziro/ui-react/recipes/macos.json";
@@ -387,6 +389,34 @@ function ProjectExport() {
   </ThemeRoot>;
 }
 
+// Poison the surrounding select variables with an opt-in desktop preset.
+// A local default ComboBox must track Field, including in its portal.
+function ScopedQueues() {
+  const [value, setValue] = useState("todo");
+  const [compact, setCompact] = useState(false);
+  const [dark, setDark] = useState(false);
+  const mode = dark ? "dark" : "light";
+  const common = { emptyMessage: "No stages", options: queueOptions, value, onChange: setValue };
+  return <section aria-label="Nested queues" data-deziro-preset-select="retro" onKeyDown={event => {
+    if (event.key === "F4") {
+      event.preventDefault();
+      setDark(value => !value);
+    }
+  }}>
+    <ThemeRoot theme={{ ...station.modes[mode], mode }} material={dark ? "opaque" : "auto"}
+      overrides={{ controlHeight: 48, controlPadding: 18, fontSize: 18, letterSpacing: 1 }}
+      density={compact ? "compact" : "comfortable"}>
+      <Button onClick={() => setCompact(value => !value)}>Change queue density</Button>
+      <Field label="Stage name" defaultValue="Active" />
+      <ComboBox {...common} label="Scoped queue" />
+      <ComboBox {...common} label="Invalid queue" invalid aria-errormessage="queue-error" />
+      <p id="queue-error">This stage is already closed</p>
+      <ComboBox {...common} label="Disabled queue" disabled />
+      <ComboBox {...common} label="Preset queue" appearance="desktop" />
+    </ThemeRoot>
+  </section>;
+}
+
 function ProjectFileCard() {
   const [saved, setSaved] = useState(false);
   return <ItemCard role="article" aria-label="Budget file" selected={saved} compact>
@@ -399,7 +429,7 @@ function ProjectFileCard() {
 }
 
 createRoot(document.getElementById("list-root")!).render(
-  <ThemeRoot theme={paper}><FileShelf /><FilePages /><FileActions /><FilePicker /><FileIndexStatus /><ProjectExport /><ProjectFileCard /><FileShortcut /></ThemeRoot>,
+  <ThemeRoot theme={paper}><FileShelf /><FilePages /><FileActions /><FilePicker /><FileIndexStatus /><ProjectExport /><ProjectFileCard /><FileShortcut /><ScopedQueues /></ThemeRoot>,
 );
 
 function FileShortcut() {

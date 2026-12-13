@@ -2,6 +2,8 @@
 
 | Path | License |
 | --- | --- |
+| `examples/react/` excluding theme data | [GNU GPL version 3](packages/ui-react/LICENSE) |
+| `examples/native/`, `examples/harbor.json` and both compiled Harbor copies | [MIT](packages/ui-native/LICENSE) |
 | `packages/ui-react/` | [GNU GPL version 3](packages/ui-react/LICENSE) |
 | `packages/ui-native/` | [MIT](packages/ui-native/LICENSE) |
 | `packages/ui-presets/` | [GNU GPL version 3](packages/ui-presets/LICENSE) |

@@ -145,7 +145,12 @@ func FieldPadding(style theme.WidgetStyle) s.Attr {
 }
 
 func Text(style theme.WidgetStyle) s.Attr {
-	attrs := s.Of(s.TextColor(Color(style.Text)), s.Font(style.Font), s.FontSize(style.Size),
+	return s.Of(s.TextColor(Color(style.Text)), Typography(style))
+}
+
+// Typography keeps the surrounding surface's inherited text color.
+func Typography(style theme.WidgetStyle) s.Attr {
+	attrs := s.Of(s.Font(style.Font), s.FontSize(style.Size),
 		s.FontWeight(s.Weight(style.Weight)), s.LetterSpacing(style.LetterSpacing))
 	if style.LineHeight > 0 {
 		return s.Of(attrs, s.LineHeight(style.LineHeight))

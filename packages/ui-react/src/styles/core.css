@@ -52,6 +52,7 @@
 }
 
 .deziro-dialog,
+.deziro-combo-box__menu,
 .deziro-choice-popup,
 .deziro-card,
 .deziro-window-surface {
@@ -132,6 +133,7 @@
 .deziro-item-card-image-pending { min-block-size: 2rem; background: var(--deziro-background, #f2f3f4); }
 
 .deziro-dialog,
+.deziro-combo-box__menu,
 .deziro-choice-popup {
   background: var(--deziro-recipe-material-fallback, var(--deziro-material-fallback,
     var(--deziro-recipe-default-fill, var(--deziro-popup, #fff))));
@@ -146,6 +148,7 @@
 
 @supports not (backdrop-filter: blur(1px)) {
   .deziro-dialog,
+  .deziro-combo-box__menu,
   .deziro-choice-popup {
     background: var(--deziro-recipe-opaque-fill, var(--deziro-popup-fallback, #fff));
   }
@@ -156,6 +159,7 @@
 
 @media (prefers-reduced-transparency: reduce) {
   .deziro-dialog,
+  .deziro-combo-box__menu,
   .deziro-choice-popup {
     background: var(--deziro-recipe-opaque-fill, var(--deziro-popup-fallback, #fff));
     backdrop-filter: none;
@@ -222,6 +226,7 @@
   box-shadow: inset 0 0 0 var(--deziro-border-width, 1px) var(--deziro-paint-disabled-border, var(--deziro-paint-pressed-border,
     var(--deziro-paint-hover-border, var(--deziro-paint-selected-border, var(--deziro-recipe-default-border, transparent)))));
   font: inherit;
+  letter-spacing: inherit;
   text-align: start;
   cursor: pointer;
   overflow-wrap: anywhere;
@@ -238,25 +243,26 @@
   transform: rotate(180deg);
 }
 
-.deziro-choice-item[aria-selected="true"] {
+.deziro-choice-item:is([aria-selected="true"], .deziro-combo-box__option--is-selected) {
   --deziro-paint-selected-fill: var(--deziro-recipe-selected-fill, var(--deziro-selected, #dce8fb));
   --deziro-paint-selected-text: var(--deziro-recipe-selected-text);
   --deziro-paint-selected-border: var(--deziro-recipe-selected-border);
 }
 
-.deziro-choice-item:not(:disabled):is(:hover, :focus-visible, [aria-expanded="true"]) {
+.deziro-choice-item:not(:disabled):not([aria-disabled="true"]):is(:hover, :focus-visible, [aria-expanded="true"], .deziro-combo-box__option--is-focused) {
   --deziro-paint-hover-fill: var(--deziro-recipe-hover-fill, var(--deziro-paint-selected-fill, var(--deziro-selected, #dce8fb)));
   --deziro-paint-hover-text: var(--deziro-recipe-hover-text);
   --deziro-paint-hover-border: var(--deziro-recipe-hover-border);
 }
 
-.deziro-choice-item:not(:disabled):active {
+.deziro-choice-item:not(:disabled):not([aria-disabled="true"]):active {
   --deziro-paint-pressed-fill: var(--deziro-recipe-pressed-fill);
   --deziro-paint-pressed-text: var(--deziro-recipe-pressed-text);
   --deziro-paint-pressed-border: var(--deziro-recipe-pressed-border);
 }
 
-.deziro-choice-item:disabled {
+.deziro-choice-item:disabled,
+.deziro-choice-item[aria-disabled="true"] {
   --deziro-paint-disabled-fill: var(--deziro-recipe-disabled-fill);
   --deziro-paint-disabled-text: var(--deziro-recipe-disabled-text);
   --deziro-paint-disabled-border: var(--deziro-recipe-disabled-border);
@@ -328,6 +334,7 @@
 @media (forced-colors: active) {
   .deziro-window-surface,
   .deziro-dialog,
+  .deziro-combo-box__menu,
   .deziro-choice-popup {
     background: Canvas;
     color: CanvasText;
@@ -335,7 +342,7 @@
     box-shadow: none;
     backdrop-filter: none;
   }
-  .deziro-choice-item[aria-selected="true"] {
+  .deziro-choice-item:is([aria-selected="true"], .deziro-combo-box__option--is-selected) {
     outline: 1px solid Highlight;
     outline-offset: -1px;
   }

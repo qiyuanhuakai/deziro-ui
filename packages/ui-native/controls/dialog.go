@@ -76,8 +76,7 @@ func (k Kit) Confirmation(c *ui.Context, open *ui.Signal[bool], options Confirma
 	k.dialog(c, open, options.DialogOptions, options.CloseLabel, true, func() {
 		ui.ScrollView().Style(style.Width(style.Fill), style.MinHeight(0), style.Shrink(1)).Children(func() {
 			ui.Text(options.Message).Style(style.Width(style.Fill), style.Wrap(true),
-				style.Font(func() string { return k.Theme(c).Font }),
-				style.TextColor(func() style.Color { return k.Theme(c).Text }))
+				style.Font(func() string { return k.Theme(c).Font }))
 		})
 		DialogActions(DialogActionsOptions{
 			CancelLabel: options.CancelLabel, ConfirmLabel: options.ConfirmLabel,

@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 export async function verifyReactScopes(page, baseURL) {
   const origin = new URL(baseURL);
   await page.goto(new URL("/scope.html", origin).href);
+  await verifyScopedComboBox(page);
+  await page.evaluate(() => window.scrollTo(0, 0));
   const button = name => page.getByRole("button", { name, exact: true });
   const background = target => target.evaluate(element => getComputedStyle(element).backgroundColor);
   assert.equal(await page.locator("body").evaluate(body => getComputedStyle(body).margin), "8px");
@@ -656,4 +658,67 @@ async function verifyVirtualLists(page, button) {
   assert.equal(await status.textContent(), "Index is ready");
   assert.equal(await refresh.isDisabled(), true);
   console.log("Verified the packed file index status and keyboard action");
+}
+
+async function verifyScopedComboBox(page) {
+  const group = page.getByRole("region", { name: "Nested queues" });
+  const queue = name => group.getByRole("combobox", { name });
+  const input = queue("Scoped queue");
+  const frame = name => queue(name).locator("xpath=ancestor::*[contains(@class,'__control')][1]");
+  const control = frame("Scoped queue");
+  const field = group.getByRole("textbox", { name: "Stage name" });
+  const css = (node, ...keys) => node.evaluate((element, keys) => {
+    const style = getComputedStyle(element);
+    return keys.map(key => style[key]);
+  }, keys);
+  const comparison = ["minHeight", "paddingInlineStart", "fontFamily", "fontWeight", "fontSize", "lineHeight",
+    "letterSpacing", "backgroundColor", "color", "borderTopWidth", "borderTopColor", "borderRadius", "boxShadow"];
+  await group.scrollIntoViewIfNeeded();
+  await page.mouse.move(1, 1);
+  assert.deepEqual(await css(control, ...comparison), await css(field, ...comparison));
+  assert.deepEqual(await css(control, "minHeight", "fontSize", "fontWeight", "paddingInlineStart", "borderRadius",
+    "color", "backgroundColor"), ["48px", "18px", "600", "18px", "18px", "rgb(82, 21, 59)", "rgb(255, 243, 182)"]);
+  assert.deepEqual(await css(control.locator(".deziro-combo-box__single-value"), "color", "fontSize"),
+    ["rgb(82, 21, 59)", "18px"]);
+  assert.deepEqual(await css(frame("Invalid queue"), "borderTopColor"), ["rgb(173, 36, 73)"]);
+  assert.equal(await queue("Invalid queue").getAttribute("aria-errormessage"), "queue-error");
+  assert.equal(await queue("Disabled queue").isDisabled(), true);
+  assert.deepEqual(await css(frame("Disabled queue"), "backgroundColor", "color"),
+    ["rgb(205, 219, 211)", "rgb(71, 101, 87)"]);
+  assert.deepEqual(await css(frame("Preset queue"), "minHeight", "borderRadius", "fontSize", "backgroundColor"),
+    ["34px", "0px", "12px", "rgb(255, 255, 255)"]);
+  await group.getByRole("button", { name: "Change queue density" }).click();
+  assert.deepEqual(await css(control, ...comparison), await css(field, ...comparison));
+  assert.deepEqual(await css(control, "minHeight", "paddingInlineStart"), ["40px", "12px"]);
+  await control.hover();
+  assert.deepEqual(await css(control, "borderTopColor"), ["rgb(38, 62, 188)"]);
+  await page.mouse.down();
+  assert.deepEqual(await css(control, "backgroundColor"), ["rgb(148, 228, 250)"]);
+  await page.mouse.up();
+  await input.press("ArrowDown");
+  const list = group.getByRole("listbox");
+  await list.waitFor();
+  const menu = list.locator("..");
+  const option = name => list.getByRole("option", { name });
+  assert.deepEqual(await css(menu, "borderRadius", "backdropFilter", "backgroundColor"),
+    ["18px", "blur(10px)", "rgba(238, 255, 245, 0.5)"]);
+  assert.deepEqual(await css(option("Blocked"), "fontSize", "fontWeight", "minHeight", "color"),
+    ["18px", "600", "40px", "rgb(71, 101, 87)"]);
+  assert.deepEqual(await css(option("To do"), "backgroundColor"), ["rgb(179, 194, 238)"]);
+  await option("In progress").hover();
+  assert.deepEqual(await css(option("In progress"), "backgroundColor"), ["rgb(198, 223, 182)"]);
+  await input.fill("progres");
+  await input.press("F4");
+  assert.equal(await input.inputValue(), "progres");
+  assert.equal(await input.evaluate(node => node === document.activeElement), true);
+  assert.equal(await list.getByRole("option").count(), 1);
+  assert.deepEqual(await css(menu, "backgroundColor", "backdropFilter"), ["rgb(251, 235, 207)", "blur(0px)"]);
+  assert.deepEqual(await css(option("In progress"), "backgroundColor"), ["rgb(49, 94, 64)"]);
+  await input.press("Enter");
+  assert.equal(await control.textContent(), "In progress");
+  await queue("Preset queue").press("ArrowDown");
+  assert.deepEqual(await css(list.locator(".."), "backgroundColor", "boxShadow"),
+    ["rgb(255, 255, 255)", "rgb(26, 26, 26) 4px 4px 0px 0px"]);
+  await queue("Preset queue").press("Escape");
+  console.log("Verified nested ComboBox density, state recipes, live menu switch, input focus and opt-in desktop styles");
 }

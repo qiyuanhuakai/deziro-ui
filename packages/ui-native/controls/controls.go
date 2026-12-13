@@ -156,6 +156,7 @@ type ButtonOptions struct {
 	Busy        bool
 	Disabled    bool
 	Invalid     bool
+	selected    bool
 	visualLabel func() string
 }
 
@@ -169,6 +170,21 @@ func (k Kit) styleButton(c *ui.Context, button ui.Element, options ButtonOptions
 }
 
 func (k Kit) styleButtonPart(c *ui.Context, button ui.Element, options ButtonOptions, disabled, tab bool, active func() bool) ui.Element {
+	return k.paintButtonPart(c, button.Disabled(disabled), options, tab, active)
+}
+
+// PaintCommand styles an existing command without replacing a live Disabled
+// binding, key, focus request or handlers supplied by a composite control.
+func (k Kit) PaintCommand(c *ui.Context, button ui.Element, options CommandOptions) ui.Element {
+	if options.Disabled {
+		button.Disabled(true)
+	}
+	return k.paintButtonPart(c, button, ButtonOptions{
+		Label: options.Label, Primary: options.Primary, selected: options.Selected,
+	}, false, nil)
+}
+
+func (k Kit) paintButtonPart(c *ui.Context, button ui.Element, options ButtonOptions, tab bool, active func() bool) ui.Element {
 	height, padding := k.controlDimensions()
 	if tab && k.recipes != nil {
 		if k.recipes.tabHeight > 0 {
@@ -178,42 +194,47 @@ func (k Kit) styleButtonPart(c *ui.Context, button ui.Element, options ButtonOpt
 			}
 		}
 	}
-	button.Label(options.Label).Disabled(disabled).FocusRing(true).
+	componentFor := func(primary bool) string {
+		if tab && k.recipes != nil && k.recipes.components["tab"] != nil {
+			return "tab"
+		}
+		if primary {
+			return "primaryButton"
+		}
+		return "button"
+	}
+	component := componentFor(options.Primary)
+	// MyGo normally dims the whole disabled subtree. An explicit disabled
+	// paint already makes that distinction and must keep its authored ink.
+	if k.recipes != nil && !tab {
+		off := k.recipes.components[component]["disabled"]
+		if off.Fill != "" || off.Text != "" || off.Gradient != nil {
+			button.DimDisabled(false)
+		}
+	}
+	button.Label(options.Label).FocusRing(true).
 		Style(style.Height(height), style.PaddingX(padding), style.Align(style.Center), style.Justify(style.Center),
 			style.Cursor(style.CursorPointer), style.Disabled(style.Cursor(style.CursorDefault)),
 			style.Dynamic(func() style.Attr {
 				palette := k.Theme(c)
 				contrast := k.recipes != nil && c.Preferences().HighContrast
 				primary := options.Primary || active != nil && active()
-				component := "button"
-				if primary {
-					component = "primaryButton"
-				}
-				if tab && k.recipes != nil && k.recipes.components["tab"] != nil {
-					component = "tab"
-				}
-				state := controlState{selected: component == "tab" && primary, invalid: options.Invalid}
+				component := componentFor(primary)
+				state := controlState{selected: options.selected || component == "tab" && primary, invalid: options.Invalid}
 				return style.Of(style.Radius(k.componentRadius(component, palette.Radius)),
 					interactivePaint(state, func(state controlState) style.Attr {
 						return k.buttonPaint(palette, component, primary, tab, contrast, state)
 					}))
 			}))
 	button.Children(func() {
-		component := "button"
-		if options.Primary {
-			component = "primaryButton"
-		}
-		if tab && k.recipes != nil && k.recipes.components["tab"] != nil {
-			component = "tab"
-		}
 		label := ui.Text(func() string {
 			if options.visualLabel != nil {
 				return options.visualLabel()
 			}
 			return options.Label
 		}).Style(k.textStyle(component)).PassThrough(true)
-		if tab {
-			label.Style(style.Font(func() string { return k.Theme(c).Font }))
+		if tab || k.recipes != nil {
+			label.Style(style.Font(func() string { return k.Theme(c).Font }), style.FontSize(func() float32 { return k.Theme(c).FontSize }))
 		}
 	})
 	return button
@@ -223,8 +244,14 @@ func (k Kit) buttonPaint(palette *ui.Theme, component string, primary, tab, cont
 	fill, text := palette.Surface, palette.Text
 	if primary {
 		fill, text = palette.Accent, palette.AccentText
+	} else if state.selected {
+		fill = palette.Selection
 	}
 	switch {
+	case contrast && (primary || state.selected):
+		// Muted text is the same color as the high-contrast accent. Keep
+		// the pair together even when an action becomes busy or disabled.
+		fill, text = palette.Accent, palette.AccentText
 	case state.disabled:
 		text = palette.TextMuted
 	case state.pressed:

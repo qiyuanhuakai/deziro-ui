@@ -127,6 +127,7 @@ func verifyRecipe() {
 	}
 	fmt.Println("Verified generated light, dark, hover, pressed and invalid paint in the Native consumer")
 	verifyRecipeSurfaces(kit)
+	verifyDesktopRecipes()
 	verifyPlainRecipe()
 	verifyMigratedRecipe()
 	verifyBuiltinRecipe("macos", "FlatWhite", color.RGBA{10, 132, 255, 255},
@@ -425,8 +426,9 @@ func verifySciFiGradient() {
 	view.MoveTo(ui.Point{X: primary.X + primary.W/2, Y: primary.Y + primary.H/2})
 	checkGradient("hovered primary", primary, false)
 	view.MoveTo(ui.Point{X: disabled.X + disabled.W/2, Y: disabled.Y + disabled.H/2})
-	// MyGo blends disabled controls with the white tester surface.
-	if start, end := sample(disabled); start != end || start != (color.RGBA{238, 247, 255, 255}) {
+	// Disabled paint already defines its own fill and text. A second layer
+	// of automatic dimming would turn the authored #deefff into #eef7ff.
+	if start, end := sample(disabled); start != end || start != rgb("#deefff") {
 		panic(fmt.Sprintf("disabled Sci-Fi button drew %v to %v", start, end))
 	}
 	x, y := regular.X+regular.W/2, regular.Y+regular.H/2

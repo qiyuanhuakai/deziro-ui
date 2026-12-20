@@ -1033,6 +1033,10 @@
   --icon-btn-active-border: var(--dc-border, var(--border-dark));
   --icon-btn-active-color: var(--dc-text-primary, var(--text-primary));
   --icon-btn-active-shadow: none;
+  /* Two wrapped lines fit the same 36px row as the Native control.
+     Longer translations can still expand the button. */
+  line-height: 1.333333;
+  padding-block: 1px;
   font-weight: 600;
 }
 
@@ -1046,11 +1050,13 @@
 
 :where(html[data-deziro-desktop-widgets="scifi"]) .theme-scifi .segment-btn {
   background: var(--dc-surface-raised, var(--bg-button));
-  color: var(--dc-text-primary, var(--text-primary));
+  color: var(--dc-text-muted, var(--text-secondary));
   border: 1px solid var(--dc-border, var(--border-dark));
   border-radius: 1px;
-  padding: 5px 8px;
+  min-height: 30px;
+  padding: 1px 8px;
   font-size: 12px;
+  line-height: 1.333333;
   font-weight: 500;
   text-transform: none;
 }

@@ -18,7 +18,7 @@ for the exact builds.
 | 0.7.3 | Default ComboBox scope/density, desktop card, dialog and primary paint, checked package guides and starter sources | Consumer jobs install the candidate React archive and use the candidate Go checkout. Update the React archive and both Go modules to 0.7.3 to use these fixes in a pinned installation. |
 | 0.7.4 | MIT FlatWhite, Liquid Glass and Sci-Fi recipes in `ui-native/themes`, Go Presets and React | The standalone Native fixture exercises all three themes without `ui-presets`. Shared desktop appearance data remains GPL. See [license boundaries](../LICENSE.md). |
 | 0.8.0 | [Native desktop skins](native-skins.md), typed variants, material fallback and bounded layers | Opt in via `desktop.CompileSkin` and `desktop.FromSkin`. The React archive retains the existing portable recipe API. |
-| Current source after 0.8.0 | MyGo has eight presets, including Cove and Folio. Native alone has five original recipes. React has six recipes. | The [dual licensing option](../LICENSE.md) covers original designs and code. The GPL alternative does not carry the MITNC exclusion. |
+| 0.8.1 | MyGo has eight presets, including Cove and Folio. Standalone Native includes five original recipes. FlatWhite and Liquid Glass automatically apply their desktop styles. React has six recipes. | The [dual licensing option](../LICENSE.md) covers original designs and code. The GPL alternative does not carry the MITNC exclusion. |
 | Historical desktop reports | The specific OS, assistive technology, toolkit and version listed in each report | Use these to identify tested combinations. Repeat a live scenario on the target release before making a new platform claim. |
 
 ## Entry stability

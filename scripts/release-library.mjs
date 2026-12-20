@@ -137,6 +137,22 @@ function publishingIO(version, source, dir, files) {
     tag_name: version, target_commitish: source, name: "Deziro UI " + version,
     draft: true, prerelease, make_latest: "false",
     body: "Verified React archive and separately versioned Native and preset modules. See release-candidate.json for the exact source and verification run.\n\n" +
+      (version === "v0.8.1" ? [
+        "## Native 主题与兼容性",
+        "",
+        "平白和液态玻璃在 `desktop.FromRecipe` 和 `desktop.FromSkin` 中自动应用桌面控件样式，修复分段按钮、滑条、面板、卡片和弹窗的显示差异。新增澄湾与折页，MyGo Native 现有八套主题，React 保留六套。",
+        "",
+        "应用可继续读取 v0.8.0 内嵌的原始配方。若构建时逐字节对比 JSON，请同时更新配方副本和许可声明。原创 Native 代码和五套原创配方可选 MITNC-1.0 或 GPL-3.0-only。旧版本及上游素材保留原授权。",
+        "",
+        "## Native themes and compatibility",
+        "",
+        "FlatWhite and Liquid Glass now apply their desktop controls automatically through `desktop.FromRecipe` and `desktop.FromSkin`. Cove and Folio bring the Native catalog to eight themes. React retains its six themes.",
+        "",
+        "Update both Go modules to v0.8.1. Existing v0.8.0 JSON still works. If your build compares bundled files byte for byte, sync the JSON and notices together. Original Native code and five original recipes now offer a choice of MITNC-1.0 or GPL-3.0-only. Earlier releases and third-party assets retain their existing licenses.",
+        "",
+        "[Native guide](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.8.1/docs/native-skins.md) · [File licenses](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.8.1/LICENSE.md)",
+        "", "",
+      ].join("\n") : "") +
       (version === "v0.8.0" ? [
         "## Native 外观扩展",
         "",

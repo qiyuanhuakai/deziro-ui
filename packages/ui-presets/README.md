@@ -1,7 +1,11 @@
 # Deziro UI theme presets
 
-This checkout provides eight MyGo themes in light and dark modes.
-The published v0.8.0 package contains the six cross-renderer presets.
+Version 0.8.1 provides eight MyGo themes in light and dark modes. Six
+are shared with React. Cove and Folio are Native designs.
+
+```sh
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.8.1
+```
 
 | Name | ID | Materials and controls |
 | --- | --- | --- |

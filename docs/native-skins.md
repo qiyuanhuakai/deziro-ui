@@ -8,9 +8,8 @@ The React package continues to consume the portable recipe.
 
 ## Choose a desktop entry point
 
-The v0.8.0 release introduced the explicit skin API. The following automatic
-bindings were added **after v0.8.0**. The installation command below still
-shows the released baseline.
+The v0.8.0 release introduced the explicit skin API. Version 0.8.1 adds
+automatic desktop styles and two Native designs.
 
 For a shipped design, read the compiled JSON with `controls.ReadCompiledTheme`
 and select the light or dark kit. Use
@@ -33,7 +32,7 @@ The host remains responsible for window creation and system blur.
 ## Install and load
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.8.0
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.8.1
 ```
 
 This example uses an original palette. Pass your own compiled recipe
@@ -120,7 +119,7 @@ A parent never selects a material or substitutes its colors. Use
 All of these routes implement `desktop.Styles`. Check the
 [license boundaries](../LICENSE.md) before distributing preset data.
 
-## Built-in skins in the source tree after v0.8.0
+## Built-in skins in v0.8.1
 
 The Native-only [Cove](../design/native-skins/cove.json) and
 [Folio](../design/native-skins/folio.json) descriptors compile through the same

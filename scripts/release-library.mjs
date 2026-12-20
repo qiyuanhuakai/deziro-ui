@@ -137,9 +137,30 @@ function publishingIO(version, source, dir, files) {
     tag_name: version, target_commitish: source, name: "Deziro UI " + version,
     draft: true, prerelease, make_latest: "false",
     body: "Verified React archive and separately versioned Native and preset modules. See release-candidate.json for the exact source and verification run.\n\n" +
-      "The standalone FlatWhite, Liquid Glass and Sci-Fi recipes are MIT and available from `ui-native/themes`. " +
-      "Retro, Mica, Acrylic, React components, CSS and shared desktop catalogs remain GPL. " +
-      `[License details](https://github.com/qiyuanhuakai/deziro-ui/blob/${source}/LICENSE.md)\n\n` +
+      (version === "v0.7.4" ? [
+        "## 三套原创主题的 MIT 授权范围",
+        "",
+        "自 v0.7.4 起，qiyuanhuakai 原创的 **平白（FlatWhite）、Liquid Glass 和 Sci-Fi** 的独立 JSON 配方采用 MIT 许可。主题 ID、明暗模式和外观保持不变。",
+        "",
+        "| 主题 | 作者配方（`design/theme-recipes/`） | 编译副本 |",
+        "| --- | --- | --- |",
+        "| 平白 FlatWhite | `flatwhite.json` | `macos.json` |",
+        "| Liquid Glass | `liquid-glass.json` | `liquid-glass.json` |",
+        "| Sci-Fi | `scifi.json` | `scifi.json` |",
+        "",
+        "MIT 授权涵盖上表的源文件和 `packages/ui-native/themes/`、`packages/ui-presets/recipes/`、React 包的 `src/recipes/` 与 `dist/recipes/` 中的对应副本。分发时请保留版权声明和 MIT 许可全文（Native 模块的 `LICENSE` 或混合配方目录中的 `LICENSE-MIT`）。",
+        "",
+        "Native 应用可直接调用 `themes.Read(\"macos\")`，无需引入 `ui-presets`。该入口支持上表三个主题。",
+        "",
+        "**继续适用 GPL 的部分**包括 Retro、Mica 和 Acrylic 配方（GPL-3.0-only）、React 组件、共用 CSS、兼容调色板和六套主题的详细桌面外观数据。两个混合发布包未整体改为 MIT。v0.7.3 及此前版本的授权保持不变。",
+        "",
+        "## MIT license scope",
+        "",
+        "The three original author JSON files above and their standalone compiled copies in Native, Go Presets and React are MIT licensed. Include the copyright and MIT permission notice when redistributing them. Native apps can use `ui-native/themes` without `ui-presets`. The other three recipes, React components, shared CSS, compatibility palettes and detailed desktop catalogs remain GPL. Earlier releases retain their original licenses.",
+        "",
+        `[File licenses](https://github.com/qiyuanhuakai/deziro-ui/blob/${source}/LICENSE.md) · [Native example](https://github.com/qiyuanhuakai/deziro-ui/blob/${source}/packages/ui-native/README.md#use-an-original-mit-theme)`,
+        "", "",
+      ].join("\n") : "") +
       (version === "v0.7.0" ? "Breaking changes in v0.7.0\n\nThe React root export, product pages, global CSS loader and Native uikit façade have been removed. Use scoped controls, patterns and recipes. Existing imported theme data remains supported. [Migration guide](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.7.0/docs/migration-0.7.md)\n\n" : "") +
       (version === "v0.7.3" ? "Native desktop cards, dialogs and primary buttons now follow component recipes. The default React ComboBox follows the local theme and density. Desktop styling remains available by explicit opt-in.\n\n[Component contracts](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.7.3/docs/components.md) · [Theme authoring](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.7.3/docs/authoring.md) · [Reading list starters](https://github.com/qiyuanhuakai/deziro-ui/tree/v0.7.3/examples)\n\n" : "") +
       (version === "v0.7.2" ? "Readable status badge pairs for all built-in themes and typed Native desktop patterns for portable recipes. The opt-in legacy desktop stylesheet remains supported.\n\n" : "") +

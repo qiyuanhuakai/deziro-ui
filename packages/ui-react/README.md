@@ -8,7 +8,7 @@ Use React 19 and a bundler that handles ESM, JSON and CSS imports.
 From an existing React project, install the pinned public archive.
 
 ```sh
-pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.7.3/deziro-ui-react-0.7.3.tgz
+pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.7.4/deziro-ui-react-0.7.4.tgz
 ```
 
 Use `/controls` for individual controls, `/patterns` for assembled views
@@ -45,8 +45,8 @@ export function Project({ save }: { save: (name: string, stage: string) => void 
 
 The recipe export IDs are `retro`, `mica`, `acrylic`, `macos` (FlatWhite),
 `liquid-glass` and `scifi`. The standalone FlatWhite, Liquid Glass and
-Sci-Fi JSON files are MIT (see `dist/recipes/LICENSE-MIT`) in builds
-after v0.7.3. Retro, Mica and Acrylic JSON retain GPL-3.0-only. React
+Sci-Fi JSON files are MIT (see `dist/recipes/LICENSE-MIT`) starting
+with v0.7.4. Retro, Mica and Acrylic JSON retain GPL-3.0-only. React
 components and CSS remain GPL.
 
 Import `BUILTIN_THEMES` and `isBuiltinTheme` from

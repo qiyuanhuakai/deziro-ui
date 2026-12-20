@@ -36,7 +36,7 @@ standard library and embeds **all six** files, each with its own license.
   Include [LICENSE-MIT](recipes/LICENSE-MIT) with standalone copies.
   For a Native application using only these recipes, import
   `github.com/qiyuanhuakai/deziro-ui/packages/ui-native/themes` and call
-  `themes.Read` instead. This entry was added after v0.7.3.
+  `themes.Read` instead. This entry was added in v0.7.4.
 * `retro.json`, `mica.json` and `acrylic.json` retain GPL-3.0-only and
   attribution to DezirClip and tiez-clipboard.
 

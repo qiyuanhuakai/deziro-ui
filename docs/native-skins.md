@@ -32,7 +32,7 @@ The host remains responsible for window creation and system blur.
 ## Install and load
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.8.1
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.8.2
 ```
 
 This example uses an original palette. Pass your own compiled recipe
@@ -119,7 +119,7 @@ A parent never selects a material or substitutes its colors. Use
 All of these routes implement `desktop.Styles`. Check the
 [license boundaries](../LICENSE.md) before distributing preset data.
 
-## Built-in skins in v0.8.1
+## Built-in skins in v0.8.2
 
 The Native-only [Cove](../design/native-skins/cove.json) and
 [Folio](../design/native-skins/folio.json) descriptors compile through the same
@@ -151,6 +151,26 @@ requires no compositor. A theme does not grant access to the desktop.
 4. Use `skin.Window(mode, composited)` for the resolved fill, radius and
    border if the host draws its own chrome. The host controls shadow,
    clipping, native corners and the window border.
+
+MyGo compares consecutive material values. From v0.8.2, the backdrop holds
+only comparable paint data. It can be copied by value and returned directly.
+The following also works with v0.8.0 and v0.8.1. The fresh pointer avoids
+comparing the older backdrop's non-comparable fields.
+
+```go
+opacity := ui.NewSignal(65)
+element.MaterialFunc(func() ui.Material {
+    current := backdrop
+    current.Opacity = opacity.Get()
+    return &current
+})
+```
+
+Keep the previous snapshot immutable. Mutating one shared pointer can hide a
+change from MyGo. Transparent windows can keep their transparent background
+when displaying `patterns.StatusBadge`. The badge uses the local control
+surface and the current light or dark palette for an opaque, readable fill.
+Use `form.StatusBadge` or `form.StatusActions` for the recipe's status roles.
 
 ## Layer contract
 

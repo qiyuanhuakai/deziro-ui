@@ -137,6 +137,22 @@ function publishingIO(version, source, dir, files) {
     tag_name: version, target_commitish: source, name: "Deziro UI " + version,
     draft: true, prerelease, make_latest: "false",
     body: "Verified React archive and separately versioned Native and preset modules. See release-candidate.json for the exact source and verification run.\n\n" +
+      (version === "v0.8.2" ? [
+        "## MyGo Native 修复",
+        "",
+        "- 修复动态窗口材质在调整透明度、切换背景或恢复已保存的设置时可能引发的崩溃。现有应用可以继续从 `MaterialFunc` 返回材质副本。",
+        "- 修复透明窗口中状态徽标在浅色模式下显示黑底的问题。已有 `patterns.StatusBadge` 和 `patterns.StatusActions` 调用无需修改。新增 `Form.StatusBadge`，可单独使用表单的状态配色。",
+        "",
+        "## MyGo Native fixes",
+        "",
+        "- Backdrop copies are safe to return from `MaterialFunc` when changing opacity, switching artwork or restoring saved settings.",
+        "- Standalone status badges and rows follow the light or dark control surface on transparent windows. The new `Form.StatusBadge` uses the same recipe roles as `Form.StatusActions`.",
+        "",
+        "Upgrade `ui-native` to v0.8.2. If you also use `ui-presets`, update it to the same version. The React archive is republished without visual changes.",
+        "",
+        "[Native guide](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.8.2/docs/native-skins.md#window-composition)",
+        "", "",
+      ].join("\n") : "") +
       (version === "v0.8.1" ? [
         "## Native 主题与兼容性",
         "",

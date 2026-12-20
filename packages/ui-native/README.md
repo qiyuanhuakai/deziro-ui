@@ -8,18 +8,18 @@ All Go paths below start with `github.com/qiyuanhuakai/deziro-ui/packages/`.
 The starter pins a public version and runs outside the repository.
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.8.1
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.8.2
 ```
 
 | Need | Start here | What you supply |
 | --- | --- | --- |
 | Standard controls or a single pattern | `ui-native/controls.Kit`, `ui-native/patterns` | Host signals, callbacks and accessible labels. A zero kit follows its context. |
 | Custom local theme | `controls.ReadCompiledTheme` → `Kit(mode)` → `kit.Scope(c)` | Validated compiled JSON, either `light` or `dark`, and an error policy. |
-| Five original designs | `ui-native/themes.IDs`, `themes.Read` and `themes.ReadSkin` | `macos` (FlatWhite), `liquid-glass` and `scifi`, plus `cove` and `folio` in v0.8.1. |
+| Five original designs | `ui-native/themes.IDs`, `themes.Read` and `themes.ReadSkin` | `macos` (FlatWhite), `liquid-glass` and `scifi`, plus `cove` and `folio` since v0.8.1. |
 | A set of themed desktop composites | `ui-native/desktop.FromRecipe` | A kit, layout defaults, per-window font options and an optional keyboard-focus reader. No CSS required. |
-| Native control variants, layers and material fallbacks (v0.8.0+) | `desktop.CompileSkin` → `desktop.FromSkin` | One compiled recipe, a [skin document](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.8.1/docs/native-skins.md) and an optional geometry resolver. |
+| Native control variants, layers and material fallbacks (v0.8.0+) | `desktop.CompileSkin` → `desktop.FromSkin` | One compiled recipe, a [skin document](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.8.2/docs/native-skins.md) and an optional geometry resolver. |
 | One hand-styled form | `patterns.NewForm` | A `theme.FormAppearance` with host font and opacity options. |
-| All eight MyGo themes | Optional `ui-presets/recipes.Read` for compiled JSON or `ui-presets/recipes/native` for detailed desktop appearances | Use v0.8.1 for both Go modules. |
+| All eight MyGo themes | Optional `ui-presets/recipes.Read` for compiled JSON or `ui-presets/recipes/native` for detailed desktop appearances | Use v0.8.2 for both Go modules. |
 | Existing user CSS | `presets.Imported` → `CSSStyles` with `ui-native/csscompat.Options` | Retain the source and handle unsupported rules. This path is opt-in and specific to saved desktop skins. |
 
 ## Use an original theme
@@ -28,9 +28,9 @@ The optional `themes` package requires no `ui-presets` module or CSS.
 For the five original recipes, choose either MITNC-1.0 or GPL-3.0-only
 as described in [LICENSE](LICENSE). The GPL option has no MITNC exclusion.
 Releases through v0.8.0 keep their original notices and include three recipes
-starting with v0.7.4. The example below loads any of the five designs with v0.8.1.
+starting with v0.7.4. The example below loads any of the five designs with v0.8.2.
 
-In v0.8.1, `desktop.FromRecipe` automatically loads the Native
+Since v0.8.1, `desktop.FromRecipe` automatically loads the Native
 desktop design for FlatWhite (`macos`) and Liquid Glass (`liquid-glass`).
 This includes the segmented control, sliders, switches, inputs, toolbar,
 cards and their interaction states. It also applies the shipped control
@@ -50,6 +50,12 @@ layers or a material. To read the original descriptor for Cove or Folio,
 use `themes.ReadSkin(id)`. `skin.Backdrop(mode, systemAvailable)` supplies
 the window treatment. A missing system effect falls back to an opaque fill
 unless the host supplies in-window artwork.
+
+From v0.8.2, return a fresh backdrop value from `MaterialFunc` on each
+opacity or artwork change. The [window composition example](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.8.2/docs/native-skins.md#window-composition)
+also covers older releases. `patterns.StatusBadge` and `patterns.StatusActions`
+follow the current palette on transparent windows. Use `form.StatusBadge`
+or `form.StatusActions` for the theme's explicit status colors.
 
 ```go
 package main

@@ -35,7 +35,9 @@ Deziro UI 为 React 和 MyGo Native 提供桌面控件与组合组件。使用�
 
 从 v0.8.1 起，`desktop.FromRecipe` 会为平白、液态玻璃自动应用完整的桌面控件样式，澄湾和折页也会自动加载各自的控件造型和绘制层。使用 v0.8.0 原始配方的应用可以保留原有 JSON。无需单独补按钮文字色、面板边框或滑条样式。需要自定义控件时可通过 `desktop.FromSkin` 指定。
 
-v0.8.1 为 **MyGo Native 提供八套主题**，React 提供六套。澄湾和折页为 Native 专属。升级时请同步更新两个 Go 模块。版本差异和实验能力见[支持矩阵](docs/support.md)。
+v0.8.2 修复了动态调整窗口透明度或恢复上次设置时的崩溃，也修复了透明窗口中状态徽标在浅色模式下出现黑底的问题。现有 `patterns.StatusBadge` 调用可直接升级。使用表单状态配色时可调用 `form.StatusBadge`。
+
+**MyGo Native 提供八套主题**，React 提供六套。澄湾和折页为 Native 专属。使用预设包的应用请同步更新两个 Go 模块。版本差异和实验能力见[支持矩阵](docs/support.md)。
 
 | 导出 | 用途 | 许可证 |
 | --- | --- | --- |
@@ -50,7 +52,7 @@ v0.8.1 为 **MyGo Native 提供八套主题**，React 提供六套。澄湾和�
 ### React WebView
 
 ```sh
-pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.8.1/deziro-ui-react-0.8.1.tgz
+pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.8.2/deziro-ui-react-0.8.2.tgz
 ```
 
 ```tsx
@@ -71,7 +73,7 @@ export function ProjectActions({ onSave }: { onSave: () => void }) {
 ### MyGo Native
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls@v0.8.1
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls@v0.8.2
 ```
 
 ```go
@@ -100,7 +102,7 @@ func projectField() {
 使用完整的主题合集时，额外安装预设模块。
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.8.1
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.8.2
 ```
 
 ## 主题

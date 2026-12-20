@@ -747,4 +747,8 @@ Version 0.8.1 recognizes the original FlatWhite and Liquid Glass modes, includin
 
 `TestStandaloneDesktopSettings` renders the same MyGo controls through the independent preset catalog, a standalone recipe, and an explicit skin at the same size. It compares four interaction frames for light and dark FlatWhite and six glass opacity levels in each mode. The 112 comparisons cover toolbar actions, labels, choices, sections, fields, slider, switch and card states. `TestOriginalOpaquePanelsKeepTheirDesign` checks seven overlay surfaces in both modes. These are offscreen component checks. They do not certify an operating system's compositor or font availability.
 
-Use `Form.StatusActions` for themed status rows. The standalone helper follows the current context palette.
+### Native material and status updates in 0.8.2
+
+`TestBackdropMaterialFuncComparesLiveCopies` returns a backdrop by value through MyGo, changes the artwork flag and tint opacity, checks the rendered pixels and restores the opaque fallback. The test also checks that the original snapshot stays unchanged.
+
+The `TestStatusBadge` tests exercise both standalone helpers and form roles. They sample pixels in transparent and opaque scopes, switch light → dark → light, toggle high contrast and check that caller-owned actions stay mounted. These are offscreen tests.

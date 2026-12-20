@@ -119,4 +119,4 @@ For G5 use `ui-native/desktop.FromRecipe` with a validated `controls.Kit`, host 
 
 Version 0.8.1 recognizes the original FlatWhite and Liquid Glass modes, including their v0.8.0 compiled JSON. Both `FromRecipe` and `FromSkin` apply the desktop component appearances to these modes. The window uses its original face and scoped controls retain the compiled font stack. A visual change to either mode is treated as a custom theme. Cove and Folio select their bundled Native skin through `FromRecipe`, while explicit `FromSkin` choices have priority. See the [binding guide](native-skins.md).
 
-Use `Form.StatusActions` for themed status rows. The standalone helper follows the current context palette.
+Use `Form.StatusActions` for themed status rows and `Form.StatusBadge` for a single badge. Standalone helpers use the local context palette and resolve the control surface on transparent windows.

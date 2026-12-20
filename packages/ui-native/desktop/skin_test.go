@@ -137,6 +137,44 @@ func TestSkinMaterialFallbackAndAccessibility(t *testing.T) {
 	}
 }
 
+func TestBackdropMaterialFuncComparesLiveCopies(t *testing.T) {
+	skin, err := desktop.CompileSkin(sample(t), []byte(`{"material":"blur"}`), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	base, err := skin.Backdrop("light", false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	original := base
+	opacity := ui.NewSignal(65)
+	artwork := ui.NewSignal(false)
+	view := ui.NewTester(func() {
+		ui.Box().Style(style.Width(64), style.Height(64), style.Background(style.Hex("#112233"))).Children(func() {
+			ui.Box().Style(style.Width(64), style.Height(64)).MaterialFunc(func() ui.Material {
+				current := base
+				current.Opacity, current.OverImage = opacity.Get(), artwork.Get()
+				return current
+			})
+		})
+	}, 64, 64)
+	pixel := func() color.RGBA {
+		view.Frame()
+		return view.Image().RGBAAt(32, 32)
+	}
+	fallback := pixel()
+	artwork.Set(true)
+	tinted := pixel()
+	opacity.Set(39)
+	if got := pixel(); tinted == fallback || got == tinted {
+		t.Fatalf("surface did not repaint: fallback %v, 65%% %v, 39%% %v", fallback, tinted, got)
+	}
+	artwork.Set(false)
+	if got := pixel(); got != fallback || base != original {
+		t.Fatalf("restoring the fallback changed the base material: %v", got)
+	}
+}
+
 func TestSkinRendersIndependentControlsAndCardStates(t *testing.T) {
 	recipe := sample(t)
 	for _, toggle := range []string{"check", "split", "switch"} {

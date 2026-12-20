@@ -10,13 +10,30 @@ import (
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
+// MaterialFunc compares material values with ==. Keep only the paint data
+// here: a full WidgetStyle also contains slices and callbacks.
+type backdropPaint struct {
+	fill        [4]uint8
+	blur        float32
+	gradient    theme.Gradient
+	hasGradient bool
+}
+
+func windowPaint(w theme.WidgetStyle) backdropPaint {
+	paint := backdropPaint{fill: w.Fill, blur: w.BackdropBlur}
+	if w.Gradient != nil {
+		paint.gradient, paint.hasGradient = *w.Gradient, true
+	}
+	return paint
+}
+
 // Backdrop is a per-window MyGo material. System effects are enabled by the
 // host. The local blur shader only runs for artwork painted inside the app.
 type Backdrop struct {
 	Opacity              int
 	OverImage            bool
 	solid, system, dark  bool
-	normal, fallback     theme.WidgetStyle
+	normal, fallback     backdropPaint
 	strength, saturation float32
 }
 
@@ -29,7 +46,8 @@ func (s Skin) Backdrop(mode string, systemAvailable bool) (Backdrop, error) {
 	}
 	strength, saturation := kit.DesktopBlur()
 	return Backdrop{Opacity: 100, solid: s.material == "opaque", system: systemAvailable, dark: mode == "dark",
-		normal: kit.DesktopWindow(true), fallback: kit.DesktopWindow(false), strength: strength, saturation: saturation}, nil
+		normal: windowPaint(kit.DesktopWindow(true)), fallback: windowPaint(kit.DesktopWindow(false)),
+		strength: strength, saturation: saturation}, nil
 }
 
 func (m Backdrop) PaintMaterial(p *ui.Painter, box ui.Rect, radii [4]float32) {
@@ -47,14 +65,14 @@ func (m Backdrop) PaintMaterial(p *ui.Painter, box ui.Rect, radii [4]float32) {
 	opacity := float32(min(100, max(0, m.Opacity))) / 100
 	if m.solid || prefs.ReduceTransparency || (!m.system && !m.OverImage) {
 		w, opacity = m.fallback, 1
-	} else if m.OverImage && w.BackdropBlur > 0 && m.strength > 0 {
-		blur := material.Frosted{Blur: w.BackdropBlur, Strength: m.strength, Saturation: m.saturation}
+	} else if m.OverImage && w.blur > 0 && m.strength > 0 {
+		blur := material.Frosted{Blur: w.blur, Strength: m.strength, Saturation: m.saturation}
 		blur.PaintMaterial(p, box, radii)
 	}
-	if gradient := w.Gradient; gradient != nil {
+	if gradient := w.gradient; w.hasGradient {
 		p.FillGradient(box, ui.LinearGradient{From: widgetpaint.Color(gradient.From).Alpha(opacity),
 			To: widgetpaint.Color(gradient.To).Alpha(opacity), Angle: gradient.Angle}, corner)
 		return
 	}
-	p.Fill(box, widgetpaint.Color(w.Fill).Alpha(opacity), corner)
+	p.Fill(box, widgetpaint.Color(w.fill).Alpha(opacity), corner)
 }

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, readdirSync, rmdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -8,6 +8,25 @@ import { fileURLToPath } from "node:url";
 import { compileTheme } from "./compile-theme.mjs";
 
 const fixture = JSON.parse(readFileSync(new URL("fixtures/theme-author/switchyard.json", import.meta.url), "utf8"));
+
+test("only the three original recipes ship in the MIT Native module", () => {
+  const native = new URL("../packages/ui-native/themes/", import.meta.url);
+  const originals = ["liquid-glass", "macos", "scifi"];
+  assert.deepEqual(readdirSync(native).filter(file => file.endsWith(".json")).sort(), originals.map(id => id + ".json"));
+  for (const id of [...originals, "acrylic", "mica", "retro"]) {
+    const source = id === "macos" ? "flatwhite" : id;
+    const author = JSON.parse(readFileSync(new URL(`../design/theme-recipes/${source}.json`, import.meta.url)));
+    assert.equal(author.id, id);
+    assert.equal(author.license, originals.includes(id) ? "MIT" : "GPL-3.0-only");
+    // Independent compilation must reproduce every copy without desktop data.
+    const expected = JSON.stringify(compileTheme(author), null, 2) + "\n";
+    const paths = ["ui-presets/recipes", "ui-react/src/recipes"];
+    if (originals.includes(id)) paths.push("ui-native/themes");
+    for (const path of paths) {
+      assert.equal(readFileSync(new URL(`../packages/${path}/${id}.json`, import.meta.url), "utf8"), expected);
+    }
+  }
+});
 
 test("each mode resolves late aliases from its own token overrides", () => {
   const { modes } = compileTheme(fixture);

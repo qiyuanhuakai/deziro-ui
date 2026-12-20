@@ -2,10 +2,10 @@
   "format": "deziro-theme",
   "schemaVersion": 1,
   "id": "macos",
-  "revision": "scoped-5",
+  "revision": "scoped-6",
   "name": "FlatWhite",
   "author": "qiyuanhuakai",
-  "license": "GPL-3.0-or-later",
+  "license": "MIT",
   "tokens": {
     "typography": {
       "action": {"weight": 500, "lineHeight": 1.25},

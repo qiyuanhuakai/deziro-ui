@@ -826,9 +826,10 @@ modes. `node scripts/compile-builtin-themes.mjs --check` passed at
 `4132460` and compares expected outputs in both the React and Go Presets
 packages. Scoped recipes cover window paint, buttons, tabs, fields, dialog,
 menu, menu items and cards. FlatWhite retains the `macos` identifier for
-existing settings. The authored FlatWhite, Liquid Glass and Sci-Fi
-descriptors use GPL-3.0-or-later. Upstream-derived Retro, Mica and Acrylic
-descriptors use GPL-3.0-only. The independent Native renderer remains MIT.
+existing settings. At `4132460`, the FlatWhite, Liquid Glass and Sci-Fi
+descriptors used GPL-3.0-or-later. Their [current standalone recipes](../LICENSE.md)
+are MIT. Upstream-derived Retro, Mica and Acrylic descriptors retain
+GPL-3.0-only. The independent Native renderer remains MIT.
 
 The compatibility CSS still supplies product-specific layout, effects and
 Native widget samples. The scope of the recipe compiler check is the six

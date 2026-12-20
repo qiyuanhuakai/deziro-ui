@@ -29,9 +29,16 @@ if err != nil {
 }
 ```
 
-Mount `kit.Scope(c)` around the view. The scoped entry embeds the generated
-recipe files and uses only the Go standard library. The loader source is
-MIT. Each theme file retains its declared GPL license.
+Mount `kit.Scope(c)` around the view. The MIT loader uses only the Go
+standard library and embeds **all six** files, each with its own license.
+
+* FlatWhite (`macos.json`), `liquid-glass.json` and `scifi.json` are MIT.
+  Include [LICENSE-MIT](recipes/LICENSE-MIT) with standalone copies.
+  For a Native application using only these recipes, import
+  `github.com/qiyuanhuakai/deziro-ui/packages/ui-native/themes` and call
+  `themes.Read` instead. This entry was added after v0.7.3.
+* `retro.json`, `mica.json` and `acrylic.json` retain GPL-3.0-only and
+  attribution to DezirClip and tiez-clipboard.
 
 To draw a native numeric setting with a built-in theme's authored geometry
 and focus paint, pass `recipes/native.NumberField(id, mode)` as the
@@ -71,7 +78,8 @@ to `Preset.Kit()`.
 `retro`, `mica`, `acrylic`, `liquid-glass`, `macos`, and `scifi` each accept
 `light` and `dark`. FlatWhite, Liquid Glass, and Sci-Fi are original
 designs by qiyuanhuakai. The other themes build on upstream styles. Each
-generated catalog also includes shared Web control styles.
+desktop appearance catalog also includes shared Web control styles.
+These catalogs and `recipes/native` remain GPL for all six themes.
 
 The native comparison gallery is under `cmd/dzc-ui-gallery`. See the top-level
 README for screenshots and reproduction commands.

@@ -2,10 +2,10 @@
   "format": "deziro-compiled-theme",
   "schemaVersion": 1,
   "id": "scifi",
-  "revision": "scoped-4",
+  "revision": "scoped-5",
   "name": "Sci-Fi",
   "author": "qiyuanhuakai",
-  "license": "GPL-3.0-or-later",
+  "license": "MIT",
   "modes": {
     "light": {
       "id": "scifi",

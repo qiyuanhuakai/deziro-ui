@@ -81,6 +81,15 @@ for (const path of ["showcase", "dist/index.js", "dist/themes.js", "dist/compone
 for (const name of ["LICENSE", "NOTICE"]) {
   assert.ok(readFileSync(join(installedPath, name)).length > 0, `The package is missing ${name}`);
 }
+for (const dir of ["src/recipes", "dist/recipes"]) {
+  assert.equal(readFileSync(join(installedPath, dir, "LICENSE-MIT"), "utf8"),
+    readFileSync(join(root, "packages/ui-native/LICENSE"), "utf8"));
+  for (const id of ["macos", "liquid-glass", "scifi", "retro", "mica", "acrylic"]) {
+    const file = id + ".json";
+    assert.deepEqual(readFileSync(join(installedPath, dir, file)),
+      readFileSync(join(root, "packages/ui-presets/recipes", file)), `Packaged recipe mismatch: ${dir}/${file}`);
+  }
+}
 const guideFiles = stageReactGuide(consumer, installedPath);
 execFileSync(process.execPath, [join(root, "node_modules/typescript/bin/tsc"), "--noEmit", "--jsx", "react-jsx",
   "--target", "es2022", "--module", "esnext", "--moduleResolution", "bundler", "--resolveJsonModule",

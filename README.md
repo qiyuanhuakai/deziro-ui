@@ -35,10 +35,11 @@ Deziro UI 为 React 和 MyGo Native 提供桌面控件与组合组件。使用�
 
 | 导出 | 用途 | 许可证 |
 | --- | --- | --- |
-| [`@deziro/ui-react`](packages/ui-react) | React 组件、CSS 和 Web 主题 | [GPL‑3.0](packages/ui-react/LICENSE) |
+| [`@deziro/ui-react`](packages/ui-react) | React 组件和 CSS | [GPL‑3.0](packages/ui-react/LICENSE) |
 | [`packages/ui-native/controls`](packages/ui-native/controls) 和 [`patterns`](packages/ui-native/patterns) | Go 原生基础控件与组合，带标准浅色与深色样式 | [MIT](packages/ui-native/LICENSE) |
 | [`packages/ui-native/theme`](packages/ui-native/theme) | Go 主题类型、调色板和样式接口 | [MIT](packages/ui-native/LICENSE) |
-| [`packages/ui-presets`](packages/ui-presets) | 六套内建配方与桌面外观 | [GPL‑3.0](packages/ui-presets/LICENSE) |
+| [`packages/ui-native/themes`](packages/ui-native/themes) | 平白、Liquid Glass、Sci‑Fi 的独立 JSON 配方，含 React 与预设包中的相同副本 | [MIT](packages/ui-native/LICENSE) |
+| [`packages/ui-presets`](packages/ui-presets) | 六套合集、共享桌面外观与兼容数据。独立配方按文件声明授权 | [GPL‑3.0](packages/ui-presets/LICENSE)，[例外说明](LICENSE.md) |
 
 ## 使用
 
@@ -88,7 +89,11 @@ func projectField() {
 
 原生组件使用 MyGO v1.0.0-beta.2，布局由 `ui.View(projectField)` 挂载，交互状态通过 `ui.Signal` 更新。Linux 运行环境需要 GTK 4.14 或以上。
 
-使用自己的主题时，向 `controls.NewKit` 传入语义颜色，也可以通过 `controls.ReadCompiledTheme` 读取配方。应用需要下方的对照主题时，可以额外导入 GPL 预设模块，通过 `recipes.Read("macos")` 读取配方，再以 `Kit("light")` 选择浅色模式。
+使用自己的主题时，向 `controls.NewKit` 传入语义颜色，也可以通过 `controls.ReadCompiledTheme` 读取配方。
+
+当前源码新增了 [MIT 主题入口与示例](packages/ui-native/README.md#use-an-original-mit-theme)。用 `themes.Read("macos")` 读取平白配方，再交给 `controls.ReadCompiledTheme` 和 `Kit("light")`。整个过程只需 `ui-native`。上面的 v0.7.3 尚未包含此入口。
+
+需要六套主题合集或旧版桌面外观时，可额外安装 GPL 预设模块。
 
 ```sh
 go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.7.3
@@ -96,7 +101,14 @@ go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.7.3
 
 ## 主题
 
-六套主题均提供浅色与深色模式。**平白（FlatWhite）、Liquid Glass、Sci‑Fi** 由 qiyuanhuakai 原创。**Retro、Mica、Acrylic** 延续上游主题样式。预设模块包含共享桌面控件样式，整体沿用 GPL。单独安装 MIT 原生组件时，可以使用其标准主题或提供自己的样式。
+六套主题均提供浅色与深色模式。下表适用于当前源码中的独立配方。已发布的 v0.7.3 及更早版本保留原有许可声明。
+
+| 主题 | ID | 独立配方许可 |
+| --- | --- | --- |
+| 平白（FlatWhite）、Liquid Glass、Sci‑Fi | `macos`、`liquid-glass`、`scifi` | MIT，作者为 qiyuanhuakai |
+| Retro、Mica、Acrylic | `retro`、`mica`、`acrylic` | GPL-3.0-only，沿用上游样式 |
+
+分发原创配方时请附上 [MIT 许可全文](packages/ui-native/LICENSE)。React 组件、共用 CSS 和 Native 桌面外观数据继续使用 GPL。
 
 ## 组件对照
 

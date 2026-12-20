@@ -23,7 +23,7 @@ for the exact builds.
 | Scope | React | MyGo Native |
 | --- | --- | --- |
 | Supported core | `/controls`, `/patterns`, `/theme`, `/dialog`, `/styles/core.css`. CSS, JSON and ESM support required. | Go 1.27.3 or later. `controls`, `patterns`, `theme`, `desktop`. MIT core, no required preset dependency. |
-| Supported opt-ins | Metadata, compiled recipes, named CSS and helpers in the [export map](../packages/ui-react/package.json). Desktop select variables require explicit desktop appearance. | `searchtext` and optional GPL `ui-presets/recipes` and `ui-presets/recipes/native`. See [license boundaries](../LICENSE.md). |
+| Supported opt-ins | Metadata, compiled recipes, named CSS and helpers in the [export map](../packages/ui-react/package.json). Desktop select variables require explicit desktop appearance. | `searchtext`, MIT `ui-native/themes` (after v0.7.3), the mixed `ui-presets/recipes` collection and GPL `ui-presets/recipes/native`. See [license boundaries](../LICENSE.md). |
 | Maintained compatibility | Explicit [legacy desktop styles](../design/web-desktop/README.md), CSS markers, saved user skins and historical comparison gallery. | `presets.Imported`, `CSSStyles`, `csscompat` and typed widget appearances for saved user styles. Preserve the original CSS. |
 | Experimental | Legacy conversion diagnostics and host transparent-window integration. | Narrator button speech, asynchronous GTK clipboard proxy editing, legacy conversion diagnostics and host-specific system materials. |
 | Retired in 0.7.0 | Root import, product pages, `/components/*`, base and wildcard style exports, global loader, `/native-appearance`. | `uikit`, `Preset.Kit()` and showcase-only API. See the [retirement record](library-inventory.md#retirement-status). |

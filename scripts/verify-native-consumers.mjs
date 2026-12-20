@@ -23,14 +23,14 @@ const published = mode === "--published";
 const prefix = "github.com/qiyuanhuakai/deziro-ui/packages";
 
 function verify(profile) {
-  const mit = profile === "mit";
+  const standalone = profile === "mit" || profile === "originals";
   const legacy = profile === "legacy";
   const workspace = mkdtempSync(join(tmpdir(), `deziro-${profile}-`));
   const localPath = url => JSON.stringify(fileURLToPath(url).replaceAll("\\", "/"));
   const modules = [[`${prefix}/ui-native`, native]];
-  if (!mit) modules.push([`${prefix}/ui-presets`, presets]);
+  if (!standalone) modules.push([`${prefix}/ui-presets`, presets]);
   copyFileSync(new URL(`fixtures/native-controls/${profile}.go`, import.meta.url), join(workspace, "main.go"));
-  if (mit) {
+  if (profile === "mit") {
     stageNativeGuide(workspace);
     stageNativeTable(workspace);
     stageNativeStarter(workspace);
@@ -66,7 +66,7 @@ function verify(profile) {
   ].join("\n"));
   const runGo = (...args) => execFileSync(go, args, { cwd: workspace, env, encoding: "utf8" });
   execFileSync(go, ["run", "-mod=mod", "."], { cwd: workspace, env, stdio: "inherit" });
-  if (mit) {
+  if (profile === "mit") {
     execFileSync(go, ["test", "-mod=mod", "./starter"], { cwd: workspace, env, stdio: "inherit" });
   }
   const resolved = modules.map(([name, checkout]) => {
@@ -93,7 +93,7 @@ function verify(profile) {
       "The scoped consumer pulled in a product, legacy controls or CSS parser");
     assert.ok(!graph.includes(`${prefix}/ui-presets`), "The scoped consumer loads the legacy preset catalog");
   }
-  if (mit) {
+  if (standalone) {
     const moduleGraph = runGo("list", "-mod=readonly", "-m", "-f", "{{.Path}}", "all").split(/\r?\n/);
     assert.ok(!moduleGraph.includes(`${prefix}/ui-presets`), "The MIT consumer requires the GPL preset module");
   } else if (!legacy) {
@@ -108,6 +108,7 @@ function verify(profile) {
   }));
 }
 
+verify("originals");
 verify("mit");
 verify("preset-recipes");
 verify("legacy");

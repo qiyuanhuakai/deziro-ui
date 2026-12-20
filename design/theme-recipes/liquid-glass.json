@@ -2,10 +2,10 @@
   "format": "deziro-theme",
   "schemaVersion": 1,
   "id": "liquid-glass",
-  "revision": "scoped-4",
+  "revision": "scoped-5",
   "name": "Liquid Glass",
   "author": "qiyuanhuakai",
-  "license": "GPL-3.0-or-later",
+  "license": "MIT",
   "tokens": {
     "typography": {
       "action": {"weight": 500, "lineHeight": 1.25},

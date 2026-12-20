@@ -137,6 +137,9 @@ function publishingIO(version, source, dir, files) {
     tag_name: version, target_commitish: source, name: "Deziro UI " + version,
     draft: true, prerelease, make_latest: "false",
     body: "Verified React archive and separately versioned Native and preset modules. See release-candidate.json for the exact source and verification run.\n\n" +
+      "The standalone FlatWhite, Liquid Glass and Sci-Fi recipes are MIT and available from `ui-native/themes`. " +
+      "Retro, Mica, Acrylic, React components, CSS and shared desktop catalogs remain GPL. " +
+      `[License details](https://github.com/qiyuanhuakai/deziro-ui/blob/${source}/LICENSE.md)\n\n` +
       (version === "v0.7.0" ? "Breaking changes in v0.7.0\n\nThe React root export, product pages, global CSS loader and Native uikit façade have been removed. Use scoped controls, patterns and recipes. Existing imported theme data remains supported. [Migration guide](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.7.0/docs/migration-0.7.md)\n\n" : "") +
       (version === "v0.7.3" ? "Native desktop cards, dialogs and primary buttons now follow component recipes. The default React ComboBox follows the local theme and density. Desktop styling remains available by explicit opt-in.\n\n[Component contracts](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.7.3/docs/components.md) · [Theme authoring](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.7.3/docs/authoring.md) · [Reading list starters](https://github.com/qiyuanhuakai/deziro-ui/tree/v0.7.3/examples)\n\n" : "") +
       (version === "v0.7.2" ? "Readable status badge pairs for all built-in themes and typed Native desktop patterns for portable recipes. The opt-in legacy desktop stylesheet remains supported.\n\n" : "") +

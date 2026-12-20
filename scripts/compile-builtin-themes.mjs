@@ -31,25 +31,52 @@ if (args.length > 1 || (args.length === 1 && args[0] !== "--check")) {
 }
 const check = args[0] === "--check";
 const source = new URL("../design/theme-recipes/", import.meta.url);
-const destinations = [
-  new URL("../packages/ui-react/src/recipes/", import.meta.url),
-  new URL("../packages/ui-presets/recipes/", import.meta.url),
-];
-
+// A license string alone must never opt a new preset into the Native module.
+const originals = new Map([
+  ["flatwhite.json", "macos"],
+  ["liquid-glass.json", "liquid-glass"],
+  ["scifi.json", "scifi"],
+]);
+const nativeRecipes = new Map();
 const recipes = new Map();
 for (const name of readdirSync(source).filter(name => name.endsWith(".json")).sort()) {
   const compiled = compileTheme(JSON.parse(readFileSync(new URL(name, source), "utf8")));
   if (recipes.has(compiled.id)) throw new Error(`Duplicate builtin theme ID: ${compiled.id}`);
+  if (originals.has(name)) {
+    if (compiled.id !== originals.get(name) || compiled.author !== "qiyuanhuakai" || compiled.license !== "MIT") {
+      throw new Error(`Unexpected original theme identity or license: ${name}`);
+    }
+    nativeRecipes.set(compiled.id, compiled);
+  }
   recipes.set(compiled.id, compiled);
 }
-if (recipes.size === 0) throw new Error("No builtin theme descriptors found");
+if (nativeRecipes.size !== originals.size) throw new Error("Missing original theme descriptor");
 
 function writeAppearance(output, expected) {
   if (check) {
-    if (readFileSync(output, "utf8") !== expected) throw new Error(`Compiled theme appearance has drifted: ${output}`);
+    if (readFileSync(output, "utf8") !== expected) throw new Error(`Generated theme file has drifted: ${output}`);
   } else {
     writeFileSync(output, expected, "utf8");
   }
+}
+
+function writeRecipes(destination, entries) {
+  if (!check) mkdirSync(destination, { recursive: true });
+  for (const name of readdirSync(destination)) {
+    if (name.endsWith(".json") && !entries.has(name.slice(0, -5))) throw new Error(`Orphaned builtin recipe: ${new URL(name, destination)}`);
+  }
+  for (const [id, compiled] of entries) {
+    writeAppearance(new URL(id + ".json", destination), JSON.stringify(compiled, null, 2) + "\n");
+  }
+}
+
+// Emit portable recipes before reading any shared desktop appearance data.
+writeRecipes(new URL("../packages/ui-native/themes/", import.meta.url), nativeRecipes);
+const mit = readFileSync(new URL("../packages/ui-native/LICENSE", import.meta.url), "utf8");
+for (const path of ["ui-react/src/recipes", "ui-presets/recipes"]) {
+  const destination = new URL(`../packages/${path}/`, import.meta.url);
+  writeRecipes(destination, recipes);
+  writeAppearance(new URL("LICENSE-MIT", destination), mit);
 }
 
 const paletteSource = new URL("../design/native-palette.json", import.meta.url);
@@ -514,19 +541,3 @@ for (const [family, data] of Object.entries(widgetSources)) {
   }
 }
 writeNativeAppearance("internal/formappearance/appearance.json", forms);
-
-for (const destination of destinations) {
-  if (!check) mkdirSync(destination, { recursive: true });
-  for (const name of readdirSync(destination)) {
-    if (name.endsWith(".json") && !recipes.has(name.slice(0, -5))) throw new Error(`Orphaned builtin recipe: ${new URL(name, destination)}`);
-  }
-  for (const [id, compiled] of recipes) {
-    const output = new URL(id + ".json", destination);
-    const expected = JSON.stringify(compiled, null, 2) + "\n";
-    if (check) {
-      if (readFileSync(output, "utf8") !== expected) throw new Error(`Compiled builtin recipe has drifted: ${output}`);
-    } else {
-      writeFileSync(output, expected);
-    }
-  }
-}

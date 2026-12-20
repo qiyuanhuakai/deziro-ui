@@ -114,8 +114,12 @@ released 0.7.2 versions use the [individual starter instructions](../examples).
   keeps the explicit preset appearance.
 
 Run `pnpm run verify:consumers` after the React build. It compiles and runs
-separate Go consumers for MIT controls, preset recipes and saved CSS. The
-MIT dependency graph excludes both the legacy UI and the GPL preset module.
+separate Go consumers for original MIT recipes, core controls, preset recipes
+and saved CSS. The [originals fixture](../scripts/fixtures/native-controls/originals.go)
+uses only `ui-native`, checks the author and license, exercises all three
+themes in both modes, and rejects upstream IDs. The controls fixture also
+tests external JSON from all six presets. Both dependency graphs exclude
+the GPL preset module.
 The React fixture installs a locally packed archive, checks the exported
 TypeScript declarations and edits a project form in a browser. It also checks
 the existing input export and confirms the core stylesheet leaves the host's

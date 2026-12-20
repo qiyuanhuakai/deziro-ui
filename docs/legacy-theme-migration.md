@@ -60,8 +60,8 @@ The [FlatWhite author descriptor](../design/theme-recipes/flatwhite.json)
 keeps the stored theme ID `macos` and targets the scoped Button, Field, Card,
 Dialog and Menu in both modes. Its colors and corner sizes use the existing
 FlatWhite window palette, settings cards, backup controls and tag menu as
-references. The descriptor carries the GPL-3.0-or-later license for the
-derived values. Recipes can set a corner radius on the default state of each
+references. The standalone descriptor and its compiled JSON are MIT.
+Recipes can set a corner radius on the default state of each
 component. The shared radius supplies the remaining defaults.
 
 The [Liquid Glass author descriptor](../design/theme-recipes/liquid-glass.json)
@@ -70,11 +70,11 @@ same scoped controls. Its overlay samples the backdrop with a 0.8-DIP blur
 and a strength of 0.14. The dialog uses a translucent tint at roughly 65%
 opacity so the title remains readable over both dark and light backdrops.
 The host can choose an opaque fallback. Themes that
-omit the optional `blurStrength` use full-strength blur. The derived descriptor
-retains GPL-3.0-or-later. The legacy multilayer edges and host-specific
+omit the optional `blurStrength` use full-strength blur. The standalone
+descriptor and its compiled JSON are MIT. The legacy multilayer edges and host-specific
 window layout remain part of the compatibility CSS.
 
-The [Sci-Fi author descriptor](../design/theme-recipes/scifi.json) uses
+The MIT [Sci-Fi author descriptor](../design/theme-recipes/scifi.json) uses
 the existing mint and cyan modes, rounded console surfaces, and diagonal
 control gradients. Buttons, menu items and cards can declare a two-stop
 `gradient` with named `from` and `to` colors and an `angle` in degrees
@@ -103,8 +103,10 @@ sets the saturation multiplier for blurred backdrops. Both effects are
 disabled for opaque popup fallbacks.
 
 Run `node scripts/compile-builtin-themes.mjs` after editing an author
-descriptor. It refreshes the checked-in outputs in the React and Native
-preset packages. CI verifies that both outputs match the author sources.
+descriptor. It refreshes all six recipes in React and Go Presets and the
+three MIT copies in [Native themes](../packages/ui-native/themes). CI checks
+each copy against its author source. See [file licenses](../LICENSE.md)
+for the separate GPL desktop outputs and earlier release boundary.
 Independent consumers load the React JSON export or the Go preset's embedded
 bytes, alongside fixtures that supply their own recipes to the MIT controls.
 

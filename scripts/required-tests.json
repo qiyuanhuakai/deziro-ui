@@ -53,6 +53,7 @@
     "convert light and dark roles with computed CSS inheritance and a readable base fallback",
     "each mode resolves late aliases from its own token overrides",
     "identifies missing references and compares the peeled annotated tag",
+    "only the three original recipes ship in the MIT Native module",
     "publishes a checked draft after both module versions have been exercised",
     "recovers only the exact publication attempt with all freeze and publish evidence",
     "rejects a conflicting draft asset, public content drift and replacement asset IDs",

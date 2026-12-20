@@ -99,7 +99,8 @@ G0 建立完整组件清单，逐项列出当前入口、分类、目标入口�
 | `ui-native/controls` | MIT 基础控件、`Kit`、编译配方读取与局部作用域。 |
 | `ui-native/patterns` | MIT 组合、插槽和类型化外观，可依赖 controls。 |
 | `ui-native/desktop` | `FromRecipe` 组合局部 Kit 和布局默认值，覆盖范围见[映射表](../components.md#native-desktop-paint-boundaries)。 |
-| `ui-presets/recipes` 和 `/native` | 显式 GPL 预设和桌面外观，MIT 核心不反向依赖它们。 |
+| `ui-native/themes` | 仅嵌入平白、Liquid Glass、Sci-Fi 三套 MIT 配方。 |
+| `ui-presets/recipes` 和 `/native` | 六套配方按文件授权，详细桌面外观保持 GPL。MIT 核心不反向依赖它们。 |
 | `ui-native/csscompat` | 可选的旧用户 CSS 映射，原件保留在宿主。 |
 
 旧 `uikit.Kit` 字面量、转发和 `Preset.Kit()` 属于已结束的兼容期。0.7.0 的移除依据 §8 和 A19 执行。历史夹具保留回归价值，不能成为新入口的依赖。
@@ -131,7 +132,7 @@ F2 冻结首版字段类型、单位和引用规则：长度使用有类型的�
 推荐存放边界：
 
 - 中立 schema、token 名称与既有 MIT 标准主题源继续位于明确的 MIT 设计边界。
-- 从现有 GPL Web 样式迁移的六主题 recipe/renderer 覆盖位于 GPL 主题资源边界（例如 ui-presets 下的 authors 目录），生成 React CSS 和 Native 数据。
+- `design/theme-recipes/` 中三套原创配方及其独立编译副本使用 MIT，三套上游派生配方保留 GPL-3.0-only。共用 Web 样式、兼容调色板及桌面外观数据仍按 GPL 分发。见[逐文件许可](../../LICENSE.md)。
 - React 与 Go 发布包携带已生成输出；使用 Native 默认主题不要求安装 Node、浏览器或 GPL 预设。
 - 脚本记录输入文件和生成关系；一个 theme/mode 必须有明确 owner，不能同时手写 CSS 值和 Go 值。
 

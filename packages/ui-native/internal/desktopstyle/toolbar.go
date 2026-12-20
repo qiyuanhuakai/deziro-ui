@@ -18,7 +18,7 @@ func (k Styles) Toolbar() *patterns.Toolbar {
 	query := func(prefix string) theme.QueryAppearance {
 		return theme.QueryAppearance{Field: k.widget(prefix + "Input"), Placeholder: k.widget(prefix + "InputPlaceholder"), Icon: k.widget(prefix + "InputIcon")}
 	}
-	return patterns.NewToolbar(theme.ToolbarAppearance{
+	a := theme.ToolbarAppearance{
 		Menu:               k.ContextMenuAppearance(),
 		OptionRadius:       k.widget("tagSuggestionOption").Radius,
 		TransitionMs:       k.tokens.TransitionMs,
@@ -58,5 +58,9 @@ func (k Styles) Toolbar() *patterns.Toolbar {
 		ContentQuery:       query("tagSearch"),
 		RailQuery:          query("tagRailSearch"),
 		PopupQuery:         query("tagPickerSearch"),
-	}, "", nil)
+	}
+	if k.skin != nil {
+		k.styleToolbar(&a)
+	}
+	return patterns.NewToolbar(a, "", nil)
 }

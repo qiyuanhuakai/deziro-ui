@@ -13,6 +13,32 @@ import (
 
 type Options = desktopstyle.Options
 
+// Skin holds a checked, reusable pair of light and dark desktop appearances.
+type Skin = desktopstyle.Skin
+
+// Backdrop is a MyGo material returned by Skin.Backdrop.
+type Backdrop = desktopstyle.Backdrop
+
+// Geometry is the optional host-supplied geometry for an explicit parent.
+type Geometry = desktopstyle.Geometry
+type GeometryResolver = desktopstyle.GeometryResolver
+
+// CompileSkin checks variants, layers and both palettes before any UI is mounted.
+// A nil resolver allows independent skins only. This function performs no I/O.
+func CompileSkin(recipe controls.CompiledTheme, raw []byte, resolve GeometryResolver) (Skin, error) {
+	return desktopstyle.CompileSkin(recipe, raw, resolve)
+}
+
+// FromSkin creates a window-local scope. The host retains its own actions,
+// font preferences, focus and material implementation.
+func FromSkin(skin Skin, mode string, base theme.Tokens, host Options, keyboardFocus func() bool) (Styles, error) {
+	styles, err := desktopstyle.FromSkin(skin, mode, base, host, keyboardFocus)
+	if err != nil {
+		return nil, err
+	}
+	return styles, nil
+}
+
 // Styles exposes typed patterns only. The caller owns window state and input.
 type Styles interface {
 	Form() *patterns.Form

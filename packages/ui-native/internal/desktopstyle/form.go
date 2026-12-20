@@ -32,7 +32,7 @@ func (k Styles) Form() *patterns.Form {
 		padding := &informationCard.Padding
 		padding[1], padding[3] = padding[0], padding[2]
 	}
-	return patterns.NewForm(theme.FormAppearance{
+	a := theme.FormAppearance{
 		Status:              status,
 		FooterButtonPressed: optional("settingsFooterCardPressed"),
 		FooterLinkPressed:   optional("settingsFooterLinkPressed"),
@@ -120,5 +120,9 @@ func (k Styles) Form() *patterns.Form {
 		HelpHover:           k.widget("helpActive"),
 		HelpText:            k.widget("helpText"),
 		Description:         description, TransitionMs: k.tokens.TransitionMs,
-	}, "", nil).WithRecipe(k.recipe)
+	}
+	if k.skin != nil {
+		k.styleForm(&a)
+	}
+	return patterns.NewForm(a, "", nil).WithRecipe(k.recipe)
 }

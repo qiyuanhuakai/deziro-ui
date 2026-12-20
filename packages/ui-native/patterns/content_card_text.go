@@ -3,6 +3,7 @@
 package patterns
 
 import (
+	"math"
 	"strings"
 
 	"github.com/egoist/mygo/style"
@@ -12,6 +13,29 @@ import (
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/widgetpaint"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
+
+// A host may assign an arbitrary opaque badge fill. Keep the themed ink
+// whenever it is legible and preserve the user's chosen background.
+func badgeInk(fill, ink [4]uint8) [4]uint8 {
+	luminance := func(c [4]uint8) float64 {
+		linear := func(v uint8) float64 {
+			x := float64(v) / 255
+			if x <= .04045 {
+				return x / 12.92
+			}
+			return math.Pow((x+.055)/1.055, 2.4)
+		}
+		return .2126*linear(c[0]) + .7152*linear(c[1]) + .0722*linear(c[2])
+	}
+	bg, fg := luminance(fill), luminance(ink)
+	if ink[3] == 255 && (max(bg, fg)+.05)/(min(bg, fg)+.05) >= 4.5 {
+		return ink
+	}
+	if bg >= .175 {
+		return [4]uint8{0, 0, 0, 255}
+	}
+	return [4]uint8{255, 255, 255, 255}
+}
 
 var cardGrip = controls.Glyph("GripHorizontal")
 var cardFileText = controls.Glyph("FileText")
@@ -117,6 +141,9 @@ func (k *Cards) ItemCardBadges(c *ui.Context, tags []ItemCardBadge, size float32
 		for _, tag := range tags {
 			appearance := chip
 			appearance.Fill = [4]uint8{tag.Color.R, tag.Color.G, tag.Color.B, tag.Color.A}
+			if k.skinRecipe != nil && appearance.Fill[3] == 255 {
+				appearance.Text = badgeInk(appearance.Fill, appearance.Text)
+			}
 			widgetpaint.Paint(formText(c, tag.Name, appearance), appearance).
 				Style(style.SingleLine(true), style.MinHeight(appearance.MinHeight), style.Shrink(0)).PassThrough(true)
 		}
@@ -133,6 +160,10 @@ type ItemCardMetaOptions struct {
 }
 
 func (k *Cards) ItemCardMeta(c *ui.Context, options ItemCardMetaOptions) {
+	opacity := float32(.6)
+	if k.skinRecipe != nil {
+		opacity = 1
+	}
 	meta := k.look.Meta
 	trailing := options.Trailing
 	if options.Actions == nil && trailing == nil {
@@ -154,12 +185,12 @@ func (k *Cards) ItemCardMeta(c *ui.Context, options ItemCardMetaOptions) {
 			options.Actions.Inline()
 		}
 		if trailing != nil {
-			ui.Row().Style(style.Gap(6), style.Align(style.Center), style.Opacity(.6)).Children(func() {
+			ui.Row().Style(style.Gap(6), style.Align(style.Center), style.Opacity(opacity)).Children(func() {
 				trailing()
 				formText(c, options.Detail, k.look.Detail)
 			})
 		} else {
-			formText(c, options.Detail, k.look.Detail).Style(style.Opacity(.6))
+			formText(c, options.Detail, k.look.Detail).Style(style.Opacity(opacity))
 		}
 	})
 }

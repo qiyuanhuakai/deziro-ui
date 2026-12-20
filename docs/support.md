@@ -17,6 +17,7 @@ for the exact builds.
 | Published 0.7.2 | React 19, MIT Native on MyGo v1.0.0-beta.2, six optional presets, typed desktop entry and separate status label/background roles | The [starters](../examples) pin this version. Native uses the MIT module without a replace directive. |
 | 0.7.3 | Default ComboBox scope/density, desktop card, dialog and primary paint, checked package guides and starter sources | Consumer jobs install the candidate React archive and use the candidate Go checkout. Update the React archive and both Go modules to 0.7.3 to use these fixes in a pinned installation. |
 | 0.7.4 | MIT FlatWhite, Liquid Glass and Sci-Fi recipes in `ui-native/themes`, Go Presets and React | The standalone Native fixture exercises all three themes without `ui-presets`. Shared desktop appearance data remains GPL. See [license boundaries](../LICENSE.md). |
+| 0.8.0 | [Native desktop skins](native-skins.md), typed variants, material fallback and bounded layers | Opt in via `desktop.CompileSkin` and `desktop.FromSkin`. The React archive retains the existing portable recipe API. |
 | Historical desktop reports | The specific OS, assistive technology, toolkit and version listed in each report | Use these to identify tested combinations. Repeat a live scenario on the target release before making a new platform claim. |
 
 ## Entry stability

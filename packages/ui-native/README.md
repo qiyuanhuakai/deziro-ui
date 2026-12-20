@@ -8,7 +8,7 @@ All Go paths below start with `github.com/qiyuanhuakai/deziro-ui/packages/`.
 The starter pins a public version and runs outside the repository.
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.7.4
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.8.0
 ```
 
 | Need | Start here | What you supply |
@@ -17,8 +17,9 @@ go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.7.4
 | Custom local theme | `controls.ReadCompiledTheme` → `Kit(mode)` → `kit.Scope(c)` | Validated compiled JSON, either `light` or `dark`, and an error policy. |
 | Three MIT themes (v0.7.4+) | `ui-native/themes.Read` | Choose `macos` (FlatWhite), `liquid-glass` or `scifi`. |
 | A set of themed desktop composites | `ui-native/desktop.FromRecipe` | A kit, layout defaults, per-window font options and an optional keyboard-focus reader. No CSS required. |
+| Native control variants, layers and material fallbacks (v0.8.0+) | `desktop.CompileSkin` → `desktop.FromSkin` | One compiled recipe, a [skin document](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.8.0/docs/native-skins.md) and an optional geometry resolver. |
 | One hand-styled form | `patterns.NewForm` | A `theme.FormAppearance` with host font and opacity options. |
-| The six built-in themes | Optional `ui-presets/recipes.Read` for compiled JSON or `ui-presets/recipes/native` for detailed desktop appearances | Add `github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.7.4` separately. Check the theme and module licenses. |
+| The six built-in themes | Optional `ui-presets/recipes.Read` for compiled JSON or `ui-presets/recipes/native` for detailed desktop appearances | Add `github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.8.0` separately. Check the theme and module licenses. |
 | Existing user CSS | `presets.Imported` → `CSSStyles` with `ui-native/csscompat.Options` | Retain the source and handle unsupported rules. This path is opt-in and specific to saved desktop skins. |
 
 ## Use an original MIT theme
@@ -27,7 +28,7 @@ The optional `themes` package in this checkout embeds only the three MIT
 recipes. It requires no `ui-presets` module or CSS. On v0.7.3,
 open a copy of the v0.7.4 MIT JSON with
 `os.Open` and pass the file to `controls.ReadCompiledTheme` directly.
-The example below uses v0.7.4.
+The example below uses v0.8.0.
 
 ```go
 package main

@@ -22,6 +22,7 @@ type Options struct {
 // Styles adapts a read-only catalog of saved CSS widget overrides. It has
 // no global state. A missing role uses the supplied semantic palette.
 type Styles struct {
+	skin                         *skinMode
 	recipe                       *controls.Kit
 	tokens                       theme.Tokens
 	widgets                      map[string]theme.WidgetStyle

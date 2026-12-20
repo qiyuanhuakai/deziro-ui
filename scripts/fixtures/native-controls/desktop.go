@@ -56,7 +56,43 @@ func requireInk(img *image.RGBA, rect ui.Rect, ink color.RGBA, name string) {
 	panic(fmt.Sprintf("%s lost text color %v at %v", name, ink, rect))
 }
 
+func verifyDesktopSkins() {
+	recipe, err := controls.ReadCompiledTheme(bytes.NewReader(desktopTheme("station")))
+	if err != nil {
+		panic(err)
+	}
+	raw := []byte(`{"material":"blur","density":"relaxed","controls":{"toggle":"split","toolbar":"circle","tabs":"pill","search":"capsule","cards":"floating"},"layers":[{"target":"card","paint":{"type":"corners","radii":[14,14,14,3]}}]}`)
+	skin, err := desktop.CompileSkin(recipe, raw, nil)
+	if err != nil {
+		panic(err)
+	}
+	for _, mode := range []string{"light", "dark"} {
+		styles, err := desktop.FromSkin(skin, mode, theme.Select(mode), desktop.Options{}, nil)
+		if err != nil {
+			panic(err)
+		}
+		backdrop, err := skin.Backdrop(mode, false)
+		if err != nil {
+			panic(err)
+		}
+		on := ui.NewSignal(false)
+		renderer := ui.NewTester(func() {
+			c := ui.Current()
+			ui.Column().Style(s.Width(320), s.Height(160)).Material(backdrop).Children(func() {
+				styles.Toolbar().Header(c, func() patterns.ToolbarOptions { return patterns.ToolbarOptions{Title: "Reading room"} }, nil)
+				styles.Form().Toggle(c, on, "Show annotations")
+				styles.Cards().ItemCard(c, patterns.ContentCardOptions{Width: 310, Summary: "Reading list"})
+			})
+		}, 320, 160)
+		desktopBounds(renderer, "Reading list")
+		if err := renderer.Click("Show annotations"); err != nil || !on.Peek() {
+			panic("skin changed toggle behavior")
+		}
+	}
+}
+
 func verifyDesktopRecipes() {
+	verifyDesktopSkins()
 	// Exercise the guide's loader with its own minimal JSON, not a preset.
 	for _, mode := range []string{"light", "dark"} {
 		if _, _, err := loadScope(bytes.NewReader(desktopTheme("paper")), mode); err != nil {

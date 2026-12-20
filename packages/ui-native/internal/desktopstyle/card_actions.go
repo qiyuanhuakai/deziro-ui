@@ -69,9 +69,20 @@ func (k Styles) cardActionAppearance(c *ui.Context, actions []patterns.ToolbarAc
 		Button: func(button ui.Element, index int) {
 			action := actions[index]
 			geometry := k.widget(widget)
+			if k.skin != nil && !compact {
+				geometry.Width, geometry.Height = 24, 24
+			}
 			button.Style(s.Width(geometry.Width), s.Height(geometry.Height))
 			var caption func()
-			if k.cardActionTheme != nil {
+			if k.skin != nil && !c.Preferences().HighContrast {
+				face := func(state string) s.Attr {
+					w := k.tool(geometry, action.Active, state)
+					return s.Of(widgetpaint.StateAttrs(w), s.TextColor(widgetpaint.Color(w.Text)))
+				}
+				button.Style(s.Align(s.Center), s.Justify(s.Center), face("default"),
+					s.Hover(face("hover")), s.Pressed(face("pressed")))
+				caption = func() { ui.Text(action.Label).PassThrough(true) }
+			} else if k.cardActionTheme != nil {
 				button.Style(s.Align(s.Center), s.Justify(s.Center),
 					k.cardActionTheme.ActionButtonPaint(c, func() bool { return action.Active }))
 				caption = func() { ui.Text(action.Label).PassThrough(true) }

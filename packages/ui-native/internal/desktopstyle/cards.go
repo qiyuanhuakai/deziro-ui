@@ -15,7 +15,7 @@ func (k Styles) Cards() *patterns.Cards {
 		style := k.widget(name)
 		return &style
 	}
-	return patterns.NewCards(theme.CardAppearance{
+	a := theme.CardAppearance{
 		TransitionMs: k.tokens.TransitionMs, CompactSelected: optional("historyCardCompactSelected"),
 		Filename:                k.widget("attachmentName"),
 		CompactFilename:         k.widget("attachmentNameCompact"),
@@ -63,5 +63,10 @@ func (k Styles) Cards() *patterns.Cards {
 		CompactImageLoading:     k.widget("attachmentImageCompactPending"),
 		CompactImageMissing:     k.widget("attachmentImageCompactMissing"),
 		CompactImageUnavailable: k.widget("attachmentImageCompactUnavailable"),
-	}, patterns.CardHost{}).WithRecipe(k.recipe)
+	}
+	if k.skin != nil {
+		k.styleCards(&a)
+		return patterns.NewCards(a, patterns.CardHost{}).WithSkinRecipe(k.recipe)
+	}
+	return patterns.NewCards(a, patterns.CardHost{}).WithRecipe(k.recipe)
 }

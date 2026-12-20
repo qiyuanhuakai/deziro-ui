@@ -137,6 +137,16 @@ function publishingIO(version, source, dir, files) {
     tag_name: version, target_commitish: source, name: "Deziro UI " + version,
     draft: true, prerelease, make_latest: "false",
     body: "Verified React archive and separately versioned Native and preset modules. See release-candidate.json for the exact source and verification run.\n\n" +
+      (version === "v0.8.0" ? [
+        "## Native 外观扩展",
+        "",
+        "新增方形勾选框、双位开关、圆形和无底工具键、下划线搜索、标签栏与卡片变体。描边、圆角和阴影可按状态配置。窗口材质与预设尺寸可以分别选择，缺少系统模糊时有实色回退。",
+        "",
+        "Native applications can opt into scoped desktop skins with `desktop.CompileSkin` and `desktop.FromSkin`. Existing recipe, React and preset APIs are retained. The license boundaries introduced in v0.7.4 still apply.",
+        "",
+        "[Native skin guide](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.8.0/docs/native-skins.md) · [License boundaries](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.8.0/LICENSE.md)",
+        "", "",
+      ].join("\n") : "") +
       (version === "v0.7.4" ? [
         "## 三套原创主题的 MIT 授权范围",
         "",

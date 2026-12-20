@@ -68,6 +68,16 @@ func Bound(style theme.WidgetStyle, state func(s.Attr) s.Attr) s.Attr {
 	return paint(style)
 }
 
+// StateAttrs resets an underlying gradient when a state uses a flat fill.
+// MyGo keeps a gradient above the background until it is explicitly cleared.
+func StateAttrs(w theme.WidgetStyle) s.Attr {
+	attrs := Attrs(w)
+	if w.Gradient == nil {
+		attrs = s.Of(attrs, ui.GradientFill(nil))
+	}
+	return attrs
+}
+
 func State(state func(...s.Attr) s.Attr, style theme.WidgetStyle, extras ...s.Attr) s.Attr {
 	return Bound(style, func(paint s.Attr) s.Attr {
 		return state(paint, s.Of(extras...))

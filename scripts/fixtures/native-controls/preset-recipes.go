@@ -8,6 +8,7 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/desktop"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/recipes"
@@ -26,7 +27,11 @@ func main() {
 // The host owns navigation, disclosure and model state. No app or legacy kit.
 func verifyProjectForm(id, mode string) {
 	fail := func(reason string) { panic(id + "/" + mode + ": " + reason) }
-	form := patterns.NewForm(native.Form(id, mode), "", nil)
+	geometry, ok := native.Geometry(id, mode)
+	if !ok || geometry.ToolSize <= 0 || geometry.SearchHeight <= 0 {
+		fail("missing desktop geometry")
+	}
+	form := native.Desktop(id, mode, desktop.Options{}, nil).Form()
 	verifyReportActions(form, fail)
 	verifyReportShortcuts(form, fail)
 	verifyReportQueue(form, fail)

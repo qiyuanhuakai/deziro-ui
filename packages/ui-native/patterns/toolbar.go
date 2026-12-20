@@ -151,6 +151,17 @@ func (k *Toolbar) IconButton(c *ui.Context, icon *ui.SVG, label string, active, 
 	return k.iconButton(c, icon, label, active, disabled, nil)
 }
 
+func toolbarInk(rest, active theme.WidgetStyle) s.Attr {
+	var attrs []s.Attr
+	if active.Text[3] != 0 {
+		attrs = append(attrs, s.TextColor(widgetpaint.Color(active.Text)))
+	}
+	if rest.Gradient != nil && active.Gradient == nil {
+		attrs = append(attrs, ui.GradientFill(nil))
+	}
+	return s.Of(attrs...)
+}
+
 func (k *Toolbar) iconButton(c *ui.Context, icon *ui.SVG, label string, active, disabled bool, limit func() float32) ui.Element {
 	style, hover, pressed := k.look.Button, k.look.Hover, k.look.Pressed
 	if active {
@@ -163,10 +174,10 @@ func (k *Toolbar) iconButton(c *ui.Context, icon *ui.SVG, label string, active, 
 	button := ui.ButtonBase().Label(label).Tooltip(label).AccessSelected(active).Disabled(disabled).
 		Style(s.Cursor(cursor)).FocusRing(true)
 	if hover != nil {
-		button.Style(widgetpaint.State(s.Hover, *hover))
+		button.Style(widgetpaint.State(s.Hover, *hover, toolbarInk(style, *hover)))
 	}
 	if pressed != nil {
-		button.Style(widgetpaint.State(s.Pressed, *pressed))
+		button.Style(widgetpaint.State(s.Pressed, *pressed, toolbarInk(style, *pressed)))
 	}
 	widgetpaint.Animate(button, style, k.look.TransitionMs)
 	if ms := k.look.TransitionMs; ms > 0 {

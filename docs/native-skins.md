@@ -1,0 +1,136 @@
+# Native desktop skins · v0.8.0
+
+A skin adds control variants, state layers and a window material to one compiled
+[Deziro theme](authoring.md). It can stand alone. The application owns
+window creation, platform permissions, values, shortcuts, menus and actions.
+A skin has no callbacks, resource paths, network access or executable code.
+The React package continues to consume the portable recipe.
+
+## Install and load
+
+```sh
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.8.0
+```
+
+This example uses an embedded MIT palette. Pass your own compiled recipe
+to the same reader to replace it. The `raw` argument is the skin object
+below, separate from the palette.
+
+```go
+package example
+
+import (
+    "bytes"
+
+    "github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
+    "github.com/qiyuanhuakai/deziro-ui/packages/ui-native/desktop"
+    "github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
+    "github.com/qiyuanhuakai/deziro-ui/packages/ui-native/themes"
+)
+
+func load(raw []byte) (desktop.Skin, error) {
+    palette, err := themes.Read("macos")
+    if err != nil { return desktop.Skin{}, err }
+    recipe, err := controls.ReadCompiledTheme(bytes.NewReader(palette))
+    if err != nil { return desktop.Skin{}, err }
+    return desktop.CompileSkin(recipe, raw, nil)
+}
+
+func bind(skin desktop.Skin, mode string) (desktop.Styles, error) {
+    return desktop.FromSkin(skin, mode, theme.Select(mode), desktop.Options{}, nil)
+}
+```
+
+```json
+{
+  "material": "blur",
+  "density": "relaxed",
+  "transitionMs": 150,
+  "controls": {
+    "toggle": "split",
+    "toolbar": "circle",
+    "search": "capsule",
+    "tabs": "pill",
+    "cards": "floating"
+  },
+  "layers": [
+    {"target":"card","paint":{"type":"corners","radii":[16,16,16,4]}},
+    {"target":"card","state":"selected","paint":{"type":"stroke","color":"accent","widths":[0,0,0,3]}},
+    {"target":"search","paint":{"type":"shadow","color":"border","x":0,"y":2,"blur":4}}
+  ]
+}
+```
+
+Compile once and retain the last good skin if input fails. Bind each window
+with its current mode, host fonts, opacity and keyboard-focus reader.
+Reuse the application signals when switching modes. For example,
+`styles.Form().Toggle(c, enabled, "Show annotations")` keeps the same
+accessible checkbox, keyboard handling and caller-owned value for all faces.
+The caller owns any work triggered by the value change.
+
+## What changes
+
+| Optional field | Values | Where it applies |
+| --- | --- | --- |
+| `controls.toggle` | `switch`, `split`, `check` | Form toggle, toggle field and switch face |
+| `controls.toolbar` | `button`, `circle`, `bare` | Header tools, scroll-to-top and ordinary or compact card actions |
+| `controls.search` | `field`, `capsule`, `underline` | Toolbar, standalone panel and navigation queries |
+| `controls.tabs` | `segment`, `pill`, `line` | Filters, character tabs and segmented form choices |
+| `controls.cards` | `card`, `floating`, `ruled` | Regular and compact item cards and section frames |
+| `density` | `compact`, `regular`, `relaxed` | Tool and row sizes, section spacing, search, tabs and card insets |
+| `transitionMs` | Integer from 0 to 500 | Transition duration in the scoped desktop patterns |
+| `extends` | Host-approved ID | Optional sizes and radii from a geometry resolver |
+
+The first value in each control row is the default. Default density is
+`regular`. Omit timing to keep the host duration. Action-specific rules,
+such as the check mark or a bare tool's underline, follow component paint.
+Declared layers apply last. Custom form layouts and controls mounted directly
+through a separate `controls.Kit` retain their own appearance.
+
+The optional `ui-presets/recipes/native` package supplies `native.Geometry`
+as the third argument to `CompileSkin`. Its six geometry sources contribute
+tool size, search and tab height, and tool, card, section, search and tab radii.
+Named variants can override these sizes. Missing parents fail compilation.
+A parent never selects a material or substitutes its colors. Use
+`native.Desktop(id, mode, options, focus)` for a complete historical appearance.
+All of these routes implement `desktop.Styles`. Check the
+[license boundaries](../LICENSE.md) before distributing preset data.
+
+## Window composition
+
+`material` is required. The host maps `skin.Material()` to an available
+system effect for `blur`, `mica` or `liquid-glass`. An `opaque` window
+requires no compositor. A theme does not grant access to the desktop.
+
+1. Call `skin.Backdrop(mode, systemAvailable)` and check the error.
+2. Bind the result with `element.Material(backdrop)`. To react to changes,
+   return a copy from `element.MaterialFunc`. Set `Opacity` to a percentage
+   from 0 to 100. It scales the tint alpha. Set `OverImage` only when
+   artwork has already been painted behind this element in the same window.
+3. System backdrops receive the authored tint. In-window artwork can use
+   the authored blur, strength and saturation. A missing compositor with no
+   artwork, reduced transparency or an opaque skin selects the solid window
+   fallback. Set the window recipe's `opaqueFill` to a solid role.
+   High contrast selects a solid black or white window.
+4. Use `skin.Window(mode, composited)` for the resolved fill, radius and
+   border if the host draws its own chrome. The host controls shadow,
+   clipping, native corners and the window border.
+
+## Layer contract
+
+Lengths are logical pixels. Inputs are bounded to 256 KiB and 32 layers.
+Colors name roles that exist in **both** compiled palettes.
+
+| Paint | Fields and limits | Composition |
+| --- | --- | --- |
+| `stroke` | `color`, `widths` in top, right, bottom, left order, each 0–4 | Last matching stroke wins |
+| `corners` | `radii` clockwise from top left, each 0–64 | Last matching corner set wins |
+| `shadow` | `color`, `x` and `y` from −16 to 16, `blur` from 0 to 32, optional `spread` from −8 to 8 and `inset` boolean | Up to four declarations per target, stacked after the recipe shadow |
+
+Every target accepts `default` (also used when state is omitted).
+`card` and `toolbar` accept `hover`, `pressed` and `selected`.
+`section` and `tab` also accept `selected`. For a section this means
+expanded. `search` accepts only the default. The renderer applies resting
+layers before matching states. No state may alter the action, focus target
+or selection owner. Unsupported targets, states, paints, unknown fields
+and out-of-range lengths fail compilation.

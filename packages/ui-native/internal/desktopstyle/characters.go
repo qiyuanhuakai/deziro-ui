@@ -15,7 +15,7 @@ func (k Styles) Characters() *patterns.Characters {
 		part := k.widget(key)
 		return &part
 	}
-	return patterns.NewCharacters(theme.CharactersAppearance{
+	a := theme.CharactersAppearance{
 		TransitionMs: k.tokens.TransitionMs, EmptyLabel: k.widget("settingsLabel"),
 		Tabs:               k.widget("emojiTabs"),
 		Tab:                k.widget("emojiTab"),
@@ -38,5 +38,9 @@ func (k Styles) Characters() *patterns.Characters {
 		FavoriteEmptyTitle: k.widget("emojiFavoriteEmptyTitle"),
 		FavoriteEmptyHint:  k.widget("emojiFavoriteEmptyHint"),
 		FavoriteDrop:       k.widget("emojiFavoriteDrop"),
-	}, "", nil)
+	}
+	if k.skin != nil {
+		k.styleCharacters(&a)
+	}
+	return patterns.NewCharacters(a, "", nil)
 }

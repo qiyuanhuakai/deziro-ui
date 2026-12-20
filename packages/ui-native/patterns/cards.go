@@ -19,8 +19,9 @@ type CardHost struct {
 
 // Cards shares one appearance across all visible items in a list.
 type Cards struct {
-	recipe *controls.Kit
-	look   theme.CardAppearance
+	skinRecipe *controls.Kit
+	recipe     *controls.Kit
+	look       theme.CardAppearance
 }
 
 func NewCards(a theme.CardAppearance, host CardHost) *Cards {
@@ -121,6 +122,14 @@ func CardToolbarActions(actions []ToolbarAction) []StyledCardAction {
 		}
 	}
 	return result
+}
+
+// WithSkinRecipe preserves the individually styled states and their metadata
+// contrast. High contrast mode uses the accessible recipe fallback.
+func (k *Cards) WithSkinRecipe(kit *controls.Kit) *Cards {
+	bound := *k
+	bound.skinRecipe = kit
+	return &bound
 }
 
 // WithRecipe binds the scoped paint to a copy, retaining the host layout.

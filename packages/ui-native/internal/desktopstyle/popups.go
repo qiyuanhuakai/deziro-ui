@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package desktopstyle
 
@@ -10,6 +10,16 @@ import (
 )
 
 func (k Styles) ContextMenuAppearance() theme.ContextMenuAppearance {
+	return k.contextMenu(false)
+}
+
+func (k Styles) contextMenu(reduceTransparency bool) theme.ContextMenuAppearance {
+	if k.design != nil {
+		look := k.design.Menu(k.tokens.TransitionMs)
+		look.Root.Panel = k.recipe.DesktopOverlay("menu", look.Root.Panel, reduceTransparency)
+		look.Submenu.Panel = k.recipe.DesktopOverlay("menu", look.Submenu.Panel, reduceTransparency)
+		return look
+	}
 	return theme.ContextMenuAppearance{
 		Root: theme.MenuLevelAppearance{
 			Panel: k.Widget("contextMenu"), Item: k.Widget("contextMenuItem"), ActiveItem: k.Widget("contextMenuItemActive"),
@@ -22,16 +32,43 @@ func (k Styles) ContextMenuAppearance() theme.ContextMenuAppearance {
 }
 
 func (k Styles) AttachContextMenu(c *ui.Context, target ui.Element, open *ui.Signal[bool], actions func() []controls.ContextAction) {
-	controls.AttachStyledContextMenu(c, target, open, controls.ContextMenuOptions{Appearance: k.ContextMenuAppearance}, actions)
+	options := controls.ContextMenuOptions{Appearance: k.ContextMenuAppearance}
+	if k.design != nil {
+		options.InterfaceFont, options.SurfaceOpacity = k.interfaceFont, k.desktopOpacity()
+		options.Appearance = func() theme.ContextMenuAppearance {
+			return k.contextMenu(c.Preferences().ReduceTransparency)
+		}
+	}
+	controls.AttachStyledContextMenu(c, target, open, options, actions)
 }
 
 func (k Styles) TagSuggestions(c *ui.Context, anchor ui.Element, open *ui.Signal[bool], options controls.SearchSuggestionsOptions) {
-	searchsuggestions.StyledTags(c, anchor, open, searchsuggestions.Options(options), func() theme.TagSuggestionsAppearance {
-		return theme.TagSuggestionsAppearance{
-			Panel: k.widget("tagSuggestions"), Heading: k.widget("tagSuggestionHeading"), Count: k.widget("tagSuggestionCount"),
-			Row: k.widget("tagSuggestionRow"), Option: k.widget("tagSuggestionOption"), ActiveOption: k.widget("tagSuggestionOptionActive"),
-			Dot: k.widget("tagSuggestionDot"), Status: k.widget("tagSuggestionStatus"), Retry: k.widget("tagSuggestionRetry"),
-			TransitionMs: k.tokens.TransitionMs,
-		}
-	})
+	if k.design != nil {
+		controls.StyledTagSuggestions(c, anchor, open, options, controls.TagSuggestionsStyle{
+			Appearance: func() theme.TagSuggestionsAppearance {
+				return k.suggestions(c.Preferences().ReduceTransparency)
+			},
+			InterfaceFont: k.interfaceFont, SurfaceOpacity: k.desktopOpacity(),
+		})
+		return
+	}
+	searchsuggestions.StyledTags(c, anchor, open, searchsuggestions.Options(options), k.tagSuggestionsAppearance)
+}
+
+func (k Styles) tagSuggestionsAppearance() theme.TagSuggestionsAppearance {
+	return k.suggestions(false)
+}
+
+func (k Styles) suggestions(reduceTransparency bool) theme.TagSuggestionsAppearance {
+	if k.design != nil {
+		look := k.design.Suggestions(k.tokens.TransitionMs)
+		look.Panel = k.recipe.DesktopOverlay("menu", look.Panel, reduceTransparency)
+		return look
+	}
+	return theme.TagSuggestionsAppearance{
+		Panel: k.widget("tagSuggestions"), Heading: k.widget("tagSuggestionHeading"), Count: k.widget("tagSuggestionCount"),
+		Row: k.widget("tagSuggestionRow"), Option: k.widget("tagSuggestionOption"), ActiveOption: k.widget("tagSuggestionOptionActive"),
+		Dot: k.widget("tagSuggestionDot"), Status: k.widget("tagSuggestionStatus"), Retry: k.widget("tagSuggestionRetry"),
+		TransitionMs: k.tokens.TransitionMs,
+	}
 }

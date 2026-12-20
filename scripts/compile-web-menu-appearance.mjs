@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 function webColor(color, scale = false) {
   if (!Array.isArray(color) || color.length !== 4) throw new Error("Expected Web menu RGBA");

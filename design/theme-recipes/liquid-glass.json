@@ -5,7 +5,7 @@
   "revision": "scoped-5",
   "name": "Liquid Glass",
   "author": "qiyuanhuakai",
-  "license": "MIT",
+  "license": "LicenseRef-MITNC-1.0 OR GPL-3.0-only",
   "tokens": {
     "typography": {
       "action": {"weight": 500, "lineHeight": 1.25},

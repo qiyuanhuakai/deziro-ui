@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package native
 
@@ -9,6 +9,9 @@ import (
 
 // FloatingPanel returns only the frame settings without cloning a toolbar.
 func FloatingPanel(id, mode string) theme.FloatingPanelAppearance {
+	if a, ok := skinAppearance(id, mode); ok {
+		return a.FloatingPanel()
+	}
 	catalog := viewerappearance.Catalog()
 	id, mode = builtinMode(catalog, id, mode)
 	return catalog[id][mode].Frame
@@ -16,6 +19,9 @@ func FloatingPanel(id, mode string) theme.FloatingPanelAppearance {
 
 // Viewer returns independent styles for viewer controls and floating panels.
 func Viewer(id, mode string) theme.ViewerAppearance {
+	if a, ok := skinAppearance(id, mode); ok {
+		return a.Viewer()
+	}
 	catalog := viewerappearance.Catalog()
 	id, mode = builtinMode(catalog, id, mode)
 	a := catalog[id][mode]

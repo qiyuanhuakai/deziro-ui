@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package patterns
 
@@ -104,9 +104,21 @@ type DialogViewOptions struct {
 	Layout            DialogLayout
 }
 
+// A complete desktop appearance already includes its panel, typography and
+// action states. Only high contrast needs the alternate palette.
+func (k *Dialogs) useRecipe(c *ui.Context) bool {
+	if k.recipe == nil {
+		return false
+	}
+	return !hasDesktopPaint(k.recipe) || c.Preferences().HighContrast
+}
+
 // Keep host sizing and spacing. Let exactly one renderer own material and ink.
 func (k *Dialogs) paintPanel(c *ui.Context, panel ui.Element, appearance theme.WidgetStyle) {
-	if k.recipe == nil {
+	if !k.useRecipe(c) {
+		if k.recipe != nil {
+			appearance = k.recipe.DesktopOverlay("dialog", appearance, c.Preferences().ReduceTransparency)
+		}
 		widgetpaint.Paint(panel, appearance)
 		return
 	}
@@ -114,7 +126,7 @@ func (k *Dialogs) paintPanel(c *ui.Context, panel ui.Element, appearance theme.W
 }
 
 func (k *Dialogs) title(c *ui.Context, label string, heading theme.WidgetStyle) ui.Element {
-	if k.recipe != nil {
+	if k.useRecipe(c) {
 		return k.recipe.DialogTitle(c, label)
 	}
 	return formText(c, label, heading)
@@ -198,6 +210,8 @@ func (k *Dialogs) DialogActions(c *ui.Context, layout DialogLayout, options cont
 			},
 		}
 	}
+	// The primaryButton recipe owns normal, hovered and pressed ink even
+	// when the panel has a more detailed Native material.
 	if k.recipe != nil {
 		appearance.Button = func(button ui.Element, label string, confirm bool) {
 			k.recipe.PaintCommand(c, button, controls.CommandOptions{Label: label, Primary: confirm})
@@ -221,7 +235,15 @@ func (k *Dialogs) Confirmation(c *ui.Context, open *ui.Signal[bool], options Con
 	}
 	if k.recipe != nil {
 		k.DialogView(c, open, options.DialogViewOptions, func() {
-			ui.Text(options.Message).Style(style.Width(style.Fill), style.Wrap(true))
+			if k.useRecipe(c) {
+				ui.Text(options.Message).Style(style.Width(style.Fill), style.Wrap(true))
+			} else {
+				message := k.look.ConfirmationMessage
+				if options.Layout == EditorDialog {
+					message = k.look.Prompt
+				}
+				formText(c, options.Message, message).Style(style.Width(style.Fill), style.Wrap(true))
+			}
 		}, func() { k.DialogActions(c, options.Layout, actions) })
 		return
 	}

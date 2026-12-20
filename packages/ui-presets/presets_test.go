@@ -10,15 +10,23 @@ import (
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/recipes"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/recipes/native"
 )
 
 func TestBuiltinThemeCatalogs(t *testing.T) {
-	for _, name := range []string{"retro", "mica", "acrylic", "liquid-glass", "macos", "scifi"} {
+	for _, name := range recipes.IDs() {
 		for _, mode := range []string{"light", "dark"} {
 			t.Run(name+"/"+mode, func(t *testing.T) {
 				preset := Select(name, mode)
 				if appearance := (theme.Appearance{Mode: mode, Opacity: 1, Tokens: preset.Tokens()}); !appearance.Valid() {
 					t.Fatalf("invalid palette: %+v", appearance)
+				}
+				if skin, ok := native.Skin(name); ok {
+					if preset.name != name || (skin.Material() == "opaque") != (preset.SurfaceTint() == "") || preset.Tokens().Accent == Select("mica", mode).Tokens().Accent {
+						t.Fatalf("wrong palette or material for %s/%s", name, mode)
+					}
+					return
 				}
 				for _, widget := range []string{"select", "filter", "searchInput", "help", "disclosure", "progress", "toast", "confirm", "tag"} {
 					style := preset.widgetCatalog()[widget]
@@ -42,7 +50,7 @@ func TestSciFiSelectedSettingCardsKeepTheirGradient(t *testing.T) {
 }
 
 func TestBuiltinWindowSurfacesRenderBothModes(t *testing.T) {
-	for _, name := range []string{"retro", "mica", "acrylic", "liquid-glass", "macos", "scifi"} {
+	for _, name := range recipes.IDs() {
 		data, err := ReadRecipe(name)
 		if err != nil {
 			t.Fatal(err)
@@ -116,7 +124,7 @@ func TestBuiltinPalettesSkipCompatibilityCatalog(t *testing.T) {
 		t.Fatal("palette or native picker requested the CSS widget catalog")
 		return nil
 	}
-	for id := range palettes {
+	for _, id := range recipes.IDs() {
 		for _, mode := range []string{"light", "dark"} {
 			p := Select(id, mode)
 			_ = p.Tokens()

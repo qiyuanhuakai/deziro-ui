@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package native
 
@@ -10,6 +10,9 @@ import (
 // Form returns independent section, navigation, field and help paint.
 // Unknown names and modes resolve to Mica and light, respectively.
 func Form(id, mode string) theme.FormAppearance {
+	if a, ok := skinAppearance(id, mode); ok {
+		return a.Form()
+	}
 	catalog := formappearance.Catalog()
 	id, mode = builtinMode(catalog, id, mode)
 	a := catalog[id][mode]

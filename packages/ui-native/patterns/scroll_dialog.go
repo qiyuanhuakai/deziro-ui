@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package patterns
 
@@ -19,14 +19,14 @@ func (k *Dialogs) paintScrollableDialog(c *ui.Context, backdrop, panel ui.Elemen
 	}))
 	ui.Column().Style(style.Width(style.Fill), style.MaxHeight(func() float32 {
 		border := appearance.BorderWidth
-		if k.recipe != nil {
+		if k.useRecipe(c) {
 			border = k.recipe.SurfaceBorderWidth(c)
 		}
 		return max(40, c.Size().Get().Height-40-appearance.Padding[0]-appearance.Padding[2]-border*2)
 	})).Children(func() {
 		titleStyle := k.scroll.Title
 		heading := ui.Row().Style(style.AlignSelf(style.Start), style.Shrink(0), style.MarginBottom(titleStyle.MarginBottom))
-		if k.recipe == nil {
+		if !k.useRecipe(c) {
 			widgetpaint.Paint(heading, titleStyle)
 		}
 		heading.Children(func() { k.title(c, title, titleStyle) })
@@ -158,7 +158,7 @@ func (k *Dialogs) Field(c *ui.Context, options DialogFieldOptions) {
 				input = field().Style(style.Grow(1)).Tooltip(options.Value)
 				button := ui.ButtonBase().Label(options.BrowseLabel).Disabled(options.Disabled).FocusRing(true).
 					Style(style.Shrink(0))
-				if k.recipe != nil {
+				if k.useRecipe(c) {
 					k.recipe.PaintCommand(c, button, controls.CommandOptions{Label: options.BrowseLabel})
 				} else {
 					k.paintAction(c, button, k.scroll.Browse, k.scroll.BrowseHover, k.scroll.Browse, options.BrowseLabel)

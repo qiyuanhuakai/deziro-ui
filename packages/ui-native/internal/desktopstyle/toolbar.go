@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package desktopstyle
 
@@ -8,6 +8,13 @@ import (
 )
 
 func (k Styles) Toolbar() *patterns.Toolbar {
+	if k.design != nil {
+		return patterns.NewToolbar(k.toolbarAppearance(), k.interfaceFont, k.desktopOpacity())
+	}
+	return patterns.NewToolbar(k.toolbarAppearance(), "", nil)
+}
+
+func (k Styles) toolbarAppearance() theme.ToolbarAppearance {
 	optional := func(name string) *theme.WidgetStyle {
 		if _, ok := k.widgets[name]; !ok {
 			return nil
@@ -59,8 +66,11 @@ func (k Styles) Toolbar() *patterns.Toolbar {
 		RailQuery:          query("tagRailSearch"),
 		PopupQuery:         query("tagPickerSearch"),
 	}
+	if k.design != nil {
+		k.design.Toolbar(&a)
+	}
 	if k.skin != nil {
 		k.styleToolbar(&a)
 	}
-	return patterns.NewToolbar(a, "", nil)
+	return a
 }

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 // Package csscompat adapts saved CSS widget overrides. Use desktop for compiled recipes.
 package csscompat

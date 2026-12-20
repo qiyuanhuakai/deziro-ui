@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package controls
 
@@ -9,6 +9,19 @@ import (
 	"math"
 	"strings"
 )
+
+// DesktopPreset identifies the matching original Native design. An arbitrary
+// theme with the same ID but different component rules does not match.
+func (k Kit) DesktopPreset() (id, mode string) {
+	if k.recipes == nil {
+		return "", ""
+	}
+	return k.recipes.desktopID, k.recipes.mode
+}
+
+// SurfaceOpacity reports a fixed host preference. An unset preference uses
+// the opacity authored in the recipe.
+func (k Kit) SurfaceOpacity() (int, bool) { return k.surfaceOpacity, k.hasSurfaceOpacity }
 
 // DesktopTokens projects the validated colors onto an opaque host palette.
 // Fields and buttons use their original alpha through the component recipes.
@@ -23,8 +36,12 @@ func (k Kit) DesktopTokens(base theme.Tokens) theme.Tokens {
 	base.Text, base.Muted = hex(a.Text), hex(a.TextMuted)
 	base.Radius = min(32, int(math.Round(float64(a.Radius))))
 	base.FontSize = min(32, max(8, int(math.Round(float64(a.FontSize)))))
-	if a.Font != "" {
-		base.FontFamilies = strings.Split(a.Font, ", ")
+	font := a.Font
+	if k.interfaceFont != "" {
+		font = k.interfaceFont
+	}
+	if font != "" {
+		base.FontFamilies = strings.Split(font, ", ")
 	}
 	return base
 }

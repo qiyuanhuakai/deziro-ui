@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package native
 
@@ -9,6 +9,9 @@ import (
 
 // Cards returns independent styles for regular and compact cards.
 func Cards(id, mode string) theme.CardAppearance {
+	if a, ok := skinAppearance(id, mode); ok {
+		return a.Cards()
+	}
 	catalog := cardappearance.Catalog()
 	id, mode = builtinMode(catalog, id, mode)
 	a := catalog[id][mode]

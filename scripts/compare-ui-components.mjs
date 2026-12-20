@@ -242,12 +242,18 @@ try {
           try {
             const target = join(output, id + "_native.png");
             const nativeArgs = ["-theme", theme, "-mode", mode, "-fixture", fixture, "-state", state, "-output", target, "-inspect"];
+            // Compare identical choices in both controls. The standalone MyGo gallery
+            // and its interaction test use the entire installed Native catalog.
+            if (fixture === "theme-manager") {
+              const { BUILTIN_THEMES } = await import("../packages/ui-react/dist/theme-ids.js");
+              nativeArgs.push("-theme-ids", BUILTIN_THEMES.join(","));
+            }
             const url = new URL("/packages/ui-react/showcase/", base);
             url.search = new URLSearchParams({ theme, mode, fixture, state }).toString();
             errors.length = 0;
             await page.setViewportSize(fixture === "quick-paste-rings"
               ? { width: state === "full" || state === "top" ? 440 : 224, height: state === "top" ? 224 : 440 }
-              : size);
+              : fixture === "theme-manager" && state === "narrow" ? { ...size, height: 640 } : size);
             await page.mouse.move(2, 2);
             await page.goto(url.href);
             await page.locator("main[data-fixture]").waitFor();

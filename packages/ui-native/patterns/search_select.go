@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package patterns
 
@@ -49,7 +49,7 @@ func (k *Inputs) Select(c *ui.Context, selected *ui.Signal[string], label string
 		k.selectFace(name, appearance)
 	})
 	parts.Popup(func(panel ui.Element) {
-		menu, list := k.look.Menu, k.look.MenuList
+		menu, list := k.selectMenu(c), k.look.MenuList
 		widgetpaint.Paint(panel, menu).Style(s.Width(menu.Width), s.Y(menu.MarginTop))
 		ui.Column().Style(s.Padding(list.Padding[0], list.Padding[1:]...)).Children(func() {
 			for _, option := range options {
@@ -76,6 +76,13 @@ func (k *Inputs) Select(c *ui.Context, selected *ui.Signal[string], label string
 		})
 	})
 	return trigger
+}
+
+func (k *Inputs) selectMenu(c *ui.Context) theme.WidgetStyle {
+	if k.recipe == nil {
+		return k.look.Menu
+	}
+	return k.recipe.DesktopOverlay("menu", k.look.Menu, c.Preferences().ReduceTransparency)
 }
 
 func (k *Inputs) selectFace(name func() string, appearance theme.WidgetStyle) {
@@ -220,7 +227,7 @@ func (k *Inputs) searchSelect(c *ui.Context, options SearchSelectOptions, height
 		}
 		windowSize, fieldSize := c.Size(), field.Size()
 		parts.Popup(func(panel ui.Element) {
-			menu, list := k.look.Menu, k.look.MenuList
+			menu, list := k.selectMenu(c), k.look.MenuList
 			widgetpaint.Paint(panel.Style(s.Width(func() float32 { return fieldSize.Get().Width }), s.MarginTop(menu.MarginTop)), menu)
 			available := func() float32 {
 				viewportHeight := windowSize.Get().Height

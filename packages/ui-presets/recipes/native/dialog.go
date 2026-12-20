@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package native
 
@@ -9,6 +9,9 @@ import (
 
 // Dialog returns independent styles for editors and confirmation dialogs.
 func Dialog(id, mode string) theme.DialogAppearance {
+	if a, ok := skinAppearance(id, mode); ok {
+		return a.Dialog()
+	}
 	catalog := dialogappearance.Catalog()
 	id, mode = builtinMode(catalog, id, mode)
 	a := catalog[id][mode]
@@ -37,6 +40,10 @@ func Dialog(id, mode string) theme.DialogAppearance {
 
 // Picker reuses editor geometry and action paint without cloning an entire dialog.
 func Picker(id, mode string) theme.PickerAppearance {
+	if a, ok := skinAppearance(id, mode); ok {
+		d := a.Dialog()
+		return theme.PickerAppearance{Frame: a.FloatingPanel(), Radius: d.Editor.Radius, Action: d.Cancel}
+	}
 	catalog := dialogappearance.Catalog()
 	id, mode = builtinMode(catalog, id, mode)
 	a := catalog[id][mode]

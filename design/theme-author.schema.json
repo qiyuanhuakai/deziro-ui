@@ -33,7 +33,7 @@
         "dialog": { "$ref": "#/definitions/surface" },
         "menu": { "$ref": "#/definitions/surface" },
         "menuItem": { "$ref": "#/definitions/states" },
-        "card": { "$ref": "#/definitions/surface" },
+        "card": { "$ref": "#/definitions/states" },
         "window": { "$ref": "#/definitions/surface" }
       }
     }

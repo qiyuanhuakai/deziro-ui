@@ -1,11 +1,25 @@
 # Deziro UI theme presets
 
-This module distributes the six Deziro UI themes for MyGo Native. Each
-theme supports light and dark mode.
+This checkout provides eight MyGo themes in light and dark modes.
+The published v0.8.0 package contains the six cross-renderer presets.
+
+| Name | ID | Materials and controls |
+| --- | --- | --- |
+| Cove | `cove` | Frosted background with opaque fallback, capsule search, circular buttons, split switches and raised cards |
+| Folio | `folio` | Solid paper, underlined search, bare tools, square checkboxes and ruled rows |
+| FlatWhite, Liquid Glass, Sci-Fi | `macos`, `liquid-glass`, `scifi` | Original palettes and their existing detailed desktop appearances |
+| Retro, Mica, Acrylic | `retro`, `mica`, `acrylic` | Upstream-derived desktop appearances |
+
+Use `recipes.IDs()` for the installed list and `native.Desktop(id, mode,
+desktop.Options{}, nil)` for ready-to-use controls. When
+`skin, ok := native.Skin(id)` succeeds, the preset also provides a window
+material via `skin.Backdrop(mode, systemAvailable)`. The host enables
+the actual OS backdrop. Use `recipes.ReadSkin(id)` for the portable Native
+descriptor and `skin.Appearance(mode)` for independent paint data.
 
 ## Scoped recipes
 
-Use `recipes.Read` to load a compiled theme with the MIT Native controls.
+Use `recipes.Read` to load a compiled theme with the Native controls.
 
 ```go
 import (
@@ -29,14 +43,15 @@ if err != nil {
 }
 ```
 
-Mount `kit.Scope(c)` around the view. The MIT loader uses only the Go
-standard library and embeds **all six** files, each with its own license.
+Mount `kit.Scope(c)` around the view. The loader uses only the Go
+standard library and embeds **all eight** recipes with their file licenses.
 
-* FlatWhite (`macos.json`), `liquid-glass.json` and `scifi.json` are MIT.
-  Include [LICENSE-MIT](recipes/LICENSE-MIT) with standalone copies.
-  For a Native application using only these recipes, import
-  `github.com/qiyuanhuakai/deziro-ui/packages/ui-native/themes` and call
-  `themes.Read` instead. This entry was added in v0.7.4.
+* FlatWhite, Liquid Glass, Sci-Fi, Cove and Folio are available under
+  MITNC-1.0 or GPL-3.0-only. Include [both texts](recipes/LICENSE-ORIGINALS)
+  with the original files. Using the full preset module under GPLv3
+  does not add the MITNC exclusion. For an application using only the
+  five original designs, import
+  `github.com/qiyuanhuakai/deziro-ui/packages/ui-native/themes`.
 * `retro.json`, `mica.json` and `acrylic.json` retain GPL-3.0-only and
   attribution to DezirClip and tiez-clipboard.
 
@@ -63,7 +78,7 @@ a navigation rail, collapsible sections, responsive grids and labeled
 rows, toggles, wrapping choices and segmented controls. Import `native` from `ui-presets/recipes/native`. Keep the selected
 page, column count, open signals and field values in the host. The
 [project settings example](../../scripts/fixtures/native-controls/preset-recipes.go)
-exercises all six built-ins with independent help, selection, group and
+exercises all eight built-ins with independent help, selection, group and
 option disabling, and keyboard actions.
 
 ## Catalogs and imported CSS
@@ -79,7 +94,7 @@ to `Preset.Kit()`.
 `light` and `dark`. FlatWhite, Liquid Glass, and Sci-Fi are original
 designs by qiyuanhuakai. The other themes build on upstream styles. Each
 desktop appearance catalog also includes shared Web control styles.
-These catalogs and `recipes/native` remain GPL for all six themes.
+The six historical compatibility catalogs retain their GPL licenses. Loader files and independent recipes have their own notices.
 
 The native comparison gallery is under `cmd/dzc-ui-gallery`. See the top-level
 README for screenshots and reproduction commands.

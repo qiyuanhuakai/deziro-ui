@@ -1,4 +1,4 @@
-import { cp, readFile, writeFile } from "node:fs/promises";
+import { cp, readFile, rm, writeFile } from "node:fs/promises";
 
 const controlPaint = await readFile(new URL("../src/styles/control-paint.css", import.meta.url), "utf8");
 const fieldSelector = /^\.deziro-field-input(?=$|:|\[)/;
@@ -22,4 +22,6 @@ if (!fieldRules.length || controlPaint.slice(offset).trim()) {
 
 await cp(new URL("../src/styles", import.meta.url), new URL("../dist/styles", import.meta.url), { recursive: true });
 await writeFile(new URL("../dist/styles/field.css", import.meta.url), fieldRules.join("\n\n") + "\n");
+// Incremental builds may still have the notice from v0.8.0 and earlier.
+await rm(new URL("../dist/recipes/LICENSE-MIT", import.meta.url), { force: true });
 await cp(new URL("../src/recipes", import.meta.url), new URL("../dist/recipes", import.meta.url), { recursive: true });

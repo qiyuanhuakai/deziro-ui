@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package desktopstyle
 
@@ -29,10 +29,15 @@ func edge(w *theme.WidgetStyle, c [4]uint8, top, right, bottom, left float32) {
 func (k Styles) styleCards(a *theme.CardAppearance) {
 	s := k.skin
 	delta := s.spacing()
+	if k.design != nil && delta <= 0 {
+		delta = 0
+	}
 	makeState := func(w theme.WidgetStyle, state string, compact bool) theme.WidgetStyle {
-		w = k.recipe.DesktopPaint("card", w, controls.DesktopState{
-			Selected: state == "selected", Hovered: state == "hover", Pressed: state == "pressed",
-		})
+		if k.design == nil {
+			w = k.recipe.DesktopPaint("card", w, controls.DesktopState{
+				Selected: state == "selected", Hovered: state == "hover", Pressed: state == "pressed",
+			})
+		}
 		if s.spec.Extends != "" {
 			w.Radius = s.geometry.CardRadius
 		}
@@ -60,6 +65,20 @@ func (k Styles) styleCards(a *theme.CardAppearance) {
 			}
 		}
 		return s.decorate(w, "card", state)
+	}
+	if k.design != nil {
+		a.Frame = makeState(a.Frame, "default", false)
+		a.Selected = makeState(a.Selected, "selected", false)
+		*a.Hover = makeState(*a.Hover, "hover", false)
+		*a.Pressed = makeState(*a.Pressed, "pressed", false)
+		a.Compact = makeState(a.Compact, "default", true)
+		*a.CompactSelected = makeState(*a.CompactSelected, "selected", true)
+		*a.CompactHover = makeState(*a.CompactHover, "hover", true)
+		*a.CompactPressed = makeState(*a.CompactPressed, "pressed", true)
+		if s.spec.Controls.Cards == "ruled" {
+			a.Badge.Radius, a.CompactBadge.Radius = 2, 2
+		}
+		return
 	}
 	states := func(input theme.WidgetStyle, compact bool) (normal, selected theme.WidgetStyle, hover, pressed *theme.WidgetStyle) {
 		h, p := makeState(input, "hover", compact), makeState(input, "pressed", compact)

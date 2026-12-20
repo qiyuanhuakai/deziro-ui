@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package native
 
@@ -10,6 +10,9 @@ import (
 // TagSuggestions returns owned popup appearance for a built-in theme and
 // mode. The default theme and mode are Mica and light.
 func TagSuggestions(id, mode string) theme.TagSuggestionsAppearance {
+	if a, ok := skinAppearance(id, mode); ok {
+		return a.TagSuggestions()
+	}
 	catalog := tagsuggestionsappearance.Catalog()
 	id, mode = builtinMode(catalog, id, mode)
 	popup := catalog[id][mode]

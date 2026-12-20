@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package desktopstyle
 
@@ -8,6 +8,18 @@ import (
 )
 
 func (k Styles) Cards() *patterns.Cards {
+	a := k.cardsAppearance()
+	if k.design != nil {
+		host := patterns.CardHost{InterfaceFont: k.interfaceFont, MonospaceFont: k.monospaceFont, SurfaceOpacity: k.desktopOpacity()}
+		return patterns.NewCards(a, host).WithSkinRecipe(k.recipe)
+	}
+	if k.skin != nil {
+		return patterns.NewCards(a, patterns.CardHost{}).WithSkinRecipe(k.recipe)
+	}
+	return patterns.NewCards(a, patterns.CardHost{}).WithRecipe(k.recipe)
+}
+
+func (k Styles) cardsAppearance() theme.CardAppearance {
 	optional := func(name string) *theme.WidgetStyle {
 		if _, ok := k.widgets[name]; !ok {
 			return nil
@@ -64,9 +76,11 @@ func (k Styles) Cards() *patterns.Cards {
 		CompactImageMissing:     k.widget("attachmentImageCompactMissing"),
 		CompactImageUnavailable: k.widget("attachmentImageCompactUnavailable"),
 	}
+	if k.design != nil {
+		k.design.Cards(&a, k.recipe.MonospaceFont())
+	}
 	if k.skin != nil {
 		k.styleCards(&a)
-		return patterns.NewCards(a, patterns.CardHost{}).WithSkinRecipe(k.recipe)
 	}
-	return patterns.NewCards(a, patterns.CardHost{}).WithRecipe(k.recipe)
+	return a
 }

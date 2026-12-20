@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package desktopstyle
 
@@ -8,7 +8,14 @@ import (
 )
 
 func (k Styles) Inputs() *patterns.Inputs {
-	return patterns.NewInputs(theme.InputsAppearance{TransitionMs: k.tokens.TransitionMs,
+	if k.design != nil {
+		return patterns.NewInputs(k.inputsAppearance(), k.interfaceFont, k.desktopOpacity()).WithRecipe(k.recipe)
+	}
+	return patterns.NewInputs(k.inputsAppearance(), "", nil).WithRecipe(k.recipe)
+}
+
+func (k Styles) inputsAppearance() theme.InputsAppearance {
+	a := theme.InputsAppearance{TransitionMs: k.tokens.TransitionMs,
 		Action:           k.widget("confirmCancel"),
 		TextField:        k.widget("textField"),
 		TextFieldFocus:   k.widget("textFieldFocus"),
@@ -30,5 +37,10 @@ func (k Styles) Inputs() *patterns.Inputs {
 		SliderTrack:      k.widget("settingsRangeTrack"),
 		SliderThumb:      k.widget("settingsRangeThumb"),
 		SliderFill:       k.widget("settingsRangeFill"),
-	}, "", nil).WithRecipe(k.recipe)
+	}
+	if k.design != nil {
+		k.design.Inputs(&a)
+		a.Menu = k.recipe.DesktopOverlay("menu", a.Menu, false)
+	}
+	return a
 }

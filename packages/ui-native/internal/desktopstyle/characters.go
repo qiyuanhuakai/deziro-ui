@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package desktopstyle
 
@@ -8,6 +8,13 @@ import (
 )
 
 func (k Styles) Characters() *patterns.Characters {
+	if k.design != nil {
+		return patterns.NewCharacters(k.charactersAppearance(), k.interfaceFont, k.desktopOpacity())
+	}
+	return patterns.NewCharacters(k.charactersAppearance(), "", nil)
+}
+
+func (k Styles) charactersAppearance() theme.CharactersAppearance {
 	optional := func(key string) *theme.WidgetStyle {
 		if _, ok := k.widgets[key]; !ok {
 			return nil
@@ -39,8 +46,11 @@ func (k Styles) Characters() *patterns.Characters {
 		FavoriteEmptyHint:  k.widget("emojiFavoriteEmptyHint"),
 		FavoriteDrop:       k.widget("emojiFavoriteDrop"),
 	}
+	if k.design != nil {
+		k.design.Characters(&a)
+	}
 	if k.skin != nil {
 		k.styleCharacters(&a)
 	}
-	return patterns.NewCharacters(a, "", nil)
+	return a
 }

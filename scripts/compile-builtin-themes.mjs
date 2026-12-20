@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { maintainLegacyDesktop } from "./legacy-desktop.mjs";
 import { compileTheme } from "./compile-theme.mjs";
@@ -32,7 +32,9 @@ if (args.length > 1 || (args.length === 1 && args[0] !== "--check")) {
 const check = args[0] === "--check";
 const source = new URL("../design/theme-recipes/", import.meta.url);
 // A license string alone must never opt a new preset into the Native module.
+const nativeSkins = new Map([["cove.json", "cove"], ["folio.json", "folio"]]);
 const originals = new Map([
+  ...nativeSkins,
   ["flatwhite.json", "macos"],
   ["liquid-glass.json", "liquid-glass"],
   ["scifi.json", "scifi"],
@@ -41,14 +43,15 @@ const nativeRecipes = new Map();
 const recipes = new Map();
 for (const name of readdirSync(source).filter(name => name.endsWith(".json")).sort()) {
   const compiled = compileTheme(JSON.parse(readFileSync(new URL(name, source), "utf8")));
-  if (recipes.has(compiled.id)) throw new Error(`Duplicate builtin theme ID: ${compiled.id}`);
+  if (recipes.has(compiled.id) || nativeRecipes.has(compiled.id)) throw new Error(`Duplicate builtin theme ID: ${compiled.id}`);
   if (originals.has(name)) {
-    if (compiled.id !== originals.get(name) || compiled.author !== "qiyuanhuakai" || compiled.license !== "MIT") {
+    if (compiled.id !== originals.get(name) || compiled.author !== "qiyuanhuakai" || compiled.license !== "LicenseRef-MITNC-1.0 OR GPL-3.0-only") {
       throw new Error(`Unexpected original theme identity or license: ${name}`);
     }
     nativeRecipes.set(compiled.id, compiled);
   }
-  recipes.set(compiled.id, compiled);
+  // Only the six cross-renderer presets own Web and compatibility catalogs.
+  if (!nativeSkins.has(name)) recipes.set(compiled.id, compiled);
 }
 if (nativeRecipes.size !== originals.size) throw new Error("Missing original theme descriptor");
 
@@ -72,11 +75,22 @@ function writeRecipes(destination, entries) {
 
 // Emit portable recipes before reading any shared desktop appearance data.
 writeRecipes(new URL("../packages/ui-native/themes/", import.meta.url), nativeRecipes);
-const mit = readFileSync(new URL("../packages/ui-native/LICENSE", import.meta.url), "utf8");
-for (const path of ["ui-react/src/recipes", "ui-presets/recipes"]) {
+const originalsLicense = readFileSync(new URL("../packages/ui-native/LICENSE", import.meta.url), "utf8");
+const allNative = new Map([...recipes, ...nativeRecipes]);
+const skinSource = new URL("../design/native-skins/", import.meta.url);
+for (const file of readdirSync(skinSource)) {
+  if (file.endsWith(".json") && !nativeSkins.has(file)) throw new Error(`Unregistered Native skin: ${file}`);
+}
+const skins = new Map([...nativeSkins].map(([file, id]) => [
+  id, JSON.parse(readFileSync(new URL(file, skinSource), "utf8")),
+]));
+for (const path of ["ui-native/themes", "ui-presets/recipes"]) {
+  writeRecipes(new URL(`../packages/${path}/skins/`, import.meta.url), skins);
+}
+for (const [path, catalog] of [["ui-react/src/recipes", recipes], ["ui-presets/recipes", allNative]]) {
   const destination = new URL(`../packages/${path}/`, import.meta.url);
-  writeRecipes(destination, recipes);
-  writeAppearance(new URL("LICENSE-MIT", destination), mit);
+  writeRecipes(destination, catalog);
+  writeAppearance(new URL("LICENSE-ORIGINALS", destination), originalsLicense);
 }
 
 const paletteSource = new URL("../design/native-palette.json", import.meta.url);

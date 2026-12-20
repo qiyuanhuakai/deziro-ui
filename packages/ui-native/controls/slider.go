@@ -3,6 +3,7 @@ package controls
 import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/desktoprecipe"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/rangecontrol"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
@@ -28,6 +29,11 @@ func (k Kit) Slider(value *ui.Signal[float64], options SliderOptions) ui.Element
 			Fill: rgba(palette.Surface), Border: rgba(palette.Border), BorderWidth: 1,
 		},
 		FocusColor: palette.Focus,
+	}
+	id, mode := k.DesktopPreset()
+	if design := desktoprecipe.Resolve(id, mode, ""); design != nil && !ui.Current().Preferences().HighContrast {
+		track, thumb, progress := design.Slider()
+		appearance.Track, appearance.Thumb, appearance.Progress = track, thumb, progress.Fill
 	}
 	return rangecontrol.Slider(value, options.Min, options.Max, options.Step, options.Label, appearance).
 		Disabled(options.Disabled)

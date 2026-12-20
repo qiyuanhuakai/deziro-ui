@@ -5,7 +5,7 @@
   "revision": "trial-1",
   "name": "Plain",
   "author": "Deziro UI independent consumer fixture",
-  "license": "MIT",
+  "license": "LicenseRef-MITNC-1.0 OR GPL-3.0-only",
   "tokens": {
     "colors": {
       "background": "#eff2f4",

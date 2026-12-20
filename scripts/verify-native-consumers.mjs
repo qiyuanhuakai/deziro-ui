@@ -23,21 +23,21 @@ const published = mode === "--published";
 const prefix = "github.com/qiyuanhuakai/deziro-ui/packages";
 
 function verify(profile) {
-  const standalone = profile === "mit" || profile === "originals";
+  const standalone = profile === "standalone" || profile === "originals";
   const legacy = profile === "legacy";
   const workspace = mkdtempSync(join(tmpdir(), `deziro-${profile}-`));
   const localPath = url => JSON.stringify(fileURLToPath(url).replaceAll("\\", "/"));
   const modules = [[`${prefix}/ui-native`, native]];
   if (!standalone) modules.push([`${prefix}/ui-presets`, presets]);
   copyFileSync(new URL(`fixtures/native-controls/${profile}.go`, import.meta.url), join(workspace, "main.go"));
-  if (profile === "mit") {
+  if (profile === "standalone") {
     stageNativeGuide(workspace);
     stageNativeTable(workspace);
     stageNativeStarter(workspace);
     writeCompiledThemes(workspace);
     let recipes = fileURLToPath(new URL("recipes/", presets));
     if (published) {
-      // The standalone MIT fixture renders the public preset data as input
+      // The standalone Native fixture renders the public preset data as input
       // without adding the GPL presets module to its Go dependency graph.
       const cwd = mkdtempSync(join(tmpdir(), "deziro-published-recipes-"));
       const moduleName = `${prefix}/ui-presets`;
@@ -48,7 +48,7 @@ function verify(profile) {
       assert.ok(download.Dir && download.Sum, "Published preset recipe module was not verified");
       recipes = join(download.Dir, "recipes");
     }
-    for (const id of ["retro", "mica", "acrylic", "macos", "liquid-glass", "scifi"]) {
+    for (const id of ["retro", "mica", "acrylic", "macos", "liquid-glass", "scifi", "cove", "folio"]) {
       const name = `${id}.json`;
       copyFileSync(join(recipes, name), join(workspace, name));
     }
@@ -66,7 +66,7 @@ function verify(profile) {
   ].join("\n"));
   const runGo = (...args) => execFileSync(go, args, { cwd: workspace, env, encoding: "utf8" });
   execFileSync(go, ["run", "-mod=mod", "."], { cwd: workspace, env, stdio: "inherit" });
-  if (profile === "mit") {
+  if (profile === "standalone") {
     execFileSync(go, ["test", "-mod=mod", "./starter"], { cwd: workspace, env, stdio: "inherit" });
   }
   const resolved = modules.map(([name, checkout]) => {
@@ -95,7 +95,7 @@ function verify(profile) {
   }
   if (standalone) {
     const moduleGraph = runGo("list", "-mod=readonly", "-m", "-f", "{{.Path}}", "all").split(/\r?\n/);
-    assert.ok(!moduleGraph.includes(`${prefix}/ui-presets`), "The MIT consumer requires the GPL preset module");
+    assert.ok(!moduleGraph.includes(`${prefix}/ui-presets`), "The standalone consumer requires the GPL preset module");
   } else if (!legacy) {
     assert.ok(graph.includes(`${prefix}/ui-presets/recipes/native`), "The form must consume the scoped native appearance");
     assert.ok(graph.includes(`${prefix}/ui-presets/recipes`), "The scoped presets consumer must use the packaged recipe entry");
@@ -109,6 +109,6 @@ function verify(profile) {
 }
 
 verify("originals");
-verify("mit");
+verify("standalone");
 verify("preset-recipes");
 verify("legacy");

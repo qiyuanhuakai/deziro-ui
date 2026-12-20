@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 import { readFileSync, readdirSync } from "node:fs";
 import { compileDesktopWidgets } from "./compile-desktop-widgets.mjs";
 import { replaceLegacyScrollbarAppearance } from "./compile-web-scrollbar-appearance.mjs";

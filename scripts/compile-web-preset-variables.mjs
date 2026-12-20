@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 const paintFunctions = new Set(["calc", "color-mix", "cubic-bezier", "linear-gradient", "rgb", "rgba", "translate", "var"]);
 

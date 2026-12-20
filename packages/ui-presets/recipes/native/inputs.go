@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package native
 
@@ -11,6 +11,9 @@ import (
 
 // Inputs returns independent styles for text fields, selectors and range controls.
 func Inputs(id, mode string) theme.InputsAppearance {
+	if a, ok := skinAppearance(id, mode); ok {
+		return a.Inputs()
+	}
 	catalog := inputsappearance.Catalog()
 	id, mode = builtinMode(catalog, id, mode)
 	a := catalog[id][mode]

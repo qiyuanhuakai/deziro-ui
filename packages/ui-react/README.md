@@ -44,10 +44,11 @@ export function Project({ save }: { save: (name: string, stage: string) => void 
 ```
 
 The recipe export IDs are `retro`, `mica`, `acrylic`, `macos` (FlatWhite),
-`liquid-glass` and `scifi`. The standalone FlatWhite, Liquid Glass and
-Sci-Fi JSON files are MIT (see `dist/recipes/LICENSE-MIT`) starting
-with v0.7.4. Retro, Mica and Acrylic JSON retain GPL-3.0-only. React
-components and CSS remain GPL.
+`liquid-glass` and `scifi`. For the standalone FlatWhite, Liquid Glass and
+Sci-Fi JSON files in this checkout, choose MITNC-1.0 or GPL-3.0-only.
+Both alternatives are in `dist/recipes/LICENSE-ORIGINALS`. Retro, Mica
+and Acrylic JSON retain GPL-3.0-only. React components and CSS remain GPL.
+Cove and Folio are Native-only presets.
 
 Import `BUILTIN_THEMES` and `isBuiltinTheme` from
 `@deziro/ui-react/theme-ids` to read this list without depending on a

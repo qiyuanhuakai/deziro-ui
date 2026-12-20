@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package patterns
 
@@ -136,7 +136,12 @@ func (k *Cards) paintItemCard(c *ui.Context, card ui.Element, options ContentCar
 				appearance = *k.look.CompactSelected
 			} else {
 				selected := k.look.Selected
+				// Inherit the whole selected paint, preserving only compact geometry.
+				// Otherwise a live opacity change repaints the unselected range
+				// over the highlight on translucent cards.
 				appearance.Fill, appearance.Border, appearance.Outline, appearance.Shadows = selected.Fill, selected.Border, selected.Outline, selected.Shadows
+				appearance.FillRange, appearance.BorderRange, appearance.Gradient = selected.FillRange, selected.BorderRange, selected.Gradient
+				appearance = appearance.WithMaterialOpacity(selected.MaterialOpacity())
 			}
 		}
 	} else if options.Selected {

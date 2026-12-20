@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 // Package native exposes built-in appearance for native controls.
 package native
@@ -12,6 +12,10 @@ import (
 // theme and mode. The default theme and mode are Mica and light. The caller
 // owns the returned paint data.
 func NumberField(id, mode string) theme.NumberFieldAppearance {
+	if a, ok := skinAppearance(id, mode); ok {
+		i := a.Inputs()
+		return theme.NumberFieldAppearance{Normal: i.NumberField, Focused: i.NumberFieldFocus, TransitionMs: i.TransitionMs}
+	}
 	catalog := fieldappearance.Catalog()
 	id, mode = builtinMode(catalog, id, mode)
 	fields := catalog[id][mode]

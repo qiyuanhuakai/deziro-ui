@@ -18,5 +18,5 @@ The lockfile installs React 19 and the public `@deziro/ui-react` v0.7.2
 archive. The project has no repository aliases. `src/main.tsx` owns the
 data. `src/style.css` handles page layout. Replace `src/theme.json` with
 the compiled output of the [theme guide](https://github.com/qiyuanhuakai/deziro-ui/blob/main/docs/authoring.md)
-to try your own theme. The bundled Harbor data is MIT. The example UI
+to try your own theme. The bundled Harbor data is available under MITNC-1.0 or GPL-3.0-only. The example UI
 and React package are GPL-3.0-only.

@@ -1,9 +1,11 @@
 Deziro UI React is extracted from DezirClip (https://github.com/qiyuanhuakai/dezirclip).
 It retains applicable attribution from tiez-clipboard (https://github.com/jimuzhe/tiez-clipboard).
 
-FlatWhite (macos.json), Liquid Glass (liquid-glass.json) and Sci-Fi (scifi.json)
-are original recipes by qiyuanhuakai. These JSON files in src/recipes and
-dist/recipes are MIT licensed. See LICENSE-MIT in either directory.
+The three standalone FlatWhite (macos.json), Liquid Glass and Sci-Fi JSON
+recipes in src/recipes and dist/recipes are original work by qiyuanhuakai,
+Copyright (c) 2026. Choose LicenseRef-MITNC-1.0 OR GPL-3.0-only for those
+files. Both license texts are included in recipes/LICENSE-ORIGINALS.
+The GPLv3 option has no MITNC exclusion.
+
 Retro, Mica and Acrylic recipes retain GPL-3.0-only and upstream attribution.
-The MIT grant covers only the three JSON recipes, excluding React code,
-shared styles and desktop compatibility CSS.
+React code, shared styles and desktop compatibility CSS retain their GPL notices.

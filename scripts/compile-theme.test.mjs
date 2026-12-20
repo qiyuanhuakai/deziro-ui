@@ -9,18 +9,39 @@ import { compileTheme } from "./compile-theme.mjs";
 
 const fixture = JSON.parse(readFileSync(new URL("fixtures/theme-author/switchyard.json", import.meta.url), "utf8"));
 
-test("only the three original recipes ship in the MIT Native module", () => {
+test("eight MyGo recipes, five original recipes and six React recipes keep their license boundaries", () => {
   const native = new URL("../packages/ui-native/themes/", import.meta.url);
-  const originals = ["liquid-glass", "macos", "scifi"];
+  const originals = ["cove", "folio", "liquid-glass", "macos", "scifi"];
+  const skins = ["cove", "folio"];
+  const files = path => readdirSync(new URL("../packages/" + path, import.meta.url)).filter(name => name.endsWith(".json")).sort();
+  const all = [...originals, "retro", "mica", "acrylic"].sort();
+  assert.deepEqual(files("ui-presets/recipes"), all.map(id => id + ".json"));
+  assert.deepEqual(files("ui-react/src/recipes"), all.filter(id => !skins.includes(id)).map(id => id + ".json"));
+  const license = readFileSync(new URL("../packages/ui-native/LICENSE", import.meta.url), "utf8");
+  assert.ok(license.includes("SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only"));
+  assert.ok(license.includes("NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS"));
+  assert.ok(license.includes("GNU GENERAL PUBLIC LICENSE"));
+  for (const dir of ["ui-presets/recipes", "ui-react/src/recipes"]) {
+    assert.equal(readFileSync(new URL("../packages/" + dir + "/LICENSE-ORIGINALS", import.meta.url), "utf8"), license);
+    assert.ok(!readdirSync(new URL("../packages/" + dir, import.meta.url)).includes("LICENSE-MIT"));
+  }
   assert.deepEqual(readdirSync(native).filter(file => file.endsWith(".json")).sort(), originals.map(id => id + ".json"));
   for (const id of [...originals, "acrylic", "mica", "retro"]) {
     const source = id === "macos" ? "flatwhite" : id;
     const author = JSON.parse(readFileSync(new URL(`../design/theme-recipes/${source}.json`, import.meta.url)));
     assert.equal(author.id, id);
-    assert.equal(author.license, originals.includes(id) ? "MIT" : "GPL-3.0-only");
+    assert.equal(author.license, originals.includes(id) ? "LicenseRef-MITNC-1.0 OR GPL-3.0-only" : "GPL-3.0-only");
     // Independent compilation must reproduce every copy without desktop data.
     const expected = JSON.stringify(compileTheme(author), null, 2) + "\n";
-    const paths = ["ui-presets/recipes", "ui-react/src/recipes"];
+    const paths = ["ui-presets/recipes"];
+    if (skins.includes(id)) {
+      const source = JSON.parse(readFileSync(new URL(`../design/native-skins/${id}.json`, import.meta.url)));
+      for (const dir of ["ui-presets/recipes", "ui-native/themes"]) {
+        assert.deepEqual(JSON.parse(readFileSync(new URL(`../packages/${dir}/skins/${id}.json`, import.meta.url))), source);
+      }
+    } else {
+      paths.push("ui-react/src/recipes");
+    }
     if (originals.includes(id)) paths.push("ui-native/themes");
     for (const path of paths) {
       assert.equal(readFileSync(new URL(`../packages/${path}/${id}.json`, import.meta.url), "utf8"), expected);

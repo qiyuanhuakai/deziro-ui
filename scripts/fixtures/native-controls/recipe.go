@@ -142,7 +142,7 @@ func verifyRecipe() {
 }
 
 func verifyTabRecipes() {
-	for _, id := range []string{"switchyard", "retro", "mica", "acrylic", "liquid-glass", "macos", "scifi"} {
+	for _, id := range []string{"switchyard", "retro", "mica", "acrylic", "liquid-glass", "macos", "scifi", "cove", "folio"} {
 		data, err := os.ReadFile(id + ".json")
 		if err != nil {
 			panic(err)
@@ -169,9 +169,9 @@ func verifyTabRecipes() {
 				panic(fmt.Sprintf("%s %s monospace font %q, expected %q", id, mode, kit.MonospaceFont(), wantMono))
 			}
 			canvas := s.Hex(recipe.Colors["background"])
-			if canvas.A != 255 {
-				panic("Tab recipe test requires an opaque canvas")
-			}
+			// Check tab compositing over a known solid surface, independently
+			// of the system material behind a translucent window.
+			canvas.A = 255
 			pixel := func(role string) color.RGBA {
 				foreground := s.Hex(recipe.Colors[role])
 				blend := func(value, background uint8) uint8 {
@@ -266,7 +266,7 @@ func verifyTabRecipes() {
 			check("Details", details, "selected")
 		}
 	}
-	fmt.Println("Verified tab geometry, paint and selection in six Native themes and an independent recipe")
+	fmt.Println("Verified tab geometry, paint and selection in eight Native themes and an independent recipe")
 }
 
 func recipeView(appearance *ui.Signal[controls.Kit], width, height float32, build func(*ui.Context, controls.Kit)) *ui.Tester {

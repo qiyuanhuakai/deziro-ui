@@ -33,15 +33,17 @@ Deziro UI 为 React 和 MyGo Native 提供桌面控件与组合组件。使用�
 
 0.8.0 的 [Native 外观扩展](docs/native-skins.md) 支持开关、工具栏、搜索、选项卡和卡片变体。应用可以单独选择窗口材质，或按需要继承预设尺寸。原有 `desktop.FromRecipe` 接口继续可用。
 
-0.7.4 将平白、Liquid Glass 和 Sci-Fi 的独立主题配方按 MIT 授权，Native 应用可直接使用这三套主题。版本差异和实验能力见[支持矩阵](docs/support.md)。
+当前源码中，`desktop.FromRecipe` 会为平白、液态玻璃自动应用完整的桌面控件样式，澄湾和折页也会自动加载各自的控件造型和绘制层。使用 v0.8.0 原始配方的应用可以保留原有 JSON。无需单独补按钮文字色、面板边框或滑条样式。需要自定义控件时可通过 `desktop.FromSkin` 指定。
+
+当前源码为 **MyGo Native 提供八套主题**，React 提供六套。新增的澄湾、折页及双授权在 v0.8.0 发布后加入。下方安装命令仍指向已发布的 v0.8.0，包含六套预设。版本差异和实验能力见[支持矩阵](docs/support.md)。
 
 | 导出 | 用途 | 许可证 |
 | --- | --- | --- |
 | [`@deziro/ui-react`](packages/ui-react) | React 组件和 CSS | [GPL‑3.0](packages/ui-react/LICENSE) |
-| [`packages/ui-native/controls`](packages/ui-native/controls) 和 [`patterns`](packages/ui-native/patterns) | Go 原生基础控件与组合，带标准浅色与深色样式 | [MIT](packages/ui-native/LICENSE) |
-| [`packages/ui-native/theme`](packages/ui-native/theme) | Go 主题类型、调色板和样式接口 | [MIT](packages/ui-native/LICENSE) |
-| [`packages/ui-native/themes`](packages/ui-native/themes) | 平白、Liquid Glass、Sci‑Fi 的独立 JSON 配方，含 React 与预设包中的相同副本 | [MIT](packages/ui-native/LICENSE) |
-| [`packages/ui-presets`](packages/ui-presets) | 六套合集、共享桌面外观与兼容数据。独立配方按文件声明授权 | [GPL‑3.0](packages/ui-presets/LICENSE)，[例外说明](LICENSE.md) |
+| [`packages/ui-native/controls`](packages/ui-native/controls) 和 [`patterns`](packages/ui-native/patterns) | Go 原生基础控件与组合，带标准浅色与深色样式 | [MITNC-1.0 或 GPLv3](packages/ui-native/LICENSE) |
+| [`packages/ui-native/theme`](packages/ui-native/theme) | Go 主题类型、调色板和样式接口 | [MITNC-1.0 或 GPLv3](packages/ui-native/LICENSE) |
+| [`packages/ui-native/themes`](packages/ui-native/themes) | 五套原创主题，包含澄湾和折页的原生控件与材质定义 | [MITNC-1.0 或 GPLv3](packages/ui-native/LICENSE) |
+| [`packages/ui-presets`](packages/ui-presets) | 八套预设、共享桌面外观与兼容数据。独立配方按文件声明授权 | [GPL‑3.0](packages/ui-presets/LICENSE)，[例外说明](LICENSE.md) |
 
 ## 使用
 
@@ -93,9 +95,9 @@ func projectField() {
 
 使用自己的主题时，向 `controls.NewKit` 传入语义颜色，也可以通过 `controls.ReadCompiledTheme` 读取配方。
 
-v0.7.4 新增了 [MIT 主题入口与示例](packages/ui-native/README.md#use-an-original-mit-theme)。用 `themes.Read("macos")` 读取平白配方，再交给 `controls.ReadCompiledTheme` 和 `Kit("light")`。整个过程只需 `ui-native`。
+[原创主题入口](packages/ui-native/README.md#use-an-original-theme)无需安装预设合集。用 `themes.Read("macos")` 读取平白配方，再交给 `controls.ReadCompiledTheme` 和 `Kit("light")`。整个过程只需 `ui-native`。
 
-需要六套主题合集或旧版桌面外观时，可额外安装 GPL 预设模块。
+使用完整的主题合集时，额外安装预设模块。
 
 ```sh
 go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.8.0
@@ -103,14 +105,19 @@ go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.8.0
 
 ## 主题
 
-六套主题均提供浅色与深色模式。下表适用于 v0.7.4 起的独立配方。已发布的 v0.7.3 及更早版本保留原有许可声明。
+八套 MyGo 预设均有浅色和深色。通过 `recipes.IDs()` 读取完整目录，`native.Desktop(id, mode, options, focus)` 创建桌面控件。新主题可用 `native.Skin(id)` 取得窗口材质。详见[预设指南](packages/ui-presets/README.md)。
+
+| MyGo 专属预设 | 材质 | 控件 |
+| --- | --- | --- |
+| [澄湾 · Cove](design/native-skins/cove.json) | 背景模糊，支持不透明回退 | 胶囊搜索框、圆形工具键、双位开关、浮起卡片 |
+| [折页 · Folio](design/native-skins/folio.json) | 实色纸面，无模糊 | 下划线搜索框、无框工具键、方形勾选框、分隔线列表 |
 
 | 主题 | ID | 独立配方许可 |
 | --- | --- | --- |
-| 平白（FlatWhite）、Liquid Glass、Sci‑Fi | `macos`、`liquid-glass`、`scifi` | MIT，作者为 qiyuanhuakai |
+| 平白（FlatWhite）、Liquid Glass、Sci‑Fi、澄湾、折页 | `macos`、`liquid-glass`、`scifi`、`cove`、`folio` | MITNC-1.0 或 GPL-3.0-only，作者为 qiyuanhuakai |
 | Retro、Mica、Acrylic | `retro`、`mica`、`acrylic` | GPL-3.0-only，沿用上游样式 |
 
-分发原创配方时请附上 [MIT 许可全文](packages/ui-native/LICENSE)。React 组件、共用 CSS 和 Native 桌面外观数据继续使用 GPL。
+原创代码和配方可选择 [MITNC-1.0 或 GPL-3.0-only](packages/ui-native/LICENSE)。GPL 项目选择 GPLv3 时，无须附加 MITNC 的排除条款。React 组件、共用 CSS 和原有桌面外观数据保留 GPL。v0.8.0 及更早版本保留各自的授权。
 
 ## 组件对照
 
@@ -134,7 +141,7 @@ node scripts/write-ui-comparison-images.mjs 'results=/path/to/result-directory' 
 node scripts/write-ui-comparison-images.mjs 'results=/path/to/result-directory' theme=liquid-glass mode=dark output=docs/comparisons/liquid-glass-dark
 ```
 
-运行 `pnpm run verify:legacy` 检查历史用例和跨主题状态，运行 `pnpm run verify:legacy --all-themes` 检查六种主题明暗模式下的 1,080 项对照。运行 `pnpm run verify:consumers` 检查独立项目对安装包的使用。范围与限制见[验证说明](docs/verification.md)。
+运行 `pnpm run verify:legacy` 检查历史用例和跨主题状态，运行 `pnpm run verify:legacy --all-themes` 检查六套跨端主题明暗模式下的 1,080 项对照。运行 `pnpm run verify:consumers` 检查独立项目对安装包的使用。范围与限制见[验证说明](docs/verification.md)。
 
 将 `results` 改为对照脚本输出的目录。Windows 下为原生图集程序使用 `dzc-ui-gallery.exe`。
 

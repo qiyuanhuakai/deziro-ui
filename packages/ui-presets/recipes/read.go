@@ -1,15 +1,42 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
-// Package recipes exposes the compiled presets for scoped controls.
+// Package recipes exposes all eight MyGo presets, including the three upstream-derived themes.
 package recipes
 
-import "embed"
+import (
+	"embed"
+	"strings"
+)
 
 //go:embed *.json
 var compiled embed.FS
 
-// Read returns the light and dark recipe for a built-in theme ID.
-// Callers own the returned bytes. Each recipe retains its declared license.
+//go:embed skins/*.json
+var skins embed.FS
+
+// IDs returns the available recipe IDs in lexical order. The caller owns the slice.
+func IDs() []string { return ids(compiled, ".") }
+
+// SkinIDs returns the subset with a standalone Native descriptor.
+func SkinIDs() []string { return ids(skins, "skins") }
+
+func ids(source embed.FS, dir string) []string {
+	files, _ := source.ReadDir(dir)
+	ids := make([]string, 0, len(files))
+	for _, file := range files {
+		ids = append(ids, strings.TrimSuffix(file.Name(), ".json"))
+	}
+	return ids
+}
+
+// Read returns the compiled light and dark recipe for controls.ReadCompiledTheme.
+// Each recipe retains its declared license.
 func Read(id string) ([]byte, error) {
 	return compiled.ReadFile(id + ".json")
+}
+
+// ReadSkin returns the optional Native descriptor for desktop.CompileSkin.
+// Check errors.Is(err, fs.ErrNotExist) for presets without a separate descriptor.
+func ReadSkin(id string) ([]byte, error) {
+	return skins.ReadFile("skins/" + id + ".json")
 }

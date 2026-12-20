@@ -1,6 +1,6 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
-// Package desktop supplies scoped Native desktop patterns without CSS or built-in presets.
+// Package desktop supplies scoped Native desktop patterns without CSS or a dependency on ui-presets.
 package desktop
 
 import (
@@ -15,6 +15,10 @@ type Options = desktopstyle.Options
 
 // Skin holds a checked, reusable pair of light and dark desktop appearances.
 type Skin = desktopstyle.Skin
+
+// Appearance exposes independent, typed paint for a skin's controls. Prefer
+// FromSkin for views that also need scope, live preferences or interaction.
+type Appearance = desktopstyle.Appearance
 
 // Backdrop is a MyGo material returned by Skin.Backdrop.
 type Backdrop = desktopstyle.Backdrop
@@ -52,7 +56,10 @@ type Styles interface {
 	AttachContextMenu(*ui.Context, ui.Element, *ui.Signal[bool], func() []controls.ContextAction)
 }
 
-// FromRecipe takes the host's layout defaults and applies the scoped recipe.
+// FromRecipe applies the scoped recipe to the host's layout defaults.
+// Shipped FlatWhite and Liquid Glass recipes carry their original desktop
+// treatment. Cove and Folio select their own Native variants automatically.
+// Use FromSkin to supply explicit variants or additional layers.
 func FromRecipe(kit controls.Kit, base theme.Tokens, host Options, keyboardFocus func() bool) Styles {
 	return desktopstyle.FromRecipe(kit, base, host).WithCardActionTheme(kit, keyboardFocus)
 }

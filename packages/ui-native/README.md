@@ -15,20 +15,39 @@ go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.8.0
 | --- | --- | --- |
 | Standard controls or a single pattern | `ui-native/controls.Kit`, `ui-native/patterns` | Host signals, callbacks and accessible labels. A zero kit follows its context. |
 | Custom local theme | `controls.ReadCompiledTheme` → `Kit(mode)` → `kit.Scope(c)` | Validated compiled JSON, either `light` or `dark`, and an error policy. |
-| Three MIT themes (v0.7.4+) | `ui-native/themes.Read` | Choose `macos` (FlatWhite), `liquid-glass` or `scifi`. |
+| Five original designs | `ui-native/themes.IDs`, `themes.Read` and `themes.ReadSkin` | `macos` (FlatWhite), `liquid-glass` and `scifi`, plus `cove` and `folio` in this checkout. |
 | A set of themed desktop composites | `ui-native/desktop.FromRecipe` | A kit, layout defaults, per-window font options and an optional keyboard-focus reader. No CSS required. |
 | Native control variants, layers and material fallbacks (v0.8.0+) | `desktop.CompileSkin` → `desktop.FromSkin` | One compiled recipe, a [skin document](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.8.0/docs/native-skins.md) and an optional geometry resolver. |
 | One hand-styled form | `patterns.NewForm` | A `theme.FormAppearance` with host font and opacity options. |
-| The six built-in themes | Optional `ui-presets/recipes.Read` for compiled JSON or `ui-presets/recipes/native` for detailed desktop appearances | Add `github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.8.0` separately. Check the theme and module licenses. |
+| All eight MyGo themes in source | Optional `ui-presets/recipes.Read` for compiled JSON or `ui-presets/recipes/native` for detailed desktop appearances | Use matching module versions. The v0.8.0 release has six presets. |
 | Existing user CSS | `presets.Imported` → `CSSStyles` with `ui-native/csscompat.Options` | Retain the source and handle unsupported rules. This path is opt-in and specific to saved desktop skins. |
 
-## Use an original MIT theme
+## Use an original theme
 
-The optional `themes` package in this checkout embeds only the three MIT
-recipes. It requires no `ui-presets` module or CSS. On v0.7.3,
-open a copy of the v0.7.4 MIT JSON with
-`os.Open` and pass the file to `controls.ReadCompiledTheme` directly.
-The example below uses v0.8.0.
+The optional `themes` package requires no `ui-presets` module or CSS.
+For the five original recipes, choose either MITNC-1.0 or GPL-3.0-only
+as described in [LICENSE](LICENSE). The GPL option has no MITNC exclusion.
+Releases through v0.8.0 keep their original notices and include three recipes
+starting with v0.7.4. The example below works with v0.8.0.
+
+In the current source, `desktop.FromRecipe` automatically loads the Native
+desktop design for FlatWhite (`macos`) and Liquid Glass (`liquid-glass`).
+This includes the segmented control, sliders, switches, inputs, toolbar,
+cards and their interaction states. It also applies the shipped control
+variants and layers for Cove and Folio. Sci-Fi uses the portable component
+rules in this module. The optional preset catalog supplies its detailed
+desktop design.
+
+Existing apps can keep compiled FlatWhite and Liquid Glass JSON from
+v0.8.0. Both visual modes must match. Differences in metadata or key order
+are harmless. Changing a visual rule creates a custom theme, even if it
+keeps the same ID. The library respects its colors and component rules.
+
+Choose `desktop.CompileSkin` and `desktop.FromSkin` for explicit variants,
+layers or a material. To read the original descriptor for Cove or Folio,
+use `themes.ReadSkin(id)`. `skin.Backdrop(mode, systemAvailable)` supplies
+the window treatment. A missing system effect falls back to an opaque fill
+unless the host supplies in-window artwork.
 
 ```go
 package main
@@ -54,11 +73,15 @@ func originalKit(id, mode string) (controls.Kit, error) {
 ```
 
 Call `originalKit("macos", "dark")` and mount `kit.Scope(c)` around the
-view. To distribute a standalone JSON copy, include the module's `LICENSE`.
+view. For desktop components, pass that kit to `desktop.FromRecipe` as
+shown [below](#bind-a-portable-desktop-theme). The host window palette
+from `kit.Theme(c)` uses the original window typeface. Nested scopes retain
+the whole fallback stack. An explicit interface font takes priority.
+To distribute a standalone JSON copy, include the module's `LICENSE`.
 
 ## Create a view
 
-Import `controls` and `patterns` from this MIT Go module. This source uses
+Import `controls` and `patterns` from this Go module. This source uses
 MyGo `v1.0.0-beta.2` and its retained view API. Create application state
 once, bind editable values through `ui.Signal`, and register callbacks on
 the returned elements. A zero `controls.Kit` uses its view's theme.
@@ -131,6 +154,13 @@ func themedView(src io.Reader, mode string, open *ui.Signal[bool]) (func(), erro
     }, nil
 }
 ```
+
+The desktop components take their appearance from the kit. No per-control
+borders or text colors are needed. For Liquid Glass the default surface
+level is 65%. A live `Options.SurfaceOpacity` takes precedence over a fixed
+`Options.Opacity`, then `kit.WithSurfaceOpacity`. The app still owns the
+host window, system effects and backdrop. `kit.DesktopWindow(false)`
+returns a solid fallback when compositing is unavailable.
 
 The current source applies `card` to content cards including compact rows,
 information cards and unsegmented choices. `dialog` covers the editor,
@@ -319,8 +349,8 @@ after the frame and leading control. Callers supply the text, state, and
 callbacks. See the [v0.7 migration guide](https://github.com/qiyuanhuakai/deziro-ui/blob/main/docs/migration-0.7.md)
 for the retired façade and the saved CSS adapter.
 
-The separate GPL ui-presets module contains six compiled palettes and
-their authored control appearances. These commands check generation and
+The separate ui-presets module contains eight compiled palettes, six
+compatibility catalogs and two Native skin documents. These commands check generation and
 Native control behavior.
 
     node scripts/compile-builtin-themes.mjs --check

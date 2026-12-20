@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package native
 
@@ -10,6 +10,9 @@ import (
 
 // Characters returns independent styles for character groups, tabs and favorite tiles.
 func Characters(id, mode string) theme.CharactersAppearance {
+	if a, ok := skinAppearance(id, mode); ok {
+		return a.Characters()
+	}
 	catalog := charactersappearance.Catalog()
 	id, mode = builtinMode(catalog, id, mode)
 	a := catalog[id][mode]

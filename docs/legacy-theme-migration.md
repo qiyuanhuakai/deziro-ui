@@ -60,7 +60,7 @@ The [FlatWhite author descriptor](../design/theme-recipes/flatwhite.json)
 keeps the stored theme ID `macos` and targets the scoped Button, Field, Card,
 Dialog and Menu in both modes. Its colors and corner sizes use the existing
 FlatWhite window palette, settings cards, backup controls and tag menu as
-references. The standalone descriptor and its compiled JSON are MIT.
+references. The standalone descriptor and its compiled JSON are [dual licensed](../LICENSE.md).
 Recipes can set a corner radius on the default state of each
 component. The shared radius supplies the remaining defaults.
 
@@ -71,10 +71,10 @@ and a strength of 0.14. The dialog uses a translucent tint at roughly 65%
 opacity so the title remains readable over both dark and light backdrops.
 The host can choose an opaque fallback. Themes that
 omit the optional `blurStrength` use full-strength blur. The standalone
-descriptor and its compiled JSON are MIT. The legacy multilayer edges and host-specific
+descriptor and its compiled JSON are [dual licensed](../LICENSE.md). The legacy multilayer edges and host-specific
 window layout remain part of the compatibility CSS.
 
-The MIT [Sci-Fi author descriptor](../design/theme-recipes/scifi.json) uses
+The dual-licensed [Sci-Fi author descriptor](../design/theme-recipes/scifi.json) uses
 the existing mint and cyan modes, rounded console surfaces, and diagonal
 control gradients. Buttons, menu items and cards can declare a two-stop
 `gradient` with named `from` and `to` colors and an `angle` in degrees
@@ -103,12 +103,13 @@ sets the saturation multiplier for blurred backdrops. Both effects are
 disabled for opaque popup fallbacks.
 
 Run `node scripts/compile-builtin-themes.mjs` after editing an author
-descriptor. It refreshes all six recipes in React and Go Presets and the
-three MIT copies in [Native themes](../packages/ui-native/themes). CI checks
+descriptor. It refreshes six React recipes, eight Go presets and the
+five dual-licensed originals in [Native themes](../packages/ui-native/themes).
+Cove and Folio add [Native descriptors](native-skins.md) only. CI checks
 each copy against its author source. See [file licenses](../LICENSE.md)
 for the separate GPL desktop outputs and earlier release boundary.
 Independent consumers load the React JSON export or the Go preset's embedded
-bytes, alongside fixtures that supply their own recipes to the MIT controls.
+bytes, alongside fixtures that supply their own recipes to the independent Native controls.
 
 The [Native palette source](../design/native-palette.json) shares compatible
 semantic values with the six compiled themes and explicitly declares

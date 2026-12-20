@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package controls
 
@@ -42,7 +42,18 @@ func (k Kit) DesktopPaint(component string, base theme.WidgetStyle, state Deskto
 		if state.Pressed {
 			fallback.fill = a.SurfacePressed
 		}
-	case "field":
+	case "primaryButton":
+		fallback.fill, fallback.text = a.Accent, a.AccentText
+		if state.Disabled {
+			fallback.text = a.TextMuted
+		} else if state.Pressed {
+			fallback.fill = a.AccentPressed
+		} else if state.Hovered {
+			fallback.fill = a.AccentHover
+		}
+	case "dialog", "menu":
+		fallback.fill = k.recipes.colors["popup"]
+	case "field", "menuItem":
 	case "window":
 		fallback.fill = a.Background
 	default:
@@ -58,7 +69,7 @@ func (k Kit) DesktopPaint(component string, base theme.WidgetStyle, state Deskto
 			p.border = a.Focus
 		}
 	}
-	if !state.Disabled && (state.Hovered || state.Pressed) {
+	if component != "primaryButton" && !state.Disabled && (state.Hovered || state.Pressed) {
 		active, strength := states["hover"], float32(.4)
 		if state.Pressed {
 			active, strength = states["pressed"], .8
@@ -67,10 +78,12 @@ func (k Kit) DesktopPaint(component string, base theme.WidgetStyle, state Deskto
 			p.fill, p.gradient = p.fill.Mix(a.Selection, strength), nil
 		}
 	}
+	// A component override owns its color at every opacity. Do not let a
+	// previous face's material range replace the new fill while dragging.
+	base.FillRange, base.BorderRange = nil, nil
 	base.Fill, base.Text, base.Border = rgbaBytes(p.fill), rgbaBytes(p.text), rgbaBytes(p.border)
 	base.Radius, base.BorderWidth = k.componentRadius(component, a.Radius), k.recipes.borderWidth
 	base.BorderWidths, base.CornerRadii, base.Gradient, base.Shadows = nil, nil, nil, nil
-	base.FillRange, base.BorderRange = nil, nil
 	if t := states["default"].Typography; t != nil {
 		base.Weight, base.LineHeight = t.Weight, t.LineHeight
 	}
@@ -81,7 +94,31 @@ func (k Kit) DesktopPaint(component string, base theme.WidgetStyle, state Deskto
 	if s := p.shadow; s != nil {
 		base.Shadows = []theme.Shadow{{Color: rgbaBytes(k.recipes.colors[s.Color]), Values: [4]float32{*s.X, *s.Y, *s.Blur, 0}}}
 	}
+	if component == "dialog" || component == "menu" {
+		roles := states["default"]
+		base.BackdropBlur = k.recipes.blur
+		if roles.BackdropBlur != nil {
+			base.BackdropBlur = *roles.BackdropBlur
+		}
+		return k.DesktopOverlay(component, base, false)
+	}
 	return base
+}
+
+// DesktopOverlay resolves a dialog or menu fallback without changing its
+// geometry, type or shadows. A host can request opacity for one window or
+// pass its current reduced-transparency preference at the point of use.
+func (k Kit) DesktopOverlay(component string, panel theme.WidgetStyle, reduceTransparency bool) theme.WidgetStyle {
+	if k.recipes == nil || (!k.opaqueOverlays && !reduceTransparency) || (component != "dialog" && component != "menu") {
+		return panel
+	}
+	panel.Fill = rgbaBytes(k.recipes.popupFallback)
+	if fill, ok := k.PaletteColor(k.recipes.components[component]["default"].OpaqueFill); ok {
+		panel.Fill = fill
+	}
+	panel.BackdropBlur, panel.BackdropBlurOpacity = 0, nil
+	panel.Gradient, panel.FillRange = nil, nil
+	return panel
 }
 
 // DesktopBlur returns the intensity and saturation for in-window artwork.

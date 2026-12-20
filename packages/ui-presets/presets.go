@@ -1,4 +1,4 @@
-// Package presets provides the GPL built-in theme catalogs.
+// Package presets provides the eight built-in MyGo themes. See LICENSE.md for file licenses.
 package presets
 
 import (
@@ -23,6 +23,7 @@ import (
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/menuappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/scrolldialogappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/searchtoolsappearance"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/skins"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/tagsuggestionsappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/toolbarappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/viewerappearance"
@@ -497,6 +498,14 @@ type Preset struct {
 func Select(name, mode string) Preset {
 	if mode != "dark" {
 		mode = "light"
+	}
+	if builtin, ok := skins.Lookup(name); ok {
+		kit, _ := builtin.Recipe.Kit(mode)
+		p := Preset{name: name, mode: mode, colors: palette{Tokens: kit.DesktopTokens(theme.Select(mode))}}
+		if builtin.Skin.Material() != "opaque" {
+			p.colors.SurfaceTint = p.colors.Background
+		}
+		return p
 	}
 	if palettes[name] == nil {
 		name = "mica"

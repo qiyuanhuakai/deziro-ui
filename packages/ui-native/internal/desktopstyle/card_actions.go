@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package desktopstyle
 
@@ -135,10 +135,25 @@ func (k Styles) paintCardAction(c *ui.Context, button ui.Element, action pattern
 	return style
 }
 
+func (k Styles) useOriginalCardActions() bool {
+	if k.design == nil {
+		return false
+	}
+	if k.skin == nil {
+		return true
+	}
+	v := k.skin.spec.Controls.Toolbar
+	return v == "" || v == "button"
+}
+
 // CardCommands renders toolbar actions with the imported theme.
 func (k Styles) CardCommands(c *ui.Context, actions []patterns.ToolbarAction) *patterns.CardCommands {
 	if len(actions) == 0 {
 		return nil
+	}
+	if k.useOriginalCardActions() && !c.Preferences().HighContrast {
+		a := k.design.CardActions(k.tokens.TransitionMs)
+		return patterns.StyledCardCommands(c, actions, &a, k.interfaceFont, k.cardActionFocus)
 	}
 	return &patterns.CardCommands{
 		Inline: func() { k.InlineCardActions(c, actions, false) },

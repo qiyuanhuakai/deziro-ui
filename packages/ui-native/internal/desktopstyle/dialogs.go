@@ -1,13 +1,22 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package desktopstyle
 
 import (
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
 func (k Styles) Dialogs() *patterns.Dialogs {
+	look, scroll := k.dialogsAppearance()
+	if k.design != nil {
+		return patterns.NewDialogs(look, scroll, k.interfaceFont, k.desktopOpacity()).WithRecipe(k.recipe)
+	}
+	return patterns.NewDialogs(look, scroll, "", nil).WithRecipe(k.recipe)
+}
+
+func (k Styles) dialogsAppearance() (theme.DialogAppearance, theme.ScrollDialogAppearance) {
 	look := theme.DialogAppearance{TransitionMs: k.tokens.TransitionMs,
 		Confirmation:         k.widget("confirm"),
 		ConfirmationBackdrop: k.widget("confirmBackdrop"),
@@ -65,5 +74,16 @@ func (k Styles) Dialogs() *patterns.Dialogs {
 	if _, ok := k.widgets["backupSubmitDisabled"]; !ok {
 		scroll.SubmitDisabled = scroll.Submit
 	}
-	return patterns.NewDialogs(look, scroll, "", nil).WithRecipe(k.recipe)
+	if k.design != nil {
+		k.design.Dialogs(&look, &scroll)
+		for _, w := range []*theme.WidgetStyle{&look.Confirmation, &look.Editor, &scroll.Panel} {
+			*w = k.recipe.DesktopOverlay("dialog", *w, false)
+		}
+		for _, w := range []*theme.WidgetStyle{&look.Primary, &look.PromptPrimary, &scroll.Submit} {
+			*w = k.recipe.DesktopPaint("primaryButton", *w, controls.DesktopState{})
+		}
+		scroll.SubmitHover = k.recipe.DesktopPaint("primaryButton", scroll.SubmitHover, controls.DesktopState{Hovered: true})
+		scroll.SubmitDisabled = k.recipe.DesktopPaint("primaryButton", scroll.SubmitDisabled, controls.DesktopState{Disabled: true})
+	}
+	return look, scroll
 }

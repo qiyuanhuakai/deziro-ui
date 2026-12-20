@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 const colors = [
   "surface-window", "surface-panel", "surface-raised", "surface-input", "surface-hover", "surface-active",

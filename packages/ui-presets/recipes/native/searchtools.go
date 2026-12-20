@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package native
 
@@ -10,6 +10,9 @@ import (
 
 // SearchTools returns independent styles for search modes, filters, matches and history.
 func SearchTools(id, mode string) theme.SearchToolsAppearance {
+	if a, ok := skinAppearance(id, mode); ok {
+		return a.SearchTools()
+	}
 	catalog := searchtoolsappearance.Catalog()
 	id, mode = builtinMode(catalog, id, mode)
 	a := catalog[id][mode]

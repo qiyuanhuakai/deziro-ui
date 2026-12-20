@@ -26,6 +26,8 @@ have this checkout, run the install step at its root and use it directly.
 Save the following complete document as `paper.json` in the compiler
 directory. Both modes are required. Empty mode objects inherit all base
 tokens, so this first test has identical palettes in the two modes.
+Choose the license for your own work and distribute its terms alongside the
+compiled file. The example uses the [originals license](../LICENSE.md).
 
 ```json
 {
@@ -35,7 +37,7 @@ tokens, so this first test has identical palettes in the two modes.
   "revision": "1",
   "name": "Paper",
   "author": "Example team",
-  "license": "MIT",
+  "license": "LicenseRef-MITNC-1.0 OR GPL-3.0-only",
   "tokens": {
     "colors": {
       "background": "#f5f7fa", "surface": "#ffffff", "popup": "#ffffff",

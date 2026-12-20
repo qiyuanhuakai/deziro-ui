@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package main
 
@@ -259,7 +259,7 @@ func verifyDesktopDialog(kit controls.Kit, layout patterns.DialogLayout) {
 // covers gradient and translucent fills that cannot be inferred from accent.
 func verifyDesktopContrast() {
 	minimum := 100.0
-	for _, id := range []string{"retro", "mica", "acrylic", "macos", "liquid-glass", "scifi"} {
+	for _, id := range []string{"retro", "mica", "acrylic", "macos", "liquid-glass", "scifi", "cove", "folio"} {
 		data := desktopTheme(id)
 		var src struct {
 			Modes map[string]struct {
@@ -315,5 +315,5 @@ func verifyDesktopContrast() {
 			view.Release(point)
 		}
 	}
-	fmt.Printf("Verified desktop submit text across six light/dark recipes, rest/hover/pressed (minimum sampled %.2f:1)\n", minimum)
+	fmt.Printf("Verified desktop submit text across eight light/dark recipes, rest/hover/pressed (minimum sampled %.2f:1)\n", minimum)
 }

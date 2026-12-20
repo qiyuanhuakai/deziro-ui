@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package patterns
 
@@ -8,9 +8,18 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/desktoprecipe"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/widgetpaint"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
+
+func hasDesktopPaint(k *controls.Kit) bool {
+	if k == nil {
+		return false
+	}
+	id, _ := k.DesktopPreset()
+	return desktoprecipe.HasDesign(id)
+}
 
 // Choices shows wrapping cards or a single segmented row. The caller owns
 // selection and can defer a change until it has been confirmed.
@@ -63,8 +72,13 @@ func (k *Form) choiceButton(active func() string, option controls.RadioOption, l
 		Disabled(unavailable).FocusRing(true).
 		Style(s.Align(s.Center), s.Justify(s.Center), s.MinWidth(0), s.MaxWidth(s.Percent(100)), s.Grow(1),
 			s.Cursor(s.CursorPointer), s.Disabled(s.Cursor(s.CursorDefault)))
-	useRecipe := k.recipe != nil && layout != choiceSegment
 	context := ui.Current()
+	useRecipe := k.recipe != nil && layout != choiceSegment
+	if useRecipe {
+		// Desktop designs distinguish small choice buttons from content cards.
+		// Leave the generic, contrast-aware card path available on request.
+		useRecipe = !hasDesktopPaint(k.recipe) || context.Preferences().HighContrast
+	}
 	width := func(style theme.WidgetStyle) float32 {
 		if useRecipe {
 			style.BorderWidths, style.BorderWidth = nil, k.recipe.SurfaceBorderWidth(context)

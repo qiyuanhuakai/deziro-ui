@@ -1,8 +1,9 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 package native
 
 import (
 	"bytes"
+	"fmt"
 	"math"
 	"strconv"
 	"testing"
@@ -34,7 +35,7 @@ func TestStatusPairsAndPortableDesktop(t *testing.T) {
 		}
 		return l
 	}
-	for _, id := range []string{"macos", "liquid-glass", "retro", "scifi", "mica", "acrylic"} {
+	for _, id := range recipes.IDs() {
 		raw, err := recipes.Read(id)
 		if err != nil {
 			t.Fatal(err)
@@ -49,7 +50,15 @@ func TestStatusPairsAndPortableDesktop(t *testing.T) {
 				t.Fatal(err)
 			}
 			s := Form(id, mode).Status
-			if s != k.StatusAppearance() || s.PositiveIndicator != "#34c759" {
+			indicator := "#34c759"
+			if _, native := Skin(id); native {
+				role, ok := k.PaletteColor("success")
+				if !ok {
+					t.Fatal("missing success role")
+				}
+				indicator = fmt.Sprintf("#%02x%02x%02x", role[0], role[1], role[2])
+			}
+			if s != k.StatusAppearance() || s.PositiveIndicator != indicator {
 				t.Fatalf("%s/%s status roles differ: %+v", id, mode, s)
 			}
 			for _, pair := range [][2]string{{s.PositiveText, s.PositiveBackground}, {s.NeutralText, s.NeutralBackground}} {

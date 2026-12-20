@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 // Run the last façade's tests against today's implementations without exporting,
 // copying or installing a second set of controls in the Native module.
 import assert from "node:assert/strict";

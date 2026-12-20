@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package native
 
@@ -9,6 +9,9 @@ import (
 
 // ScrollDialog returns independent styles for scrollable forms and grouped actions.
 func ScrollDialog(id, mode string) theme.ScrollDialogAppearance {
+	if a, ok := skinAppearance(id, mode); ok {
+		return a.ScrollDialog()
+	}
 	catalog := scrolldialogappearance.Catalog()
 	id, mode = builtinMode(catalog, id, mode)
 	a := catalog[id][mode]

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package desktopstyle
 
@@ -48,42 +48,72 @@ func (k Styles) tool(input theme.WidgetStyle, selected bool, state string) theme
 func (k Styles) styleToolbar(a *theme.ToolbarAppearance) {
 	s := k.skin
 	delta := s.spacing()
-	size := float32(30)
-	if s.geometry.ToolSize > 0 {
-		size = s.geometry.ToolSize
+	if k.design != nil && (s.spec.Controls.Toolbar == "" || s.spec.Controls.Toolbar == "button") {
+		apply := func(w theme.WidgetStyle, selected bool, state string) theme.WidgetStyle {
+			if s.spec.Extends != "" {
+				w.Radius = s.geometry.ToolRadius
+				w.Height, w.Width = s.geometry.ToolSize, s.geometry.ToolSize
+			}
+			if selected {
+				w = s.decorate(w, "toolbar", "selected")
+				if state != "default" {
+					w = s.apply(w, "toolbar", state)
+				}
+				return w
+			}
+			return s.decorate(w, "toolbar", state)
+		}
+		a.Button, a.Selected = apply(a.Button, false, "default"), apply(a.Selected, true, "default")
+		*a.Hover, *a.Pressed = apply(*a.Hover, false, "hover"), apply(*a.Pressed, false, "pressed")
+		*a.SelectedHover, *a.SelectedPressed = apply(*a.SelectedHover, true, "hover"), apply(*a.SelectedPressed, true, "pressed")
+		a.NavigationButton, a.NavigationSelected = apply(a.NavigationButton, false, "default"), apply(a.NavigationSelected, true, "default")
+		a.Jump, a.JumpHover = apply(a.Jump, false, "default"), apply(a.JumpHover, false, "hover")
+		a.Row.Height = a.Button.Height
+	} else {
+		size := float32(30)
+		if s.geometry.ToolSize > 0 {
+			size = s.geometry.ToolSize
+		}
+		size = max(24, size+delta)
+		a.Row.Height = size + 4
+		a.Frame.RowGap, a.Frame.Padding = 7+delta, [4]float32{9 + delta, 12, 7 + delta, 12}
+		a.Title.Size, a.Title.Weight, a.Title.LetterSpacing = 17, 700, 0
+		a.Button.Width, a.Button.Height = size, size
+		states := func(input theme.WidgetStyle, selected bool) (theme.WidgetStyle, *theme.WidgetStyle, *theme.WidgetStyle) {
+			hover, pressed := k.tool(input, selected, "hover"), k.tool(input, selected, "pressed")
+			return k.tool(input, selected, "default"), &hover, &pressed
+		}
+		a.Selected, a.SelectedHover, a.SelectedPressed = states(a.Button, true)
+		a.Button, a.Hover, a.Pressed = states(a.Button, false)
+		a.NavigationSelected = k.tool(a.NavigationButton, true, "default")
+		a.NavigationButton = k.tool(a.NavigationButton, false, "default")
+		a.JumpHover, a.Jump = k.tool(a.Jump, false, "hover"), k.tool(a.Jump, false, "default")
 	}
-	size = max(24, size+delta)
-	a.Row.Height = size + 4
-	a.Frame.RowGap, a.Frame.Padding = 7+delta, [4]float32{9 + delta, 12, 7 + delta, 12}
-	a.Title.Size, a.Title.Weight, a.Title.LetterSpacing = 17, 700, 0
-	a.Button.Width, a.Button.Height = size, size
-	states := func(input theme.WidgetStyle, selected bool) (theme.WidgetStyle, *theme.WidgetStyle, *theme.WidgetStyle) {
-		hover, pressed := k.tool(input, selected, "hover"), k.tool(input, selected, "pressed")
-		return k.tool(input, selected, "default"), &hover, &pressed
+	if k.design == nil || s.spec.Controls.Tabs == "pill" || s.spec.Controls.Tabs == "line" {
+		a.Filter, a.SelectedFilter = k.tab(a.Filter, false, false), k.tab(a.Filter, true, false)
+		a.Filters.ColumnGap = 6
 	}
-	a.Selected, a.SelectedHover, a.SelectedPressed = states(a.Button, true)
-	a.Button, a.Hover, a.Pressed = states(a.Button, false)
-	a.NavigationSelected = k.tool(a.NavigationButton, true, "default")
-	a.NavigationButton = k.tool(a.NavigationButton, false, "default")
-	a.JumpHover, a.Jump = k.tool(a.Jump, false, "hover"), k.tool(a.Jump, false, "default")
-	a.Filter, a.SelectedFilter = k.tab(a.Filter, false, false), k.tab(a.Filter, true, false)
-	a.Filters.ColumnGap = 6
 	for _, q := range []*theme.QueryAppearance{&a.Query, &a.PanelQuery, &a.ContentQuery, &a.RailQuery, &a.PopupQuery} {
-		w := k.recipe.DesktopField(q.Field)
+		w := q.Field
+		if k.design == nil {
+			w = k.recipe.DesktopField(w)
+		}
 		if s.spec.Extends != "" {
 			w.Height, w.Radius = s.geometry.SearchHeight, s.geometry.SearchRadius
 		}
-		w.Height = max(30, w.Height+delta)
-		w.Size = float32(k.tokens.FontSize)
-		q.Placeholder.Text, q.Icon.Text = k.color("muted"), k.color("muted")
-		q.Icon.Width, q.Icon.Height, q.Icon.Left = 15, 15, 11
-		w.Padding = [4]float32{0, 12, 0, 34}
+		if k.design == nil {
+			w.Height = max(30, w.Height+delta)
+			w.Size = float32(k.tokens.FontSize)
+			q.Placeholder.Text, q.Icon.Text = k.color("muted"), k.color("muted")
+			q.Icon.Width, q.Icon.Height, q.Icon.Left = 15, 15, 11
+			w.Padding = [4]float32{0, 12, 0, 34}
+		}
 		switch s.spec.Controls.Search {
 		case "capsule":
 			w.Radius = w.Height / 2
 			q.Icon.Left, w.Padding[3] = 14, 37
 		case "underline":
-			w.Fill, w.Radius, w.Shadows = [4]uint8{}, 0, nil
+			w.Fill, w.Radius, w.Shadows, w.FillRange = [4]uint8{}, 0, nil, nil
 			q.Icon.Left, w.Padding[3] = 3, 26
 			edge(&w, k.color("border"), 0, 0, 1, 0)
 		}
@@ -120,6 +150,15 @@ func (k Styles) tab(input theme.WidgetStyle, selected, hover bool) theme.WidgetS
 }
 
 func (k Styles) styleCharacters(a *theme.CharactersAppearance) {
+	if k.design != nil && k.skin.spec.Controls.Tabs != "line" && k.skin.spec.Controls.Tabs != "pill" {
+		if k.skin.spec.Extends != "" {
+			a.Tab.Height, a.TabActive.Height = k.skin.geometry.TabHeight, k.skin.geometry.TabHeight
+			a.Tab.Radius, a.TabActive.Radius = k.skin.geometry.TabRadius, k.skin.geometry.TabRadius
+		}
+		a.Tab = k.skin.decorate(a.Tab, "tab", "default")
+		a.TabActive = k.skin.decorate(a.TabActive, "tab", "selected")
+		return
+	}
 	a.Tab, a.TabActive = k.tab(a.Tab, false, false), k.tab(a.Tab, true, false)
 	a.GroupTitle.Uppercase, a.GroupTitle.LetterSpacing = false, 0
 	a.GroupTitle.Text = k.color("muted")

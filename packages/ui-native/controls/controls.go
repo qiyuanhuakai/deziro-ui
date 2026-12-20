@@ -32,13 +32,27 @@ func NewKit(tokens theme.Tokens, dark bool) Kit {
 	return Kit{appearance: appearance}
 }
 
+// Theme returns the host window palette. Scope preserves the full typeface
+// stack for a component subtree, including its overlays.
 func (k Kit) Theme(c *ui.Context) *ui.Theme {
+	return k.resolveTheme(c, true)
+}
+
+func (k Kit) resolveTheme(c *ui.Context, window bool) *ui.Theme {
 	appearance := k.appearance
 	if appearance == nil {
 		appearance = c.Theme()
 	}
 	if k.recipes != nil {
 		preferences := c.Preferences()
+		if k.recipes.desktopID == "liquid-glass" && k.hasSurfaceOpacity && !k.opaqueOverlays && !preferences.HighContrast {
+			// The host applies its opacity once to the window tint, independently
+			// of the opaque fallback used by a non-composited window.
+			window := *appearance
+			window.Background = k.recipes.colors["windowTint"]
+			window.Background.A = 255
+			appearance = &window
+		}
 		if preferences.HighContrast {
 			appearance = contrastPalette(appearance)
 		}
@@ -46,11 +60,15 @@ func (k Kit) Theme(c *ui.Context) *ui.Theme {
 			appearance = appearance.WithPreferences(ui.Preferences{TextScale: preferences.TextScale})
 		}
 	}
-	if k.interfaceFont == "" {
+	font := k.interfaceFont
+	if font == "" && window && k.recipes != nil {
+		font = k.recipes.windowFont
+	}
+	if font == "" || font == appearance.Font {
 		return appearance
 	}
 	fontTheme := *appearance
-	fontTheme.Font = k.interfaceFont
+	fontTheme.Font = font
 	return &fontTheme
 }
 
@@ -138,14 +156,14 @@ func (k Kit) controlDimensions() (height, padding float32) {
 // the children finish. The column is transparent unless the caller paints it.
 func (k Kit) Scope(c *ui.Context) ui.Element {
 	if k.interfaceFont != "" || k.recipes != nil {
-		return ui.Themed(func() *ui.Theme { return k.Theme(c) }).Style(style.Background(style.Transparent))
+		return ui.Themed(func() *ui.Theme { return k.resolveTheme(c, false) }).Style(style.Background(style.Transparent))
 	}
 	return ui.Themed(k.appearance).Style(style.Background(style.Transparent))
 }
 
 // Capture copies the nearest resolved palette for an overlay drawn later.
 func (k Kit) Capture(c *ui.Context) Kit {
-	appearance := *k.Theme(c)
+	appearance := *k.resolveTheme(c, false)
 	k.appearance = &appearance
 	return k
 }

@@ -82,9 +82,12 @@ for (const name of ["LICENSE", "NOTICE"]) {
   assert.ok(readFileSync(join(installedPath, name)).length > 0, `The package is missing ${name}`);
 }
 for (const dir of ["src/recipes", "dist/recipes"]) {
-  assert.equal(readFileSync(join(installedPath, dir, "LICENSE-MIT"), "utf8"),
+  const ids = ["macos", "liquid-glass", "scifi", "retro", "mica", "acrylic"];
+  assert.deepEqual(readdirSync(join(installedPath, dir)).sort(), ["LICENSE-ORIGINALS", ...ids.map(id => id + ".json")].sort(),
+    "Unexpected React recipe or stale notice in " + dir);
+  assert.equal(readFileSync(join(installedPath, dir, "LICENSE-ORIGINALS"), "utf8"),
     readFileSync(join(root, "packages/ui-native/LICENSE"), "utf8"));
-  for (const id of ["macos", "liquid-glass", "scifi", "retro", "mica", "acrylic"]) {
+  for (const id of ids) {
     const file = id + ".json";
     assert.deepEqual(readFileSync(join(installedPath, dir, file)),
       readFileSync(join(root, "packages/ui-presets/recipes", file)), `Packaged recipe mismatch: ${dir}/${file}`);

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package patterns
 
@@ -161,7 +161,7 @@ type ItemCardMetaOptions struct {
 
 func (k *Cards) ItemCardMeta(c *ui.Context, options ItemCardMetaOptions) {
 	opacity := float32(.6)
-	if k.skinRecipe != nil {
+	if k.skinRecipe != nil && (!hasDesktopPaint(k.skinRecipe) || c.Preferences().HighContrast) {
 		opacity = 1
 	}
 	meta := k.look.Meta

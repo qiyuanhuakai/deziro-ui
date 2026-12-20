@@ -1,13 +1,31 @@
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/recipes"
 )
+
+func galleryThemes(ids []string) []controls.RadioOption {
+	var options []controls.RadioOption
+	for _, id := range ids {
+		data, err := recipes.Read(id)
+		if err != nil {
+			panic(err)
+		}
+		var metadata struct{ Name string }
+		if err := json.Unmarshal(data, &metadata); err != nil {
+			panic(err)
+		}
+		options = append(options, controls.RadioOption{Value: id, Label: metadata.Name})
+	}
+	return options
+}
 
 func (g *gallery) themeManagerFixture(c *ui.Context) {
 	width := float32(330)
@@ -19,18 +37,29 @@ func (g *gallery) themeManagerFixture(c *ui.Context) {
 		width = 200
 		imported = "Studio glass with higher contrast and softer colors"
 	}
-	active := "macos"
-	if g.state == "imported" {
-		active = "custom:studio"
+	if g.themeSelection == nil {
+		active := g.theme
+		if g.themeChoices == nil {
+			g.themeChoices = galleryThemes(recipes.IDs())
+		} else {
+			// The shared showcase selects FlatWhite in the sample list.
+			active = g.themeChoices[0].Value
+			for _, option := range g.themeChoices {
+				if option.Value == "macos" {
+					active = option.Value
+				}
+			}
+		}
+		if g.state == "imported" {
+			active = "custom:studio"
+		}
+		g.themeSelection = ui.NewSignal(active)
 	}
-	selected := ui.NewSignal(active)
+	selected := g.themeSelection
 	ui.Column().Style(s.Width(width)).Children(func() {
 		g.form.ChoiceLibrary(c, func() float32 { return width }, patterns.ChoiceLibraryOptions{
 			Label: "Visual theme", DefaultLabel: "Built-in themes", CustomLabel: "Imported themes", Active: selected.Get,
-			Defaults: []controls.RadioOption{
-				{Value: "retro", Label: "Retro"}, {Value: "mica", Label: "Mica"}, {Value: "acrylic", Label: "Acrylic"},
-				{Value: "liquid-glass", Label: "Liquid Glass"}, {Value: "macos", Label: "FlatWhite"}, {Value: "scifi", Label: "Sci-Fi"},
-			},
+			Defaults: g.themeChoices,
 			Custom: func() []controls.RadioOption {
 				return []controls.RadioOption{{Value: "custom:studio", Label: imported}}
 			},

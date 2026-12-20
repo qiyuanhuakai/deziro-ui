@@ -1,4 +1,4 @@
-# Native desktop skins · v0.8.0
+# Native desktop skins
 
 A skin adds control variants, state layers and a window material to one compiled
 [Deziro theme](authoring.md). It can stand alone. The application owns
@@ -6,13 +6,37 @@ window creation, platform permissions, values, shortcuts, menus and actions.
 A skin has no callbacks, resource paths, network access or executable code.
 The React package continues to consume the portable recipe.
 
+## Choose a desktop entry point
+
+The v0.8.0 release introduced the explicit skin API. The following automatic
+bindings were added **after v0.8.0**. The installation command below still
+shows the released baseline.
+
+For a shipped design, read the compiled JSON with `controls.ReadCompiledTheme`
+and select the light or dark kit. Use
+`desktop.FromRecipe(kit, theme.Select(mode), desktop.Options{}, nil)`.
+The returned form, inputs, cards and toolbar already know their design.
+
+| Recipe | Automatic desktop treatment in ui-native |
+| --- | --- |
+| `macos` (FlatWhite) and `liquid-glass` | Original desktop shapes, states, panel treatments and window palette, including matching JSON embedded from v0.8.0 |
+| `cove` and `folio` | The shipped Native variants, layers and density |
+| Sci-Fi and custom portable recipes | The portable rules and common desktop layout defaults |
+
+Detection compares the actual light and dark modes at load time. It ignores
+metadata and key order. Editing either mode keeps your custom recipe in
+control. A complete preset catalog is optional. No CSS or extra paint code
+is needed for the two original desktop designs. For your own material,
+variants or layers use `desktop.FromSkin`. Explicit choices take precedence.
+The host remains responsible for window creation and system blur.
+
 ## Install and load
 
 ```sh
 go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.8.0
 ```
 
-This example uses an embedded MIT palette. Pass your own compiled recipe
+This example uses an original palette. Pass your own compiled recipe
 to the same reader to replace it. The `raw` argument is the skin object
 below, separate from the palette.
 
@@ -95,6 +119,19 @@ A parent never selects a material or substitutes its colors. Use
 `native.Desktop(id, mode, options, focus)` for a complete historical appearance.
 All of these routes implement `desktop.Styles`. Check the
 [license boundaries](../LICENSE.md) before distributing preset data.
+
+## Built-in skins in the source tree after v0.8.0
+
+The Native-only [Cove](../design/native-skins/cove.json) and
+[Folio](../design/native-skins/folio.json) descriptors compile through the same
+public path as an application skin. Both modules expose `IDs()`, `Read(id)`
+and `ReadSkin(id)` from their respective data packages. The full
+`ui-presets/recipes` catalog includes eight IDs. `ui-native/themes` includes
+the five original designs. For the six cross-renderer presets without
+a standalone skin document, `ReadSkin` reports `fs.ErrNotExist`.
+Use `native.Desktop` for any of the eight. For a standalone skin,
+`skin.Appearance(mode)` returns control paint by value for callers
+building custom compositions. Keep interactive state in the mounted view.
 
 ## Window composition
 

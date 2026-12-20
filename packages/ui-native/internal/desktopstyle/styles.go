@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 // Package desktopstyle binds semantic defaults and optional per-widget paint to typed patterns.
 package desktopstyle
@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/desktoprecipe"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/widgetpaint"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
@@ -22,6 +23,8 @@ type Options struct {
 // Styles adapts a read-only catalog of saved CSS widget overrides. It has
 // no global state. A missing role uses the supplied semantic palette.
 type Styles struct {
+	paint                        widgetPalette
+	design                       *desktoprecipe.Design
 	skin                         *skinMode
 	recipe                       *controls.Kit
 	tokens                       theme.Tokens
@@ -42,7 +45,7 @@ func New(tokens theme.Tokens, widgets map[string]theme.WidgetStyle, host Options
 		host.Opacity = nil
 	}
 	return Styles{
-		tokens: tokens, widgets: widgets,
+		tokens: tokens, paint: widgetColors(tokens), widgets: widgets,
 		interfaceFont: font, monospaceFont: strings.TrimSpace(host.MonospaceFont),
 		surfaceOpacityReader: host.SurfaceOpacity, surfaceOpacity: host.Opacity,
 	}
@@ -54,7 +57,7 @@ func (k Styles) Widget(widget string) theme.WidgetStyle { return k.widget(widget
 func (k Styles) widget(widget string) theme.WidgetStyle {
 	style, catalog := k.widgets[widget]
 	if !catalog {
-		style = DefaultWidgetStyle(widget, k.tokens)
+		style = k.paint.widget(widget, k.tokens)
 		if k.recipe != nil {
 			switch widget {
 			case "textField", "numberField", "headerInput", "searchInput", "characterInput", "tagInput", "backupInput", "select", "settingsDataPath":
@@ -82,9 +85,53 @@ func (k Styles) widget(widget string) theme.WidgetStyle {
 	return style
 }
 
+// Native recipes can provide ranges after the fallback styles have been
+// resolved. Bind those ranges at paint time, just like a host opacity signal.
+func (k Styles) desktopOpacity() func() int {
+	if k.surfaceOpacityReader != nil {
+		return k.surfaceOpacityReader
+	}
+	if k.surfaceOpacity != nil {
+		n := min(100, max(0, *k.surfaceOpacity))
+		return func() int { return n }
+	}
+	return nil
+}
+
 // FromRecipe never constructs a selector catalog.
 func FromRecipe(kit controls.Kit, base theme.Tokens, host Options) Styles {
+	id, mode := kit.DesktopPreset()
+	if id != "" && !desktoprecipe.HasDesign(id) {
+		if skin, ok := builtinSkins()[id]; ok {
+			return skin.bind(kit, mode, base, host)
+		}
+	}
+	return recipeStyles(kit, base, host)
+}
+
+func recipeStyles(kit controls.Kit, base theme.Tokens, host Options) Styles {
+	if host.Opacity == nil && host.SurfaceOpacity == nil {
+		if opacity, ok := kit.SurfaceOpacity(); ok {
+			host.Opacity = &opacity
+		}
+	}
 	s := New(kit.DesktopTokens(base), nil, host)
+	// DesktopTokens is an RGB projection. Keep the original component
+	// colors for every recipe, including custom themes and nested defaults.
+	resolve := func(role string, fallback [4]uint8) [4]uint8 {
+		if c, ok := kit.PaletteColor(role); ok {
+			return c
+		}
+		return fallback
+	}
+	s.paint.panel = resolve("surface", s.paint.panel)
+	s.paint.border = resolve("border", s.paint.border)
+	s.paint.accent = resolve("accent", s.paint.accent)
+	s.paint.selected = resolve("selected", s.paint.selected)
+	s.paint.muted = resolve("muted", s.paint.muted)
+	s.paint.text = resolve("text", s.paint.text)
+	id, mode := kit.DesktopPreset()
+	s.design = desktoprecipe.Resolve(id, mode, strings.Join(s.tokens.FontFamilies, ", "))
 	if s.interfaceFont != "" {
 		kit = kit.WithInterfaceFont(s.interfaceFont)
 	}

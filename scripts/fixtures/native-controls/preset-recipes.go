@@ -17,7 +17,10 @@ import (
 
 func main() {
 	verifyPackagedRecipes(recipes.Read)
-	for _, id := range []string{"retro", "mica", "acrylic", "macos", "liquid-glass", "scifi"} {
+	if !slices.Equal(recipes.IDs(), []string{"acrylic", "cove", "folio", "liquid-glass", "macos", "mica", "retro", "scifi"}) {
+		panic("unexpected full preset set")
+	}
+	for _, id := range recipes.IDs() {
 		for _, mode := range []string{"light", "dark"} {
 			verifyProjectForm(id, mode)
 		}

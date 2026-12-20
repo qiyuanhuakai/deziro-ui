@@ -10,7 +10,7 @@ import (
 )
 
 func verifyPackagedRecipes(read func(string) ([]byte, error)) {
-	for _, id := range []string{"retro", "mica", "acrylic", "macos", "liquid-glass", "scifi"} {
+	for _, id := range []string{"retro", "mica", "acrylic", "macos", "liquid-glass", "scifi", "cove", "folio"} {
 		verifyPackagedRecipe(read, id)
 	}
 	if _, err := read("not-a-theme"); !errors.Is(err, fs.ErrNotExist) {
@@ -31,6 +31,12 @@ func verifyPackagedRecipe(read func(string) ([]byte, error), id string) {
 		kit, err := theme.Kit(mode)
 		if err != nil {
 			panic(err)
+		}
+		switch id {
+		case "macos", "liquid-glass", "cove", "folio":
+			if name, appearance := kit.DesktopPreset(); name != id || appearance != mode {
+				panic("packaged recipe lost its automatic desktop design " + id + " in " + mode)
+			}
 		}
 		applied := false
 		view := ui.NewTester(func() {

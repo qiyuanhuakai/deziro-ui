@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package native
 
@@ -12,6 +12,9 @@ import (
 // Toolbar returns an independent set of toolbar and search styles.
 // Unknown names and modes resolve to Mica and light, respectively.
 func Toolbar(id, mode string) theme.ToolbarAppearance {
+	if a, ok := skinAppearance(id, mode); ok {
+		return a.Toolbar()
+	}
 	catalog := toolbarappearance.Catalog()
 	id, mode = builtinMode(catalog, id, mode)
 	a := catalog[id][mode]

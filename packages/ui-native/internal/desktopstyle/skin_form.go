@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package desktopstyle
 
@@ -10,17 +10,26 @@ import (
 func (k Styles) styleForm(a *theme.FormAppearance) {
 	s := k.skin
 	delta := s.spacing()
-	a.Heading.Height, a.ExpandedHeading.Height = 44+2*delta, 44+2*delta
-	a.Row.Height = 36 + delta
-	for _, w := range []*theme.WidgetStyle{&a.Heading, &a.ExpandedHeading} {
-		w.Size, w.Weight, w.Uppercase, w.Text = 15, 600, false, k.color("text")
+	if k.design == nil {
+		a.Heading.Height, a.ExpandedHeading.Height = 44+2*delta, 44+2*delta
+		a.Row.Height = 36 + delta
+		for _, w := range []*theme.WidgetStyle{&a.Heading, &a.ExpandedHeading} {
+			w.Size, w.Weight, w.Uppercase, w.Text = 15, 600, false, k.color("text")
+		}
+	} else if s.spec.Density == "regular" || s.spec.Density == "relaxed" {
+		// Original desktop forms have a compact natural size.
+		a.Heading.Height += 2 * (delta + 2)
+		a.ExpandedHeading.Height += 2 * (delta + 2)
+		a.Row.Height += delta + 2
 	}
-	group := func(input theme.WidgetStyle, state string) theme.WidgetStyle {
-		w := k.recipe.DesktopPaint("card", input, controls.DesktopState{})
+	group := func(w theme.WidgetStyle, state string) theme.WidgetStyle {
+		if k.design == nil {
+			w = k.recipe.DesktopPaint("card", w, controls.DesktopState{})
+			w.MarginBottom = 6 + delta
+		}
 		if s.spec.Extends != "" {
 			w.Radius = s.geometry.SectionRadius
 		}
-		w.MarginBottom = 6 + delta
 		if s.spec.Controls.Cards == "ruled" {
 			w.Radius, w.MarginBottom, w.Shadows = 0, 0, nil
 			edge(&w, k.color("border"), 0, 0, 1, 0)
@@ -28,14 +37,25 @@ func (k Styles) styleForm(a *theme.FormAppearance) {
 		return s.decorate(w, "section", state)
 	}
 	a.Frame, a.ExpandedFrame = group(a.Frame, "default"), group(a.ExpandedFrame, "selected")
-	a.Segment, a.SelectedSegment, a.SegmentHover = k.tab(a.Segment, false, false), k.tab(a.Segment, true, false), k.tab(a.Segment, false, true)
-	if v := s.spec.Controls.Tabs; v == "line" || v == "pill" {
+	variant := s.spec.Controls.Tabs == "line" || s.spec.Controls.Tabs == "pill"
+	if k.design == nil || variant {
+		a.Segment, a.SelectedSegment, a.SegmentHover = k.tab(a.Segment, false, false), k.tab(a.Segment, true, false), k.tab(a.Segment, false, true)
+	} else {
+		a.Segment = s.decorate(a.Segment, "tab", "default")
+		a.SegmentHover = s.decorate(a.SegmentHover, "tab", "default")
+		a.SelectedSegment = s.decorate(a.SelectedSegment, "tab", "selected")
+	}
+	if variant {
 		a.Segments.Fill, a.Segments.BorderWidth, a.Segments.Shadows = [4]uint8{}, 0, nil
 	}
-	a.Command = k.recipe.DesktopButton(a.Command, false)
-	a.CommandHover = k.recipe.DesktopButton(a.CommandHover, true)
-	a.CommandDisabled = k.recipe.DesktopPaint("button", a.CommandDisabled, controls.DesktopState{Disabled: true})
-	k.styleToggle(a)
+	if k.design == nil {
+		a.Command = k.recipe.DesktopButton(a.Command, false)
+		a.CommandHover = k.recipe.DesktopButton(a.CommandHover, true)
+		a.CommandDisabled = k.recipe.DesktopPaint("button", a.CommandDisabled, controls.DesktopState{Disabled: true})
+	}
+	if k.design == nil || s.spec.Controls.Toggle == "split" || s.spec.Controls.Toggle == "check" {
+		k.styleToggle(a)
+	}
 }
 
 // Both faces are drawn by the existing CheckboxBase. No new hit target,

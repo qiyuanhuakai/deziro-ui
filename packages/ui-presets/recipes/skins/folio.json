@@ -1,0 +1,123 @@
+{
+  "material": "opaque",
+  "density": "compact",
+  "transitionMs": 95,
+  "controls": {
+    "toggle": "check",
+    "toolbar": "bare",
+    "search": "underline",
+    "tabs": "line",
+    "cards": "ruled"
+  },
+  "layers": [
+    {
+      "target": "card",
+      "paint": {
+        "type": "stroke",
+        "color": "rule",
+        "widths": [
+          0,
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "target": "card",
+      "state": "hover",
+      "paint": {
+        "type": "stroke",
+        "color": "accent",
+        "widths": [
+          0,
+          0,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "target": "card",
+      "state": "selected",
+      "paint": {
+        "type": "stroke",
+        "color": "accent",
+        "widths": [
+          0,
+          0,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "target": "toolbar",
+      "state": "selected",
+      "paint": {
+        "type": "stroke",
+        "color": "accent",
+        "widths": [
+          0,
+          0,
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "target": "search",
+      "paint": {
+        "type": "stroke",
+        "color": "accent",
+        "widths": [
+          0,
+          0,
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "target": "tab",
+      "state": "selected",
+      "paint": {
+        "type": "stroke",
+        "color": "accent",
+        "widths": [
+          0,
+          0,
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "target": "section",
+      "paint": {
+        "type": "stroke",
+        "color": "rule",
+        "widths": [
+          0,
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "target": "section",
+      "state": "selected",
+      "paint": {
+        "type": "stroke",
+        "color": "accent",
+        "widths": [
+          0,
+          0,
+          0,
+          2
+        ]
+      }
+    }
+  ]
+}

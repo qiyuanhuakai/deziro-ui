@@ -87,7 +87,7 @@ public imports including CSS, checks runtime component names against the
 independent application. React values must be listed in the matching
 entry column. The Go consumer also compiles each listed selector with
 its documented receiver. The Go check compiles the Native README examples
-in the MIT consumer. Both include the author guide and its minimal JSON.
+in the standalone Native consumer. Both include the author guide and its minimal JSON.
 
 The [starter check](../scripts/verify-starters.mjs) verifies the two
 compiled copies of Harbor before staging their source files. The candidate
@@ -114,11 +114,11 @@ released 0.7.2 versions use the [individual starter instructions](../examples).
   keeps the explicit preset appearance.
 
 Run `pnpm run verify:consumers` after the React build. It compiles and runs
-separate Go consumers for original MIT recipes, core controls, preset recipes
+separate Go consumers for original dual-licensed recipes, core controls, preset recipes
 and saved CSS. The [originals fixture](../scripts/fixtures/native-controls/originals.go)
-uses only `ui-native`, checks the author and license, exercises all three
+uses only `ui-native`, checks the author and license, exercises all five
 themes in both modes, and rejects upstream IDs. The controls fixture also
-tests external JSON from all six presets. Both dependency graphs exclude
+tests external JSON from all eight presets. Both dependency graphs exclude
 the GPL preset module.
 The React fixture installs a locally packed archive, checks the exported
 TypeScript declarations and edits a project form in a browser. It also checks
@@ -158,7 +158,7 @@ pnpm run verify:native-consumers --published "$version"
 ```
 
 The second command resolves the declared module versions without replacements
-or a Go workspace. It runs separate MIT controls and GPL presets consumers and
+or a Go workspace. It runs separate standalone controls and GPL presets consumers and
 verifies their module graphs. The local candidate profile resolves both
 modules to the candidate checkout.
 
@@ -214,7 +214,7 @@ scrolling anchor. It removes a scope while a popup is open and checks that
 its top-layer element is detached. Chromium input events exercise retaining
 the caret, text selection and an active IME composition across palette changes.
 
-The independent MIT Native fixture uses `Kit.Scope` with nested and sibling
+The independent Native fixture uses `Kit.Scope` with nested and sibling
 palettes. It changes a palette while editing and opens a deferred dialog
 using `Kit.Capture`. The fixture checks the opening and host palettes,
 dispatches a pointer action inside the dialog, and tests Escape and focus
@@ -271,7 +271,7 @@ checks compact dimensions and the visible focus indicator in forced-colors
 mode. The Native fixture checks the flat card edge and opaque modal.
 
 The trial covers six component families across flat, framed and translucent
-examples. Both packages carry six built-in recipes in light and dark.
+examples. The two packages share six built-in recipes in light and dark. Native additionally offers Cove and Folio.
 The browser checks the Retro shadow states and distinct Mica and Acrylic
 filters. Native pixel tests verify Retro's shadow offsets and both dark
 blurred backdrops, including the opaque fallback.
@@ -375,10 +375,10 @@ assets. See the [v0.7 migration guide](migration-0.7.md) for current APIs.
 | Stage | Evidence and remaining scope |
 | --- | --- |
 | G0 | The inventory maps legacy owners. Matched performance baselines are outside this round. The legacy profile builds both renderers and checks 152 FlatWhite scenarios and 156 cross-theme cases, including 26 shared scenarios. |
-| G1 | Independent React and MIT Native consumers and the GPL presets consumer pass. The published-package check requires exact Go versions without replacements. The Native starter pins v0.7.2. [Native migration](mygo-native-migration.md) |
+| G1 | Independent React and standalone Native consumers and the GPL presets consumer pass. The published-package check requires exact Go versions without replacements. The Native starter pins v0.7.2. [Native migration](mygo-native-migration.md) |
 | G2 | The independent consumers cover sibling and nested themes, popup scope, cleanup and logical scroll position. Actual Native, WebView2 and WebKitGTK windows retain field focus during live composition and theme changes. [Native Windows](native-live-verification.md) · [Native Linux](native-linux-acceptance.md) · [WebView2](webview2-live-acceptance.md) · [WebKitGTK](webkitgtk-input-acceptance.md) |
 | G3 | Live Windows UI Automation and Linux AT-SPI cover focus, text and checked controls. The published Native v0.6.2 passed Orca synthesis on pure GNOME Wayland and IBus candidate display, composition and commit on Sway. Windows x64 Narrator read the Native title and edit label. In the same-session button comparison it read the stock Windows button and omitted both Native buttons despite their UIA focus notifications. A GTK4 probe verified direct AT-SPI edits for a single-line widget proxy. Safe deployment requires resolving the GTK asynchronous clipboard operation's widget lifetime. [Native Windows](native-live-verification.md) · [Native Linux](native-linux-acceptance.md) |
-| G4 | The [author workflow](authoring.md) and [Harbor source](../examples/harbor.json) exercise the v1 compiler. Six packaged light/dark recipes and separate author examples work in both renderers. The legacy CSS review preserves the source and reports unsupported rules. The source candidate adds scoped window paint, component text and notification roles, capability fallbacks, and per-instance and desktop motion settings for Native library patterns. The product owns page layout and saved stylesheet effects. [Font verification run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47729790732) · [Consumer evidence](g7-consumer-acceptance.md#authored-desktop-notification-paint) |
+| G4 | The [author workflow](authoring.md) and [Harbor source](../examples/harbor.json) exercise the v1 compiler. Six packaged light/dark recipes and separate author examples work in both renderers. Two additional Native presets exercise the [skin API](native-skins.md). The legacy CSS review preserves the source and reports unsupported rules. The source candidate adds scoped window paint, component text and notification roles, capability fallbacks, and per-instance and desktop motion settings for Native library patterns. The product owns page layout and saved stylesheet effects. [Font verification run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47729790732) · [Consumer evidence](g7-consumer-acceptance.md#authored-desktop-notification-paint) |
 | G5 | The [portable desktop paths](components.md#native-desktop-paint-boundaries) and scoped ComboBox are tested through installed consumers. [DezirClip 4331dc44](g7-consumer-acceptance.md#transition-to-v070) migrated the remaining page styles and restricts SDK imports in CI. |
 | G6 | Two runnable [starters](../examples) and compiled guide samples supplement the fixtures. Verify builds the candidate, checks the installed archive and three Go dependency graphs, then retains the exact React archive. The publication workflow verifies immutable tags, downloaded assets and externally resolved Go modules. [Release checks](#release-package-verification) |
 | G7 | The v0.5 and v0.6 migration guides, [consumer migration](library-inventory.md#retirement-status) and [breaking changes](migration-0.7.md) document retirement in v0.7.0. The gallery and 57 historical Native tests remain in verification. Native Narrator button announcements and asynchronous GTK clipboard proxy edits are experimental. The performance measurements below belong to earlier versions. |
@@ -395,7 +395,7 @@ receipt as Actions artifact `16061701718`. [Hosted readback](https://github.com/
 
 | Capability | React | MyGo Native |
 | --- | --- | --- |
-| Local palettes and overlays | The packaged Chromium consumer exercises nested and sibling scopes, anchored menus, dialogs and cleanup. | The MIT independent consumer exercises nested and sibling scopes and deferred overlays with MyGo's tester. |
+| Local palettes and overlays | The packaged Chromium consumer exercises nested and sibling scopes, anchored menus, dialogs and cleanup. | The standalone consumer exercises nested and sibling scopes and deferred overlays with MyGo's tester. |
 | Blur within a component | The scoped material uses backdrop filtering when available. The host can choose opaque; reduced transparency and unsupported filters also use the opaque color. | Pixel tests exercise in-window blur and opaque paint. The host can choose `Kit.WithOpaqueOverlays()`. |
 | Transparent windows and system backdrop | The host owns the native window material. The browser fixture exercises in-document overlays. | The host owns the native window material. The tester and software gallery exercise in-window painting. |
 | Keyboard, input and assistive technology | Chromium covers keyboard interaction and synthetic composition. Windows WebView2 and X11 WebKitGTK product checks are listed by scenario below. | MyGo's tester covers interactions and composition. The backup form has system accessibility checks on Windows and X11. Screen-reader navigation and live IME are pending. |
@@ -741,4 +741,10 @@ The optional [legacy Web desktop styles](../design/web-desktop/README.md) have t
 
 G3/A13 checks both badge states in every built-in light and dark mode. The text and opaque background use separate role pairs. The bright positive indicator is decorative. The React browser test reads computed foreground, background and dot colors. The Native test compares the compiled roles with typed form paint and checks each text pair at 4.5 or higher.
 
-For G5 use `ui-native/desktop.FromRecipe` with a validated `controls.Kit`, host metrics and per-window options. The desktop renderer shares layout defaults with the saved-style adapter. It needs no selector catalog, CSS parsing, or GPL preset module. Use `Form.StatusActions` for themed status rows. The standalone helper follows the current context palette.
+For G5 use `ui-native/desktop.FromRecipe` with a validated `controls.Kit`, host metrics and per-window options. The desktop renderer shares layout defaults with the saved-style adapter. It needs no selector catalog, CSS parsing, or GPL preset module.
+
+The current source recognizes the original FlatWhite and Liquid Glass modes, including their v0.8.0 compiled JSON. Both `FromRecipe` and `FromSkin` apply the desktop component appearances to these modes. The window uses its original face and scoped controls retain the compiled font stack. A visual change to either mode is treated as a custom theme. Cove and Folio select their bundled Native skin through `FromRecipe`, while explicit `FromSkin` choices have priority. See the [binding guide](native-skins.md).
+
+`TestStandaloneDesktopSettings` renders the same MyGo controls through the independent preset catalog, a standalone recipe, and an explicit skin at the same size. It compares four interaction frames for light and dark FlatWhite and six glass opacity levels in each mode. The 112 comparisons cover toolbar actions, labels, choices, sections, fields, slider, switch and card states. `TestOriginalOpaquePanelsKeepTheirDesign` checks seven overlay surfaces in both modes. These are offscreen component checks. They do not certify an operating system's compositor or font availability.
+
+Use `Form.StatusActions` for themed status rows. The standalone helper follows the current context palette.

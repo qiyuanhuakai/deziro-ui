@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package desktopstyle
 
@@ -8,9 +8,11 @@ import (
 	"fmt"
 	"io"
 	"regexp"
+	"sync"
 
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/themes"
 )
 
 // Geometry is the limited set of dimensions inherited from a host's named
@@ -142,19 +144,50 @@ func CompileSkin(recipe controls.CompiledTheme, raw []byte, resolve GeometryReso
 	return result, nil
 }
 
+// Compile the two self-contained native skins once, only when a direct
+// recipe consumer first needs them. Explicit FromSkin always wins.
+var builtinSkins = sync.OnceValue(func() map[string]Skin {
+	result := make(map[string]Skin)
+	for _, id := range themes.SkinIDs() {
+		raw, err := themes.Read(id)
+		if err != nil {
+			panic(err)
+		}
+		recipe, err := controls.ReadCompiledTheme(bytes.NewReader(raw))
+		if err != nil {
+			panic(err)
+		}
+		spec, err := themes.ReadSkin(id)
+		if err != nil {
+			panic(err)
+		}
+		skin, err := CompileSkin(recipe, spec, nil)
+		if err != nil {
+			panic(err)
+		}
+		result[id] = skin
+	}
+	return result
+})
+
 func FromSkin(s Skin, mode string, base theme.Tokens, host Options, focus func() bool) (Styles, error) {
 	kit, err := s.recipe.Kit(mode)
 	if err != nil {
 		return Styles{}, err
 	}
+	styles := s.bind(kit, mode, base, host)
+	return styles.WithCardActionTheme(*styles.recipe, focus), nil
+}
+
+func (s Skin) bind(kit controls.Kit, mode string, base theme.Tokens, host Options) Styles {
 	view := s.modes[mode]
 	if s.material == "opaque" {
 		kit = kit.WithOpaqueOverlays()
 	}
-	styles := FromRecipe(kit, base, host)
+	styles := recipeStyles(kit, base, host)
 	styles.skin = view
 	if duration := view.spec.TransitionMs; duration != nil {
 		styles.tokens.TransitionMs = *duration
 	}
-	return styles.WithCardActionTheme(*styles.recipe, focus), nil
+	return styles
 }

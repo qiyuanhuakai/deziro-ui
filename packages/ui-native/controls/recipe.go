@@ -9,6 +9,7 @@ import (
 
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/desktoprecipe"
 )
 
 type paintRoles struct {
@@ -76,6 +77,7 @@ func (p paint) boxShadow(book *recipeBook) style.BoxShadow {
 }
 
 type recipeBook struct {
+	desktopID, mode, windowFont   string
 	colors                        map[string]style.Color
 	components                    map[string]map[string]paintRoles
 	borderWidth                   float32
@@ -169,6 +171,17 @@ func ReadCompiledTheme(input io.Reader) (CompiledTheme, error) {
 			return CompiledTheme{}, fmt.Errorf("compiled theme mode %s: %w", mode, err)
 		}
 		kits[mode] = kit
+	}
+	if matchesDesktopRecipe(data.ID, data.Modes) {
+		for mode, kit := range kits {
+			kit.recipes.desktopID, kit.recipes.mode = data.ID, mode
+			if design := desktoprecipe.Resolve(data.ID, mode, ""); design != nil {
+				// The original window selects its first family. Components and
+				// nested scopes inherit the complete fallback stack.
+				kit.recipes.windowFont, _, _ = strings.Cut(kit.appearance.Font, ", ")
+				design.Window(kit.appearance)
+			}
+		}
 	}
 	return CompiledTheme{modes: kits}, nil
 }

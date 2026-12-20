@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package native
 
@@ -10,6 +10,9 @@ import (
 // CardActions returns owned toolbar appearance for the two layouts of a
 // built-in theme. The default theme and mode are Mica and light.
 func CardActions(id, mode string) theme.CardActionsAppearance {
+	if a, ok := skinAppearance(id, mode); ok {
+		return a.CardActions()
+	}
 	catalog := cardactionsappearance.Catalog()
 	id, mode = builtinMode(catalog, id, mode)
 	card := catalog[id][mode]

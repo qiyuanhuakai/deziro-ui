@@ -15,6 +15,9 @@ func (k Kit) WithOpaqueOverlays() Kit {
 	return k
 }
 
+// OpaqueOverlays reports whether the host requested solid overlay surfaces.
+func (k Kit) OpaqueOverlays() bool { return k.opaqueOverlays }
+
 // Card provides an article surface for content and actions supplied by the host.
 func (k Kit) Card(c *ui.Context) ui.Element {
 	return k.surface(c, ui.Column().Role(ui.RoleArticle).Style(style.Padding(12), style.Gap(8)), "card", false)
@@ -26,8 +29,26 @@ func (k Kit) PaintCard(c *ui.Context, card ui.Element, selected func() bool, int
 	if !interactive && selected == nil {
 		return card
 	}
-	// A card is a surface in schema v1. Indicate interaction with an inset
-	// ring, including on borderless cards, without covering its gradient.
+	// Explicit card states may replace a gradient with a solid fill. Keep
+	// the focus indicator independent of authored selection and hover.
+	if book := k.recipes; book != nil && len(book.components["card"]) > 1 {
+		card.Style(style.Dynamic(func() style.Attr {
+			if c.Preferences().HighContrast {
+				return style.Attr{}
+			}
+			palette := k.Theme(c)
+			state := controlState{selected: selected != nil && selected()}
+			draw := func(state controlState) style.Attr {
+				p := book.paint("card", paint{fill: palette.Surface, text: palette.Text, border: palette.Border}, state)
+				return p.attributes(book, k.SurfaceBorderWidth(c))
+			}
+			if interactive {
+				return interactivePaint(state, draw)
+			}
+			return draw(state)
+		}))
+	}
+	// Preserve the same visible interaction ring for default-only recipes.
 	return card.Style(style.Dynamic(func() style.Attr {
 		palette := k.Theme(c)
 		var surface paint

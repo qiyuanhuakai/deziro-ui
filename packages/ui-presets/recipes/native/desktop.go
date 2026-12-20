@@ -1,20 +1,54 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package native
 
 import (
+	"sync"
+
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/desktop"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/skins"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/toolbarappearance"
-	"sync"
 )
+
+// Skin returns a Native preset with its own window material and controls.
+// The six compatibility presets continue to use the host's window material.
+func Skin(id string) (desktop.Skin, bool) {
+	builtin, ok := skins.Lookup(id)
+	return builtin.Skin, ok
+}
+
+func skinAppearance(id, mode string) (desktop.Appearance, bool) {
+	s, ok := Skin(id)
+	if !ok {
+		return desktop.Appearance{}, false
+	}
+	if mode != "dark" {
+		mode = "light"
+	}
+	a, err := s.Appearance(mode)
+	if err != nil {
+		panic(err)
+	}
+	return a, true
+}
 
 // Geometry is the optional parent resolver for desktop.CompileSkin.
 // Unlike preset selection this rejects unknown IDs instead of choosing Mica.
 func Geometry(id, mode string) (desktop.Geometry, bool) {
+	if mode != "light" && mode != "dark" {
+		return desktop.Geometry{}, false
+	}
+	if a, ok := skinAppearance(id, mode); ok {
+		t, tab := a.Toolbar(), a.Characters().Tab
+		return desktop.Geometry{
+			ToolSize: t.Button.Height, ToolRadius: t.Button.Radius, SearchHeight: t.Query.Field.Height, SearchRadius: t.Query.Field.Radius,
+			CardRadius: a.Cards().Frame.Radius, SectionRadius: a.Form().Frame.Radius, TabHeight: tab.Height, TabRadius: tab.Radius,
+		}, true
+	}
 	toolbar, ok := toolbarappearance.Catalog()[id][mode]
 	if !ok {
 		return desktop.Geometry{}, false
@@ -35,9 +69,19 @@ type presetDesktop struct {
 	actionStyle   func() *theme.CardActionsAppearance
 }
 
-// Desktop exposes the six detailed built-ins through the same public
+// Desktop exposes all eight built-ins through the same public
 // interface as desktop.FromRecipe and desktop.FromSkin.
 func Desktop(id, mode string, host desktop.Options, keyboardFocus func() bool) desktop.Styles {
+	if skin, ok := Skin(id); ok {
+		if mode != "dark" {
+			mode = "light"
+		}
+		styles, err := desktop.FromSkin(skin, mode, theme.Select(mode), host, keyboardFocus)
+		if err != nil {
+			panic(err) // The embedded skin has already passed both modes.
+		}
+		return styles
+	}
 	if host.SurfaceOpacity == nil && host.Opacity != nil {
 		opacity := *host.Opacity
 		host.SurfaceOpacity = func() int { return opacity }

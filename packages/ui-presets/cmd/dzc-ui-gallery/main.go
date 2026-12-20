@@ -33,6 +33,8 @@ type gallery struct {
 	tagSuggestionOpen                   bool
 	tagSuggestionActive                 int
 	theme, mode, fixture, state         string
+	themeChoices                        []controls.RadioOption
+	themeSelection                      *ui.Signal[string]
 	choice, query, searchMode, filter   *ui.Signal[string]
 	settingEnabled                      *ui.Signal[bool]
 	emojiTab                            *ui.Signal[string]
@@ -784,7 +786,11 @@ func run() error {
 	flag.StringVar(&g.state, "state", "default", "component state")
 	output := flag.String("output", "", "write a software-rendered PNG to this file")
 	inspect := flag.Bool("inspect", false, "write rendered text labels as JSON")
+	themeIDs := flag.String("theme-ids", "", "comma-separated options to demonstrate in the theme manager (default: installed catalog)")
 	flag.Parse()
+	if g.fixture == "theme-manager" && *themeIDs != "" {
+		g.themeChoices = galleryThemes(strings.Split(*themeIDs, ","))
+	}
 	g.tagSuggestionOpen, g.tagSuggestionActive = true, -1
 	if g.fixture == "tag-suggestions" && g.state == "active" {
 		g.tagSuggestionActive = 1
@@ -837,6 +843,10 @@ func run() error {
 		g.focusTagName = true
 	}
 	width, height := 560, 420
+	// Reserve space for all preset rows and imported theme actions at narrow widths.
+	if g.fixture == "theme-manager" && g.state == "narrow" {
+		height = 640
+	}
 	if g.fixture == "quick-paste-rings" {
 		width, height = 440, 440
 		if g.state == "top" {

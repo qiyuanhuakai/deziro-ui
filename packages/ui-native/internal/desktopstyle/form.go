@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
 package desktopstyle
 
@@ -8,6 +8,13 @@ import (
 )
 
 func (k Styles) Form() *patterns.Form {
+	if k.design != nil {
+		return patterns.NewForm(k.formAppearance(), k.interfaceFont, k.desktopOpacity()).WithRecipe(k.recipe)
+	}
+	return patterns.NewForm(k.formAppearance(), "", nil).WithRecipe(k.recipe)
+}
+
+func (k Styles) formAppearance() theme.FormAppearance {
 	description := k.widget("helpText")
 	if _, ok := k.widgets["settingsFieldHelpText"]; ok {
 		description = k.widget("settingsFieldHelpText")
@@ -121,8 +128,11 @@ func (k Styles) Form() *patterns.Form {
 		HelpText:            k.widget("helpText"),
 		Description:         description, TransitionMs: k.tokens.TransitionMs,
 	}
+	if k.design != nil {
+		k.design.Form(&a)
+	}
 	if k.skin != nil {
 		k.styleForm(&a)
 	}
-	return patterns.NewForm(a, "", nil).WithRecipe(k.recipe)
+	return a
 }

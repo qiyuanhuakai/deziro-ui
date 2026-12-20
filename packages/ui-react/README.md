@@ -8,7 +8,7 @@ Use React 19 and a bundler that handles ESM, JSON and CSS imports.
 From an existing React project, install the pinned public archive.
 
 ```sh
-pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.8.2/deziro-ui-react-0.8.2.tgz
+pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.8.3/deziro-ui-react-0.8.3.tgz
 ```
 
 Use `/controls` for individual controls, `/patterns` for assembled views
@@ -20,6 +20,11 @@ Components receive their state and actions through props. Applications supply
 their own host bindings and data. Start with a scope and a recipe. The package
 includes authored light and dark recipes for
 Retro, Mica, Acrylic, FlatWhite, Liquid Glass and Sci-Fi.
+
+In v0.8.3 the Sci-Fi recipe supplies the console grid for `Header` and
+chamfered edges for `Card` and `ItemCard`. Keep `styles/core.css` loaded
+and use `recipes/scifi.json` in the local scope. With forced colors the
+host's normal borders and focus indicators remain available.
 
 ```tsx
 import "@deziro/ui-react/styles/core.css";

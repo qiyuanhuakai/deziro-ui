@@ -122,36 +122,36 @@
     --select-option-selected-bg: rgba(10, 132, 255, .30);
   }
   :is([data-deziro-preset-select="scifi"]) {
-    --select-control-bg: rgba(252, 255, 255, .96);
-    --select-control-border: 1px solid rgba(45, 233, 184, .42);
-    --select-control-radius: 10px;
+    --select-control-bg: #f8fcff;
+    --select-control-border: 1px solid #9bbccd;
+    --select-control-radius: 3px;
     --select-control-shadow: none;
-    --select-control-focus-border: 1px solid rgba(45, 233, 184, .82);
-    --select-control-focus-shadow: 0 0 0 2px rgba(45, 233, 184, .2), 0 0 14px rgba(58, 250, 200, .18);
-    --select-single-value-color: #0b2947;
-    --select-placeholder-color: #4a749d;
-    --select-indicator-color: rgba(25, 186, 145, .92);
-    --select-menu-bg: rgba(250, 253, 255, .98);
-    --select-menu-border: 1px solid rgba(84, 230, 192, .42);
-    --select-menu-shadow: 0 14px 28px rgba(16, 154, 124, .16), 0 0 14px rgba(63, 242, 202, .16);
+    --select-control-focus-border: 1px solid var(--select-indicator-color);
+    --select-control-focus-shadow: 0 0 0 2px color-mix(in srgb, var(--select-indicator-color) 18%, transparent);
+    --select-single-value-color: #0b2540;
+    --select-placeholder-color: #385c73;
+    --select-indicator-color: #006783;
+    --select-menu-bg: #f6fcff;
+    --select-menu-border: 1px solid #84afc4;
+    --select-menu-shadow: 0 8px 20px rgba(18, 58, 91, .17);
     --select-option-color: var(--select-single-value-color);
-    --select-option-focus-bg: rgba(45, 233, 184, .14);
-    --select-option-focus-color: var(--select-single-value-color);
-    --select-option-selected-bg: linear-gradient(135deg, rgba(45, 233, 184, .86), rgba(86, 248, 211, .82));
-    --select-option-selected-color: #fff;
+    --select-option-focus-bg: #d0edf9;
+    --select-option-focus-color: #0b2540;
+    --select-option-selected-bg: #006783;
+    --select-option-selected-color: #ffffff;
   }
   :is([data-deziro-preset-select="scifi"])[data-mode="dark"] {
-    --select-control-bg: color-mix(in srgb, rgba(9, 16, 35, .92) 90%, transparent);
-    --select-single-value-color: var(--deziro-select-text, var(--deziro-text, #191b20));
-    --select-placeholder-color: color-mix(in srgb, var(--deziro-select-muted, var(--deziro-muted, #555862)) 90%, transparent);
-    --select-menu-bg: color-mix(in srgb, rgba(14, 24, 50, .9) 96%, transparent);
-    --select-menu-border: 1px solid color-mix(in srgb, rgba(118, 255, 246, .25) 72%, transparent);
-    --select-menu-shadow: 0 16px 32px color-mix(in srgb, rgba(13, 190, 255, .36) 38%, transparent), 0 0 18px color-mix(in srgb, var(--deziro-select-accent, var(--deziro-accent, #1757c2)) 16%, transparent);
-    --select-control-border: 1px solid color-mix(in srgb, rgba(45, 233, 255, .38) 82%, transparent);
-    --select-control-focus-border: 1px solid color-mix(in srgb, var(--deziro-select-accent, var(--deziro-accent, #1757c2)) 76%, white);
-    --select-control-focus-shadow: 0 0 0 2px color-mix(in srgb, var(--deziro-select-accent, var(--deziro-accent, #1757c2)) 24%, transparent), 0 0 18px color-mix(in srgb, var(--deziro-select-accent, var(--deziro-accent, #1757c2)) 22%, transparent);
-    --select-indicator-color: color-mix(in srgb, var(--deziro-select-accent, var(--deziro-accent, #1757c2)) 72%, white);
-    --select-option-focus-bg: color-mix(in srgb, var(--deziro-select-accent, var(--deziro-accent, #1757c2)) 14%, rgba(18, 30, 58, .88));
-    --select-option-selected-bg: color-mix(in srgb, var(--deziro-select-accent, var(--deziro-accent, #1757c2)) 44%, #5e74ff);
+    --select-control-bg: #081524;
+    --select-single-value-color: #e1f6ff;
+    --select-placeholder-color: #92b9ce;
+    --select-menu-bg: #0c1d30;
+    --select-menu-border: 1px solid #356682;
+    --select-menu-shadow: 0 10px 24px rgba(0, 8, 24, .55);
+    --select-control-border: 1px solid #265067;
+    --select-indicator-color: #44e5ff;
+    --select-option-focus-bg: #103954;
+    --select-option-focus-color: #e1f6ff;
+    --select-option-selected-bg: #44e5ff;
+    --select-option-selected-color: #021726;
   }
 }

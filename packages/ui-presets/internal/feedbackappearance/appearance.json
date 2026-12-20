@@ -2125,7 +2125,7 @@
         "radius": 12,
         "width": 119,
         "height": 49,
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "font": "JetBrains Mono, Cascadia Code, Noto Sans Mono, Consolas, monospace",
         "fill": [255, 255, 255, 204],
         "border": [45, 232, 185, 102]
@@ -2143,7 +2143,7 @@
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "width": 57,
         "height": 16,
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "border": [10, 39, 70, 255]
       },
       "ProgressLabel": {
@@ -2174,7 +2174,7 @@
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "radius": 1,
         "width": 87,
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "fill": [128, 255, 219, 92],
         "border": [10, 39, 70, 255]
       },
@@ -2190,7 +2190,7 @@
         "opacity": 1,
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "width": 52,
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "fill": [45, 233, 184, 255],
         "border": [10, 39, 70, 255]
       },
@@ -2205,7 +2205,7 @@
         "radius": 12,
         "width": 112,
         "height": 49,
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "font": "JetBrains Mono, Cascadia Code, Noto Sans Mono, Consolas, monospace",
         "fill": [255, 255, 255, 204],
         "border": [220, 53, 69, 255]
@@ -2238,7 +2238,7 @@
         "radius": 12,
         "width": 106,
         "height": 49,
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "font": "JetBrains Mono, Cascadia Code, Noto Sans Mono, Consolas, monospace",
         "fill": [255, 255, 255, 204],
         "border": [45, 232, 185, 102]
@@ -2270,7 +2270,7 @@
         "uppercase": false,
         "opacity": 1,
         "radius": 12,
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "font": "JetBrains Mono, Cascadia Code, Noto Sans Mono, Consolas, monospace",
         "shadows": [
           {
@@ -2295,7 +2295,7 @@
         "radius": 12,
         "width": 119,
         "height": 49,
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "font": "JetBrains Mono, Cascadia Code, Noto Sans Mono, Consolas, monospace",
         "fill": [30, 30, 30, 204],
         "border": [45, 234, 255, 97]
@@ -2313,7 +2313,7 @@
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "width": 57,
         "height": 16,
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "border": [220, 251, 255, 255]
       },
       "ProgressLabel": {
@@ -2344,7 +2344,7 @@
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "radius": 1,
         "width": 87,
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "fill": [120, 255, 247, 64],
         "border": [220, 251, 255, 255]
       },
@@ -2360,7 +2360,7 @@
         "opacity": 1,
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "width": 52,
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "fill": [45, 233, 255, 255],
         "border": [220, 251, 255, 255]
       },
@@ -2375,7 +2375,7 @@
         "radius": 12,
         "width": 112,
         "height": 49,
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "font": "JetBrains Mono, Cascadia Code, Noto Sans Mono, Consolas, monospace",
         "fill": [30, 30, 30, 204],
         "border": [220, 53, 69, 255]
@@ -2408,7 +2408,7 @@
         "radius": 12,
         "width": 106,
         "height": 49,
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "font": "JetBrains Mono, Cascadia Code, Noto Sans Mono, Consolas, monospace",
         "fill": [30, 30, 30, 204],
         "border": [45, 234, 255, 97]
@@ -2440,7 +2440,7 @@
         "uppercase": false,
         "opacity": 1,
         "radius": 12,
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "font": "JetBrains Mono, Cascadia Code, Noto Sans Mono, Consolas, monospace",
         "shadows": [
           {

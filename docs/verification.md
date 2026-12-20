@@ -747,6 +747,15 @@ Version 0.8.1 recognizes the original FlatWhite and Liquid Glass modes, includin
 
 `TestStandaloneDesktopSettings` renders the same MyGo controls through the independent preset catalog, a standalone recipe, and an explicit skin at the same size. It compares four interaction frames for light and dark FlatWhite and six glass opacity levels in each mode. The 112 comparisons cover toolbar actions, labels, choices, sections, fields, slider, switch and card states. `TestOriginalOpaquePanelsKeepTheirDesign` checks seven overlay surfaces in both modes. These are offscreen component checks. They do not certify an operating system's compositor or font availability.
 
+### Sci-Fi in 0.8.3
+
+`TestStandaloneDesktopSettings` compares light and dark Sci-Fi controls
+rendered via `FromRecipe`, `FromSkin` and the preset desktop entry point.
+It covers both list densities and interaction states. The skin checks also
+verify the active text role, gradient endpoints, independent card frames
+and 0/1 switch labels. The React recipe consumer checks the frame paint
+and switches to Retro to catch leaked decoration.
+
 ### Native material and status updates in 0.8.2
 
 `TestBackdropMaterialFuncComparesLiveCopies` returns a backdrop by value through MyGo, changes the artwork flag and tint opacity, checks the rendered pixels and restores the opaque fallback. The test also checks that the original snapshot stays unchanged.

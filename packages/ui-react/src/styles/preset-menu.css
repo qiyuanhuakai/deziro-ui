@@ -59,15 +59,15 @@
 }
 
 [data-deziro-preset-menu] [data-deziro-theme="scifi"] {
-  --deziro-preset-menu-radius: 12px;
+  --deziro-preset-menu-radius: 3px;
 }
 
 [data-deziro-preset-menu] [data-deziro-theme="scifi"][data-mode="light"] {
-  --deziro-preset-menu-shadow: 0px 14px 28px rgba(16, 154, 124, 0.16), 0px 0px 14px rgba(63, 242, 202, 0.16);
+  --deziro-preset-menu-shadow: 0px 8px 20px rgba(18, 58, 91, 0.17);
 }
 
 [data-deziro-preset-menu] [data-deziro-theme="scifi"][data-mode="dark"] {
-  --deziro-preset-menu-shadow: 0px 16px 32px rgba(13, 190, 255, 0.1371), 0px 0px 18px rgba(45, 233, 255, 0.16);
+  --deziro-preset-menu-shadow: 0px 10px 24px rgba(0, 8, 24, 0.55);
 }
 
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {

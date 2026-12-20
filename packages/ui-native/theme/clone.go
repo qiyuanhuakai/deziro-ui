@@ -9,6 +9,7 @@ import "slices"
 func (style WidgetStyle) Clone() WidgetStyle {
 	style.BorderWidths = cloneValue(style.BorderWidths)
 	style.CornerRadii = cloneValue(style.CornerRadii)
+	style.Chamfer = cloneValue(style.Chamfer)
 	style.Outline = cloneValue(style.Outline)
 	style.Gradient = cloneValue(style.Gradient)
 	style.Shadows = slices.Clone(style.Shadows)

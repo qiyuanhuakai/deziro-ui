@@ -278,51 +278,37 @@
     },
     "light": {
       "colors": {
-        "surface-window": "#f5faff",
-        "surface-panel": "#eef8ff",
-        "surface-raised": "#ffffff",
-        "surface-input": "#ffffff",
-        "surface-hover": "#e0f3ef",
-        "surface-active": "#087d66",
-        "text-primary": "#0a2746",
-        "text-secondary": "#3f6d95",
-        "text-muted": "#486f8f",
-        "text-on-accent": "#ffffff",
-        "border": "#a6c9d5",
-        "border-strong": "#5c9aab",
-        "accent": "#087d66",
-        "accent-hover": "#086c58",
-        "accent-soft": "#d4f8ed",
         "success": "#207649",
         "warning": "#926100",
-        "danger": "#bf3548",
         "info": "#256cad"
       },
-      "radius": 9
+      "radius": 3
     },
     "dark": {
       "colors": {
-        "surface-window": "#080e1e",
-        "surface-panel": "#0e1832",
-        "surface-raised": "#182750",
-        "surface-input": "#091023",
-        "surface-hover": "#1d3554",
-        "surface-active": "#2de9ff",
-        "text-primary": "#dcfbff",
-        "text-secondary": "#a1d8ec",
-        "text-muted": "#8bc6df",
-        "text-on-accent": "#03101f",
-        "border": "#33576f",
-        "border-strong": "#5795b1",
-        "accent": "#2de9ff",
-        "accent-hover": "#74f4ff",
-        "accent-soft": "#123647",
         "success": "#70e6b2",
         "warning": "#f4d177",
-        "danger": "#ff879d",
         "info": "#82c8ff"
       },
-      "radius": 9
+      "radius": 3
+    },
+    "palette": {
+      "surface-window": "background",
+      "surface-panel": "cardFill",
+      "surface-raised": "buttonFill",
+      "surface-input": "surface",
+      "surface-hover": "hoverFill",
+      "surface-active": "accent",
+      "text-primary": "text",
+      "text-secondary": "muted",
+      "text-muted": "muted",
+      "text-on-accent": "onAccent",
+      "border": "border",
+      "border-strong": "frameTrace",
+      "accent": "accent",
+      "accent-hover": "focus",
+      "accent-soft": "selected",
+      "danger": "danger"
     }
   }
 }

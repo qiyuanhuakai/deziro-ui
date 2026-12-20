@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
+import { recipePalette } from "./compile-web-preset-variables.mjs";
 
 const colors = [
   "surface-window", "surface-panel", "surface-raised", "surface-input", "surface-hover", "surface-active",
@@ -34,7 +35,9 @@ export function compileWebSemanticAppearance(source, recipes) {
     }
     const legacy = [];
     for (const mode of ["light", "dark"]) {
-      const paint = authored[mode];
+      const paint = { ...authored[mode], colors: {
+        ...authored[mode]?.colors, ...recipePalette(recipes.get(id), mode, authored.palette),
+      } };
       if (!paint || Object.keys(paint.colors).length !== colors.length ||
           !colors.every(name => rgb.test(paint.colors[name])) ||
           !Number.isFinite(paint.radius) || paint.radius < 0 || paint.radius > 64) {

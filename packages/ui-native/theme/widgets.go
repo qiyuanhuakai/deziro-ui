@@ -71,10 +71,18 @@ type CardActionsAppearance struct {
 	TransitionMs      int
 }
 
+// Chamfer cuts the top-right and bottom-left corners of a frame. Color
+// paints the registration marks independently of the frame's outline.
+type Chamfer struct {
+	Size  float32
+	Color [4]uint8
+}
+
 type WidgetStyle struct {
 	BackdropBlur  float32
 	BorderWidths  *[4]float32
 	CornerRadii   *[4]float32
+	Chamfer       *Chamfer `json:",omitempty"`
 	Outline       *Outline
 	Gradient      *Gradient
 	LetterSpacing float32

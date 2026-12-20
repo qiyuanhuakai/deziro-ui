@@ -1,0 +1,89 @@
+/* Only the two paint layers are cut. Focus rings, menus and action strips
+   keep their normal overflow and hit targets. Forced colors use the UA edge. */
+@media (forced-colors: none) {
+  [data-deziro-frame="chamfer"] {
+    --deziro-frame-layers: "";
+    --deziro-frame-cut: 9px;
+    --deziro-frame-edge: var(--deziro-recipe-default-border, var(--deziro-border));
+    --deziro-frame-face: var(--deziro-recipe-default-fill, var(--deziro-surface));
+    --deziro-frame-mark: var(--deziro-frame-trace, var(--deziro-accent));
+    position: relative;
+    isolation: isolate;
+    border: 1px solid transparent;
+    border-radius: 0;
+    background: transparent;
+  }
+  [data-deziro-frame="chamfer"][data-compact] {
+    --deziro-frame-cut: 7px;
+  }
+  :is([data-deziro-frame="chamfer"], .deziro-frame-slot)::before,
+  :is([data-deziro-frame="chamfer"], .deziro-frame-slot)::after {
+    content: var(--deziro-frame-layers, none);
+    position: absolute;
+    pointer-events: none;
+    inset: -1px;
+    z-index: -2;
+    --cut: var(--deziro-frame-cut);
+    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut),
+      100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+    --trace: linear-gradient(var(--deziro-frame-mark) 0 0);
+    background: var(--trace) left top / 24px 2px no-repeat,
+      var(--trace) left top / 2px 8px no-repeat,
+      repeating-linear-gradient(90deg, var(--deziro-frame-mark) 0 5px, transparent 5px 7px) right bottom / 19px 2px no-repeat,
+      var(--deziro-frame-edge);
+    transition: background-color var(--deziro-transition, 110ms);
+  }
+  :is([data-deziro-frame="chamfer"], .deziro-frame-slot)::after {
+    --cut: calc(var(--deziro-frame-cut) - .6px);
+    inset: 0;
+    z-index: -1;
+    background: var(--trace) left top / 23px 1px no-repeat,
+      var(--trace) left top / 1px 7px no-repeat,
+      repeating-linear-gradient(90deg, var(--deziro-frame-mark) 0 5px, transparent 5px 7px) right bottom / 18px 1px no-repeat,
+      var(--deziro-frame-face);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is([data-deziro-frame="chamfer"], .deziro-frame-slot)::before,
+    :is([data-deziro-frame="chamfer"], .deziro-frame-slot)::after {
+      transition: none;
+    }
+  }
+  .deziro-item-card[data-deziro-frame="chamfer"]:is(:hover, :focus-visible) {
+    --deziro-frame-face: var(--deziro-recipe-hover-fill, var(--deziro-surface));
+    --deziro-frame-edge: var(--deziro-recipe-hover-border, var(--deziro-accent));
+    --deziro-frame-mark: var(--deziro-accent);
+  }
+  .deziro-item-card[data-deziro-frame="chamfer"]:active {
+    --deziro-frame-face: var(--deziro-recipe-pressed-fill, var(--deziro-selected));
+    --deziro-frame-edge: var(--deziro-recipe-pressed-border, var(--deziro-focus));
+  }
+  .deziro-item-card[data-deziro-frame="chamfer"][data-selected] {
+    --deziro-frame-face: var(--deziro-recipe-selected-fill, var(--deziro-selected));
+    --deziro-frame-edge: var(--deziro-recipe-selected-border, var(--deziro-accent));
+    --deziro-frame-mark: var(--deziro-frame-signal, var(--deziro-focus));
+    background: transparent;
+    border-color: transparent;
+  }
+  [data-deziro-console] {
+    --deziro-console-fill:
+      linear-gradient(var(--deziro-accent) 0 0) left bottom / min(76px, 18%) 2px no-repeat,
+      linear-gradient(90deg, var(--deziro-console-grid) 1px, transparent 1px) 10px 0 / 22px 22px,
+      linear-gradient(var(--deziro-console-grid) 1px, transparent 1px) 0 6px / 22px 22px,
+      linear-gradient(118deg, color-mix(in srgb, var(--deziro-accent) 10%, var(--deziro-background)), var(--deziro-background));
+    background: var(--deziro-console-fill);
+  }
+  @media (min-width: 370px) {
+    [data-deziro-console] > .deziro-header-row > .deziro-header-heading > .deziro-header-title:only-child::before {
+      content: "";
+      display: inline-block;
+      vertical-align: -1px;
+      margin-inline: 3px 10px;
+      width: 16px;
+      height: 16px;
+      transform: skewX(-20deg);
+      background: linear-gradient(90deg, var(--deziro-accent) 0 4px, transparent 4px 6px,
+        color-mix(in srgb, var(--deziro-accent) 73%, transparent) 6px 10px, transparent 10px 12px,
+        color-mix(in srgb, var(--deziro-accent) 47%, transparent) 12px);
+    }
+  }
+}

@@ -6654,7 +6654,7 @@
         "radius": 999,
         "padding": [8, 8, 8, 8],
         "opacity": 1,
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "borderWidth": 1,
         "width": 34,
         "height": 34,
@@ -6665,7 +6665,7 @@
         "radius": 999,
         "padding": [8, 8, 8, 8],
         "opacity": 1,
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "borderWidth": 1,
         "fill": [255, 255, 255, 203],
         "border": [128, 255, 220, 72]
@@ -6733,7 +6733,7 @@
         "height": 27,
         "padding": [0, 0, 0, 0],
         "opacity": 1,
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "borderWidth": 1,
         "radius": 9,
         "fill": [222, 239, 255, 208],
@@ -6744,7 +6744,7 @@
         "height": 27,
         "padding": [0, 0, 0, 0],
         "opacity": 1,
-        "text": [3, 16, 31, 255],
+        "text": [255, 255, 255, 255],
         "borderWidth": 1,
         "radius": 9,
         "fill": [0, 0, 0, 0],
@@ -6763,17 +6763,17 @@
         "size": 12,
         "weight": 600,
         "uppercase": false,
-        "text": [10, 39, 70, 255]
+        "text": [11, 37, 64, 255]
       },
       "NavigationIcon": {
         "width": 14,
         "height": 14,
-        "text": [10, 39, 70, 255]
+        "text": [11, 37, 64, 255]
       },
       "PickerTrigger": {
         "padding": [3, 6, 3, 6],
         "opacity": 1,
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "borderWidth": 1,
         "radius": 9,
         "fill": [222, 239, 255, 208],
@@ -6796,7 +6796,7 @@
         "height": 27,
         "padding": [3, 7, 3, 7],
         "opacity": 1,
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "borderWidth": 1,
         "radius": 9,
         "fill": [222, 239, 255, 208],
@@ -6810,7 +6810,7 @@
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
         "weight": 400,
-        "text": [10, 39, 70, 255]
+        "text": [11, 37, 64, 255]
       },
       "BatchAction": {
         "height": 27,
@@ -6831,7 +6831,7 @@
         "height": 23,
         "padding": [6, 6, 6, 6],
         "opacity": 1,
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "borderWidth": 1,
         "radius": 9,
         "fill": [222, 239, 255, 208],
@@ -6844,7 +6844,7 @@
       "Query": {
         "Field": {
           "fill": [255, 255, 255, 217],
-          "text": [10, 39, 70, 255],
+          "text": [11, 37, 64, 255],
           "border": [44, 232, 185, 87],
           "borderWidth": 1,
           "radius": 10,
@@ -6866,7 +6866,7 @@
           "text": [117, 117, 117, 255]
         },
         "Icon": {
-          "text": [10, 39, 70, 255],
+          "text": [11, 37, 64, 255],
           "left": 12,
           "width": 14,
           "height": 14
@@ -6875,7 +6875,7 @@
       "PanelQuery": {
         "Field": {
           "fill": [255, 255, 255, 217],
-          "text": [10, 39, 70, 255],
+          "text": [11, 37, 64, 255],
           "border": [44, 232, 185, 87],
           "borderWidth": 1,
           "radius": 10,
@@ -6897,7 +6897,7 @@
           "text": [117, 117, 117, 255]
         },
         "Icon": {
-          "text": [10, 39, 70, 255],
+          "text": [11, 37, 64, 255],
           "left": 12,
           "width": 14,
           "height": 14
@@ -6906,7 +6906,7 @@
       "ContentQuery": {
         "Field": {
           "fill": [255, 255, 255, 217],
-          "text": [10, 39, 70, 255],
+          "text": [11, 37, 64, 255],
           "border": [44, 232, 185, 87],
           "borderWidth": 1,
           "radius": 10,
@@ -6925,10 +6925,10 @@
           "size": 12
         },
         "Placeholder": {
-          "text": [10, 39, 70, 255]
+          "text": [11, 37, 64, 255]
         },
         "Icon": {
-          "text": [10, 39, 70, 255],
+          "text": [11, 37, 64, 255],
           "left": 12,
           "width": 14,
           "height": 14
@@ -6937,7 +6937,7 @@
       "RailQuery": {
         "Field": {
           "fill": [255, 255, 255, 217],
-          "text": [10, 39, 70, 255],
+          "text": [11, 37, 64, 255],
           "border": [44, 232, 185, 87],
           "borderWidth": 1,
           "radius": 10,
@@ -6959,7 +6959,7 @@
           "text": [117, 117, 117, 255]
         },
         "Icon": {
-          "text": [10, 39, 70, 255],
+          "text": [11, 37, 64, 255],
           "left": 8,
           "width": 13,
           "height": 13
@@ -6968,7 +6968,7 @@
       "PopupQuery": {
         "Field": {
           "fill": [255, 255, 255, 217],
-          "text": [10, 39, 70, 255],
+          "text": [11, 37, 64, 255],
           "border": [44, 232, 185, 87],
           "borderWidth": 1,
           "radius": 10,
@@ -6990,7 +6990,7 @@
           "text": [117, 117, 117, 255]
         },
         "Icon": {
-          "text": [10, 39, 70, 255],
+          "text": [11, 37, 64, 255],
           "left": 9,
           "width": 13,
           "height": 13
@@ -7149,7 +7149,7 @@
         "radius": 999,
         "padding": [8, 8, 8, 8],
         "opacity": 1,
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "borderWidth": 1,
         "width": 34,
         "height": 34,
@@ -7160,7 +7160,7 @@
         "radius": 999,
         "padding": [8, 8, 8, 8],
         "opacity": 1,
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "borderWidth": 1,
         "fill": [9, 16, 34, 193],
         "border": [117, 255, 245, 50]
@@ -7228,7 +7228,7 @@
         "height": 27,
         "padding": [0, 0, 0, 0],
         "opacity": 1,
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "borderWidth": 1,
         "radius": 9,
         "fill": [24, 39, 80, 188],
@@ -7239,7 +7239,7 @@
         "height": 27,
         "padding": [0, 0, 0, 0],
         "opacity": 1,
-        "text": [3, 16, 31, 255],
+        "text": [2, 23, 38, 255],
         "borderWidth": 1,
         "radius": 9,
         "fill": [0, 0, 0, 0],
@@ -7258,17 +7258,17 @@
         "size": 12,
         "weight": 600,
         "uppercase": false,
-        "text": [220, 251, 255, 255]
+        "text": [225, 246, 255, 255]
       },
       "NavigationIcon": {
         "width": 14,
         "height": 14,
-        "text": [220, 251, 255, 255]
+        "text": [225, 246, 255, 255]
       },
       "PickerTrigger": {
         "padding": [3, 6, 3, 6],
         "opacity": 1,
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "borderWidth": 1,
         "radius": 9,
         "fill": [24, 39, 80, 188],
@@ -7291,7 +7291,7 @@
         "height": 27,
         "padding": [3, 7, 3, 7],
         "opacity": 1,
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "borderWidth": 1,
         "radius": 9,
         "fill": [24, 39, 80, 188],
@@ -7305,7 +7305,7 @@
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "size": 12,
         "weight": 400,
-        "text": [220, 251, 255, 255]
+        "text": [225, 246, 255, 255]
       },
       "BatchAction": {
         "height": 27,
@@ -7326,7 +7326,7 @@
         "height": 23,
         "padding": [6, 6, 6, 6],
         "opacity": 1,
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "borderWidth": 1,
         "radius": 9,
         "fill": [24, 39, 80, 188],
@@ -7339,7 +7339,7 @@
       "Query": {
         "Field": {
           "fill": [9, 16, 34, 207],
-          "text": [220, 251, 255, 255],
+          "text": [225, 246, 255, 255],
           "border": [44, 233, 255, 82],
           "borderWidth": 1,
           "radius": 10,
@@ -7361,7 +7361,7 @@
           "text": [117, 117, 117, 255]
         },
         "Icon": {
-          "text": [220, 251, 255, 255],
+          "text": [225, 246, 255, 255],
           "left": 12,
           "width": 14,
           "height": 14
@@ -7370,7 +7370,7 @@
       "PanelQuery": {
         "Field": {
           "fill": [9, 16, 34, 207],
-          "text": [220, 251, 255, 255],
+          "text": [225, 246, 255, 255],
           "border": [44, 233, 255, 82],
           "borderWidth": 1,
           "radius": 10,
@@ -7392,7 +7392,7 @@
           "text": [117, 117, 117, 255]
         },
         "Icon": {
-          "text": [220, 251, 255, 255],
+          "text": [225, 246, 255, 255],
           "left": 12,
           "width": 14,
           "height": 14
@@ -7401,7 +7401,7 @@
       "ContentQuery": {
         "Field": {
           "fill": [9, 16, 34, 207],
-          "text": [220, 251, 255, 255],
+          "text": [225, 246, 255, 255],
           "border": [44, 233, 255, 82],
           "borderWidth": 1,
           "radius": 10,
@@ -7420,10 +7420,10 @@
           "size": 12
         },
         "Placeholder": {
-          "text": [220, 251, 255, 255]
+          "text": [225, 246, 255, 255]
         },
         "Icon": {
-          "text": [220, 251, 255, 255],
+          "text": [225, 246, 255, 255],
           "left": 12,
           "width": 14,
           "height": 14
@@ -7432,7 +7432,7 @@
       "RailQuery": {
         "Field": {
           "fill": [9, 16, 34, 207],
-          "text": [220, 251, 255, 255],
+          "text": [225, 246, 255, 255],
           "border": [44, 233, 255, 82],
           "borderWidth": 1,
           "radius": 10,
@@ -7454,7 +7454,7 @@
           "text": [117, 117, 117, 255]
         },
         "Icon": {
-          "text": [220, 251, 255, 255],
+          "text": [225, 246, 255, 255],
           "left": 8,
           "width": 13,
           "height": 13
@@ -7463,7 +7463,7 @@
       "PopupQuery": {
         "Field": {
           "fill": [9, 16, 34, 207],
-          "text": [220, 251, 255, 255],
+          "text": [225, 246, 255, 255],
           "border": [44, 233, 255, 82],
           "borderWidth": 1,
           "radius": 10,
@@ -7485,7 +7485,7 @@
           "text": [117, 117, 117, 255]
         },
         "Icon": {
-          "text": [220, 251, 255, 255],
+          "text": [225, 246, 255, 255],
           "left": 9,
           "width": 13,
           "height": 13

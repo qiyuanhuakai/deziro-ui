@@ -97,7 +97,11 @@ type ToolbarOptions struct {
 // Changing a command leaves any focused input and its composition mounted.
 func (k *Toolbar) Header(c *ui.Context, read func() ToolbarOptions, body func()) {
 	style := k.look.Frame
-	widgetpaint.Paint(ui.Column().Style(s.Gap(style.RowGap)), style).Children(func() {
+	frame := widgetpaint.Paint(ui.Column().Style(s.Gap(style.RowGap)), style)
+	if k.look.Console {
+		frame.Material(consoleGrid{base: widgetpaint.Color(style.Fill), ink: widgetpaint.Color(style.Text)})
+	}
+	frame.Children(func() {
 		ui.Dynamic(func() { k.draw(c, read(), style) })
 		if body != nil {
 			body()
@@ -128,6 +132,11 @@ func (k *Toolbar) draw(c *ui.Context, options ToolbarOptions, style theme.Widget
 			dragArea.DragWindow().Style(s.Cursor(s.CursorGrab))
 		}
 		dragArea.Children(func() {
+			if k.look.Console && options.Leading == nil {
+				ui.Box().PassThrough(true).Style(s.Width(22), s.Height(16), s.MarginEnd(7), s.NoShrink(true)).
+					Hidden(func() bool { return size.Get().Width < 165+float32(count)*(k.look.Button.Width+4) }).
+					Material(consoleMark{ink: widgetpaint.Color(style.Text)})
+			}
 			widgetpaint.Paint(ui.Box().PassThrough(true), title).Children(func() {
 				formText(c, options.Title, title).Style(s.MaxWidth(320), s.SingleLine(true)).PassThrough(true)
 			})

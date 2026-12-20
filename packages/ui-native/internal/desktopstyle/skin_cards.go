@@ -64,7 +64,14 @@ func (k Styles) styleCards(a *theme.CardAppearance) {
 				edge(&w, k.color("accent"), 0, 0, 0, 3)
 			}
 		}
-		return s.decorate(w, "card", state)
+		w = s.decorate(w, "card", state)
+		if w.Chamfer != nil {
+			w.Margin = [4]float32{0, 9, 5, 9}
+			if compact {
+				w.Margin[2] = 3
+			}
+		}
+		return w
 	}
 	if k.design != nil {
 		a.Frame = makeState(a.Frame, "default", false)
@@ -95,6 +102,11 @@ func (k Styles) styleCards(a *theme.CardAppearance) {
 	a.Heading.Uppercase, a.Heading.LetterSpacing = false, 0
 	a.Heading.Size, a.Heading.Weight = 12, 600
 	a.Heading.Text, a.Detail.Text = k.color("muted"), k.color("muted")
+	if a.Frame.Chamfer != nil {
+		a.Heading.Text, a.Heading.LetterSpacing = k.color("accent"), .35
+		a.Meta.Height, a.Meta.MarginBottom = 22, 5
+		a.Badge.Radius, a.CompactBadge.Radius = 2, 2
+	}
 	a.Content.Text, a.CompactContent.Text = a.Frame.Text, a.Compact.Text
 	for _, badge := range []*theme.WidgetStyle{&a.Badge, &a.CompactBadge} {
 		badge.Text, badge.Fill = k.color("text"), k.color("selected")

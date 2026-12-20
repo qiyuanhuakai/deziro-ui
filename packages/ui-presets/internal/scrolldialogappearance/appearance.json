@@ -3993,7 +3993,7 @@
         "fill": [0, 0, 0, 0],
         "radius": 0,
         "padding": [0, 0, 0, 0],
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "uppercase": true,
         "border": [10, 39, 70, 255]
       },
@@ -4010,7 +4010,7 @@
         "uppercase": false,
         "columnGap": 6,
         "radius": 6,
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "fill": [255, 255, 255, 247],
         "border": [128, 255, 219, 92]
       },
@@ -4020,7 +4020,7 @@
         "opacity": 1,
         "columnGap": 6,
         "radius": 6,
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "fill": [255, 255, 255, 247],
         "border": [128, 255, 219, 92]
       },
@@ -4076,7 +4076,7 @@
             "inset": true
           }
         ],
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "height": 26,
         "fill": [255, 255, 255, 247],
         "border": [10, 39, 70, 255]
@@ -4092,7 +4092,7 @@
             "values": [0, 0, 0, 2]
           }
         ],
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "fill": [255, 255, 255, 247],
         "border": [45, 233, 184, 255]
       },
@@ -4105,7 +4105,7 @@
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "borderWidth": 1,
         "radius": 9,
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "size": 10,
         "weight": 400,
         "uppercase": true,
@@ -4138,7 +4138,7 @@
             "values": [0, 2, 6, 0]
           }
         ],
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "weight": 700,
         "uppercase": true,
         "height": 32,
@@ -4243,7 +4243,7 @@
         "borderWidth": 0,
         "radius": 0,
         "padding": [0, 0, 0, 0],
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "border": [10, 39, 70, 255]
       },
       "CheckSelected": {
@@ -4252,7 +4252,7 @@
         "borderWidth": 0,
         "radius": 0,
         "padding": [0, 0, 0, 0],
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "border": [10, 39, 70, 255]
       },
       "Mark": {
@@ -4343,7 +4343,7 @@
         "fill": [0, 0, 0, 0],
         "radius": 0,
         "padding": [0, 0, 0, 0],
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "uppercase": true,
         "border": [220, 251, 255, 255]
       },
@@ -4360,7 +4360,7 @@
         "uppercase": false,
         "columnGap": 6,
         "radius": 6,
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "fill": [9, 16, 35, 235],
         "border": [120, 255, 247, 64]
       },
@@ -4370,7 +4370,7 @@
         "opacity": 1,
         "columnGap": 6,
         "radius": 6,
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "fill": [9, 16, 35, 235],
         "border": [120, 255, 247, 64]
       },
@@ -4426,7 +4426,7 @@
             "inset": true
           }
         ],
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "height": 26,
         "fill": [9, 16, 35, 235],
         "border": [220, 251, 255, 255]
@@ -4442,7 +4442,7 @@
             "values": [0, 0, 0, 2]
           }
         ],
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "fill": [9, 16, 35, 235],
         "border": [45, 233, 255, 255]
       },
@@ -4455,7 +4455,7 @@
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "borderWidth": 1,
         "radius": 9,
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "size": 10,
         "weight": 400,
         "uppercase": true,
@@ -4488,7 +4488,7 @@
             "values": [0, 2, 6, 0]
           }
         ],
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "weight": 700,
         "uppercase": true,
         "height": 32,
@@ -4593,7 +4593,7 @@
         "borderWidth": 0,
         "radius": 0,
         "padding": [0, 0, 0, 0],
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "border": [220, 251, 255, 255]
       },
       "CheckSelected": {
@@ -4602,7 +4602,7 @@
         "borderWidth": 0,
         "radius": 0,
         "padding": [0, 0, 0, 0],
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "border": [220, 251, 255, 255]
       },
       "Mark": {

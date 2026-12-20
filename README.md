@@ -52,7 +52,7 @@ v0.8.2 修复了动态调整窗口透明度或恢复上次设置时的崩溃，�
 ### React WebView
 
 ```sh
-pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.8.2/deziro-ui-react-0.8.2.tgz
+pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.8.3/deziro-ui-react-0.8.3.tgz
 ```
 
 ```tsx
@@ -73,7 +73,7 @@ export function ProjectActions({ onSave }: { onSave: () => void }) {
 ### MyGo Native
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls@v0.8.2
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls@v0.8.3
 ```
 
 ```go
@@ -102,15 +102,18 @@ func projectField() {
 使用完整的主题合集时，额外安装预设模块。
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.8.2
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.8.3
 ```
 
 ## 主题
 
+v0.8.3 重新设计了科幻主题。浅色使用冰蓝底和深青色控件，深色使用藏蓝底和亮青色控件。网格顶栏、切角卡片和选中刻度由组件绘制。已有项目继续使用 `scifi`，重新加载新版配方即可。
+
 八套 MyGo 预设均有浅色和深色。通过 `recipes.IDs()` 读取完整目录，`native.Desktop(id, mode, options, focus)` 创建桌面控件。新主题可用 `native.Skin(id)` 取得窗口材质。详见[预设指南](packages/ui-presets/README.md)。
 
-| MyGo 专属预设 | 材质 | 控件 |
+| 附带 Native 皮肤的预设 | 材质 | 控件 |
 | --- | --- | --- |
+| [科幻 · Sci-Fi](design/native-skins/scifi.json) | 实色，无模糊 | 网格顶栏、切角卡片、0/1 开关。另有 [React 配方](design/theme-recipes/scifi.json) |
 | [澄湾 · Cove](design/native-skins/cove.json) | 背景模糊，支持不透明回退 | 胶囊搜索框、圆形工具键、双位开关、浮起卡片 |
 | [折页 · Folio](design/native-skins/folio.json) | 实色纸面，无模糊 | 下划线搜索框、无框工具键、方形勾选框、分隔线列表 |
 

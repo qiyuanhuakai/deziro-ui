@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"regexp"
+	"slices"
 	"sync"
 
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
@@ -96,15 +97,15 @@ func CompileSkin(recipe controls.CompiledTheme, raw []byte, resolve GeometryReso
 		return Skin{}, fmt.Errorf("unsupported skin material %q", spec.Material)
 	}
 	c := spec.Controls
-	for _, item := range [][5]string{
+	for _, item := range [][]string{
 		{"density", spec.Density, "compact", "regular", "relaxed"},
-		{"toggle", c.Toggle, "switch", "split", "check"},
-		{"toolbar", c.Toolbar, "button", "circle", "bare"},
+		{"toggle", c.Toggle, "switch", "split", "check", "binary"},
+		{"toolbar", c.Toolbar, "button", "circle", "bare", "console"},
 		{"search", c.Search, "field", "capsule", "underline"},
 		{"tabs", c.Tabs, "segment", "pill", "line"},
 		{"cards", c.Cards, "card", "floating", "ruled"},
 	} {
-		if v := item[1]; v != "" && v != item[2] && v != item[3] && v != item[4] {
+		if v := item[1]; v != "" && !slices.Contains(item[2:], v) {
 			return Skin{}, fmt.Errorf("unknown skin %s: %q", item[0], v)
 		}
 	}
@@ -144,7 +145,7 @@ func CompileSkin(recipe controls.CompiledTheme, raw []byte, resolve GeometryReso
 	return result, nil
 }
 
-// Compile the two self-contained native skins once, only when a direct
+// Compile the self-contained native skins once, only when a direct
 // recipe consumer first needs them. Explicit FromSkin always wins.
 var builtinSkins = sync.OnceValue(func() map[string]Skin {
 	result := make(map[string]Skin)

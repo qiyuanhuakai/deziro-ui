@@ -64,6 +64,7 @@ func sample(t *testing.T) controls.CompiledTheme {
 func TestSkinValidatesBothPalettesAndBoundedLayers(t *testing.T) {
 	recipe := sample(t)
 	invalid := []string{
+		`{"material":"opaque","layers":[{"target":"toolbar","paint":{"type":"chamfer","size":7,"color":"accent"}}]}`,
 		`{}`, `{"material":"unknown"}`, `{"material":"blur","extends":"unavailable"}`,
 		`{"material":"blur","controls":{"toggle":"javascript"}}`,
 		`{"material":"blur","controls":{"run":"test"}}`, `{"material":"blur","transitionMs":501}`,
@@ -72,6 +73,9 @@ func TestSkinValidatesBothPalettesAndBoundedLayers(t *testing.T) {
 	}
 	for _, paint := range []string{
 		`{"type":"stroke","color":"onlyInLight","widths":[0,1,0,0]}`,
+		`{"type":"chamfer","color":"accent","size":17}`,
+		`{"type":"chamfer","color":"accent","size":0}`,
+		`{"type":"chamfer","color":"onlyInLight","size":8}`,
 		`{"type":"corners","radii":[0,0,0,65]}`, `{"type":"corners","radii":[0,0,0]}`,
 		`{"type":"stroke","widths":[5,0,0,0],"color":"accent"}`,
 		`{"type":"shadow","x":0,"y":0,"blur":33,"color":"text"}`,

@@ -2485,7 +2485,7 @@
         "uppercase": true,
         "borderWidth": 1,
         "radius": 9,
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "height": 29,
         "fill": [222, 239, 255, 208],
         "border": [45, 233, 185, 80]
@@ -2530,7 +2530,7 @@
         "weight": 900,
         "letterSpacing": 1,
         "uppercase": true,
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "border": [45, 232, 185, 102]
       },
       "Grid": {
@@ -2548,7 +2548,7 @@
         "height": 32,
         "uppercase": false,
         "radius": 0,
-        "text": [10, 39, 70, 255]
+        "text": [11, 37, 64, 255]
       },
       "TileHover": {
         "fill": [0, 0, 0, 0],
@@ -2578,7 +2578,7 @@
         "rowGap": 8,
         "uppercase": false,
         "radius": 8,
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "fill": [0, 0, 0, 0],
         "border": [45, 232, 185, 102]
       },
@@ -2659,7 +2659,7 @@
         "size": 12,
         "weight": 800,
         "uppercase": false,
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "border": [10, 39, 70, 255]
       },
       "FavoriteEmptyHint": {
@@ -2673,7 +2673,7 @@
         "weight": 400,
         "lineHeight": 1.45,
         "uppercase": false,
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "width": 142,
         "border": [10, 39, 70, 255]
       },
@@ -2690,7 +2690,7 @@
         "uppercase": false,
         "fill": [255, 255, 255, 153],
         "border": [45, 233, 184, 255],
-        "text": [10, 39, 70, 255]
+        "text": [11, 37, 64, 255]
       }
     },
     "dark": {
@@ -2714,7 +2714,7 @@
         "uppercase": true,
         "borderWidth": 1,
         "radius": 9,
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "height": 29,
         "fill": [24, 39, 80, 188],
         "border": [44, 232, 255, 76]
@@ -2759,7 +2759,7 @@
         "weight": 900,
         "letterSpacing": 1,
         "uppercase": true,
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "border": [45, 234, 255, 97]
       },
       "Grid": {
@@ -2777,7 +2777,7 @@
         "height": 32,
         "uppercase": false,
         "radius": 0,
-        "text": [220, 251, 255, 255]
+        "text": [225, 246, 255, 255]
       },
       "TileHover": {
         "fill": [0, 0, 0, 0],
@@ -2807,7 +2807,7 @@
         "rowGap": 8,
         "uppercase": false,
         "radius": 8,
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "fill": [255, 255, 255, 20],
         "border": [45, 234, 255, 97]
       },
@@ -2888,7 +2888,7 @@
         "size": 12,
         "weight": 800,
         "uppercase": false,
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "border": [220, 251, 255, 255]
       },
       "FavoriteEmptyHint": {
@@ -2902,7 +2902,7 @@
         "weight": 400,
         "lineHeight": 1.45,
         "uppercase": false,
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "width": 142,
         "border": [220, 251, 255, 255]
       },

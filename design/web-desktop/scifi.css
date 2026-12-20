@@ -1,37 +1,17 @@
 .theme-scifi #root {
-  border: 1px solid var(--border-dark) !important;
-  border-radius: 12px !important;
-  background: radial-gradient(circle at 10% -15%, rgba(45, 233, 255, 0.22), transparent 42%), radial-gradient(circle at 100% 0%, rgba(136, 102, 255, 0.14), transparent 42%), linear-gradient(165deg, #091024 0%, #060a17 100%) !important;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--border-light) 64%, transparent) inset, 0 20px 48px rgba(0, 8, 24, 0.7), 0 0 26px color-mix(in srgb, var(--accent-color) 28%, transparent) !important;
-  backdrop-filter: blur(10px) saturate(125%);
-  -webkit-backdrop-filter: blur(10px) saturate(125%);
-}
-
-body.theme-scifi:not(.hide-app-border) #root {
-  border-radius: 0 !important;
-  border-color: transparent !important;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--border-light) 40%, transparent) inset, 0 18px 42px rgba(0, 8, 24, 0.66), 0 0 22px color-mix(in srgb, var(--accent-color) 22%, transparent) !important;
-}
-
-:root.theme-scifi:not(.hide-app-border),
-body.theme-scifi:not(.hide-app-border) {
-  border-radius: 0 !important;
-}
-
-body.light-mode.theme-scifi #root {
-  background:
-    radial-gradient(circle at 8% -20%, rgba(45, 233, 184, 0.18), transparent 45%),
-    radial-gradient(circle at 100% -10%, rgba(120, 255, 214, 0.15), transparent 44%),
-    repeating-linear-gradient(120deg, rgba(42, 224, 176, 0.055) 0 1px, transparent 1px 10px),
-    linear-gradient(165deg, #f9fcff 0%, #edf5ff 100%) !important;
-  box-shadow: 0 0 0 1px rgba(45, 233, 184, 0.14) inset, 0 14px 32px rgba(17, 84, 70, 0.16), 0 0 20px rgba(52, 235, 189, 0.16) !important;
+  border: 1px solid var(--dc-border) !important;
+  border-radius: 7px !important;
+  background: var(--dc-surface-window) !important;
+  box-shadow: 0 12px 28px var(--shadow-color) !important;
 }
 
 .theme-scifi header {
-  background: color-mix(in srgb, var(--bg-toolbar) 88%, transparent) !important;
-  border-bottom: 1px solid color-mix(in srgb, var(--border-light) 72%, transparent) !important;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background:
+    linear-gradient(var(--dc-accent) 0 0) left bottom / min(76px, 18%) 2px no-repeat,
+    linear-gradient(90deg, color-mix(in srgb, var(--dc-accent) 8%, transparent) 1px, transparent 1px) 10px 0 / 22px 22px,
+    linear-gradient(color-mix(in srgb, var(--dc-accent) 8%, transparent) 1px, transparent 1px) 0 6px / 22px 22px,
+    linear-gradient(118deg, color-mix(in srgb, var(--dc-accent) 10%, var(--dc-surface-window)), var(--dc-surface-window)) !important;
+  border-bottom: 1px solid var(--dc-border) !important;
 }
 
 .theme-scifi .header-title {
@@ -45,7 +25,7 @@ body.light-mode.theme-scifi #root {
 .theme-scifi .settings-group {
   background: color-mix(in srgb, var(--bg-panel) 86%, transparent) !important;
   border: 1px solid color-mix(in srgb, var(--border-dark) 72%, transparent) !important;
-  border-radius: 14px !important;
+  border-radius: var(--dc-radius, 3px) !important;
   box-shadow: 0 12px 28px color-mix(in srgb, var(--shadow-color) 34%, transparent) !important;
   overflow: hidden !important;
   transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.22s ease !important;
@@ -53,7 +33,7 @@ body.light-mode.theme-scifi #root {
 
 .theme-scifi .settings-group:not(.collapsed):not(.settings-footer-action) {
   padding: 0 !important;
-  border-radius: 14px !important;
+  border-radius: var(--dc-radius, 3px) !important;
 }
 
 .theme-scifi .settings-group.settings-footer-action {
@@ -64,7 +44,7 @@ body.light-mode.theme-scifi #root {
 .theme-scifi .settings-group .group-header {
   background: color-mix(in srgb, var(--bg-toolbar) 86%, transparent) !important;
   border: 1px solid color-mix(in srgb, var(--border-light) 52%, transparent) !important;
-  border-radius: 12px !important;
+  border-radius: var(--dc-radius, 3px) !important;
   padding: 10px 12px !important;
   transition: background-color 0.18s ease, border-bottom-color 0.18s ease, padding 0.18s ease !important;
 }
@@ -89,7 +69,7 @@ body.light-mode.theme-scifi #root {
    selected section reads as lit rather than filled. */
 .theme-scifi .settings-rail-item {
   border: 1px solid color-mix(in srgb, var(--border-light) 40%, transparent) !important;
-  border-radius: 10px !important;
+  border-radius: var(--dc-radius, 3px) !important;
   background: color-mix(in srgb, var(--bg-toolbar) 72%, transparent) !important;
   box-shadow: none !important;
   padding: 8px 12px !important;
@@ -135,16 +115,24 @@ body.light-mode.theme-scifi #root {
 }
 
 .theme-scifi .data-panel {
-  border: 1px solid color-mix(in srgb, var(--border-dark) 76%, transparent) !important;
-  border-radius: 10px !important;
-  background: color-mix(in srgb, var(--bg-input) 84%, transparent) !important;
-  box-shadow: 0 6px 18px color-mix(in srgb, var(--shadow-color) 26%, transparent) !important;
+  border: 1px solid var(--dc-border);
+  border-radius: var(--dc-radius);
+  padding: 5px 9px;
+  margin-top: 0;
+  line-height: 14px;
+  background: var(--dc-surface-input);
+  box-shadow: none;
+}
+
+.theme-scifi .data-panel:hover {
+  background: var(--dc-accent-soft);
+  border-color: var(--dc-border-strong);
 }
 
 .theme-scifi .search-input,
 .theme-scifi .setting-input {
   border: 1px solid color-mix(in srgb, var(--border-dark) 85%, transparent) !important;
-  border-radius: 10px !important;
+  border-radius: var(--dc-radius, 3px) !important;
   background: color-mix(in srgb, var(--bg-input) 88%, transparent) !important;
   color: var(--text-primary) !important;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--border-light) 16%, transparent) !important;
@@ -156,16 +144,9 @@ body.light-mode.theme-scifi #root {
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-color) 22%, transparent), 0 0 18px color-mix(in srgb, var(--accent-color) 22%, transparent) !important;
 }
 
-/* Settings-page action buttons, matching `.app-selector-action-btn` and
-   `.confirm-dialog-button` below: 10px, a translucent hairline, no drop
-   shadow. This theme composes its colours inline with `color-mix` rather than
-   declaring tokens, so that is what these do too. The base `.setting-btn`
-   rule is retro's — 2px solid border, 2px 2px 0 shadow, hover nudge — which is
-   why these buttons were the one element in the panel that did not look like
-   the rest of the UI. */
 .theme-scifi .setting-btn {
   border: 1px solid color-mix(in srgb, var(--border-dark) 72%, transparent) !important;
-  border-radius: 10px !important;
+  border-radius: var(--dc-radius, 3px) !important;
   background: color-mix(in srgb, var(--bg-button) 88%, transparent) !important;
   color: var(--text-primary) !important;
   box-shadow: none !important;
@@ -179,22 +160,22 @@ body.light-mode.theme-scifi #root {
 }
 
 .theme-scifi .setting-btn:active:not(:disabled) {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-color) 82%, #8b7cff), color-mix(in srgb, var(--accent-color) 62%, #4f6eff)) !important;
+  background: var(--accent-color) !important;
   border-color: color-mix(in srgb, var(--accent-hover) 74%, white) !important;
-  color: #03101f !important;
+  color: var(--dc-text-on-accent, #03101f) !important;
   transform: none !important;
 }
 
 .theme-scifi .history-item,
 .theme-scifi .history-item.compact {
-  border-radius: 12px !important;
+  border-radius: var(--dc-radius, 3px) !important;
   border: 1px solid color-mix(in srgb, var(--border-dark) 64%, transparent) !important;
   background: color-mix(in srgb, var(--bg-element) 78%, transparent) !important;
   box-shadow: 0 8px 18px color-mix(in srgb, var(--shadow-color) 24%, transparent) !important;
 }
 
 .theme-scifi .compact-popover-portal.compact-preview-window {
-  border-radius: 12px !important;
+  border-radius: var(--dc-radius, 3px) !important;
   background: color-mix(in srgb, var(--bg-panel) 88%, transparent) !important;
   border: 1px solid color-mix(in srgb, var(--border-dark) 72%, transparent) !important;
   box-shadow: 0 12px 28px color-mix(in srgb, var(--shadow-color) 30%, transparent) !important;
@@ -204,11 +185,11 @@ body.light-mode.theme-scifi #root {
 body.light-mode.theme-scifi .compact-popover-portal.compact-preview-window {
   background: rgba(248, 253, 255, 0.96) !important;
   background-color: rgba(248, 253, 255, 0.96) !important;
-  border-color: rgba(45, 160, 150, 0.30) !important;
+  border-color: var(--dc-border) !important;
   box-shadow:
     0 12px 28px rgba(17, 84, 70, 0.18),
-    inset 0 0 0 1px rgba(45, 233, 184, 0.12) !important;
-  color: #0a2746 !important;
+    inset 0 0 0 1px color-mix(in srgb, var(--dc-accent) 12%, transparent) !important;
+  color: var(--dc-text-primary) !important;
 }
 
 body.compact-preview.light-mode.theme-scifi #root {
@@ -220,9 +201,9 @@ body.compact-preview.light-mode.theme-scifi #root {
 body.compact-preview.light-mode.theme-scifi .compact-preview-root .compact-popover-portal.compact-preview-window {
   background: rgba(248, 253, 255, 0.96) !important;
   background-color: rgba(248, 253, 255, 0.96) !important;
-  border-color: rgba(45, 160, 150, 0.30) !important;
-  box-shadow: inset 0 0 0 1px rgba(45, 233, 184, 0.12) !important;
-  color: #0a2746 !important;
+  border-color: var(--dc-border) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dc-accent) 12%, transparent) !important;
+  color: var(--dc-text-primary) !important;
 }
 
 body.compact-preview.dark-mode.theme-scifi .compact-preview-root .compact-popover-portal.compact-preview-window {
@@ -233,7 +214,7 @@ body.light-mode.theme-scifi .compact-popover-portal.compact-preview-window .popo
 body.light-mode.theme-scifi .compact-popover-portal.compact-preview-window .popover-content,
 body.light-mode.theme-scifi .compact-popover-portal.compact-preview-window .popover-meta svg,
 body.light-mode.theme-scifi .compact-popover-portal.compact-preview-window .meta-row span {
-  color: #0a2746 !important;
+  color: var(--dc-text-primary) !important;
 }
 
 body.compact-preview.light-mode.theme-scifi .compact-preview-root .compact-popover-portal.compact-preview-window .popover-meta,
@@ -241,7 +222,7 @@ body.compact-preview.light-mode.theme-scifi .compact-preview-root .compact-popov
 body.compact-preview.light-mode.theme-scifi .compact-preview-root .compact-popover-portal.compact-preview-window .popover-meta svg,
 body.compact-preview.light-mode.theme-scifi .compact-preview-root .compact-popover-portal.compact-preview-window .meta-row span,
 body.compact-preview.light-mode.theme-scifi .compact-preview-root .compact-popover-portal.compact-preview-window .meta-dot {
-  color: #0a2746 !important;
+  color: var(--dc-text-primary) !important;
 }
 
 body.light-mode.theme-scifi .compact-popover-portal .rich-text-preview {
@@ -269,7 +250,7 @@ body.dark-mode.theme-scifi .compact-popover-portal .rich-text-preview {
   align-items: center !important;
   gap: 4px !important;
   padding: 3px !important;
-  border-radius: 10px !important;
+  border-radius: var(--dc-radius, 3px) !important;
   background: color-mix(in srgb, var(--bg-panel) 84%, transparent) !important;
   border: 1px solid color-mix(in srgb, var(--border-light) 58%, transparent) !important;
   box-shadow: 0 4px 14px color-mix(in srgb, var(--shadow-color) 28%, transparent) !important;
@@ -302,9 +283,9 @@ body.dark-mode.theme-scifi .compact-popover-portal .rich-text-preview {
 
 .theme-scifi .history-item .item-actions .btn-icon.active,
 .theme-scifi .history-item.compact .item-actions .btn-icon.active {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-color) 72%, #7c72ff), color-mix(in srgb, var(--accent-color) 54%, #4f6eff)) !important;
+  background: var(--accent-color) !important;
   border-color: color-mix(in srgb, var(--accent-hover) 76%, white) !important;
-  color: #03101f !important;
+  color: var(--dc-text-on-accent, #03101f) !important;
   box-shadow: 0 6px 14px color-mix(in srgb, var(--accent-color) 28%, transparent) !important;
 }
 
@@ -312,95 +293,131 @@ body.dark-mode.theme-scifi .compact-popover-portal .rich-text-preview {
 .theme-scifi .video-file-card,
 .theme-scifi .video-thumbnail-card,
 .theme-scifi .file-thumbnail-card {
-  border-radius: 10px !important;
+  border-radius: var(--dc-radius, 3px) !important;
 }
 
 .theme-scifi .switch {
-  width: 62px !important;
-  height: 30px !important;
+  width: 50px !important;
+  height: 24px !important;
 }
-
-.theme-scifi .toggle {
-  border-radius: 999px !important;
-  border: 1px solid color-mix(in srgb, var(--border-dark) 78%, transparent) !important;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--bg-button) 92%, transparent), color-mix(in srgb, var(--bg-toolbar) 90%, transparent)) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--border-light) 18%, transparent), 0 4px 12px color-mix(in srgb, var(--shadow-color) 22%, transparent) !important;
-  text-transform: none !important;
+.theme-scifi .switch > .toggle {
+  display: flex;
+  border: 1px solid var(--dc-border) !important;
+  border-radius: 3px !important;
+  background: var(--dc-surface-input) !important;
+  box-shadow: none !important;
 }
-
-.theme-scifi .toggle > .left,
-.theme-scifi .toggle > .right {
+.theme-scifi .toggle > :is(.left, .right) {
+  position: relative;
+  inset: auto;
+  z-index: 1;
   width: 50% !important;
   height: 100% !important;
-  border-radius: 999px !important;
+  border-radius: 0 !important;
   background: transparent !important;
   transform: none !important;
   transform-style: flat !important;
-  font-size: 0.58em !important;
+  font-size: 12px !important;
   font-weight: 700 !important;
-  letter-spacing: 0.06em !important;
+  line-height: 1;
+  color: var(--dc-text-muted) !important;
 }
-
-.theme-scifi .toggle > .left {
-  color: color-mix(in srgb, var(--text-secondary) 90%, transparent) !important;
-}
-
-.theme-scifi .toggle > .left::before {
-  content: "0" !important;
-}
-
-.theme-scifi .toggle > .left::after,
-.theme-scifi .toggle > .right::after {
-  display: none !important;
-}
-
-.theme-scifi .toggle > .right {
-  color: color-mix(in srgb, var(--accent-color) 80%, white) !important;
-}
-
-.theme-scifi .toggle > .right::before {
-  content: "1" !important;
-}
-
-.theme-scifi .toggle::before {
+.theme-scifi .toggle > :is(.left, .right)::after { display: none !important; }
+.theme-scifi .toggle > .left::before { content: "0" !important; }
+.theme-scifi .toggle > .right::before { content: "1" !important; }
+.theme-scifi .switch input:not(:checked) + .toggle > .left,
+.theme-scifi .switch input:checked + .toggle > .right { color: var(--dc-text-on-accent) !important; }
+.theme-scifi .switch .toggle::before {
   content: "";
   position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 22px;
-  height: 22px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #ffffff, color-mix(in srgb, var(--accent-hover) 26%, #dffcff));
-  border: 1px solid color-mix(in srgb, var(--accent-color) 38%, #ffffff);
-  box-shadow: 0 2px 7px color-mix(in srgb, var(--accent-color) 28%, transparent);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  inset: 2px auto auto 2px;
+  width: 21px;
+  height: 18px;
+  background: var(--dc-text-muted);
+  border-radius: 1px;
+  transition: transform .11s ease, background-color .11s ease;
 }
-
 .theme-scifi .switch input:checked + .toggle {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent-color) 45%, var(--bg-button)), color-mix(in srgb, var(--accent-color) 34%, var(--bg-toolbar))) !important;
-  border-color: color-mix(in srgb, var(--accent-color) 72%, white) !important;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-color) 28%, transparent), 0 6px 14px color-mix(in srgb, var(--accent-color) 28%, transparent) !important;
+  background: var(--dc-accent-soft) !important;
+  border-color: var(--dc-accent) !important;
 }
-
 .theme-scifi .switch input:checked + .toggle::before {
-  transform: translateX(30px);
-  box-shadow: 0 2px 9px color-mix(in srgb, var(--accent-color) 42%, transparent);
-  border-color: color-mix(in srgb, var(--accent-color) 52%, white);
+  transform: translateX(23px);
+  background: var(--dc-accent);
+}
+.theme-scifi .switch:hover input:enabled + .toggle { border-color: var(--dc-accent) !important; }
+.theme-scifi .switch input:focus-visible + .toggle { outline: 2px solid var(--dc-accent); outline-offset: 2px; }
+.theme-scifi .switch input:disabled + .toggle { opacity: .56; }
+@media (prefers-reduced-motion: reduce) {
+  .theme-scifi .switch .toggle::before { transition: none; }
 }
 
-.theme-scifi .switch input:focus-visible + .toggle {
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-color) 26%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--accent-color) 28%, transparent), 0 6px 14px color-mix(in srgb, var(--shadow-color) 24%, transparent) !important;
+/* Match the desktop density of readouts, actions and disclosure rows. */
+.theme-scifi .item-label {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  text-transform: none;
 }
-
-.theme-scifi .switch input:disabled + .toggle {
-  opacity: 0.56;
+.theme-scifi .settings-disclosure-toggle {
+  padding: 4px 0;
+}
+.theme-scifi .settings-disclosure-toggle .item-label {
+  font-weight: 600;
+}
+.theme-scifi .btn-icon.settings-disclosure-chevron {
+  --icon-btn-bg: transparent;
+  --icon-btn-border: 1px solid transparent;
+  color: var(--dc-text-muted);
+  width: 26px;
+  height: 26px;
+}
+.theme-scifi .hotkey-list-editor .hotkey-recorder {
+  min-height: 22px;
+}
+.theme-scifi .hotkey-list-editor > .hotkey-list {
+  margin-top: 12px;
+}
+.theme-scifi .update-version-row,
+.theme-scifi .update-download {
+  font-size: 13px;
+  line-height: 18px;
+}
+.theme-scifi .update-version-row strong {
+  font-weight: 600;
+}
+.theme-scifi .update-verified {
+  margin-top: 10px;
+}
+.theme-scifi .data-path-header {
+  margin-bottom: 0;
+}
+.theme-scifi .data-path-label {
+  opacity: 1;
+}
+.theme-scifi .btn-icon.btn-icon-data-action {
+  height: 30px;
+  padding: 4px 9px;
+  text-transform: none;
+  font-size: 12px;
+  font-weight: 400;
+}
+.theme-scifi .data-actions-row {
+  border-top: 0;
+  margin-top: 0;
+  padding-top: 8px;
+}
+.theme-scifi .dc-tag-filter-picker {
+  background: var(--dc-surface-input);
+  border-color: var(--dc-border);
+  box-shadow: none;
 }
 
 .theme-scifi .key-group {
-  gap: 8px !important;
-  padding: 2px !important;
-  margin-top: 2px !important;
-  border-radius: 10px !important;
+  gap: 6px !important;
+  padding: 0 !important;
+  margin-top: 0 !important;
+  border-radius: var(--dc-radius, 3px) !important;
   align-items: center !important;
 }
 
@@ -410,17 +427,22 @@ body.dark-mode.theme-scifi .compact-popover-portal .rich-text-preview {
 }
 
 .theme-scifi .key-cap {
-  border-radius: 8px !important;
-  border: 1px solid color-mix(in srgb, var(--border-light) 65%, transparent) !important;
-  background: color-mix(in srgb, var(--bg-input) 85%, transparent) !important;
-  box-shadow: 0 4px 10px color-mix(in srgb, var(--shadow-color) 25%, transparent) !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.02em !important;
+  height: 22px;
+  padding: 0 6px;
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 3px;
+  border: 1px solid var(--dc-border);
+  background: var(--dc-surface-input);
+  box-shadow: none;
+  text-transform: uppercase;
+  letter-spacing: normal;
 }
 
 .theme-scifi .modal-content,
 .theme-scifi .confirm-dialog {
-  border-radius: 14px !important;
+  border-radius: var(--dc-radius, 3px) !important;
   border: 1px solid color-mix(in srgb, var(--border-light) 72%, transparent) !important;
   background: color-mix(in srgb, var(--bg-panel) 94%, transparent) !important;
   box-shadow: 0 18px 36px color-mix(in srgb, var(--shadow-color) 38%, transparent), 0 0 22px color-mix(in srgb, var(--accent-color) 14%, transparent) !important;
@@ -434,7 +456,7 @@ body.dark-mode.theme-scifi .compact-popover-portal .rich-text-preview {
 }
 
 .theme-scifi .confirm-dialog-button {
-  border-radius: 10px !important;
+  border-radius: var(--dc-radius, 3px) !important;
   border: 1px solid color-mix(in srgb, var(--border-dark) 72%, transparent) !important;
   background: color-mix(in srgb, var(--bg-button) 88%, transparent) !important;
   color: var(--text-primary) !important;
@@ -447,9 +469,9 @@ body.dark-mode.theme-scifi .compact-popover-portal .rich-text-preview {
 }
 
 .theme-scifi .confirm-dialog-button.primary {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-color) 82%, #8b7cff), color-mix(in srgb, var(--accent-color) 62%, #4f6eff)) !important;
+  background: var(--accent-color) !important;
   border-color: color-mix(in srgb, var(--accent-hover) 74%, white) !important;
-  color: #03101f !important;
+  color: var(--dc-text-on-accent, #03101f) !important;
 }
 
 .theme-scifi .modal-overlay {
@@ -459,7 +481,7 @@ body.dark-mode.theme-scifi .compact-popover-portal .rich-text-preview {
 }
 
 .theme-scifi .app-selector-modal {
-  border-radius: 16px !important;
+  border-radius: var(--dc-radius, 3px) !important;
   border: 1px solid color-mix(in srgb, var(--border-light) 72%, transparent) !important;
   background:
     radial-gradient(circle at 12% -20%, color-mix(in srgb, var(--accent-color) 14%, transparent), transparent 44%),
@@ -488,14 +510,14 @@ body.dark-mode.theme-scifi .compact-popover-portal .rich-text-preview {
 
 .theme-scifi .app-selector-modal .selector-container {
   border: 1px solid color-mix(in srgb, var(--border-dark) 72%, transparent) !important;
-  border-radius: 12px !important;
+  border-radius: var(--dc-radius, 3px) !important;
   padding: 6px !important;
   background: color-mix(in srgb, var(--bg-input) 88%, transparent) !important;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--border-light) 18%, transparent) !important;
 }
 
 .theme-scifi .app-selector-action-btn {
-  border-radius: 10px !important;
+  border-radius: var(--dc-radius, 3px) !important;
   border: 1px solid color-mix(in srgb, var(--border-dark) 72%, transparent) !important;
   box-shadow: none !important;
   text-transform: none !important;
@@ -508,14 +530,14 @@ body.dark-mode.theme-scifi .compact-popover-portal .rich-text-preview {
 }
 
 .theme-scifi .app-selector-action-btn-cancel {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--accent-color) 82%, #8b7cff), color-mix(in srgb, var(--accent-color) 62%, #4f6eff)) !important;
-  color: #03101f !important;
+  background: var(--accent-color) !important;
+  color: var(--dc-text-on-accent, #03101f) !important;
   border-color: color-mix(in srgb, var(--accent-hover) 74%, white) !important;
 }
 
 .theme-scifi .settings-view input[type="range"] {
   border: 1px solid color-mix(in srgb, var(--border-dark) 72%, transparent) !important;
-  border-radius: 10px !important;
+  border-radius: var(--dc-radius, 3px) !important;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--border-light) 20%, transparent) !important;
 }
 
@@ -531,79 +553,117 @@ body.dark-mode.theme-scifi .compact-popover-portal .rich-text-preview {
 
 /* Semantic palette: geometry and material remain specific to this theme. */
 :root.theme-scifi:where(:not([data-deziro-preset-semantic])) {
-  --dc-surface-window: #f5faff;
-  --dc-surface-panel: #eef8ff;
-  --dc-surface-raised: #ffffff;
-  --dc-surface-input: #ffffff;
-  --dc-surface-hover: #e0f3ef;
-  --dc-surface-active: #087d66;
-  --dc-text-primary: #0a2746;
-  --dc-text-secondary: #3f6d95;
-  --dc-text-muted: #486f8f;
+  --dc-surface-window: #e6f1f9;
+  --dc-surface-panel: #f9fdff;
+  --dc-surface-raised: #eff8ff;
+  --dc-surface-input: #f8fcff;
+  --dc-surface-hover: #ddf6ff;
+  --dc-surface-active: #006783;
+  --dc-text-primary: #0b2540;
+  --dc-text-secondary: #385c73;
+  --dc-text-muted: #385c73;
   --dc-text-on-accent: #ffffff;
-  --dc-border: #a6c9d5;
-  --dc-border-strong: #5c9aab;
-  --dc-accent: #087d66;
-  --dc-accent-hover: #086c58;
-  --dc-accent-soft: #d4f8ed;
+  --dc-border: #9bbccd;
+  --dc-border-strong: #358ca8;
+  --dc-accent: #006783;
+  --dc-accent-hover: #005f95;
+  --dc-accent-soft: #d0edf9;
   --dc-success: #207649;
   --dc-warning: #926100;
-  --dc-danger: #bf3548;
+  --dc-danger: #b02536;
   --dc-info: #256cad;
-  --dc-radius: 9px;
+  --dc-radius: 3px;
 }
 
 :root.dark-mode.theme-scifi:where(:not([data-deziro-preset-semantic])) {
-  --dc-surface-window: #080e1e;
-  --dc-surface-panel: #0e1832;
-  --dc-surface-raised: #182750;
-  --dc-surface-input: #091023;
-  --dc-surface-hover: #1d3554;
-  --dc-surface-active: #2de9ff;
-  --dc-text-primary: #dcfbff;
-  --dc-text-secondary: #a1d8ec;
-  --dc-text-muted: #8bc6df;
-  --dc-text-on-accent: #03101f;
-  --dc-border: #33576f;
-  --dc-border-strong: #5795b1;
-  --dc-accent: #2de9ff;
-  --dc-accent-hover: #74f4ff;
-  --dc-accent-soft: #123647;
+  --dc-surface-window: #050f1d;
+  --dc-surface-panel: #0c1c2f;
+  --dc-surface-raised: #10273d;
+  --dc-surface-input: #081524;
+  --dc-surface-hover: #14374e;
+  --dc-surface-active: #44e5ff;
+  --dc-text-primary: #e1f6ff;
+  --dc-text-secondary: #92b9ce;
+  --dc-text-muted: #92b9ce;
+  --dc-text-on-accent: #021726;
+  --dc-border: #265067;
+  --dc-border-strong: #3397b6;
+  --dc-accent: #44e5ff;
+  --dc-accent-hover: #7beaff;
+  --dc-accent-soft: #103954;
   --dc-success: #70e6b2;
   --dc-warning: #f4d177;
-  --dc-danger: #ff879d;
+  --dc-danger: #ff8796;
   --dc-info: #82c8ff;
-  --dc-radius: 9px;
+  --dc-radius: 3px;
 }
 
 /* Shared icon buttons consume theme state tokens without priority overrides. */
 .theme-scifi .btn-icon {
-  --icon-btn-radius: 9px;
+  --icon-btn-radius: var(--dc-radius, 3px);
   --icon-btn-border-width: 1px;
-  --icon-btn-border: 1px solid color-mix(in srgb, var(--border-dark) 78%, transparent);
-  --icon-btn-bg: color-mix(in srgb, var(--bg-button) 86%, transparent);
+  --icon-btn-border: 1px solid var(--dc-border, var(--border-dark));
+  --icon-btn-bg: var(--dc-surface-raised, var(--bg-button));
   --icon-btn-shadow: none;
   --icon-btn-hover-shadow: none;
   --icon-btn-pressed-shadow: none;
 }
 
 .theme-scifi .btn-icon:hover:not(.active) {
-  --icon-btn-hover-border: color-mix(in srgb, var(--border-light) 78%, transparent);
-  --icon-btn-hover-bg: color-mix(in srgb, var(--bg-input) 82%, transparent);
+  --icon-btn-hover-border: var(--dc-border-strong, var(--border-light));
+  --icon-btn-hover-bg: var(--dc-surface-hover, var(--bg-input));
 }
 
 .theme-scifi .btn-icon.active {
-  --icon-btn-active-bg: linear-gradient(135deg, color-mix(in srgb, var(--accent-color) 88%, #9f71ff), color-mix(in srgb, var(--accent-color) 64%, #5f75ff));
-  --icon-btn-active-border: color-mix(in srgb, var(--accent-hover) 78%, white);
-  --icon-btn-active-color: #03101f;
-  --icon-btn-active-shadow: 0 8px 18px color-mix(in srgb, var(--accent-color) 32%, transparent);
+  --icon-btn-active-bg: var(--dc-accent, var(--accent-color));
+  --icon-btn-active-border: var(--dc-accent, var(--accent-color));
+  --icon-btn-active-color: var(--dc-text-on-accent, #03101f);
+  --icon-btn-active-shadow: 0 0 6px color-mix(in srgb, var(--accent-color) 22%, transparent);
   --icon-btn-queue-hover-shadow: var(--icon-btn-active-shadow);
 }
 
-/* Existing clipboard-row tag treatment. */
+.theme-scifi .btn-icon.settings-choice-card {
+  --icon-btn-bg: var(--dc-surface-input, var(--bg-input));
+  --icon-btn-active-bg: var(--dc-accent-soft, var(--bg-element));
+  --icon-btn-active-border: var(--dc-border, var(--border-dark));
+  --icon-btn-active-color: var(--dc-text-primary, var(--text-primary));
+  --icon-btn-active-shadow: none;
+  font-weight: 600;
+}
+
+.theme-scifi .segmented-control {
+  background: var(--dc-surface-input, var(--bg-input));
+  border-radius: var(--dc-radius, 3px);
+  padding: 2px;
+  gap: 2px;
+  box-shadow: none;
+}
+
+.theme-scifi .segment-btn {
+  background: var(--dc-surface-raised, var(--bg-button));
+  color: var(--dc-text-primary, var(--text-primary));
+  border: 1px solid var(--dc-border, var(--border-dark));
+  border-radius: 1px;
+  padding: 5px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: none;
+}
+
+.theme-scifi .segment-btn:hover:not(.active):not(:disabled) {
+  background: var(--dc-surface-hover, var(--bg-input));
+  border-color: var(--dc-border-strong, var(--border-light));
+}
+
+.theme-scifi .segment-btn.active {
+  background: var(--dc-accent, var(--accent-color));
+  color: var(--dc-text-on-accent, #03101f);
+  border-color: var(--accent-color);
+  font-weight: 600;
+}
 
 .theme-scifi .tag-chip {
-  border-radius: 999px !important;
-  border: 1px solid color-mix(in srgb, var(--border-light) 75%, transparent) !important;
+  border-radius: 2px !important;
+  border: 1px solid var(--dc-border, var(--border-dark)) !important;
   box-shadow: none !important;
 }

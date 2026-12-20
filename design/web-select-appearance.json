@@ -127,34 +127,28 @@
         "scifi"
       ],
       "light": {
-        "control-radius": "10px",
-        "control-bg": "rgba(252, 255, 255, .96)",
-        "control-border": "1px solid rgba(45, 233, 184, .42)",
-        "control-focus-border": "1px solid rgba(45, 233, 184, .82)",
-        "control-focus-shadow": "0 0 0 2px rgba(45, 233, 184, .2), 0 0 14px rgba(58, 250, 200, .18)",
-        "single-value-color": "#0b2947",
-        "placeholder-color": "#4a749d",
-        "indicator-color": "rgba(25, 186, 145, .92)",
-        "menu-bg": "rgba(250, 253, 255, .98)",
-        "menu-border": "1px solid rgba(84, 230, 192, .42)",
-        "menu-shadow": "0 14px 28px rgba(16, 154, 124, .16), 0 0 14px rgba(63, 242, 202, .16)",
-        "option-focus-bg": "rgba(45, 233, 184, .14)",
-        "option-focus-color": "var(--select-single-value-color)",
-        "option-selected-bg": "linear-gradient(135deg, rgba(45, 233, 184, .86), rgba(86, 248, 211, .82))"
+        "control-radius": "3px",
+        "control-border": "1px solid #9bbccd",
+        "control-focus-border": "1px solid var(--select-indicator-color)",
+        "control-focus-shadow": "0 0 0 2px color-mix(in srgb, var(--select-indicator-color) 18%, transparent)",
+        "menu-border": "1px solid #84afc4",
+        "menu-shadow": "0 8px 20px rgba(18, 58, 91, .17)"
       },
       "dark": {
-        "control-bg": "color-mix(in srgb, rgba(9, 16, 35, .92) 90%, transparent)",
-        "control-border": "1px solid color-mix(in srgb, rgba(45, 233, 255, .38) 82%, transparent)",
-        "control-focus-border": "1px solid color-mix(in srgb, var(--deziro-select-accent, var(--deziro-accent, #1757c2)) 76%, white)",
-        "control-focus-shadow": "0 0 0 2px color-mix(in srgb, var(--deziro-select-accent, var(--deziro-accent, #1757c2)) 24%, transparent), 0 0 18px color-mix(in srgb, var(--deziro-select-accent, var(--deziro-accent, #1757c2)) 22%, transparent)",
-        "single-value-color": "var(--deziro-select-text, var(--deziro-text, #191b20))",
-        "placeholder-color": "color-mix(in srgb, var(--deziro-select-muted, var(--deziro-muted, #555862)) 90%, transparent)",
-        "indicator-color": "color-mix(in srgb, var(--deziro-select-accent, var(--deziro-accent, #1757c2)) 72%, white)",
-        "menu-bg": "color-mix(in srgb, rgba(14, 24, 50, .9) 96%, transparent)",
-        "menu-border": "1px solid color-mix(in srgb, rgba(118, 255, 246, .25) 72%, transparent)",
-        "menu-shadow": "0 16px 32px color-mix(in srgb, rgba(13, 190, 255, .36) 38%, transparent), 0 0 18px color-mix(in srgb, var(--deziro-select-accent, var(--deziro-accent, #1757c2)) 16%, transparent)",
-        "option-focus-bg": "color-mix(in srgb, var(--deziro-select-accent, var(--deziro-accent, #1757c2)) 14%, rgba(18, 30, 58, .88))",
-        "option-selected-bg": "color-mix(in srgb, var(--deziro-select-accent, var(--deziro-accent, #1757c2)) 44%, #5e74ff)"
+        "control-border": "1px solid #265067",
+        "menu-border": "1px solid #356682",
+        "menu-shadow": "0 10px 24px rgba(0, 8, 24, .55)"
+      },
+      "palette": {
+        "control-bg": "surface",
+        "single-value-color": "text",
+        "placeholder-color": "muted",
+        "indicator-color": "accent",
+        "menu-bg": "popup",
+        "option-focus-bg": "selected",
+        "option-focus-color": "text",
+        "option-selected-bg": "accent",
+        "option-selected-color": "onAccent"
       }
     }
   ]

@@ -24,7 +24,7 @@ import (
 // the independently maintained desktop reference. No shared screenshot or
 // installed font is needed: every image is produced by the same test renderer.
 func TestStandaloneDesktopSettings(t *testing.T) {
-	for _, id := range []string{"macos", "liquid-glass"} {
+	for _, id := range []string{"macos", "liquid-glass", "scifi"} {
 		data, err := themes.Read(id)
 		if err != nil {
 			t.Fatal(err)
@@ -36,6 +36,13 @@ func TestStandaloneDesktopSettings(t *testing.T) {
 		descriptor := `{"material":"opaque","density":"compact"}`
 		if id == "liquid-glass" {
 			descriptor = `{"material":"liquid-glass","density":"compact"}`
+		}
+		if id == "scifi" {
+			skinJSON, err := themes.ReadSkin(id)
+			if err != nil {
+				t.Fatal(err)
+			}
+			descriptor = string(skinJSON)
 		}
 		skin, err := desktop.CompileSkin(compiled, []byte(descriptor), nil)
 		if err != nil {

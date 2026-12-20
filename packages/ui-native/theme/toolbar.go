@@ -10,6 +10,7 @@ type QueryAppearance struct {
 // ToolbarAppearance describes a toolbar with optional search and navigation
 // slots. A nil interaction style leaves the base button paint unchanged.
 type ToolbarAppearance struct {
+	Console                                                                           bool `json:",omitempty"`
 	Navigation, NavigationButton, NavigationSelected, NavigationTitle, NavigationIcon WidgetStyle
 	PickerTrigger, RailItem, RailSelected, Empty                                      WidgetStyle
 	OptionRadius                                                                      float32

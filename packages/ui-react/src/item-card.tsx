@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes, ComponentPropsWithRef, ComponentPropsWithoutRef, ReactNode } from "react";
 import { ImageOff } from "lucide-react";
-import { useRecipeStyle } from "./recipe.js";
+import { useFrameTrace, useRecipeStyle } from "./recipe.js";
 
 type Appearance = { appearance?: "default" | "desktop" };
 type ContainerProps = ComponentPropsWithoutRef<"div"> & Appearance;
@@ -12,11 +12,13 @@ export interface ItemCardProps extends ComponentPropsWithRef<"div">, Appearance 
 
 export function ItemCard({ selected, compact, appearance, className = "", style, ...props }: ItemCardProps) {
   const paint = useRecipeStyle("card");
+  const trace = useFrameTrace();
   const desktop = appearance === "desktop";
   const classes = [desktop ? "history-item" : "deziro-card deziro-item-card",
     desktop && selected && "selected", desktop && compact && "compact", className].filter(Boolean).join(" ");
-  return <div {...props} className={classes} data-selected={selected || undefined} data-compact={compact || undefined}
-    style={desktop || !paint ? style : { ...paint, ...style }} />;
+  return <div data-deziro-frame={!desktop && trace ? "chamfer" : undefined} {...props}
+    className={classes} data-selected={selected || undefined} data-compact={compact || undefined}
+    style={desktop || !paint ? style : { ...paint, ...trace, ...style }} />;
 }
 
 export function ItemCardContent({ appearance, className = "", ...props }: ContainerProps) {
@@ -70,8 +72,11 @@ export function ItemCardBadges({ appearance, children }: Appearance & { children
   return <div className={appearance === "desktop" ? "item-tags-container" : "deziro-item-card-badges"}>{children}</div>;
 }
 
-export function ItemCardBadge({ appearance, color, children }: Appearance & { color?: string; children?: ReactNode }) {
-  return <span className={appearance === "desktop" ? "tag-chip" : "deziro-item-card-badge"} style={{ background: color }}>{children}</span>;
+export function ItemCardBadge({ appearance, color, foreground, children }: Appearance & {
+  color?: string; foreground?: string; children?: ReactNode;
+}) {
+  return <span className={appearance === "desktop" ? "tag-chip" : "deziro-item-card-badge"}
+    style={{ background: color, color: foreground }}>{children}</span>;
 }
 
 export function ItemCardPlaceholder({ appearance, icon, children }: Appearance & { icon?: ReactNode; children: ReactNode }) {

@@ -19,8 +19,8 @@ The returned form, inputs, cards and toolbar already know their design.
 | Recipe | Automatic desktop treatment in ui-native |
 | --- | --- |
 | `macos` (FlatWhite) and `liquid-glass` | Original desktop shapes, states, panel treatments and window palette, including matching JSON embedded from v0.8.0 |
-| `cove` and `folio` | The shipped Native variants, layers and density |
-| Sci-Fi and custom portable recipes | The portable rules and common desktop layout defaults |
+| `scifi`, `cove` and `folio` | The shipped Native variants, layers and density |
+| Custom portable recipes | The portable rules and common desktop layout defaults |
 
 Detection compares the actual light and dark modes at load time. It ignores
 metadata and key order. Editing either mode keeps your custom recipe in
@@ -32,7 +32,7 @@ The host remains responsible for window creation and system blur.
 ## Install and load
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.8.2
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.8.3
 ```
 
 This example uses an original palette. Pass your own compiled recipe
@@ -95,8 +95,8 @@ The caller owns any work triggered by the value change.
 
 | Optional field | Values | Where it applies |
 | --- | --- | --- |
-| `controls.toggle` | `switch`, `split`, `check` | Form toggle, toggle field and switch face |
-| `controls.toolbar` | `button`, `circle`, `bare` | Header tools, scroll-to-top and ordinary or compact card actions |
+| `controls.toggle` | `switch`, `split`, `check`, `binary` | Form toggle, toggle field and switch face. Binary labels the two positions 0 and 1 |
+| `controls.toolbar` | `button`, `circle`, `bare`, `console` | Header tools, scroll-to-top and ordinary or compact card actions. Console draws a grid and a width-dependent heading mark |
 | `controls.search` | `field`, `capsule`, `underline` | Toolbar, standalone panel and navigation queries |
 | `controls.tabs` | `segment`, `pill`, `line` | Filters, character tabs and segmented form choices |
 | `controls.cards` | `card`, `floating`, `ruled` | Regular and compact item cards and section frames |
@@ -119,14 +119,15 @@ A parent never selects a material or substitutes its colors. Use
 All of these routes implement `desktop.Styles`. Check the
 [license boundaries](../LICENSE.md) before distributing preset data.
 
-## Built-in skins in v0.8.2
+## Built-in skins in v0.8.3
 
-The Native-only [Cove](../design/native-skins/cove.json) and
+The cross-renderer [Sci-Fi](../design/native-skins/scifi.json) and the
+Native-only [Cove](../design/native-skins/cove.json) and
 [Folio](../design/native-skins/folio.json) descriptors compile through the same
 public path as an application skin. Both modules expose `IDs()`, `Read(id)`
 and `ReadSkin(id)` from their respective data packages. The full
 `ui-presets/recipes` catalog includes eight IDs. `ui-native/themes` includes
-the five original designs. For the six cross-renderer presets without
+the five original designs. For the five cross-renderer presets without
 a standalone skin document, `ReadSkin` reports `fs.ErrNotExist`.
 Use `native.Desktop` for any of the eight. For a standalone skin,
 `skin.Appearance(mode)` returns control paint by value for callers
@@ -181,6 +182,7 @@ Colors name roles that exist in **both** compiled palettes.
 | --- | --- | --- |
 | `stroke` | `color`, `widths` in top, right, bottom, left order, each 0–4 | Last matching stroke wins |
 | `corners` | `radii` clockwise from top left, each 0–64 | Last matching corner set wins |
+| `chamfer` | `size` from 1 to 16 and a `color` role for the marks, on `card` and `section` only | Cuts the upper-right and lower-left corners. The last shape (`corners` or `chamfer`) wins. Independent strokes meet halfway along each diagonal |
 | `shadow` | `color`, `x` and `y` from −16 to 16, `blur` from 0 to 32, optional `spread` from −8 to 8 and `inset` boolean | Up to four declarations per target, stacked after the recipe shadow |
 
 Every target accepts `default` (also used when state is omitted).

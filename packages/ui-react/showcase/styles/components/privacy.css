@@ -41,6 +41,24 @@
 .privacy-manual-confirm input { flex: none; margin-top: 4px; }
 .privacy-manual-hint { color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
 .privacy-rule-manager { min-width: 0; scroll-margin-block-start: 12px; }
+.theme-scifi .privacy-rule-manager {
+  font-size: 13px;
+}
+.theme-scifi .privacy-rule-manager .item-label,
+.theme-scifi .privacy-rule-manager .setting-input,
+.theme-scifi .privacy-rule-manager .btn-icon {
+  font-weight: 500;
+}
+.theme-scifi .privacy-rule-manager .privacy-rule-card {
+  padding: 10px 12px;
+}
+.theme-scifi .privacy-rule-manager .btn-icon {
+  --icon-btn-bg: var(--dc-surface-input);
+}
+.theme-scifi .privacy-rule-manager .btn-icon:focus-visible {
+  outline: 2px solid var(--dc-accent);
+  outline-offset: 1px;
+}
 .privacy-rule-grid {
   display: grid;
   grid-template-columns: repeat(var(--settings-columns, 1), minmax(0, 1fr));

@@ -1338,7 +1338,7 @@
         "weight": 400,
         "uppercase": false,
         "opacity": 1,
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "radius": 5.4
       },
       "tagSuggestionOptionActive": {
@@ -1446,7 +1446,7 @@
         "weight": 400,
         "uppercase": false,
         "opacity": 1,
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "radius": 5.4
       },
       "tagSuggestionOptionActive": {

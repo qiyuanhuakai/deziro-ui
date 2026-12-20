@@ -49,11 +49,11 @@
 
 :where(:root[data-deziro-preset-semantic="scifi"]) * {
   scrollbar-width: thin;
-  scrollbar-color: #3f6d95 transparent;
+  scrollbar-color: #385c73 transparent;
 }
 
 :where(:root[data-deziro-preset-semantic="scifi"].dark-mode) * {
-  scrollbar-color: #7fc5df transparent;
+  scrollbar-color: #92b9ce transparent;
 }
 
 :where(:root[data-deziro-preset-semantic="liquid-glass"]) ::-webkit-scrollbar {

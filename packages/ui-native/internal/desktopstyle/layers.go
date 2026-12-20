@@ -57,6 +57,21 @@ func compileLayer(input layerSpec, kit controls.Kit, shadows map[string]int) (la
 	}
 	var role string
 	switch l.kind {
+	case "chamfer":
+		var p struct {
+			Type, Color string
+			Size        float32
+		}
+		if err := decodeStrict(input.Paint, &p); err != nil {
+			return l, err
+		}
+		if l.target != "card" && l.target != "section" {
+			return l, fmt.Errorf("chamfer requires a card or section")
+		}
+		if p.Size < 1 || p.Size > 16 {
+			return l, fmt.Errorf("chamfer size outside 1..16")
+		}
+		role, l.values[0] = p.Color, p.Size
 	case "corners":
 		var p struct {
 			Type  string
@@ -124,12 +139,16 @@ func (s *skinMode) apply(w theme.WidgetStyle, target, pass string) theme.WidgetS
 			continue
 		}
 		switch layer.kind {
+		case "chamfer":
+			w.Chamfer = &theme.Chamfer{Size: layer.values[0], Color: layer.color}
+			w.Radius, w.CornerRadii = 0, nil
 		case "stroke":
 			widths := layer.values
 			w.Border, w.BorderWidths, w.BorderRange = layer.color, &widths, nil
 			w.BorderWidth = 0
 		case "corners":
 			radii := layer.values
+			w.Chamfer = nil
 			w.CornerRadii = &radii
 		case "shadow":
 			w.Shadows = append(w.Shadows, theme.Shadow{Color: layer.color, Values: layer.values, Inset: layer.inset})

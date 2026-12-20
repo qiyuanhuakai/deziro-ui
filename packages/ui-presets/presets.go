@@ -523,6 +523,15 @@ func (p Preset) widgetCatalog() map[string]theme.WidgetStyle {
 // CSSStyles projects a saved stylesheet into the typed renderers.
 // Built-in windows can use recipes/native directly.
 func (p Preset) CSSStyles(host csscompat.Options) csscompat.Styles {
+	if !p.imported {
+		if builtin, ok := skins.Lookup(p.name); ok {
+			styles, err := csscompat.FromSkin(builtin.Skin, p.mode, theme.Select(p.mode), host)
+			if err != nil {
+				panic(err) // Embedded skins are checked in both modes at load time.
+			}
+			return styles
+		}
+	}
 	return csscompat.New(p.colors.Tokens, p.widgetCatalog(), host)
 }
 

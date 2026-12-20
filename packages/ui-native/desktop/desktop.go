@@ -58,7 +58,7 @@ type Styles interface {
 
 // FromRecipe applies the scoped recipe to the host's layout defaults.
 // Shipped FlatWhite and Liquid Glass recipes carry their original desktop
-// treatment. Cove and Folio select their own Native variants automatically.
+// treatment. Sci-Fi, Cove and Folio select their Native skins automatically.
 // Use FromSkin to supply explicit variants or additional layers.
 func FromRecipe(kit controls.Kit, base theme.Tokens, host Options, keyboardFocus func() bool) Styles {
 	return desktopstyle.FromRecipe(kit, base, host).WithCardActionTheme(kit, keyboardFocus)

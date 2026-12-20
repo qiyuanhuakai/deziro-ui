@@ -15,7 +15,7 @@ import (
 )
 
 // Skin returns a Native preset with its own window material and controls.
-// The six compatibility presets continue to use the host's window material.
+// Presets without a skin continue to use the host's window material.
 func Skin(id string) (desktop.Skin, bool) {
 	builtin, ok := skins.Lookup(id)
 	return builtin.Skin, ok

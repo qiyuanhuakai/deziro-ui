@@ -33,7 +33,7 @@ func verifyPackagedRecipe(read func(string) ([]byte, error), id string) {
 			panic(err)
 		}
 		switch id {
-		case "macos", "liquid-glass", "cove", "folio":
+		case "macos", "liquid-glass", "scifi", "cove", "folio":
 			if name, appearance := kit.DesktopPreset(); name != id || appearance != mode {
 				panic("packaged recipe lost its automatic desktop design " + id + " in " + mode)
 			}

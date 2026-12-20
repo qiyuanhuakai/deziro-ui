@@ -32,12 +32,13 @@ if (args.length > 1 || (args.length === 1 && args[0] !== "--check")) {
 const check = args[0] === "--check";
 const source = new URL("../design/theme-recipes/", import.meta.url);
 // A license string alone must never opt a new preset into the Native module.
-const nativeSkins = new Map([["cove.json", "cove"], ["folio.json", "folio"]]);
+// A shared theme can ship a Native skin without forfeiting its React recipe.
+const nativeOnly = new Map([["cove.json", "cove"], ["folio.json", "folio"]]);
+const nativeSkins = new Map([...nativeOnly, ["scifi.json", "scifi"]]);
 const originals = new Map([
   ...nativeSkins,
   ["flatwhite.json", "macos"],
   ["liquid-glass.json", "liquid-glass"],
-  ["scifi.json", "scifi"],
 ]);
 const nativeRecipes = new Map();
 const recipes = new Map();
@@ -51,7 +52,7 @@ for (const name of readdirSync(source).filter(name => name.endsWith(".json")).so
     nativeRecipes.set(compiled.id, compiled);
   }
   // Only the six cross-renderer presets own Web and compatibility catalogs.
-  if (!nativeSkins.has(name)) recipes.set(compiled.id, compiled);
+  if (!nativeOnly.has(name)) recipes.set(compiled.id, compiled);
 }
 if (nativeRecipes.size !== originals.size) throw new Error("Missing original theme descriptor");
 

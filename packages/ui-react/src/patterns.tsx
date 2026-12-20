@@ -1,5 +1,5 @@
 import type { ComponentPropsWithRef, ReactNode } from "react";
-import { useRecipeStyle } from "./recipe.js";
+import { useFrameTrace, useRecipeStyle } from "./recipe.js";
 
 export { VirtualList } from "./virtual-list.js";
 export type { VirtualListContext, VirtualListHandle, VirtualListPage, VirtualListProps } from "./virtual-list.js";
@@ -21,8 +21,10 @@ export type CardProps = ComponentPropsWithRef<"article">;
 
 export function Card({ className, style, ...props }: CardProps) {
   const paint = useRecipeStyle("card");
-  return <article {...props} className={["deziro-card", className].filter(Boolean).join(" ")}
-    style={paint ? { ...paint, ...style } : style} />;
+  const trace = useFrameTrace();
+  return <article data-deziro-frame={trace ? "chamfer" : undefined} {...props}
+    className={["deziro-card", className].filter(Boolean).join(" ")}
+    style={paint ? { ...paint, ...trace, ...style } : style} />;
 }
 
 export { RadialMenu, type RadialBand, type RadialDock, type RadialItem, type RadialMenuProps } from "./radial-menu.js";

@@ -191,6 +191,11 @@ func (k *Form) Section(_ *ui.Context, title string, open *ui.Signal[bool], colum
 		surface := part(k.look.Frame, k.look.ExpandedFrame)
 		return s.Of(s.Margin(surface.MarginTop, 0, surface.MarginBottom, 0), widgetpaint.Attrs(surface))
 	}))
+	if k.look.Frame.Chamfer != nil || k.look.ExpandedFrame.Chamfer != nil {
+		card.MaterialFunc(func() ui.Material {
+			return widgetpaint.FrameMaterial(part(k.look.Frame, k.look.ExpandedFrame), nil, nil, false)
+		})
+	}
 	duration := time.Duration(k.look.TransitionMs) * time.Millisecond
 	if open != nil && duration > 0 {
 		card.Style(ui.Animate(&ui.Transition{Position: true, Size: true, Animation: ui.Animation{Duration: duration}}))

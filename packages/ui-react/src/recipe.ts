@@ -32,6 +32,16 @@ export function backdropFilter(blur: number, opaque: boolean, strength?: number,
   return `blur(${blur}px)${saturate}${opacity}`;
 }
 
+// Frame decoration is local to the exact recipe. Nested scopes and other
+// themes with the same display name cannot inherit it through a selector.
+export function useFrameTrace() {
+  const theme = useContext(RecipeContext);
+  if (!theme?.recipes.card) return;
+  const { frameTrace, frameSignal } = theme.colors;
+  if (typeof frameTrace !== "string" || typeof frameSignal !== "string") return;
+  return { "--deziro-frame-trace": frameTrace, "--deziro-frame-signal": frameSignal };
+}
+
 export function useRecipeStyle(component: RecipeComponent, fallback?: RecipeComponent): CSSProperties | undefined {
   const theme = useContext(RecipeContext);
   if (!theme) return undefined;

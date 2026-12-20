@@ -18,6 +18,7 @@
     "internal/menutree/TestNestedMenuKeepsKeyboardActions",
     "internal/modal/TestBusyModalKeepsFocusAndPresentation",
     "internal/rangecontrol/TestSliderRepaintsFromRetainedValue",
+    "internal/widgetpaint/TestChamferKeepsSideStrokeAndComparablePaint",
     "desktop/TestSkinMaterialFallbackAndAccessibility",
     "desktop/TestSkinRendersIndependentControlsAndCardStates",
     "desktop/TestSkinValidatesBothPalettesAndBoundedLayers",

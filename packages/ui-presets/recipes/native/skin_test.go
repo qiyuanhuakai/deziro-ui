@@ -12,7 +12,7 @@ import (
 )
 
 func TestSkinPresetsReachDesktopControls(t *testing.T) {
-	for _, id := range []string{"cove", "folio"} {
+	for _, id := range []string{"cove", "folio", "scifi"} {
 		skin, ok := native.Skin(id)
 		if !ok {
 			t.Fatal("missing skin", id)
@@ -55,8 +55,17 @@ func TestSkinPresetsReachDesktopControls(t *testing.T) {
 				dialog := native.ScrollDialog(id, mode)
 				accent, _ := kit.PaletteColor("accent")
 				ink, _ := kit.PaletteColor("onAccent")
-				if dialog.Submit.Fill != accent || dialog.Submit.Text != ink || dialog.SubmitDisabled.Fill == accent {
+				if dialog.Submit.Text != ink || dialog.SubmitDisabled.Fill == accent || dialog.SubmitDisabled.Gradient != nil {
 					t.Fatal("submit paint did not follow the primary button recipe")
+				}
+				if id == "scifi" {
+					from, _ := kit.PaletteColor("primaryFrom")
+					to, _ := kit.PaletteColor("primaryTo")
+					if g := dialog.Submit.Gradient; g == nil || g.From != from || g.To != to || g.Angle != 135 {
+						t.Fatal("Sci-Fi submit gradient did not follow the primary button recipe")
+					}
+				} else if dialog.Submit.Fill != accent {
+					t.Fatal("solid submit fill did not follow the primary button recipe")
 				}
 				if id == "cove" {
 					if skin.Material() != "blur" || normal.Fill[3] >= 255 || field.Radius*2 != field.Height || field.Height <= 0 ||
@@ -67,6 +76,21 @@ func TestSkinPresetsReachDesktopControls(t *testing.T) {
 					cards.Frame.CornerRadii[0] = 99
 					if native.Cards(id, mode).Frame.CornerRadii[0] == 99 {
 						t.Fatal("caller mutated a shared card")
+					}
+				} else if id == "scifi" {
+					if skin.Material() != "opaque" || !toolbar.Console || toolbar.Selected.Text != ink ||
+						form.Left.Caption != "0" || form.RightOn.Caption != "1" || form.RightOn.Text != ink ||
+						form.Frame.Chamfer == nil || form.ExpandedFrame.Chamfer == nil || form.ExpandedFrame.Chamfer.Color != accent {
+						t.Fatal("Sci-Fi lost its opaque console, binary switch, active ink or section marks")
+					}
+					if cards.Frame.Chamfer == nil || cards.Frame.Chamfer.Size != 9 || cards.Hover.Chamfer == nil ||
+						cards.Hover.Chamfer.Color != accent || cards.CompactSelected.Chamfer == nil ||
+						cards.CompactSelected.Chamfer.Color == cards.Frame.Chamfer.Color {
+						t.Fatal("Sci-Fi missing regular, hovered or compact selected frame")
+					}
+					cards.Frame.Chamfer.Size = 16
+					if native.Cards(id, mode).Frame.Chamfer.Size != 9 {
+						t.Fatal("changing a frame mutated the shared skin")
 					}
 				} else {
 					if skin.Material() != "opaque" || normal.Fill[3] != 255 || field.Radius != 0 || field.BorderWidths == nil || *field.BorderWidths != [4]float32{0, 0, 2, 0} ||

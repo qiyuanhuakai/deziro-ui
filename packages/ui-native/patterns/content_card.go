@@ -170,6 +170,14 @@ func (k *Cards) paintItemCard(c *ui.Context, card ui.Element, options ContentCar
 			return style.Of(widgetpaint.StateAttrs(widget), layout(widget))
 		}
 		widgetpaint.Paint(card, appearance).Style(layout(appearance))
+		if options.Selected || options.ReadOnly {
+			hoverStyle, pressedStyle = nil, nil
+		}
+		if appearance.Chamfer != nil || hoverStyle != nil && hoverStyle.Chamfer != nil || pressedStyle != nil && pressedStyle.Chamfer != nil {
+			card.MaterialFunc(func() ui.Material {
+				return widgetpaint.FrameMaterial(appearance, hoverStyle, pressedStyle, card.FocusVisible())
+			})
+		}
 		if !options.ReadOnly {
 			tinted := func(strength float32) style.Attr {
 				palette := c.Theme()

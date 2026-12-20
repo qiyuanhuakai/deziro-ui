@@ -6,17 +6,35 @@ import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { compileTheme } from "./compile-theme.mjs";
+import { recipePalette } from "./compile-web-preset-variables.mjs";
 
 const fixture = JSON.parse(readFileSync(new URL("fixtures/theme-author/switchyard.json", import.meta.url), "utf8"));
+
+test("desktop palette aliases resolve per mode and fail on missing or non-color roles", () => {
+  const read = file => JSON.parse(readFileSync(new URL("../" + file, import.meta.url), "utf8"));
+  const recipe = read("packages/ui-react/src/recipes/scifi.json");
+  const { palette } = read("design/web-semantic-appearance.json").scifi;
+  for (const mode of ["light", "dark"]) {
+    const colors = recipePalette(recipe, mode, palette);
+    assert.equal(colors.accent, recipe.modes[mode].colors.accent);
+    assert.equal(colors["text-on-accent"], recipe.modes[mode].colors.onAccent);
+    assert.notEqual(colors.accent, colors["text-on-accent"]);
+  }
+  delete recipe.modes.dark.colors.onAccent;
+  assert.throws(() => recipePalette(recipe, "dark", palette), /palette role for text-on-accent/);
+  recipe.modes.dark.colors.onAccent = "var(--other-scope)";
+  assert.throws(() => recipePalette(recipe, "dark", palette), /palette role for text-on-accent/);
+});
 
 test("eight MyGo recipes, five original recipes and six React recipes keep their license boundaries", () => {
   const native = new URL("../packages/ui-native/themes/", import.meta.url);
   const originals = ["cove", "folio", "liquid-glass", "macos", "scifi"];
-  const skins = ["cove", "folio"];
+  const nativeOnly = ["cove", "folio"];
+  const skins = [...nativeOnly, "scifi"];
   const files = path => readdirSync(new URL("../packages/" + path, import.meta.url)).filter(name => name.endsWith(".json")).sort();
   const all = [...originals, "retro", "mica", "acrylic"].sort();
   assert.deepEqual(files("ui-presets/recipes"), all.map(id => id + ".json"));
-  assert.deepEqual(files("ui-react/src/recipes"), all.filter(id => !skins.includes(id)).map(id => id + ".json"));
+  assert.deepEqual(files("ui-react/src/recipes"), all.filter(id => !nativeOnly.includes(id)).map(id => id + ".json"));
   const license = readFileSync(new URL("../packages/ui-native/LICENSE", import.meta.url), "utf8");
   assert.ok(license.includes("SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only"));
   assert.ok(license.includes("NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS"));
@@ -39,7 +57,8 @@ test("eight MyGo recipes, five original recipes and six React recipes keep their
       for (const dir of ["ui-presets/recipes", "ui-native/themes"]) {
         assert.deepEqual(JSON.parse(readFileSync(new URL(`../packages/${dir}/skins/${id}.json`, import.meta.url))), source);
       }
-    } else {
+    }
+    if (!nativeOnly.includes(id)) {
       paths.push("ui-react/src/recipes");
     }
     if (originals.includes(id)) paths.push("ui-native/themes");

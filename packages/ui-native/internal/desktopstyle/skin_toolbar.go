@@ -93,6 +93,14 @@ func (k Styles) styleToolbar(a *theme.ToolbarAppearance) {
 		a.Filter, a.SelectedFilter = k.tab(a.Filter, false, false), k.tab(a.Filter, true, false)
 		a.Filters.ColumnGap = 6
 	}
+	if s.spec.Controls.Toolbar == "console" {
+		a.Console = true
+		a.Frame.Fill, a.Frame.Text = k.color("background"), k.color("accent")
+		a.Frame.Padding, a.Frame.RowGap = [4]float32{10, 14, 12, 14}, 8
+		a.Title.LetterSpacing, a.Title.Weight = .65, 750
+		a.Filter.Height, a.SelectedFilter.Height = 26+delta, 26+delta
+		a.Filter.Padding, a.SelectedFilter.Padding = [4]float32{0, 8, 0, 8}, [4]float32{0, 8, 0, 8}
+	}
 	for _, q := range []*theme.QueryAppearance{&a.Query, &a.PanelQuery, &a.ContentQuery, &a.RailQuery, &a.PopupQuery} {
 		w := q.Field
 		if k.design == nil {

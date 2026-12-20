@@ -20,6 +20,7 @@ for the exact builds.
 | 0.8.0 | [Native desktop skins](native-skins.md), typed variants, material fallback and bounded layers | Opt in via `desktop.CompileSkin` and `desktop.FromSkin`. The React archive retains the existing portable recipe API. |
 | 0.8.1 | MyGo has eight presets, including Cove and Folio. Standalone Native includes five original recipes. FlatWhite and Liquid Glass automatically apply their desktop styles. React has six recipes. | The [dual licensing option](../LICENSE.md) covers original designs and code. The GPL alternative does not carry the MITNC exclusion. |
 | 0.8.2 | Native backdrop values support live opacity updates. Status badges follow the light or dark control surface on transparent windows. `Form.StatusBadge` binds the recipe's status roles. | MyGo offscreen tests cover material updates, status colors, nested themes and high contrast. The host still controls system effects. |
+| 0.8.3 | Sci-Fi gains a shared light and dark redesign and a Native skin. | Reload embedded Sci-Fi JSON and use matching styles. The ID and theme counts are unchanged. |
 | Historical desktop reports | The specific OS, assistive technology, toolkit and version listed in each report | Use these to identify tested combinations. Repeat a live scenario on the target release before making a new platform claim. |
 
 ## Entry stability

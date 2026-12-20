@@ -155,34 +155,21 @@ body.dark-mode.theme-macos .filter-chip--active {
 
 /* --- Sci-fi: neon-bordered chips with glow --- */
 .theme-scifi .filter-chip {
-  border: 1px solid color-mix(in srgb, var(--border-dark) 60%, transparent);
-  border-radius: 8px;
-  box-shadow: 0 0 6px color-mix(in srgb, var(--accent-color) 12%, transparent);
+  border: 1px solid var(--dc-border);
+  border-radius: 2px;
+  background: var(--dc-surface-raised);
+  color: var(--dc-text-primary);
+  box-shadow: none;
 }
 
 .theme-scifi .filter-chip:hover {
-  box-shadow: 0 0 10px color-mix(in srgb, var(--accent-color) 20%, transparent);
-  border-color: color-mix(in srgb, var(--border-dark) 80%, transparent);
+  background: var(--dc-surface-hover);
+  border-color: var(--dc-border-strong);
 }
 
 .theme-scifi .filter-chip--active {
-  box-shadow: 0 0 12px color-mix(in srgb, var(--accent-color) 28%, transparent),
-    inset 0 0 8px color-mix(in srgb, var(--accent-color) 10%, transparent);
-}
-
-/* Sci-fi light mode */
-body.light-mode.theme-scifi .filter-chip {
-  border: 1px solid rgba(45, 233, 184, 0.3);
-  box-shadow: 0 0 6px rgba(45, 233, 184, 0.1);
-}
-
-body.light-mode.theme-scifi .filter-chip:hover {
-  box-shadow: 0 0 10px rgba(45, 233, 184, 0.18);
-}
-
-body.light-mode.theme-scifi .filter-chip--active {
-  box-shadow: 0 0 12px rgba(45, 233, 184, 0.24),
-    inset 0 0 8px rgba(45, 233, 184, 0.08);
+  background: var(--dc-accent);
+  color: var(--dc-text-on-accent);
 }
 
 /* --- Liquid Glass: glassmorphic translucent chips --- */

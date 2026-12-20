@@ -2,6 +2,18 @@
 
 const paintFunctions = new Set(["calc", "color-mix", "cubic-bezier", "linear-gradient", "rgb", "rgba", "translate", "var"]);
 
+// Resolve desktop aliases against the same compiled role in each mode. A
+// missing role is an author error, never an inherited value from another scope.
+export function recipePalette(recipe, mode, aliases) {
+  return Object.fromEntries(Object.entries(aliases ?? {}).map(([key, role]) => {
+    const value = recipe.modes[mode].colors[role];
+    if (typeof role !== "string" || typeof value !== "string" || !/^#[a-f\d]{6}(?:[a-f\d]{2})?$/.test(value)) {
+      throw new Error(`Invalid ${recipe.id}/${mode} palette role for ${key}: ${role}`);
+    }
+    return [key, value];
+  }));
+}
+
 export function compileWebPresetVariables(appearance, recipes, { family, roles, baseDeclarations }) {
   const { common, dark, presets } = appearance;
   const coveredThemes = new Set();
@@ -24,15 +36,16 @@ export function compileWebPresetVariables(appearance, recipes, { family, roles, 
   }
   if (baseDeclarations) rule(`[${prefix}]`, baseDeclarations);
 
-  for (const { themes, light: presetLight, dark: presetDark } of presets) {
+  for (const { themes, light: presetLight, dark: presetDark, palette } of presets) {
+    if (palette && themes.length !== 1) throw new Error("Recipe aliases require one preset per scope");
     for (const id of themes) {
       if (!recipes.has(id) || coveredThemes.has(id)) throw new Error(`Unexpected Web ${family} preset for ${id}`);
       coveredThemes.add(id);
     }
     const theme = `:is(${themes.map(id => `[${prefix}="${id}"]`).join(", ")})`;
     for (const [selector, paint] of [
-      [theme, { ...common, ...presetLight }],
-      [`${theme}[data-mode="dark"]`, { ...dark, ...presetDark }],
+      [theme, { ...common, ...presetLight, ...recipePalette(recipes.get(themes[0]), "light", palette) }],
+      [`${theme}[data-mode="dark"]`, { ...dark, ...presetDark, ...recipePalette(recipes.get(themes[0]), "dark", palette) }],
     ]) {
       const declarations = Object.fromEntries(Object.entries(paint).map(([role, value]) => {
         if (!roles.has(role)) throw new Error(`Unknown Web ${family} appearance role ${role}`);

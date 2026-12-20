@@ -4,7 +4,7 @@ const builtinNames = ["FlatWhite", "Liquid Glass", "Sci-Fi", "Retro", "Mica", "A
 const tabMetrics = {
   FlatWhite: [31, 2, 9],
   "Liquid Glass": [31, 2, 9],
-  "Sci-Fi": [29, 1, 9],
+  "Sci-Fi": [26, 1, 2],
   Retro: [29, 2, 0],
   Mica: [29, 1, 6],
   Acrylic: [29, 1, 6],
@@ -12,7 +12,7 @@ const tabMetrics = {
 const windowTreatments = {
   FlatWhite: [12, "blur(0px)", false, false],
   "Liquid Glass": [14, "blur(0.8px) opacity(0.14)", false, false],
-  "Sci-Fi": [12, "blur(0px)", true, true],
+  "Sci-Fi": [7, "blur(0px)", true, true],
   Retro: [0, "blur(0px)", false, true],
   Mica: [8, "blur(20px) saturate(1.4)", false, false],
   Acrylic: [8, "blur(40px) saturate(2.2)", false, false],
@@ -427,15 +427,25 @@ export async function verifyReactRecipe(page) {
   await page.keyboard.press("Escape");
 
   await form.getByRole("button", { name: "Use Sci-Fi" }).click();
-  const darkGradient = "linear-gradient(135deg, rgb(62, 213, 255), rgb(58, 187, 255))";
-  const lightGradient = "linear-gradient(135deg, rgb(62, 213, 197), rgb(58, 187, 211))";
+  const darkGradient = "linear-gradient(135deg, rgb(89, 240, 255), rgb(66, 174, 255))";
+  const lightGradient = "linear-gradient(135deg, rgb(0, 118, 134), rgb(7, 76, 172))";
+  const checkFrame = async (face, trace) => {
+    const [corner, ink, surface, hit] = await card.evaluate(node => {
+      const line = getComputedStyle(node, "::before");
+      const fill = getComputedStyle(node, "::after");
+      return [line.clipPath, line.getPropertyValue("--deziro-frame-mark").trim(), fill.backgroundColor, fill.pointerEvents];
+    });
+    assert.match(corner, /^polygon\(/);
+    assert.deepEqual([surface, ink, hit], [face, trace, "none"]);
+  };
+  await checkFrame("rgb(12, 28, 47)", "#3397b6");
   assert.equal(await style(trigger, "background-image"), darkGradient);
   await trigger.hover();
   assert.equal(await style(trigger, "background-image"), darkGradient);
-  assert.equal(await style(trigger, "border-top-color"), "rgb(103, 239, 255)");
+  assert.equal(await style(trigger, "border-top-color"), "rgb(123, 234, 255)");
   await disabled.hover();
   assert.equal(await style(disabled, "background-image"), "none");
-  assert.equal(await style(disabled, "background-color"), "rgb(24, 39, 80)");
+  assert.equal(await style(disabled, "background-color"), "rgb(19, 38, 56)");
   await editor.hover();
   assert.equal(await style(editor, "background-image"), "none");
   await page.mouse.down();
@@ -445,20 +455,22 @@ export async function verifyReactRecipe(page) {
   assert.equal(await style(editor, "background-image"), "none");
   await form.getByRole("button", { name: "Switch mode" }).click();
   assert.equal(await style(trigger, "background-image"), lightGradient);
+  await checkFrame("rgb(249, 253, 255)", "#358ca8");
   assert.equal(await style(field, "border-top-color"), "rgb(176, 37, 54)");
   await editor.click();
-  assert.equal(await style(dialog, "border-radius"), "14px");
+  assert.equal(await style(dialog, "border-radius"), "3px");
   await direction.click();
   const selectedOption = list.getByRole("option", { name: "West" });
   await list.getByRole("option", { name: "North" }).hover();
   assert.match(await style(selectedOption, "background-image"), /^linear-gradient\(135deg,/);
   await selectedOption.hover();
   assert.equal(await style(selectedOption, "background-image"), "none");
-  assert.equal(await style(selectedOption, "color"), "rgb(10, 39, 70)");
+  assert.equal(await style(selectedOption, "color"), "rgb(11, 37, 64)");
   await page.keyboard.press("Escape");
   await page.keyboard.press("Escape");
 
   await form.getByRole("button", { name: "Use Retro" }).click();
+  assert.equal(await card.getAttribute("data-deziro-frame"), null);
   await page.mouse.move(0, 0);
   assert.equal(await style(trigger, "border-width"), "2px");
   assert.equal(await style(trigger, "border-radius"), "0px");

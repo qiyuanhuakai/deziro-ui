@@ -137,6 +137,22 @@ function publishingIO(version, source, dir, files) {
     tag_name: version, target_commitish: source, name: "Deziro UI " + version,
     draft: true, prerelease, make_latest: "false",
     body: "Verified React archive and separately versioned Native and preset modules. See release-candidate.json for the exact source and verification run.\n\n" +
+      (version === "v0.8.3" ? [
+        "## 科幻主题重绘",
+        "",
+        "- 浅色采用冰蓝底和深青选中色，深色采用藏蓝底和亮青选中色。React 与 MyGo Native 共享配色、网格顶栏和切角卡片。",
+        "- MyGo 新增 0/1 开关、控制台顶栏和带状态刻度的切角绘制层。普通与紧凑卡片都保留悬浮和选中反馈。",
+        "- 主题 ID 仍为 `scifi`。使用内嵌副本的项目请同步更新配方。React 使用新版 `styles/core.css`，Go 使用同版本的 Native 和预设模块。",
+        "",
+        "## Sci-Fi redesign",
+        "",
+        "- React and MyGo Native share a cool light palette, a navy and cyan dark palette, a gridded header and chamfered cards.",
+        "- Native skins can use the `binary` toggle, `console` toolbar and `chamfer` layer on cards and sections. The shipped Sci-Fi recipe selects these automatically.",
+        "- Keep the `scifi` ID. Refresh embedded recipes, load the matching React core stylesheet and keep both Go modules on v0.8.3 when using presets.",
+        "",
+        "[Native guide](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.8.3/docs/native-skins.md) · [React guide](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.8.3/packages/ui-react/README.md)",
+        "", "",
+      ].join("\n") : "") +
       (version === "v0.8.2" ? [
         "## MyGo Native 修复",
         "",

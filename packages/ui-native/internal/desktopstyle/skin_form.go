@@ -53,7 +53,7 @@ func (k Styles) styleForm(a *theme.FormAppearance) {
 		a.CommandHover = k.recipe.DesktopButton(a.CommandHover, true)
 		a.CommandDisabled = k.recipe.DesktopPaint("button", a.CommandDisabled, controls.DesktopState{Disabled: true})
 	}
-	if k.design == nil || s.spec.Controls.Toggle == "split" || s.spec.Controls.Toggle == "check" {
+	if k.design == nil || s.spec.Controls.Toggle != "" && s.spec.Controls.Toggle != "switch" {
 		k.styleToggle(a)
 	}
 }
@@ -69,6 +69,18 @@ func (k Styles) styleToggle(a *theme.FormAppearance) {
 		return theme.WidgetStyle{Caption: caption, Left: x, Top: y, Width: size, Height: size, Text: ink, Size: size * .67, Weight: 700, Opacity: 1, Font: a.Label.Font}
 	}
 	switch k.skin.spec.Controls.Toggle {
+	case "binary":
+		a.Switch.Width, a.Switch.Height = 50, 24
+		a.Track = track(50, 24, 3, k.color("surface"))
+		a.Track.Border, a.Track.BorderWidth = k.color("border"), 1
+		a.TrackOn = a.Track
+		a.TrackOn.Border, a.TrackOn.Fill = accent, k.color("selected")
+		a.Thumb = track(21, 18, 1, muted)
+		a.Thumb.Left, a.Thumb.Top = 2, 2
+		a.ThumbOn = a.Thumb
+		a.ThumbOn.Left, a.ThumbOn.Fill = 25, accent
+		a.Left, a.LeftOn = label("0", 3, 2, 18, onAccent), label("0", 3, 2, 18, muted)
+		a.Right, a.RightOn = label("1", 27, 2, 18, muted), label("1", 27, 2, 18, onAccent)
 	case "check":
 		a.Switch.Width, a.Switch.Height = 24, 24
 		a.Track = track(24, 24, 4, k.color("surface"))

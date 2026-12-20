@@ -27,7 +27,7 @@ var catalog = func() map[string]func() Builtin {
 	return loaders
 }()
 
-// Lookup distinguishes standalone skins from the six compatibility catalogs.
+// Lookup checks for a self-contained skin before using a compatibility catalog.
 func Lookup(id string) (Builtin, bool) {
 	if get := catalog[id]; get != nil {
 		return get(), true

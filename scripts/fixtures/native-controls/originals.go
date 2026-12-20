@@ -18,7 +18,7 @@ func main() {
 	if !slices.Equal(themes.IDs(), []string{"cove", "folio", "liquid-glass", "macos", "scifi"}) {
 		panic("unexpected standalone recipe set")
 	}
-	if !slices.Equal(themes.SkinIDs(), []string{"cove", "folio"}) {
+	if !slices.Equal(themes.SkinIDs(), []string{"cove", "folio", "scifi"}) {
 		panic("unexpected Native descriptors")
 	}
 	for _, id := range themes.IDs() {

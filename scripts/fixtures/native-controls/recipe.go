@@ -427,8 +427,8 @@ func verifySciFiGradient() {
 	checkGradient("hovered primary", primary, false)
 	view.MoveTo(ui.Point{X: disabled.X + disabled.W/2, Y: disabled.Y + disabled.H/2})
 	// Disabled paint already defines its own fill and text. A second layer
-	// of automatic dimming would turn the authored #deefff into #eef7ff.
-	if start, end := sample(disabled); start != end || start != rgb("#deefff") {
+	// of automatic dimming would wash out the authored icy surface.
+	if start, end := sample(disabled); start != end || start != rgb("#e1edf4") {
 		panic(fmt.Sprintf("disabled Sci-Fi button drew %v to %v", start, end))
 	}
 	x, y := regular.X+regular.W/2, regular.Y+regular.H/2

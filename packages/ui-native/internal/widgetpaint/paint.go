@@ -87,6 +87,10 @@ func State(state func(...s.Attr) s.Attr, style theme.WidgetStyle, extras ...s.At
 func Attrs(style theme.WidgetStyle) s.Attr {
 	style = Live(style)
 	borderWidth, border := style.BorderWidth, style.Border
+	if style.Chamfer != nil {
+		// Reserve the same inset. The frame material strokes the cut path.
+		border = [4]uint8{}
+	}
 	if outline := style.Outline; outline != nil && style.BorderWidths == nil && outline.Width > borderWidth {
 		// A CSS inset outline covers the outer edge without adding to the box size.
 		for i := range style.Padding {

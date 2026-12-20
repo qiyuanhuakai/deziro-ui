@@ -231,10 +231,10 @@
   },
   "scifi": {
     "light": {
-      "Background": "#f5faff",
+      "Background": "#e6f1f9",
       "Panel": "#ffffff",
-      "Text": "#0a2746",
-      "Muted": "#3f6d95",
+      "Text": "#0b2540",
+      "Muted": "#385c73",
       "Accent": "#087d66",
       "Selected": "#d4f8ed",
       "Border": "#a6c9d5",
@@ -252,11 +252,11 @@
       "EmphasisWeight": 600
     },
     "dark": {
-      "Background": "#080e1e",
+      "Background": "#050f1d",
       "Panel": "#091023",
-      "Text": "#dcfbff",
+      "Text": "#e1f6ff",
       "Muted": "#a1d8ec",
-      "Accent": "#2de9ff",
+      "Accent": "#44e5ff",
       "Selected": "#123647",
       "Border": "#33576f",
       "Radius": 8,

@@ -2525,7 +2525,7 @@
       },
       "ConfirmationTitle": {
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "size": 18,
         "weight": 800,
         "letterSpacing": 0.5,
@@ -2535,7 +2535,7 @@
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "weight": 400,
         "uppercase": false,
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "size": 14,
         "lineHeight": 1.6
       },
@@ -2546,7 +2546,7 @@
         "borderWidth": 1,
         "radius": 10,
         "padding": [10, 24, 10, 24],
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "weight": 700,
         "uppercase": true,
         "height": 41,
@@ -2592,7 +2592,7 @@
       },
       "EditorTitle": {
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "size": 15,
         "weight": 800,
         "letterSpacing": 0.5,
@@ -2615,7 +2615,7 @@
       "CloseIcon": {
         "height": 18,
         "width": 10,
-        "text": [10, 39, 70, 255]
+        "text": [11, 37, 64, 255]
       },
       "Field": {
         "rowGap": 7,
@@ -2626,7 +2626,7 @@
         "size": 12,
         "weight": 400,
         "uppercase": false,
-        "text": [10, 39, 70, 255]
+        "text": [11, 37, 64, 255]
       },
       "Input": {
         "padding": [8, 8, 8, 8],
@@ -2637,7 +2637,7 @@
         "uppercase": false,
         "borderWidth": 1,
         "radius": 10,
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "height": 37,
         "fill": [255, 255, 255, 217],
         "border": [104, 239, 204, 255],
@@ -2656,7 +2656,7 @@
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "weight": 400,
         "uppercase": false,
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "size": 13,
         "lineHeight": 1.6,
         "marginBottom": 16
@@ -2671,7 +2671,7 @@
         "borderWidth": 1,
         "radius": 10,
         "padding": [7, 12, 7, 12],
-        "text": [10, 39, 70, 255],
+        "text": [11, 37, 64, 255],
         "weight": 700,
         "uppercase": true,
         "height": 32,
@@ -2720,7 +2720,7 @@
       },
       "ConfirmationTitle": {
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "size": 18,
         "weight": 800,
         "letterSpacing": 0.5,
@@ -2730,7 +2730,7 @@
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "weight": 400,
         "uppercase": false,
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "size": 14,
         "lineHeight": 1.6
       },
@@ -2741,7 +2741,7 @@
         "borderWidth": 1,
         "radius": 10,
         "padding": [10, 24, 10, 24],
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "weight": 700,
         "uppercase": true,
         "height": 41,
@@ -2787,7 +2787,7 @@
       },
       "EditorTitle": {
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "size": 15,
         "weight": 800,
         "letterSpacing": 0.5,
@@ -2810,7 +2810,7 @@
       "CloseIcon": {
         "height": 18,
         "width": 10,
-        "text": [220, 251, 255, 255]
+        "text": [225, 246, 255, 255]
       },
       "Field": {
         "rowGap": 7,
@@ -2821,7 +2821,7 @@
         "size": 12,
         "weight": 400,
         "uppercase": false,
-        "text": [220, 251, 255, 255]
+        "text": [225, 246, 255, 255]
       },
       "Input": {
         "padding": [8, 8, 8, 8],
@@ -2832,7 +2832,7 @@
         "uppercase": false,
         "borderWidth": 1,
         "radius": 10,
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "height": 37,
         "fill": [9, 16, 34, 207],
         "border": [104, 239, 255, 255],
@@ -2851,7 +2851,7 @@
         "font": "Orbitron, Rajdhani, Segoe UI Variable Text, Segoe UI, Noto Sans, Noto Sans CJK SC, sans-serif",
         "weight": 400,
         "uppercase": false,
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "size": 13,
         "lineHeight": 1.6,
         "marginBottom": 16
@@ -2866,7 +2866,7 @@
         "borderWidth": 1,
         "radius": 10,
         "padding": [7, 12, 7, 12],
-        "text": [220, 251, 255, 255],
+        "text": [225, 246, 255, 255],
         "weight": 700,
         "uppercase": true,
         "height": 32,

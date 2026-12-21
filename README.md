@@ -52,7 +52,7 @@ v0.8.2 修复了动态调整窗口透明度或恢复上次设置时的崩溃，�
 ### React WebView
 
 ```sh
-pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.8.3/deziro-ui-react-0.8.3.tgz
+pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.8.4/deziro-ui-react-0.8.4.tgz
 ```
 
 ```tsx
@@ -73,7 +73,7 @@ export function ProjectActions({ onSave }: { onSave: () => void }) {
 ### MyGo Native
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls@v0.8.3
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls@v0.8.4
 ```
 
 ```go
@@ -102,10 +102,12 @@ func projectField() {
 使用完整的主题合集时，额外安装预设模块。
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.8.3
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.8.4
 ```
 
 ## 主题
+
+v0.8.4 更新了澄湾。普通卡片、紧凑卡片和窗口共用 16 DIP 圆角，置顶标记向内收。`blur` 材质为自定义背景图加入柔光扩散。宿主提供窗后合成时，请沿窗口圆角裁切，并关闭额外的系统描边和底色。详见[窗口合成指南](docs/native-skins.md#window-composition)。
 
 v0.8.3 重新设计了科幻主题。浅色使用冰蓝底和深青色控件，深色使用藏蓝底和亮青色控件。网格顶栏、切角卡片和选中刻度由组件绘制。已有项目继续使用 `scifi`，重新加载新版配方即可。
 

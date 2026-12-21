@@ -137,6 +137,22 @@ function publishingIO(version, source, dir, files) {
     tag_name: version, target_commitish: source, name: "Deziro UI " + version,
     draft: true, prerelease, make_latest: "false",
     body: "Verified React archive and separately versioned Native and preset modules. See release-candidate.json for the exact source and verification run.\n\n" +
+      (version === "v0.8.4" ? [
+        "## 澄湾与窗口材质",
+        "",
+        "- 普通与紧凑卡片的四角和窗口共用 16 DIP 半径。选中边框四边等宽，紧凑卡片的置顶标记向内收。",
+        "- MyGo Native 的 `blur` 材质为窗口内的背景图加入高斯预滤波和五点扩散。宿主提供窗后合成时，请按窗口配方裁切底层，由主题绘制高光和底色。",
+        "- 内嵌澄湾的应用请同步更新配方和皮肤。两个 Go 模块均使用 v0.8.4。React 包同步发布，六套内置主题保持不变。",
+        "",
+        "## Cove and window materials",
+        "",
+        "- Cove windows and cards share a 16 DIP radius. Both card densities use an even selection outline, and the compact pin marker sits inside the curved edge.",
+        "- Native `blur` skins apply a Gaussian prefilter and five-sample diffusion to in-window artwork. Clip the host underlay to the window recipe and let the skin supply the tint.",
+        "- Refresh embedded Cove recipes and skins. Use v0.8.4 for both Go modules. The React archive keeps the same six built-in themes.",
+        "",
+        "[Window composition](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.8.4/docs/native-skins.md#window-composition)",
+        "", "",
+      ].join("\n") : "") +
       (version === "v0.8.3" ? [
         "## 科幻主题重绘",
         "",

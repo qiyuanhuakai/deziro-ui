@@ -32,7 +32,7 @@ The host remains responsible for window creation and system blur.
 ## Install and load
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.8.3
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.8.4
 ```
 
 This example uses an original palette. Pass your own compiled recipe
@@ -118,7 +118,7 @@ A parent never selects a material or substitutes its colors. Use
 All of these routes implement `desktop.Styles`. Check the
 [license boundaries](../LICENSE.md) before distributing preset data.
 
-## Built-in skins in v0.8.3
+## Built-in skins in v0.8.4
 
 The cross-renderer [Sci-Fi](../design/native-skins/scifi.json) and the
 Native-only [Cove](../design/native-skins/cove.json) and

@@ -1,15 +1,15 @@
 # Deziro UI theme presets
 
-Version 0.8.3 provides eight MyGo themes in light and dark modes. Six
+Version 0.8.4 provides eight MyGo themes in light and dark modes. Six
 are shared with React. Cove and Folio are Native designs.
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.8.3
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.8.4
 ```
 
 | Name | ID | Materials and controls |
 | --- | --- | --- |
-| Cove | `cove` | Frosted background with opaque fallback, capsule search, circular buttons, split switches and raised cards |
+| Cove | `cove` | Diffused background with opaque fallback, capsule search, circular buttons, split switches and raised cards with a uniform 16 DIP radius |
 | Folio | `folio` | Solid paper, underlined search, bare tools, square checkboxes and ruled rows |
 | Sci-Fi | `scifi` | Opaque console with a gridded header, chamfered frames, selection marks and binary switches |
 | FlatWhite, Liquid Glass | `macos`, `liquid-glass` | Original palettes and their existing detailed desktop appearances |

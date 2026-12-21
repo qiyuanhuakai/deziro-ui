@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/recipes"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/recipes/native"
 )
@@ -70,11 +71,19 @@ func TestSkinPresetsReachDesktopControls(t *testing.T) {
 				if id == "cove" {
 					if skin.Material() != "blur" || normal.Fill[3] >= 255 || field.Radius*2 != field.Height || field.Height <= 0 ||
 						form.Switch.Width <= form.Switch.Height || dialog.Panel.Radius != 19 || dialog.Panel.BackdropBlur == 0 ||
-						cards.Frame.CornerRadii == nil || cards.Frame.Gradient == nil {
+						cards.Frame.Gradient == nil || normal.Radius != 16 || cards.Marker.Margin[3] <= 0 {
 						t.Fatal("Cove lost its translucent window, capsule, split toggle, dialog or floating card")
 					}
-					cards.Frame.CornerRadii[0] = 99
-					if native.Cards(id, mode).Frame.CornerRadii[0] == 99 {
+					for i, frame := range []theme.WidgetStyle{
+						cards.Frame, *cards.Hover, *cards.Pressed, cards.Selected,
+						cards.Compact, *cards.CompactHover, *cards.CompactPressed, *cards.CompactSelected,
+					} {
+						if frame.Radius != normal.Radius || frame.CornerRadii != nil || frame.BorderWidths != nil || frame.BorderWidth != 1 {
+							t.Fatalf("Cove frame %d should share the window contour, got radius %g, border %g", i, frame.Radius, frame.BorderWidth)
+						}
+					}
+					cards.Frame.Gradient.Angle = 99
+					if native.Cards(id, mode).Frame.Gradient.Angle == 99 {
 						t.Fatal("caller mutated a shared card")
 					}
 				} else if id == "scifi" {

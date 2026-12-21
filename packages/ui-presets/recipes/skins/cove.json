@@ -12,45 +12,6 @@
   "layers": [
     {
       "target": "card",
-      "paint": {
-        "type": "corners",
-        "radii": [
-          18,
-          18,
-          18,
-          6
-        ]
-      }
-    },
-    {
-      "target": "card",
-      "paint": {
-        "type": "stroke",
-        "color": "edge",
-        "widths": [
-          1,
-          1,
-          1,
-          1
-        ]
-      }
-    },
-    {
-      "target": "card",
-      "state": "selected",
-      "paint": {
-        "type": "stroke",
-        "color": "accent",
-        "widths": [
-          1,
-          1,
-          1,
-          3
-        ]
-      }
-    },
-    {
-      "target": "card",
       "state": "hover",
       "paint": {
         "type": "shadow",

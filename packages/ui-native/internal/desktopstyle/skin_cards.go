@@ -95,6 +95,12 @@ func (k Styles) styleCards(a *theme.CardAppearance) {
 	normal, selected, hover, pressed := states(a.Compact, true)
 	a.Compact, a.CompactSelected, a.CompactHover, a.CompactPressed = normal, &selected, hover, pressed
 	a.Marker.Fill = k.color("accent")
+	if s.spec.Controls.Cards == "floating" {
+		// Keep the compact pin inside the rounded edge, even in very short rows.
+		inset := min(8, a.Compact.Radius/2)
+		a.Marker.Margin = [4]float32{inset, 0, inset, inset / 2}
+		a.Marker.Radius = a.Marker.Width / 2
+	}
 	a.Meta.Height, a.Meta.MarginBottom = 26, 4
 	if k.monospaceFont == "" {
 		a.Content.Font, a.CompactContent.Font = a.Heading.Font, a.Heading.Font

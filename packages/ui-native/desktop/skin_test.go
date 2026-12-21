@@ -141,6 +141,51 @@ func TestSkinMaterialFallbackAndAccessibility(t *testing.T) {
 	}
 }
 
+func TestBlurDiffusesArtworkOnlyInsideTheRoundedSurface(t *testing.T) {
+	skin, err := desktop.CompileSkin(sample(t), []byte(`{"material":"blur"}`), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	paint, err := skin.Backdrop("light", false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// An opacity of zero removes the wash, leaving only the filtered image.
+	paint.Opacity, paint.OverImage = 0, true
+	view := ui.NewTester(func() {
+		ui.Row().Style(style.Width(160), style.Height(96), style.Gap(0)).Children(func() {
+			for _, fill := range []style.Color{style.RGB(0, 0, 0), style.RGB(255, 255, 255)} {
+				ui.Box().Style(style.Width(80), style.Height(96), style.Background(fill))
+			}
+			ui.Box().Style(style.Position(style.Absolute), style.Left(8), style.Top(8),
+				style.Width(144), style.Height(80), style.Radius(16)).Material(paint)
+		})
+	}, 160, 96)
+	frame := view.Image()
+	left, right := frame.RGBAAt(75, 48), frame.RGBAAt(84, 48)
+	if left.R < 10 || right.R > 245 || left.R >= right.R || left.A != 255 || right.A != 255 {
+		t.Fatalf("expected a smooth transition over the artwork, got %v / %v", left, right)
+	}
+	if frame.RGBAAt(79, 3).R != 0 || frame.RGBAAt(80, 3).R != 255 {
+		t.Fatal("the material changed pixels outside its bounds")
+	}
+	view.SetPreferences(ui.Preferences{ReduceTransparency: true})
+	view.Frame()
+	frame = view.Image()
+	if frame.RGBAAt(80, 48) != (color.RGBA{214, 234, 240, 255}) {
+		t.Fatal("reduced transparency did not select the opaque recipe")
+	}
+	if frame.RGBAAt(9, 9).R != 0 || frame.RGBAAt(150, 9).R != 255 ||
+		frame.RGBAAt(9, 86).R != 0 || frame.RGBAAt(150, 86).R != 255 {
+		t.Fatal("the opaque fallback extended beyond one of the four corners")
+	}
+	view.SetPreferences(ui.Preferences{HighContrast: true})
+	view.Frame()
+	if view.Image().RGBAAt(80, 48) != (color.RGBA{255, 255, 255, 255}) {
+		t.Fatal("high contrast did not disable diffusion")
+	}
+}
+
 func TestBackdropMaterialFuncComparesLiveCopies(t *testing.T) {
 	skin, err := desktop.CompileSkin(sample(t), []byte(`{"material":"blur"}`), nil)
 	if err != nil {

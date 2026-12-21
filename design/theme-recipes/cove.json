@@ -79,7 +79,7 @@
     },
     "lengths": {
       "radius": {"value": 16, "unit": "dip"},
-      "blur": {"value": 24, "unit": "dip"},
+      "blur": {"value": 15, "unit": "dip"},
       "borderWidth": {"value": 1, "unit": "dip"},
       "controlHeight": {"value": 34, "unit": "dip"},
       "controlPadding": {"value": 14, "unit": "dip"},
@@ -89,9 +89,7 @@
       "buttonRadius": {"value": 16, "unit": "dip"},
       "primaryButtonRadius": {"value": 16, "unit": "dip"},
       "fieldRadius": {"value": 13, "unit": "dip"},
-      "cardRadius": {"value": 17, "unit": "dip"},
       "tabRadius": {"value": 16, "unit": "dip"},
-      "windowRadius": {"value": 22, "unit": "dip"},
       "dialogRadius": {"value": 19, "unit": "dip"},
       "menuRadius": {"value": 19, "unit": "dip"},
       "menuItemRadius": {"value": 10, "unit": "dip"}
@@ -221,7 +219,7 @@
         },
         "text": "text",
         "border": "edge",
-        "radius": "cardRadius"
+        "radius": "radius"
       },
       "hover": {
         "fill": "hover",
@@ -269,10 +267,10 @@
         "fill": "background",
         "text": "text",
         "border": "edge",
-        "radius": "windowRadius",
+        "radius": "radius",
         "opaqueFill": "paper",
         "backdropBlur": "blur",
-        "backdropSaturation": 1.16
+        "backdropSaturation": 1.06
       }
     },
     "dialog": {

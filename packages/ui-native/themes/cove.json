@@ -25,7 +25,7 @@
         "warning": "#8a500e",
         "danger": "#b6283f",
         "radius": 16,
-        "blur": 24,
+        "blur": 15,
         "borderWidth": 1,
         "controlHeight": 34,
         "controlPadding": 14,
@@ -203,7 +203,7 @@
               "blur": 22,
               "color": "shade"
             },
-            "backdropBlur": 24,
+            "backdropBlur": 15,
             "opaqueFill": "surface",
             "backdropSaturation": 1.16,
             "typography": {
@@ -224,7 +224,7 @@
               "blur": 22,
               "color": "shade"
             },
-            "backdropBlur": 24,
+            "backdropBlur": 15,
             "opaqueFill": "surface",
             "backdropSaturation": 1.16
           }
@@ -268,7 +268,7 @@
               "to": "cardLight",
               "angle": 134
             },
-            "radius": 17,
+            "radius": 16,
             "shadow": {
               "x": 0,
               "y": 2,
@@ -294,10 +294,10 @@
             "fill": "background",
             "text": "text",
             "border": "edge",
-            "radius": 22,
-            "backdropBlur": 24,
+            "radius": 16,
+            "backdropBlur": 15,
             "opaqueFill": "paper",
-            "backdropSaturation": 1.16
+            "backdropSaturation": 1.06
           }
         }
       }
@@ -320,7 +320,7 @@
         "warning": "#ffd27f",
         "danger": "#ff928a",
         "radius": 16,
-        "blur": 24,
+        "blur": 15,
         "borderWidth": 1,
         "controlHeight": 34,
         "controlPadding": 14,
@@ -498,7 +498,7 @@
               "blur": 22,
               "color": "shade"
             },
-            "backdropBlur": 24,
+            "backdropBlur": 15,
             "opaqueFill": "surface",
             "backdropSaturation": 1.16,
             "typography": {
@@ -519,7 +519,7 @@
               "blur": 22,
               "color": "shade"
             },
-            "backdropBlur": 24,
+            "backdropBlur": 15,
             "opaqueFill": "surface",
             "backdropSaturation": 1.16
           }
@@ -563,7 +563,7 @@
               "to": "cardLight",
               "angle": 134
             },
-            "radius": 17,
+            "radius": 16,
             "shadow": {
               "x": 0,
               "y": 2,
@@ -589,10 +589,10 @@
             "fill": "background",
             "text": "text",
             "border": "edge",
-            "radius": 22,
-            "backdropBlur": 24,
+            "radius": 16,
+            "backdropBlur": 15,
             "opaqueFill": "paper",
-            "backdropSaturation": 1.16
+            "backdropSaturation": 1.06
           }
         }
       }

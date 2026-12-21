@@ -88,7 +88,9 @@ func (k *Cards) ItemCard(c *ui.Context, options ContentCardOptions) ui.Element {
 			view.Overlay = func(card ui.Element, width float32) {
 				if options.Marked {
 					mark := k.look.Marker
-					widgetpaint.Paint(ui.Box().Style(style.Position(style.Absolute), style.Left(0), style.Top(0), style.Bottom(0), style.Width(mark.Width)).PassThrough(true), mark)
+					widgetpaint.Paint(ui.Box().Style(style.Position(style.Absolute),
+						style.Left(mark.Margin[3]), style.Top(mark.Margin[0]), style.Bottom(mark.Margin[2]),
+						style.Width(mark.Width)).PassThrough(true), mark)
 				}
 				if len(options.Badges) != 0 {
 					k.ItemCardBadges(c, options.Badges, options.BadgeSize, true,

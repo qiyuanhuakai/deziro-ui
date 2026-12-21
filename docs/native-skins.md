@@ -77,8 +77,7 @@ func bind(skin desktop.Skin, mode string) (desktop.Styles, error) {
     "cards": "floating"
   },
   "layers": [
-    {"target":"card","paint":{"type":"corners","radii":[16,16,16,4]}},
-    {"target":"card","state":"selected","paint":{"type":"stroke","color":"accent","widths":[0,0,0,3]}},
+    {"target":"card","state":"selected","paint":{"type":"stroke","color":"accent","widths":[1,1,1,1]}},
     {"target":"search","paint":{"type":"shadow","color":"border","x":0,"y":2,"blur":4}}
   ]
 }
@@ -135,23 +134,35 @@ building custom compositions. Keep interactive state in the mounted view.
 
 ## Window composition
 
-`material` is required. The host maps `skin.Material()` to an available
-system effect for `blur`, `mica` or `liquid-glass`. An `opaque` window
-requires no compositor. A theme does not grant access to the desktop.
+`material` is required. The host can use system effects for `mica` and
+`liquid-glass`. An `opaque` window requires no compositor. For `blur`,
+supply a plain, softened underlay beneath the canvas when available.
+The host must clip it to the window recipe's radius, converted from DIPs
+at the current display scale. Disable any second system frame or tint.
+The compatibility palette is independent of this choice. A theme does
+not grant access to the desktop.
 
 1. Call `skin.Backdrop(mode, systemAvailable)` and check the error.
 2. Bind the result with `element.Material(backdrop)`. To react to changes,
    return a copy from `element.MaterialFunc`. Set `Opacity` to a percentage
    from 0 to 100. It scales the tint alpha. Set `OverImage` only when
    artwork has already been painted behind this element in the same window.
-3. System backdrops receive the authored tint. In-window artwork can use
-   the authored blur, strength and saturation. A missing compositor with no
+3. On a `blur` surface, the renderer casts a soft highlight and a subtle
+   accent tint across the fill. An explicit window gradient takes priority.
+   In-window artwork receives a Gaussian prefilter and a five-sample
+   diffusion pass using the authored blur, strength and saturation.
+   The controls above the material stay sharp. A missing compositor with no
    artwork, reduced transparency or an opaque skin selects the solid window
    fallback. Set the window recipe's `opaqueFill` to a solid role.
    High contrast selects a solid black or white window.
 4. Use `skin.Window(mode, composited)` for the resolved fill, radius and
    border if the host draws its own chrome. The host controls shadow,
    clipping, native corners and the window border.
+
+Cove uses one 16 DIP radius token for its window and cards. Both
+ordinary and compact cards inherit that radius for every state. Omit a
+`corners` layer to let the card recipe control all four corners. A host
+can reuse the window recipe for a pinned preview or a list popover.
 
 MyGo compares consecutive material values. From v0.8.2, the backdrop holds
 only comparable paint data. It can be copied by value and returned directly.

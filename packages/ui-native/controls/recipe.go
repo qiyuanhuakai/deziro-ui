@@ -172,10 +172,10 @@ func ReadCompiledTheme(input io.Reader) (CompiledTheme, error) {
 		}
 		kits[mode] = kit
 	}
-	if matchesDesktopRecipe(data.ID, data.Modes) {
+	if original := matchingDesktopRecipe(data.Modes); original != "" {
 		for mode, kit := range kits {
-			kit.recipes.desktopID, kit.recipes.mode = data.ID, mode
-			if design := desktoprecipe.Resolve(data.ID, mode, ""); design != nil {
+			kit.recipes.desktopID, kit.recipes.mode = original, mode
+			if design := desktoprecipe.Resolve(original, mode, ""); design != nil {
 				// The original window selects its first family. Components and
 				// nested scopes inherit the complete fallback stack.
 				kit.recipes.windowFont, _, _ = strings.Cut(kit.appearance.Font, ", ")

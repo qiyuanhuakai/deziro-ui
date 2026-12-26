@@ -71,6 +71,11 @@ func (d Design) Inputs(a *theme.InputsAppearance) {
 	number := text.Clone()
 	if d.Glass {
 		number = d.query().Field
+		// Preserve the editable stop list in the public numeric-field API,
+		// including inputs whose opacity follows the standard 65% curve.
+		if r := number.FillRange; r != nil && len(r.Stops) == 0 {
+			r.Stops = []theme.ColorStop{{Percent: 0, RGBA: r.Clear}, {Percent: 65, RGBA: number.Fill}, {Percent: 100, RGBA: r.Full}}
+		}
 		number.Size, number.Weight = 12, 400
 	} else {
 		number.Shadows = []theme.Shadow{inset(rgb("#0000000f"), 2, 2, 0, 0)}

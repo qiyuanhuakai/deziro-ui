@@ -101,7 +101,7 @@ func (k Styles) desktopOpacity() func() int {
 // FromRecipe never constructs a selector catalog.
 func FromRecipe(kit controls.Kit, base theme.Tokens, host Options) Styles {
 	id, mode := kit.DesktopPreset()
-	if id != "" && !desktoprecipe.HasDesign(id) {
+	if id != "" {
 		if skin, ok := builtinSkins()[id]; ok {
 			return skin.bind(kit, mode, base, host)
 		}

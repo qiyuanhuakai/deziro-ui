@@ -46,6 +46,16 @@ func (k Kit) DesktopTokens(base theme.Tokens) theme.Tokens {
 	return base
 }
 
+// WindowTokens mirrors Theme for hosts that construct the root palette from
+// tokens. Child controls continue to use the complete font fallback list.
+func (k Kit) WindowTokens(base theme.Tokens) theme.Tokens {
+	t := k.DesktopTokens(base)
+	if k.recipes != nil && k.interfaceFont == "" && k.recipes.windowFont != "" {
+		t.FontFamilies = []string{k.recipes.windowFont}
+	}
+	return t
+}
+
 func (k Kit) StatusAppearance() theme.StatusAppearance {
 	if k.recipes == nil {
 		return theme.StatusAppearance{}

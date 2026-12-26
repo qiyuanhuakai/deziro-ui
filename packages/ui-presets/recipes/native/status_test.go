@@ -50,14 +50,11 @@ func TestStatusPairsAndPortableDesktop(t *testing.T) {
 				t.Fatal(err)
 			}
 			s := Form(id, mode).Status
-			indicator := "#34c759"
-			if _, native := Skin(id); native {
-				role, ok := k.PaletteColor("success")
-				if !ok {
-					t.Fatal("missing success role")
-				}
-				indicator = fmt.Sprintf("#%02x%02x%02x", role[0], role[1], role[2])
+			role, ok := k.PaletteColor("statusPositiveIndicator")
+			if !ok {
+				t.Fatal("missing status indicator role")
 			}
+			indicator := fmt.Sprintf("#%02x%02x%02x", role[0], role[1], role[2])
 			if s != k.StatusAppearance() || s.PositiveIndicator != indicator {
 				t.Fatalf("%s/%s status roles differ: %+v", id, mode, s)
 			}

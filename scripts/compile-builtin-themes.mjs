@@ -34,9 +34,9 @@ const source = new URL("../design/theme-recipes/", import.meta.url);
 // A license string alone must never opt a new preset into the Native module.
 // A shared theme can ship a Native skin without forfeiting its React recipe.
 const nativeOnly = new Map([["cove.json", "cove"], ["folio.json", "folio"]]);
-const nativeSkins = new Map([...nativeOnly, ["scifi.json", "scifi"]]);
 const originals = new Map([
-  ...nativeSkins,
+  ...nativeOnly,
+  ["scifi.json", "scifi"],
   ["flatwhite.json", "macos"],
   ["liquid-glass.json", "liquid-glass"],
 ]);
@@ -78,6 +78,7 @@ function writeRecipes(destination, entries) {
 writeRecipes(new URL("../packages/ui-native/themes/", import.meta.url), nativeRecipes);
 const originalsLicense = readFileSync(new URL("../packages/ui-native/LICENSE", import.meta.url), "utf8");
 const allNative = new Map([...recipes, ...nativeRecipes]);
+const nativeSkins = new Map([...originals, ["retro.json", "retro"], ["mica.json", "mica"], ["acrylic.json", "acrylic"]]);
 const skinSource = new URL("../design/native-skins/", import.meta.url);
 for (const file of readdirSync(skinSource)) {
   if (file.endsWith(".json") && !nativeSkins.has(file)) throw new Error(`Unregistered Native skin: ${file}`);
@@ -85,9 +86,8 @@ for (const file of readdirSync(skinSource)) {
 const skins = new Map([...nativeSkins].map(([file, id]) => [
   id, JSON.parse(readFileSync(new URL(file, skinSource), "utf8")),
 ]));
-for (const path of ["ui-native/themes", "ui-presets/recipes"]) {
-  writeRecipes(new URL(`../packages/${path}/skins/`, import.meta.url), skins);
-}
+writeRecipes(new URL("../packages/ui-native/themes/skins/", import.meta.url), new Map([...skins].filter(([id]) => nativeRecipes.has(id))));
+writeRecipes(new URL("../packages/ui-presets/recipes/skins/", import.meta.url), skins);
 for (const [path, catalog] of [["ui-react/src/recipes", recipes], ["ui-presets/recipes", allNative]]) {
   const destination = new URL(`../packages/${path}/`, import.meta.url);
   writeRecipes(destination, catalog);

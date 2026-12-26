@@ -23,9 +23,25 @@ func TestBuiltinThemeCatalogs(t *testing.T) {
 					t.Fatalf("invalid palette: %+v", appearance)
 				}
 				if skin, ok := native.Skin(name); ok {
-					if preset.name != name || (skin.Material() == "opaque") != (preset.SurfaceTint() == "") || preset.Tokens().Accent == Select("mica", mode).Tokens().Accent {
+					raw, err := recipes.Read(name)
+					if err != nil {
+						t.Fatal(err)
+					}
+					compiled, err := controls.ReadCompiledTheme(bytes.NewReader(raw))
+					if err != nil {
+						t.Fatal(err)
+					}
+					kit, err := compiled.Kit(mode)
+					if err != nil {
+						t.Fatal(err)
+					}
+					if preset.name != name || (skin.Material() == "opaque") != (preset.SurfaceTint() == "") || preset.Tokens().Accent != kit.DesktopTokens(theme.Select(mode)).Accent {
 						t.Fatalf("wrong palette or material for %s/%s", name, mode)
 					}
+				} else {
+					t.Fatal("missing native skin")
+				}
+				if _, legacy := compatibilityCatalog()[name]; !legacy {
 					return
 				}
 				for _, widget := range []string{"select", "filter", "searchInput", "help", "disclosure", "progress", "toast", "confirm", "tag"} {

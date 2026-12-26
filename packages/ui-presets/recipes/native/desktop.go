@@ -15,7 +15,7 @@ import (
 )
 
 // Skin returns a Native preset with its own window material and controls.
-// Presets without a skin continue to use the host's window material.
+// Every shipped recipe has an independent descriptor for both modes.
 func Skin(id string) (desktop.Skin, bool) {
 	builtin, ok := skins.Lookup(id)
 	return builtin.Skin, ok
@@ -24,7 +24,10 @@ func Skin(id string) (desktop.Skin, bool) {
 func skinAppearance(id, mode string) (desktop.Appearance, bool) {
 	s, ok := Skin(id)
 	if !ok {
-		return desktop.Appearance{}, false
+		s, ok = Skin("mica")
+		if !ok {
+			return desktop.Appearance{}, false
+		}
 	}
 	if mode != "dark" {
 		mode = "light"
@@ -72,7 +75,11 @@ type presetDesktop struct {
 // Desktop exposes all eight built-ins through the same public
 // interface as desktop.FromRecipe and desktop.FromSkin.
 func Desktop(id, mode string, host desktop.Options, keyboardFocus func() bool) desktop.Styles {
-	if skin, ok := Skin(id); ok {
+	skin, found := Skin(id)
+	if !found {
+		skin, found = Skin("mica")
+	}
+	if found {
 		if mode != "dark" {
 			mode = "light"
 		}

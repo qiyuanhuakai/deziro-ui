@@ -501,9 +501,18 @@ func Select(name, mode string) Preset {
 	}
 	if builtin, ok := skins.Lookup(name); ok {
 		kit, _ := builtin.Recipe.Kit(mode)
-		p := Preset{name: name, mode: mode, colors: palette{Tokens: kit.DesktopTokens(theme.Select(mode))}}
+		p := Preset{name: name, mode: mode, colors: palette{Tokens: kit.WindowTokens(theme.Select(mode))}}
 		if builtin.Skin.Material() != "opaque" {
 			p.colors.SurfaceTint = p.colors.Background
+			if tint, ok := kit.PaletteColor("windowTint"); ok {
+				p.colors.SurfaceTint = fmt.Sprintf("#%02x%02x%02x", tint[0], tint[1], tint[2])
+			}
+			switch builtin.Skin.Material() {
+			case "acrylic":
+				p.colors.SystemBackdropTintPower = 3
+			case "mica":
+				p.colors.SystemBackdropTintPower = 2
+			}
 		}
 		return p
 	}

@@ -92,7 +92,7 @@ func CompileSkin(recipe controls.CompiledTheme, raw []byte, resolve GeometryReso
 		return Skin{}, err
 	}
 	switch spec.Material {
-	case "opaque", "blur", "mica", "liquid-glass":
+	case "opaque", "blur", "acrylic", "mica", "liquid-glass":
 	default:
 		return Skin{}, fmt.Errorf("unsupported skin material %q", spec.Material)
 	}

@@ -17,7 +17,7 @@ var skins embed.FS
 // IDs returns the available recipe IDs in lexical order. The caller owns the slice.
 func IDs() []string { return ids(compiled, ".") }
 
-// SkinIDs returns the subset with a standalone Native descriptor.
+// SkinIDs returns the recipe IDs with a standalone Native descriptor.
 func SkinIDs() []string { return ids(skins, "skins") }
 
 func ids(source embed.FS, dir string) []string {

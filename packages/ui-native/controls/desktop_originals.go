@@ -7,7 +7,6 @@ import (
 	"encoding/json"
 	"sync"
 
-	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/desktoprecipe"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/themes"
 )
 
@@ -18,12 +17,6 @@ import (
 var desktopOriginals = sync.OnceValue(func() map[string]func() []byte {
 	result := make(map[string]func() []byte)
 	for _, id := range themes.IDs() {
-		if !desktoprecipe.HasDesign(id) {
-			continue
-		}
-		result[id] = originalModes(id)
-	}
-	for _, id := range themes.SkinIDs() {
 		result[id] = originalModes(id)
 	}
 	return result
@@ -39,16 +32,29 @@ func originalModes(id string) func() []byte {
 		if json.Unmarshal(raw, &source) != nil {
 			return nil
 		}
-		modes, _ := json.Marshal(source.Modes)
+		modes, _ := visualModes(source.Modes)
 		return modes
 	})
 }
 
-func matchesDesktopRecipe(id string, modes map[string]compiledMode) bool {
-	shipped := desktopOriginals()[id]
-	if shipped == nil {
-		return false
+// The pair of compiled modes, without catalog identity, identifies an
+// unchanged original. Renaming a portable export must preserve its controls.
+// A custom role, state or geometry still opts into the author's own recipe.
+func visualModes(modes map[string]compiledMode) ([]byte, error) {
+	pair := [2]compiledMode{modes["light"], modes["dark"]}
+	pair[0].ID, pair[1].ID = "", ""
+	return json.Marshal(pair)
+}
+
+func matchingDesktopRecipe(modes map[string]compiledMode) string {
+	data, err := visualModes(modes)
+	if err != nil {
+		return ""
 	}
-	data, err := json.Marshal(modes)
-	return err == nil && bytes.Equal(data, shipped())
+	for id, shipped := range desktopOriginals() {
+		if bytes.Equal(data, shipped()) {
+			return id
+		}
+	}
+	return ""
 }

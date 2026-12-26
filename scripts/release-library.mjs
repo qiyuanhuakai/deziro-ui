@@ -137,6 +137,23 @@ function publishingIO(version, source, dir, files) {
     tag_name: version, target_commitish: source, name: "Deziro UI " + version,
     draft: true, prerelease, make_latest: "false",
     body: "Verified React archive and separately versioned Native and preset modules. See release-candidate.json for the exact source and verification run.\n\n" +
+      (version === "v0.9.0" ? [
+        "## Native 主题和离线资源包",
+        "",
+        "八套 MyGo 主题现在都有可导出的皮肤。自定义主题可以独立选择控件组、配色与材质，用轮廓、纹理、光影和动效组合卡片。使用 `native.CompileSkin` 读取完整预设，两个 Go 模块请同步升级至 v0.9.0。React 仍提供六套主题。",
+        "",
+        "新增 `.dezirotheme` 离线资源包。可用鸢尾笔记示例打开主题并生成明暗截图。只支持受限的本地图片、静态矢量和声明式绘制。",
+        "",
+        "## Native skins and offline packages",
+        "",
+        "All eight MyGo designs have portable skins. Combine typed controls with independent palettes, materials, paths, gradients, textures, shadows and motion. Use `native.CompileSkin` for the full catalog. Update both Go modules to v0.9.0. React retains six themes.",
+        "",
+        "The Iris notebook can open a `.dezirotheme` offline and render light and dark snapshots. The reader accepts bounded local artwork and declarative paint only.",
+        "",
+        "[Iris and offline packages](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.9.0/docs/native-packages.md) · [Desktop controls](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.9.0/docs/native-skins.md)",
+        "",
+        "",
+      ].join("\n") : "") +
       (version === "v0.8.4" ? [
         "## 澄湾与窗口材质",
         "",

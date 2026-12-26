@@ -3,7 +3,7 @@
 A skin adds control variants, state layers and a window material to one compiled
 [Deziro theme](authoring.md). It can stand alone. The application owns
 window creation, platform permissions, values, shortcuts, menus and actions.
-A skin has no callbacks, resource paths, network access or executable code.
+A skin has no callbacks, file system access, network access or executable code.
 The React package continues to consume the portable recipe.
 
 ## Choose a desktop entry point
@@ -32,7 +32,7 @@ The host remains responsible for window creation and system blur.
 ## Install and load
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.8.4
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.9.0
 ```
 
 This example uses an original palette. Pass your own compiled recipe
@@ -94,6 +94,7 @@ The caller owns any work triggered by the value change.
 
 | Optional field | Values | Where it applies |
 | --- | --- | --- |
+| `controls.set` | `relief`, `mist`, `frost`, `plain`, `prism` | Optional typed artwork for desktop patterns. Omit it for the standalone defaults. |
 | `controls.toggle` | `switch`, `split`, `check`, `binary` | Form toggle, toggle field and switch face. Binary labels the two positions 0 and 1 |
 | `controls.toolbar` | `button`, `circle`, `bare`, `console` | Header tools, scroll-to-top and ordinary or compact card actions. Console draws a grid and a width-dependent heading mark |
 | `controls.search` | `field`, `capsule`, `underline` | Toolbar, standalone panel and navigation queries |
@@ -103,7 +104,7 @@ The caller owns any work triggered by the value change.
 | `transitionMs` | Integer from 0 to 500 | Transition duration in the scoped desktop patterns |
 | `extends` | Host-approved ID | Optional sizes and radii from a geometry resolver |
 
-The first value in each control row is the default. Default density is
+Individual variants override the selected design. Without a set or an original design, each variant defaults to the first listed value. Default density is
 `regular`. Omit timing to keep the host duration. Action-specific rules,
 such as the check mark or a bare tool's underline, follow component paint.
 Declared layers apply last. Custom form layouts and controls mounted directly
@@ -118,19 +119,31 @@ A parent never selects a material or substitutes its colors. Use
 All of these routes implement `desktop.Styles`. Check the
 [license boundaries](../LICENSE.md) before distributing preset data.
 
-## Built-in skins in v0.8.4
+## Built-in skins in v0.9.0
 
-The cross-renderer [Sci-Fi](../design/native-skins/scifi.json) and the
-Native-only [Cove](../design/native-skins/cove.json) and
-[Folio](../design/native-skins/folio.json) descriptors compile through the same
-public path as an application skin. Both modules expose `IDs()`, `Read(id)`
-and `ReadSkin(id)` from their respective data packages. The full
-`ui-presets/recipes` catalog includes eight IDs. `ui-native/themes` includes
-the five original designs. For the five cross-renderer presets without
-a standalone skin document, `ReadSkin` reports `fs.ErrNotExist`.
-Use `native.Desktop` for any of the eight. For a standalone skin,
-`skin.Appearance(mode)` returns control paint by value for callers
-building custom compositions. Keep interactive state in the mounted view.
+`ui-presets/recipes` ships eight pairs of recipe and skin documents.
+Call `recipes.IDs()`, `recipes.Read(id)` and `recipes.ReadSkin(id)`.
+`ui-native/themes` includes five original designs. The other three include
+upstream artwork in the separate presets module. Both collections preserve
+the exported controls when the author changes the theme ID.
+
+| Control set | Supplied by | Default use |
+| --- | --- | --- |
+| `plain` and `prism` | Core desktop designs or full preset artwork | FlatWhite and Liquid Glass |
+| `relief`, `mist` and `frost` | Optional full presets module | Retro, Mica and Acrylic |
+| No named set | Built-in variant and layer system | Sci-Fi, Cove, Folio and standalone designs |
+
+Use `native.CompileSkin(recipe, raw, paint.Options{})` from
+`ui-presets/recipes/native` to load all sets and the six historical
+geometry parents. The core reports an unavailable set before mounting.
+The set supplies control colors, metrics and states from the typed artwork.
+Window material, base palette, dialog actions, status roles, explicit variants
+and paint layers remain separate. Omit the set for full control of an
+independent design. Use `skin.Appearance(mode)` for owned paint and
+`desktop.FromSkin` for live patterns. A theme can never introduce an action.
+
+See [offline packages and native drawing](native-packages.md) for a
+runnable standalone consumer.
 
 ## Window composition
 
@@ -196,10 +209,19 @@ Colors name roles that exist in **both** compiled palettes.
 | `chamfer` | `size` from 1 to 16 and a `color` role for the marks, on `card` and `section` only | Cuts the upper-right and lower-left corners. The last shape (`corners` or `chamfer`) wins. Independent strokes meet halfway along each diagonal |
 | `shadow` | `color`, `x` and `y` from −16 to 16, `blur` from 0 to 32, optional `spread` from −8 to 8 and `inset` boolean | Up to four declarations per target, stacked after the recipe shadow |
 
-Every target accepts `default` (also used when state is omitted).
-`card` and `toolbar` accept `hover`, `pressed` and `selected`.
-`section` and `tab` also accept `selected`. For a section this means
-expanded. `search` accepts only the default. The renderer applies resting
-layers before matching states. No state may alter the action, focus target
-or selection owner. Unsupported targets, states, paints, unknown fields
-and out-of-range lengths fail compilation.
+Card and section surfaces also accept an advanced program. Use
+`path`, `linear`, `radial`, `innerGlow`, `grid`, `stripes`, `noise`, `texture`
+or `icon`. Repeated strokes in an advanced program occupy adjacent bands.
+Geometry must be static and unambiguous. See the [drawing rules](native-packages.md#drawing).
+
+| Target | States |
+| --- | --- |
+| `card` and `section` | default, selected, hover, pressed, disabled, focus and host-supplied dragging |
+| `toolbar` | default, selected, hover and pressed |
+| `tab` | default and selected |
+| `search` | default |
+
+For a section, selected means expanded. Missing state means default.
+A disabled control suppresses hover, press and drag. Selection persists
+independently. A focus indicator is drawn last. Decorative layers cannot
+install input handlers or change command semantics.

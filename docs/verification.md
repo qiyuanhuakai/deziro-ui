@@ -747,6 +747,18 @@ Version 0.8.1 recognizes the original FlatWhite and Liquid Glass modes, includin
 
 `TestStandaloneDesktopSettings` renders the same MyGo controls through the independent preset catalog, a standalone recipe, and an explicit skin at the same size. It compares four interaction frames for light and dark FlatWhite and six glass opacity levels in each mode. The 112 comparisons cover toolbar actions, labels, choices, sections, fields, slider, switch and card states. `TestOriginalOpaquePanelsKeepTheirDesign` checks seven overlay surfaces in both modes. These are offscreen component checks. They do not certify an operating system's compositor or font availability.
 
+### Native packages in 0.9.0
+
+`TestRenamedPresetUsesIdenticalPaint` compares the complete public desktop
+appearance and window fallback before and after renaming and packaging
+all eight designs in both modes. `TestExplicitControlSetWithoutThemeIdentity`
+mixes the five control sets with a separate palette, material and search shape.
+The shared fixture list in `themecontract` exercises both accepted and
+rejected input. The [Iris notebook](native-packages.md) checks real widget
+pixels, asset references, hover and keyframes. Tests also cover hidden
+views, reduced motion, bad paths and malformed packages. They measure
+software rendering and do not assert OS compositor behavior.
+
 ### Cove in 0.8.4
 
 `TestSkinPresetsReachDesktopControls` checks the shared radius and border

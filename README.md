@@ -52,7 +52,7 @@ v0.8.2 修复了动态调整窗口透明度或恢复上次设置时的崩溃，�
 ### React WebView
 
 ```sh
-pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.8.4/deziro-ui-react-0.8.4.tgz
+pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.9.0/deziro-ui-react-0.9.0.tgz
 ```
 
 ```tsx
@@ -73,7 +73,7 @@ export function ProjectActions({ onSave }: { onSave: () => void }) {
 ### MyGo Native
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls@v0.8.4
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls@v0.9.0
 ```
 
 ```go
@@ -102,10 +102,12 @@ func projectField() {
 使用完整的主题合集时，额外安装预设模块。
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.8.4
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.9.0
 ```
 
 ## 主题
+
+v0.9.0 为八套 MyGo 主题提供可导出的配方和皮肤。`native.CompileSkin` 可以独立组合控件、材质和明暗配色。作者能为卡片和分组添加自定义轮廓、渐变、纹理、内外阴影、关键帧和受限表达式。通过 [鸢尾笔记示例](docs/native-packages.md) 可以离线创建、打开和截图验证 `.dezirotheme`，无需启动 DezirClip。React 继续提供六套主题。
 
 v0.8.4 更新了澄湾。普通卡片、紧凑卡片和窗口共用 16 DIP 圆角，置顶标记向内收。`blur` 材质为自定义背景图加入柔光扩散。宿主提供窗后合成时，请沿窗口圆角裁切，并关闭额外的系统描边和底色。详见[窗口合成指南](docs/native-skins.md#window-composition)。
 

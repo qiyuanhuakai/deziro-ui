@@ -3,6 +3,7 @@
 package patterns
 
 import (
+	"math"
 	"strings"
 
 	s "github.com/egoist/mygo/style"
@@ -25,7 +26,15 @@ func hasDesktopPaint(k *controls.Kit) bool {
 // selection and can defer a change until it has been confirmed.
 func (k *Form) Choices(_ *ui.Context, label string, active func() string, options []controls.RadioOption, segmented bool, disabled func() bool, selectValue func(string)) {
 	style, layout := k.look.Cards, choiceWrap
+	var segmentWidth float32
 	if segmented {
+		// A segmented row shares the available space. Size every segment
+		// for the longest label in either state before allowing it to shrink.
+		segmentWidth = 64
+		for _, option := range options {
+			segmentWidth = max(segmentWidth, choiceWidth(option.Label, k.look.Segment), choiceWidth(option.Label, k.look.SelectedSegment))
+		}
+		segmentWidth = float32(math.Ceil(float64(segmentWidth)))
 		style, layout = k.look.Segments, choiceSegment
 	}
 	row := ui.Row().Role(ui.RoleGroup).Label(label).
@@ -35,7 +44,7 @@ func (k *Form) Choices(_ *ui.Context, label string, active func() string, option
 	}
 	widgetpaint.Paint(row, style).Children(func() {
 		for _, option := range options {
-			k.choiceButton(active, option, layout, disabled, selectValue)
+			k.choiceButton(active, option, layout, segmentWidth, disabled, selectValue)
 		}
 	})
 }
@@ -43,7 +52,7 @@ func (k *Form) Choices(_ *ui.Context, label string, active func() string, option
 // ChoiceCard places a single option in a caller-sized grid cell. The
 // enclosing group owns its accessible label and column layout.
 func (k *Form) ChoiceCard(active func() string, option controls.RadioOption, disabled func() bool, onSelect func(string)) {
-	k.choiceButton(active, option, choiceCell, disabled, onSelect)
+	k.choiceButton(active, option, choiceCell, 0, disabled, onSelect)
 }
 
 type choiceLayout uint8
@@ -54,7 +63,14 @@ const (
 	choiceSegment
 )
 
-func (k *Form) choiceButton(active func() string, option controls.RadioOption, layout choiceLayout, disabled func() bool, onSelect func(string)) {
+func choiceWidth(text string, style theme.WidgetStyle) float32 {
+	if style.Uppercase {
+		text = strings.ToUpper(text)
+	}
+	return ui.ShapeText(text, widgetpaint.Text(style), 0).Width + style.Padding[1] + style.Padding[3] + horizontalBorders(style)
+}
+
+func (k *Form) choiceButton(active func() string, option controls.RadioOption, layout choiceLayout, segmentWidth float32, disabled func() bool, onSelect func(string)) {
 	normal, selectedStyle, hover := k.look.Card, k.look.SelectedCard, k.look.CardHover
 	if layout == choiceSegment {
 		normal, selectedStyle, hover = k.look.Segment, k.look.SelectedSegment, k.look.SegmentHover
@@ -79,22 +95,18 @@ func (k *Form) choiceButton(active func() string, option controls.RadioOption, l
 		// Leave the generic, contrast-aware card path available on request.
 		useRecipe = !hasDesktopPaint(k.recipe) || context.Preferences().HighContrast
 	}
-	width := func(style theme.WidgetStyle) float32 {
-		if useRecipe {
-			style.BorderWidths, style.BorderWidth = nil, k.recipe.SurfaceBorderWidth(context)
-		}
-		text := option.Label
-		if style.Uppercase {
-			text = strings.ToUpper(text)
-		}
-		return ui.ShapeText(text, widgetpaint.Text(style), 0).Width + style.Padding[1] + style.Padding[3] + horizontalBorders(style)
-	}
 	if layout == choiceSegment {
-		button.Style(s.Width(max(64, width(normal), width(selectedStyle))), s.Shrink(1))
+		button.Style(s.Width(segmentWidth), s.Shrink(1))
 	}
 	if layout == choiceWrap {
 		// Use the unwrapped label to choose a row, then allow text to wrap within a full-width card.
-		button.Style(s.Basis(func() float32 { return width(current()) }), s.NoShrink(true))
+		button.Style(s.Basis(func() float32 {
+			style := current()
+			if useRecipe {
+				style.BorderWidths, style.BorderWidth = nil, k.recipe.SurfaceBorderWidth(context)
+			}
+			return choiceWidth(option.Label, style)
+		}), s.NoShrink(true))
 	}
 	if useRecipe {
 		k.recipe.PaintCard(context, button, selected, true)

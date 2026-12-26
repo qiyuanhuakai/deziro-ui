@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { copyFileSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -34,6 +34,10 @@ function verify(profile) {
     stageNativeGuide(workspace);
     stageNativeTable(workspace);
     stageNativeStarter(workspace);
+    mkdirSync(join(workspace, "notebook"));
+    for (const file of ["main.go", "main_test.go"]) {
+      copyFileSync(new URL("cmd/themeview/" + file, native), join(workspace, "notebook", file));
+    }
     writeCompiledThemes(workspace);
     let recipes = fileURLToPath(new URL("recipes/", presets));
     if (published) {
@@ -67,7 +71,7 @@ function verify(profile) {
   const runGo = (...args) => execFileSync(go, args, { cwd: workspace, env, encoding: "utf8" });
   execFileSync(go, ["run", "-mod=mod", "."], { cwd: workspace, env, stdio: "inherit" });
   if (profile === "standalone") {
-    execFileSync(go, ["test", "-mod=mod", "./starter"], { cwd: workspace, env, stdio: "inherit" });
+    execFileSync(go, ["test", "-mod=mod", "./starter", "./notebook"], { cwd: workspace, env, stdio: "inherit" });
   }
   const resolved = modules.map(([name, checkout]) => {
     const module = JSON.parse(runGo("list", "-mod=readonly", "-m", "-json", name));

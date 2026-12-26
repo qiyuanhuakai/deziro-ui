@@ -73,7 +73,8 @@ func check(raw []byte, schema reflect.Type) error {
 			if token == json.Delim('{') {
 				keys = make(map[string]bool)
 			}
-			for d.More() {
+			for index := 0; d.More(); index++ {
+				var field string
 				var child reflect.Type
 				if keys != nil {
 					key, e := d.Token()
@@ -85,6 +86,7 @@ func check(raw []byte, schema reflect.Type) error {
 						return fmt.Errorf("invalid or duplicate field %q", name)
 					}
 					keys[name] = true
+					field = name
 					child, err = fieldType(typ, name)
 					if err != nil {
 						return err
@@ -93,7 +95,10 @@ func check(raw []byte, schema reflect.Type) error {
 					child = typ.Elem()
 				}
 				if e := item(depth+1, child); e != nil {
-					return e
+					if keys != nil {
+						return fmt.Errorf("%s: %w", field, e)
+					}
+					return fmt.Errorf("[%d]: %w", index, e)
 				}
 			}
 			_, err = d.Token()

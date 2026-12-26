@@ -1,0 +1,399 @@
+{
+  "format": "deziro-compiled-theme",
+  "schemaVersion": 1,
+  "id": "iris",
+  "revision": "1",
+  "name": "Iris",
+  "author": "Deziro UI examples",
+  "license": "LicenseRef-MITNC-1.0 OR GPL-3.0-only",
+  "modes": {
+    "light": {
+      "id": "iris",
+      "mode": "light",
+      "tokens": {
+        "background": "#f4f2fc",
+        "surface": "#fffefc",
+        "popup": "#fcf8fff5",
+        "text": "#28223f",
+        "muted": "#625c79",
+        "accent": "#6036b2",
+        "onAccent": "#ffffe8",
+        "border": "#8c84a6",
+        "focus": "#5121ac",
+        "selected": "#e4d9ff",
+        "success": "#096349",
+        "warning": "#84481f",
+        "danger": "#a52343",
+        "radius": 9,
+        "blur": 16,
+        "borderWidth": 1,
+        "controlHeight": 34,
+        "controlPadding": 12,
+        "fontSize": 14,
+        "tabHeight": 34,
+        "tabBorderWidth": 1,
+        "popupFallback": "#fffdf3",
+        "fontFamilies": [
+          "Segoe UI",
+          "PingFang SC",
+          "Noto Sans",
+          "Noto Sans CJK SC",
+          "sans-serif"
+        ]
+      },
+      "colors": {
+        "accent": "#6036b2",
+        "background": "#f4f2fc",
+        "border": "#8c84a6",
+        "cream": "#fdf4d8",
+        "danger": "#a52343",
+        "dialog": "#fffdf3",
+        "down": "#381570",
+        "field": "#faf9ff",
+        "flower": "#754cc7",
+        "focus": "#5121ac",
+        "gleam": "#fffffece",
+        "hover": "#4c268f",
+        "ink": "#391e75",
+        "inner": "#7359ad22",
+        "muted": "#625c79",
+        "onAccent": "#ffffe8",
+        "outer": "#34196b33",
+        "outline": "#82779f",
+        "popup": "#fcf8fff5",
+        "popupFallback": "#fffdf3",
+        "selected": "#e4d9ff",
+        "sky": "#f8f5ff",
+        "statusNeutralBackground": "#ebe9f4",
+        "statusNeutralText": "#494060",
+        "statusPositiveBackground": "#d5f2df",
+        "statusPositiveIndicator": "#08714b",
+        "statusPositiveText": "#124e41",
+        "success": "#096349",
+        "surface": "#fffefc",
+        "text": "#28223f",
+        "tint": "#ebe4ff",
+        "warning": "#84481f"
+      },
+      "recipes": {
+        "button": {
+          "default": {
+            "fill": "field",
+            "text": "ink",
+            "border": "outline",
+            "radius": 9
+          },
+          "hover": {
+            "fill": "selected",
+            "border": "accent"
+          },
+          "pressed": {
+            "fill": "tint",
+            "border": "down"
+          }
+        },
+        "primaryButton": {
+          "default": {
+            "fill": "accent",
+            "text": "onAccent",
+            "border": "accent",
+            "radius": 9,
+            "typography": {
+              "weight": 600,
+              "lineHeight": 1.35
+            }
+          },
+          "hover": {
+            "fill": "hover",
+            "border": "hover"
+          },
+          "pressed": {
+            "fill": "down",
+            "border": "down"
+          },
+          "disabled": {
+            "fill": "surface",
+            "text": "muted",
+            "border": "border"
+          }
+        },
+        "tab": {
+          "default": {
+            "text": "muted",
+            "radius": 9
+          },
+          "selected": {
+            "fill": "selected",
+            "text": "ink",
+            "border": "accent"
+          }
+        },
+        "field": {
+          "default": {
+            "fill": "field",
+            "text": "text",
+            "border": "border",
+            "radius": 9
+          },
+          "hover": {
+            "border": "accent"
+          },
+          "invalid": {
+            "border": "danger"
+          }
+        },
+        "dialog": {
+          "default": {
+            "fill": "dialog",
+            "border": "outline",
+            "radius": 17,
+            "opaqueFill": "dialog",
+            "typography": {
+              "weight": 600,
+              "lineHeight": 1.35
+            }
+          }
+        },
+        "menu": {
+          "default": {
+            "fill": "popup",
+            "border": "outline",
+            "radius": 17,
+            "opaqueFill": "dialog"
+          }
+        },
+        "menuItem": {
+          "selected": {
+            "fill": "accent",
+            "text": "onAccent"
+          },
+          "hover": {
+            "fill": "selected",
+            "text": "ink"
+          }
+        },
+        "card": {
+          "default": {
+            "fill": "surface",
+            "border": "outline",
+            "radius": 15
+          },
+          "selected": {
+            "fill": "selected",
+            "border": "accent"
+          },
+          "hover": {
+            "fill": "tint",
+            "border": "accent"
+          },
+          "pressed": {
+            "fill": "tint",
+            "border": "down"
+          }
+        },
+        "window": {
+          "default": {
+            "fill": "background",
+            "radius": 17,
+            "backdropBlur": 16,
+            "opaqueFill": "background"
+          }
+        }
+      }
+    },
+    "dark": {
+      "id": "iris",
+      "mode": "dark",
+      "tokens": {
+        "background": "#19162a",
+        "surface": "#27233d",
+        "popup": "#29233af9",
+        "text": "#fff9f5",
+        "muted": "#c2bbd3",
+        "accent": "#c2aaff",
+        "onAccent": "#231641",
+        "border": "#8d85a8",
+        "focus": "#e3d4ff",
+        "selected": "#493a68",
+        "success": "#87e1b6",
+        "warning": "#fdce7b",
+        "danger": "#ff98b2",
+        "radius": 9,
+        "blur": 16,
+        "borderWidth": 1,
+        "controlHeight": 34,
+        "controlPadding": 12,
+        "fontSize": 14,
+        "tabHeight": 34,
+        "tabBorderWidth": 1,
+        "popupFallback": "#322d45",
+        "fontFamilies": [
+          "Segoe UI",
+          "PingFang SC",
+          "Noto Sans",
+          "Noto Sans CJK SC",
+          "sans-serif"
+        ]
+      },
+      "colors": {
+        "accent": "#c2aaff",
+        "background": "#19162a",
+        "border": "#8d85a8",
+        "cream": "#433444",
+        "danger": "#ff98b2",
+        "dialog": "#322d45",
+        "down": "#a98dfa",
+        "field": "#29243e",
+        "flower": "#d4b2fb",
+        "focus": "#e3d4ff",
+        "gleam": "#d1b4ff33",
+        "hover": "#d6c5ff",
+        "ink": "#f7f2ff",
+        "inner": "#9074cb33",
+        "muted": "#c2bbd3",
+        "onAccent": "#231641",
+        "outer": "#04011b90",
+        "outline": "#9992b5",
+        "popup": "#29233af9",
+        "popupFallback": "#322d45",
+        "selected": "#493a68",
+        "sky": "#2a2542",
+        "statusNeutralBackground": "#372f4d",
+        "statusNeutralText": "#c8c0e0",
+        "statusPositiveBackground": "#223c38",
+        "statusPositiveIndicator": "#6bddad",
+        "statusPositiveText": "#a8fac9",
+        "success": "#87e1b6",
+        "surface": "#27233d",
+        "text": "#fff9f5",
+        "tint": "#453162",
+        "warning": "#fdce7b"
+      },
+      "recipes": {
+        "button": {
+          "default": {
+            "fill": "field",
+            "text": "ink",
+            "border": "outline",
+            "radius": 9
+          },
+          "hover": {
+            "fill": "selected",
+            "border": "accent"
+          },
+          "pressed": {
+            "fill": "tint",
+            "border": "down"
+          }
+        },
+        "primaryButton": {
+          "default": {
+            "fill": "accent",
+            "text": "onAccent",
+            "border": "accent",
+            "radius": 9,
+            "typography": {
+              "weight": 600,
+              "lineHeight": 1.35
+            }
+          },
+          "hover": {
+            "fill": "hover",
+            "border": "hover"
+          },
+          "pressed": {
+            "fill": "down",
+            "border": "down"
+          },
+          "disabled": {
+            "fill": "surface",
+            "text": "muted",
+            "border": "border"
+          }
+        },
+        "tab": {
+          "default": {
+            "text": "muted",
+            "radius": 9
+          },
+          "selected": {
+            "fill": "selected",
+            "text": "ink",
+            "border": "accent"
+          }
+        },
+        "field": {
+          "default": {
+            "fill": "field",
+            "text": "text",
+            "border": "border",
+            "radius": 9
+          },
+          "hover": {
+            "border": "accent"
+          },
+          "invalid": {
+            "border": "danger"
+          }
+        },
+        "dialog": {
+          "default": {
+            "fill": "dialog",
+            "border": "outline",
+            "radius": 17,
+            "opaqueFill": "dialog",
+            "typography": {
+              "weight": 600,
+              "lineHeight": 1.35
+            }
+          }
+        },
+        "menu": {
+          "default": {
+            "fill": "popup",
+            "border": "outline",
+            "radius": 17,
+            "opaqueFill": "dialog"
+          }
+        },
+        "menuItem": {
+          "selected": {
+            "fill": "accent",
+            "text": "onAccent"
+          },
+          "hover": {
+            "fill": "selected",
+            "text": "ink"
+          }
+        },
+        "card": {
+          "default": {
+            "fill": "surface",
+            "border": "outline",
+            "radius": 15
+          },
+          "selected": {
+            "fill": "selected",
+            "border": "accent"
+          },
+          "hover": {
+            "fill": "tint",
+            "border": "accent"
+          },
+          "pressed": {
+            "fill": "tint",
+            "border": "down"
+          }
+        },
+        "window": {
+          "default": {
+            "fill": "background",
+            "radius": 17,
+            "backdropBlur": 16,
+            "opaqueFill": "background"
+          }
+        }
+      }
+    }
+  }
+}

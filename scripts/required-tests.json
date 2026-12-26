@@ -70,7 +70,8 @@
     "recipes/native/TestStatusPairsAndPortableDesktop",
     "recipes/native/TestNumberFieldReturnsOwnedPaint",
     "recipes/native/TestRenamedPresetUsesIdenticalPaint",
-    "recipes/native/TestExplicitControlSetWithoutThemeIdentity"
+    "recipes/native/TestExplicitControlSetWithoutThemeIdentity",
+    "recipes/native/TestCardOrderRetainsControlsAndGroups"
   ],
   "node": [
     "a failing Go consumer leaves publication untouched",

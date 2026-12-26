@@ -145,6 +145,21 @@ independent design. Use `skin.Appearance(mode)` for owned paint and
 See [offline packages and native drawing](native-packages.md) for a
 runnable standalone consumer.
 
+## Host-owned composition
+
+Pass a complete `patterns.CardOrder` to `ContentCardOptions.Order` to
+rearrange the six full-card slots. Use `leading`, `heading`, `detail`,
+`actions`, `body` and `badges` once each. Inline parts share a row up to
+the next body or badge group. Details remain with the body. Invalid or
+incomplete orders preserve the normal layout. Compact cards retain their
+floating commands and badges. The host supplies slot values and actions.
+
+`ToolbarOptions.GroupStarts` identifies indexes where a new group begins.
+`Dense` reduces spacing. `ActionMounted` exposes the element of a mounted
+button so an application can anchor a menu without moving focus on every
+draw. Store actions by stable ID in the host. Discard old anchors on
+remount and retain a reachable close action.
+
 ## Window composition
 
 `material` is required. The host can use system effects for `mica` and

@@ -15,6 +15,7 @@ import (
 
 // ContentCardOptions binds content and host-owned commands to a card.
 type ContentCardOptions struct {
+	Order                                   CardOrder
 	Dragging                                func() bool
 	Heading, Detail                         string
 	Summary, Placeholder, Match             string
@@ -124,6 +125,7 @@ func (k *Cards) ItemCard(c *ui.Context, options ContentCardOptions) ui.Element {
 	default:
 		view.Body = func(float32) { k.itemCardText(c, options) }
 	}
+	k.ordered(c, options, &view)
 	return ItemCard(view)
 }
 

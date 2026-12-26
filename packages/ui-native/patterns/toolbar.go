@@ -87,10 +87,15 @@ type ToolbarAction struct {
 }
 
 type ToolbarOptions struct {
-	Title     string
-	Draggable bool
-	Leading   *ToolbarAction
-	Actions   []ToolbarAction
+	// GroupStarts contains zero-based indexes of the first command after a gap.
+	// ActionMounted supplies an anchor for a host-owned popover.
+	GroupStarts   []int
+	Dense         bool
+	ActionMounted func(index int, button ui.Element)
+	Title         string
+	Draggable     bool
+	Leading       *ToolbarAction
+	Actions       []ToolbarAction
 }
 
 // Header observes the toolbar state separately from the optional body.
@@ -112,6 +117,16 @@ func (k *Toolbar) Header(c *ui.Context, read func() ToolbarOptions, body func())
 func (k *Toolbar) draw(c *ui.Context, options ToolbarOptions, style theme.WidgetStyle) {
 	size := c.Size()
 	count := len(options.Actions)
+	gap := float32(4)
+	if options.Dense {
+		gap = 2
+	}
+	groups := make(map[int]bool)
+	for _, i := range options.GroupStarts {
+		if i > 0 && i < count {
+			groups[i] = true
+		}
+	}
 	if options.Leading != nil {
 		count++
 	}
@@ -119,7 +134,7 @@ func (k *Toolbar) draw(c *ui.Context, options ToolbarOptions, style theme.Widget
 		if count == 0 {
 			return 0
 		}
-		return max(22, (size.Get().Width-style.Padding[1]-style.Padding[3]-60-4*float32(count-1))/float32(count))
+		return max(22, (size.Get().Width-style.Padding[1]-style.Padding[3]-60-gap*float32(count-1)-(gap+4)*float32(len(groups)))/float32(count))
 	}
 	top := k.look.Row
 	widgetpaint.Paint(ui.Row().Style(s.Width(s.Percent(100)), s.Height(top.Height), s.Gap(8), s.Align(s.Center)), top).Children(func() {
@@ -141,19 +156,26 @@ func (k *Toolbar) draw(c *ui.Context, options ToolbarOptions, style theme.Widget
 				formText(c, options.Title, title).Style(s.MaxWidth(320), s.SingleLine(true)).PassThrough(true)
 			})
 		})
-		ui.Row().Style(s.Gap(4), s.Align(s.Center)).Children(func() {
-			for _, action := range options.Actions {
-				k.drawAction(c, action, limit)
+		ui.Row().Style(s.Gap(gap), s.Align(s.Center)).Children(func() {
+			for i, action := range options.Actions {
+				if groups[i] {
+					ui.Box().Style(s.Width(4)).PassThrough(true)
+				}
+				button := k.drawAction(c, action, limit)
+				if options.ActionMounted != nil {
+					options.ActionMounted(i, button)
+				}
 			}
 		})
 	})
 }
 
-func (k *Toolbar) drawAction(c *ui.Context, action ToolbarAction, limit func() float32) {
+func (k *Toolbar) drawAction(c *ui.Context, action ToolbarAction, limit func() float32) ui.Element {
 	button := k.iconButton(c, action.Icon, action.Label, action.Active, action.Disabled, limit)
 	if action.Run != nil {
 		button.OnClick(action.Run)
 	}
+	return button
 }
 
 func (k *Toolbar) IconButton(c *ui.Context, icon *ui.SVG, label string, active, disabled bool) ui.Element {

@@ -8,7 +8,7 @@ Use React 19 and a bundler that handles ESM, JSON and CSS imports.
 From an existing React project, install the pinned public archive.
 
 ```sh
-pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.9.0/deziro-ui-react-0.9.0.tgz
+pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.9.1/deziro-ui-react-0.9.1.tgz
 ```
 
 Use `/controls` for individual controls, `/patterns` for assembled views

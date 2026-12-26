@@ -137,6 +137,19 @@ function publishingIO(version, source, dir, files) {
     tag_name: version, target_commitish: source, name: "Deziro UI " + version,
     draft: true, prerelease, make_latest: "false",
     body: "Verified React archive and separately versioned Native and preset modules. See release-candidate.json for the exact source and verification run.\n\n" +
+      (version === "v0.9.1" ? [
+        "## Native 分段选项",
+        "",
+        "修复同一行中较长的标签在有足够空间时被断开的问题。分段选项会同时测量普通与选中状态，等宽排列时为最长标签预留位置。窄窗仍允许换行。两个 Go 模块请一起升级至 v0.9.1。React 接口保持不变。",
+        "",
+        "## Native segmented choices",
+        "",
+        "Each segment now reserves space for the longest label in both states. Short labels no longer force adjacent text onto a second line when there is room. Narrow layouts still allow wrapping. Upgrade both Go modules to v0.9.1. React APIs are unchanged.",
+        "",
+        "[Native controls](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.9.1/packages/ui-native/README.md) · [Offline themes](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.9.1/docs/native-packages.md)",
+        "",
+        "",
+      ].join("\n") : "") +
       (version === "v0.9.0" ? [
         "## Native 主题和离线资源包",
         "",

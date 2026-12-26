@@ -23,6 +23,7 @@ for the exact builds.
 | 0.8.3 | Sci-Fi gains a shared light and dark redesign and a Native skin. | Reload embedded Sci-Fi JSON and use matching styles. The ID and theme counts are unchanged. |
 | 0.8.4 | Cove uses a uniform 16 DIP card and window radius. The Native blur material diffuses in-window artwork. | Refresh embedded Cove JSON and clip the host underlay to the window radius. React retains six built-in recipes. |
 | 0.9.0 | Eight Native skin documents, composable control sets, typed painting and [offline packages](native-packages.md). | The [Iris example](../packages/ui-native/examples/iris) has no clipboard dependencies. CSS import remains opt-in. Host compositor availability is reported per window. |
+| 0.9.1 | Native segmented choices size equal cells for the longest label in either state. | No API changes. Narrow forms still allow labels to wrap. |
 | Historical desktop reports | The specific OS, assistive technology, toolkit and version listed in each report | Use these to identify tested combinations. Repeat a live scenario on the target release before making a new platform claim. |
 
 ## Entry stability

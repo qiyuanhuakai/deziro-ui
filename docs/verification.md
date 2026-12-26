@@ -747,6 +747,10 @@ Version 0.8.1 recognizes the original FlatWhite and Liquid Glass modes, includin
 
 `TestStandaloneDesktopSettings` renders the same MyGo controls through the independent preset catalog, a standalone recipe, and an explicit skin at the same size. It compares four interaction frames for light and dark FlatWhite and six glass opacity levels in each mode. The 112 comparisons cover toolbar actions, labels, choices, sections, fields, slider, switch and card states. `TestOriginalOpaquePanelsKeepTheirDesign` checks seven overlay surfaces in both modes. These are offscreen component checks. They do not certify an operating system's compositor or font availability.
 
+### Segmented controls in 0.9.1
+
+`TestSegmentedChoicesReserveTheLongestLabelInBothStates` exercises a short label alongside a longer one. It checks both selections, single-line height with enough space, and focusable bounds at a constrained width. The compact row still wraps text when the parent cannot fit both labels.
+
 ### Native packages in 0.9.0
 
 `TestRenamedPresetUsesIdenticalPaint` compares the complete public desktop

@@ -1,4 +1,4 @@
-# Offline Native themes in 0.9.0
+# Offline Native themes in 0.9.1
 
 ## Try the Iris notebook
 
@@ -9,7 +9,7 @@ install it once. The installed executable works offline. Use fresh output
 paths. On Windows the executable has an additional `.exe` suffix.
 
 ```sh
-go install github.com/qiyuanhuakai/deziro-ui/packages/ui-native/cmd/themeview@v0.9.0
+go install github.com/qiyuanhuakai/deziro-ui/packages/ui-native/cmd/themeview@v0.9.1
 themeview -write iris.dezirotheme
 themeview iris.dezirotheme
 themeview -png day.png iris.dezirotheme

@@ -10,6 +10,7 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/desktoprecipe"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/strictjson"
 )
 
 type paintRoles struct {
@@ -149,13 +150,16 @@ func ReadCompiledTheme(input io.Reader) (CompiledTheme, error) {
 		SchemaVersion                               int
 		Modes                                       map[string]compiledMode
 	}
-	decoder := json.NewDecoder(input)
-	decoder.DisallowUnknownFields()
-	if err := decoder.Decode(&data); err != nil {
+	const maxRecipe = 256 << 10
+	raw, err := io.ReadAll(io.LimitReader(input, maxRecipe+1))
+	if err != nil {
 		return CompiledTheme{}, err
 	}
-	if err := decoder.Decode(new(json.RawMessage)); err != io.EOF {
-		return CompiledTheme{}, fmt.Errorf("expected one compiled theme document")
+	if len(raw) > maxRecipe {
+		return CompiledTheme{}, fmt.Errorf("compiled recipe exceeds 256 KiB")
+	}
+	if err := strictjson.Decode(raw, &data); err != nil {
+		return CompiledTheme{}, err
 	}
 	if data.Format != "deziro-compiled-theme" || data.SchemaVersion != 1 || data.ID == "" || len(data.Modes) != 2 {
 		return CompiledTheme{}, fmt.Errorf("unsupported compiled theme format")

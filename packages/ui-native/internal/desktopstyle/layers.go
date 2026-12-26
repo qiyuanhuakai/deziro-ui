@@ -7,6 +7,7 @@ import (
 	"fmt"
 
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/strictjson"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
@@ -62,7 +63,7 @@ func compileLayer(input layerSpec, kit controls.Kit, shadows map[string]int) (la
 			Type, Color string
 			Size        float32
 		}
-		if err := decodeStrict(input.Paint, &p); err != nil {
+		if err := strictjson.Decode(input.Paint, &p); err != nil {
 			return l, err
 		}
 		if l.target != "card" && l.target != "section" {
@@ -77,7 +78,7 @@ func compileLayer(input layerSpec, kit controls.Kit, shadows map[string]int) (la
 			Type  string
 			Radii []*float32
 		}
-		if err := decodeStrict(input.Paint, &p); err != nil {
+		if err := strictjson.Decode(input.Paint, &p); err != nil {
 			return l, err
 		}
 		err := assign(p.Radii, 64)
@@ -87,7 +88,7 @@ func compileLayer(input layerSpec, kit controls.Kit, shadows map[string]int) (la
 			Type, Color string
 			Widths      []*float32
 		}
-		if err := decodeStrict(input.Paint, &p); err != nil {
+		if err := strictjson.Decode(input.Paint, &p); err != nil {
 			return l, err
 		}
 		if err := assign(p.Widths, 4); err != nil {
@@ -101,7 +102,7 @@ func compileLayer(input layerSpec, kit controls.Kit, shadows map[string]int) (la
 			Spread      float32
 			Inset       bool
 		}
-		if err := decodeStrict(input.Paint, &p); err != nil {
+		if err := strictjson.Decode(input.Paint, &p); err != nil {
 			return l, err
 		}
 		shadows[l.target]++

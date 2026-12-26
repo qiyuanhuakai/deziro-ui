@@ -4,16 +4,14 @@ package desktopstyle
 
 import (
 	"bytes"
-	"encoding/json"
 	"fmt"
-	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/strictjson"
-	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/paint"
-	"io"
 	"regexp"
 	"slices"
 	"sync"
 
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/strictjson"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/paint"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/themes"
 )
@@ -71,24 +69,9 @@ func (s Skin) Window(mode string, composited bool) (theme.WidgetStyle, error) {
 	return kit.DesktopWindow(composited && s.material != "opaque"), nil
 }
 
-func decodeStrict(raw []byte, value any) error {
-	decoder := json.NewDecoder(bytes.NewReader(raw))
-	decoder.DisallowUnknownFields()
-	if err := decoder.Decode(value); err != nil {
-		return err
-	}
-	if decoder.Decode(new(json.RawMessage)) != io.EOF {
-		return fmt.Errorf("expected one skin document")
-	}
-	return nil
-}
-
 var roleName = regexp.MustCompile("^[a-zA-Z0-9_-]{1,64}$")
 
 func CompileSkin(recipe controls.CompiledTheme, raw []byte, resolve GeometryResolver) (Skin, error) {
-	if len(raw) > 256*1024 {
-		return Skin{}, fmt.Errorf("skin exceeds 256 KiB")
-	}
 	return CompileSkinWithOptions(recipe, raw, resolve, paint.Options{})
 }
 
@@ -96,11 +79,8 @@ func CompileSkinWithOptions(recipe controls.CompiledTheme, raw []byte, resolve G
 	if len(raw) > 256*1024 {
 		return Skin{}, fmt.Errorf("skin exceeds 256 KiB")
 	}
-	if err := strictjson.Check(raw); err != nil {
-		return Skin{}, err
-	}
 	var spec skinSpec
-	if err := decodeStrict(raw, &spec); err != nil {
+	if err := strictjson.Decode(raw, &spec); err != nil {
 		return Skin{}, err
 	}
 	if err := spec.validate(); err != nil {

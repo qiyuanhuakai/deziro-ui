@@ -8,18 +8,56 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"reflect"
+	"strings"
 	"unicode/utf8"
 )
 
 // Check also covers untyped subtrees such as paths and scalar expressions.
-func Check(raw []byte) error {
+func Check(raw []byte) error { return check(raw, nil) }
+
+// encoding/json treats struct keys case-insensitively. Require the same
+// spelling as other renderers without restricting user-defined map keys.
+func fieldType(t reflect.Type, key string) (reflect.Type, error) {
+	if t == nil {
+		return nil, nil
+	}
+	if t.Kind() == reflect.Map {
+		return t.Elem(), nil
+	}
+	if t.Kind() != reflect.Struct {
+		return nil, nil
+	}
+	for i := 0; i < t.NumField(); i++ {
+		f := t.Field(i)
+		name, _, _ := strings.Cut(f.Tag.Get("json"), ",")
+		if name == "" {
+			name = strings.ToLower(f.Name[:1]) + f.Name[1:]
+			if f.Name == "ID" {
+				name = "id"
+			}
+		}
+		if name == key && name != "-" && f.IsExported() {
+			return f.Type, nil
+		}
+	}
+	return nil, fmt.Errorf("unknown field %q", key)
+}
+
+func check(raw []byte, schema reflect.Type) error {
 	if !utf8.Valid(raw) {
 		return fmt.Errorf("invalid UTF-8")
 	}
 	d := json.NewDecoder(bytes.NewReader(raw))
 	d.UseNumber()
-	var item func(int) error
-	item = func(depth int) error {
+	var item func(int, reflect.Type) error
+	item = func(depth int, typ reflect.Type) error {
+		for typ != nil && typ.Kind() == reflect.Pointer {
+			typ = typ.Elem()
+		}
+		if typ == reflect.TypeFor[json.RawMessage]() {
+			typ = nil
+		}
 		if depth > 96 {
 			return fmt.Errorf("too many nested values")
 		}
@@ -36,6 +74,7 @@ func Check(raw []byte) error {
 				keys = make(map[string]bool)
 			}
 			for d.More() {
+				var child reflect.Type
 				if keys != nil {
 					key, e := d.Token()
 					if e != nil {
@@ -46,8 +85,14 @@ func Check(raw []byte) error {
 						return fmt.Errorf("invalid or duplicate field %q", name)
 					}
 					keys[name] = true
+					child, err = fieldType(typ, name)
+					if err != nil {
+						return err
+					}
+				} else if typ != nil && (typ.Kind() == reflect.Slice || typ.Kind() == reflect.Array) {
+					child = typ.Elem()
 				}
-				if e := item(depth + 1); e != nil {
+				if e := item(depth+1, child); e != nil {
 					return e
 				}
 			}
@@ -55,7 +100,7 @@ func Check(raw []byte) error {
 		}
 		return err
 	}
-	if err := item(0); err != nil {
+	if err := item(0, schema); err != nil {
 		return err
 	}
 	if _, err := d.Token(); err != io.EOF {
@@ -65,7 +110,7 @@ func Check(raw []byte) error {
 }
 
 func Decode(raw []byte, out any) error {
-	if err := Check(raw); err != nil {
+	if err := check(raw, reflect.TypeOf(out)); err != nil {
 		return err
 	}
 	d := json.NewDecoder(bytes.NewReader(raw))

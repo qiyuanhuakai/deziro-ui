@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 
-// Package skins loads the self-contained Native presets once. The public
-// palette and desktop adapters share a validated, immutable pair of modes.
-package skins
+package native
 
 import (
 	"bytes"
@@ -11,31 +9,27 @@ import (
 
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/desktop"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/paint"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/recipes"
 )
 
-type Builtin struct {
-	Skin   desktop.Skin
-	Recipe controls.CompiledTheme
-}
-
-var catalog = func() map[string]func() Builtin {
-	loaders := make(map[string]func() Builtin)
+var catalog = func() map[string]func() desktop.Skin {
+	loaders := make(map[string]func() desktop.Skin)
 	for _, id := range recipes.SkinIDs() {
-		loaders[id] = sync.OnceValue(func() Builtin { return load(id) })
+		loaders[id] = sync.OnceValue(func() desktop.Skin { return load(id) })
 	}
 	return loaders
 }()
 
-// Lookup checks for a self-contained skin before using a compatibility catalog.
-func Lookup(id string) (Builtin, bool) {
+// lookup constructs each immutable pair lazily.
+func lookup(id string) (desktop.Skin, bool) {
 	if get := catalog[id]; get != nil {
 		return get(), true
 	}
-	return Builtin{}, false
+	return desktop.Skin{}, false
 }
 
-func load(id string) Builtin {
+func load(id string) desktop.Skin {
 	data, err := recipes.Read(id)
 	if err != nil {
 		panic(err)
@@ -48,9 +42,9 @@ func load(id string) Builtin {
 	if err != nil {
 		panic(err)
 	}
-	skin, err := desktop.CompileSkin(recipe, raw, nil)
+	skin, err := desktop.CompileSkinWithSets(recipe, raw, nil, resolveControls, paint.Options{})
 	if err != nil {
 		panic(fmt.Errorf("invalid embedded skin %s: %w", id, err))
 	}
-	return Builtin{Skin: skin, Recipe: recipe}
+	return skin
 }

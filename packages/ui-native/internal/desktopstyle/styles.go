@@ -24,7 +24,7 @@ type Options struct {
 // no global state. A missing role uses the supplied semantic palette.
 type Styles struct {
 	paint                        widgetPalette
-	design                       *desktoprecipe.Design
+	design                       ControlSet
 	skin                         *skinMode
 	recipe                       *controls.Kit
 	tokens                       theme.Tokens
@@ -131,7 +131,9 @@ func recipeStyles(kit controls.Kit, base theme.Tokens, host Options) Styles {
 	s.paint.muted = resolve("muted", s.paint.muted)
 	s.paint.text = resolve("text", s.paint.text)
 	id, mode := kit.DesktopPreset()
-	s.design = desktoprecipe.Resolve(id, mode, strings.Join(s.tokens.FontFamilies, ", "))
+	if design := desktoprecipe.Resolve(id, mode, strings.Join(s.tokens.FontFamilies, ", ")); design != nil {
+		s.design = design
+	}
 	if s.interfaceFont != "" {
 		kit = kit.WithInterfaceFont(s.interfaceFont)
 	}

@@ -9,9 +9,11 @@ import (
 
 // Cards returns independent styles for regular and compact cards.
 func Cards(id, mode string) theme.CardAppearance {
-	if a, ok := skinAppearance(id, mode); ok {
-		return a.Cards()
-	}
+	a := skinAppearance(id, mode)
+	return a.Cards()
+}
+
+func authoredCards(id, mode string) theme.CardAppearance {
 	catalog := cardappearance.Catalog()
 	id, mode = builtinMode(catalog, id, mode)
 	a := catalog[id][mode]

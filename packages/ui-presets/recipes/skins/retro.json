@@ -1,4 +1,7 @@
 {
   "material": "opaque",
-  "density": "regular"
+  "density": "compact",
+  "controls": {
+    "set": "relief"
+  }
 }

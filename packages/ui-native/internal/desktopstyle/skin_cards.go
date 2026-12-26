@@ -42,8 +42,10 @@ func (k Styles) styleCards(a *theme.CardAppearance) {
 			w.Radius = s.geometry.CardRadius
 		}
 		w.Height += delta * 2
-		for i := range w.Padding {
-			w.Padding[i] = max(2, w.Padding[i]+delta)
+		if delta != 0 || k.design == nil {
+			for i := range w.Padding {
+				w.Padding[i] = max(2, w.Padding[i]+delta)
+			}
 		}
 		switch s.spec.Controls.Cards {
 		case "floating":
@@ -76,12 +78,22 @@ func (k Styles) styleCards(a *theme.CardAppearance) {
 	if k.design != nil {
 		a.Frame = makeState(a.Frame, "default", false)
 		a.Selected = makeState(a.Selected, "selected", false)
-		*a.Hover = makeState(*a.Hover, "hover", false)
-		*a.Pressed = makeState(*a.Pressed, "pressed", false)
+		if a.Hover != nil {
+			*a.Hover = makeState(*a.Hover, "hover", false)
+		}
+		if a.Pressed != nil {
+			*a.Pressed = makeState(*a.Pressed, "pressed", false)
+		}
 		a.Compact = makeState(a.Compact, "default", true)
-		*a.CompactSelected = makeState(*a.CompactSelected, "selected", true)
-		*a.CompactHover = makeState(*a.CompactHover, "hover", true)
-		*a.CompactPressed = makeState(*a.CompactPressed, "pressed", true)
+		if a.CompactSelected != nil {
+			*a.CompactSelected = makeState(*a.CompactSelected, "selected", true)
+		}
+		if a.CompactHover != nil {
+			*a.CompactHover = makeState(*a.CompactHover, "hover", true)
+		}
+		if a.CompactPressed != nil {
+			*a.CompactPressed = makeState(*a.CompactPressed, "pressed", true)
+		}
 		if s.spec.Controls.Cards == "ruled" {
 			a.Badge.Radius, a.CompactBadge.Radius = 2, 2
 		}

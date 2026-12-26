@@ -1,4 +1,7 @@
 {
   "material": "liquid-glass",
-  "density": "compact"
+  "density": "compact",
+  "controls": {
+    "set": "prism"
+  }
 }

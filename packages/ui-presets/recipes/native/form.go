@@ -10,9 +10,11 @@ import (
 // Form returns independent section, navigation, field and help paint.
 // Unknown names and modes resolve to Mica and light, respectively.
 func Form(id, mode string) theme.FormAppearance {
-	if a, ok := skinAppearance(id, mode); ok {
-		return a.Form()
-	}
+	a := skinAppearance(id, mode)
+	return a.Form()
+}
+
+func authoredForm(id, mode string) theme.FormAppearance {
 	catalog := formappearance.Catalog()
 	id, mode = builtinMode(catalog, id, mode)
 	a := catalog[id][mode]

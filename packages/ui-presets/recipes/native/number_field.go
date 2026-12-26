@@ -5,24 +5,15 @@ package native
 
 import (
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
-	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/fieldappearance"
 )
 
 // NumberField returns the authored numeric field appearance for a built-in
 // theme and mode. The default theme and mode are Mica and light. The caller
 // owns the returned paint data.
 func NumberField(id, mode string) theme.NumberFieldAppearance {
-	if a, ok := skinAppearance(id, mode); ok {
-		i := a.Inputs()
-		return theme.NumberFieldAppearance{Normal: i.NumberField, Focused: i.NumberFieldFocus, TransitionMs: i.TransitionMs}
-	}
-	catalog := fieldappearance.Catalog()
-	id, mode = builtinMode(catalog, id, mode)
-	fields := catalog[id][mode]
-	return theme.NumberFieldAppearance{
-		Normal: cloneWidgetStyle(fields.NumberField), Focused: cloneWidgetStyle(fields.NumberFieldFocus),
-		TransitionMs: fields.TransitionMs,
-	}
+	a := skinAppearance(id, mode)
+	i := a.Inputs()
+	return theme.NumberFieldAppearance{Normal: i.NumberField, Focused: i.NumberFieldFocus, TransitionMs: i.TransitionMs}
 }
 
 func builtinMode[T any](catalog map[string]map[string]T, id, mode string) (string, string) {

@@ -13,6 +13,17 @@ import (
 )
 
 type Options = desktopstyle.Options
+
+type ControlSet = desktopstyle.ControlSet
+type CompanionSet = desktopstyle.CompanionSet
+type ControlResolver = desktopstyle.ControlResolver
+
+// CompileSkinWithSets opts into host-provided typed controls. Omit controls.set
+// for a fully independent palette and component recipes.
+func CompileSkinWithSets(recipe controls.CompiledTheme, raw []byte, geometry GeometryResolver, sets ControlResolver, opts paint.Options) (Skin, error) {
+	return desktopstyle.CompileSkinWithSets(recipe, raw, geometry, sets, opts)
+}
+
 type Environment = desktopstyle.Environment
 type MaterialReport = desktopstyle.MaterialReport
 

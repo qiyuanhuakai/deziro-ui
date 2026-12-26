@@ -10,9 +10,11 @@ import (
 // CardActions returns owned toolbar appearance for the two layouts of a
 // built-in theme. The default theme and mode are Mica and light.
 func CardActions(id, mode string) theme.CardActionsAppearance {
-	if a, ok := skinAppearance(id, mode); ok {
-		return a.CardActions()
-	}
+	a := skinAppearance(id, mode)
+	return a.CardActions()
+}
+
+func authoredCardActions(id, mode string) theme.CardActionsAppearance {
 	catalog := cardactionsappearance.Catalog()
 	id, mode = builtinMode(catalog, id, mode)
 	card := catalog[id][mode]

@@ -1,4 +1,7 @@
 {
   "material": "acrylic",
-  "density": "regular"
+  "density": "compact",
+  "controls": {
+    "set": "frost"
+  }
 }

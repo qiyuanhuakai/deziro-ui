@@ -81,6 +81,9 @@ func (a Appearance) CardActions() theme.CardActionsAppearance {
 }
 
 func (a Appearance) SearchTools() theme.SearchToolsAppearance {
+	if c, ok := a.styles.design.(CompanionSet); ok {
+		return c.SearchTools()
+	}
 	k := a.styles
 	t := a.Toolbar()
 	return theme.SearchToolsAppearance{
@@ -96,6 +99,9 @@ func (a Appearance) SearchTools() theme.SearchToolsAppearance {
 }
 
 func (a Appearance) Feedback() theme.FeedbackAppearance {
+	if c, ok := a.styles.design.(CompanionSet); ok {
+		return c.Feedback()
+	}
 	k := a.styles
 	return theme.FeedbackAppearance{
 		Progress: k.widget("progress"), ProgressMessage: k.widget("progressMessage"), ProgressLabel: k.widget("progressLabel"),
@@ -106,12 +112,18 @@ func (a Appearance) Feedback() theme.FeedbackAppearance {
 }
 
 func (a Appearance) FloatingPanel() theme.FloatingPanelAppearance {
+	if c, ok := a.styles.design.(CompanionSet); ok {
+		return c.FloatingPanel()
+	}
 	k := a.styles
 	window := k.recipe.DesktopWindow(k.skin.spec.Material != "opaque")
 	return theme.FloatingPanelAppearance{Square: window.Radius == 0, BackdropTintPower: 1}
 }
 
 func (a Appearance) Viewer() theme.ViewerAppearance {
+	if c, ok := a.styles.design.(CompanionSet); ok {
+		return c.Viewer()
+	}
 	k := a.styles
 	t := a.Toolbar()
 	return theme.ViewerAppearance{

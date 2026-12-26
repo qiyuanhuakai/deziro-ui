@@ -37,7 +37,20 @@
     "patterns/TestRadialMenuSelectionAndResize",
     "patterns/TestSearchSelectMatchesAccentsWithoutChangingTheStoredPath",
     "patterns/TestVirtualListAutoRequestsDistinctPages",
-    "theme/TestAppearanceAcceptsFallbackAndRejectsUnboundedInput"
+    "theme/TestAppearanceAcceptsFallbackAndRejectsUnboundedInput",
+    "cmd/themeview/TestNotebookUsesPortableControls",
+    "cmd/themeview/TestPortableLayersAffectPixels",
+    "internal/desktopstyle/TestPublishedCardAndSectionConsumeAdvancedPaint",
+    "internal/desktopstyle/TestRequireAndCapabilityFallback",
+    "paint/TestPaintActualContourAndMotion",
+    "paint/TestMotionResumesAtCurrentValue",
+    "paint/TestScalarLimitsAndStaticFallback",
+    "paint/TestInvalidSurfaceIsRejectedAtCompileTime",
+    "themefile/TestOfflineRoundTrip",
+    "themefile/TestArchiveLimitsAndAmbiguity",
+    "themefile/TestExactBudgetsAndSplitFields",
+    "themefile/TestStaticResourcesOnly",
+    "themecontract/TestSharedCases"
   ],
   "ui-presets": [
     "./TestBuiltinNumberFieldPreservesPaintAndCommitBehavior",
@@ -55,7 +68,9 @@
     "recipes/native/TestSkinPresetsReachDesktopControls",
     "recipes/native/TestStandaloneDesktopSettings",
     "recipes/native/TestStatusPairsAndPortableDesktop",
-    "recipes/native/TestNumberFieldReturnsOwnedPaint"
+    "recipes/native/TestNumberFieldReturnsOwnedPaint",
+    "recipes/native/TestRenamedPresetUsesIdenticalPaint",
+    "recipes/native/TestExplicitControlSetWithoutThemeIdentity"
   ],
   "node": [
     "a failing Go consumer leaves publication untouched",

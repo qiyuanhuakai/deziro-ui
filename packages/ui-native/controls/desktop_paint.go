@@ -134,6 +134,12 @@ func (k Kit) DesktopBlur() (strength, saturation float32) {
 	return k.recipes.blurStrength, saturation
 }
 
+// UsesWindowTint reports whether the window opted into the named,
+// user-adjustable tint role rather than a fixed-alpha paint.
+func (k Kit) UsesWindowTint() bool {
+	return k.recipes != nil && k.recipes.components["window"]["default"].Fill == "windowTint"
+}
+
 // DesktopWindow resolves the window recipe, falling back to a solid color
 // when desktop compositing is unavailable. It does not enable OS effects.
 func (k Kit) DesktopWindow(composited bool) theme.WidgetStyle {

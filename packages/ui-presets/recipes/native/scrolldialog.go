@@ -9,9 +9,11 @@ import (
 
 // ScrollDialog returns independent styles for scrollable forms and grouped actions.
 func ScrollDialog(id, mode string) theme.ScrollDialogAppearance {
-	if a, ok := skinAppearance(id, mode); ok {
-		return a.ScrollDialog()
-	}
+	a := skinAppearance(id, mode)
+	return a.ScrollDialog()
+}
+
+func authoredScrollDialog(id, mode string) theme.ScrollDialogAppearance {
 	catalog := scrolldialogappearance.Catalog()
 	id, mode = builtinMode(catalog, id, mode)
 	a := catalog[id][mode]

@@ -10,9 +10,11 @@ import (
 // ContextMenu returns owned paint for a built-in theme and mode. The
 // default theme and mode are Mica and light.
 func ContextMenu(id, mode string) theme.ContextMenuAppearance {
-	if a, ok := skinAppearance(id, mode); ok {
-		return a.ContextMenu()
-	}
+	a := skinAppearance(id, mode)
+	return a.ContextMenu()
+}
+
+func authoredContextMenu(id, mode string) theme.ContextMenuAppearance {
 	catalog := menuappearance.Catalog()
 	id, mode = builtinMode(catalog, id, mode)
 	menu := catalog[id][mode]

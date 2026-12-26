@@ -1,4 +1,7 @@
 {
   "material": "mica",
-  "density": "regular"
+  "density": "compact",
+  "controls": {
+    "set": "mist"
+  }
 }

@@ -9,9 +9,11 @@ import (
 
 // FloatingPanel returns only the frame settings without cloning a toolbar.
 func FloatingPanel(id, mode string) theme.FloatingPanelAppearance {
-	if a, ok := skinAppearance(id, mode); ok {
-		return a.FloatingPanel()
-	}
+	a := skinAppearance(id, mode)
+	return a.FloatingPanel()
+}
+
+func authoredFloatingPanel(id, mode string) theme.FloatingPanelAppearance {
 	catalog := viewerappearance.Catalog()
 	id, mode = builtinMode(catalog, id, mode)
 	return catalog[id][mode].Frame
@@ -19,9 +21,11 @@ func FloatingPanel(id, mode string) theme.FloatingPanelAppearance {
 
 // Viewer returns independent styles for viewer controls and floating panels.
 func Viewer(id, mode string) theme.ViewerAppearance {
-	if a, ok := skinAppearance(id, mode); ok {
-		return a.Viewer()
-	}
+	a := skinAppearance(id, mode)
+	return a.Viewer()
+}
+
+func authoredViewer(id, mode string) theme.ViewerAppearance {
 	catalog := viewerappearance.Catalog()
 	id, mode = builtinMode(catalog, id, mode)
 	a := catalog[id][mode]

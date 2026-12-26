@@ -64,11 +64,22 @@ func (k Styles) styleToolbar(a *theme.ToolbarAppearance) {
 			return s.decorate(w, "toolbar", state)
 		}
 		a.Button, a.Selected = apply(a.Button, false, "default"), apply(a.Selected, true, "default")
-		*a.Hover, *a.Pressed = apply(*a.Hover, false, "hover"), apply(*a.Pressed, false, "pressed")
-		*a.SelectedHover, *a.SelectedPressed = apply(*a.SelectedHover, true, "hover"), apply(*a.SelectedPressed, true, "pressed")
+		for _, pair := range []struct {
+			w        *theme.WidgetStyle
+			selected bool
+			state    string
+		}{
+			{a.Hover, false, "hover"}, {a.Pressed, false, "pressed"}, {a.SelectedHover, true, "hover"}, {a.SelectedPressed, true, "pressed"},
+		} {
+			if pair.w != nil {
+				*pair.w = apply(*pair.w, pair.selected, pair.state)
+			}
+		}
 		a.NavigationButton, a.NavigationSelected = apply(a.NavigationButton, false, "default"), apply(a.NavigationSelected, true, "default")
 		a.Jump, a.JumpHover = apply(a.Jump, false, "default"), apply(a.JumpHover, false, "hover")
-		a.Row.Height = a.Button.Height
+		if s.spec.Extends != "" {
+			a.Row.Height = a.Button.Height
+		}
 	} else {
 		size := float32(30)
 		if s.geometry.ToolSize > 0 {

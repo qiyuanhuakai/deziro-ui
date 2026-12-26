@@ -11,9 +11,11 @@ import (
 
 // Inputs returns independent styles for text fields, selectors and range controls.
 func Inputs(id, mode string) theme.InputsAppearance {
-	if a, ok := skinAppearance(id, mode); ok {
-		return a.Inputs()
-	}
+	a := skinAppearance(id, mode)
+	return a.Inputs()
+}
+
+func authoredInputs(id, mode string) theme.InputsAppearance {
 	catalog := inputsappearance.Catalog()
 	id, mode = builtinMode(catalog, id, mode)
 	a := catalog[id][mode]

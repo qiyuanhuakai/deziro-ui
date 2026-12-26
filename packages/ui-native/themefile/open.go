@@ -46,6 +46,14 @@ type Document struct {
 	Native      json.RawMessage `json:"native"`
 }
 
+// Compiler lets an application opt into additional named geometry and
+// typed control sets without linking preset artwork into the core renderer.
+// The zero value supports independent designs and the original control sets.
+type Compiler struct {
+	Geometry desktop.GeometryResolver
+	Controls desktop.ControlResolver
+}
+
 type Package struct {
 	Manifest Manifest
 	Theme    Document
@@ -68,6 +76,11 @@ func Read(input io.Reader, geometry desktop.GeometryResolver) (Package, error) {
 // ReadWithOptions supplies a local clock and accessibility preferences. The
 // asset resolver is always replaced with this package's private resources.
 func ReadWithOptions(input io.Reader, geometry desktop.GeometryResolver, opts paint.Options) (Package, error) {
+	return (Compiler{Geometry: geometry}).Read(input, opts)
+}
+
+// Read validates an archive and resolves its typed controls. No external asset resolver is used.
+func (c Compiler) Read(input io.Reader, opts paint.Options) (Package, error) {
 	compressed, err := io.ReadAll(io.LimitReader(input, MaxFile+1))
 	if err != nil {
 		return Package{}, err
@@ -205,7 +218,7 @@ func ReadWithOptions(input io.Reader, geometry desktop.GeometryResolver, opts pa
 		return Package{}, err
 	}
 	opts.Resolve = resources.Resolve
-	skin, err := desktop.CompileSkinWithOptions(recipe, doc.Native, geometry, opts)
+	skin, err := desktop.CompileSkinWithSets(recipe, doc.Native, c.Geometry, c.Controls, opts)
 	if err != nil {
 		return Package{}, fmt.Errorf("native: %w", err)
 	}

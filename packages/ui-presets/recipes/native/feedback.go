@@ -9,9 +9,11 @@ import (
 
 // Feedback returns independent styles for notifications and progress indicators.
 func Feedback(id, mode string) theme.FeedbackAppearance {
-	if a, ok := skinAppearance(id, mode); ok {
-		return a.Feedback()
-	}
+	a := skinAppearance(id, mode)
+	return a.Feedback()
+}
+
+func authoredFeedback(id, mode string) theme.FeedbackAppearance {
 	catalog := feedbackappearance.Catalog()
 	id, mode = builtinMode(catalog, id, mode)
 	a := catalog[id][mode]

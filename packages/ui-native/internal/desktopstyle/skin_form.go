@@ -59,7 +59,7 @@ func (k Styles) styleForm(a *theme.FormAppearance) {
 		a.CommandHover = k.recipe.DesktopButton(a.CommandHover, true)
 		a.CommandDisabled = k.recipe.DesktopPaint("button", a.CommandDisabled, controls.DesktopState{Disabled: true})
 	}
-	if k.design == nil || s.spec.Controls.Toggle != "" && s.spec.Controls.Toggle != "switch" {
+	if k.design == nil || s.spec.Controls.Toggle != "" {
 		k.styleToggle(a)
 	}
 }

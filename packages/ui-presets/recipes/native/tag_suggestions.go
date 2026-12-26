@@ -10,9 +10,11 @@ import (
 // TagSuggestions returns owned popup appearance for a built-in theme and
 // mode. The default theme and mode are Mica and light.
 func TagSuggestions(id, mode string) theme.TagSuggestionsAppearance {
-	if a, ok := skinAppearance(id, mode); ok {
-		return a.TagSuggestions()
-	}
+	a := skinAppearance(id, mode)
+	return a.TagSuggestions()
+}
+
+func authoredTagSuggestions(id, mode string) theme.TagSuggestionsAppearance {
 	catalog := tagsuggestionsappearance.Catalog()
 	id, mode = builtinMode(catalog, id, mode)
 	popup := catalog[id][mode]

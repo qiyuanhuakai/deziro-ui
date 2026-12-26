@@ -10,9 +10,11 @@ import (
 
 // SearchTools returns independent styles for search modes, filters, matches and history.
 func SearchTools(id, mode string) theme.SearchToolsAppearance {
-	if a, ok := skinAppearance(id, mode); ok {
-		return a.SearchTools()
-	}
+	a := skinAppearance(id, mode)
+	return a.SearchTools()
+}
+
+func authoredSearchTools(id, mode string) theme.SearchToolsAppearance {
 	catalog := searchtoolsappearance.Catalog()
 	id, mode = builtinMode(catalog, id, mode)
 	a := catalog[id][mode]

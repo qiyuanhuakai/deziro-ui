@@ -11,6 +11,7 @@ import (
 
 	"github.com/egoist/mygo/style"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/csscompat"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/desktop"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/cardactionsappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/cardappearance"
@@ -23,10 +24,10 @@ import (
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/menuappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/scrolldialogappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/searchtoolsappearance"
-	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/skins"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/tagsuggestionsappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/toolbarappearance"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/internal/viewerappearance"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/recipes/native"
 )
 
 //go:embed builtin-presets.json
@@ -499,27 +500,43 @@ func Select(name, mode string) Preset {
 	if mode != "dark" {
 		mode = "light"
 	}
-	if builtin, ok := skins.Lookup(name); ok {
-		kit, _ := builtin.Recipe.Kit(mode)
-		p := Preset{name: name, mode: mode, colors: palette{Tokens: kit.WindowTokens(theme.Select(mode))}}
-		if builtin.Skin.Material() != "opaque" {
-			p.colors.SurfaceTint = p.colors.Background
-			if tint, ok := kit.PaletteColor("windowTint"); ok {
-				p.colors.SurfaceTint = fmt.Sprintf("#%02x%02x%02x", tint[0], tint[1], tint[2])
-			}
-			switch builtin.Skin.Material() {
-			case "acrylic":
-				p.colors.SystemBackdropTintPower = 3
-			case "mica":
-				p.colors.SystemBackdropTintPower = 2
-			}
+	if builtin, ok := native.Skin(name); ok {
+		p, err := FromSkin(builtin, mode)
+		if err != nil {
+			panic(err)
 		}
+		p.name = name
 		return p
 	}
 	if palettes[name] == nil {
 		name = "mica"
 	}
 	return Preset{name: name, mode: mode, colors: palettes[name][mode]}
+}
+
+// FromSkin binds either an installed or an author-supplied skin to a
+// window. The compatibility shell ID never selects the palette or tint.
+func FromSkin(skin desktop.Skin, mode string) (Preset, error) {
+	kit, err := skin.Kit(mode)
+	if err != nil {
+		return Preset{}, err
+	}
+	p := Preset{mode: mode, colors: palette{Tokens: kit.WindowTokens(theme.Select(mode))}}
+	if skin.Material() != "opaque" {
+		p.colors.SurfaceTint = p.colors.Background
+		if skin.UsesWindowTint(mode) {
+			if tint, ok := kit.PaletteColor("windowTint"); ok {
+				p.colors.SurfaceTint = fmt.Sprintf("#%02x%02x%02x", tint[0], tint[1], tint[2])
+			}
+		}
+		switch skin.Material() {
+		case "acrylic":
+			p.colors.SystemBackdropTintPower = 3
+		case "mica":
+			p.colors.SystemBackdropTintPower = 2
+		}
+	}
+	return p, nil
 }
 
 func (p Preset) widgetCatalog() map[string]theme.WidgetStyle {
@@ -533,8 +550,8 @@ func (p Preset) widgetCatalog() map[string]theme.WidgetStyle {
 // Built-in windows can use recipes/native directly.
 func (p Preset) CSSStyles(host csscompat.Options) csscompat.Styles {
 	if !p.imported {
-		if builtin, ok := skins.Lookup(p.name); ok {
-			styles, err := csscompat.FromSkin(builtin.Skin, p.mode, theme.Select(p.mode), host)
+		if builtin, ok := native.Skin(p.name); ok {
+			styles, err := csscompat.FromSkin(builtin, p.mode, theme.Select(p.mode), host)
 			if err != nil {
 				panic(err) // Embedded skins are checked in both modes at load time.
 			}

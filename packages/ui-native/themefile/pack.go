@@ -13,6 +13,7 @@ import (
 
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/desktop"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/strictjson"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/paint"
 )
 
 // Input holds bytes already selected by the author. Pack never opens paths.
@@ -24,6 +25,11 @@ type Input struct {
 // Pack builds a portable archive, hashes every asset and reads the result
 // back through the same bounded consumer before returning any bytes.
 func Pack(doc Document, inputs []Input, geometry desktop.GeometryResolver) ([]byte, error) {
+	return (Compiler{Geometry: geometry}).Pack(doc, inputs)
+}
+
+// Pack requires the same named sets and geometry as Read.
+func (c Compiler) Pack(doc Document, inputs []Input) ([]byte, error) {
 	if len(inputs) > MaxEntries-2 {
 		return nil, fmt.Errorf("too many resources")
 	}
@@ -85,7 +91,7 @@ func Pack(doc Document, inputs []Input, geometry desktop.GeometryResolver) ([]by
 	if err = archive.Close(); err != nil {
 		return nil, err
 	}
-	if _, err = Read(bytes.NewReader(buf.Bytes()), geometry); err != nil {
+	if _, err = c.Read(bytes.NewReader(buf.Bytes()), paint.Options{}); err != nil {
 		return nil, err
 	}
 	return buf.Bytes(), nil

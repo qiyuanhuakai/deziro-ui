@@ -48,9 +48,13 @@ func (s Skin) Backdrop(mode string, systemAvailable bool) (Backdrop, error) {
 	}
 	strength, saturation := kit.DesktopBlur()
 	accent, _ := kit.PaletteColor("accent")
+	normal := windowPaint(kit.DesktopWindow(true))
+	if kit.UsesWindowTint() {
+		normal.fill[3] = 255
+	}
 	return Backdrop{Opacity: 100, solid: s.material == "opaque", system: systemAvailable, dark: mode == "dark",
 		diffuse: s.material == "blur", accent: accent,
-		normal: windowPaint(kit.DesktopWindow(true)), fallback: windowPaint(kit.DesktopWindow(false)),
+		normal: normal, fallback: windowPaint(kit.DesktopWindow(false)),
 		strength: strength, saturation: saturation}, nil
 }
 

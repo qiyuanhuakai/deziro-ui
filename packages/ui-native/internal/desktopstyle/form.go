@@ -130,6 +130,7 @@ func (k Styles) formAppearance() theme.FormAppearance {
 	}
 	if k.design != nil {
 		k.design.Form(&a)
+		a.Status=status
 	}
 	if k.skin != nil {
 		k.styleForm(&a)

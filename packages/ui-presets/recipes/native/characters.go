@@ -10,9 +10,11 @@ import (
 
 // Characters returns independent styles for character groups, tabs and favorite tiles.
 func Characters(id, mode string) theme.CharactersAppearance {
-	if a, ok := skinAppearance(id, mode); ok {
-		return a.Characters()
-	}
+	a := skinAppearance(id, mode)
+	return a.Characters()
+}
+
+func authoredCharacters(id, mode string) theme.CharactersAppearance {
 	catalog := charactersappearance.Catalog()
 	id, mode = builtinMode(catalog, id, mode)
 	a := catalog[id][mode]

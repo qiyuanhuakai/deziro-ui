@@ -1,4 +1,7 @@
 {
   "material": "opaque",
-  "density": "compact"
+  "density": "compact",
+  "controls": {
+    "set": "plain"
+  }
 }

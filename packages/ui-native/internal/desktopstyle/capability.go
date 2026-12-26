@@ -4,6 +4,8 @@ package desktopstyle
 
 import (
 	"fmt"
+
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/themecontract"
 	"slices"
 )
 
@@ -28,7 +30,7 @@ type MaterialReport struct {
 // Capabilities returns a new slice. Compositor support is resolved separately
 // per window by ResolveMaterial, never assumed from the operating system.
 func Capabilities() []string {
-	return []string{"recipe", "typography", "variants", "contour", "gradients", "shadows", "patterns", "assets", "motion", "expressions"}
+	return themecontract.Capabilities()
 }
 
 func CheckCapabilities(required []string) error {

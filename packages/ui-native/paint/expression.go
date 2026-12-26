@@ -8,6 +8,8 @@ package paint
 import (
 	"encoding/json"
 	"fmt"
+
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/themecontract"
 	"math"
 	"sort"
 	"time"
@@ -53,26 +55,16 @@ func compileExpression(data json.RawMessage) (expression, error) {
 			}
 			ins.scalar = item
 		case string:
-			switch item {
-			case "width", "height", "t", "hover", "pressed", "selected", "focus", "disabled", "dragging":
-				ins.name = item
-			default:
+			if !themecontract.Input(item) {
 				return fmt.Errorf("unknown expression input %q", item)
 			}
+			ins.name = item
 		case []any:
 			if len(item) == 0 {
 				return fmt.Errorf("empty expression")
 			}
 			name, ok := item[0].(string)
-			n := 0
-			switch name {
-			case "add", "sub", "mul", "div", "min", "max":
-				n = 2
-			case "mix", "clamp":
-				n = 3
-			case "sin", "cos", "abs":
-				n = 1
-			}
+			n := themecontract.Arity(name)
 			if !ok || n == 0 || len(item) != n+1 {
 				return fmt.Errorf("unknown operator or wrong arity %q", name)
 			}
@@ -200,13 +192,7 @@ func ValidateEasing(name string) error {
 	}
 	return nil
 }
-func validEase(s string) bool {
-	switch s {
-	case "", "linear", "ease-in", "ease-out", "ease-in-out":
-		return true
-	}
-	return false
-}
+func validEase(s string) bool { return themecontract.Easing(s) }
 func ease(s string, q float32) float32 {
 	switch s {
 	case "ease-in":

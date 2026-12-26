@@ -10,6 +10,7 @@ import (
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/paint"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/themecontract"
 )
 
 type typeSpec struct {
@@ -64,9 +65,7 @@ func (s *skinSpec) validate() error {
 		return err
 	}
 	for role, t := range s.Typography {
-		switch role {
-		case "card", "heading", "detail", "section":
-		default:
+		if !themecontract.TextRole(role) {
 			return fmt.Errorf("native.typography.%s: unsupported text role", role)
 		}
 		if err := t.check(); err != nil {

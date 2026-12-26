@@ -9,13 +9,13 @@ import (
 	"image/color"
 	"math"
 	"slices"
-	"strings"
 	"sync"
 	"time"
 
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/strictjson"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/themecontract"
 )
 
 // Resource is a verified offline image. Its lifetime belongs to the skin.
@@ -189,22 +189,8 @@ func compileItem(input Layer, palette Palette, resolve Resolve) (item, error) {
 		return it, fmt.Errorf("invalid state %q", input.State)
 	}
 	var err error
-	check := func(allowed string, required ...string) error {
-		allowed = " type " + allowed + " "
-		if it.phase != geometry {
-			allowed += "opacity animation expression "
-		}
-		for field := range fields {
-			if strings.Contains(field, " ") || !strings.Contains(allowed, " "+field+" ") {
-				return fmt.Errorf("%s does not support %q", it.kind, field)
-			}
-		}
-		for _, field := range required {
-			if _, ok := fields[field]; !ok {
-				return fmt.Errorf("%s needs %s", it.kind, field)
-			}
-		}
-		return nil
+	if err = themecontract.CheckPaint(p.Type, fields); err != nil {
+		return it, err
 	}
 	if p.Opacity != nil {
 		if !unit(*p.Opacity) {
@@ -242,33 +228,26 @@ func compileItem(input Layer, palette Palette, resolve Resolve) (item, error) {
 		}
 		switch p.Type {
 		case "path":
-			if err = check("commands"); err == nil {
-				it.commands, err = compilePath(p.Commands)
-			}
+			it.commands, err = compilePath(p.Commands)
 		case "corners":
-			if err = check("radii"); err == nil {
-				err = lengths(p.Radii, 64)
-			}
+			err = lengths(p.Radii, 64)
 		case "chamfer":
-			if err = check("size color"); err == nil {
-				if p.Size < 1 || p.Size > 16 {
-					return it, fmt.Errorf("chamfer size outside 1..16")
-				}
-				it.data[0] = p.Size
-				it.color, err = resolveColor(palette, p.Color)
+
+			if p.Size < 1 || p.Size > 16 {
+				return it, fmt.Errorf("chamfer size outside 1..16")
 			}
+			it.data[0] = p.Size
+			it.color, err = resolveColor(palette, p.Color)
 		}
 		return it, err
 	case "linear", "radial":
 		it.phase = base
 		if p.Type == "linear" {
-			err = check("stops angle")
 			if p.Angle < -360 || p.Angle > 360 {
 				return it, fmt.Errorf("angle outside -360..360")
 			}
 			it.data[0] = p.Angle
 		} else {
-			err = check("stops center radius")
 			if p.Center == nil {
 				p.Center = []float32{.5, .5}
 			}
@@ -301,18 +280,11 @@ func compileItem(input Layer, palette Palette, resolve Resolve) (item, error) {
 		if it.state == focus {
 			it.phase = ring
 		}
-		if err = check("color widths"); err == nil {
-			err = lengths(p.Widths, 4)
-		}
+		err = lengths(p.Widths, 4)
 	case "shadow", "innerGlow":
 		it.phase = outer
 		if p.Inset || p.Type == "innerGlow" {
 			it.phase = inner
-		}
-		if p.Type == "shadow" {
-			err = check("color x y blur spread inset", "x", "y", "blur")
-		} else {
-			err = check("color blur spread", "blur")
 		}
 		if p.X < -16 || p.X > 16 || p.Y < -16 || p.Y > 16 || p.Blur < 0 || p.Blur > 32 || p.Spread < -8 || p.Spread > 8 {
 			return it, fmt.Errorf("shadow geometry outside limits")
@@ -320,13 +292,11 @@ func compileItem(input Layer, palette Palette, resolve Resolve) (item, error) {
 		it.data = [4]float32{p.X, p.Y, p.Blur, p.Spread}
 	case "noise":
 		it.phase = texture
-		if err = check(""); err == nil {
-			it.resource.Bitmap = noise()
-		}
+		it.resource.Bitmap = noise()
 		return it, err
 	case "grid", "stripes":
 		it.phase = texture
-		err = check("color step width")
+
 		if p.Step < 4 || p.Step > 256 || p.Width <= 0 || p.Width > min(8, p.Step/2) {
 			return it, fmt.Errorf("expected step 4..256 and width up to min(8, step/2)")
 		}
@@ -336,17 +306,11 @@ func compileItem(input Layer, palette Palette, resolve Resolve) (item, error) {
 		if resolve == nil || p.Asset == "" {
 			return it, fmt.Errorf("missing offline resource %q", p.Asset)
 		}
-		if p.Type == "texture" {
-			err = check("asset")
-		} else {
-			err = check("asset color x y size", "x", "y", "size")
+		if p.Type == "icon" {
 			if !unit(p.X) || !unit(p.Y) || p.Size < 4 || p.Size > 128 {
 				return it, fmt.Errorf("icon needs normalized x/y and size 4..128")
 			}
 			it.data = [4]float32{p.X, p.Y, p.Size}
-		}
-		if err != nil {
-			return it, err
 		}
 		it.resource, err = resolve(p.Asset)
 		if err != nil {

@@ -9,6 +9,7 @@ import (
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/strictjson"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/themecontract"
 )
 
 type layer struct {
@@ -20,30 +21,17 @@ type layer struct {
 
 func compileLayer(input layerSpec, kit controls.Kit, shadows map[string]int) (layer, error) {
 	l := layer{target: input.Target, state: input.State}
-	switch l.target {
-	case "card", "toolbar", "search", "tab", "section":
-	default:
-		return l, fmt.Errorf("unknown target %q", l.target)
-	}
-	switch l.state {
-	case "", "default":
+	if l.state == "" {
 		l.state = "default"
-	case "selected":
-		if l.target == "search" {
-			return l, fmt.Errorf("search has no selected state")
-		}
-	case "hover", "pressed":
-		if l.target != "card" && l.target != "toolbar" {
-			return l, fmt.Errorf("unsupported %s state for %s", l.state, l.target)
-		}
-	default:
-		return l, fmt.Errorf("unknown state %q", l.state)
 	}
 	var header struct{ Type string }
 	if err := json.Unmarshal(input.Paint, &header); err != nil {
 		return l, err
 	}
 	l.kind = header.Type
+	if err := themecontract.CheckLayer(l.target, l.state, l.kind); err != nil {
+		return l, err
+	}
 	assign := func(input []*float32, maximum float32) error {
 		if len(input) != 4 {
 			return fmt.Errorf("%s needs exactly four lengths", l.kind)

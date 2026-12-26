@@ -16,6 +16,9 @@ import (
 
 // Nothing in the exported pair depends on a registry lookup by its old ID.
 func TestRenamedPresetUsesIdenticalPaint(t *testing.T) {
+	if _, ok := native.Geometry("unspecified", "light"); ok {
+		t.Fatal("unknown parent must not substitute a default")
+	}
 	if len(recipes.IDs()) != 8 || !reflect.DeepEqual(recipes.IDs(), recipes.SkinIDs()) {
 		t.Fatal("each shipped recipe must have an exportable skin")
 	}

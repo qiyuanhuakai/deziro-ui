@@ -42,7 +42,7 @@ func skinAppearance(id, mode string) (desktop.Appearance, bool) {
 // Geometry is the optional parent resolver for desktop.CompileSkin.
 // Unlike preset selection this rejects unknown IDs instead of choosing Mica.
 func Geometry(id, mode string) (desktop.Geometry, bool) {
-	if mode != "light" && mode != "dark" {
+	if _, ok := Skin(id); !ok || (mode != "light" && mode != "dark") {
 		return desktop.Geometry{}, false
 	}
 	if a, ok := skinAppearance(id, mode); ok {

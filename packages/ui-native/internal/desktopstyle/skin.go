@@ -6,13 +6,13 @@ import (
 	"bytes"
 	"fmt"
 	"regexp"
-	"slices"
 	"sync"
 
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/strictjson"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/paint"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/themecontract"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/themes"
 )
 
@@ -86,22 +86,16 @@ func CompileSkinWithOptions(recipe controls.CompiledTheme, raw []byte, resolve G
 	if err := spec.validate(); err != nil {
 		return Skin{}, err
 	}
-	switch spec.Material {
-	case "opaque", "blur", "acrylic", "mica", "liquid-glass":
-	default:
+	if !themecontract.Material(spec.Material) {
 		return Skin{}, fmt.Errorf("unsupported skin material %q", spec.Material)
 	}
+	if !themecontract.Density(spec.Density) {
+		return Skin{}, fmt.Errorf("unsupported density %q", spec.Density)
+	}
 	c := spec.Controls
-	for _, item := range [][]string{
-		{"density", spec.Density, "compact", "regular", "relaxed"},
-		{"toggle", c.Toggle, "switch", "split", "check", "binary"},
-		{"toolbar", c.Toolbar, "button", "circle", "bare", "console"},
-		{"search", c.Search, "field", "capsule", "underline"},
-		{"tabs", c.Tabs, "segment", "pill", "line"},
-		{"cards", c.Cards, "card", "floating", "ruled"},
-	} {
-		if v := item[1]; v != "" && !slices.Contains(item[2:], v) {
-			return Skin{}, fmt.Errorf("unknown skin %s: %q", item[0], v)
+	for _, v := range [][2]string{{"toggle", c.Toggle}, {"toolbar", c.Toolbar}, {"search", c.Search}, {"tabs", c.Tabs}, {"cards", c.Cards}} {
+		if !themecontract.Variant(v[0], v[1]) {
+			return Skin{}, fmt.Errorf("unknown skin %s: %q", v[0], v[1])
 		}
 	}
 	if spec.TransitionMs != nil && (*spec.TransitionMs < 0 || *spec.TransitionMs > 500) {

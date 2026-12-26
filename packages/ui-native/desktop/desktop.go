@@ -7,11 +7,20 @@ import (
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/desktopstyle"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/paint"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
 type Options = desktopstyle.Options
+type Environment = desktopstyle.Environment
+type MaterialReport = desktopstyle.MaterialReport
+
+// Capabilities reports portable drawing support, independently of OS effects.
+func Capabilities() []string { return desktopstyle.Capabilities() }
+
+// CheckCapabilities validates all required capabilities before mounting a skin.
+func CheckCapabilities(required []string) error { return desktopstyle.CheckCapabilities(required) }
 
 // Skin holds a checked, reusable pair of light and dark desktop appearances.
 type Skin = desktopstyle.Skin
@@ -31,6 +40,12 @@ type GeometryResolver = desktopstyle.GeometryResolver
 // A nil resolver allows independent skins only. This function performs no I/O.
 func CompileSkin(recipe controls.CompiledTheme, raw []byte, resolve GeometryResolver) (Skin, error) {
 	return desktopstyle.CompileSkin(recipe, raw, resolve)
+}
+
+// CompileSkinWithOptions resolves verified assets and binds host-owned
+// visibility, preferences and optional deterministic preview time.
+func CompileSkinWithOptions(recipe controls.CompiledTheme, raw []byte, resolve GeometryResolver, opts paint.Options) (Skin, error) {
+	return desktopstyle.CompileSkinWithOptions(recipe, raw, resolve, opts)
 }
 
 // FromSkin creates a window-local scope. The host retains its own actions,

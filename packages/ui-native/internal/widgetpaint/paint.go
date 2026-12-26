@@ -86,6 +86,12 @@ func State(state func(...s.Attr) s.Attr, style theme.WidgetStyle, extras ...s.At
 
 func Attrs(style theme.WidgetStyle) s.Attr {
 	style = Live(style)
+	if style.Program != nil {
+		// Layout still reserves the authored edges. All visual passes use
+		// one contour instead of leaving a second rectangular background.
+		style.Fill, style.Border = [4]uint8{}, [4]uint8{}
+		style.Gradient, style.Outline, style.Shadows = nil, nil, nil
+	}
 	borderWidth, border := style.BorderWidth, style.Border
 	if style.Chamfer != nil {
 		// Reserve the same inset. The frame material strokes the cut path.

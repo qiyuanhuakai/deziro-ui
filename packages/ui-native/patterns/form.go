@@ -3,6 +3,7 @@
 package patterns
 
 import (
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/paint"
 	"math"
 	"runtime"
 	"strings"
@@ -179,7 +180,7 @@ func (k *Form) RailWidth() float32 {
 
 // Section draws a fixed group when open is nil and a keyboard accessible
 // accordion otherwise. Pass columns for a responsive grid with positive tracks.
-func (k *Form) Section(_ *ui.Context, title string, open *ui.Signal[bool], columns func() int, content func()) {
+func (k *Form) Section(c *ui.Context, title string, open *ui.Signal[bool], columns func() int, content func()) {
 	expanded := func() bool { return open == nil || open.Get() }
 	part := func(closed, opened theme.WidgetStyle) theme.WidgetStyle {
 		if expanded() {
@@ -191,7 +192,12 @@ func (k *Form) Section(_ *ui.Context, title string, open *ui.Signal[bool], colum
 		surface := part(k.look.Frame, k.look.ExpandedFrame)
 		return s.Of(s.Margin(surface.MarginTop, 0, surface.MarginBottom, 0), widgetpaint.Attrs(surface))
 	}))
-	if k.look.Frame.Chamfer != nil || k.look.ExpandedFrame.Chamfer != nil {
+	if k.look.Frame.Program != nil {
+		paint.Bind(c, card, func(surface *paint.Surface) paint.Frame {
+			state := paint.State{Selected: expanded(), Focus: card.FocusVisible()}
+			return widgetpaint.Advanced(surface, part(k.look.Frame, k.look.ExpandedFrame), nil, nil, state, false)
+		})
+	} else if k.look.Frame.Chamfer != nil || k.look.ExpandedFrame.Chamfer != nil {
 		card.MaterialFunc(func() ui.Material {
 			return widgetpaint.FrameMaterial(part(k.look.Frame, k.look.ExpandedFrame), nil, nil, false)
 		})

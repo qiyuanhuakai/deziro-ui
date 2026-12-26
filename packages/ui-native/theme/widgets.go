@@ -1,5 +1,7 @@
 package theme
 
+import "github.com/qiyuanhuakai/deziro-ui/packages/ui-native/paint"
+
 type Shadow struct {
 	Color  [4]uint8
 	Values [4]float32
@@ -79,6 +81,7 @@ type Chamfer struct {
 }
 
 type WidgetStyle struct {
+	Program       *paint.Program `json:"-"`
 	BackdropBlur  float32
 	BorderWidths  *[4]float32
 	CornerRadii   *[4]float32

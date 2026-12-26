@@ -81,6 +81,14 @@ func (k Styles) cardsAppearance() theme.CardAppearance {
 	}
 	if k.skin != nil {
 		k.styleCards(&a)
+		typeface := k.skin.spec.Typography
+		typeface["card"].apply(&a.Content)
+		typeface["card"].apply(&a.CompactContent)
+		typeface["heading"].apply(&a.Heading)
+		typeface["detail"].apply(&a.Detail)
+		if len(typeface) != 0 {
+			a.Meta.Height = max(a.Meta.Height, a.Heading.Size*max(1, a.Heading.LineHeight), a.Detail.Size*max(1, a.Detail.LineHeight))
+		}
 	}
 	return a
 }

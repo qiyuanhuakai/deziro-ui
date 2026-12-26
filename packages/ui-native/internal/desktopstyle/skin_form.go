@@ -22,6 +22,12 @@ func (k Styles) styleForm(a *theme.FormAppearance) {
 		a.ExpandedHeading.Height += 2 * (delta + 2)
 		a.Row.Height += delta + 2
 	}
+	if t, ok := s.spec.Typography["section"]; ok {
+		for _, w := range []*theme.WidgetStyle{&a.Heading, &a.ExpandedHeading} {
+			t.apply(w)
+			w.Height = max(w.Height, w.Size*max(1, w.LineHeight)+w.Padding[0]+w.Padding[2])
+		}
+	}
 	group := func(w theme.WidgetStyle, state string) theme.WidgetStyle {
 		if k.design == nil {
 			w = k.recipe.DesktopPaint("card", w, controls.DesktopState{})

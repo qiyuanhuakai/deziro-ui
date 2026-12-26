@@ -6,6 +6,8 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/strictjson"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/paint"
 	"io"
 	"regexp"
 	"slices"
@@ -26,10 +28,13 @@ type Geometry struct {
 type GeometryResolver func(id, mode string) (Geometry, bool)
 
 type skinSpec struct {
-	Material     string `json:"material"`
-	Extends      string `json:"extends"`
-	Density      string `json:"density"`
-	TransitionMs *int   `json:"transitionMs"`
+	Requires     []string            `json:"requires"`
+	Easing       string              `json:"easing"`
+	Typography   map[string]typeSpec `json:"typography"`
+	Material     string              `json:"material"`
+	Extends      string              `json:"extends"`
+	Density      string              `json:"density"`
+	TransitionMs *int                `json:"transitionMs"`
 	Controls     struct {
 		Toggle  string `json:"toggle"`
 		Toolbar string `json:"toolbar"`
@@ -40,16 +45,13 @@ type skinSpec struct {
 	Layers []layerSpec `json:"layers"`
 }
 
-type layerSpec struct {
-	Target string          `json:"target"`
-	State  string          `json:"state"`
-	Paint  json.RawMessage `json:"paint"`
-}
+type layerSpec = paint.Layer
 
 type skinMode struct {
 	spec     *skinSpec
 	geometry Geometry
 	layers   []layer
+	programs map[string]*paint.Program
 }
 
 // Skin is immutable. Compile both modes before mounting either one.
@@ -87,8 +89,21 @@ func CompileSkin(recipe controls.CompiledTheme, raw []byte, resolve GeometryReso
 	if len(raw) > 256*1024 {
 		return Skin{}, fmt.Errorf("skin exceeds 256 KiB")
 	}
+	return CompileSkinWithOptions(recipe, raw, resolve, paint.Options{})
+}
+
+func CompileSkinWithOptions(recipe controls.CompiledTheme, raw []byte, resolve GeometryResolver, opts paint.Options) (Skin, error) {
+	if len(raw) > 256*1024 {
+		return Skin{}, fmt.Errorf("skin exceeds 256 KiB")
+	}
+	if err := strictjson.Check(raw); err != nil {
+		return Skin{}, err
+	}
 	var spec skinSpec
 	if err := decodeStrict(raw, &spec); err != nil {
+		return Skin{}, err
+	}
+	if err := spec.validate(); err != nil {
 		return Skin{}, err
 	}
 	switch spec.Material {
@@ -132,8 +147,14 @@ func CompileSkin(recipe controls.CompiledTheme, raw []byte, resolve GeometryReso
 			}
 			view.geometry = g
 		}
+		if err := view.compilePaint(kit, opts); err != nil {
+			return Skin{}, fmt.Errorf("%s: %w", mode, err)
+		}
 		counts := make(map[string]int)
 		for i, input := range spec.Layers {
+			if view.programs[input.Target] != nil {
+				continue
+			}
 			l, err := compileLayer(input, kit, counts)
 			if err != nil {
 				return Skin{}, fmt.Errorf("skin.layers[%d] (%s): %w", i, mode, err)

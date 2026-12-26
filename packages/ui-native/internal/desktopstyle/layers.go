@@ -125,6 +125,7 @@ func compileLayer(input layerSpec, kit controls.Kit, shadows map[string]int) (la
 // A state overrides the resting edges and corners even when declared first.
 // Shadows stack in document order above the component recipe.
 func (s *skinMode) decorate(w theme.WidgetStyle, target, state string) theme.WidgetStyle {
+	w.Program = s.programs[target]
 	w = s.apply(w, target, "default")
 	if state != "" && state != "default" {
 		w = s.apply(w, target, state)

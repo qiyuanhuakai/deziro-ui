@@ -3,6 +3,7 @@
 package patterns
 
 import (
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/paint"
 	"strings"
 	"time"
 
@@ -14,6 +15,7 @@ import (
 
 // ContentCardOptions binds content and host-owned commands to a card.
 type ContentCardOptions struct {
+	Dragging                                func() bool
 	Heading, Detail                         string
 	Summary, Placeholder, Match             string
 	Selected, Compact, Muted, First, Marked bool
@@ -175,12 +177,17 @@ func (k *Cards) paintItemCard(c *ui.Context, card ui.Element, options ContentCar
 		if options.Selected || options.ReadOnly {
 			hoverStyle, pressedStyle = nil, nil
 		}
-		if appearance.Chamfer != nil || hoverStyle != nil && hoverStyle.Chamfer != nil || pressedStyle != nil && pressedStyle.Chamfer != nil {
+		if appearance.Program != nil {
+			paint.Bind(c, card, func(surface *paint.Surface) paint.Frame {
+				state := paint.State{Selected: options.Selected, Focus: card.FocusVisible(), Dragging: options.Dragging != nil && options.Dragging()}
+				return widgetpaint.Advanced(surface, appearance, hoverStyle, pressedStyle, state, options.ReadOnly)
+			})
+		} else if appearance.Chamfer != nil || hoverStyle != nil && hoverStyle.Chamfer != nil || pressedStyle != nil && pressedStyle.Chamfer != nil {
 			card.MaterialFunc(func() ui.Material {
 				return widgetpaint.FrameMaterial(appearance, hoverStyle, pressedStyle, card.FocusVisible())
 			})
 		}
-		if !options.ReadOnly {
+		if !options.ReadOnly && appearance.Program == nil {
 			tinted := func(strength float32) style.Attr {
 				palette := c.Theme()
 				fill := widgetpaint.Color(appearance.Fill)

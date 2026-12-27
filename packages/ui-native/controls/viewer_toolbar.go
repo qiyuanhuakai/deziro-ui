@@ -43,6 +43,7 @@ var viewerActionGlyphs = map[string]*ui.SVG{
 // live opacity and image zoom controls. Action icons may be pin, unpin, or close.
 // The caller owns window lifetime, user preferences, and image state.
 func (k Kit) ViewerToolbar(c *ui.Context, options ViewerToolbarOptions) ui.Element {
+	k = k.inherit(c)
 	return drawViewerToolbar(c, options, k.viewerToolbarAppearance(c), nil)
 }
 
@@ -110,6 +111,7 @@ func (k Kit) paintViewerButton(c *ui.Context, button ui.Element, actual bool, ac
 // ActionButtonPaint applies the scoped button or primary button recipe to an
 // existing action. The host owns its geometry, content, role, and callbacks.
 func (k Kit) ActionButtonPaint(c *ui.Context, active func() bool) style.Attr {
+	k = k.inherit(c)
 	return style.Dynamic(func() style.Attr {
 		palette := k.Theme(c)
 		primary := active != nil && active()

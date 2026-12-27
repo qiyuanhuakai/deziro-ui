@@ -15,6 +15,7 @@ type SliderOptions struct {
 }
 
 func (k Kit) Slider(value *ui.Signal[float64], options SliderOptions) ui.Element {
+	k = k.inherit(ui.Current())
 	palette := k.Theme(ui.Current())
 	size := float32(16)
 	if k.compact {

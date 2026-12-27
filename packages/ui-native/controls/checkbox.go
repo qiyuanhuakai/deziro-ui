@@ -32,6 +32,7 @@ func Checkbox(value *ui.Signal[bool], options CheckboxOptions, appearance func(u
 
 // Checkbox draws a check mark and label in this kit's local theme.
 func (k Kit) Checkbox(c *ui.Context, value *ui.Signal[bool], options CheckboxOptions) ui.Element {
+	k = k.inherit(c)
 	return Checkbox(value, options, func(control ui.Element) {
 		control.Style(style.Width(style.Fill), style.Padding(4), style.Align(style.Center), style.Gap(8),
 			style.Radius(4), style.Hover(style.Background(style.Palette.SurfaceHover)))

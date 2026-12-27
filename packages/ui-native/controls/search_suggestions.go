@@ -17,6 +17,7 @@ type SearchSuggestionsOptions searchsuggestions.Options
 // SearchSuggestions anchors a retained, virtualized list below an existing
 // search field. The popup and choices use the menu and menuItem recipe roles.
 func (k Kit) SearchSuggestions(c *ui.Context, anchor ui.Element, open *ui.Signal[bool], options SearchSuggestionsOptions) {
+	k = k.inherit(c)
 	if options.Names == nil {
 		return
 	}

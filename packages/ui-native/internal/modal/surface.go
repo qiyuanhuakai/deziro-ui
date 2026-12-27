@@ -28,6 +28,9 @@ func Open(open *ui.Signal[bool], title string, busy func() bool, present func(ba
 					}
 				})
 				panel = ui.Column().Role(ui.RoleDialog).Label(title)
+				if busy != nil {
+					panel.Busy(busy)
+				}
 				panel.Children(func() { present(backdrop, panel) })
 			})
 		})

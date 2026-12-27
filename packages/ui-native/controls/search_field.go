@@ -72,6 +72,7 @@ func SearchField(value *ui.Signal[string], options SearchFieldOptions, appearanc
 
 // SearchField uses the current recipe's field dimensions and interaction paint.
 func (k Kit) SearchField(c *ui.Context, value *ui.Signal[string], options SearchFieldOptions) *ui.TextInputElement {
+	k = k.inherit(c)
 	height, padding := k.controlDimensions()
 	iconSize := min(16, height*.55)
 	return SearchField(value, options, SearchFieldAppearance{

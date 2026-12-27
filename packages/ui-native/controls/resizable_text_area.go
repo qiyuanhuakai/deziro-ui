@@ -18,6 +18,7 @@ type ResizableTextAreaAppearance struct {
 }
 
 func (k Kit) ResizableTextArea(c *ui.Context, value *ui.Signal[string], options ResizableTextAreaOptions) ui.Element {
+	k = k.inherit(c)
 	return ResizableTextAreaView(c, value, options, ResizableTextAreaAppearance{
 		Field: func(field ui.Element) { k.paintField(c, field, options.FieldOptions) },
 	})

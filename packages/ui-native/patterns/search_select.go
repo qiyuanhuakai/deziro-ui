@@ -3,6 +3,7 @@
 package patterns
 
 import (
+	"slices"
 	"strings"
 	"unicode"
 	"unicode/utf8"
@@ -16,6 +17,7 @@ import (
 	"golang.org/x/text/unicode/norm"
 )
 
+// SelectOption.Value is the stable identity. Labels may repeat.
 type SelectOption struct {
 	Value, Label string
 	// FontFamily previews a font in a searchable select without styling the query.
@@ -23,18 +25,60 @@ type SelectOption struct {
 	Disabled   bool
 }
 
+// For small lists keep every option accessible. Larger popups own a MyGo virtual viewport.
+const virtualChoiceThreshold = 50
+
+type choiceIndex struct {
+	values  []string
+	byValue map[string]SelectOption
+}
+
+func indexChoices(options []SelectOption) choiceIndex {
+	choices := choiceIndex{make([]string, 0, len(options)), make(map[string]SelectOption, len(options))}
+	for _, o := range options {
+		if _, ok := choices.byValue[o.Value]; ok {
+			continue
+		}
+		choices.values = append(choices.values, o.Value)
+		choices.byValue[o.Value] = o
+	}
+	return choices
+}
+func (x choiceIndex) label(v string) string  { return x.byValue[v].Label }
+func (x choiceIndex) disabled(v string) bool { return x.byValue[v].Disabled }
+
 func (k *Inputs) Select(c *ui.Context, selected *ui.Signal[string], label string, options []SelectOption, disabled bool) ui.Element {
+	choices := indexChoices(options)
 	name := func() string {
-		value := selected.Get()
-		for _, option := range options {
-			if option.Value == value {
-				return option.Label
-			}
+		if option, ok := choices.byValue[selected.Get()]; ok {
+			return option.Label
 		}
 		return label
 	}
-	parts := ui.SelectBase(selected)
-	trigger := parts.Trigger.Label(label).Disabled(disabled).DimDisabled(false).FocusRing(false)
+	return k.selectControl(c, ui.SelectBase(selected), label, choices, disabled, name, func(v string) bool { return selected.Get() == v })
+}
+
+// MultiSelect toggles options by stable value, keeping the popup open. The
+// caller owns the selection. MyGo commits the values in displayed order.
+func (k *Inputs) MultiSelect(c *ui.Context, selected *ui.Signal[[]string], label string, options []SelectOption, disabled bool) ui.Element {
+	choices := indexChoices(options)
+	name := func() string {
+		var names []string
+		for _, v := range selected.Get() {
+			if o, ok := choices.byValue[v]; ok {
+				names = append(names, o.Label)
+			}
+		}
+		if len(names) == 0 {
+			return label
+		}
+		return strings.Join(names, ", ")
+	}
+	return k.selectControl(c, ui.SelectBaseMultiple(selected), label, choices, disabled, name, func(v string) bool { return slices.Contains(selected.Get(), v) })
+}
+
+func (k *Inputs) selectControl(c *ui.Context, parts *ui.SelectParts[string], label string, choices choiceIndex, disabled bool, name func() string, chosen func(string) bool) ui.Element {
+	trigger := parts.Trigger.Label(label).Value(name).Disabled(disabled).DimDisabled(false).FocusRing(false)
 	rest, hover, focus := k.look.Select, k.look.Hover, k.look.Focus
 	disabledStyle := k.look.Disabled
 	widgetpaint.Paint(trigger, rest).Style(s.Width(rest.Width), s.MaxWidth(s.Percent(100)), s.Height(rest.Height),
@@ -51,27 +95,41 @@ func (k *Inputs) Select(c *ui.Context, selected *ui.Signal[string], label string
 	parts.Popup(func(panel ui.Element) {
 		menu, list := k.selectMenu(c), k.look.MenuList
 		widgetpaint.Paint(panel, menu).Style(s.Width(menu.Width), s.Y(menu.MarginTop))
-		ui.Column().Style(s.Padding(list.Padding[0], list.Padding[1:]...)).Children(func() {
-			for _, option := range options {
-				rest, chosen := k.look.Option, k.look.Selected
-				hot := rest
-				hot.Fill = chosen.Fill
-				item := parts.Item(option.Value).Key(option.Value).Label(option.Label).Disabled(option.Disabled).
-					DimDisabled(false).Style(s.Cursor(s.CursorPointer))
-				widgetpaint.Paint(item, rest).Style(s.Height(rest.Height), widgetpaint.State(s.Hover, hot), widgetpaint.State(s.Focused, hot),
-					widgetpaint.State(s.Checked, chosen), widgetpaint.State(s.Disabled, k.look.OptionDisabled, s.Cursor(s.CursorDefault)))
-				widgetpaint.Animate(item, rest, k.look.TransitionMs)
-				item.Children(func() {
-					styledInputText(ui.Text(option.Label), rest).Style(s.TextColor(func() s.Color {
-						if option.Disabled {
-							return widgetpaint.Color(k.look.OptionDisabled.Text)
-						}
-						if selected.Get() == option.Value {
-							return widgetpaint.Color(chosen.Text)
-						}
-						return widgetpaint.Color(rest.Text)
-					})).PassThrough(true)
-				})
+		padding := s.Padding(list.Padding[0], list.Padding[1:]...)
+		row := func(v string, item ui.Element) {
+			option := choices.byValue[v]
+			rest, selected := k.look.Option, k.look.Selected
+			hot := rest
+			hot.Fill = selected.Fill
+			item.Label(option.Label).DimDisabled(false).Style(s.Cursor(s.CursorPointer))
+			widgetpaint.Paint(item, rest).Style(s.Height(rest.Height), widgetpaint.State(s.Hover, hot), widgetpaint.State(s.Focused, hot),
+				widgetpaint.State(s.Checked, selected), widgetpaint.State(s.Disabled, k.look.OptionDisabled, s.Cursor(s.CursorDefault)))
+			widgetpaint.Animate(item, rest, k.look.TransitionMs)
+			item.Children(func() {
+				if option.FontFamily != "" {
+					rest.Font = option.FontFamily
+				}
+				styledInputText(ui.Text(option.Label), rest).Style(s.SingleLine(true), s.MinWidth(0), s.TextColor(func() s.Color {
+					if option.Disabled {
+						return widgetpaint.Color(k.look.OptionDisabled.Text)
+					}
+					if chosen(v) {
+						return widgetpaint.Color(selected.Text)
+					}
+					return widgetpaint.Color(rest.Text)
+				})).PassThrough(true)
+			})
+		}
+		if len(choices.values) > virtualChoiceThreshold {
+			// Items owns the scroll viewport, including keyboard jumps to
+			// rows which have never been mounted. Never nest scroll owners.
+			parts.Items(choices.values, row).ItemLabel(choices.label).ItemDisabled(choices.disabled).RowHeight(k.look.Option.Height).Style(padding)
+			return
+		}
+		panel.Style(s.Overflow(s.Scroll))
+		ui.Column().Style(padding).Children(func() {
+			for _, v := range choices.values {
+				row(v, parts.Item(v).Key(v).Disabled(choices.disabled(v)))
 			}
 		})
 	})
@@ -86,8 +144,8 @@ func (k *Inputs) selectMenu(c *ui.Context) theme.WidgetStyle {
 }
 
 func (k *Inputs) selectFace(name func() string, appearance theme.WidgetStyle) {
-	ui.Row().Style(s.Grow(1), s.PaddingX(10), s.Align(s.Center)).Children(func() {
-		styledInputText(ui.Text(name), appearance).Style(s.Grow(1)).PassThrough(true)
+	ui.Row().Style(s.Grow(1), s.MinWidth(0), s.PaddingX(10), s.Align(s.Center)).Children(func() {
+		styledInputText(ui.Text(name), appearance).Style(s.Grow(1), s.MinWidth(0), s.SingleLine(true)).PassThrough(true)
 	})
 	indicator := k.look.Indicator
 	widgetpaint.Paint(ui.Row().Style(s.Width(indicator.Width), s.Height(indicator.Height), s.Align(s.Center), s.Justify(s.Center)), indicator).
@@ -117,6 +175,7 @@ func (k *Inputs) searchSelect(c *ui.Context, options SearchSelectOptions, height
 	base := k.look.Select
 	box := ui.Box().Style(s.Width(s.Percent(100)), s.MinWidth(0), s.Height(height))
 	query := ui.NewSignal("")
+	choices := indexChoices(options.Choices)
 	disabled := func() bool { return options.Disabled || options.DisabledWhen != nil && options.DisabledWhen() }
 	commit := func(value string) {
 		if options.Value == nil || disabled() || options.Value.Peek() == value {
@@ -129,11 +188,8 @@ func (k *Inputs) searchSelect(c *ui.Context, options SearchSelectOptions, height
 	}
 	selectedChoice := func() SelectOption {
 		if options.Value != nil {
-			value := options.Value.Get()
-			for _, choice := range options.Choices {
-				if choice.Value == value {
-					return choice
-				}
+			if choice, ok := choices.byValue[options.Value.Get()]; ok {
+				return choice
 			}
 		}
 		return SelectOption{Label: options.Placeholder}
@@ -240,53 +296,101 @@ func (k *Inputs) searchSelect(c *ui.Context, options SearchSelectOptions, height
 				}
 				return min(maxPopupHeight, max(0, room-menu.MarginTop-4-border-menu.Padding[0]-menu.Padding[2]))
 			}
-			ui.ScrollView().Style(s.Width(s.Percent(100)), s.MaxHeight(available)).Children(func() {
-				ui.Column().Style(s.Width(s.Percent(100)), s.Padding(list.Padding[0], list.Padding[1:]...)).Children(func() {
-					ui.For(items, func(choice SelectOption) string { return choice.Value }, func(choice SelectOption) {
-						var row ui.Element
-						appearance := k.look.Option
-						if choice.Disabled {
-							row = ui.Row().Role(ui.RoleOption).Label(choice.Label).Disabled(true)
-							appearance = k.look.OptionDisabled
-						} else {
-							selected := func() bool { return options.Value != nil && options.Value.Get() == choice.Value }
-							highlight := k.look.OptionFocused
-							row = parts.Item(choice.Label).Label(choice.Label).
-								AccessSelected(selected).Style(s.Cursor(s.CursorPointer),
-								widgetpaint.State(s.Checked, highlight), widgetpaint.State(s.Hover, highlight)).
-								OnClick(func() { commit(choice.Value) })
-							row.Style(s.Dynamic(func() s.Attr {
-								if selected() {
-									return widgetpaint.Attrs(k.look.Selected)
-								}
-								return widgetpaint.Attrs(appearance)
-							}))
-							size := row.Size()
-							ui.Watch(func() bool { return selected() && !parts.Filtering() && size.Get().Height > 0 }, func(show, _ bool) {
-								if show {
-									row.ScrollIntoView(ui.ScrollIntoViewOptions{Align: s.End})
-								}
-							})
-						}
-						row.Style(s.Width(s.Percent(100)), s.MinWidth(0), s.MinHeight(appearance.Height), s.Align(s.Center))
-						if choice.Disabled {
-							widgetpaint.Paint(row, appearance)
-						}
-						row.Children(func() {
-							option := appearance
-							if choice.FontFamily != "" {
-								option.Font = choice.FontFamily
+			// The visual label may be shared by several values (e.g. a font
+			// family). Keep the actual identity through filtering and reuse.
+			virtual := len(options.Choices) > virtualChoiceThreshold
+			draw := func(choice SelectOption, row ui.Element) {
+				appearance := k.look.Option
+				row.Label(choice.Label)
+				if choice.Disabled {
+					appearance = k.look.OptionDisabled
+					widgetpaint.Paint(row.Disabled(true), appearance)
+				} else {
+					selected := func() bool { return options.Value != nil && options.Value.Get() == choice.Value }
+					highlight := k.look.OptionFocused
+					row.AccessSelected(selected).Style(s.Cursor(s.CursorPointer),
+						widgetpaint.State(s.Checked, highlight), widgetpaint.State(s.Hover, highlight)).
+						OnClick(func() {
+							if virtual {
+								query.Set(choice.Label)
+								parts.Close()
 							}
-							formText(c, choice.Label, option).Style(s.MinWidth(0), s.Grow(1)).PassThrough(true)
+							commit(choice.Value)
+						})
+					row.Style(s.Dynamic(func() s.Attr {
+						if selected() {
+							return widgetpaint.Attrs(k.look.Selected)
+						}
+						return widgetpaint.Attrs(appearance)
+					}))
+					if !virtual {
+						size := row.Size()
+						ui.Watch(func() bool { return selected() && !parts.Filtering() && size.Get().Height > 0 }, func(show, _ bool) {
+							if show {
+								row.ScrollIntoView(ui.ScrollIntoViewOptions{Align: s.End})
+							}
+						})
+					}
+				}
+				row.Style(s.Width(s.Percent(100)), s.MinWidth(0), s.MinHeight(appearance.Height), s.Align(s.Center))
+				row.Children(func() {
+					option := appearance
+					if choice.FontFamily != "" {
+						option.Font = choice.FontFamily
+					}
+					formText(c, choice.Label, option).Style(s.MinWidth(0), s.Grow(1), s.SingleLine(true)).PassThrough(true)
+				})
+			}
+			padding := s.Padding(list.Padding[0], list.Padding[1:]...)
+			if virtual {
+				height := max(1, k.look.Option.Height)
+				values := ui.NewMemoFunc(func() []string {
+					if !parts.Filtering() {
+						return choices.values
+					}
+					filtered := items()
+					values := make([]string, len(filtered))
+					for i, o := range filtered {
+						values[i] = o.Value
+					}
+					return values
+				}, nil)
+				panel.Style(s.MaxHeight(available))
+				rows := parts.Items(values, func(value string, row ui.Element) { draw(choices.byValue[value], row) }).
+					ItemLabel(choices.label).ItemDisabled(choices.disabled).RowHeight(height)
+				rows.Style(padding)
+				if options.Value != nil && !parts.Filtering() {
+					// Reveal a committed value once, after layout. Later scrolling
+					// and filtering belong to the user, even as rows recycle.
+					at := slices.Index(choices.values, options.Value.Peek())
+					if at > 0 {
+						size := rows.Size()
+						ui.Watch(func() bool { return size.Get().Height > 0 }, func(laid, _ bool) {
+							if laid && at > 0 && !parts.Filtering() {
+								rows.ScrollTo(0, max(0, float32(at)*height-size.Peek().Height/2))
+								at = 0
+							}
+						})
+					}
+				}
+			} else {
+				ui.ScrollView().Style(s.Width(s.Percent(100)), s.MaxHeight(available)).Children(func() {
+					ui.Column().Style(s.Width(s.Percent(100)), padding).Children(func() {
+						ui.For(items, func(choice SelectOption) string { return choice.Value }, func(choice SelectOption) {
+							if choice.Disabled {
+								draw(choice, ui.Row().Role(ui.RoleOption))
+								return
+							}
+							draw(choice, parts.Item(choice.Label))
 						})
 					})
-					parts.Empty(func() {
-						ui.Show(func() bool { return len(items()) == 0 && options.NoMatches != "" }, func() {
-							empty := k.look.OptionDisabled
-							widgetpaint.Paint(ui.Row().Style(s.Height(empty.Height), s.Align(s.Center), s.Justify(s.Center)), empty).
-								Children(func() { formText(c, options.NoMatches, empty).Style(s.SingleLine(true)).PassThrough(true) })
-						})
-					})
+				})
+			}
+			parts.Empty(func() {
+				ui.Show(func() bool { return len(items()) == 0 && options.NoMatches != "" }, func() {
+					empty := k.look.OptionDisabled
+					widgetpaint.Paint(ui.Row().Style(s.Height(empty.Height), s.Align(s.Center), s.Justify(s.Center)), empty).
+						Children(func() { formText(c, options.NoMatches, empty).Style(s.SingleLine(true)).PassThrough(true) })
 				})
 			})
 		})

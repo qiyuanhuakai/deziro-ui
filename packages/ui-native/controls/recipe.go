@@ -362,6 +362,12 @@ func (m compiledMode) kit() (Kit, error) {
 		return Kit{}, fmt.Errorf("popup fallback color must be opaque")
 	}
 	book.popupFallback = fallback
+	// MyGo's drawn menus also use the authored highlight instead of a
+	// separate platform accent. Native menu fills are solid colors only.
+	highlight := book.paint("menuItem", paint{fill: appearance.Selection, text: appearance.Text}, controlState{hovered: true})
+	if highlight.fill.A > 0 && highlight.gradient == nil {
+		appearance.MenuHighlight, appearance.MenuHighlightText = highlight.fill, highlight.text
+	}
 	return Kit{appearance: appearance, monospaceFont: monospace, recipes: &book}, nil
 }
 

@@ -25,6 +25,7 @@ func (k Kit) Card(c *ui.Context) ui.Element {
 
 // PaintCard applies the card surface to a host-sized article or choice.
 func (k Kit) PaintCard(c *ui.Context, card ui.Element, selected func() bool, interactive bool) ui.Element {
+	k = k.inherit(c)
 	k.surface(c, card, "card", false)
 	if !interactive && selected == nil {
 		return card
@@ -83,12 +84,14 @@ func (k Kit) PaintDialog(c *ui.Context, panel ui.Element) ui.Element {
 
 // DialogTitle inherits the dialog ink and uses the authored heading typography.
 func (k Kit) DialogTitle(c *ui.Context, title string) ui.Element {
+	k = k.inherit(c)
 	return ui.Text(title).Style(k.textStyle("dialog"), style.Font(func() string { return k.Theme(c).Font }),
 		style.FontSize(func() float32 { return k.Theme(c).FontSize }))
 }
 
 // SurfaceBorderWidth is the inset used by Card and Dialog, including high contrast.
 func (k Kit) SurfaceBorderWidth(c *ui.Context) float32 {
+	k = k.inherit(c)
 	if k.recipes == nil {
 		return 1
 	}
@@ -127,6 +130,7 @@ func (k Kit) DialogWithClose(c *ui.Context, open *ui.Signal[bool], options Dialo
 }
 
 func (k Kit) dialog(c *ui.Context, open *ui.Signal[bool], options DialogOptions, closeLabel string, constrainHeight bool, body func()) {
+	k = k.inherit(c)
 	DialogView(open, options, func(backdrop, panel ui.Element) {
 		backdrop.Style(style.Background(style.RGBA(0, 0, 0, 0.24)))
 		width := func() float32 { return min(448, max(0, c.Size().Get().Width-24)) }
@@ -172,6 +176,7 @@ func (choice MenuChoice) unavailable() bool {
 
 // Menu draws a trigger and themed, keyboard-navigable levels of actions.
 func (k Kit) Menu(c *ui.Context, open *ui.Signal[bool], label string, choices []MenuChoice, onPick func(string)) ui.Element {
+	k = k.inherit(c)
 	unavailable := !slices.ContainsFunc(choices, func(choice MenuChoice) bool { return !choice.unavailable() })
 	if unavailable {
 		return k.Button(c, ButtonOptions{Label: label, Disabled: true})
@@ -186,6 +191,7 @@ func (k Kit) Menu(c *ui.Context, open *ui.Signal[bool], label string, choices []
 
 // ContextMenu attaches the same themed menu levels to an existing element.
 func (k Kit) ContextMenu(c *ui.Context, target ui.Element, open *ui.Signal[bool], choices []MenuChoice, onPick func(string)) {
+	k = k.inherit(c)
 	m := ui.ContextMenuBase(target, open)
 	m.Popup(func(panel ui.Element) { menutree.Draw(m, panel, menuActions(choices, onPick), k.menuSkin(c)) })
 }
@@ -203,6 +209,7 @@ type ContextAction struct {
 // AttachContextMenu asks for actions when the menu opens. Its root and
 // submenus scroll independently when the owning window is short.
 func (k Kit) AttachContextMenu(c *ui.Context, target ui.Element, open *ui.Signal[bool], actions func() []ContextAction) {
+	k = k.inherit(c)
 	menu := ui.ContextMenuBase(target, open)
 	menu.Popup(func(root ui.Element) {
 		skin := k.menuSkin(c)
@@ -278,6 +285,7 @@ func (k Kit) menuSkin(c *ui.Context) menutree.Skin {
 }
 
 func (k Kit) surface(c *ui.Context, view ui.Element, component string, backdrop bool) ui.Element {
+	k = k.inherit(c)
 	book := k.recipes
 	var tint, fallback style.Color
 	if book != nil && backdrop {

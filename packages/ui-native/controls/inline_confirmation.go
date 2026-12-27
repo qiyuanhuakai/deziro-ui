@@ -28,7 +28,7 @@ func InlineConfirmation(_ *ui.Context, options InlineConfirmationOptions, appear
 	busy := func() bool { return options.Busy != nil && options.Busy() }
 	ui.Column().Children(func() {
 		trigger := ui.ButtonBase().Key("inline-confirm-trigger").Label(options.TriggerLabel).
-			Disabled(busy).Hidden(open).FocusRing(true).OnClick(options.OnRequest).
+			Disabled(busy).Busy(busy).Hidden(open).FocusRing(true).OnClick(options.OnRequest).
 			Style(style.Cursor(style.CursorPointer), style.Disabled(style.Cursor(style.CursorDefault)))
 		if appearance.Trigger != nil {
 			appearance.Trigger(trigger)
@@ -44,7 +44,7 @@ func InlineConfirmation(_ *ui.Context, options InlineConfirmationOptions, appear
 		})
 		ui.Show(open, func() {
 			panel = ui.Column().Key("inline-confirm-panel").Style(style.Width(style.Fill), style.Gap(8)).
-				Role(ui.RoleGroup).Label(options.Label).Description(options.Prompt)
+				Role(ui.RoleGroup).Label(options.Label).Description(options.Prompt).Busy(busy)
 			if appearance.Panel != nil {
 				appearance.Panel(panel)
 			}

@@ -35,7 +35,7 @@ func NewKit(tokens theme.Tokens, dark bool) Kit {
 // Theme returns the host window palette. Scope preserves the full typeface
 // stack for a component subtree, including its overlays.
 func (k Kit) Theme(c *ui.Context) *ui.Theme {
-	return k.resolveTheme(c, true)
+	return k.inherit(c).resolveTheme(c, true)
 }
 
 func (k Kit) resolveTheme(c *ui.Context, window bool) *ui.Theme {
@@ -83,6 +83,7 @@ func contrastPalette(theme *ui.Theme) *ui.Theme {
 	palette.Text, palette.TextMuted, palette.Border, palette.Focus = text, text, text, text
 	palette.Accent, palette.AccentHover, palette.AccentPressed, palette.AccentText = text, text, text, background
 	palette.Selection = text
+	palette.MenuHighlight, palette.MenuHighlightText = text, background
 	return &palette
 }
 
@@ -151,23 +152,6 @@ func (k Kit) controlDimensions() (height, padding float32) {
 	return height, padding
 }
 
-// Scope builds a themed column, including any overlays its children open.
-// Call Children to draw its contents. The surrounding palette resumes after
-// the children finish. The column is transparent unless the caller paints it.
-func (k Kit) Scope(c *ui.Context) ui.Element {
-	if k.interfaceFont != "" || k.recipes != nil {
-		return ui.Themed(func() *ui.Theme { return k.resolveTheme(c, false) }).Style(style.Background(style.Transparent))
-	}
-	return ui.Themed(k.appearance).Style(style.Background(style.Transparent))
-}
-
-// Capture copies the nearest resolved palette for an overlay drawn later.
-func (k Kit) Capture(c *ui.Context) Kit {
-	appearance := *k.resolveTheme(c, false)
-	k.appearance = &appearance
-	return k
-}
-
 type ButtonOptions struct {
 	Label       string
 	Primary     bool
@@ -180,7 +164,7 @@ type ButtonOptions struct {
 
 func (k Kit) Button(c *ui.Context, options ButtonOptions) ui.Element {
 	disabled := options.Disabled || options.Busy
-	return k.styleButton(c, ui.ButtonBase(), options, disabled)
+	return k.styleButton(c, ui.ButtonBase().Busy(options.Busy).Invalid(options.Invalid), options, disabled)
 }
 
 func (k Kit) styleButton(c *ui.Context, button ui.Element, options ButtonOptions, disabled bool) ui.Element {
@@ -203,6 +187,7 @@ func (k Kit) PaintCommand(c *ui.Context, button ui.Element, options CommandOptio
 }
 
 func (k Kit) paintButtonPart(c *ui.Context, button ui.Element, options ButtonOptions, tab bool, active func() bool) ui.Element {
+	k = k.inherit(c)
 	height, padding := k.controlDimensions()
 	if tab && k.recipes != nil {
 		if k.recipes.tabHeight > 0 {
@@ -348,6 +333,7 @@ func (k Kit) textField(c *ui.Context, input *ui.TextInputElement, options FieldO
 }
 
 func (k Kit) styleField(c *ui.Context, field ui.Element, options FieldOptions) ui.Element {
+	k = k.inherit(c)
 	field.Label(options.Label).Disabled(options.Disabled).
 		Description(options.Description).Error(options.Error).Invalid(options.Invalid || options.Error != "")
 	if options.Monospace {

@@ -39,6 +39,9 @@ func DialogActions(options DialogActionsOptions, appearance DialogActionsAppeara
 		button := func(key, label string, confirm bool, disabled func() bool, activate func()) ui.Element {
 			control := ui.ButtonBase().Key(key).Label(label).Disabled(disabled).FocusRing(true).
 				Style(style.Cursor(style.CursorPointer), style.Disabled(style.Cursor(style.CursorDefault)))
+			if confirm && options.Busy != nil {
+				control.Busy(options.Busy)
+			}
 			if appearance.Button != nil {
 				appearance.Button(control, label, confirm)
 			} else {
@@ -72,6 +75,7 @@ type ConfirmationOptions struct {
 // Confirmation initially focuses Cancel and keeps the actions outside the
 // scrollable message. Busy guards dismissal and both actions.
 func (k Kit) Confirmation(c *ui.Context, open *ui.Signal[bool], options ConfirmationOptions) {
+	k = k.inherit(c)
 	busy := func() bool { return options.Busy != nil && options.Busy() }
 	k.dialog(c, open, options.DialogOptions, options.CloseLabel, true, func() {
 		ui.ScrollView().Style(style.Width(style.Fill), style.MinHeight(0), style.Shrink(1)).Children(func() {
@@ -80,8 +84,8 @@ func (k Kit) Confirmation(c *ui.Context, open *ui.Signal[bool], options Confirma
 		})
 		DialogActions(DialogActionsOptions{
 			CancelLabel: options.CancelLabel, ConfirmLabel: options.ConfirmLabel,
-			FocusCancel: true,
-			OnCancel:    func() { open.Set(false) }, OnConfirm: options.OnConfirm,
+			FocusCancel: true, Busy: options.Busy,
+			OnCancel: func() { open.Set(false) }, OnConfirm: options.OnConfirm,
 		}, DialogActionsAppearance{
 			Row: func(row ui.Element) { row.Style(style.Width(style.Fill), style.Wrap(true), style.Shrink(0)) },
 			Button: func(button ui.Element, label string, confirm bool) {

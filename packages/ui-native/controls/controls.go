@@ -38,6 +38,25 @@ func (k Kit) Theme(c *ui.Context) *ui.Theme {
 	return k.inherit(c).resolveTheme(c, true)
 }
 
+// styleTheme is for style attributes only. A raw MyGo Themed may change
+// colors without invalidating layout bindings. Keep palette references in
+// retained paint so this follows the element and its popup at draw time.
+// Explicit kits and the public Theme method still return concrete colors.
+func (k Kit) styleTheme(c *ui.Context) *ui.Theme {
+	t := k.Theme(c)
+	if k.appearance != nil || k.recipes != nil {
+		return t
+	}
+	p := style.Palette
+	return &ui.Theme{
+		Radius: t.Radius, Background: p.Background,
+		Surface: p.Surface, SurfaceHover: p.SurfaceHover, SurfacePressed: p.SurfacePressed,
+		Accent: p.Accent, AccentText: p.AccentText, AccentHover: p.AccentHover, AccentPressed: p.AccentPressed,
+		Text: p.Text, TextMuted: p.TextMuted, Border: p.Border,
+		Focus: p.Focus, Selection: p.Selection, Danger: p.Danger,
+	}
+}
+
 func (k Kit) resolveTheme(c *ui.Context, window bool) *ui.Theme {
 	appearance := k.appearance
 	if appearance == nil {
@@ -235,7 +254,7 @@ func (k Kit) paintButtonPart(c *ui.Context, button ui.Element, options ButtonOpt
 		Style(style.Height(func() float32 { return k.controlHeight(c, height) }), style.PaddingX(padding), style.Align(style.Center), style.Justify(style.Center),
 			style.Cursor(style.CursorPointer), style.Disabled(style.Cursor(style.CursorDefault)),
 			style.Dynamic(func() style.Attr {
-				palette := k.Theme(c)
+				palette := k.styleTheme(c)
 				contrast := k.recipes != nil && c.Preferences().HighContrast
 				primary := options.Primary || active != nil && active()
 				component := componentFor(primary)
@@ -376,7 +395,7 @@ func (k Kit) paintField(c *ui.Context, field ui.Element, options FieldOptions) u
 	height, padding := k.controlDimensions()
 	return field.DimDisabled(false).FocusRing(true).Style(style.Height(func() float32 { return k.controlHeight(c, height) }), style.PaddingX(padding), k.textStyle("field"),
 		style.Dynamic(func() style.Attr {
-			palette := k.Theme(c)
+			palette := k.styleTheme(c)
 			contrast := k.recipes != nil && c.Preferences().HighContrast
 			base := controlState{invalid: options.Invalid || options.Error != ""}
 			return style.Of(style.Radius(k.componentRadius("field", palette.Radius)),

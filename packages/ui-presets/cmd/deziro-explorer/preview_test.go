@@ -13,6 +13,22 @@ import (
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/dui"
 )
 
+func TestExamplesUseBoundThemeReads(t *testing.T) {
+	p := standard()
+	k, err := p.kit()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i := range examples {
+		p.demo = &examples[i]
+		v := ui.NewTester(func() { p.draw(k) }, float32(p.width), float32(p.height))
+		if got := v.Untracked(); len(got) > 0 {
+			t.Errorf("%s: unbound reads %v", p.demo.id, got)
+		}
+		v.Close()
+	}
+}
+
 func TestAllExamplesAndStates(t *testing.T) {
 	for i, d := range examples {
 		if find(d.id) != &examples[i] {

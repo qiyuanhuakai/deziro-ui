@@ -9,20 +9,19 @@ import (
 
 func LabeledField(kit controls.Kit, value *ui.Signal[string], options controls.FieldOptions) ui.Element {
 	context := ui.Current()
-	palette := kit.Theme(context)
 	description, message := options.Description, options.Error
 	options.Description, options.Error = "", ""
 	options.Invalid = options.Invalid || message != ""
 	var field ui.Element
 	ui.Column().Style(style.Gap(6), style.Width(style.Percent(100))).Children(func() {
-		label := ui.Text(options.Label).Style(style.TextColor(palette.Text), style.Wrap(true)).PassThrough(true)
+		label := ui.Text(options.Label).Style(style.TextColor(func() style.Color { return kit.Theme(context).Text }), style.Wrap(true)).PassThrough(true)
 		field = kit.Field(context, value, options).Style(style.Width(style.Percent(100))).LabelledBy(label)
 		if description != "" {
-			hint := ui.Text(description).Style(style.TextColor(palette.TextMuted), style.Wrap(true)).PassThrough(true)
+			hint := ui.Text(description).Style(style.TextColor(func() style.Color { return kit.Theme(context).TextMuted }), style.Wrap(true)).PassThrough(true)
 			field.DescribedBy(hint)
 		}
 		if message != "" {
-			errorText := ui.Text(message).Style(style.TextColor(palette.Danger), style.Wrap(true)).PassThrough(true)
+			errorText := ui.Text(message).Style(style.TextColor(func() style.Color { return kit.Theme(context).Danger }), style.Wrap(true)).PassThrough(true)
 			field.ErrorMessage(errorText)
 		}
 	})

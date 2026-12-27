@@ -40,7 +40,7 @@ func (k Kit) CommandPalette(open *ui.Signal[bool], title, placeholder, empty str
 		_, padding := kit.Dimensions()
 		input := parts.Input.Placeholder(placeholder)
 		input.Element.Label(placeholder).FocusRing(true).Style(s.Width(s.Fill), s.Padding(8, padding),
-			s.Radius(c.Theme().Radius), s.BorderWidth(1), s.BorderColor(s.Palette.Border), s.Background(s.Palette.Surface),
+			s.Radius(func() float32 { return kit.Theme(c).Radius }), s.BorderWidth(1), s.BorderColor(s.Palette.Border), s.Background(s.Palette.Surface),
 			s.Focused(s.BorderColor(s.Palette.Focus))).AutoFocus()
 		byID := make(map[string]Command, len(commands))
 		names := make(map[string]string, len(commands))
@@ -93,7 +93,7 @@ func (k Kit) CommandPalette(open *ui.Signal[bool], title, placeholder, empty str
 			parts.Items(results, func(id string, row ui.Element) {
 				cmd := byID[id]
 				row.Label(cmd.Label).OnClick(func() { invoke(id) }).
-					Style(s.Height(h+4), s.Align(s.Center), s.PaddingX(padding), s.Gap(10), s.Radius(c.Theme().Radius), s.Cursor(s.CursorPointer),
+					Style(s.Height(h+4), s.Align(s.Center), s.PaddingX(padding), s.Gap(10), s.Radius(func() float32 { return kit.Theme(c).Radius }), s.Cursor(s.CursorPointer),
 						s.Checked(s.Background(s.Palette.Accent), s.TextColor(s.Palette.AccentText)),
 						s.Disabled(s.TextColor(s.Palette.TextMuted), s.Cursor(s.CursorDefault))).Children(func() {
 					ui.Text(cmd.Label).Style(s.Grow(1), s.MinWidth(0), s.SingleLine(true)).PassThrough(true)

@@ -39,7 +39,7 @@ func (k Kit) Checkbox(c *ui.Context, value *ui.Signal[bool], options CheckboxOpt
 		control.Children(func() {
 			ui.Box().Style(style.Width(16), style.Height(16), style.Shrink(0), style.Align(style.Center), style.Justify(style.Center),
 				style.Radius(4), style.Dynamic(func() style.Attr {
-					palette := k.Theme(c)
+					palette := k.styleTheme(c)
 					if value.Get() {
 						return style.Of(style.Background(palette.Accent), style.TextColor(palette.AccentText))
 					}

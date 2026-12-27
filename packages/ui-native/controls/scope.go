@@ -14,7 +14,9 @@ var kitKey = ui.NewThemeKey[Kit]()
 // Current returns the nearest Deziro kit while building a view. Outside a
 // Deziro scope the zero kit follows the host's MyGo palette.
 func Current(c *ui.Context) Kit {
-	k, _ := kitKey.Lookup(c.Theme())
+	// This gets the immutable component recipes at mount. Palette and
+	// preference reads in bindings still go through Theme and Preferences.
+	k, _ := kitKey.Lookup(ui.Untrack(c.Theme))
 	return k
 }
 
@@ -64,7 +66,7 @@ func (k Kit) Capture(c *ui.Context) Kit {
 	k = k.inherit(c)
 	base := k.appearance
 	if base == nil {
-		base = c.Theme()
+		base = ui.Untrack(c.Theme)
 	}
 	palette := *base
 	k.appearance = &palette

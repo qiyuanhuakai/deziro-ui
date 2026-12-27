@@ -75,7 +75,7 @@ func (k *Inputs) Checkbox(c *ui.Context, checked *ui.Signal[bool], label string)
 		widgetpaint.Animate(mark, box, k.look.TransitionMs)
 		mark.Children(func() {
 			ui.Show(checked, func() {
-				ui.Text("✓").Style(s.TextColor(c.Theme().AccentText), s.FontSize(12)).PassThrough(true)
+				ui.Text("✓").Style(s.TextColor(s.Palette.AccentText), s.FontSize(12)).PassThrough(true)
 			})
 		})
 		formText(c, label, appearance).Style(s.Grow(1)).PassThrough(true)

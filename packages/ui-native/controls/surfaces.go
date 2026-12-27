@@ -38,7 +38,7 @@ func (k Kit) PaintCard(c *ui.Context, card ui.Element, selected func() bool, int
 			if c.Preferences().HighContrast {
 				return style.Attr{}
 			}
-			palette := k.Theme(c)
+			palette := k.styleTheme(c)
 			state := controlState{selected: selected != nil && selected()}
 			draw := func(state controlState) style.Attr {
 				p := book.paint("card", paint{fill: palette.Surface, text: palette.Text, border: palette.Border}, state)
@@ -52,7 +52,7 @@ func (k Kit) PaintCard(c *ui.Context, card ui.Element, selected func() bool, int
 	}
 	// Preserve the same visible interaction ring for default-only recipes.
 	return card.Style(style.Dynamic(func() style.Attr {
-		palette := k.Theme(c)
+		palette := k.styleTheme(c)
 		var surface paint
 		if k.recipes != nil && !c.Preferences().HighContrast {
 			surface = k.recipes.paint("card", surface, controlState{})
@@ -321,7 +321,7 @@ func (k Kit) surface(c *ui.Context, view ui.Element, component string, backdrop 
 		}
 	}
 	return view.Style(style.Dynamic(func() style.Attr {
-		palette := k.Theme(c)
+		palette := k.styleTheme(c)
 		appearance := paint{fill: palette.Surface, text: palette.Text, border: palette.Border}
 		if component == "window" {
 			appearance.fill = palette.Background
@@ -349,7 +349,7 @@ func (k Kit) menuItem(c *ui.Context, row ui.Element, choice menutree.Action) {
 
 func (k Kit) paintMenuItem(c *ui.Context, row ui.Element, selected func() bool) {
 	row.DimDisabled(false).Style(style.Dynamic(func() style.Attr {
-		palette := k.Theme(c)
+		palette := k.styleTheme(c)
 		contrast := k.recipes != nil && c.Preferences().HighContrast
 		base := controlState{selected: selected()}
 		draw := func(state controlState) style.Attr {

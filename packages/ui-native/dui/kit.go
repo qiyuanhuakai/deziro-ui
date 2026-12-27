@@ -130,7 +130,7 @@ func fixed(b *binding) Kit { return Kit{b, b} }
 // A controls.Kit.Scope also works, using its component recipes directly.
 func Current() Kit {
 	c := ui.Current()
-	p := c.Theme()
+	p := ui.Untrack(c.Theme)
 	if b, ok := bound.Lookup(p); ok {
 		return fixed(b)
 	}
@@ -194,11 +194,21 @@ func (k Kit) Name() string { return k.active().id }
 // Mode returns the effective light or dark mode.
 func (k Kit) Mode() Mode { return k.active().mode }
 
-// Controls provides full access to the scoped typed recipes.
-func (k Kit) Controls() controls.Kit { return k.active().base }
+// Only a System kit needs to read window state while constructing a
+// control. Leave Mode and Material reactive for use in live bindings.
+func (k Kit) building() *binding {
+	if k.light == k.dark {
+		return k.active()
+	}
+	return ui.Untrack(k.active)
+}
+
+// Controls returns the recipes for the current build. Scope follows
+// system mode changes, so constructing a child takes a snapshot only.
+func (k Kit) Controls() controls.Kit { return k.building().base }
 
 // Desktop exposes the desktop compositions without growing desktop.Styles.
-func (k Kit) Desktop() desktop.Styles { return k.active().styles }
+func (k Kit) Desktop() desktop.Styles { return k.building().styles }
 
 // Skin reports the bound skin. Raw palettes and standalone recipes have none.
 func (k Kit) Skin() (desktop.Skin, bool) {

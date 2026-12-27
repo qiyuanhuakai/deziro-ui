@@ -15,8 +15,18 @@ type SliderOptions struct {
 }
 
 func (k Kit) Slider(value *ui.Signal[float64], options SliderOptions) ui.Element {
-	k = k.inherit(ui.Current())
-	palette := k.Theme(ui.Current())
+	c := ui.Current()
+	k = k.inherit(c)
+	appearance := ui.NewMemo(func() *rangecontrol.Style {
+		look := k.sliderAppearance(c)
+		return &look
+	})
+	return rangecontrol.LiveSlider(value, options.Min, options.Max, options.Step, options.Label, appearance.Get).
+		Disabled(options.Disabled)
+}
+
+func (k Kit) sliderAppearance(c *ui.Context) rangecontrol.Style {
+	palette := k.Theme(c)
 	size := float32(16)
 	if k.compact {
 		size = 14
@@ -29,13 +39,13 @@ func (k Kit) Slider(value *ui.Signal[float64], options SliderOptions) ui.Element
 			Width: size, Height: size, Radius: size / 2,
 			Fill: rgba(palette.Surface), Border: rgba(palette.Border), BorderWidth: 1,
 		},
-		FocusColor: palette.Focus,
+		FocusColor:    palette.Focus,
+		InheritColors: k.appearance == nil && k.recipes == nil,
 	}
 	id, mode := k.DesktopPreset()
-	if design := desktoprecipe.Resolve(id, mode, ""); design != nil && !ui.Current().Preferences().HighContrast {
+	if design := desktoprecipe.Resolve(id, mode, ""); design != nil && !c.Preferences().HighContrast {
 		track, thumb, progress := design.Slider()
 		appearance.Track, appearance.Thumb, appearance.Progress = track, thumb, progress.Fill
 	}
-	return rangecontrol.Slider(value, options.Min, options.Max, options.Step, options.Label, appearance).
-		Disabled(options.Disabled)
+	return appearance
 }

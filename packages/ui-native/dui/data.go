@@ -101,7 +101,7 @@ func (t Table[T, K]) cell(item T, col int) {
 		ui.Text(func() string { return c.Text(item) }).Style(s.SingleLine(true), s.MinWidth(0)).TooltipTruncated()
 	}
 }
-func (k Kit) dataStyle() (s.Attr, float32) {
+func (k Kit) dataStyle() (s.Attr, func() float32) {
 	kit := k.Controls()
 	c := ui.Current()
 	h, _ := kit.Dimensions()
@@ -109,7 +109,7 @@ func (k Kit) dataStyle() (s.Attr, float32) {
 		p := kit.Theme(c)
 		return s.Of(s.MinWidth(0), s.MinHeight(0), s.Radius(p.Radius), s.BorderWidth(kit.SurfaceBorderWidth(c)), s.BorderColor(p.Border),
 			s.Background(p.Surface), s.TextColor(p.Text))
-	}), max(h+4, c.Theme().FontSize+16)
+	}), func() float32 { return max(h+4, kit.Theme(c).FontSize+16) }
 }
 
 // DataTable binds a virtual, resizable table. Customize its returned handle
@@ -121,7 +121,8 @@ func (k Kit) DataTable[T any, K comparable](t Table[T, K]) *ui.TableElement[T, K
 		t.Order = ui.NewSignal(ui.SortOrder{})
 	}
 	view := ui.Table(func() []T { return t.ordered(r.Items()) }, r.Key, t.headers(), t.cell).
-		Label(r.Label).Style(frame).RowHeight(height).Sort(t.Order).RoundRows()
+		Label(r.Label).Style(frame).Sort(t.Order).RoundRows()
+	ui.Watch(height, func(h, _ float32) { view.RowHeight(h) })
 	if r.Name != nil {
 		view.RowLabel(r.Name)
 	}
@@ -146,7 +147,8 @@ func (k Kit) TreeTable[T any, K comparable](t Table[T, K], children func(T) []T,
 	}
 	view := ui.OutlineTable(func() []T { return t.ordered(r.Items()) }, r.Key,
 		func(item T) []T { return t.ordered(children(item)) }, t.headers(), t.cell).
-		Label(r.Label).Style(frame).Sort(t.Order).RowHeight(height).Indent(height / 2)
+		Label(r.Label).Style(frame).Sort(t.Order)
+	ui.Watch(height, func(h, _ float32) { view.RowHeight(h).Indent(h / 2) })
 	if open != nil {
 		view.Expanded(open)
 	}
@@ -176,7 +178,8 @@ func (k Kit) TreeView[T any, K comparable](r Rows[T, K], children func(T) []T, o
 			ui.Text(func() string { return r.Name(v) }).Style(s.MinWidth(0), s.SingleLine(true)).TooltipTruncated()
 		}
 	}
-	view := ui.Tree(r.Items, r.Key, children, row).RowHeight(height).Indent(height / 2).Style(frame)
+	view := ui.Tree(r.Items, r.Key, children, row).Style(frame)
+	ui.Watch(height, func(h, _ float32) { view.RowHeight(h).Indent(h / 2) })
 	view.Element.Label(r.Label)
 	view.RowLabel(r.Name)
 	if open != nil {

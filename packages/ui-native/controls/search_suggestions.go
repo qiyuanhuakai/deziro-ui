@@ -21,7 +21,7 @@ func (k Kit) SearchSuggestions(c *ui.Context, anchor ui.Element, open *ui.Signal
 	if options.Names == nil {
 		return
 	}
-	muted := style.TextColor(func() style.Color { return k.Theme(c).TextMuted })
+	muted := style.TextColor(func() style.Color { return k.styleTheme(c).TextMuted })
 	searchsuggestions.Draw(c, anchor, open, searchsuggestions.Options(options), searchsuggestions.Skin{
 		RowHeight: 36,
 		Panel: func(panel ui.Element) {
@@ -58,7 +58,7 @@ func (k Kit) SearchSuggestions(c *ui.Context, anchor ui.Element, open *ui.Signal
 						if options.Color != nil {
 							return options.Color(name)
 						}
-						return k.Theme(c).Accent
+						return k.styleTheme(c).Accent
 					})).PassThrough(true)
 				ui.Text(name).Style(style.Grow(1), style.MinWidth(0), style.SingleLine(true), k.textStyle("menuItem")).PassThrough(true)
 			})

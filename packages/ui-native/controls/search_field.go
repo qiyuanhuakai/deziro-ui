@@ -87,7 +87,7 @@ func (k Kit) SearchField(c *ui.Context, value *ui.Signal[string], options Search
 		Icon: func() {
 			ui.Icon(searchGlyph).PassThrough(true).Style(style.Position(style.Absolute), style.Left(padding),
 				style.Top(func() float32 { return (k.controlHeight(c, height) - iconSize) / 2 }), style.Width(iconSize), style.Height(iconSize),
-				style.TextColor(func() style.Color { return k.Theme(c).TextMuted }))
+				style.TextColor(func() style.Color { return k.styleTheme(c).TextMuted }))
 		},
 	})
 }

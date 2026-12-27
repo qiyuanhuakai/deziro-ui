@@ -19,7 +19,7 @@ func (k Kit) PaintNumber(c *ui.Context, n *ui.NumberInputElement) *ui.NumberInpu
 	for _, step := range []ui.Element{n.Decrease(), n.Increase()} {
 		step.FocusRing(true).Style(s.Height(extent), s.Width(extent), s.Padding(0), s.Cursor(s.CursorPointer), s.Disabled(s.Cursor(s.CursorDefault)),
 			s.Dynamic(func() s.Attr {
-				t := k.Theme(c)
+				t := k.styleTheme(c)
 				return s.Of(s.Radius(k.componentRadius("button", t.Radius)), interactivePaint(controlState{}, func(state controlState) s.Attr {
 					return k.buttonPaint(t, "button", false, false, c.Preferences().HighContrast, state)
 				}))

@@ -9,6 +9,28 @@ and MyGo against the core module. Run it after publication. Read the uploaded
 speech history before making a claim about a new OS or toolkit. The following
 reports describe the versions in their headings.
 
+## Published v0.10.0 with MyGo v1.0.0-beta.17
+
+The fixture linked both published modules without local replacements. Both
+machines confirmed the global keyboard focus of the edit, the Deziro button
+and the bare MyGo button. The speech checks looked for the exact edit and
+button labels in the operating system's Speech Recap.
+
+| Hosted desktop | First run | Follow-up with focus settling time |
+| --- | --- | --- |
+| Windows 11 Enterprise ARM64, build 26200 | [The stock window did not activate](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/52062969547). | [All four control labels were present](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/52064017999), including the bare MyGo and stock WinForms comparisons. |
+| Windows Server 2025 x64 | [Only the window title was found](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/52062829200). | [The title and stock button were present](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/52064023676). The Native edit and both Native buttons were absent. |
+
+The follow-up waited for the owned reference window to gain foreground.
+It requested the current item before and after synchronizing the reader
+cursor using [Microsoft's Narrator commands](https://support.microsoft.com/en-us/accessibility/windows/narrator/appendix-b-narrator-keyboard-commands-and-touch-gestures).
+The two required labels stayed the same. The intermediate
+[ARM64 check](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/52063527002)
+found the edit, but neither Native button. One successful session does not
+establish consistent speech. Narrator button announcements remain experimental.
+These records refer to the published module, independent of subsequent work
+on local palette bindings.
+
 ## Windows x64 with Deziro UI v0.6.1
 
 The Windows fixture uses the published MIT Native module and resolves MyGO

@@ -5,11 +5,11 @@ package native_test
 import (
 	"bytes"
 	"fmt"
-	"github.com/egoist/mygo/style"
 	"slices"
 	"testing"
 	"time"
 
+	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/desktop"
@@ -251,6 +251,13 @@ func TestRecipeSurvivesNestedScopesAndLateDialog(t *testing.T) {
 	}
 	if box, ok := v.Find("Saved"); !ok || box.H > 28 {
 		t.Fatalf("child field outside compact scope: %+v", box)
+	}
+	if err := v.Focus("Saved"); err != nil {
+		t.Fatal(err)
+	}
+	v.SetPreferences(ui.Preferences{TextScale: 1.8, ReduceMotion: true})
+	if box, ok := v.Find("Saved"); !ok || box.H < 35 || box.H > 40 || !v.Focused("Saved") {
+		t.Fatalf("enlarged compact field lost its density or focus: %+v", box)
 	}
 	v.Key(0, ui.KeyEscape)
 	if open.Peek() {

@@ -158,7 +158,14 @@ func (k Kit) controlHeight(c *ui.Context, base float32) float32 {
 	if c.Preferences().TextScale <= 1 {
 		return base
 	}
-	return max(base, k.Theme(c).FontSize*1.4+8)
+	size := k.Theme(c).FontSize
+	inset := float32(4)
+	if k.compact {
+		// Preserve the compact row's tighter vertical rhythm while still
+		// reserving a full line of enlarged text and room for its border.
+		inset = min(2, size/10)
+	}
+	return max(base, size*1.4+2*inset)
 }
 
 type ButtonOptions struct {

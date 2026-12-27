@@ -229,13 +229,19 @@ function Confirm-KeyboardFocus($Element, [IntPtr]$Handle, [string]$Label) {
 }
 
 function Speak-FocusedControl {
-    # Narrator+[ synchronizes its reader cursor to the system focus.
+    # Ask for the item while the cursor is still following keyboard
+    # focus. A forced cursor sync can move away from a virtual child.
+    # Give the focus event and the reader enough time for separate turns.
+    Start-Sleep -Milliseconds 900
+    [NarratorKeys]::Chord([byte[]]@(0x2D, 0x09))
+    Start-Sleep -Milliseconds 2900
+    # Also sample after syncing the reader to the system cursor.
     [NarratorKeys]::Chord([byte[]]@(0x2D, 0xDB))
     Start-Sleep -Milliseconds 200
-    # Narrator+Tab asks Narrator to speak the focused control.
+    # Narrator+Tab reads the current item.
     [NarratorKeys]::Chord([byte[]]@(0x2D, 0x09))
     # Give the short label and its role time to finish before moving the focus again.
-    Start-Sleep -Milliseconds 1800
+    Start-Sleep -Milliseconds 2900
 }
 
 function Read-Recap($Window, [int]$NarratorProcessId) {

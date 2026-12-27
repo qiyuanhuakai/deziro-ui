@@ -89,9 +89,19 @@ jobs:
         with:
           node-version: 24
       - name: Test Native and presets
+        env:
+          DEZIRO_PROBE_DIR: ${{ runner.temp }}/desktop-diffs
         run: |
           node scripts/verify-required-tests.mjs ui-native
           node scripts/verify-required-tests.mjs ui-presets
+      - name: Save mismatched desktop frames
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mismatched-frames-${{ matrix.os }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/desktop-diffs/
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Launch Native Explorer
         shell: bash
         run: |

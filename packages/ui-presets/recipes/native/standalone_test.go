@@ -6,6 +6,9 @@ import (
 	"bytes"
 	"fmt"
 	"image"
+	"image/png"
+	"os"
+	"path/filepath"
 	"testing"
 	"time"
 
@@ -73,7 +76,11 @@ func TestStandaloneDesktopSettings(t *testing.T) {
 						t.Fatal(err)
 					}
 					expected := settingsProbe(t, original, kit, id, mode, opacity, true)
-					for name, styles := range map[string]desktop.Styles{"recipe": direct, "skin": layered} {
+					for _, test := range []struct {
+						name   string
+						styles desktop.Styles
+					}{{"recipe", direct}, {"skin", layered}} {
+						name, styles := test.name, test.styles
 						actual := settingsProbe(t, styles, kit, id, mode, opacity, false)
 						for i, frame := range actual {
 							if !bytes.Equal(expected[i].Pix, frame.Pix) {
@@ -85,6 +92,9 @@ func TestStandaloneDesktopSettings(t *testing.T) {
 										}
 									}
 								}
+								prefix := fmt.Sprintf("%s-%s-%d-%d", id, mode, opacity, i)
+								saveProbe(t, prefix+"-reference", expected[i])
+								saveProbe(t, prefix+"-"+name, frame)
 								t.Errorf("%s frame %d diverged from desktop at %v", name, i, diff)
 							}
 						}
@@ -92,6 +102,27 @@ func TestStandaloneDesktopSettings(t *testing.T) {
 				})
 			}
 		}
+	}
+}
+
+func saveProbe(t *testing.T, name string, frame *image.RGBA) {
+	t.Helper()
+	dir := os.Getenv("DEZIRO_PROBE_DIR")
+	if dir == "" {
+		return
+	}
+	if err := os.MkdirAll(dir, 0755); err != nil {
+		t.Error(err)
+		return
+	}
+	f, err := os.Create(filepath.Join(dir, name+".png"))
+	if err != nil {
+		t.Error(err)
+		return
+	}
+	defer f.Close()
+	if err := png.Encode(f, frame); err != nil {
+		t.Error(err)
 	}
 }
 
@@ -143,6 +174,7 @@ func settingsProbe(t *testing.T, group desktop.Styles, kit controls.Kit, id, mod
 			cards.ItemCard(c, patterns.ContentCardOptions{Width: 310, Compact: true, Selected: true, Summary: "Small card"}).Style(style.Width(310), style.Height(36))
 		})
 	}, 342, 614)
+	defer view.Close()
 	view.SetDark(mode == "dark")
 	var frames []*image.RGBA
 	snapshot := func() {
@@ -153,6 +185,13 @@ func settingsProbe(t *testing.T, group desktop.Styles, kit controls.Kit, id, mod
 		frames = append(frames, &copied)
 	}
 	snapshot()
+	if id == "scifi" && os.Getenv("DEZIRO_PROBE_DIR") != "" {
+		for _, label := range []string{"Open", "Check updates", "12:03", "Source", "Example card", "Small card"} {
+			if b, ok := view.Find(label); ok {
+				t.Logf("%s reference=%v %s bounds %v", mode, reference, label, b)
+			}
+		}
+	}
 	if _, ok := view.Find("Check updates"); !ok {
 		t.Fatal("settings probe missing actions")
 	}

@@ -176,6 +176,12 @@ func CompileSkinWithSets(recipe controls.CompiledTheme, raw []byte, resolve Geom
 
 // Compile the self-contained native skins once, only when a direct
 // recipe consumer first needs them. Explicit FromSkin always wins.
+// Builtin returns an immutable original, without the optional preset module.
+func Builtin(id string) (Skin, bool) {
+	skin, ok := builtinSkins()[id]
+	return skin, ok
+}
+
 var builtinSkins = sync.OnceValue(func() map[string]Skin {
 	result := make(map[string]Skin)
 	for _, id := range themes.SkinIDs() {

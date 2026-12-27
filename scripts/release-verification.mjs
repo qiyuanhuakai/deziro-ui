@@ -8,13 +8,15 @@ import { revisionPattern, verifyReleaseIdentity, versionPattern } from "./verify
 export const candidateManifest = "release-candidate.json";
 const workflow = ".github/workflows/verify.yml";
 const releaseWorkflow = ".github/workflows/release.yml";
-const requiredSteps = ["Verify legacy consumers", "Verify independent consumers", "Preserve the tested React package"];
+const requiredSteps = ["Verify legacy consumers", "Launch Native Explorer", "Verify independent consumers", "Preserve the tested React package"];
 const publicationSteps = ["Freeze the package from the selected Verify attempt",
   "Verify remote modules and publish the checked draft", "Preserve publication evidence"];
 const targets = [
   ["Linux", "Legacy consumers (ubuntu-24.04)"],
   ["Windows", "Legacy consumers (windows-latest)"],
 ];
+const macTargets = ["macos-26", "macos-26-intel"].map(os => ["Native macOS (" + os + ")",
+  ["Test Native and presets", "Launch Native Explorer", "Preserve Native evidence"]]);
 const narratorJob = "Native Windows Narrator Speech Recap";
 
 export function verificationEvidence(expected, run, jobs, artifacts) {
@@ -36,8 +38,9 @@ export function verificationEvidence(expected, run, jobs, artifacts) {
     assert.ok(job.steps.every(step => step.conclusion === "skipped"),
       "Unexpected executed step in the skipped Narrator job");
   }
-  assert.equal(jobs.length - optional.length, targets.length, "Expected both verification jobs in this attempt");
-  return targets.map(([os, name]) => {
+  assert.equal(jobs.length - optional.length, targets.length + macTargets.length,
+    "Expected both verification jobs and both macOS jobs in this attempt");
+  function validatedJob(name, stepsToCheck) {
     const matches = jobs.filter(job => job.name === name);
     assert.equal(matches.length, 1, "Missing or duplicate verification job: " + name);
     const [job] = matches;
@@ -46,12 +49,17 @@ export function verificationEvidence(expected, run, jobs, artifacts) {
       [source, attempt, "completed", "success"],
       "Verification job did not pass on the selected source and attempt: " + name,
     );
-    for (const stepName of requiredSteps) {
+    for (const stepName of stepsToCheck) {
       const steps = job.steps.filter(step => step.name === stepName);
       assert.equal(steps.length, 1, "Missing or duplicate required step: " + stepName);
       assert.deepEqual([steps[0].status, steps[0].conclusion], ["completed", "success"],
         "Required verification step did not pass: " + stepName);
     }
+    return job;
+  }
+  for (const [name, steps] of macTargets) validatedJob(name, steps);
+  return targets.map(([os, name]) => {
+    const job = validatedJob(name, requiredSteps);
     const artifactName = "tested-react-" + os + "-" + attempt;
     const files = artifacts.filter(artifact => artifact.name === artifactName);
     assert.equal(files.length, 1, "Missing or duplicate artifact: " + artifactName);

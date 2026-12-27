@@ -4,7 +4,7 @@ go 1.27.3
 
 require (
 	github.com/egoist/mygo v1.0.0-beta.17
-	github.com/qiyuanhuakai/deziro-ui/packages/ui-native v0.9.1
+	github.com/qiyuanhuakai/deziro-ui/packages/ui-native v0.10.0
 	github.com/tdewolff/parse/v2 v2.25.0
 )
 
@@ -18,5 +18,3 @@ require (
 	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/text v0.43.0 // indirect
 )
-
-replace github.com/qiyuanhuakai/deziro-ui/packages/ui-native => ../ui-native

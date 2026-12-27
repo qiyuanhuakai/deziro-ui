@@ -45,13 +45,21 @@ jobs:
         run: |
           pnpm exec playwright install --with-deps chromium
           # Use the shared fallback fonts for both Chromium and Native screenshots.
-          sudo apt-get install -y --no-install-recommends fonts-noto-core fonts-noto-mono
+          sudo apt-get install -y --no-install-recommends fonts-noto-core fonts-noto-mono libgtk-4-1 xvfb xauth dbus-x11
           fc-match "Noto Sans"
           fc-match "Noto Sans Mono"
       - if: runner.os == 'Windows'
         run: pnpm exec playwright install chromium
       - name: Verify legacy consumers
         run: pnpm run verify:legacy
+      - name: Launch Native Explorer
+        shell: bash
+        run: |
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            GDK_BACKEND=x11 dbus-run-session -- xvfb-run -a go -C packages/ui-presets run ./cmd/deziro-explorer -smoke
+          else
+            go -C packages/ui-presets run ./cmd/deziro-explorer -smoke
+          fi
       - name: Verify independent consumers
         run: pnpm run verify:consumers --retain "${{ runner.temp }}/tested-react"
       - name: Preserve the tested React package
@@ -59,6 +67,53 @@ jobs:
         with:
           name: tested-react-${{ runner.os }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/tested-react/
+          if-no-files-found: error
+          retention-days: 14
+
+  macos:
+    if: github.event_name != 'workflow_dispatch' || inputs.profile == 'legacy'
+    name: Native macOS (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-26-intel]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: packages/ui-native/go.mod
+          cache-dependency-path: packages/*/go.sum
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Test Native and presets
+        run: |
+          node scripts/verify-required-tests.mjs ui-native
+          node scripts/verify-required-tests.mjs ui-presets
+      - name: Launch Native Explorer
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/explorer"
+          mkdir -p "$dir"
+          go -C packages/ui-presets build -o "$RUNNER_TEMP/deziro-explorer" ./cmd/deziro-explorer
+          {
+            sw_vers
+            uname -m
+            echo "$GITHUB_SHA"
+            go version -m "$RUNNER_TEMP/deziro-explorer"
+            "$RUNNER_TEMP/deziro-explorer" -component table -smoke
+          } | tee "$dir/runtime.txt"
+          grep -F 'Explorer visible after frame: darwin' "$dir/runtime.txt"
+          "$RUNNER_TEMP/deziro-explorer" -theme scifi -dark -component knob -state hover -screenshot "$dir/explorer.png"
+          "$RUNNER_TEMP/deziro-explorer" -open packages/ui-native/themefile/testdata/cove-0.9.1.dezirotheme -component button -state focus -scale 200 -render "$dir/cove.png"
+      - name: Preserve Native evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-explorer-${{ matrix.os }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/explorer/
           if-no-files-found: error
           retention-days: 14
 
@@ -86,20 +141,16 @@ jobs:
           $evidence = Join-Path $env:RUNNER_TEMP 'native-narrator'
           New-Item -ItemType Directory -Path $evidence | Out-Null
           $binary = Join-Path $evidence 'probe.exe'
-          $module = Join-Path $evidence 'narrator.mod'
-          Copy-Item -LiteralPath go.mod -Destination $module
-          Copy-Item -LiteralPath go.sum -Destination (Join-Path $evidence 'narrator.sum')
           $native = 'github.com/qiyuanhuakai/deziro-ui/packages/ui-native'
-          go mod edit -modfile $module "-require=${native}@v0.6.2"
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          go mod tidy -modfile $module
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          go build -mod=readonly -modfile $module -trimpath -o $binary .
+          $version = 'v' + (Get-Content -Raw "$env:GITHUB_WORKSPACE/packages/ui-react/package.json" | ConvertFrom-Json).version
+          $mygo = (Get-Content "$env:GITHUB_WORKSPACE/packages/ui-native/go.mod" | Select-String '^\s*github.com/egoist/mygo\s+(\S+)').Matches.Groups[1].Value
+          go build -mod=readonly -trimpath -o $binary .
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           $identity = go version -m $binary
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          if (-not ($identity -match "^\s+dep\s+$([regex]::Escape($native))\s+v0\.6\.2\s+") -or
-              ($identity -match '^\s+=>')) { throw 'The fixture must use the published Native v0.6.2 module' }
+          if (-not ($identity -match "^\s+dep\s+$([regex]::Escape($native))\s+$([regex]::Escape($version))\s+") -or
+              -not ($identity -match "^\s+dep\s+github\.com/egoist/mygo\s+$([regex]::Escape($mygo))\s+") -or
+              ($identity -match '^\s+=>')) { throw "Fixture must use published Native $version and MyGo $mygo" }
           $identity | Set-Content -LiteralPath (Join-Path $evidence 'build-identity.txt')
           (Get-FileHash -Algorithm SHA256 -LiteralPath $binary).Hash | Set-Content -LiteralPath (Join-Path $evidence 'fixture-sha256.txt')
       - name: Read the exact labels from the built-in Narrator speech history

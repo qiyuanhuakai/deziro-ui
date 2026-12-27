@@ -48,7 +48,11 @@ func run() error {
 	flag.BoolVar(&p.reduced, "reduced-motion", false, "reduce motion")
 	render := flag.String("render", "", "save only the preview as a PNG and exit")
 	screenshot := flag.String("screenshot", "", "save the entire Explorer as a PNG and exit")
+	smoke := flag.Bool("smoke", false, "show a live window until its first visible frame, then quit")
 	flag.Parse()
+	if *smoke && (*list || *code || *render != "" || *screenshot != "") {
+		return fmt.Errorf("-smoke requires a live window")
+	}
 	if *list {
 		for _, d := range examples {
 			fmt.Printf("%-12s %-18s live %s\n", d.id, d.title, d.variants)
@@ -96,9 +100,11 @@ func run() error {
 		v.Advance(time.Second)
 		return writePNG(*screenshot, v.Image())
 	}
-	mygo.App.WhenReady(func() {
-		mygo.NewWindow(mygo.WindowOptions{Title: "Deziro UI Explorer", Width: w, Height: h, MinWidth: 380, MinHeight: 460, Content: ui.View(x.build)})
-	})
+	options := mygo.WindowOptions{Title: "Deziro UI Explorer", Width: w, Height: h, MinWidth: 380, MinHeight: 460, Content: ui.View(x.build)}
+	if *smoke {
+		return showOnce(options, x.build)
+	}
+	mygo.App.WhenReady(func() { mygo.NewWindow(options) })
 	return mygo.App.Run()
 }
 

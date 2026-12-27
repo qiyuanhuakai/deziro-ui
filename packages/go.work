@@ -1,0 +1,8 @@
+go 1.27.3
+
+use (
+	./ui-native
+	./ui-presets
+)
+
+replace github.com/qiyuanhuakai/deziro-ui/packages/ui-native v0.10.0 => ./ui-native

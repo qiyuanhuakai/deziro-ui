@@ -182,9 +182,13 @@ function verifyFixture() {
   const passed = { status: "completed", conclusion: "success" };
   const jobs = ["ubuntu-24.04", "windows-latest"].map((runner, index) => ({
     id: index + 12, name: "Legacy consumers (" + runner + ")", head_sha: source, run_attempt: 2, ...passed,
-    steps: ["Verify legacy consumers", "Verify independent consumers", "Preserve the tested React package"]
+    steps: ["Verify legacy consumers", "Launch Native Explorer", "Verify independent consumers", "Preserve the tested React package"]
       .map(name => ({ name, ...passed })),
   }));
+  for (const runner of ["macos-26", "macos-26-intel"]) {
+    jobs.push({ id: jobs.length + 12, name: "Native macOS (" + runner + ")", head_sha: source, run_attempt: 2, ...passed,
+      steps: ["Test Native and presets", "Launch Native Explorer", "Preserve Native evidence"].map(name => ({ name, ...passed })) });
+  }
   const artifacts = ["Linux", "Windows"].map((os, index) => ({
     name: "tested-react-" + os + "-2", id: index + 30, expired: false, digest: "sha256:" + "b".repeat(64),
   }));
@@ -210,12 +214,15 @@ test("selects exactly the two default-branch Verify artifacts from the pinned at
     /Expected both verification jobs/);
   assert.throws(() => verificationEvidence(expected, { ...run, event: "pull_request" }, jobs, artifacts),
     /exact default-branch source/);
-  assert.throws(() => verificationEvidence(expected, run, [{ ...jobs[0], run_attempt: 1 }, jobs[1]], artifacts),
+  assert.throws(() => verificationEvidence(expected, run, [{ ...jobs[0], run_attempt: 1 }, ...jobs.slice(1)], artifacts),
     /selected source and attempt/);
   assert.throws(() => verificationEvidence(expected, run, jobs.slice(1), artifacts), /Expected both verification jobs/);
   assert.throws(() => verificationEvidence(expected, run, jobs, artifacts.slice(1)), /Missing or duplicate artifact/);
   assert.throws(() => verificationEvidence(expected, run, jobs, [{ ...artifacts[0], expired: true }, artifacts[1]]),
     /artifact has expired/);
+  assert.throws(() => verificationEvidence(expected, run, jobs.slice(0, 3), artifacts), /macOS jobs/);
+  assert.throws(() => verificationEvidence(expected, run, [...jobs.slice(0, 3), { ...jobs[3], conclusion: "failure" }], artifacts),
+    /selected source and attempt/);
   const step = jobs[0].steps[0];
   step.conclusion = "skipped";
   assert.throws(() => verificationEvidence(expected, run, jobs, artifacts), /Required verification step did not pass/);

@@ -24,6 +24,7 @@ const runPackage = (name, ...args) => run(name, pnpmInNode ? process.execPath : 
   pnpmInNode ? [pnpm, "run", ...args] : ["run", ...args]);
 runPackage("typescript", "check:types");
 runPackage("reactBuild", "build:react");
+runPackage("publicApi", "verify:api");
 runPackage("generatedTokens", "surface:tokens", "--check");
 run("nativeTests", process.execPath, ["scripts/verify-required-tests.mjs", "ui-native"]);
 run("nativeBaseline", process.execPath, ["scripts/verify-native-baseline.mjs"]);

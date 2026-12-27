@@ -108,6 +108,7 @@
     "recipes/native/TestCardOrderRetainsControlsAndGroups"
   ],
   "node": [
+    "API guard checks existing interfaces, signatures, export paths and additions",
     "a failing Go consumer leaves publication untouched",
     "a rejected author edit preserves the last published compiler output",
     "a restricted anonymous GitHub API request falls back to authenticated metadata only",

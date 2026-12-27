@@ -137,6 +137,23 @@ function publishingIO(version, source, dir, files) {
     tag_name: version, target_commitish: source, name: "Deziro UI " + version,
     draft: true, prerelease, make_latest: "false",
     body: "Verified React archive and separately versioned Native and preset modules. See release-candidate.json for the exact source and verification run.\n\n" +
+      (version === "v0.10.2" ? [
+        "## 跟随系统时保留中文输入",
+        "",
+        "- 修复 Native 在系统明暗切换时重建输入框的问题。正在输入的拼音、光标、选区和焦点会保留，输入法选字后文字插入原位置。",
+        "- 输入框、卡片、按钮、开关、选择框和浮层会在原控件上更新配色。可搜索下拉框保留尚未确认的查询。",
+        "- 八套 Native 预设增加双向切换回归。Windows 中文输入法实测在 a 与 b 之间输入 ni，切换明暗后选择「你」，两次都得到 a你b。",
+        "",
+        "## Native IME continuity",
+        "",
+        "System scopes now update paint in place. Switching between light and dark keeps preedit, caret position and focus, including in search fields and open dialogs. Host code that relied on a full rebuild should read Mode in a live binding.",
+        "",
+        "Use v0.10.2 for both Go modules with MyGo v1.0.0-beta.17. The React archive keeps the same public API.",
+        "",
+        "[Upgrade guide](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.2/docs/migration-0.10.md) · [Input verification](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.2/docs/native-live-verification.md#windows-x64-system-mode-preedit-in-v0102)",
+        "",
+        "",
+      ].join("\n") : "") +
       (version === "v0.10.1" ? [
         "## 原生主题切换和输入焦点",
         "",

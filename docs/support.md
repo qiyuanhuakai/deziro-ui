@@ -4,16 +4,17 @@
 
 ## Pick a version
 
-Use [0.10.1](https://github.com/qiyuanhuakai/deziro-ui/releases/tag/v0.10.1)
+Use [0.10.2](https://github.com/qiyuanhuakai/deziro-ui/releases/tag/v0.10.2)
 for the [starters](../examples) and MyGo **v1.0.0-beta.17**.
-The [release receipt](https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.10.1/release-candidate.json)
+The [release receipt](https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.10.2/release-candidate.json)
 identifies the checked React archive, source revision, Go tags and verification attempt.
 See [migration](migration-0.10.md) for host changes. Earlier rows record the release
 where a feature first appeared.
 
 | Scope | Available behavior | Evidence boundary |
 | --- | --- | --- |
-| **0.10.1** | Native `dui`, scoped recipes and bindings, virtualized pickers, desktop layouts, [Explorer](explorer.md) and [qualified parts](extensions.md) | The starter modules use release pins. Independent consumers exercise local checkout and published package paths separately. |
+| **0.10.2** | Native System mode retains focused editors and IME preedit when the host palette changes. | [Software event coverage](verification.md#native-input-continuity) and [Windows Chinese IME](native-live-verification.md#windows-x64-system-mode-preedit-in-v0102). Other input providers and OS dialogs require separate checks. |
+| 0.10.1 | Native `dui`, scoped recipes and bindings, virtualized pickers, desktop layouts, [Explorer](explorer.md) and [qualified parts](extensions.md) | The starter modules use release pins. Independent consumers exercise local checkout and published package paths separately. |
 | 0.7.2 | Typed desktop entry and separate status label/background roles | The original MIT Native release used MyGo beta.2. Later versions have different license options. |
 | 0.7.3 | Default ComboBox scope/density, desktop card, dialog and primary paint, checked package guides and starter sources | Consumer jobs install the candidate React archive and use the candidate Go checkout. The changes remain in the current release. |
 | 0.7.4 | MIT FlatWhite, Liquid Glass and Sci-Fi recipes in `ui-native/themes`, Go Presets and React | The standalone Native fixture exercises all three themes without `ui-presets`. Shared desktop appearance data remains GPL. See [license boundaries](../LICENSE.md). |

@@ -2,25 +2,32 @@
 
 The Go entry for a new window is [`dui`](../packages/ui-native/dui).
 Existing `controls`, `patterns`, `desktop`, `theme` and React imports remain
-available. The version is 0.10.1. MyGo is still a beta dependency.
+available. The version is 0.10.2. MyGo is still a beta dependency.
 
-## Moving from 0.10.0
+## Moving from 0.10.0 or 0.10.1
 
-Upgrade both Go modules together if you use the optional presets. In 0.10.1,
-`dui.Current()`, `Controls()` and `Desktop()` look up recipes at construction
-time. Mount children through the kit's scope for system theme changes. Read
-`Mode()` and `Material()` inside live bindings when a value must track changes.
-Fixed scopes keep their selected palette. Changing text size or contrast
-updates table rows and sliders while retaining selection, focus and values.
+Upgrade both Go modules together if you use the optional presets.
+In 0.10.2, `dui.System` applies light and dark paint to the same mounted
+editors. The old scope rebuilt its children on a mode change and could
+discard uncommitted IME text. Existing `kit.Scope` calls need no changes.
+
+If your view depended on the old rebuild, read `Mode()` or `Material()`
+inside a binding, such as `ui.Text(func() string { return string(k.Mode()) })`
+with `k := dui.Current()`. Keep the host's editor identity stable. Avoid
+wrapping it in a mode-keyed `DynamicOn`. Capture `Controls()` while building
+the view. The facade's controls follow the mounted palette. For custom
+one-time desktop projections, read `Desktop()` again when the mode changes.
+Fixed scopes keep their selected palette. Text scale and contrast also
+update the mounted controls.
 
 ## Choose a catalog
 
 Use Go 1.27.3 or later. In your application's Go module, update the modules you import together.
 
 ```sh
-go get github.com/egoist/mygo@v1.0.0-beta.17 github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.10.1
+go get github.com/egoist/mygo@v1.0.0-beta.17 github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.10.2
 # Only when using the presets module
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.10.1
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.10.2
 go mod tidy
 go test ./...
 ```
@@ -54,9 +61,9 @@ older package reader path and deterministic repacking.
    `controls.Current(c)` before a custom draw callback that uses `Part`.
 4. A nested scope overrides its subtree and overlays. The outer scope resumes
    for siblings. `dui.System` follows the enclosing MyGo palette. A change in
-   effective mode rebuilds the scoped branch. Reset obsolete overlays and
-   keep values that should survive in the parent. Text scale and contrast
-   are reactive within an existing mode.
+   effective mode preserves the mounted branch, including preedit, caret,
+   focus and open pickers. Host-driven removal of a subtree still ends its
+   local editor session.
 5. If the application pins a fork, replace directive, patch file or a vendored
    copy of MyGo, verify that separately. A transitive version upgrade cannot
    rebase host patches. Inspect `go list -m -json github.com/egoist/mygo`
@@ -71,7 +78,7 @@ reported to the accessibility tree. For user-defined controls see
 ## React
 
 ```sh
-pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.10.1/deziro-ui-react-0.10.1.tgz
+pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.10.2/deziro-ui-react-0.10.2.tgz
 ```
 
 Keep your existing named imports and core stylesheet. The React package

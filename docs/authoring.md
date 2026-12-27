@@ -11,7 +11,7 @@ its output. Use Node 22.13 or newer and pnpm 11.0.9. From an empty
 directory, use the release compatible with the examples.
 
 ```sh
-git clone --depth 1 --branch v0.10.1 https://github.com/qiyuanhuakai/deziro-ui.git compiler
+git clone --depth 1 --branch v0.10.2 https://github.com/qiyuanhuakai/deziro-ui.git compiler
 cd compiler
 pnpm install --frozen-lockfile
 ```

@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { expectResponse, github, githubJson, githubPages, githubRepoPath, repository, sha256 } from "./release-github.mjs";
-import { revisionPattern, verifyReleaseIdentity, versionPattern } from "./verify-release-identity.mjs";
+import { revisionPattern, verifyFixtureIntegrity, verifyReleaseIdentity, versionPattern } from "./verify-release-identity.mjs";
 
 export const candidateManifest = "release-candidate.json";
 const workflow = ".github/workflows/verify.yml";
@@ -95,6 +95,7 @@ async function readVerifiedPackage(location, version, source, attempt, runId, pr
   const filenames = ["deziro-ui-react-" + version.slice(1) + ".tgz", "react-consumer.json"];
   assert.deepEqual(members, filenames, "Unexpected Verify artifact members");
   extractEvidence(archive, dir, filenames);
+  if (proof.os === "Linux") verifyFixtureIntegrity(readFileSync(join(dir, filenames[0])));
   const verified = verifyReleaseIdentity(version, source, dir);
   assert.deepEqual(verified.react.verification, { run: runId, attempt, os: proof.os },
     "Package receipt names a different verification job");

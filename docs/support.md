@@ -4,18 +4,18 @@
 
 ## Pick a version
 
-The reading-list starters use [v0.7.2](https://github.com/qiyuanhuakai/deziro-ui/releases/tag/v0.7.2).
-The React release archive and both Go module tags refer to
-[7776753](https://github.com/qiyuanhuakai/deziro-ui/commit/7776753ddf1006259299f29797f990a22e0bf4bc).
-The React asset `deziro-ui-react-0.7.2.tgz` has SHA-256
-`159c65e734ec0f7eddb86396e5a804ac73792c0cf828484b95d9640e327ff839`.
-Use the [release receipt](https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.7.2/release-candidate.json)
-for the exact builds.
+Use [0.10.0](https://github.com/qiyuanhuakai/deziro-ui/releases/tag/v0.10.0)
+for the [starters](../examples) and MyGo **v1.0.0-beta.17**.
+The [release receipt](https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.10.0/release-candidate.json)
+identifies the checked React archive, source revision, Go tags and verification attempt.
+See [migration](migration-0.10.md) for host changes. Earlier rows record the release
+where a feature first appeared.
 
 | Scope | Available behavior | Evidence boundary |
 | --- | --- | --- |
-| Published 0.7.2 | React 19, MIT Native on MyGo v1.0.0-beta.2, six optional presets, typed desktop entry and separate status label/background roles | The [starters](../examples) pin this version. Native uses the MIT module without a replace directive. |
-| 0.7.3 | Default ComboBox scope/density, desktop card, dialog and primary paint, checked package guides and starter sources | Consumer jobs install the candidate React archive and use the candidate Go checkout. Update the React archive and both Go modules to 0.7.3 to use these fixes in a pinned installation. |
+| **0.10.0** | Native `dui`, scoped recipes and bindings, virtualized pickers, desktop layouts, [Explorer](explorer.md) and [qualified parts](extensions.md) | The starter modules use release pins. Independent consumers exercise local checkout and published package paths separately. |
+| 0.7.2 | Typed desktop entry and separate status label/background roles | The original MIT Native release used MyGo beta.2. Later versions have different license options. |
+| 0.7.3 | Default ComboBox scope/density, desktop card, dialog and primary paint, checked package guides and starter sources | Consumer jobs install the candidate React archive and use the candidate Go checkout. The changes remain in the current release. |
 | 0.7.4 | MIT FlatWhite, Liquid Glass and Sci-Fi recipes in `ui-native/themes`, Go Presets and React | The standalone Native fixture exercises all three themes without `ui-presets`. Shared desktop appearance data remains GPL. See [license boundaries](../LICENSE.md). |
 | 0.8.0 | [Native desktop skins](native-skins.md), typed variants, material fallback and bounded layers | Opt in via `desktop.CompileSkin` and `desktop.FromSkin`. The React archive retains the existing portable recipe API. |
 | 0.8.1 | MyGo has eight presets, including Cove and Folio. Standalone Native includes five original recipes. FlatWhite and Liquid Glass automatically apply their desktop styles. React has six recipes. | The [dual licensing option](../LICENSE.md) covers original designs and code. The GPL alternative does not carry the MITNC exclusion. |
@@ -28,9 +28,20 @@ for the exact builds.
 
 ## Entry stability
 
+The project is on 0.x. These tiers guide migration and review. A 1.0 API
+freeze has not been declared.
+
+| Tier | Surface | Change policy |
+| --- | --- | --- |
+| Stable track | Standard inputs, scoped theme lookup, basic portable tokens, named React entries | Keep callers working across patch releases. Document deprecations, replacements and any required migration before removal. |
+| Advanced | Data and navigation patterns, `desktop`, `paint`, material descriptors, offline packages, qualified part recipes | Pin matching modules and check the [migration guide](migration-0.10.md) on minor upgrades. Prefer new options and optional interfaces for capabilities. |
+| Experimental | Platform work listed below, Explorer automation and its example IDs | APIs and results can change between minors. Review the test evidence for the exact environment. |
+
+The [public API check](verification.md#public-api-review) tracks every tier.
+
 | Scope | React | MyGo Native |
 | --- | --- | --- |
-| Supported core | `/controls`, `/patterns`, `/theme`, `/dialog`, `/styles/core.css`. CSS, JSON and ESM support required. | Go 1.27.3 or later. `controls`, `patterns`, `theme`, `desktop`. Dual-licensed core, no required preset dependency. |
+| Supported core | `/controls`, `/patterns`, `/theme`, `/dialog`, `/styles/core.css`. CSS, JSON and ESM support required. | Go 1.27.3 or later. `dui`, `controls`, `patterns`, `theme`, `desktop`. Dual-licensed core, no required preset dependency. |
 | Supported opt-ins | Metadata, compiled recipes, named CSS and helpers in the [export map](../packages/ui-react/package.json). Desktop select variables require explicit desktop appearance. | `searchtext`, five original recipes in `ui-native/themes`, the mixed `ui-presets/recipes` collection and GPL `ui-presets/recipes/native`. See [license boundaries](../LICENSE.md). |
 | Maintained compatibility | Explicit [legacy desktop styles](../design/web-desktop/README.md), CSS markers, saved user skins and historical comparison gallery. | `presets.Imported`, `CSSStyles`, `csscompat` and typed widget appearances for saved user styles. Preserve the original CSS. |
 | Experimental | Legacy conversion diagnostics and host transparent-window integration. | Narrator button speech, asynchronous GTK clipboard proxy editing, legacy conversion diagnostics and host-specific system materials. |
@@ -45,7 +56,8 @@ for the exact builds.
 | Native software renderer | Independent Go controls and desktop consumers, sampled paint, selection, scrolling, focus and action dispatch. | A software image does not measure GPU performance or establish platform accessibility. |
 | Windows Native | [Live UI Automation report](native-live-verification.md) covers focus, labels and edits. | **Experimental** Narrator read the edit label and window title. In the recorded comparison it omitted the two Native buttons even though UI Automation reported focus. |
 | Linux Native | GTK 4.14+ desktop. [Linux report](native-linux-acceptance.md) covers X11/Wayland scenarios including Orca and IBus. | **Experimental** direct single-line AT-SPI editing was probed. The asynchronous clipboard proxy still has a widget-lifetime constraint. Keep it out of production paths. |
-| macOS, mobile and SSR | No current library acceptance run claimed here. | Verify a real application separately. A platform backend or product build alone cannot certify the component matrix. |
+| macOS 26 on Apple Silicon and Intel | Verify runs the Native and preset suites, opens Explorer, checks for a visible window after a laid-out frame and renders an older local package. | Automated desktop launch and software PNGs. No VoiceOver, physical IME or compositor fidelity claim. |
+| Mobile and SSR | Outside the current desktop matrix. | Verify a real application separately. |
 
 ## Fallbacks
 

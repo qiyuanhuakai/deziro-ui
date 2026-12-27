@@ -55,7 +55,7 @@ func main() {
 	go http.Serve(listener, mux)
 	mygo.App.SetName("Deziro WebView2 IME probe")
 	mygo.App.WhenReady(func() {
-		window := mygo.NewWindow(mygo.WindowOptions{Title: "Deziro v0.6.1 WebView2 IME Acceptance",
+		window := mygo.NewWindow(mygo.WindowOptions{Title: "Deziro WebView2 IME Acceptance",
 			Width: 530, Height: 620, URL: "http://" + listener.Addr().String()})
 		window.Show()
 	})

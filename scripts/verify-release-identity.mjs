@@ -11,6 +11,16 @@ export const versionPattern = /^v(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9
 export const revisionPattern = /^[0-9a-f]{40}$/;
 const use = "Usage: pnpm run verify:release-identity <vVERSION> <40-character SHA> <verified package dir> [--require-tags]";
 
+// The frozen Linux archive must install with npm ci in the WebView2 fixture.
+// In-development archives can still change between release pins.
+export function verifyFixtureIntegrity(bytes, lock = JSON.parse(readFileSync(
+  new URL("./fixtures/native-live/windows-webview2/package-lock.json", import.meta.url), "utf8"
+))) {
+  const installed = lock.packages["node_modules/@deziro/ui-react"];
+  const integrity = "sha512-" + createHash("sha512").update(bytes).digest("base64");
+  assert.equal(installed.integrity, integrity, "Refresh the WebView2 lock with the verified Linux archive");
+}
+
 export function releaseTags(version, source, refs, requireTags = false) {
   assert.match(version, versionPattern);
   assert.match(source, revisionPattern);

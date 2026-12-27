@@ -41,6 +41,16 @@ The old React root and `/components/*` expose those same modules. The pure
 layout and matching helpers have their own exports and can migrate on the
 schedule of the consumers that own the surrounding behavior.
 
+## Current additions in 0.10
+
+Use [`ui-native/dui`](../packages/ui-native/dui) for a new desktop window.
+The scoped binding retains typed recipes and skin material choices. The
+[Explorer](explorer.md) and [mixer](../examples/native/cmd/knob) are
+independent Native consumers. The [extension contract](extensions.md)
+covers the same namespaced parts in author JSON, Native and React.
+Use the [upgrade guide](migration-0.10.md) and [checked API inventory](../scripts/api)
+for current versions and names. Earlier sections below record the migration history.
+
 ## Public entry points and migration
 
 | Status in v0.7.0 | React | Native | Consumer contract |

@@ -22,7 +22,7 @@ func main() {
 		fmt.Printf("%s %s %q\n", time.Now().Format(time.RFC3339Nano), event, payload)
 	}
 	mygo.App.WhenReady(func() {
-		mygo.NewWindow(mygo.WindowOptions{Title: "Deziro v0.6.1 Windows IME Acceptance", Width: 530, Height: 300,
+		mygo.NewWindow(mygo.WindowOptions{Title: "Deziro Windows IME Acceptance", Width: 530, Height: 300,
 			Content: ui.View(func() {
 				c := ui.Current()
 				ui.Column().Style(style.Padding(18), style.Gap(10)).Children(func() {

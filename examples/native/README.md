@@ -17,7 +17,11 @@ reverse the order and try the clear dialog. Escape keeps the books.
 Changes live in memory. The test uses MyGo's software renderer and
 requires no desktop session.
 
-This standalone example uses `ui-native` v0.7.2 and MyGo v1.0.0-beta.2.
+Try `go run ./cmd/knob` from the same directory for a third-party volume
+control with keyboard input, a replaceable pointer and a custom part recipe.
+The [extension guide](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.0/docs/extensions.md) explains the contract.
+
+This standalone example uses `ui-native` v0.10.0 and MyGo v1.0.0-beta.17.
 The UI stores signals outside the theme branch. It uses a compiled dual-licensed
 theme and requires no preset module or CSS. To change the theme, follow
 the [theme guide](https://github.com/qiyuanhuakai/deziro-ui/blob/main/docs/authoring.md),

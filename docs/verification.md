@@ -8,6 +8,36 @@ The matched performance comparison is cancelled for this round.
 The [library inventory](library-inventory.md) records public entry points,
 migration ownership, current callers and theme sources.
 
+## Public API review
+
+`pnpm run verify:api` compares public Go types, fields, methods, constants and
+interfaces with [the Native baseline](../scripts/api/native.json). It follows
+public aliases even when the underlying type is internal. It also emits
+declarations in memory, follows TypeScript re-exports and local type imports
+from the public export map and checks the [React baseline](../scripts/api/react.json).
+The diff includes intentional additions and signature spelling changes. Review
+each change before running `pnpm run verify:api --write`. Commit the reviewed
+diff with migration notes and consumer tests. Adding a method to an interface
+such as `desktop.Styles` can break callers that implement it.
+
+## Desktop checks for 0.10
+
+Windows and Linux run the API checks, required tests, screenshot comparisons,
+an interactive Explorer launch and independent consumers. Two macOS 26 jobs
+run both Go suites and start a real Explorer window. Their artifacts include
+OS and module information and separate software captures of the Explorer and a
+v0.9.1 bundle. A release requires the four desktop jobs to pass on the same
+source and attempt. Only the Linux and Windows jobs produce React archives.
+See [the workflow](../.github/workflows/verify.yml) and the verification run
+referenced in each release receipt. Narrator is a separate opt-in published-module check.
+
+The Native suite checks all eight themes and both palettes, including the
+320 × 200 selection regression, committed selection and End navigation,
+long lists with disabled rows, inherited control dimensions, retained input
+state, third-party paint and accessibility metadata. The independent consumer
+also builds the README window and mixer. The [older package fixture](../packages/ui-native/themefile/testdata/README.md)
+exercises loading and repacking across releases.
+
 Run the legacy profile with Go 1.27.3, Node and the pinned pnpm version.
 
 ```sh
@@ -93,7 +123,7 @@ The [starter check](../scripts/verify-starters.mjs) verifies the two
 compiled copies of Harbor before staging their source files. The candidate
 browser and Native tests enter a book title, change mode, add the book,
 reorder entries and cancel or confirm clearing the list. To run the
-released 0.7.2 versions use the [individual starter instructions](../examples).
+released 0.10.0 versions use the [individual starter instructions](../examples).
 
 ### Component paint in the current source
 
@@ -164,16 +194,21 @@ modules to the candidate checkout.
 
 ### Release workflow
 
-Prepare the React package version and the presets module's matching Native
-requirement in one commit. When this source enters the default branch, wait for
-the **Verify** push run. Select an attempt where both jobs and the required
-steps passed. A PR's synthetic merge checkout produces development evidence
+Prepare the React package version, toolchain, presets requirement, checkout
+workspace, starter and fixture pins in one candidate. Run `pnpm run verify:versions`
+to catch stale references and check Go sums. The WebView2 lock must match the
+Linux React tgz's SHA-512 integrity. The published packages contain no Go
+replacement directives. The checkout uses `packages/go.work` for testing both
+Go modules before the tags exist.
+
+When this source enters the default branch, wait for the **Verify** push run.
+Select an attempt where all four desktop jobs and their required steps passed. A PR's synthetic merge checkout produces development evidence
 with its own identity.
 
 Dispatch **Release library** on the default branch with the version (including
 `v`), source SHA, Verify run ID and attempt number. The workflow checks
 ancestry and confirms the candidate uses the triggering branch's workflow files.
-It reads both jobs' immutable archives by artifact ID and verifies their
+It reads the Linux and Windows jobs' immutable archives by artifact ID and verifies their
 GitHub digests. The Ubuntu tgz is the upload input. The version, source,
 Verify attempt, package file list and checksums are frozen in
 `release-candidate.json`.
@@ -375,7 +410,7 @@ assets. See the [v0.7 migration guide](migration-0.7.md) for current APIs.
 | Stage | Evidence and remaining scope |
 | --- | --- |
 | G0 | The inventory maps legacy owners. Matched performance baselines are outside this round. The legacy profile builds both renderers and checks 152 FlatWhite scenarios and 156 cross-theme cases, including 26 shared scenarios. |
-| G1 | Independent React and standalone Native consumers and the GPL presets consumer pass. The published-package check requires exact Go versions without replacements. The Native starter pins v0.7.2. [Native migration](mygo-native-migration.md) |
+| G1 | Independent React and standalone Native consumers and the GPL presets consumer pass. The published-package check requires exact Go versions without replacements. The Native starter pins v0.10.0. [Native migration](mygo-native-migration.md) |
 | G2 | The independent consumers cover sibling and nested themes, popup scope, cleanup and logical scroll position. Actual Native, WebView2 and WebKitGTK windows retain field focus during live composition and theme changes. [Native Windows](native-live-verification.md) · [Native Linux](native-linux-acceptance.md) · [WebView2](webview2-live-acceptance.md) · [WebKitGTK](webkitgtk-input-acceptance.md) |
 | G3 | Live Windows UI Automation and Linux AT-SPI cover focus, text and checked controls. The published Native v0.6.2 passed Orca synthesis on pure GNOME Wayland and IBus candidate display, composition and commit on Sway. Windows x64 Narrator read the Native title and edit label. In the same-session button comparison it read the stock Windows button and omitted both Native buttons despite their UIA focus notifications. A GTK4 probe verified direct AT-SPI edits for a single-line widget proxy. Safe deployment requires resolving the GTK asynchronous clipboard operation's widget lifetime. [Native Windows](native-live-verification.md) · [Native Linux](native-linux-acceptance.md) |
 | G4 | The [author workflow](authoring.md) and [Harbor source](../examples/harbor.json) exercise the v1 compiler. Six packaged light/dark recipes and separate author examples work in both renderers. Two additional Native presets exercise the [skin API](native-skins.md). The legacy CSS review preserves the source and reports unsupported rules. The source candidate adds scoped window paint, component text and notification roles, capability fallbacks, and per-instance and desktop motion settings for Native library patterns. The product owns page layout and saved stylesheet effects. [Font verification run](https://github.com/qiyuanhuakai/deziro-ui/actions/runs/47729790732) · [Consumer evidence](g7-consumer-acceptance.md#authored-desktop-notification-paint) |

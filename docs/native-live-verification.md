@@ -1,5 +1,14 @@
 # Live Native input and accessibility
 
+## Current and historical evidence
+
+The optional Windows Narrator profile in [Verify](../.github/workflows/verify.yml)
+builds the [fixture](../scripts/fixtures/native-live/windows-ime) with its published
+module pins. It checks the linked Native version against the release manifest
+and MyGo against the core module. Run it after publication. Read the uploaded
+speech history before making a claim about a new OS or toolkit. The following
+reports describe the versions in their headings.
+
 ## Windows x64 with Deziro UI v0.6.1
 
 The Windows fixture uses the published MIT Native module and resolves MyGO

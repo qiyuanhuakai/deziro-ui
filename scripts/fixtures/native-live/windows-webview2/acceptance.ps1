@@ -40,7 +40,7 @@ public static class WebviewIme {
  }
 }
 '@
-$expectedTitle = 'Deziro v0.6.1 WebView2 IME Acceptance'
+$expectedTitle = 'Deziro WebView2 IME Acceptance'
 $prior = [WebviewIme]::GetForegroundWindow()
 $process = Start-Process (Join-Path $dir 'fixture.exe') -PassThru -WindowStyle Hidden -RedirectStandardOutput (Join-Path $dir 'events.jsonl') -RedirectStandardError (Join-Path $dir 'stderr.log')
 $handle = [IntPtr]::Zero

@@ -1,6 +1,15 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { releaseTags } from "./verify-release-identity.mjs";
+import { createHash } from "node:crypto";
+import { releaseTags, verifyFixtureIntegrity } from "./verify-release-identity.mjs";
+
+test("WebView2 fixture accepts only the verified archive bytes", () => {
+  const expected = Buffer.from("tested tarball");
+  const integrity = "sha512-" + createHash("sha512").update(expected).digest("base64");
+  const lock = { packages: { "node_modules/@deziro/ui-react": { integrity } } };
+  verifyFixtureIntegrity(expected, lock);
+  assert.throws(() => verifyFixtureIntegrity(Buffer.from("different archive"), lock), /WebView2 lock/);
+});
 
 const version = "v0.4.2-alpha.1";
 const source = "a".repeat(40);

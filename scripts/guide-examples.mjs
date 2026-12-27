@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
 import assert from "node:assert/strict";
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -86,7 +86,7 @@ export function stageReactGuide(consumer, installed) {
     ["root", readFileSync(new URL("../README.md", import.meta.url), "utf8")],
   ];
   writeFileSync(join(consumer, "theme.json"), JSON.stringify(preview));
-  docs.push(["author", authorGuide]);
+  docs.push(["author", authorGuide], ["extensions", readFileSync(new URL("../docs/extensions.md", import.meta.url), "utf8")]);
   return docs.flatMap(([name, text]) => examples(text, "tsx", name).map((code, index) => {
     const file = `guide-${name}-${index}.tsx`;
     writeFileSync(join(consumer, file), code);
@@ -99,7 +99,11 @@ export function stageNativeGuide(workspace) {
   const readme = readFileSync(path, "utf8");
   writeFileSync(join(workspace, "paper.json"), JSON.stringify(preview));
   const root = readFileSync(new URL("../README.md", import.meta.url), "utf8");
-  const snippets = [...examples(readme, "go", path), ...examples(root, "go", "root README"),
+  const start = examples(root, "go", "root README");
+  assert.equal(start.length, 1, "Keep the root quick start a standalone Go program");
+  mkdirSync(join(workspace, "quickstart"));
+  writeFileSync(join(workspace, "quickstart/main.go"), start[0]);
+  const snippets = [...examples(readme, "go", path),
     ...examples(authorGuide, "go", "theme guide")];
   snippets.forEach((code, index) => {
     writeFileSync(join(workspace, `guide_${index}.go`), code);

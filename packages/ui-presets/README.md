@@ -1,10 +1,10 @@
 # Deziro UI theme presets
 
-Version 0.9.1 provides eight MyGo themes in light and dark modes. Six
+Version 0.10.0 provides eight MyGo themes in light and dark modes. Six
 are shared with React. Cove and Folio are Native designs.
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.9.1
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.10.0
 ```
 
 | Name | ID | Materials and controls |
@@ -22,6 +22,14 @@ material via `skin.Backdrop(mode, systemAvailable)`. The host enables
 the actual OS backdrop. Use `recipes.ReadSkin(id)` for the portable Native
 descriptor and `skin.Appearance(mode)` for independent paint data.
 
+## Native Explorer
+
+Run `go install github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/cmd/deziro-explorer@v0.10.0`.
+Start `deziro-explorer` or print the supported component IDs with `deziro-explorer -list`.
+The [Explorer guide](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.0/docs/explorer.md) covers headless previews and local packages.
+In an application, use `dui.New(dui.Options{Theme: "retro", Resolve: native.Skin})`
+and handle its error. Use `native.CompileSkin` for all eight control sets.
+
 ## Named controls and offline packages
 
 All eight designs expose both `recipes.Read` and `recipes.ReadSkin`.
@@ -29,7 +37,7 @@ For author-supplied JSON, parse the palette with `controls.ReadCompiledTheme`
 and call `native.CompileSkin(compiled, rawSkin, paint.Options{})`.
 For `.dezirotheme` use `native.PackageCompiler().Read(reader, paint.Options{})`.
 Call `desktop.FromSkin` with the resulting skin and `presets.FromSkin`
-for the matching host palette. [Control sets](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.9.1/docs/native-skins.md#built-in-skins-in-v091)
+for the matching host palette. [Control sets](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.0/docs/native-skins.md#built-in-skins-in-v0100)
 are optional and independent of `extends`. The complete preset catalog
 includes GPL-licensed data. Preserve the licenses when redistributing.
 
@@ -93,7 +101,7 @@ Use `patterns.NewForm(native.Form(id, mode), font, opacityReader)` for
 a navigation rail, collapsible sections, responsive grids and labeled
 rows, toggles, wrapping choices and segmented controls. Import `native` from `ui-presets/recipes/native`. Keep the selected
 page, column count, open signals and field values in the host. The
-[project settings example](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.9.1/scripts/fixtures/native-controls/preset-recipes.go)
+[project settings example](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.0/scripts/fixtures/native-controls/preset-recipes.go)
 exercises all eight built-ins with independent help, selection, group and
 option disabling, and keyboard actions.
 
@@ -103,7 +111,7 @@ Use `presets.Select(id, mode).Tokens()` for palette access. For saved CSS,
 use `presets.Imported(id, mode, css)` and pass `csscompat.Options` to
 `Preset.CSSStyles`. The [imported form](../../scripts/fixtures/native-controls/legacy.go)
 uses this path and checks the input, toggle and commit behavior.
-See the [v0.7 migration guide](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.9.1/docs/migration-0.7.md) for alternatives
+See the [v0.7 migration guide](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.0/docs/migration-0.7.md) for alternatives
 to `Preset.Kit()`.
 
 `retro`, `mica`, `acrylic`, `liquid-glass`, `macos`, and `scifi` each accept

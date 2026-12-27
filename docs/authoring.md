@@ -11,7 +11,7 @@ its output. Use Node 22.13 or newer and pnpm 11.0.9. From an empty
 directory, use the release compatible with the examples.
 
 ```sh
-git clone --depth 1 --branch v0.7.2 https://github.com/qiyuanhuakai/deziro-ui.git compiler
+git clone --depth 1 --branch v0.10.0 https://github.com/qiyuanhuakai/deziro-ui.git compiler
 cd compiler
 pnpm install --frozen-lockfile
 ```
@@ -123,7 +123,7 @@ of a gradient. The library checks active text at 4.5:1 and focus at 3:1.
 | `button`, `primaryButton`, `tab` | State colors, gradient, shadow, default radius and typography. |
 | `field` | State colors, shadow, default radius and typography. |
 | `menuItem` | State colors, gradient, default radius and typography. No shadow. |
-| `card` | Default colors, radius, shadow and gradient. Interactive selection is owned by the pattern. |
+| `card` | Default colors, radius, shadow and gradient. Interactive cards can override paint by state. The pattern or host supplies selection. |
 | `dialog`, `menu` | Default colors, radius, shadow, backdrop and opaque fallback. Dialog typography applies to the title. |
 | `window` | Default colors, radius, shadow, gradient and material settings. Native skips blur behind a gradient. |
 
@@ -187,6 +187,11 @@ Mount with `kit.Scope(c).Children(...)` or `kit.WindowSurface(c)`. Set
 before creating the desktop adapter to test those variants. The
 [Native guide](../packages/ui-native/README.md) shows a card and a dialog
 using the same kit.
+
+For a third-party control, add a qualified component such as
+`community.audio.knob`. See the [part recipe](extensions.md) and
+[Harbor source](../examples/harbor.json). Built-in component names remain
+reserved. Use [Explorer](explorer.md) for complete Native packages.
 
 ## 6. Check a change
 

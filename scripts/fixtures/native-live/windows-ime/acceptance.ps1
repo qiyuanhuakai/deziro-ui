@@ -42,7 +42,7 @@ try {
   Start-Sleep -Milliseconds 120
   $proc.Refresh()
   if ($proc.HasExited) { throw 'Native IME fixture exited early' }
-  $handle = [WinImeAcceptance]::Window([uint32]$proc.Id,'Deziro v0.6.1 Windows IME Acceptance')
+  $handle = [WinImeAcceptance]::Window([uint32]$proc.Id,'Deziro Windows IME Acceptance')
  }
  if ($handle -eq [IntPtr]::Zero) { throw 'Missing exact fixture window' }
  [void][WinImeAcceptance]::ShowWindowAsync($handle,5)

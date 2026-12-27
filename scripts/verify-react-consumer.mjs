@@ -10,6 +10,7 @@ import { chromium } from "playwright";
 import { build, preview } from "vite";
 import { stageReactStarter, verifyReadingList } from "./verify-starters.mjs";
 import { stageReactGuide } from "./guide-examples.mjs";
+import { verifyFixtureIntegrity } from "./verify-release-identity.mjs";
 import { verifyReactScopes } from "./verify-react-scopes.mjs";
 import { writeCompiledThemes } from "./fixtures/theme-author/write-compiled.mjs";
 import { verifyReactRecipe, verifyScopedContrast } from "./verify-react-recipe.mjs";
@@ -51,6 +52,7 @@ assert.equal(archives.length, 1);
 const [archive] = archives;
 const archivePath = join(output, archive);
 const archiveBytes = readFileSync(archivePath);
+if (mode === "--archive") verifyFixtureIntegrity(archiveBytes);
 const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
 writeFileSync(join(consumer, "package.json"), JSON.stringify({
   name: "deziro-project-consumer", private: true, type: "module", packageManager,

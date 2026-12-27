@@ -1,12 +1,73 @@
 # Deziro UI
 
-Deziro UI 为 React 和 MyGo Native 提供桌面控件与组合组件。使用同一份主题配方，在两个渲染器中切换颜色、字体、控件尺寸和材质。应用负责数据、授权和保存。
+用 Go 写桌面应用，在 MyGo Native 中组合表单、表格、树和浮层。Native 是主要开发方向，提供八套主题。独立维护的 React 包提供六套主题，和 Native 共享基础控件语义及可移植配方。
 
-[组件能力表](docs/components.md) · [主题作者指南](docs/authoring.md) · [平台与降级](docs/support.md) · [0.7 迁移指南](docs/migration-0.7.md)
+[组件能力表](docs/components.md) · [原生组件浏览器](docs/explorer.md) · [主题作者指南](docs/authoring.md) · [平台支持](docs/support.md) · [从 0.9 升级](docs/migration-0.10.md)
+
+## 先试用组件
+
+安装 Go 1.27.3 或更高版本，在有图形桌面的系统中运行以下命令。Linux 需要 GTK 4.14 或以上版本。
+
+```sh
+go run github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/cmd/deziro-explorer@v0.10.0
+```
+
+在 Explorer 中搜索组件，点击示例并切换主题。可以检查键盘焦点、缩放和高对比度下的表现，打开本地 `.dezirotheme` 主题包，或复制当前示例的 Go 代码。
+
+![Explorer 中的音量旋钮、可搜索的组件目录和右侧预览参数](docs/explorer/volume.png)
+
+## 第一个 MyGo 窗口
+
+在空目录中创建项目。只用原创主题时，安装 `ui-native` 即可。
+
+```sh
+go mod init example.org/project
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native/dui@v0.10.0
+```
+
+把下面的内容保存为 `main.go`，执行 `go run .`。窗口会跟随系统切换明暗。把输入值放在主题作用域之外可以在切换后保留用户的编辑。
+
+```go
+package main
+
+import (
+    "log"
+
+    "github.com/egoist/mygo"
+    s "github.com/egoist/mygo/style"
+    "github.com/egoist/mygo/ui"
+    "github.com/qiyuanhuakai/deziro-ui/packages/ui-native/dui"
+)
+
+func main() {
+    kit, err := dui.New(dui.Options{Theme: "cove", Mode: dui.System})
+    if err != nil { log.Fatal(err) }
+    name := ui.NewSignal("Harbor")
+    view := func() {
+        kit.Scope(func() {
+            k := dui.Current()
+            ui.Column().Style(s.Width(s.Fill), s.Grow(1), s.Gap(12), s.Padding(24),
+                s.Background(k.Controls().Theme(ui.Current()).Background)).Children(func() {
+                ui.Text("项目名称")
+                k.TextField(name, "项目名称").Style(s.Width(s.Fill))
+                k.PrimaryButton("重置名称").OnClick(func() { name.Set("Harbor") })
+            })
+        }).Style(s.Width(s.Fill), s.Height(s.Fill))
+    }
+    mygo.App.WhenReady(func() {
+        mygo.NewWindow(mygo.WindowOptions{
+            Title: "Deziro UI", Width: 420, Height: 220, Content: ui.View(view),
+        })
+    })
+    if err := mygo.App.Run(); err != nil { log.Fatal(err) }
+}
+```
+
+`dui.Current()` 在构建子组件时读取最近的主题、控件配方和桌面外观。自定义组件可以像[音量旋钮](examples/native/cmd/knob)一样声明带命名空间的部件。需要全部八套主题时，在 `dui.Options` 中设置 `Resolve: native.Skin`，见[预设模块](packages/ui-presets)。
 
 ## 从示例开始
 
-选择一个目录复制到空文件夹，按其中的 README 运行。两个示例使用公开的 v0.7.2 和同一份 [Harbor 主题](examples/harbor.json)。试试输入书名、切换明暗、添加条目、用菜单反转顺序，再打开清空确认框。
+选择一个目录复制到空文件夹，按其中的 README 运行。两个示例使用公开的 v0.10.0 和同一份 [Harbor 主题](examples/harbor.json)。试试输入书名、切换明暗、添加条目、用菜单反转顺序，再打开清空确认框。
 
 | [React 阅读清单](examples/react) | [MyGo Native 阅读清单](examples/native) |
 | --- | --- |
@@ -25,23 +86,18 @@ Deziro UI 为 React 和 MyGo Native 提供桌面控件与组合组件。使用�
 
 | 需求 | React | MyGo Native |
 | --- | --- | --- |
-| 表单、按钮、菜单和弹窗 | [controls](packages/ui-react/README.md) 与 `styles/core.css` | [controls.Kit](packages/ui-native/README.md) |
+| 表单、按钮、菜单和弹窗 | [controls](packages/ui-react/README.md) 与 `styles/core.css` | [dui](packages/ui-native/README.md) 或 `controls.Kit` |
 | 列表、卡片、搜索与选择 | `/patterns` | `patterns` |
 | 自定义主题 | `ThemeRoot` 与编译后的 JSON | `ReadCompiledTheme`、`Kit(mode)`、`Scope` |
 | 桌面组合 | 按需启用桌面外观 | [desktop.FromRecipe](packages/ui-native/README.md#bind-a-portable-desktop-theme) |
 | 维护旧用户主题 | [兼容与迁移](docs/legacy-theme-migration.md) | `presets.Imported` 与 `CSSStyles` |
-
-0.8.0 的 [Native 外观扩展](docs/native-skins.md) 支持开关、工具栏、搜索、选项卡和卡片变体。应用可以单独选择窗口材质，或按需要继承预设尺寸。原有 `desktop.FromRecipe` 接口继续可用。
-
-从 v0.8.1 起，`desktop.FromRecipe` 会为平白、液态玻璃自动应用完整的桌面控件样式，澄湾和折页也会自动加载各自的控件造型和绘制层。使用 v0.8.0 原始配方的应用可以保留原有 JSON。无需单独补按钮文字色、面板边框或滑条样式。需要自定义控件时可通过 `desktop.FromSkin` 指定。
-
-v0.8.2 修复了动态调整窗口透明度或恢复上次设置时的崩溃，也修复了透明窗口中状态徽标在浅色模式下出现黑底的问题。现有 `patterns.StatusBadge` 调用可直接升级。使用表单状态配色时可调用 `form.StatusBadge`。
 
 **MyGo Native 提供八套主题**，React 提供六套。澄湾和折页为 Native 专属。使用预设包的应用请同步更新两个 Go 模块。版本差异和实验能力见[支持矩阵](docs/support.md)。
 
 | 导出 | 用途 | 许可证 |
 | --- | --- | --- |
 | [`@deziro/ui-react`](packages/ui-react) | React 组件和 CSS | [GPL‑3.0](packages/ui-react/LICENSE) |
+| [`packages/ui-native/dui`](packages/ui-native/dui) | Native 主题作用域与通用控件入口 | [MITNC-1.0 或 GPLv3](packages/ui-native/LICENSE) |
 | [`packages/ui-native/controls`](packages/ui-native/controls) 和 [`patterns`](packages/ui-native/patterns) | Go 原生基础控件与组合，带标准浅色与深色样式 | [MITNC-1.0 或 GPLv3](packages/ui-native/LICENSE) |
 | [`packages/ui-native/theme`](packages/ui-native/theme) | Go 主题类型、调色板和样式接口 | [MITNC-1.0 或 GPLv3](packages/ui-native/LICENSE) |
 | [`packages/ui-native/themes`](packages/ui-native/themes) | 五套原创主题，包含澄湾和折页的原生控件与材质定义 | [MITNC-1.0 或 GPLv3](packages/ui-native/LICENSE) |
@@ -52,7 +108,7 @@ v0.8.2 修复了动态调整窗口透明度或恢复上次设置时的崩溃，�
 ### React WebView
 
 ```sh
-pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.9.1/deziro-ui-react-0.9.1.tgz
+pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.10.0/deziro-ui-react-0.10.0.tgz
 ```
 
 ```tsx
@@ -70,30 +126,9 @@ export function ProjectActions({ onSave }: { onSave: () => void }) {
 
 组件接受应用传入的状态和回调。适合 React 19 和能处理 CSS 导入的 Web 构建环境。
 
-### MyGo Native
+### 已有 MyGo 项目
 
-```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls@v0.9.1
-```
-
-```go
-package main
-
-import (
-    "github.com/egoist/mygo/ui"
-    "github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
-)
-
-var name = ui.NewSignal("Project")
-
-func projectField() {
-    c := ui.Current()
-    kit := controls.Kit{}
-    kit.Field(c, name, controls.FieldOptions{Label: "Project name"})
-}
-```
-
-原生组件使用 MyGO v1.0.0-beta.2，布局由 `ui.View(projectField)` 挂载，交互状态通过 `ui.Signal` 更新。Linux 运行环境需要 GTK 4.14 或以上。
+v0.10.0 使用 MyGo v1.0.0-beta.17。已有 `controls`、`patterns` 和 `desktop` 调用可继续使用。普通下拉框支持键盘导航和自动滚动，长列表按视口创建选项。按钮忙碌、校验失败等状态会同步到辅助功能树。
 
 使用自己的主题时，向 `controls.NewKit` 传入语义颜色，也可以通过 `controls.ReadCompiledTheme` 读取配方。
 
@@ -102,12 +137,12 @@ func projectField() {
 使用完整的主题合集时，额外安装预设模块。
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.9.1
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.10.0
 ```
 
 ## 主题
 
-v0.9.1 修复了分段选项中长短标签并排时的多余换行。八套 MyGo 主题都有可导出的配方和皮肤。`native.CompileSkin` 可以独立组合控件、材质和明暗配色。作者能为卡片和分组添加自定义轮廓、渐变、纹理、内外阴影、关键帧和受限表达式。通过 [鸢尾笔记示例](docs/native-packages.md) 可以离线创建、打开和截图验证 `.dezirotheme`，无需启动 DezirClip。React 继续提供六套主题。
+八套 MyGo 主题都有可导出的配方和皮肤。`native.CompileSkin` 可以独立组合控件、材质和明暗配色。作者能为卡片和分组添加自定义轮廓、渐变、纹理、内外阴影、关键帧和受限表达式。通过 [鸢尾笔记示例](docs/native-packages.md) 可以离线创建、打开和截图验证 `.dezirotheme`，无需启动 DezirClip。React 继续提供六套主题。
 
 v0.8.4 更新了澄湾。普通卡片、紧凑卡片和窗口共用 16 DIP 圆角，置顶标记向内收。`blur` 材质为自定义背景图加入柔光扩散。宿主提供窗后合成时，请沿窗口圆角裁切，并关闭额外的系统描边和底色。详见[窗口合成指南](docs/native-skins.md#window-composition)。
 

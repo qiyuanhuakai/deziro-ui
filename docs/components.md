@@ -7,6 +7,34 @@ candidate checks, experiments and compatibility-only entries.
 
 **Start here** · [React example](../examples/react) · [Go example](../examples/native) · [Theme authoring](authoring.md) · [Migration from v0.6](migration-0.7.md)
 
+## Native window API
+
+Use `github.com/qiyuanhuakai/deziro-ui/packages/ui-native/dui` for the
+[quick start](../README.md#第一个-mygo-窗口). Call `dui.Current()` in a view to
+resolve its nearest scope. Signals, labels and business callbacks belong to
+the caller. Hover, focus, keyboard navigation and close behavior come from
+the underlying MyGo controls. See [Explorer](explorer.md) for working examples.
+The following methods are Native additions. The cross-renderer tables follow.
+
+| Methods on `dui.Kit` | Theme and interaction | State and extension |
+| --- | --- | --- |
+| `Button`, `PrimaryButton`, `TextField`, `SearchField`, `Switch`, `Checkbox`, `Slider`, `Card` | Scoped control or form appearance. Attach layout and click handlers to the returned elements. | Bind host signals. Use `Controls()` and `Desktop()` for detailed states and paint. |
+| `Select`, `SearchSelect`, `MultiSelect` | Input and popup appearance, scroll to highlighted value, virtualized long lists. | Pass stable choice IDs. Use a slice signal with equality for multiple values. Search keeps the draft query local and reports committed choices. |
+| `NumberInput`, `DecimalInput` | Scoped field colors and metrics, focus, range and step. | Supply float or exact decimal string signals. Invalid float drafts revert on blur. |
+| `Chip` | Palette, density, focus and selected paint. | Omit selection for a tag. The optional remove button has a separate label and callback. |
+| `Menu`, `Dialog`, `Popover`, `Tooltip`, `Drawer` | Scope-owned popups and focus, placement on an anchor for popovers, modal drawer and dialog. | Host supplies open signals and slots. Tooltip uses the owner's delay. Close stale overlays when removing their owner. |
+| `Alert`, `EmptyState`, `Spinner`, `Skeleton` | Semantic palette, severity and status announcements. Loading indicators honor reduced motion. | Host supplies localized text, action slots and task lifetime. Placeholders are inert. |
+| `Separator`, `SplitPane` | Palette divider with optional horizontal title. Pointer and keyboard resizing. | Split size is a host signal in logical pixels or percent. Supply both content slots. |
+| `DataTable`, `TreeTable`, `TreeView` | MyGo virtual rows, keyboard movement and scoped selection. Column sorting projects a new slice. | Provide unique keys and child/row slots. Choose single or multiple selection. Keep order and expanded keys externally. |
+| `PropertyGrid` | Labels stack above editors at narrow widths. | Return an editor element for a field. Resizing preserves mounted editors. |
+| `CommandPalette` | Fresh search per open, keyboard navigation and virtual results. | Host provides unique IDs and executable actions. The shortcut is a display hint. |
+| `Sidebar`, `Breadcrumb` | Tree navigation and focus, current location text and ancestor links. | Bind a selected destination ID or supply an ancestor activation callback. |
+| `ColorPicker` | Scoped MyGo color editor with keyboard support. | The caller owns the color signal and any save action. |
+
+For a custom part, resolve `kit.Controls().Part` or React's `useThemePart`
+with a fallback and state. [The contract](extensions.md) includes a working
+widget with a replaceable pointer.
+
 ## First import
 
 | Goal | React 19 | MyGo Native |
@@ -102,7 +130,7 @@ parts affected by portable recipes in the current source.
 
 | Route | Through the scoped kit | Retained appearance or fallback |
 | --- | --- | --- |
-| `Cards().ItemCard` and compact variants, `Form().InformationCard`, nonsegmented choices | `card.default`, including gradients and main text | Host width, padding, metadata, badges and explicit rich-text runs. Hover/selection uses an inset ring. The schema has no card interaction states. |
+| `Cards().ItemCard` and compact variants, `Form().InformationCard`, nonsegmented choices | `card.default`, including gradients and main text | Host width, padding, metadata, badges and explicit rich-text runs. Interactive `PaintCard` accepts selected, hover, pressed and disabled paint. A focus or selection ring stays visible for default-only themes. A host-painted skin can provide its own state layers. |
 | `Dialogs().DialogView` and `Confirmation` | `dialog.default` for editor, confirmation and scrolling panel, title typography, backdrop and fallback | Layout widths, gutters, close icon, field labels, custom children and footer arrangement. |
 | `Dialogs().DialogActions`, `Dialogs().Button`, `Inputs().Button` | `primaryButton` for confirm or primary, `button` for cancel/ordinary, live busy or disabled predicates | Host action order, labels and callbacks. Explicit disabled ink or fill avoids a second dimming pass. |
 | `Inputs`, `Form`, `Toolbar`, `Characters` | Semantic palette, host font, selected field/button paint and status roles | Do not assume every specialized icon, segment, grid, rail or input implements every recipe state. Use direct kit controls for full field state paint. |

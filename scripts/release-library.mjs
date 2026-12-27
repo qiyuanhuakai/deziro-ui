@@ -137,6 +137,27 @@ function publishingIO(version, source, dir, files) {
     tag_name: version, target_commitish: source, name: "Deziro UI " + version,
     draft: true, prerelease, make_latest: "false",
     body: "Verified React archive and separately versioned Native and preset modules. See release-candidate.json for the exact source and verification run.\n\n" +
+      (version === "v0.10.0" ? [
+        "## Native 组件浏览器与局部主题",
+        "",
+        "- 升级到 MyGo v1.0.0-beta.17。新窗口可以从 `dui.New` 和 `dui.Current()` 开始，子组件与浮层继承完整控件配方。",
+        "- 新增多选、数字输入、可拖动分栏、数据表、树形表格、属性编辑、命令面板等控件。修复键盘切换下拉选项时高亮行不可见、按钮忙碌和无效状态缺失的问题。",
+        "- Explorer 提供 30 个可操作示例、八套主题、代码复制和离线主题预览。Native 与 React 都能加载带命名空间的第三方组件配方。",
+        "",
+        "## Native Explorer and local themes",
+        "",
+        "MyGo v1.0.0-beta.17 powers the new `dui` API. Try live examples, copy Go snippets, inspect state and accessibility variants, and open offline themes. Select now scrolls the active row into view. Buttons expose busy and invalid state. The six-theme React package adds `useThemePart`.",
+        "",
+        "Upgrade both Go modules together when using the full catalog. Use `native.CompileSkin` or `native.PackageCompiler()` for Retro, Mica and Acrylic.",
+        "",
+        "```sh",
+        "go run github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/cmd/deziro-explorer@v0.10.0",
+        "```",
+        "",
+        "[Quick start](https://github.com/qiyuanhuakai/deziro-ui/tree/v0.10.0#readme) · [Migration](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.0/docs/migration-0.10.md) · [Control extensions](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.0/docs/extensions.md) · [Platform scope](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.0/docs/support.md)",
+        "",
+        "",
+      ].join("\n") : "") +
       (version === "v0.9.1" ? [
         "## Native 分段选项",
         "",

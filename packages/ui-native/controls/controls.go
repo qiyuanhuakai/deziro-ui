@@ -287,7 +287,21 @@ func (k Kit) buttonPaint(palette *ui.Theme, component string, primary, tab, cont
 			}
 		}
 	}
-	return appearance.attributes(k.recipes, width)
+	return k.paintInvalid(appearance, width, palette, component, state, contrast)
+}
+
+// Keep a visible validation cue when an author has only styled normal
+// states. An explicit invalid border (or a disabled override) takes priority.
+func (k Kit) paintInvalid(p paint, width float32, palette *ui.Theme, component string, state controlState, contrast bool) style.Attr {
+	if state.invalid && !state.disabled {
+		width = max(width, 1)
+		if contrast {
+			p.border = palette.Text
+		} else if k.recipes == nil || k.recipes.components[component]["invalid"].Border == "" {
+			p.border = palette.Danger
+		}
+	}
+	return p.attributes(k.recipes, width)
 }
 
 func interactivePaint(base controlState, draw func(controlState) style.Attr) style.Attr {
@@ -360,7 +374,7 @@ func (k Kit) paintField(c *ui.Context, field ui.Element, options FieldOptions) u
 							width = max(1, width)
 						}
 					}
-					return appearance.attributes(k.recipes, width)
+					return k.paintInvalid(appearance, width, palette, "field", state, contrast)
 				}))
 		}))
 }

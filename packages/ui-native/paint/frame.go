@@ -223,7 +223,10 @@ func (l *item) draw(p *ui.Painter, path *ui.Path, b ui.Rect, amount float32, edg
 			}
 		} else {
 			for i := float32(0); i < b.W+b.H; i += step {
-				p.Line(b.X+i, b.Y, b.X+i-b.H, b.Y+b.H, w, ink)
+				// Painter.Line only supports the two axes. Clip each diagonal
+				// to the frame before stroking so large virtual canvases stay bounded.
+				top, bottom := max(0, i-b.W), min(b.H, i)
+				p.StrokePolyline([][2]float32{{b.X + i - top, b.Y + top}, {b.X + i - bottom, b.Y + bottom}}, w, ink)
 			}
 		}
 	case "noise", "texture":

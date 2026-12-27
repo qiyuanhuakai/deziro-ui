@@ -24,7 +24,7 @@ type Indicator func(p *ui.Painter, box ui.Rect, angle float64, face controls.Par
 func needle(p *ui.Painter, box ui.Rect, angle float64, face controls.PartStyle) {
 	x, y := box.X+box.W/2, box.Y+box.H/2
 	dx, dy := float32(math.Cos(angle))*box.W/2, float32(math.Sin(angle))*box.H/2
-	p.Line(x+.28*dx, y+.28*dy, x+.76*dx, y+.76*dy, 3, face.Fill)
+	p.StrokePolyline([][2]float32{{x + .28*dx, y + .28*dy}, {x + .76*dx, y + .76*dy}}, 3, face.Fill)
 }
 
 func inset(r ui.Rect, amount float32) ui.Rect {
@@ -71,7 +71,7 @@ func Volume(value *ui.Signal[float64], label string, indicator Indicator) ui.Ele
 			if float64(i)*5 <= value {
 				length, ink = 5, face.Text
 			}
-			p.Line(x+dx*(r-length), y+dy*(r-length), x+dx*r, y+dy*r, 1.65, ink)
+			p.StrokePolyline([][2]float32{{x + dx*(r-length), y + dy*(r-length)}, {x + dx*r, y + dy*r}}, 1.65, ink)
 		}
 		body := inset(box, 8)
 		corner := min(body.W/2, face.Radius)

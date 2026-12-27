@@ -1,0 +1,64 @@
+// SPDX-License-Identifier: LicenseRef-MITNC-1.0 OR GPL-3.0-only
+
+package main
+
+import (
+	"bytes"
+	"go/parser"
+	"go/token"
+	"strings"
+	"testing"
+
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/dui"
+)
+
+func TestAllExamplesAndStates(t *testing.T) {
+	for i, d := range examples {
+		if find(d.id) != &examples[i] {
+			t.Fatalf("duplicate id %s", d.id)
+		}
+		t.Run(d.id, func(t *testing.T) {
+			p := standard()
+			p.demo = &examples[i]
+			var rest []byte
+			for _, state := range strings.Fields("live " + d.variants) {
+				p.state = state
+				if _, err := parser.ParseFile(token.NewFileSet(), "example.go", "package demo\nfunc show(k dui.Kit){\n"+d.code(state)+"}", parser.AllErrors); err != nil {
+					t.Fatal(err)
+				}
+				frame, err := p.frame()
+				if err != nil {
+					t.Error(state, err)
+					continue
+				}
+				if frame.Bounds().Dx() != p.width || frame.Bounds().Dy() != p.height {
+					t.Fatalf("unexpected %v", frame.Bounds())
+				}
+				if state == "live" {
+					rest = frame.Pix
+					continue
+				}
+				if bytes.Equal(rest, frame.Pix) {
+					t.Error("no visual change for", state)
+				}
+			}
+		})
+	}
+}
+
+func TestPreviewEnvironments(t *testing.T) {
+	p := standard()
+	for _, theme := range designs {
+		for _, mode := range []dui.Mode{dui.Light, dui.Dark} {
+			p.preset, p.mode = theme.Value, mode
+			if _, err := p.frame(); err != nil {
+				t.Fatal(theme, mode, err)
+			}
+		}
+	}
+	p.width, p.height, p.scale, p.text = 320, 200, 150, 155
+	p.contrast, p.opaque, p.reduced = true, true, true
+	if frame, err := p.frame(); err != nil || frame.Bounds().Dx() != 480 || frame.Bounds().Dy() != 300 {
+		t.Fatalf("scale or preferences: %v, %v", frame.Bounds(), err)
+	}
+}

@@ -172,3 +172,26 @@ func TestPaintActualContourAndMotion(t *testing.T) {
 		}
 	}
 }
+
+func TestStripesFollowDiagonalAcrossRows(t *testing.T) {
+	program, err := Compile([]Layer{{Target: "card", Paint: json.RawMessage(`{"type":"stripes","color":"warm","step":16,"width":2}`)}}, palette, 0, "", Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	face := Face{Fill: style.RGB(0, 0, 0)}
+	f := Frame{Program: program, Surface: new(Surface), Normal: face, Hover: face, Pressed: face}
+	view := ui.NewTester(func() {
+		el := ui.Box().Style(style.Width(72), style.Height(54))
+		Bind(ui.Current(), el, func(*Surface) Frame { return f })
+	}, 72, 54)
+	defer view.Close()
+	img := view.Image()
+	// At each pixel center on x+y=48, red is the stripe. Eight DIPs
+	// farther right at the same height must be the background.
+	for _, y := range []int{5, 11, 18, 25, 31, 37, 42} {
+		x := 47 - y
+		if img.RGBAAt(x, y).R < 180 || img.RGBAAt(x+8, y).R > 40 {
+			t.Fatalf("at (%d,%d), stripe %v gap %v", x, y, img.RGBAAt(x, y), img.RGBAAt(x+8, y))
+		}
+	}
+}

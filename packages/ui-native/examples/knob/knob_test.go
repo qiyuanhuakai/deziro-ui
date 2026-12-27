@@ -73,3 +73,30 @@ func TestIndicatorSlot(t *testing.T) {
 		t.Error("slot not drawn")
 	}
 }
+
+func TestNeedleFollowsItsAngle(t *testing.T) {
+	kit, err := dui.New(dui.Options{Theme: "cove", Mode: dui.Light})
+	if err != nil {
+		t.Fatal(err)
+	}
+	volume := ui.NewSignal(100. / 3) // points up and to the left
+	view := ui.NewTester(func() {
+		kit.Scope(func() { knob.Volume(volume, "Output", nil) })
+	}, 120, 90)
+	defer view.Close()
+	bounds, _ := view.Find("Output")
+	x, y := int(bounds.X+bounds.W/2), int(bounds.Y+bounds.H/2)
+	for _, direction := range []int{-1, 1} {
+		if direction == 1 {
+			volume.Set(200. / 3)
+			view.Frame()
+		}
+		img := view.Image()
+		for r := 4; r <= 9; r++ {
+			a, b := img.RGBAAt(x+direction*r, y-r), img.RGBAAt(x-direction*r, y-r)
+			if int(a.R)+70 >= int(b.R) {
+				t.Fatalf("at %d/%d, needle %v, opposite %v", direction, r, a, b)
+			}
+		}
+	}
+}

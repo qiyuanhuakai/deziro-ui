@@ -17,6 +17,10 @@ $button.FlatStyle = [Windows.Forms.FlatStyle]::System
 $button.Bounds = [Drawing.Rectangle]::new(40, 40, 270, 36)
 $form.Controls.Add($button)
 $form.ActiveControl = $button
+$form.Add_Shown({
+    $form.Activate()
+    [void]$button.Focus()
+})
 try {
     [Windows.Forms.Application]::Run($form)
 } finally {

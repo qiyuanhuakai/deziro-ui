@@ -200,12 +200,19 @@ function Open-OwnedFixture($Process, [string]$TitleSuffix, [string]$Description)
         if ($owned -ne [IntPtr]::Zero) { $owned }
     } "The owned $Description fixture window was not found"
 
+    # ShowWindowAsync can return before the window has even been laid out.
+    # Check for asynchronous activation on every retry. A caption click is
+    # only a fallback for an owned window that still lacks foreground.
     [void][NarratorKeys]::ShowWindowAsync($handle, 5)
-    [void][NarratorKeys]::SetForegroundWindow($handle)
-    if ([NarratorKeys]::GetForegroundWindow() -ne $handle) {
-        Wait-For { [NarratorKeys]::ClickFixtureCaption($handle, [uint32]$Process.Id, $TitleSuffix) } `
-            "An owned $Description caption was not available to receive a focus click" | Out-Null
-    }
+    Wait-For {
+        if ($Process.HasExited -or [NarratorKeys]::FindFixtureWindow([uint32]$Process.Id, $TitleSuffix) -ne $handle) {
+            throw "The $Description fixture changed while activating its window"
+        }
+        if ([NarratorKeys]::GetForegroundWindow() -eq $handle) { return $true }
+        [void][NarratorKeys]::SetForegroundWindow($handle)
+        if ([NarratorKeys]::GetForegroundWindow() -eq $handle) { return $true }
+        [NarratorKeys]::ClickFixtureCaption($handle, [uint32]$Process.Id, $TitleSuffix)
+    } "The owned $Description fixture did not become available for activation" | Out-Null
     Wait-For { [NarratorKeys]::GetForegroundWindow() -eq $handle } "The $Description fixture did not gain foreground" | Out-Null
     $window = [Windows.Automation.AutomationElement]::FromHandle($handle)
     if ($window.Current.ProcessId -ne $Process.Id) { throw "UI Automation returned a different $Description fixture owner" }
@@ -337,6 +344,8 @@ try {
     try {
         Wait-For {
             $speech = (Read-Recap $recap $narrator.Id) -join "`n"
+            # UIA may expose a wrapped phrase as separate text runs.
+            $speech = $speech -replace '\s+', ' '
             $checks.own_window_title = $speech -match '(?i)(?<!\p{L})Windows\s+IME\s+Acceptance(?!\p{L})'
             $checks.composition_target = $speech -match '(?i)(?<!\p{L})Composition\s+target(?!\p{L})'
             $checks.open_confirmation = $speech -match '(?i)(?<!\p{L})Open\s+confirmation(?!\p{L})'

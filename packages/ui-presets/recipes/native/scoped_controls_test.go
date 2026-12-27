@@ -257,3 +257,48 @@ func TestRecipeSurvivesNestedScopesAndLateDialog(t *testing.T) {
 		t.Fatal("dialog did not dismiss")
 	}
 }
+
+func TestCommittedChoiceVisibleOnFirstFrame(t *testing.T) {
+	for _, n := range []int{30, 10000} {
+		choices := make([]patterns.SelectOption, n)
+		for i := range choices {
+			choices[i] = patterns.SelectOption{Value: fmt.Sprint(i), Label: fmt.Sprintf("Family %d", i)}
+		}
+		for _, id := range recipes.SkinIDs() {
+			for _, mode := range []string{"light", "dark"} {
+				t.Run(fmt.Sprintf("%s/%s/%d", id, mode, n), func(t *testing.T) {
+					inputs := native.Desktop(id, mode, desktop.Options{}, nil).Inputs()
+					selected := ui.NewSignal(fmt.Sprint(n - 3))
+					v := ui.NewTester(func() {
+						ui.Column().Style(style.Width(220)).Children(func() {
+							inputs.SearchSelect(ui.Current(), patterns.SearchSelectOptions{Label: "Typeface", Value: selected, Choices: choices})
+						})
+					}, 320, 200)
+					defer v.Close()
+					v.Key(0, ui.KeyTab)
+					v.Key(0, ui.KeyEnter)
+					anchor, _ := v.Find("Typeface")
+					prev, ok := v.Find(fmt.Sprintf("Family %d", n-4))
+					if !ok || prev.H <= 0 || prev.Y < anchor.Y+anchor.H || prev.Y+prev.H > 200 {
+						t.Errorf("previous row outside opened panel %v", prev)
+					}
+					// MyGo exposes native listbox choices as selectable list items.
+					visible := false
+					name := fmt.Sprintf("Family %d", n-3)
+					for _, node := range v.AccessAll() {
+						if node.Name == name && node.Selected && !node.Offscreen && node.Bounds.H > 0 && node.Bounds.Y >= anchor.Y+anchor.H {
+							visible = true
+						}
+					}
+					if !visible {
+						t.Errorf("active choice is outside the accessibility viewport")
+					}
+					v.Key(0, ui.KeyEnter)
+					if selected.Peek() != fmt.Sprint(n-3) {
+						t.Fatal("Enter changed selection")
+					}
+				})
+			}
+		}
+	}
+}

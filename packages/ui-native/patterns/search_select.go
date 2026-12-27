@@ -323,13 +323,10 @@ func (k *Inputs) searchSelect(c *ui.Context, options SearchSelectOptions, height
 						}
 						return widgetpaint.Attrs(appearance)
 					}))
-					if !virtual {
-						size := row.Size()
-						ui.Watch(func() bool { return selected() && !parts.Filtering() && size.Get().Height > 0 }, func(show, _ bool) {
-							if show {
-								row.ScrollIntoView(ui.ScrollIntoViewOptions{Align: s.End})
-							}
-						})
+					if !virtual && ui.Untrack(selected) && !ui.Untrack(parts.Filtering) {
+						// Schedule the first reveal as the row is attached. A
+						// watch of its size runs after the first popup layout.
+						row.ScrollIntoView(ui.ScrollIntoViewOptions{Align: s.Center, NearestContainer: true})
 					}
 				}
 				row.Style(s.Width(s.Percent(100)), s.MinWidth(0), s.MinHeight(appearance.Height), s.Align(s.Center))
@@ -360,17 +357,15 @@ func (k *Inputs) searchSelect(c *ui.Context, options SearchSelectOptions, height
 					ItemLabel(choices.label).ItemDisabled(choices.disabled).RowHeight(height)
 				rows.Style(padding)
 				if options.Value != nil && !parts.Filtering() {
-					// Reveal a committed value once, after layout. Later scrolling
-					// and filtering belong to the user, even as rows recycle.
+					// Jump before the popup's first paint. Waiting for a size
+					// watcher briefly exposes row zero and can fight a user's
+					// next scroll. Center using whole rows and preserve the
+					// typed query when a filter reopens the panel.
 					at := slices.Index(choices.values, options.Value.Peek())
 					if at > 0 {
-						size := rows.Size()
-						ui.Watch(func() bool { return size.Get().Height > 0 }, func(laid, _ bool) {
-							if laid && at > 0 && !parts.Filtering() {
-								rows.ScrollTo(0, max(0, float32(at)*height-size.Peek().Height/2))
-								at = 0
-							}
-						})
+						room := ui.Untrack(available) - list.Padding[0] - list.Padding[2]
+						above := max(0, (int(room/height)-1)/2)
+						rows.ScrollTo(0, float32(max(0, at-above))*height)
 					}
 				}
 			} else {

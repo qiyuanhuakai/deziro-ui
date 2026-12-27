@@ -92,6 +92,7 @@
     "cmd/deziro-explorer/TestExplorerRejectsUnboundedFrame",
     "cmd/deziro-explorer/TestPreviewEnvironments",
     "cmd/dzc-ui-gallery/TestNativeThemeManagerOffersEveryPreset",
+    "recipes/native/TestCommittedChoiceVisibleOnFirstFrame",
     "recipes/native/TestFormOwnsPaintAndUsesDocumentedFallback",
     "recipes/native/TestLongChoiceLists",
     "recipes/native/TestRecipeSurvivesNestedScopesAndLateDialog",

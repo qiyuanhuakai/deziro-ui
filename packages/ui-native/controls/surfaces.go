@@ -7,6 +7,7 @@ import (
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/material"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/menutree"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/modal"
 )
 
 // WithOpaqueOverlays selects the fallback for hosts that disable backdrop effects on themed surfaces.
@@ -147,7 +148,8 @@ func (k Kit) dialog(c *ui.Context, open *ui.Signal[bool], options DialogOptions,
 					k.DialogTitle(c, options.Title).Style(style.Grow(1))
 					close := k.Button(c, ButtonOptions{
 						Label: closeLabel, visualLabel: func() string { return "×" },
-					}).Tooltip(closeLabel)
+					})
+					modal.CloseHint(close, closeLabel)
 					if options.Busy != nil {
 						close.Disabled(options.Busy)
 					}

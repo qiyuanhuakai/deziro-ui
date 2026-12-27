@@ -36,3 +36,16 @@ func Open(open *ui.Signal[bool], title string, busy func() bool, present func(ba
 		})
 	})
 }
+
+// CloseHint shows the close affordance on pointer hover. A focused
+// button is already named. A duplicate keyboard tooltip would intercept
+// the first Escape immediately after a dialog opened or regained focus.
+func CloseHint(button ui.Element, label string) {
+	focused := ui.NewSignal(false)
+	button.OnFocus(focused.Set).Tooltip(func() string {
+		if focused.Get() {
+			return ""
+		}
+		return label
+	})
+}

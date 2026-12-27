@@ -6,6 +6,7 @@ import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/modal"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/widgetpaint"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
@@ -172,9 +173,10 @@ func (k *Dialogs) dialogHeading(c *ui.Context, open *ui.Signal[bool], title, lab
 		k.title(c, title, k.look.EditorTitle).Style(style.Grow(1))
 		appearance, symbol := k.look.Close, k.look.CloseIcon
 		disabled := func() bool { return busy != nil && busy() }
-		button := ui.ButtonBase().Label(label).Tooltip(label).Disabled(disabled).
+		button := ui.ButtonBase().Label(label).Disabled(disabled).
 			Style(style.Width(appearance.Width), style.Height(appearance.Height), style.Align(style.Center), style.Justify(style.Center),
 				style.Cursor(style.CursorPointer), style.Disabled(style.Cursor(style.CursorDefault)))
+		modal.CloseHint(button, label)
 		widgetpaint.Paint(button, appearance).Children(func() {
 			ui.Icon(controls.Glyph("X")).Style(style.Width(symbol.Width), style.Height(symbol.Height), style.TextColor(widgetpaint.Color(symbol.Text))).PassThrough(true)
 		})

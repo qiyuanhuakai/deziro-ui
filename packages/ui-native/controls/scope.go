@@ -5,6 +5,7 @@ package controls
 import (
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/modescope"
 )
 
 // Store the unscaled kit on the owner theme. MyGo carries this key across
@@ -14,9 +15,22 @@ var kitKey = ui.NewThemeKey[Kit]()
 // Current returns the nearest Deziro kit while building a view. Outside a
 // Deziro scope the zero kit follows the host's MyGo palette.
 func Current(c *ui.Context) Kit {
-	// This gets the immutable component recipes at mount. Palette and
-	// preference reads in bindings still go through Theme and Preferences.
-	k, _ := kitKey.Lookup(ui.Untrack(c.Theme))
+	t := ui.Untrack(c.Theme)
+	k, _ := kitKey.Lookup(t)
+	if live, ok := modescope.Palette.Lookup(t); ok {
+		k.live = live
+	}
+	return k
+}
+
+// resolved selects paint at binding time. Keep local overrides (compact
+// size, fonts, opacity) and never mutate either shared recipe.
+func (k Kit) resolved() Kit {
+	if k.live != nil {
+		active, _ := kitKey.Lookup(k.live.Get())
+		k.appearance, k.recipes, k.monospaceFont = active.appearance, active.recipes, active.monospaceFont
+		k.live = nil
+	}
 	return k
 }
 
@@ -46,7 +60,7 @@ func (k Kit) inherit(c *ui.Context) Kit {
 // when preferences can change during the lifetime of the view.
 func (k Kit) ScopedTheme(c *ui.Context) *ui.Theme {
 	k = k.inherit(c)
-	return kitKey.With(k.resolveTheme(c, false), k)
+	return kitKey.With(k.resolved().resolveTheme(c, false), k)
 }
 
 // Scope builds a transparent column. Children, including overlays, inherit
@@ -63,7 +77,7 @@ func (k Kit) Scope(c *ui.Context) ui.Element {
 // Capture snapshots the nearest kit for deferred use. Store the original
 // palette so preference scaling is applied once at the destination.
 func (k Kit) Capture(c *ui.Context) Kit {
-	k = k.inherit(c)
+	k = ui.Untrack(k.inherit(c).resolved)
 	base := k.appearance
 	if base == nil {
 		base = ui.Untrack(c.Theme)

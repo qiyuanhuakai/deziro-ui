@@ -9,6 +9,7 @@ import (
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/desktop"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/dui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/recipes"
@@ -23,7 +24,38 @@ func main() {
 	for _, id := range recipes.IDs() {
 		for _, mode := range []string{"light", "dark"} {
 			verifyProjectForm(id, mode)
+			verifySystemPreedit(id, mode == "dark")
 		}
+	}
+}
+
+// Use the same public constructors and packaged preset resolver as a host.
+func verifySystemPreedit(id string, dark bool) {
+	kit, err := dui.New(dui.Options{Theme: id, Mode: dui.System, Resolve: native.Skin})
+	if err != nil {
+		panic(err)
+	}
+	value := ui.NewSignal("ab")
+	v := ui.NewTester(func() { kit.Scope(func() { dui.Current().TextField(value, "Project") }) }, 300, 110)
+	defer v.Close()
+	v.SetDark(dark)
+	if err := v.Focus("Project"); err != nil {
+		panic(err)
+	}
+	v.Key(0, ui.KeyEnd)
+	v.Key(0, ui.KeyLeft)
+	v.Compose("ni", 2)
+	client := v.TextInputState().Client
+	v.SetDark(!dark)
+	if client == nil || client != v.TextInputState().Client || !v.Focused("Project") || value.Peek() != "ab" {
+		panic(id + ": preedit lost or committed early")
+	}
+	if r, ok := client.MarkedRange(); !ok || r != (ui.TextInputRange{Start: 1, End: 3}) {
+		panic(id + ": missing middle preedit")
+	}
+	v.Type("你")
+	if value.Peek() != "a你b" {
+		panic(id + ": committed at the wrong insertion point")
 	}
 }
 

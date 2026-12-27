@@ -7,18 +7,21 @@ import (
 
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/modescope"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/widgetpaint"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
 // Toggle preserves checkbox accessibility while drawing a switch.
 func (k *Form) Toggle(c *ui.Context, on *ui.Signal[bool], label string) ui.Element {
+	current := modescope.Follow(c, k)
 	rowStyle := k.look.Row
 	switchStyle := k.look.Switch
-	row := widgetpaint.Paint(ui.CheckboxBase(on).Label(label).FocusRing(true).
-		Style(s.Width(s.Fill), s.MinHeight(rowStyle.Height), s.Gap(10), s.Align(s.Center), s.Cursor(s.CursorPointer)), rowStyle)
+	row := ui.CheckboxBase(on).Label(label).FocusRing(true).
+		Style(s.Width(s.Fill), s.MinHeight(rowStyle.Height), s.Gap(10), s.Align(s.Center), s.Cursor(s.CursorPointer))
+	widgetpaint.PaintFunc(row, func() theme.WidgetStyle { return current().look.Row })
 	row.Children(func() {
-		k.Label(c, label).Style(s.Grow(1), s.Wrap(true)).PassThrough(true)
+		k.Label(c, label).Style(s.Grow(1), s.Wrap(true), s.Dynamic(func() s.Attr { return widgetpaint.Text(current().look.Label) })).PassThrough(true)
 		track := ui.Box().Style(s.Width(switchStyle.Width), s.Height(switchStyle.Height), s.NoShrink(true)).PassThrough(true)
 		k.SwitchFace(track, on.Get)
 	})
@@ -47,32 +50,41 @@ func (k *Form) ToggleField(c *ui.Context, field FormRowOptions, on *ui.Signal[bo
 
 // SwitchFace paints a visual indicator for an existing accessible toggle.
 func (k *Form) SwitchFace(track ui.Element, on func() bool) {
+	current := modescope.Follow(ui.Current(), k)
 	skin := func(off, checked theme.WidgetStyle) theme.WidgetStyle {
 		if on() {
 			return checked
 		}
 		return off
 	}
-	track.Style(s.Dynamic(func() s.Attr { return widgetpaint.Attrs(skin(k.look.Track, k.look.TrackOn)) }))
+	track.Style(s.Dynamic(func() s.Attr { look := &current().look; return widgetpaint.Attrs(skin(look.Track, look.TrackOn)) }))
 	widgetpaint.Animate(track, theme.WidgetStyle{}, k.look.TransitionMs)
 	track.Children(func() {
 		thumb := ui.Box().PassThrough(true).Style(s.Position(s.Absolute), s.Left(0), s.Dynamic(func() s.Attr {
-			style := skin(k.look.Thumb, k.look.ThumbOn)
+			look := &current().look
+			style := skin(look.Thumb, look.ThumbOn)
 			return s.Of(s.Top(style.Top), s.X(style.Left), s.Width(style.Width), s.Height(style.Height), widgetpaint.Attrs(style))
 		}))
 		if duration := time.Duration(k.look.TransitionMs) * time.Millisecond; duration > 0 {
 			thumb.Style(ui.Animate(&ui.Transition{Pose: true, Colors: true, Animation: ui.Animation{Duration: duration}}))
 		}
-		for _, pair := range [][2]*theme.WidgetStyle{{&k.look.Left, &k.look.LeftOn}, {&k.look.Right, &k.look.RightOn}} {
+		for _, right := range []bool{false, true} {
+			faceStyle := func() theme.WidgetStyle {
+				look := &current().look
+				if right {
+					return skin(look.Right, look.RightOn)
+				}
+				return skin(look.Left, look.LeftOn)
+			}
 			element := ui.Box().PassThrough(true).Style(s.Position(s.Absolute), s.Align(s.Center), s.Justify(s.Center),
 				s.Dynamic(func() s.Attr {
-					face := skin(*pair[0], *pair[1])
+					face := faceStyle()
 					return s.Of(s.Left(face.Left), s.Top(face.Top), s.Width(face.Width), s.Height(face.Height), widgetpaint.Attrs(face))
-				})).Hidden(func() bool { face := skin(*pair[0], *pair[1]); return face.Width <= 0 || face.Height <= 0 })
+				})).Hidden(func() bool { face := faceStyle(); return face.Width <= 0 || face.Height <= 0 })
 			widgetpaint.Animate(element, theme.WidgetStyle{}, k.look.TransitionMs)
 			element.Children(func() {
-				ui.Text(func() string { return skin(*pair[0], *pair[1]).Caption }).PassThrough(true).
-					Style(s.Dynamic(func() s.Attr { return widgetpaint.Text(skin(*pair[0], *pair[1])) }))
+				ui.Text(func() string { return faceStyle().Caption }).PassThrough(true).
+					Style(s.Dynamic(func() s.Attr { return widgetpaint.Text(faceStyle()) }))
 			})
 		}
 	})

@@ -9,6 +9,7 @@ import (
 
 // PaletteColor returns a copy of a compiled role, including its alpha channel.
 func (k Kit) PaletteColor(role string) ([4]uint8, bool) {
+	k = k.resolved()
 	if k.recipes == nil {
 		return [4]uint8{}, false
 	}
@@ -26,6 +27,7 @@ type DesktopState struct {
 // DesktopPaint resolves the same roles as the basic controls. The supplied
 // geometry, opacity and font bindings stay local to this widget.
 func (k Kit) DesktopPaint(component string, base theme.WidgetStyle, state DesktopState) theme.WidgetStyle {
+	k = k.resolved()
 	if k.recipes == nil {
 		return base
 	}
@@ -109,6 +111,7 @@ func (k Kit) DesktopPaint(component string, base theme.WidgetStyle, state Deskto
 // geometry, type or shadows. A host can request opacity for one window or
 // pass its current reduced-transparency preference at the point of use.
 func (k Kit) DesktopOverlay(component string, panel theme.WidgetStyle, reduceTransparency bool) theme.WidgetStyle {
+	k = k.resolved()
 	if k.recipes == nil || (!k.opaqueOverlays && !reduceTransparency) || (component != "dialog" && component != "menu") {
 		return panel
 	}
@@ -124,6 +127,7 @@ func (k Kit) DesktopOverlay(component string, panel theme.WidgetStyle, reduceTra
 // DesktopBlur returns the intensity and saturation for in-window artwork.
 // A desktop adapter still decides whether the system can blur behind the window.
 func (k Kit) DesktopBlur() (strength, saturation float32) {
+	k = k.resolved()
 	if k.recipes == nil {
 		return 0, 1
 	}
@@ -137,12 +141,14 @@ func (k Kit) DesktopBlur() (strength, saturation float32) {
 // UsesWindowTint reports whether the window opted into the named,
 // user-adjustable tint role rather than a fixed-alpha paint.
 func (k Kit) UsesWindowTint() bool {
+	k = k.resolved()
 	return k.recipes != nil && k.recipes.components["window"]["default"].Fill == "windowTint"
 }
 
 // DesktopWindow resolves the window recipe, falling back to a solid color
 // when desktop compositing is unavailable. It does not enable OS effects.
 func (k Kit) DesktopWindow(composited bool) theme.WidgetStyle {
+	k = k.resolved()
 	if k.recipes == nil {
 		return theme.WidgetStyle{}
 	}

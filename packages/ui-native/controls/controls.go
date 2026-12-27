@@ -10,6 +10,7 @@ import (
 )
 
 type Kit struct {
+	live              *ui.Memo[*ui.Theme]
 	appearance        *ui.Theme
 	interfaceFont     string
 	monospaceFont     string
@@ -35,7 +36,7 @@ func NewKit(tokens theme.Tokens, dark bool) Kit {
 // Theme returns the host window palette. Scope preserves the full typeface
 // stack for a component subtree, including its overlays.
 func (k Kit) Theme(c *ui.Context) *ui.Theme {
-	return k.inherit(c).resolveTheme(c, true)
+	return k.inherit(c).resolved().resolveTheme(c, true)
 }
 
 // styleTheme is for style attributes only. A raw MyGo Themed may change
@@ -254,6 +255,7 @@ func (k Kit) paintButtonPart(c *ui.Context, button ui.Element, options ButtonOpt
 		Style(style.Height(func() float32 { return k.controlHeight(c, height) }), style.PaddingX(padding), style.Align(style.Center), style.Justify(style.Center),
 			style.Cursor(style.CursorPointer), style.Disabled(style.Cursor(style.CursorDefault)),
 			style.Dynamic(func() style.Attr {
+				k := k.resolved()
 				palette := k.styleTheme(c)
 				contrast := k.recipes != nil && c.Preferences().HighContrast
 				primary := options.Primary || active != nil && active()
@@ -395,6 +397,7 @@ func (k Kit) paintField(c *ui.Context, field ui.Element, options FieldOptions) u
 	height, padding := k.controlDimensions()
 	return field.DimDisabled(false).FocusRing(true).Style(style.Height(func() float32 { return k.controlHeight(c, height) }), style.PaddingX(padding), k.textStyle("field"),
 		style.Dynamic(func() style.Attr {
+			k := k.resolved()
 			palette := k.styleTheme(c)
 			contrast := k.recipes != nil && c.Preferences().HighContrast
 			base := controlState{invalid: options.Invalid || options.Error != ""}

@@ -113,6 +113,7 @@ func (k Kit) paintViewerButton(c *ui.Context, button ui.Element, actual bool, ac
 func (k Kit) ActionButtonPaint(c *ui.Context, active func() bool) style.Attr {
 	k = k.inherit(c)
 	return style.Dynamic(func() style.Attr {
+		k := k.resolved()
 		palette := k.Theme(c)
 		primary := active != nil && active()
 		component := "button"

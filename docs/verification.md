@@ -8,6 +8,20 @@ The matched performance comparison is cancelled for this round.
 The [library inventory](library-inventory.md) records public entry points,
 migration ownership, current callers and theme sources.
 
+## Native input continuity
+
+Run `go -C packages/ui-native test -count=1 -run '^TestSystem' ./dui`.
+The tests compose `ni` at the middle of `ab`, check the same text client,
+marked UTF-16 range, preedit string, selection and focus, then commit
+`a你b`. They also cover cancellation next to an emoji, a nested fixed scope,
+an open dialog, a searchable picker, text scaling and contrast. Settled
+renderings are compared against fixed light and dark controls from the
+same software renderer. The independent preset consumer repeats the
+middle-caret check for all eight presets in both directions.
+
+These tests inject MyGo input events. The [Windows input fixture](native-live-verification.md#windows-x64-system-mode-preedit-in-v0102)
+records the separate on-device check and how to repeat it.
+
 ## Public API review
 
 `pnpm run verify:api` compares public Go types, fields, methods, constants and

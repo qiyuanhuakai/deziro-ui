@@ -93,10 +93,10 @@ func TestScopedLookupsAndLiveBindings(t *testing.T) {
 			if after := sample(); (after != before) != (mode != "fixed") {
 				t.Errorf("button color %v -> %v", before, after)
 			}
-			if name.Peek() != "pine" || mode != "system" && !view.Focused("Name") {
+			if name.Peek() != "pine" || !view.Focused("Name") {
 				t.Errorf("editor state lost")
 			}
-			if mode == "system" && builds != 2 || mode != "system" && builds != 1 {
+			if builds != 1 {
 				t.Errorf("unexpected builds: %d", builds)
 			}
 			if got := view.Untracked(); len(got) > 0 {

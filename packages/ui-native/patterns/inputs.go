@@ -8,6 +8,7 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/modescope"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/rangecontrol"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/widgetpaint"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
@@ -53,6 +54,7 @@ func NewInputs(look theme.InputsAppearance, font string, opacity func() int) *In
 
 // Checkbox draws the themed control on MyGo's accessible toggle primitive.
 func (k *Inputs) Checkbox(c *ui.Context, checked *ui.Signal[bool], label string) ui.Element {
+	current := modescope.Follow(c, k)
 	appearance := k.look.Select
 	row := ui.CheckboxBase(checked).Label(label).FocusRing(true).
 		Style(s.Width(s.Fill), s.MinHeight(32), s.Align(s.Center), s.Gap(8), s.Cursor(s.CursorPointer),
@@ -65,6 +67,9 @@ func (k *Inputs) Checkbox(c *ui.Context, checked *ui.Signal[bool], label string)
 		mark := ui.Box().PassThrough(true).Style(s.Width(17), s.Height(17), s.Shrink(0),
 			s.Align(s.Center), s.Justify(s.Center), s.Dynamic(func() s.Attr {
 				palette := c.Theme()
+				if recipe := current().recipe; recipe != nil {
+					palette = recipe.Theme(c)
+				}
 				fill, border := palette.Surface, palette.Border
 				if checked.Get() {
 					fill, border = palette.Accent, palette.Accent
@@ -78,26 +83,47 @@ func (k *Inputs) Checkbox(c *ui.Context, checked *ui.Signal[bool], label string)
 				ui.Text("✓").Style(s.TextColor(s.Palette.AccentText), s.FontSize(12)).PassThrough(true)
 			})
 		})
-		formText(c, label, appearance).Style(s.Grow(1)).PassThrough(true)
+		formText(c, label, appearance).Style(s.Grow(1), s.Dynamic(func() s.Attr { return widgetpaint.Text(current().look.Select) })).PassThrough(true)
 	})
 	return row
 }
 
+func (k *Inputs) field(c *ui.Context, field ui.Element, number bool) ui.Element {
+	styles := func(in *Inputs) (theme.WidgetStyle, theme.WidgetStyle) {
+		if number {
+			return in.look.NumberField, in.look.NumberFieldFocus
+		}
+		return in.look.TextField, in.look.TextFieldFocus
+	}
+	rest, focus := styles(k)
+	current, live := modescope.Lookup(c, k)
+	if !live {
+		return widgetpaint.Field(field, rest, focus, nil, k.look.TransitionMs)
+	}
+	widgetpaint.Animate(field, rest, k.look.TransitionMs)
+	return widgetpaint.PaintFunc(field, func() theme.WidgetStyle { w, _ := styles(current()); return w }).
+		Style(s.Dynamic(func() s.Attr {
+			normal, focused := styles(current())
+			return s.Of(s.Height(normal.Height), widgetpaint.FieldPadding(normal), widgetpaint.Text(normal),
+				s.Focused(widgetpaint.Attrs(focused), s.TextColor(widgetpaint.Color(focused.Text)), widgetpaint.FieldPadding(focused)))
+		})).FocusRing(true)
+}
+
 func (k *Inputs) TextField(c *ui.Context, value *ui.Signal[string], label string) *ui.TextInputElement {
 	field := ui.TextInputBase(value)
-	widgetpaint.Field(field.Element.Label(label), k.look.TextField, k.look.TextFieldFocus, nil, k.look.TransitionMs)
+	k.field(c, field.Element.Label(label), false)
 	return field
 }
 
 func (k *Inputs) NumberField(c *ui.Context, value *ui.Signal[string], label string) *ui.TextInputElement {
 	field := ui.TextInputBase(value)
-	widgetpaint.Field(field.Element.Label(label), k.look.NumberField, k.look.NumberFieldFocus, nil, k.look.TransitionMs).Style(s.TextAlign(s.End))
+	k.field(c, field.Element.Label(label), true).Style(s.TextAlign(s.End))
 	return field
 }
 
 func (k *Inputs) TextArea(c *ui.Context, value *ui.Signal[string], label string) *ui.TextAreaElement {
 	area := ui.TextAreaBase(value)
-	widgetpaint.Field(area.Element.Label(label), k.look.TextField, k.look.TextFieldFocus, nil, k.look.TransitionMs)
+	k.field(c, area.Element.Label(label), false)
 	return area
 }
 
@@ -124,15 +150,29 @@ func (k *Inputs) ComboWithHeight(c *ui.Context, value *ui.Signal[string], label,
 }
 
 func (k *Inputs) Slider(value *ui.Signal[float64], minimum, maximum, step float64, label string) ui.Element {
+	if current, ok := modescope.Lookup(ui.Current(), k); ok {
+		look := ui.NewMemo(func() *rangecontrol.Style {
+			inputs := current()
+			return &rangecontrol.Style{
+				Track: inputs.look.SliderTrack, Thumb: inputs.look.SliderThumb,
+				Progress: inputs.look.SliderFill.Fill, FocusRing: inputs.look.SliderFocus.Outline,
+				FocusColor: inputs.recipe.Theme(ui.Current()).Accent,
+			}
+		})
+		return rangecontrol.LiveSlider(value, minimum, maximum, step, label, look.Get)
+	}
 	return rangecontrol.Slider(value, minimum, maximum, step, label, rangecontrol.Style{
 		Track: k.look.SliderTrack, Thumb: k.look.SliderThumb,
 		Progress: k.look.SliderFill.Fill, FocusRing: k.look.SliderFocus.Outline,
-		FocusColor: ui.Current().Theme().Accent,
+		FocusColor: ui.Untrack(ui.Current().Theme).Accent,
 	})
 }
 
 // Button shares the palette and motion of its surrounding inputs.
 func (k *Inputs) Button(c *ui.Context, options controls.CommandOptions) ui.Element {
+	if _, ok := modescope.Lookup(c, k); ok {
+		return controls.Current(c).PaintCommand(c, ui.ButtonBase(), options)
+	}
 	if k.recipe != nil {
 		return k.recipe.PaintCommand(c, ui.ButtonBase(), options)
 	}

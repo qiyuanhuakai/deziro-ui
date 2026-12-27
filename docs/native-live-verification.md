@@ -31,6 +31,46 @@ establish consistent speech. Narrator button announcements remain experimental.
 These records refer to the published module, independent of subsequent work
 on local palette bindings.
 
+## Windows x64 System-mode preedit in v0.10.2
+
+The 0.10.2 candidate was built from the local Native checkout with MyGo
+v1.0.0-beta.17. A Windows Chinese IME composed `ni` between `a` and `b`
+in a focused search field. The fixture changed only its window palette
+under `dui.System`. In each direction the original UI Automation element
+retained focus, the editor still reported composition, and the value
+remained `ab` until Space committed `a你b`. Both the model and UI Automation
+reported this value. The sibling field retained its text. One run lost
+foreground ownership and stopped before sending more keys. A fresh
+dark-to-light run passed. The keyboard layout identifies Simplified Chinese.
+It does not identify the active input provider.
+
+To repeat against the pinned modules, use a Windows desktop with a Chinese
+Pinyin IME in Chinese mode and 你 as the first candidate for ni. Run each
+direction separately. The driver briefly takes focus and aborts on focus
+loss. It never changes the desktop's color settings.
+
+```powershell
+$fixture = Join-Path (Get-Location) 'scripts/fixtures/native-live/windows-ime'
+$evidence = Join-Path $env:TEMP ('deziro-system-ime-' + [Guid]::NewGuid().ToString('N'))
+Copy-Item -LiteralPath $fixture -Destination $evidence -Recurse
+Push-Location -LiteralPath $evidence
+try {
+  $env:GOWORK = 'off'
+  go build -mod=readonly -o probe.exe .
+  if ($LASTEXITCODE) { throw 'Build failed' }
+  foreach ($direction in 'light-dark','dark-light') {
+    pwsh -NoProfile -STA -File ./acceptance.ps1 -FixtureDirectory $evidence -Direction $direction
+    if ($LASTEXITCODE) { throw "Input check failed for $direction" }
+  }
+} finally {
+  Pop-Location
+}
+```
+
+The default driver case retains the original plain MyGo palette, sibling
+and dialog focus checks. The automated software tests separately use
+`Tester.SetDark` and verify the marked range, selection and client identity.
+
 ## Windows x64 with Deziro UI v0.6.1
 
 The Windows fixture uses the published MIT Native module and resolves MyGO

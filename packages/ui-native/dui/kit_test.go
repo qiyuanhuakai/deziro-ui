@@ -31,7 +31,7 @@ func TestScopesSwitchAndRestore(t *testing.T) {
 		outer.Scope(func() {
 			builds++
 			k := dui.Current()
-			mode = k.Mode()
+			ui.Watch(k.Mode, func(v, _ dui.Mode) { mode = v })
 			if k.Name() != "cove" || k.Controls().MonospaceFont() != "Demo Code" {
 				t.Fatal("wrong parent")
 			}
@@ -70,7 +70,7 @@ func TestScopesSwitchAndRestore(t *testing.T) {
 		t.Fatalf("preferences remounted editors: %d", builds)
 	}
 	v.SetDark(true)
-	if mode != dui.Dark || builds != 2 || name.Peek() != "Oak" {
+	if mode != dui.Dark || builds != 1 || !v.Focused("Name") || name.Peek() != "Oak" {
 		t.Fatalf("system theme failed %q %d %q", mode, builds, name.Peek())
 	}
 	if err := v.Click("Open"); err != nil {

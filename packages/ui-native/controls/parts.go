@@ -32,6 +32,7 @@ type PartState struct {
 // previously captured via Current. An absent or unqualified key always
 // returns the defaults, even when named after a built-in component.
 func (k Kit) Part(name string, fallback PartStyle, state PartState) PartStyle {
+	k = k.resolved()
 	if k.recipes == nil || !strings.Contains(name, ".") {
 		return fallback
 	}

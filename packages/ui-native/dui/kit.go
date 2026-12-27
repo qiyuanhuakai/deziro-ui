@@ -14,6 +14,8 @@ import (
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/desktop"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/desktopstyle"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/modescope"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/patterns"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
 )
 
@@ -41,7 +43,19 @@ type Options struct {
 
 // Kit is a cheap handle to a validated pair of appearances. It contains
 // no user values. The zero value uses the nearest active scope.
-type Kit struct{ light, dark *binding }
+type Kit struct {
+	light, dark *binding
+	owner       *scope
+}
+
+// Each mount owns its palette. The same unbound Kit can be used in
+// different windows and under parents with different effective modes.
+type scope struct {
+	inputs  modescope.Pair[patterns.Inputs]
+	form    modescope.Pair[patterns.Form]
+	palette *ui.Memo[*ui.Theme]
+	base    controls.Kit
+}
 
 type binding struct {
 	id     string
@@ -52,7 +66,7 @@ type binding struct {
 	delay  time.Duration
 }
 
-var bound = ui.NewThemeKey[*binding]()
+var bound = ui.NewThemeKey[Kit]()
 
 // New selects a design without filesystem access. The default is Cove.
 func New(o Options) (Kit, error) {
@@ -121,9 +135,9 @@ func FromSkin(skin desktop.Skin, o Options) (Kit, error) {
 	if err != nil {
 		return Kit{}, err
 	}
-	return Kit{l, d}, nil
+	return Kit{light: l, dark: d}, nil
 }
-func fixed(b *binding) Kit { return Kit{b, b} }
+func fixed(b *binding) Kit { return Kit{light: b, dark: b} }
 
 // Current resolves the owning scope during view construction, including
 // inside a popup. Keep the result for callbacks that run after construction.
@@ -131,8 +145,8 @@ func fixed(b *binding) Kit { return Kit{b, b} }
 func Current() Kit {
 	c := ui.Current()
 	p := ui.Untrack(c.Theme)
-	if b, ok := bound.Lookup(p); ok {
-		return fixed(b)
+	if k, ok := bound.Lookup(p); ok {
+		return k
 	}
 	mode := Light
 	if p.Dark {
@@ -143,76 +157,135 @@ func Current() Kit {
 	return fixed(&binding{id: id, mode: mode, base: base, styles: desktop.FromRecipe(base, theme.Select(string(mode)), desktop.Options{}, nil)})
 }
 
-func (k Kit) active() *binding {
+// local also covers kit.TextField inside kit.Scope, not just Current().
+// Capture the owner while building: event and paint callbacks need not
+// run with the original element as the current parent.
+func (k Kit) local() Kit {
 	if k.light == nil {
-		return Current().light
+		return Current()
 	}
-	if k.light != k.dark && ui.Current().Theme().Dark {
+	if k.light != k.dark && k.owner == nil {
+		if parent, ok := bound.Lookup(ui.Untrack(ui.Current().Theme)); ok && parent.light == k.light && parent.dark == k.dark {
+			return parent
+		}
+	}
+	return k
+}
+
+func (k Kit) active() *binding {
+	k = k.local()
+	if k.light == k.dark {
+		return k.light
+	}
+	var dark bool
+	if k.owner != nil {
+		dark = k.owner.palette.Get().Dark
+	} else {
+		dark = ui.Current().Theme().Dark
+	}
+	if dark {
 		return k.dark
 	}
 	return k.light
 }
 
-// Scope mounts children under a local theme. Build application signals
-// outside this function. Switching System between light and dark rebuilds
-// only this subtree. Text scale and contrast leave the editors mounted.
+// Scope mounts children once. System changes the palette and component
+// paint in place, keeping focused editors, selection and IME preedit alive.
 func (k Kit) Scope(children func()) ui.Element {
 	c := ui.Current()
 	if k.light == nil {
 		k = Current()
 	}
-	mount := func(b *binding) ui.Element {
-		el := ui.Themed(func() *ui.Theme {
-			t := bound.With(b.base.ScopedTheme(c), b)
-			if b.delay != 0 {
-				t.TooltipDelay = b.delay
+	if k.light != k.dark {
+		parent, nested := bound.Lookup(ui.Untrack(c.Theme))
+		dark := ui.NewMemo(func() bool {
+			if nested {
+				return parent.Mode() == Dark
 			}
-			return t
-		}).Style(s.Background(s.Transparent))
-		el.Children(children)
-		return el
-	}
-	if k.light == k.dark {
-		return mount(k.light)
-	}
-	root := ui.Column()
-	root.Children(func() {
-		ui.DynamicOn(func() bool { return c.Theme().Dark }, func(dark bool) {
-			b := k.light
-			if dark {
-				b = k.dark
-			}
-			mount(b).Style(s.Width(s.Fill), s.Grow(1), s.MinHeight(0))
+			return c.Theme().Dark
 		})
+		lightBase, darkBase := k.light.base, k.dark.base
+		k.owner = &scope{
+			inputs: modescope.NewPair(dark, k.light.styles.Inputs, k.dark.styles.Inputs),
+			form:   modescope.NewPair(dark, k.light.styles.Form, k.dark.styles.Form),
+			palette: ui.NewMemo(func() *ui.Theme {
+				if dark.Get() {
+					return darkBase.ScopedTheme(c)
+				}
+				return lightBase.ScopedTheme(c)
+			}),
+		}
+	}
+	el := ui.Themed(func() *ui.Theme {
+		var t *ui.Theme
+		if k.owner != nil {
+			t = modescope.Palette.With(k.owner.palette.Get(), k.owner.palette)
+			t = modescope.Widgets.With(t, []any{k.owner.inputs, k.owner.form})
+		} else {
+			t = k.light.base.ScopedTheme(c)
+		}
+		t = bound.With(t, k)
+		if k.light.delay != 0 {
+			t.TooltipDelay = k.light.delay
+		}
+		return t
+	}).Style(s.Background(s.Transparent))
+	el.Children(func() {
+		if k.owner != nil {
+			k.owner.base = controls.Current(c)
+		}
+		children()
 	})
-	return root
+	return el
 }
 
 // Name identifies the current design. A bare MyGo palette has no name.
-func (k Kit) Name() string { return k.active().id }
-
-// Mode returns the effective light or dark mode.
-func (k Kit) Mode() Mode { return k.active().mode }
-
-// Only a System kit needs to read window state while constructing a
-// control. Leave Mode and Material reactive for use in live bindings.
-func (k Kit) building() *binding {
-	if k.light == k.dark {
-		return k.active()
+func (k Kit) Name() string {
+	if k.light == nil {
+		k = Current()
 	}
-	return ui.Untrack(k.active)
+	return k.light.id
 }
 
-// Controls returns the recipes for the current build. Scope follows
-// system mode changes, so constructing a child takes a snapshot only.
-func (k Kit) Controls() controls.Kit { return k.building().base }
+// Mode returns the effective light or dark mode. Read it from a binding
+// to follow System changes in a mounted scope.
+func (k Kit) Mode() Mode { return k.active().mode }
 
-// Desktop exposes the desktop compositions without growing desktop.Styles.
-func (k Kit) Desktop() desktop.Styles { return k.building().styles }
+// Controls captures the owning scope. Retained paint follows its palette.
+func (k Kit) Controls() controls.Kit {
+	k = k.local()
+	if k.owner != nil {
+		return k.owner.base
+	}
+	return ui.Untrack(k.active).base
+}
+
+// Desktop supplies typed compositions for this scope. Use the facade's
+// controls for live palette bindings. Re-read Desktop in a mode binding
+// when projecting additional layout or paint from a desktop adapter.
+func (k Kit) Desktop() desktop.Styles {
+	k = k.local()
+	styles := ui.Untrack(k.active).styles
+	if k.owner == nil {
+		return styles
+	}
+	return scopedDesktop{Styles: styles, scope: k.owner}
+}
+
+type scopedDesktop struct {
+	desktop.Styles
+	*scope
+}
+
+func (d scopedDesktop) Inputs() *patterns.Inputs { return ui.Untrack(d.inputs.Current) }
+func (d scopedDesktop) Form() *patterns.Form     { return ui.Untrack(d.form.Current) }
 
 // Skin reports the bound skin. Raw palettes and standalone recipes have none.
 func (k Kit) Skin() (desktop.Skin, bool) {
-	skin := k.active().skin
+	if k.light == nil {
+		k = Current()
+	}
+	skin := k.light.skin
 	if skin == nil {
 		return desktop.Skin{}, false
 	}

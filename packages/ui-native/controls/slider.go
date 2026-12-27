@@ -26,6 +26,7 @@ func (k Kit) Slider(value *ui.Signal[float64], options SliderOptions) ui.Element
 }
 
 func (k Kit) sliderAppearance(c *ui.Context) rangecontrol.Style {
+	k = k.resolved()
 	palette := k.Theme(c)
 	size := float32(16)
 	if k.compact {

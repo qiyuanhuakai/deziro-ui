@@ -11,6 +11,7 @@ import (
 	s "github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
+	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/modescope"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/widgetpaint"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/searchtext"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
@@ -79,31 +80,32 @@ func (k *Inputs) MultiSelect(c *ui.Context, selected *ui.Signal[[]string], label
 
 func (k *Inputs) selectControl(c *ui.Context, parts *ui.SelectParts[string], label string, choices choiceIndex, disabled bool, name func() string, chosen func(string) bool) ui.Element {
 	trigger := parts.Trigger.Label(label).Value(name).Disabled(disabled).DimDisabled(false).FocusRing(false)
-	rest, hover, focus := k.look.Select, k.look.Hover, k.look.Focus
-	disabledStyle := k.look.Disabled
-	widgetpaint.Paint(trigger, rest).Style(s.Width(rest.Width), s.MaxWidth(s.Percent(100)), s.Height(rest.Height),
-		s.Cursor(s.CursorPointer), widgetpaint.State(s.Hover, hover), widgetpaint.State(s.Focused, focus),
-		widgetpaint.State(s.Disabled, disabledStyle, s.Cursor(s.CursorDefault)))
+	current := modescope.Follow(c, k)
+	rest := k.look.Select
+	widgetpaint.PaintFunc(trigger, func() theme.WidgetStyle { return current().look.Select }).Style(s.Width(rest.Width), s.MaxWidth(s.Percent(100)), s.Height(rest.Height),
+		s.Cursor(s.CursorPointer), s.Dynamic(func() s.Attr {
+			look := &current().look
+			return s.Of(s.Hover(widgetpaint.Attrs(look.Hover)), s.Focused(widgetpaint.Attrs(look.Focus)), s.Disabled(widgetpaint.Attrs(look.Disabled), s.Cursor(s.CursorDefault)))
+		}))
 	widgetpaint.Animate(trigger, rest, k.look.TransitionMs)
 	trigger.Children(func() {
-		appearance := rest
-		if disabled {
-			appearance = disabledStyle
-		}
-		k.selectFace(name, appearance)
+		k.selectFace(name, current, disabled)
 	})
 	parts.Popup(func(panel ui.Element) {
-		menu, list := k.selectMenu(c), k.look.MenuList
-		widgetpaint.Paint(panel, menu).Style(s.Width(menu.Width), s.Y(menu.MarginTop))
+		menu, list := ui.Untrack(func() theme.WidgetStyle { return current().selectMenu(c) }), k.look.MenuList
+		widgetpaint.PaintFunc(panel, func() theme.WidgetStyle { return current().selectMenu(c) }).Style(s.Width(menu.Width), s.Y(menu.MarginTop))
 		padding := s.Padding(list.Padding[0], list.Padding[1:]...)
 		row := func(v string, item ui.Element) {
 			option := choices.byValue[v]
-			rest, selected := k.look.Option, k.look.Selected
-			hot := rest
-			hot.Fill = selected.Fill
+			rest := k.look.Option
 			item.Label(option.Label).DimDisabled(false).Style(s.Cursor(s.CursorPointer))
-			widgetpaint.Paint(item, rest).Style(s.Height(rest.Height), widgetpaint.State(s.Hover, hot), widgetpaint.State(s.Focused, hot),
-				widgetpaint.State(s.Checked, selected), widgetpaint.State(s.Disabled, k.look.OptionDisabled, s.Cursor(s.CursorDefault)))
+			widgetpaint.PaintFunc(item, func() theme.WidgetStyle { return current().look.Option }).Style(s.Height(rest.Height), s.Dynamic(func() s.Attr {
+				look := &current().look
+				hot := look.Option
+				hot.Fill = look.Selected.Fill
+				return s.Of(s.Hover(widgetpaint.Attrs(hot)), s.Focused(widgetpaint.Attrs(hot)),
+					s.Checked(widgetpaint.Attrs(look.Selected)), s.Disabled(widgetpaint.Attrs(look.OptionDisabled), s.Cursor(s.CursorDefault)))
+			}))
 			widgetpaint.Animate(item, rest, k.look.TransitionMs)
 			item.Children(func() {
 				if option.FontFamily != "" {
@@ -111,12 +113,12 @@ func (k *Inputs) selectControl(c *ui.Context, parts *ui.SelectParts[string], lab
 				}
 				styledInputText(ui.Text(option.Label), rest).Style(s.SingleLine(true), s.MinWidth(0), s.TextColor(func() s.Color {
 					if option.Disabled {
-						return widgetpaint.Color(k.look.OptionDisabled.Text)
+						return widgetpaint.Color(current().look.OptionDisabled.Text)
 					}
 					if chosen(v) {
-						return widgetpaint.Color(selected.Text)
+						return widgetpaint.Color(current().look.Selected.Text)
 					}
-					return widgetpaint.Color(rest.Text)
+					return widgetpaint.Color(current().look.Option.Text)
 				})).PassThrough(true)
 			})
 		}
@@ -143,15 +145,23 @@ func (k *Inputs) selectMenu(c *ui.Context) theme.WidgetStyle {
 	return k.recipe.DesktopOverlay("menu", k.look.Menu, c.Preferences().ReduceTransparency)
 }
 
-func (k *Inputs) selectFace(name func() string, appearance theme.WidgetStyle) {
+func (k *Inputs) selectFace(name func() string, current func() *Inputs, disabled bool) {
 	ui.Row().Style(s.Grow(1), s.MinWidth(0), s.PaddingX(10), s.Align(s.Center)).Children(func() {
-		styledInputText(ui.Text(name), appearance).Style(s.Grow(1), s.MinWidth(0), s.SingleLine(true)).PassThrough(true)
+		ui.Text(name).Style(s.Dynamic(func() s.Attr {
+			if disabled {
+				return widgetpaint.Text(current().look.Disabled)
+			}
+			return widgetpaint.Text(current().look.Select)
+		}), s.Grow(1), s.MinWidth(0), s.SingleLine(true)).PassThrough(true)
 	})
 	indicator := k.look.Indicator
-	widgetpaint.Paint(ui.Row().Style(s.Width(indicator.Width), s.Height(indicator.Height), s.Align(s.Center), s.Justify(s.Center)), indicator).
-		Children(func() {
-			ui.Icon(controls.Glyph("ChevronDown")).Style(s.Width(20), s.Height(20), s.TextColor(widgetpaint.Color(indicator.Text))).PassThrough(true)
-		})
+	selectIndicator(ui.Row().Style(s.Width(indicator.Width), s.Height(indicator.Height), s.Align(s.Center), s.Justify(s.Center)), current)
+}
+
+func selectIndicator(row ui.Element, current func() *Inputs) {
+	widgetpaint.PaintFunc(row, func() theme.WidgetStyle { return current().look.Indicator }).Children(func() {
+		ui.Icon(controls.Glyph("ChevronDown")).Style(s.Width(20), s.Height(20), s.TextColor(func() s.Color { return widgetpaint.Color(current().look.Indicator.Text) })).PassThrough(true)
+	})
 }
 
 type SearchSelectOptions struct {
@@ -172,7 +182,13 @@ func (k *Inputs) SearchSelect(c *ui.Context, options SearchSelectOptions) ui.Ele
 func (k *Inputs) searchSelect(c *ui.Context, options SearchSelectOptions, height, maxPopupHeight float32,
 	filter func([]SelectOption, string) []SelectOption,
 ) ui.Element {
-	base := k.look.Select
+	current := modescope.Follow(c, k)
+	base := func() theme.WidgetStyle {
+		if options.Disabled {
+			return current().look.Disabled
+		}
+		return current().look.Select
+	}
 	box := ui.Box().Style(s.Width(s.Percent(100)), s.MinWidth(0), s.Height(height))
 	query := ui.NewSignal("")
 	choices := indexChoices(options.Choices)
@@ -199,15 +215,13 @@ func (k *Inputs) searchSelect(c *ui.Context, options SearchSelectOptions, height
 		input := parts.Input
 		indicator := k.look.Indicator
 		end := max(20, indicator.Width) + 4
-		focused := k.look.Focus
-		hover := k.look.Hover
-		if options.Disabled {
-			base = k.look.Disabled
-		}
 		field := input.Element.Label(options.Label).Disabled(disabled).FocusRing(false)
-		widgetpaint.Paint(field, widgetpaint.Animate(field, base, k.look.TransitionMs)).Style(s.Width(s.Percent(100)), s.Height(s.Percent(100)),
-			s.PaddingStart(9), s.PaddingEnd(end), widgetpaint.State(s.Focused, focused), widgetpaint.State(s.Hover, hover),
-			widgetpaint.State(s.Disabled, k.look.Disabled),
+		widgetpaint.Animate(field, k.look.Select, k.look.TransitionMs)
+		widgetpaint.PaintFunc(field, base).Style(s.Width(s.Percent(100)), s.Height(s.Percent(100)),
+			s.PaddingStart(9), s.PaddingEnd(end), s.Dynamic(func() s.Attr {
+				look := &current().look
+				return s.Of(s.Focused(widgetpaint.Attrs(look.Focus)), s.Hover(widgetpaint.Attrs(look.Hover)), s.Disabled(widgetpaint.Attrs(look.Disabled)))
+			}),
 			s.Cursor(func() s.CursorShape {
 				if parts.Open() && !disabled() {
 					return s.CursorText
@@ -221,27 +235,25 @@ func (k *Inputs) searchSelect(c *ui.Context, options SearchSelectOptions, height
 		filtering := func() bool { return parts.Open() && parts.Filtering() }
 		styledInputText(field, queryAppearance).Style(s.TextColor(func() s.Color {
 			if filtering() {
-				return widgetpaint.Color(queryAppearance.Text)
+				return widgetpaint.Color(current().look.Query.Text)
 			}
 			return s.Transparent
 		}))
 		ui.Row().Style(s.Position(s.Absolute), s.Left(9), s.Right(end), s.Top(0), s.Bottom(0), s.Align(s.Center)).
 			PassThrough(true).Hidden(filtering).Children(func() {
-			styledInputText(ui.Text(func() string { return selectedChoice().Label }), base).Style(
+			ui.Text(func() string { return selectedChoice().Label }).Style(
+				s.Dynamic(func() s.Attr { return widgetpaint.Text(base()) }),
 				s.Grow(1), s.MinWidth(0), s.SingleLine(true),
 				s.Font(func() string {
 					if family := selectedChoice().FontFamily; family != "" {
 						return family
 					}
-					return base.Font
+					return base().Font
 				}),
 			).PassThrough(true)
 		})
-		widgetpaint.Paint(ui.Row().Style(s.Position(s.Absolute), s.Right(3), s.Top(0), s.Bottom(0), s.Width(indicator.Width),
-			s.Align(s.Center), s.Justify(s.Center)).PassThrough(true), indicator).
-			Children(func() {
-				ui.Icon(controls.Glyph("ChevronDown")).Style(s.Width(20), s.Height(20), s.TextColor(widgetpaint.Color(indicator.Text))).PassThrough(true)
-			})
+		selectIndicator(ui.Row().Style(s.Position(s.Absolute), s.Right(3), s.Top(0), s.Bottom(0), s.Width(indicator.Width),
+			s.Align(s.Center), s.Justify(s.Center)).PassThrough(true), current)
 		if options.Disabled {
 			return
 		}
@@ -283,8 +295,8 @@ func (k *Inputs) searchSelect(c *ui.Context, options SearchSelectOptions, height
 		}
 		windowSize, fieldSize := c.Size(), field.Size()
 		parts.Popup(func(panel ui.Element) {
-			menu, list := k.selectMenu(c), k.look.MenuList
-			widgetpaint.Paint(panel.Style(s.Width(func() float32 { return fieldSize.Get().Width }), s.MarginTop(menu.MarginTop)), menu)
+			menu, list := ui.Untrack(func() theme.WidgetStyle { return current().selectMenu(c) }), k.look.MenuList
+			widgetpaint.PaintFunc(panel.Style(s.Width(func() float32 { return fieldSize.Get().Width }), s.MarginTop(menu.MarginTop)), func() theme.WidgetStyle { return current().selectMenu(c) })
 			available := func() float32 {
 				viewportHeight := windowSize.Get().Height
 				height := fieldSize.Get().Height
@@ -304,12 +316,13 @@ func (k *Inputs) searchSelect(c *ui.Context, options SearchSelectOptions, height
 				row.Label(choice.Label)
 				if choice.Disabled {
 					appearance = k.look.OptionDisabled
-					widgetpaint.Paint(row.Disabled(true), appearance)
+					widgetpaint.PaintFunc(row.Disabled(true), func() theme.WidgetStyle { return current().look.OptionDisabled })
 				} else {
 					selected := func() bool { return options.Value != nil && options.Value.Get() == choice.Value }
-					highlight := k.look.OptionFocused
-					row.AccessSelected(selected).Style(s.Cursor(s.CursorPointer),
-						widgetpaint.State(s.Checked, highlight), widgetpaint.State(s.Hover, highlight)).
+					row.AccessSelected(selected).Style(s.Cursor(s.CursorPointer), s.Dynamic(func() s.Attr {
+						highlight := widgetpaint.Attrs(current().look.OptionFocused)
+						return s.Of(s.Checked(highlight), s.Hover(highlight))
+					})).
 						OnClick(func() {
 							if virtual {
 								query.Set(choice.Label)
@@ -319,9 +332,9 @@ func (k *Inputs) searchSelect(c *ui.Context, options SearchSelectOptions, height
 						})
 					row.Style(s.Dynamic(func() s.Attr {
 						if selected() {
-							return widgetpaint.Attrs(k.look.Selected)
+							return widgetpaint.Attrs(current().look.Selected)
 						}
-						return widgetpaint.Attrs(appearance)
+						return widgetpaint.Attrs(current().look.Option)
 					}))
 					if !virtual && ui.Untrack(selected) && !ui.Untrack(parts.Filtering) {
 						// Schedule the first reveal as the row is attached. A
@@ -335,7 +348,12 @@ func (k *Inputs) searchSelect(c *ui.Context, options SearchSelectOptions, height
 					if choice.FontFamily != "" {
 						option.Font = choice.FontFamily
 					}
-					formText(c, choice.Label, option).Style(s.MinWidth(0), s.Grow(1), s.SingleLine(true)).PassThrough(true)
+					formText(c, choice.Label, option).Style(s.TextColor(func() s.Color {
+						if choice.Disabled {
+							return widgetpaint.Color(current().look.OptionDisabled.Text)
+						}
+						return widgetpaint.Color(current().look.Option.Text)
+					}), s.MinWidth(0), s.Grow(1), s.SingleLine(true)).PassThrough(true)
 				})
 			}
 			padding := s.Padding(list.Padding[0], list.Padding[1:]...)
@@ -384,8 +402,10 @@ func (k *Inputs) searchSelect(c *ui.Context, options SearchSelectOptions, height
 			parts.Empty(func() {
 				ui.Show(func() bool { return len(items()) == 0 && options.NoMatches != "" }, func() {
 					empty := k.look.OptionDisabled
-					widgetpaint.Paint(ui.Row().Style(s.Height(empty.Height), s.Align(s.Center), s.Justify(s.Center)), empty).
-						Children(func() { formText(c, options.NoMatches, empty).Style(s.SingleLine(true)).PassThrough(true) })
+					widgetpaint.PaintFunc(ui.Row().Style(s.Height(empty.Height), s.Align(s.Center), s.Justify(s.Center)), func() theme.WidgetStyle { return current().look.OptionDisabled }).
+						Children(func() {
+							formText(c, options.NoMatches, empty).Style(s.Dynamic(func() s.Attr { return widgetpaint.Text(current().look.OptionDisabled) }), s.SingleLine(true)).PassThrough(true)
+						})
 				})
 			})
 		})

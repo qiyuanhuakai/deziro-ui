@@ -13,6 +13,7 @@ import (
 // DesktopPreset identifies the matching original Native design. An arbitrary
 // theme with the same ID but different component rules does not match.
 func (k Kit) DesktopPreset() (id, mode string) {
+	k = k.resolved()
 	if k.recipes == nil {
 		return "", ""
 	}
@@ -26,6 +27,7 @@ func (k Kit) SurfaceOpacity() (int, bool) { return k.surfaceOpacity, k.hasSurfac
 // DesktopTokens projects the validated colors onto an opaque host palette.
 // Fields and buttons use their original alpha through the component recipes.
 func (k Kit) DesktopTokens(base theme.Tokens) theme.Tokens {
+	k = k.resolved()
 	if k.recipes == nil {
 		return base
 	}
@@ -49,6 +51,7 @@ func (k Kit) DesktopTokens(base theme.Tokens) theme.Tokens {
 // WindowTokens mirrors Theme for hosts that construct the root palette from
 // tokens. Child controls continue to use the complete font fallback list.
 func (k Kit) WindowTokens(base theme.Tokens) theme.Tokens {
+	k = k.resolved()
 	t := k.DesktopTokens(base)
 	if k.recipes != nil && k.interfaceFont == "" && k.recipes.windowFont != "" {
 		t.FontFamilies = []string{k.recipes.windowFont}
@@ -57,6 +60,7 @@ func (k Kit) WindowTokens(base theme.Tokens) theme.Tokens {
 }
 
 func (k Kit) StatusAppearance() theme.StatusAppearance {
+	k = k.resolved()
 	if k.recipes == nil {
 		return theme.StatusAppearance{}
 	}
@@ -85,6 +89,7 @@ func (k Kit) DesktopField(base theme.WidgetStyle) theme.WidgetStyle {
 }
 
 func (k Kit) desktopControl(component string, base theme.WidgetStyle, hover bool) theme.WidgetStyle {
+	k = k.resolved()
 	if k.recipes == nil {
 		return base
 	}

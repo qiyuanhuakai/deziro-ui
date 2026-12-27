@@ -42,21 +42,32 @@ func MaterialColorReader(base [4]uint8, values *theme.ColorRange, read func() in
 func Paint(element ui.Element, style theme.WidgetStyle) ui.Element {
 	element.Style(Bound(style, nil))
 	if style.BackdropBlur > 0 {
-		strength := float32(1)
-		if style.BackdropBlurOpacity != nil {
-			strength = *style.BackdropBlurOpacity
-		}
-		material := glassMaterial{
-			radius: style.BackdropBlur, strength: strength, tint: Color(style.Fill), gradient: style.Gradient,
-		}
-		if tint := MaterialColorReader(style.Fill, style.FillRange, style.MaterialOpacity()); tint != nil && material.gradient == nil {
-			ui.Effect(func() {
-				material.tint = tint()
-				element.Material(material)
-			})
-		} else {
-			element.Material(material)
-		}
+		element.MaterialFunc(func() ui.Material { return glass(style) })
 	}
 	return element
+}
+
+// PaintFunc changes both the attributes and the material of a retained
+// element. The caller supplies the active appearance in the local scope.
+func PaintFunc(element ui.Element, read func() theme.WidgetStyle) ui.Element {
+	element.Style(s.Dynamic(func() s.Attr { return Attrs(read()) }))
+	element.MaterialFunc(func() ui.Material { return glass(read()) })
+	return element
+}
+
+func glass(style theme.WidgetStyle) ui.Material {
+	if style.BackdropBlur <= 0 {
+		return nil
+	}
+	strength := float32(1)
+	if style.BackdropBlurOpacity != nil {
+		strength = *style.BackdropBlurOpacity
+	}
+	material := glassMaterial{
+		radius: style.BackdropBlur, strength: strength, tint: Color(style.Fill), gradient: style.Gradient,
+	}
+	if tint := MaterialColorReader(style.Fill, style.FillRange, style.MaterialOpacity()); tint != nil && material.gradient == nil {
+		material.tint = tint()
+	}
+	return material
 }

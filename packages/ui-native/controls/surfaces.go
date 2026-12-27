@@ -33,9 +33,11 @@ func (k Kit) PaintCard(c *ui.Context, card ui.Element, selected func() bool, int
 	}
 	// Explicit card states may replace a gradient with a solid fill. Keep
 	// the focus indicator independent of authored selection and hover.
-	if book := k.recipes; book != nil && len(book.components["card"]) > 1 {
+	if k.recipes != nil && (k.live != nil || len(k.recipes.components["card"]) > 1) {
 		card.Style(style.Dynamic(func() style.Attr {
-			if c.Preferences().HighContrast {
+			k := k.resolved()
+			book := k.recipes
+			if c.Preferences().HighContrast || len(book.components["card"]) <= 1 {
 				return style.Attr{}
 			}
 			palette := k.styleTheme(c)
@@ -52,6 +54,7 @@ func (k Kit) PaintCard(c *ui.Context, card ui.Element, selected func() bool, int
 	}
 	// Preserve the same visible interaction ring for default-only recipes.
 	return card.Style(style.Dynamic(func() style.Attr {
+		k := k.resolved()
 		palette := k.styleTheme(c)
 		var surface paint
 		if k.recipes != nil && !c.Preferences().HighContrast {
@@ -286,41 +289,52 @@ func (k Kit) menuSkin(c *ui.Context) menutree.Skin {
 	}
 }
 
-func (k Kit) surface(c *ui.Context, view ui.Element, component string, backdrop bool) ui.Element {
-	k = k.inherit(c)
+// The popup tint, the opaque fallback and the frosted material must come
+// from the same mode, including when a dialog is already open.
+func (k Kit) backdrop(component string) (tint, fallback style.Color, layer ui.Material) {
 	book := k.recipes
-	var tint, fallback style.Color
-	if book != nil && backdrop {
-		role := "popup"
-		fallback = book.popupFallback
-		if component == "window" {
-			role, fallback = "background", book.colors["background"]
-			fallback.A = 255
-		}
-		defaultPaint := book.components[component]["default"]
-		if defaultPaint.OpaqueFill != "" {
-			fallback = book.colors[defaultPaint.OpaqueFill]
-		}
-		if defaultPaint.Fill != "" {
-			role = defaultPaint.Fill
-		}
-		tint = book.colors[role]
-		blur := book.blur
-		if defaultPaint.BackdropBlur != nil {
-			blur = *defaultPaint.BackdropBlur
-		}
-		saturation := book.backdropSaturation
-		if defaultPaint.BackdropSaturation != nil {
-			saturation = *defaultPaint.BackdropSaturation
-		}
-		if !k.opaqueOverlays && blur > 0 && book.blurStrength > 0 && tint.A < 255 && defaultPaint.Gradient == nil {
-			view.Material(material.Frosted{
-				Blur: blur, Strength: book.blurStrength, Saturation: saturation,
-				Tint: tint, OpaqueFallback: fallback, ContrastFallback: contrastPalette(k.appearance).Background,
-			})
+	role := "popup"
+	fallback = book.popupFallback
+	if component == "window" {
+		role, fallback = "background", book.colors["background"]
+		fallback.A = 255
+	}
+	defaultPaint := book.components[component]["default"]
+	if defaultPaint.OpaqueFill != "" {
+		fallback = book.colors[defaultPaint.OpaqueFill]
+	}
+	if defaultPaint.Fill != "" {
+		role = defaultPaint.Fill
+	}
+	tint = book.colors[role]
+	blur := book.blur
+	if defaultPaint.BackdropBlur != nil {
+		blur = *defaultPaint.BackdropBlur
+	}
+	saturation := book.backdropSaturation
+	if defaultPaint.BackdropSaturation != nil {
+		saturation = *defaultPaint.BackdropSaturation
+	}
+	if !k.opaqueOverlays && blur > 0 && book.blurStrength > 0 && tint.A < 255 && defaultPaint.Gradient == nil {
+		layer = material.Frosted{
+			Blur: blur, Strength: book.blurStrength, Saturation: saturation,
+			Tint: tint, OpaqueFallback: fallback, ContrastFallback: contrastPalette(k.appearance).Background,
 		}
 	}
+	return
+}
+
+func (k Kit) surface(c *ui.Context, view ui.Element, component string, backdrop bool) ui.Element {
+	k = k.inherit(c)
+	if k.recipes != nil && backdrop {
+		view.MaterialFunc(func() ui.Material {
+			_, _, m := k.resolved().backdrop(component)
+			return m
+		})
+	}
 	return view.Style(style.Dynamic(func() style.Attr {
+		k := k.resolved()
+		book := k.recipes
 		palette := k.styleTheme(c)
 		appearance := paint{fill: palette.Surface, text: palette.Text, border: palette.Border}
 		if component == "window" {
@@ -330,8 +344,9 @@ func (k Kit) surface(c *ui.Context, view ui.Element, component string, backdrop 
 		if book != nil {
 			preferences := c.Preferences()
 			if !preferences.HighContrast {
+				var fallback style.Color
 				if backdrop {
-					appearance.fill = tint
+					appearance.fill, fallback, _ = k.backdrop(component)
 				}
 				appearance = book.paint(component, appearance, controlState{})
 				if backdrop && (preferences.ReduceTransparency || k.opaqueOverlays) {
@@ -349,6 +364,7 @@ func (k Kit) menuItem(c *ui.Context, row ui.Element, choice menutree.Action) {
 
 func (k Kit) paintMenuItem(c *ui.Context, row ui.Element, selected func() bool) {
 	row.DimDisabled(false).Style(style.Dynamic(func() style.Attr {
+		k := k.resolved()
 		palette := k.styleTheme(c)
 		contrast := k.recipes != nil && c.Preferences().HighContrast
 		base := controlState{selected: selected()}

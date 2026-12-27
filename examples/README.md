@@ -2,7 +2,7 @@
 
 [React](react) and [MyGo Native](native) implement the same small reading
 list with a form, a menu, a confirmation and a light/dark switch. Copy
-either directory by itself. Both lock the published 0.10.0 library.
+either directory by itself. Both lock the published 0.10.1 library.
 Start with the instructions in the directory you chose. The [Native mixer](native/cmd/knob)
 also reads Harbor's custom part recipes. [Explorer](../docs/explorer.md) shows the full catalog.
 

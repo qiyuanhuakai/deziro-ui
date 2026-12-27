@@ -32,7 +32,7 @@ The host remains responsible for window creation and system blur.
 ## Install and load
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.10.0
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.10.1
 ```
 
 This example uses an original palette. Pass your own compiled recipe
@@ -119,7 +119,7 @@ A parent never selects a material or substitutes its colors. Use
 All of these routes implement `desktop.Styles`. Check the
 [license boundaries](../LICENSE.md) before distributing preset data.
 
-## Built-in skins in v0.10.0
+## Built-in skins in v0.10.1
 
 `ui-presets/recipes` ships eight pairs of recipe and skin documents.
 Call `recipes.IDs()`, `recipes.Read(id)` and `recipes.ReadSkin(id)`.

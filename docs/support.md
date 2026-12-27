@@ -4,16 +4,16 @@
 
 ## Pick a version
 
-Use [0.10.0](https://github.com/qiyuanhuakai/deziro-ui/releases/tag/v0.10.0)
+Use [0.10.1](https://github.com/qiyuanhuakai/deziro-ui/releases/tag/v0.10.1)
 for the [starters](../examples) and MyGo **v1.0.0-beta.17**.
-The [release receipt](https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.10.0/release-candidate.json)
+The [release receipt](https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.10.1/release-candidate.json)
 identifies the checked React archive, source revision, Go tags and verification attempt.
 See [migration](migration-0.10.md) for host changes. Earlier rows record the release
 where a feature first appeared.
 
 | Scope | Available behavior | Evidence boundary |
 | --- | --- | --- |
-| **0.10.0** | Native `dui`, scoped recipes and bindings, virtualized pickers, desktop layouts, [Explorer](explorer.md) and [qualified parts](extensions.md) | The starter modules use release pins. Independent consumers exercise local checkout and published package paths separately. |
+| **0.10.1** | Native `dui`, scoped recipes and bindings, virtualized pickers, desktop layouts, [Explorer](explorer.md) and [qualified parts](extensions.md) | The starter modules use release pins. Independent consumers exercise local checkout and published package paths separately. |
 | 0.7.2 | Typed desktop entry and separate status label/background roles | The original MIT Native release used MyGo beta.2. Later versions have different license options. |
 | 0.7.3 | Default ComboBox scope/density, desktop card, dialog and primary paint, checked package guides and starter sources | Consumer jobs install the candidate React archive and use the candidate Go checkout. The changes remain in the current release. |
 | 0.7.4 | MIT FlatWhite, Liquid Glass and Sci-Fi recipes in `ui-native/themes`, Go Presets and React | The standalone Native fixture exercises all three themes without `ui-presets`. Shared desktop appearance data remains GPL. See [license boundaries](../LICENSE.md). |
@@ -54,7 +54,7 @@ The [public API check](verification.md#public-api-review) tracks every tier.
 | React in Chromium | Installed archive, nested scopes, overlays inside dialogs, focus, keyboard and composition events, zoom, RTL, theme changes, reduced motion and contrast checks. | Simulated composition cannot confirm a system IME or screen reader. |
 | Windows WebView2 and X11 WebKitGTK | [WebView2 input](webview2-live-acceptance.md) and [WebKitGTK input](webkitgtk-input-acceptance.md) record previous live host scenarios. | Window decorations, system backdrops and shortcut capture belong to the host. |
 | Native software renderer | Independent Go controls and desktop consumers, sampled paint, selection, scrolling, focus and action dispatch. | A software image does not measure GPU performance or establish platform accessibility. |
-| Windows Native | [Live UI Automation report](native-live-verification.md) covers focus, labels and edits. | **Experimental** Narrator read the edit label and window title. In the recorded comparison it omitted the two Native buttons even though UI Automation reported focus. |
+| Windows Native | [Live UI Automation report](native-live-verification.md) covers focus, labels and edits. | **Experimental** The v0.10.0 Narrator follow-up read all labels on Windows 11 ARM64. On Windows Server 2025 x64 it missed the Native edit and buttons despite confirmed keyboard focus. |
 | Linux Native | GTK 4.14+ desktop. [Linux report](native-linux-acceptance.md) covers X11/Wayland scenarios including Orca and IBus. | **Experimental** direct single-line AT-SPI editing was probed. The asynchronous clipboard proxy still has a widget-lifetime constraint. Keep it out of production paths. |
 | macOS 26 on Apple Silicon and Intel | Verify runs the Native and preset suites, opens Explorer, checks for a visible window after a laid-out frame and renders an older local package. | Automated desktop launch and software PNGs. No VoiceOver, physical IME or compositor fidelity claim. |
 | Mobile and SSR | Outside the current desktop matrix. | Verify a real application separately. |

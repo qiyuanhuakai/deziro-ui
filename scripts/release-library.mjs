@@ -137,6 +137,27 @@ function publishingIO(version, source, dir, files) {
     tag_name: version, target_commitish: source, name: "Deziro UI " + version,
     draft: true, prerelease, make_latest: "false",
     body: "Verified React archive and separately versioned Native and preset modules. See release-candidate.json for the exact source and verification run.\n\n" +
+      (version === "v0.10.1" ? [
+        "## 原生主题切换和输入焦点",
+        "",
+        "- 修复局部主题读取导致的额外重建。固定主题保留原有配色，跟随系统的主题按新模式构建。",
+        "- 调整字号和高对比度时，表格行高与滑块外观可以同步更新，保留输入焦点、选中项和数值。",
+        "- 继续使用 MyGo v1.0.0-beta.17。Windows 讲述人测试增加了实际焦点和阅读光标检查，按钮播报仍属实验性支持。",
+        "",
+        "## Native theme and focus fixes",
+        "",
+        "Scoped controls now distinguish construction-time recipes from live color bindings. Row sizing and slider contrast respond to accessibility changes without resetting focus, selection or values. Narrator button speech remains experimental.",
+        "",
+        "Use matching v0.10.1 versions of the Native and optional presets modules.",
+        "",
+        "```sh",
+        "go run github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/cmd/deziro-explorer@v0.10.1",
+        "```",
+        "",
+        "[Upgrade guide](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.1/docs/migration-0.10.md) · [Platform support](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.1/docs/support.md)",
+        "",
+        "",
+      ].join("\n") : "") +
       (version === "v0.10.0" ? [
         "## Native 组件浏览器与局部主题",
         "",

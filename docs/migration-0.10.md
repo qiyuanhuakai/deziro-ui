@@ -2,16 +2,25 @@
 
 The Go entry for a new window is [`dui`](../packages/ui-native/dui).
 Existing `controls`, `patterns`, `desktop`, `theme` and React imports remain
-available. The version is 0.10.0. MyGo is still a beta dependency.
+available. The version is 0.10.1. MyGo is still a beta dependency.
+
+## Moving from 0.10.0
+
+Upgrade both Go modules together if you use the optional presets. In 0.10.1,
+`dui.Current()`, `Controls()` and `Desktop()` look up recipes at construction
+time. Mount children through the kit's scope for system theme changes. Read
+`Mode()` and `Material()` inside live bindings when a value must track changes.
+Fixed scopes keep their selected palette. Changing text size or contrast
+updates table rows and sliders while retaining selection, focus and values.
 
 ## Choose a catalog
 
 Use Go 1.27.3 or later. In your application's Go module, update the modules you import together.
 
 ```sh
-go get github.com/egoist/mygo@v1.0.0-beta.17 github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.10.0
+go get github.com/egoist/mygo@v1.0.0-beta.17 github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.10.1
 # Only when using the presets module
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.10.0
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.10.1
 go mod tidy
 go test ./...
 ```
@@ -62,7 +71,7 @@ reported to the accessibility tree. For user-defined controls see
 ## React
 
 ```sh
-pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.10.0/deziro-ui-react-0.10.0.tgz
+pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.10.1/deziro-ui-react-0.10.1.tgz
 ```
 
 Keep your existing named imports and core stylesheet. The React package

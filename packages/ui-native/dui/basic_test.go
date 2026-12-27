@@ -173,3 +173,37 @@ func TestFeedbackAndSplitPane(t *testing.T) {
 		t.Errorf("split clamp %v", size.Peek())
 	}
 }
+
+func TestCenteredSearchAndLargeNumberInputs(t *testing.T) {
+	kit := testKit(t, "macos", dui.Light)
+	query := ui.NewSignal("")
+	var number *ui.NumberInputElement
+	v := ui.NewTester(func() {
+		kit.Scope(func() {
+			k := dui.Current()
+			ui.Column().Style(s.Width(280), s.Align(s.Center), s.Gap(8)).Children(func() {
+				k.SearchField(query, "Search collection")
+				number = k.DecimalInput(ui.NewSignal("12.50"), "Price", "0", "99", "0.01")
+			})
+		}).Style(s.Width(s.Fill), s.Height(s.Fill))
+	}, 320, 224)
+	defer v.Close()
+	bounds, ok := v.Find("Search collection")
+	if !ok || bounds.W < 260 {
+		t.Errorf("collapsed search input %v", bounds)
+	}
+	if err := v.Focus("Search collection"); err != nil {
+		t.Fatal(err)
+	}
+	v.Type("tide")
+	initial := number.Input().Element.Bounds()
+	v.SetPreferences(ui.Preferences{TextScale: 1.8, HighContrast: true})
+	after, ok := v.Find("Search collection")
+	if !ok || after.H <= bounds.H || !v.Focused("Search collection") || query.Peek() != "tide" {
+		t.Errorf("search after scaling %v, text=%q", after, query.Peek())
+	}
+	enlarged := number.Input().Element.Bounds()
+	if enlarged.H <= initial.H || enlarged.H != number.Increase().Bounds().H || enlarged.H != number.Decrease().Bounds().H {
+		t.Fatalf("number field before=%v, after=%v, step=%v", initial, enlarged, number.Increase().Bounds())
+	}
+}

@@ -152,6 +152,15 @@ func (k Kit) controlDimensions() (height, padding float32) {
 	return height, padding
 }
 
+// controlHeight preserves authored density at the standard text size.
+// Accommodate an enlarged line in-place when accessibility settings change.
+func (k Kit) controlHeight(c *ui.Context, base float32) float32 {
+	if c.Preferences().TextScale <= 1 {
+		return base
+	}
+	return max(base, k.Theme(c).FontSize*1.4+8)
+}
+
 type ButtonOptions struct {
 	Label       string
 	Primary     bool
@@ -216,7 +225,7 @@ func (k Kit) paintButtonPart(c *ui.Context, button ui.Element, options ButtonOpt
 		}
 	}
 	button.Label(options.Label).FocusRing(true).
-		Style(style.Height(height), style.PaddingX(padding), style.Align(style.Center), style.Justify(style.Center),
+		Style(style.Height(func() float32 { return k.controlHeight(c, height) }), style.PaddingX(padding), style.Align(style.Center), style.Justify(style.Center),
 			style.Cursor(style.CursorPointer), style.Disabled(style.Cursor(style.CursorDefault)),
 			style.Dynamic(func() style.Attr {
 				palette := k.Theme(c)
@@ -358,7 +367,7 @@ func (k Kit) styleField(c *ui.Context, field ui.Element, options FieldOptions) u
 
 func (k Kit) paintField(c *ui.Context, field ui.Element, options FieldOptions) ui.Element {
 	height, padding := k.controlDimensions()
-	return field.DimDisabled(false).FocusRing(true).Style(style.Height(height), style.PaddingX(padding), k.textStyle("field"),
+	return field.DimDisabled(false).FocusRing(true).Style(style.Height(func() float32 { return k.controlHeight(c, height) }), style.PaddingX(padding), k.textStyle("field"),
 		style.Dynamic(func() style.Attr {
 			palette := k.Theme(c)
 			contrast := k.recipes != nil && c.Preferences().HighContrast

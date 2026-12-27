@@ -77,14 +77,16 @@ func (k Kit) SearchField(c *ui.Context, value *ui.Signal[string], options Search
 	iconSize := min(16, height*.55)
 	return SearchField(value, options, SearchFieldAppearance{
 		Frame: func(box ui.Element) {
-			box.Style(style.Height(height))
+			// The returned handle styles the editor. Its icon is positioned against
+			// this outer frame, which must also stretch inside centered columns.
+			box.Style(style.MinWidth(0), style.Width(style.Fill), style.Height(func() float32 { return k.controlHeight(c, height) }))
 		},
 		Input: func(input ui.Element) {
 			k.paintField(c, input, FieldOptions{}).Style(style.PaddingLeft(padding + iconSize + 6))
 		},
 		Icon: func() {
 			ui.Icon(searchGlyph).PassThrough(true).Style(style.Position(style.Absolute), style.Left(padding),
-				style.Top((height-iconSize)/2), style.Width(iconSize), style.Height(iconSize),
+				style.Top(func() float32 { return (k.controlHeight(c, height) - iconSize) / 2 }), style.Width(iconSize), style.Height(iconSize),
 				style.TextColor(func() style.Color { return k.Theme(c).TextMuted }))
 		},
 	})

@@ -20,9 +20,9 @@ func mixer(k dui.Kit, state string) {
 	level := ui.NewSignal(64.)
 	muted := ui.NewSignal(state == "disabled")
 	k.Card().Style(s.Width(s.Fill), s.Padding(20), s.Gap(14)).Children(func() {
-		ui.Row().Style(s.Width(s.Fill), s.Gap(18), s.Align(s.Center)).Children(func() {
+		ui.Row().Style(s.Width(s.Fill), s.Gap(14), s.Align(s.Center), s.Wrap(true)).Children(func() {
 			knob.Volume(level, "Volume", nil).Disabled(muted)
-			ui.Column().Style(s.Grow(1), s.Gap(2)).Children(func() {
+			ui.Column().Style(s.Grow(1), s.MinWidth(112), s.Gap(2)).Children(func() {
 				ui.Text("Studio output").Style(s.FontWeight(s.Semibold), s.FontSize(16))
 				ui.Text(func() string {
 					if muted.Get() {
@@ -31,7 +31,7 @@ func mixer(k dui.Kit, state string) {
 					return fmt.Sprintf("%.0f%% volume", level.Get())
 				}).Style(s.TextColor(s.Palette.TextMuted))
 			})
-			k.Switch(muted, "Mute").Style(s.Width(102))
+			k.Switch(muted, "Mute").Style(s.Width(116))
 		})
 		k.Separator(false, "")
 		k.Slider(level, controls.SliderOptions{Label: "Output gain", Min: 0, Max: 100, Step: 1}).Style(s.Width(s.Fill)).Disabled(muted)
@@ -65,7 +65,7 @@ func field(k dui.Kit, state string) {
 
 func search(k dui.Kit, state string) {
 	query := ui.NewSignal("")
-	k.SearchField(query, "Search the library").Style(s.Width(s.Fill))
+	k.SearchField(query, "Search the library")
 	ui.Text(func() string { return "Query: " + query.Get() }).Style(s.TextColor(s.Palette.TextMuted))
 }
 
@@ -136,11 +136,11 @@ func color(k dui.Kit, state string) {
 func card(k dui.Kit, state string) {
 	selected := ui.NewSignal(state == "selected")
 	c := ui.Current()
-	tile := ui.ButtonBase().Label("Ocean study").Style(s.Width(s.Fill), s.Padding(20), s.Gap(6))
+	tile := ui.ButtonBase().Label("Ocean study").Style(s.Width(s.Fill), s.Direction(s.Vertical), s.Align(s.Start), s.Padding(20), s.Gap(6))
 	k.Controls().PaintCard(c, tile, selected.Get, true).Disabled(state == "disabled").
 		OnClick(func() { selected.Update(func(v bool) bool { return !v }) }).Children(func() {
 		ui.Text("Ocean study").Style(s.FontWeight(s.Bold), s.FontSize(18))
-		ui.Text("12 tracks   /   48 kHz   /   Stereo")
+		ui.Text("12 tracks   /   48 kHz   /   Stereo").Style(s.Wrap(true))
 	})
 }
 
@@ -301,10 +301,7 @@ func alert(k dui.Kit, state string) {
 }
 
 func loading(k dui.Kit, state string) {
-	ui.Row().Style(s.Align(s.Center), s.Gap(12)).Children(func() {
-		k.Spinner("Rendering")
-		ui.Text("Rendering preview…")
-	})
+	k.Spinner("Rendering preview…")
 	k.Skeleton("Loading tracks", 3)
 }
 

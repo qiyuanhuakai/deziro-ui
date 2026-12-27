@@ -9,6 +9,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/dui"
 )
 
@@ -60,5 +61,22 @@ func TestPreviewEnvironments(t *testing.T) {
 	p.contrast, p.opaque, p.reduced = true, true, true
 	if frame, err := p.frame(); err != nil || frame.Bounds().Dx() != 480 || frame.Bounds().Dy() != 300 {
 		t.Fatalf("scale or preferences: %v, %v", frame.Bounds(), err)
+	}
+}
+
+func TestNarrowOutputControls(t *testing.T) {
+	p := standard()
+	p.preset = "macos"
+	kit, err := p.kit()
+	if err != nil {
+		t.Fatal(err)
+	}
+	v := ui.NewTesterWith(func() { p.draw(kit) }, 280, 320, ui.TesterOptions{Preferences: ui.Preferences{TextScale: 1.6, HighContrast: true}})
+	defer v.Close()
+	for _, name := range []string{"Volume", "Mute", "Output gain"} {
+		r, ok := v.Find(name)
+		if !ok || r.X < 0 || r.X+r.W > 280 || r.Y < 0 || r.Y+r.H > 320 {
+			t.Errorf("%q outside the viewport %v", name, r)
+		}
 	}
 }

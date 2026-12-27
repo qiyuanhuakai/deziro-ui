@@ -28,7 +28,7 @@ func showOnce(options mygo.WindowOptions, build func()) error {
 				v := size.Get()
 				if v.Width > 0 && v.Height > 0 {
 					select {
-					case frames <- fmt.Sprintf("%dx%d", v.Width, v.Height):
+					case frames <- fmt.Sprintf("%gx%g", v.Width, v.Height):
 					default:
 					}
 				}

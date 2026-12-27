@@ -24,6 +24,10 @@
     },
     "recipes": {
       "type": "object",
+      "maxProperties": 73,
+      "patternProperties": {
+        "^[a-z][a-z0-9-]{0,23}(?:\\.[a-z][a-z0-9-]{0,23}){2,4}$": { "$ref": "#/definitions/partRecipe" }
+      },
       "additionalProperties": false,
       "properties": {
         "button": { "$ref": "#/definitions/states" },
@@ -130,6 +134,36 @@
             ]
           }
         }
+      }
+    },
+    "partPaint": {
+      "type": "object", "additionalProperties": false, "minProperties": 1,
+      "properties": {
+        "fill": { "$ref": "#/definitions/tokenName" },
+        "text": { "$ref": "#/definitions/tokenName" },
+        "border": { "$ref": "#/definitions/tokenName" }
+      }
+    },
+    "partRecipe": {
+      "description": "Third-party part. Use 3–5 dotted segments, e.g. community.audio.knob.pointer. Size and radius are fixed across interaction states.",
+      "type": "object", "additionalProperties": false, "required": ["default"],
+      "properties": {
+        "default": {
+          "type": "object", "additionalProperties": false, "minProperties": 1,
+          "properties": {
+            "fill": { "$ref": "#/definitions/tokenName" },
+            "text": { "$ref": "#/definitions/tokenName" },
+            "border": { "$ref": "#/definitions/tokenName" },
+            "radius": { "$ref": "#/definitions/tokenName" },
+            "size": { "$ref": "#/definitions/tokenName" }
+          }
+        },
+        "selected": { "$ref": "#/definitions/partPaint" },
+        "hover": { "$ref": "#/definitions/partPaint" },
+        "pressed": { "$ref": "#/definitions/partPaint" },
+        "focus": { "$ref": "#/definitions/partPaint" },
+        "invalid": { "$ref": "#/definitions/partPaint" },
+        "disabled": { "$ref": "#/definitions/partPaint" }
       }
     },
     "paint": {

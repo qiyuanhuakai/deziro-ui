@@ -5,6 +5,7 @@ package controls
 import (
 	"bytes"
 	"encoding/json"
+	"maps"
 	"sync"
 
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/themes"
@@ -43,6 +44,15 @@ func originalModes(id string) func() []byte {
 func visualModes(modes map[string]compiledMode) ([]byte, error) {
 	pair := [2]compiledMode{modes["light"], modes["dark"]}
 	pair[0].ID, pair[1].ID = "", ""
+	// An optional third-party recipe must not change the built-in desktop
+	// control set. Preserve the validated recipes on the source modes.
+	for i := range pair {
+		if len(pair[i].Recipes) == 0 {
+			continue
+		}
+		pair[i].Recipes = maps.Clone(pair[i].Recipes)
+		maps.DeleteFunc(pair[i].Recipes, func(name string, _ map[string]paintRoles) bool { return partName.MatchString(name) })
+	}
 	return json.Marshal(pair)
 }
 

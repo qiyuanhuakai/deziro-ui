@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, ComboBox, ContextMenu, Dialog, Disclosure, DisclosureView, Field, Menu, Select, Slider, Tabs, type ContextMenuProps } from "@deziro/ui-react/controls";
 import { Card, ItemCard, ItemCardAction, ItemCardBadge, ItemCardBadges, ItemCardContent, ItemCardMeta, RadialMenu, SearchablePicker, SearchField, ShortcutKeys, ShortcutRemove, StatusActions, VirtualList, type RadialDock, type VirtualListHandle, type VirtualListPage } from "@deziro/ui-react/patterns";
-import { ThemeRoot, WindowSurface, type ResolvedTheme } from "@deziro/ui-react/theme";
+import { ThemeRoot, WindowSurface, useThemePart, type ResolvedTheme } from "@deziro/ui-react/theme";
 import { BUILTIN_THEMES, isBuiltinTheme } from "@deziro/ui-react/theme-ids";
 import * as metadata from "@deziro/ui-react/themes";
 import switchyard from "./switchyard.json";
@@ -21,7 +21,16 @@ import "@deziro/ui-react/styles/core.css";
 import "@deziro/ui-react/styles/desktop-shell.css";
 import "@deziro/ui-react/styles/components/shortcut-keys.css";
 
-const paper: ResolvedTheme = { id: "paper", mode: "light", tokens: {
+function PartProbe({ id }: { id: string }) {
+  const part = useThemePart("community.audio.knob", { size: 44, radius: 0, fill: "", text: "", border: "" },
+    { hovered: true, focused: true, disabled: id === "disabled" });
+  return <span hidden data-part={id} data-value={JSON.stringify(part)} />;
+}
+
+const paper: ResolvedTheme = { recipes: {
+  "community.audio.knob": { default: { size: 56, fill: "surface" }, hover: { fill: "accent" },
+    focus: { border: "focus" }, disabled: { text: "muted" } },
+}, id: "paper", mode: "light", tokens: {
   background: "#f2f0e9", surface: "#fffdf8", popup: "#fffdf8", text: "#242422",
   muted: "#55544f", accent: "#1757c2", onAccent: "#ffffff", border: "#73706a",
   focus: "#1757c2", selected: "#dce8fb", radius: 6, blur: 0,
@@ -72,6 +81,7 @@ function Editor() {
     setAccent(value => value === "#ac2142" ? "#077448" : "#ac2142");
   }}>
     <ThemeRoot theme={paper} overrides={{ accent }} motion="reduce" dir="rtl">
+      <PartProbe id="active" /><PartProbe id="disabled" />
       <section aria-label="Paper workspace" className="deziro-desktop-shell">
         <Button tone="primary">Paper action</Button>
         <p id="project-guideline">Notes are internal.</p>
@@ -91,6 +101,7 @@ function Editor() {
           onChange={event => setGain(event.currentTarget.valueAsNumber)}
           onKeyDown={event => { if (event.key === "ArrowRight") event.preventDefault(); }} />
         <ThemeRoot theme={dusk} density="compact">
+          <PartProbe id="inner" />
           <section aria-label="Nested inspector">
             <Button tone="primary">Inspector action</Button>
             <Button onClick={() => setOpen(true)}>Edit project</Button>

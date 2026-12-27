@@ -3,6 +3,10 @@ import assert from "node:assert/strict";
 export async function verifyReactScopes(page, baseURL) {
   const origin = new URL(baseURL);
   await page.goto(new URL("/scope.html", origin).href);
+  const probe = async id => JSON.parse(await page.locator(`[data-part="${id}"]`).getAttribute("data-value"));
+  assert.deepEqual(await probe("active"), { size: 56, radius: 0, fill: "#ac2142", text: "", border: "#1757c2" });
+  assert.deepEqual(await probe("disabled"), { size: 56, radius: 0, fill: "#fffdf8", text: "#55544f", border: "" });
+  assert.deepEqual(await probe("inner"), { size: 44, radius: 0, fill: "", text: "", border: "" });
   await verifyScopedComboBox(page);
   await page.evaluate(() => window.scrollTo(0, 0));
   const button = name => page.getByRole("button", { name, exact: true });

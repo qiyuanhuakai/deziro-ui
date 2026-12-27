@@ -14,7 +14,11 @@ type Paint = Partial<Record<typeof parts[number], string>> & {
 type ComponentRecipe = Partial<Record<typeof states[number], Paint>>;
 type RecipeComponent = "button" | "primaryButton" | "tab" | "field" | "dialog" | "menu" | "menuItem" | "card" | "window";
 
-export type Recipes = Readonly<Partial<Record<RecipeComponent, ComponentRecipe>>>;
+type PartPaint = Pick<Paint, "fill" | "text" | "border">;
+export type PartRecipe = { default: PartPaint & { size?: number; radius?: number } }
+  & Partial<Record<Exclude<typeof states[number], "default"> | "focus", PartPaint>>;
+export type Recipes = Readonly<Partial<Record<RecipeComponent, ComponentRecipe>
+  & Record<`${string}.${string}.${string}`, PartRecipe>>>;
 export const RecipeContext = createContext<{
   colors: Readonly<Record<string, unknown>>;
   recipes: Recipes;

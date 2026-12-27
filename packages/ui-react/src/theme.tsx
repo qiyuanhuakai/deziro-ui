@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { backdropFilter, RecipeContext, useRecipeStyle, type Recipes } from "./recipe.js";
+import { backdropFilter, RecipeContext, useRecipeStyle, type PartRecipe, type Recipes } from "./recipe.js";
 
 export interface ThemeTokens {
   background: string;
@@ -39,6 +39,42 @@ export interface ResolvedTheme {
   tokens: Readonly<ThemeTokens>;
   colors?: Readonly<Record<string, string>>;
   recipes?: Recipes;
+}
+
+export type PartStyle = { size: number; radius: number; fill: string; text: string; border: string };
+export type PartState = Partial<Record<"selected" | "hovered" | "pressed" | "focused" | "invalid" | "disabled", boolean>>;
+
+/** Resolve a third-party component's solid paint. The component owns input,
+ * accessible semantics and focus indication. Unknown parts keep the fallback. */
+export function useThemePart(name: string, fallback: PartStyle, state: PartState = {}): PartStyle {
+  const ctx = useContext(RecipeContext);
+  if (!ctx || !/^[a-z][a-z0-9-]{0,23}(?:\.[a-z][a-z0-9-]{0,23}){2,4}$/.test(name)) return fallback;
+  const part = ctx.recipes[name as `${string}.${string}.${string}`];
+  if (!part?.default) return fallback;
+  const style = { ...fallback };
+  const { size, radius } = part.default;
+  if (typeof size === "number" && size >= 8 && size <= 64) style.size = size;
+  if (typeof radius === "number" && radius >= 0 && radius <= 64) style.radius = radius;
+  const colors = ctx.colors;
+  function apply(key: keyof PartRecipe) {
+    const paint = part?.[key];
+    if (!paint) return;
+    for (const key of ["fill", "text", "border"] as const) {
+      const role = paint[key];
+      const color = role && colors[role];
+      if (typeof color === "string" && /^#[\da-f]{6}(?:[\da-f]{2})?$/i.test(color)) style[key] = color;
+    }
+  }
+  apply("default");
+  if (state.selected) apply("selected");
+  if (!state.disabled) {
+    if (state.hovered) apply("hover");
+    if (state.pressed) apply("pressed");
+    if (state.focused) apply("focus");
+  }
+  if (state.invalid) apply("invalid");
+  if (state.disabled) apply("disabled");
+  return style;
 }
 
 const OverlayContext = createContext<HTMLElement | null>(null);
@@ -108,7 +144,7 @@ export function ThemeRoot({
   const opaque = material === "opaque";
   const tabOpacityFactor = surfaceOpacity !== undefined && Number.isFinite(surfaceOpacity) && tokens.tabSurfaceOpacityReference
     ? Math.min(100, Math.max(0, surfaceOpacity)) / tokens.tabSurfaceOpacityReference : undefined;
-  const typography = Object.entries(theme.recipes ?? {}).map(([name, recipe]) => [name, recipe?.default?.typography]);
+  const typography = Object.entries(theme.recipes ?? {}).map(([name, recipe]) => [name, recipe?.default && "typography" in recipe.default ? recipe.default.typography : undefined]);
   const layout = JSON.stringify([theme.id, theme.mode, density, dir, tokens.fontSize, tokens.letterSpacing, tokens.controlHeight,
     tokens.controlPadding, tokens.borderWidth, tokens.tabHeight, tokens.tabBorderWidth, tokens.fontFamilies, tokens.monospaceFontFamilies,
     typography]);

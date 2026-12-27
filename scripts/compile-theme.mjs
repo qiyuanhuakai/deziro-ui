@@ -13,6 +13,7 @@ const layoutRanges = { controlHeight: [24, 64], controlPadding: [0, 32], fontSiz
 const paintParts = ["fill", "text", "border"];
 const states = ["default", "selected", "hover", "pressed", "invalid", "disabled"];
 const components = ["button", "primaryButton", "tab", "field", "dialog", "menu", "menuItem", "card", "window"];
+const partStates = ["default", "selected", "hover", "pressed", "focus", "invalid", "disabled"];
 const materialComponents = new Set(["dialog", "menu", "window"]);
 const textComponents = new Set(["button", "primaryButton", "tab", "field", "dialog", "menuItem"]);
 const gradientComponents = new Set(["button", "primaryButton", "tab", "menuItem", "card", "window"]);
@@ -41,6 +42,8 @@ export function compileTheme(source) {
   }
   const { id, revision, name, author, license, tokens, modes, recipes } = source;
   const compiled = { format: "deziro-compiled-theme", schemaVersion: 1, id, revision, name, author, license, modes: {} };
+  const parts = Object.keys(recipes).filter(name => name.includes(".")).sort();
+  if (parts.length > 64) throw new Error("A theme supports at most 64 namespaced parts");
   for (const mode of ["light", "dark"]) {
     const overrides = modes[mode];
     const typography = { ...tokens.typography, ...overrides.typography };
@@ -60,10 +63,10 @@ export function compileTheme(source) {
       return [[role, value]];
     });
     const resolvedRecipes = {};
-    for (const component of components) {
+    for (const component of [...components, ...parts]) {
       if (!Object.hasOwn(recipes, component)) continue;
       const recipe = {};
-      for (const state of states) {
+      for (const state of component.includes(".") ? partStates : states) {
         if (!Object.hasOwn(recipes[component], state)) continue;
         const authored = recipes[component][state];
         const paint = {};
@@ -72,6 +75,13 @@ export function compileTheme(source) {
           if (role === undefined) continue;
           if (!Object.hasOwn(colors, role)) throw new Error(`${mode} ${component}.${state}.${part} uses unknown color "${role}"`);
           paint[part] = role;
+        }
+        if (authored.size !== undefined) {
+          const size = lengths[authored.size];
+          if (!Object.hasOwn(lengths, authored.size) || size < 8 || size > 64) {
+            throw new Error(`${mode} ${component}.size must reference a length between 8 and 64 dip`);
+          }
+          paint.size = size;
         }
         if (authored.gradient !== undefined) {
           const { from, to, angle } = authored.gradient;

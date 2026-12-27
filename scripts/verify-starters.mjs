@@ -23,6 +23,7 @@ export function stageReactStarter(consumer) {
 export function stageNativeStarter(workspace) {
   verifyTheme("native/theme.json");
   mkdirSync(join(workspace, "starter"));
+  cpSync(example("native/cmd"), join(workspace, "starter/cmd"), { recursive: true });
   for (const file of ["main.go", "main_test.go", "theme.json"]) {
     copyFileSync(example(`native/${file}`), join(workspace, "starter", file));
   }

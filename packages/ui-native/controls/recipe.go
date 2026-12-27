@@ -18,6 +18,7 @@ type paintRoles struct {
 	Text               string
 	Border             string
 	Radius             *float32
+	Size               *float32
 	Gradient           *gradientRoles
 	Shadow             *shadowRoles
 	BackdropBlur       *float32
@@ -93,7 +94,7 @@ type recipeBook struct {
 }
 
 type controlState struct {
-	selected, hovered, pressed, invalid, disabled bool
+	selected, hovered, pressed, focused, invalid, disabled bool
 }
 
 // CompiledTheme holds the validated palettes and paint rules from a recipe.
@@ -223,17 +224,34 @@ func (m compiledMode) kit() (Kit, error) {
 			return Kit{}, fmt.Errorf("missing or inconsistent color %q", role)
 		}
 	}
+	parts := 0
 	for component, states := range m.Recipes {
+		extension := false
 		switch component {
 		case "button", "primaryButton", "tab", "field", "dialog", "menu", "menuItem", "card", "window":
 		default:
-			return Kit{}, fmt.Errorf("unknown component %q", component)
+			if !partName.MatchString(component) {
+				return Kit{}, fmt.Errorf("unknown component %q", component)
+			}
+			parts++
+			if _, ok := states["default"]; !ok || parts > 64 {
+				return Kit{}, fmt.Errorf("missing default or too many parts at %q", component)
+			}
+			extension = true
 		}
 		for state, roles := range states {
 			switch state {
 			case "default", "hover", "pressed", "invalid", "disabled", "selected":
 			default:
-				return Kit{}, fmt.Errorf("unknown state %q", state)
+				if !extension || state != "focus" {
+					return Kit{}, fmt.Errorf("unknown state %q", state)
+				}
+			}
+			if roles.Size != nil && (!extension || state != "default" || *roles.Size < 8 || *roles.Size > 64) {
+				return Kit{}, fmt.Errorf("invalid size in %s.%s", component, state)
+			}
+			if extension && (roles.Shadow != nil || roles == (paintRoles{})) {
+				return Kit{}, fmt.Errorf("invalid or empty paint in %s.%s", component, state)
 			}
 			if roles.Radius != nil && (state != "default" || *roles.Radius < 0 || *roles.Radius > 64) {
 				return Kit{}, fmt.Errorf("invalid radius in %s.%s", component, state)
@@ -410,6 +428,9 @@ func (book *recipeBook) paint(component string, value paint, state controlState)
 	}
 	if state.pressed && !state.disabled {
 		apply(recipe["pressed"])
+	}
+	if state.focused && !state.disabled {
+		apply(recipe["focus"])
 	}
 	if state.invalid {
 		apply(recipe["invalid"])

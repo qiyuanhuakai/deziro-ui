@@ -17,6 +17,7 @@
       "panelBorder": "#c7d9d7", "popupFallback": { "ref": "surface" }
     },
     "lengths": {
+      "knobDiameter": { "value": 60, "unit": "dip" },
       "radius": { "value": 8, "unit": "dip" },
       "panelCorner": { "value": 16, "unit": "dip" },
       "blur": { "value": 12, "unit": "dip" },
@@ -40,6 +41,18 @@
     }
   },
   "recipes": {
+    "community.audio.knob": {
+      "default": { "size": "knobDiameter", "fill": "surface", "border": "panelBorder", "text": "accent" },
+      "hover": { "fill": "selected" },
+      "pressed": { "border": "tideDown" },
+      "focus": { "border": "focus" },
+      "disabled": { "text": "muted" }
+    },
+    "community.audio.knob.pointer": {
+      "default": { "fill": "accent" },
+      "pressed": { "fill": "tideDown" },
+      "disabled": { "fill": "muted" }
+    },
     "card": { "default": { "fill": "surface", "radius": "panelCorner", "border": "panelBorder" } },
     "dialog": { "default": { "fill": "popup", "radius": "panelCorner", "typography": "label", "opaqueFill": "popupFallback" } },
     "menu": { "default": { "fill": "popup", "opaqueFill": "popupFallback" } },

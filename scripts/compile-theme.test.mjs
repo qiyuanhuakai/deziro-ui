@@ -10,6 +10,31 @@ import { recipePalette } from "./compile-web-preset-variables.mjs";
 
 const fixture = JSON.parse(readFileSync(new URL("fixtures/theme-author/switchyard.json", import.meta.url), "utf8"));
 
+test("namespaced controls use bounded semantic paint and stable geometry", () => {
+  const recipe = JSON.parse(readFileSync(new URL("../examples/harbor.json", import.meta.url)));
+  const id = "community.audio.knob";
+  const patch = recipe.recipes[id];
+  recipe.modes.dark.lengths = { knobDiameter: { value: 48, unit: "dip" } };
+  const { light, dark } = compileTheme(recipe).modes;
+  assert.deepEqual(light.recipes[id].default, { fill: "surface", border: "panelBorder", text: "accent", size: 60 });
+  assert.deepEqual(light.recipes[id].focus, { border: "focus" });
+  assert.equal(dark.recipes[id].default.size, 48);
+  assert.equal(dark.recipes[id + ".pointer"].pressed.fill, "tideDown");
+  const withPart = (part, value) => ({ ...recipe, recipes: { [part]: value } });
+  for (const name of ["knob", "audio.knob", "community..knob", "community.audio.knob.extra.extra.extra", "a.b.c#id", "__proto__.a.b"]) {
+    assert.throws(() => compileTheme(withPart(name, patch)));
+  }
+  for (const bad of [
+    { hover: { text: "accent" } }, { default: {} }, { default: { size: "unknown" } },
+    { default: { size: "borderWidth" } }, { default: { text: "noSuchColor" } },
+    { ...patch, hover: { radius: "radius" } }, { ...patch, focus: { run: true } },
+    { ...patch, default: { backdropBlur: "blur" } },
+  ]) assert.throws(() => compileTheme(withPart(id, bad)));
+  assert.throws(() => compileTheme(withPart("button", patch)));
+  const many = Object.fromEntries(Array.from({ length: 65 }, (_, i) => [id + i, patch]));
+  assert.throws(() => compileTheme({ ...recipe, recipes: many }), /at most 64/);
+});
+
 test("desktop palette aliases resolve per mode and fail on missing or non-color roles", () => {
   const read = file => JSON.parse(readFileSync(new URL("../" + file, import.meta.url), "utf8"));
   const recipe = read("packages/ui-react/src/recipes/scifi.json");

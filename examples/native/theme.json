@@ -121,6 +121,37 @@
             "border": "panelBorder",
             "radius": 16
           }
+        },
+        "community.audio.knob": {
+          "default": {
+            "fill": "surface",
+            "text": "accent",
+            "border": "panelBorder",
+            "size": 60
+          },
+          "hover": {
+            "fill": "selected"
+          },
+          "pressed": {
+            "border": "tideDown"
+          },
+          "focus": {
+            "border": "focus"
+          },
+          "disabled": {
+            "text": "muted"
+          }
+        },
+        "community.audio.knob.pointer": {
+          "default": {
+            "fill": "accent"
+          },
+          "pressed": {
+            "fill": "tideDown"
+          },
+          "disabled": {
+            "fill": "muted"
+          }
         }
       }
     },
@@ -237,6 +268,37 @@
             "fill": "surface",
             "border": "panelBorder",
             "radius": 16
+          }
+        },
+        "community.audio.knob": {
+          "default": {
+            "fill": "surface",
+            "text": "accent",
+            "border": "panelBorder",
+            "size": 60
+          },
+          "hover": {
+            "fill": "selected"
+          },
+          "pressed": {
+            "border": "tideDown"
+          },
+          "focus": {
+            "border": "focus"
+          },
+          "disabled": {
+            "text": "muted"
+          }
+        },
+        "community.audio.knob.pointer": {
+          "default": {
+            "fill": "accent"
+          },
+          "pressed": {
+            "fill": "tideDown"
+          },
+          "disabled": {
+            "fill": "muted"
           }
         }
       }

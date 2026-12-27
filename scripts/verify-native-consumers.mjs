@@ -71,7 +71,7 @@ function verify(profile) {
   const runGo = (...args) => execFileSync(go, args, { cwd: workspace, env, encoding: "utf8" });
   execFileSync(go, ["run", "-mod=mod", "."], { cwd: workspace, env, stdio: "inherit" });
   if (profile === "standalone") {
-    execFileSync(go, ["test", "-mod=mod", "./starter", "./notebook"], { cwd: workspace, env, stdio: "inherit" });
+    execFileSync(go, ["test", "-mod=mod", "./starter/...", "./notebook"], { cwd: workspace, env, stdio: "inherit" });
   }
   const resolved = modules.map(([name, checkout]) => {
     const module = JSON.parse(runGo("list", "-mod=readonly", "-m", "-json", name));

@@ -11,8 +11,13 @@ function run(command, args) {
   try {
     return execFileSync(command, args, { cwd: root, encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
   } catch (error) {
+    // An uncaught exception can terminate Node before a redirected CI pipe
+    // drains. Preserve the complete report, including late subtest failures.
     if (error.stdout) process.stdout.write(error.stdout);
-    throw error;
+    if (error.stderr) process.stderr.write(error.stderr);
+    console.error(error.message);
+    process.exitCode = error.status || 1;
+    return null;
   }
 }
 
@@ -28,14 +33,22 @@ const [suite, ...files] = process.argv.slice(2);
 if (suite === "node") {
   assert.ok(files.length);
   const tap = run(process.execPath, ["--test", "--test-reporter=tap", ...files]);
+  if (tap !== null) verifyNode(tap);
+} else {
+  assert.ok(suite === "ui-native" || suite === "ui-presets");
+  const report = run(process.env.DEZIRO_GO ?? "go", ["-C", "packages/" + suite, "test", "-count=1", "-json", "./..."]);
+  if (report !== null) verifyGo(report);
+}
+
+function verifyNode(tap) {
   process.stdout.write(tap);
   assert.match(tap, /^# skipped 0\r?$/m);
   assert.match(tap, /^# todo 0\r?$/m);
   verify(suite, Array.from(tap.matchAll(/^ok \d+ - (.+)$/gm), match => match[1]));
-} else {
-  assert.ok(suite === "ui-native" || suite === "ui-presets");
+}
+
+function verifyGo(report) {
   const prefix = "github.com/qiyuanhuakai/deziro-ui/packages/" + suite;
-  const report = run(process.env.DEZIRO_GO ?? "go", ["-C", "packages/" + suite, "test", "-json", "./..."]);
   const names = [];
   for (const line of report.trim().split(/\r?\n/)) {
     const event = JSON.parse(line);

@@ -94,6 +94,7 @@ jobs:
         run: |
           node scripts/verify-required-tests.mjs ui-native
           node scripts/verify-required-tests.mjs ui-presets
+          go -C packages/ui-presets test -count=5 -run '^TestStandaloneDesktopSettings$/scifi' ./recipes/native
       - name: Save mismatched desktop frames
         if: failure()
         uses: actions/upload-artifact@v4

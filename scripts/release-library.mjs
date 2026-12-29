@@ -137,6 +137,16 @@ function publishingIO(version, source, dir, files) {
     tag_name: version, target_commitish: source, name: "Deziro UI " + version,
     draft: true, prerelease, make_latest: "false",
     body: "Verified React archive and separately versioned Native and preset modules. See release-candidate.json for the exact source and verification run.\n\n" +
+      (version === "v0.10.5" ? [
+        "## Native 液态玻璃",
+        "",
+        "新增随指针位置变化的高光。修复透明画布在底板透明度为零时的残留底色和阴影。",
+        "",
+        "Native hosts can use desktop.GlassRim for pointer-responsive highlights. Transparent surfaces now fade to clear. The React API is unchanged.",
+        "",
+        "[Window composition](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.5/docs/native-skins.md#window-composition)",
+        "", "",
+      ].join("\n") : "") +
       (version === "v0.10.4" ? [
         "## Native 液态玻璃透明度修复",
         "",

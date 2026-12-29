@@ -97,20 +97,8 @@ func (m hostGlass) PaintMaterial(p *ui.Painter, box ui.Rect, radii [4]float32) {
 
 func Material(style theme.WidgetStyle) ui.Material {
 	if style.LiquidGlass {
-		tint := Color(style.Fill)
-		if live := MaterialColorReader(style.Fill, style.FillRange, style.MaterialOpacity()); live != nil {
-			tint = live()
-		}
+		tint := Color(Live(style).Fill)
 		if style.TransparentCanvas != nil && style.TransparentCanvas() {
-			// The window itself can be fully clear. Keep text on a light
-			// wash of its own pigment. Clear stops may have zero RGB.
-			if style.FillRange != nil {
-				base := Color(style.Fill)
-				minimum := base.Alpha(.68)
-				if tint.A < minimum.A {
-					tint = minimum
-				}
-			}
 			return hostGlass{tint: tint}
 		}
 		return plugin.Glass{Tint: tint.Alpha(.38), Clarity: .45}

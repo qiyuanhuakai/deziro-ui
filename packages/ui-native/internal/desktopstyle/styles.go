@@ -159,6 +159,11 @@ func (k Styles) glaze(w *theme.WidgetStyle) {
 	}
 	w.LiquidGlass = true
 	w.TransparentCanvas = k.transparentCanvas
+	// Selected cards keep a fixed highlight, but their outer shadow must
+	// still follow the opacity of the surrounding glass.
+	if w.TransparentCanvas != nil && len(w.Shadows) > 0 && w.MaterialOpacity() == nil {
+		*w = w.WithMaterialOpacity(k.desktopOpacity())
+	}
 	w.BackdropBlur, w.BackdropBlurOpacity = 0, nil
 	var depth []theme.Shadow
 	for _, shadow := range w.Shadows {

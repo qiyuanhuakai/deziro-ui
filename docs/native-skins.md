@@ -32,7 +32,7 @@ The host remains responsible for window creation and system blur.
 ## Install and load
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.10.4
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.10.5
 ```
 
 This example uses an original palette. Pass your own compiled recipe
@@ -119,7 +119,7 @@ A parent never selects a material or substitutes its colors. Use
 All of these routes implement `desktop.Styles`. Check the
 [license boundaries](../LICENSE.md) before distributing preset data.
 
-## Built-in skins in v0.10.4
+## Built-in skins in v0.10.5
 
 `ui-presets/recipes` ships eight pairs of recipe and skin documents.
 Call `recipes.IDs()`, `recipes.Read(id)` and `recipes.ReadSkin(id)`.
@@ -161,6 +161,14 @@ draw. Store actions by stable ID in the host. Discard old anchors on
 remount and retain a reachable close action.
 
 ## Window composition
+
+For a pointer-responsive highlight, call
+`panel.Style(desktop.GlassRim(ui.Current(), panel, dark, opacity.Get))`
+once on a rounded panel with an existing border. The optional intensity
+reader returns 0–100. The gradient follows local pointer movement without
+a continuous animation. Reduced motion freezes the light. High contrast,
+reduced transparency and zero intensity disable it. At zero surface
+opacity the host must also detach its own blur.
 
 Native Liquid Glass uses [MyGo Glass](https://github.com/egoist/mygo/blob/v1.0.0-beta.17/docs/plugins/glass.md)
 for cards, toolbars, groups, dialogs and menus. It samples previously drawn

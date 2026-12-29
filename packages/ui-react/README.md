@@ -1,12 +1,12 @@
 # Deziro React components
 
-[Component contracts](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.4/docs/components.md) · [Runnable starter](https://github.com/qiyuanhuakai/deziro-ui/tree/v0.10.4/examples/react) · [Author a theme](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.4/docs/authoring.md) · [Support](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.4/docs/support.md)
+[Component contracts](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.5/docs/components.md) · [Runnable starter](https://github.com/qiyuanhuakai/deziro-ui/tree/v0.10.5/examples/react) · [Author a theme](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.5/docs/authoring.md) · [Support](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.5/docs/support.md)
 
 React 19 remains an independent target. It shares the portable recipe roles
 and six designs with Native. The MyGo Explorer and advanced desktop widgets
 use the Go API. In React, `useThemePart` from `@deziro/ui-react/theme` resolves
 an optional third-party part in the nearest `ThemeRoot`. See the
-[part contract](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.4/docs/extensions.md).
+[part contract](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.5/docs/extensions.md).
 
 ## First view
 
@@ -14,7 +14,7 @@ Use React 19 and a bundler that handles ESM, JSON and CSS imports.
 From an existing React project, install the pinned public archive.
 
 ```sh
-pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.10.4/deziro-ui-react-0.10.4.tgz
+pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.10.5/deziro-ui-react-0.10.5.tgz
 ```
 
 Use `/controls` for individual controls, `/patterns` for assembled views
@@ -81,13 +81,13 @@ A desktop document can opt into the built-in semantic colors, default fonts
 and control radius with `@deziro/ui-react/styles/preset-semantic.css`. Set
 `data-deziro-preset-semantic` to the selected recipe ID on the document
 root. Toggle the existing `dark-mode` class there for dark appearance.
-The [semantic palette](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.4/design/web-semantic-appearance.json) is also
+The [semantic palette](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.5/design/web-semantic-appearance.json) is also
 the author source for the original CSS compatibility entries. The palette
 expects the host or shell to supply layout and window material.
 
 Opt into built-in scrollbar colors and Liquid Glass material with
 `@deziro/ui-react/styles/preset-scrollbar.css` using the same document marker
-and light/dark class. The [scrollbar appearance](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.4/design/web-scrollbar-appearance.json)
+and light/dark class. The [scrollbar appearance](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.5/design/web-scrollbar-appearance.json)
 also supplies the WebKit thumb, hover and track paint in the compatibility
 theme. Load this preset after the generic scrollbar stylesheet so it can set
 the theme's default thumb color while individual views keep their own scrollbar
@@ -125,7 +125,7 @@ and add `deziro-field-paint` to their chosen inputs. The stylesheet supplies
 field paint and interaction states without loading overlays or pattern layout.
 
 Hosts migrating existing document CSS can keep the [explicit legacy
-adapter](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.4/docs/legacy-theme-migration.md) while replacing their
+adapter](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.5/docs/legacy-theme-migration.md) while replacing their
 global theme loading and product-specific components.
 
 `CharacterGrid` in `patterns` displays caller-supplied Unicode characters
@@ -159,7 +159,7 @@ with `data-deziro-preset-menu`. Keep the menu and submenu in that scope's
 overlay host. The selected preset supplies the radius, layered shadow and,
 where supported, glass tint. Use the ordinary recipe path for custom themes.
 The preset stylesheet is generated from
-[Web menu appearance](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.4/design/web-menu-appearance.json).
+[Web menu appearance](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.5/design/web-menu-appearance.json).
 
 For a fixed set of values, `Select` renders a labelled button and opens a
 listbox in the same overlay host. It accepts disabled options and restores
@@ -170,7 +170,7 @@ opt in to its select variables with `appearance="desktop"` and
 Import `@deziro/ui-react/styles/preset-select.css` and set
 `data-deziro-preset-select` to a built-in recipe ID and `data-mode` to
 `light` or `dark` on the view containing the controls and their overlay
-host. The [authored select palette](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.4/design/web-select-appearance.json)
+host. The [authored select palette](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.5/design/web-select-appearance.json)
 supplies paint to `Select` and searchable `ComboBox` when each opts in
 with `appearance="desktop"`. Use
 `--deziro-select-text`, `--deziro-select-muted`, `--deziro-select-accent`
@@ -181,7 +181,7 @@ Hosts that render a settings section card or navigation rail can import
 `@deziro/ui-react/styles/preset-settings.css` and provide the preset ID
 through `data-deziro-preset-settings` on the view. Set `data-mode` and
 `--settings-opacity` on that view. The
-[settings appearance source](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.4/design/web-settings-appearance.json)
+[settings appearance source](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.5/design/web-settings-appearance.json)
 provides the card, heading, type and rail variables. The host owns the
 disclosure state, route, layout and controls inside the sections.
 
@@ -264,6 +264,6 @@ Choosing the current value leaves the selection alone. Use a `null`
 value when the group has no current choice. Desktop callers that load
 the older settings stylesheet can use `appearance="desktop"`.
 
-The [showcase](https://github.com/qiyuanhuakai/deziro-ui/tree/v0.10.4/packages/ui-react/showcase) uses synthetic data.
+The [showcase](https://github.com/qiyuanhuakai/deziro-ui/tree/v0.10.5/packages/ui-react/showcase) uses synthetic data.
 Run `pnpm dev` in a repository checkout. The component catalog opens first.
 The migration gallery accepts `fixture`, `theme`, `mode` and `state` query parameters.

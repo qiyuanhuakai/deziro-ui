@@ -9,7 +9,7 @@
 安装 Go 1.27.3 或更高版本，在有图形桌面的系统中运行以下命令。Linux 需要 GTK 4.14 或以上版本。
 
 ```sh
-go run github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/cmd/deziro-explorer@v0.10.4
+go run github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/cmd/deziro-explorer@v0.10.5
 ```
 
 在 Explorer 中搜索组件，点击示例并切换主题。可以检查键盘焦点、缩放和高对比度下的表现，打开本地 `.dezirotheme` 主题包，或复制当前示例的 Go 代码。
@@ -22,7 +22,7 @@ go run github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/cmd/deziro-explorer
 
 ```sh
 go mod init example.org/project
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native/dui@v0.10.4
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native/dui@v0.10.5
 ```
 
 把下面的内容保存为 `main.go`，执行 `go run .`。窗口会跟随系统切换明暗。把输入值放在主题作用域之外可以在切换后保留用户的编辑。
@@ -67,7 +67,7 @@ func main() {
 
 ## 从示例开始
 
-选择一个目录复制到空文件夹，按其中的 README 运行。两个示例使用公开的 v0.10.4 和同一份 [Harbor 主题](examples/harbor.json)。试试输入书名、切换明暗、添加条目、用菜单反转顺序，再打开清空确认框。
+选择一个目录复制到空文件夹，按其中的 README 运行。两个示例使用公开的 v0.10.5 和同一份 [Harbor 主题](examples/harbor.json)。试试输入书名、切换明暗、添加条目、用菜单反转顺序，再打开清空确认框。
 
 | [React 阅读清单](examples/react) | [MyGo Native 阅读清单](examples/native) |
 | --- | --- |
@@ -108,7 +108,7 @@ func main() {
 ### React WebView
 
 ```sh
-pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.10.4/deziro-ui-react-0.10.4.tgz
+pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.10.5/deziro-ui-react-0.10.5.tgz
 ```
 
 ```tsx
@@ -128,7 +128,7 @@ export function ProjectActions({ onSave }: { onSave: () => void }) {
 
 ### 已有 MyGo 项目
 
-v0.10.4 使用 MyGo v1.0.0-beta.17。选择 `dui.System` 后，系统明暗切换会保留正在输入的拼音、光标位置与焦点。[查看升级说明](docs/migration-0.10.md)。
+v0.10.5 使用 MyGo v1.0.0-beta.17。选择 `dui.System` 后，系统明暗切换会保留正在输入的拼音、光标位置与焦点。[查看升级说明](docs/migration-0.10.md)。
 
 已有 `controls`、`patterns` 和 `desktop` 调用可继续使用。普通下拉框支持键盘导航和自动滚动，长列表按视口创建选项。按钮忙碌、校验失败等状态会同步到辅助功能树。
 
@@ -139,7 +139,7 @@ v0.10.4 使用 MyGo v1.0.0-beta.17。选择 `dui.System` 后，系统明暗切�
 使用完整的主题合集时，额外安装预设模块。
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.10.4
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.10.5
 ```
 
 ## 主题

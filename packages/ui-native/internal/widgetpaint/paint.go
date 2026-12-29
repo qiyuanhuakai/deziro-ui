@@ -138,7 +138,19 @@ func Attrs(style theme.WidgetStyle) s.Attr {
 func Live(style theme.WidgetStyle) theme.WidgetStyle {
 	if read := style.MaterialOpacity(); read != nil {
 		if percent := min(100, max(0, read())); percent != 65 {
-			style.Fill = MaterialColor(style.Fill, style.FillRange, percent)
+			// A host-backed glass surface has its own translucent base.
+			// Fade the pigment to clear below the neutral stop, including
+			// recipes whose original clear stop still had a visible wash.
+			if percent < 65 && style.LiquidGlass && style.TransparentCanvas != nil && style.TransparentCanvas() {
+				if style.FillRange != nil {
+					style.Fill[3] = uint8((int(style.Fill[3])*percent + 32) / 65)
+				}
+				if percent == 0 {
+					style.Shadows = nil
+				}
+			} else {
+				style.Fill = MaterialColor(style.Fill, style.FillRange, percent)
+			}
 			style.Border = MaterialColor(style.Border, style.BorderRange, percent)
 		}
 	}

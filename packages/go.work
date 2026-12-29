@@ -5,4 +5,4 @@ use (
 	./ui-presets
 )
 
-replace github.com/qiyuanhuakai/deziro-ui/packages/ui-native v0.10.4 => ./ui-native
+replace github.com/qiyuanhuakai/deziro-ui/packages/ui-native v0.10.5 => ./ui-native

@@ -220,6 +220,7 @@
   "ui-native/desktop.FromSkin": "func(skin ui-native/desktop.Skin, mode string, base ui-native/theme.Tokens, host ui-native/desktop.Options, keyboardFocus func() bool) (ui-native/desktop.Styles, error)",
   "ui-native/desktop.Geometry": "alias = ui-native/internal/desktopstyle.Geometry (struct { ToolSize float32; ToolRadius float32; SearchHeight float32; SearchRadius float32; CardRadius float32; SectionRadius float32; TabHeight float32; TabRadius float32 })",
   "ui-native/desktop.GeometryResolver": "alias = ui-native/internal/desktopstyle.GeometryResolver (func(id string, mode string) (ui-native/internal/desktopstyle.Geometry, bool))",
+  "ui-native/desktop.GlassRim": "func(c *github.com/egoist/mygo/ui.Context, panel github.com/egoist/mygo/ui.Element, dark bool, intensity func() int) github.com/egoist/mygo/style.Attr",
   "ui-native/desktop.MaterialReport": "alias = ui-native/internal/desktopstyle.MaterialReport (struct { Requested string \"json:\\\"requested\\\"\"; Effective string \"json:\\\"effective\\\"\"; Status string \"json:\\\"status\\\"\"; Reason string \"json:\\\"reason,omitempty\\\"\"; Fallback [4]uint8 \"json:\\\"fallback\\\"\" })",
   "ui-native/desktop.Options": "alias = ui-native/internal/desktopstyle.Options (struct { InterfaceFont string; MonospaceFont string; SurfaceOpacity func() int; Opacity *int; TransparentCanvas func() bool })",
   "ui-native/desktop.Skin": "alias = ui-native/internal/desktopstyle.Skin (struct { … })",

@@ -14,7 +14,7 @@ Open the loopback URL printed by Vite. Enter a title, switch to dark mode
 and add the book. In **List actions**, reverse the list, then try clearing
 it with Escape and with the confirmation button. Changes live in memory.
 
-The lockfile installs React 19 and the public `@deziro/ui-react` v0.10.4
+The lockfile installs React 19 and the public `@deziro/ui-react` v0.10.5
 archive. The project has no repository aliases. `src/main.tsx` owns the
 data. `src/style.css` handles page layout. Replace `src/theme.json` with
 the compiled output of the [theme guide](https://github.com/qiyuanhuakai/deziro-ui/blob/main/docs/authoring.md)

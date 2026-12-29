@@ -4,16 +4,16 @@
 
 ## Pick a version
 
-Use [0.10.4](https://github.com/qiyuanhuakai/deziro-ui/releases/tag/v0.10.4)
+Use [0.10.5](https://github.com/qiyuanhuakai/deziro-ui/releases/tag/v0.10.5)
 for the [starters](../examples) and MyGo **v1.0.0-beta.17**.
-The [release receipt](https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.10.4/release-candidate.json)
+The [release receipt](https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.10.5/release-candidate.json)
 identifies the checked React archive, source revision, Go tags and verification attempt.
 See [migration](migration-0.10.md) for host changes. Earlier rows record the release
 where a feature first appeared.
 
 | Scope | Available behavior | Evidence boundary |
 | --- | --- | --- |
-| **0.10.4** | Transparent Native canvases can preserve the system backdrop under Liquid Glass controls. | [Composition settings](native-skins.md#window-composition) |
+| **0.10.5** | Transparent Native canvases can preserve the system backdrop under Liquid Glass controls. | [Composition settings](native-skins.md#window-composition) |
 | **0.10.3** | MyGo Liquid Glass for Native panes and local artwork. | [Window composition](native-skins.md#window-composition) |
 | **0.10.2** | Native System mode retains focused editors and IME preedit when the host palette changes. | [Software event coverage](verification.md#native-input-continuity) and [Windows Chinese IME](native-live-verification.md#windows-x64-system-mode-preedit-in-v0102). Other input providers and OS dialogs require separate checks. |
 | 0.10.1 | Native `dui`, scoped recipes and bindings, virtualized pickers, desktop layouts, [Explorer](explorer.md) and [qualified parts](extensions.md) | The starter modules use release pins. Independent consumers exercise local checkout and published package paths separately. |

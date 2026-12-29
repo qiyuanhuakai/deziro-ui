@@ -175,7 +175,7 @@ func (k *Cards) paintItemCard(c *ui.Context, card ui.Element, options ContentCar
 		attributes := func(widget theme.WidgetStyle) style.Attr {
 			return style.Of(widgetpaint.StateAttrs(widget), layout(widget))
 		}
-		widgetpaint.Paint(card, appearance).Style(layout(appearance))
+		widgetpaint.PaintSurface(card, appearance, !options.ReadOnly).Style(layout(appearance))
 		if options.Selected || options.ReadOnly {
 			hoverStyle, pressedStyle = nil, nil
 		}

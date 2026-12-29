@@ -11,12 +11,12 @@ It runs independently of any product or web server.
 Use Go 1.27.3 or later. Set up GTK 4.14+ for a live Linux window.
 
 ```sh
-go install github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/cmd/deziro-explorer@v0.10.2
+go install github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/cmd/deziro-explorer@v0.10.3
 deziro-explorer
 ```
 
 If your Go bin directory is outside PATH, run the full command path or
-use `go run github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/cmd/deziro-explorer@v0.10.2`.
+use `go run github.com/qiyuanhuakai/deziro-ui/packages/ui-presets/cmd/deziro-explorer@v0.10.3`.
 Inside a checkout, use `go -C packages/ui-presets run ./cmd/deziro-explorer`.
 
 1. Search for **Data table**. Sort a column, select a row, then compare **Tree table**.

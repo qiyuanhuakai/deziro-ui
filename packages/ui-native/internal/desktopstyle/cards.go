@@ -90,5 +90,9 @@ func (k Styles) cardsAppearance() theme.CardAppearance {
 			a.Meta.Height = max(a.Meta.Height, a.Heading.Size*max(1, a.Heading.LineHeight), a.Detail.Size*max(1, a.Detail.LineHeight))
 		}
 	}
+	k.glaze(&a.Frame)
+	k.glaze(&a.Compact)
+	k.glaze(&a.Selected)
+	k.glaze(a.CompactSelected)
 	return a
 }

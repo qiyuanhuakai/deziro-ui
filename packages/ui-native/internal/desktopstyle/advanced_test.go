@@ -88,7 +88,11 @@ func TestRequireAndCapabilityFallback(t *testing.T) {
 		if material == "opaque" {
 			continue
 		}
-		for want, env := range map[string]Environment{"opaque": {}, "image-blur": {Image: true, ImageBlur: true}, "tint": {Tint: true}} {
+		imageEffect := "image-blur"
+		if material == "liquid-glass" {
+			imageEffect = "mygo-glass"
+		}
+		for want, env := range map[string]Environment{"opaque": {}, imageEffect: {Image: true, ImageBlur: true}, "tint": {Tint: true}} {
 			m, err = s.ResolveMaterial("dark", env)
 			if err != nil || m.Effective != want {
 				t.Fatal(m, err)

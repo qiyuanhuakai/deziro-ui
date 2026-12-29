@@ -25,6 +25,7 @@ type Options struct {
 type Styles struct {
 	paint                        widgetPalette
 	design                       ControlSet
+	liquid                       bool
 	skin                         *skinMode
 	recipe                       *controls.Kit
 	tokens                       theme.Tokens
@@ -133,6 +134,7 @@ func recipeStyles(kit controls.Kit, base theme.Tokens, host Options) Styles {
 	id, mode := kit.DesktopPreset()
 	if design := desktoprecipe.Resolve(id, mode, strings.Join(s.tokens.FontFamilies, ", ")); design != nil {
 		s.design = design
+		s.liquid = id == "liquid-glass"
 	}
 	if s.interfaceFont != "" {
 		kit = kit.WithInterfaceFont(s.interfaceFont)
@@ -142,4 +144,21 @@ func recipeStyles(kit controls.Kit, base theme.Tokens, host Options) Styles {
 	}
 	s.recipe = &kit
 	return s
+}
+
+// The plugin owns the rim and refraction. Keep depth shadows but do not
+// superimpose the legacy inset highlights or blur a second time.
+func (k Styles) glaze(w *theme.WidgetStyle) {
+	if !k.liquid || w == nil || w.Program != nil || w.Gradient != nil || w.Chamfer != nil {
+		return
+	}
+	w.LiquidGlass = true
+	w.BackdropBlur, w.BackdropBlurOpacity = 0, nil
+	var depth []theme.Shadow
+	for _, shadow := range w.Shadows {
+		if !shadow.Inset {
+			depth = append(depth, shadow)
+		}
+	}
+	w.Shadows = depth
 }

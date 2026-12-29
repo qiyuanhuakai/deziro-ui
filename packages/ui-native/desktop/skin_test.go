@@ -289,3 +289,36 @@ func TestSkinRendersIndependentControlsAndCardStates(t *testing.T) {
 		}
 	}
 }
+func TestGlassArtworkUsesMyGoAndRespectsPreferences(t *testing.T) {
+	skin, err := desktop.CompileSkin(sample(t), []byte(`{"material":"liquid-glass"}`), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	m, err := skin.Backdrop("light", false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	m.OverImage = true
+	opacity := ui.NewSignal(0)
+	v := ui.NewTester(func() {
+		ui.Row().Style(style.Width(160), style.Height(96), style.Background(style.Hex("#204870"))).Children(func() {
+			ui.Box().Style(style.Width(144), style.Height(80), style.Radius(14)).MaterialFunc(func() ui.Material {
+				copy := m
+				copy.Opacity = opacity.Get()
+				return copy
+			})
+		})
+	}, 160, 96)
+	clear := v.Image().RGBAAt(48, 40)
+	opacity.Set(65)
+	v.Frame()
+	frame := v.Image()
+	if frame.RGBAAt(48, 40) == clear || frame.RGBAAt(0, 0) != clear || frame.RGBAAt(72, 0) == frame.RGBAAt(72, 40) {
+		t.Fatal("expected a lit, rounded MyGo lens within the pane")
+	}
+	v.SetPreferences(ui.Preferences{ReduceTransparency: true})
+	v.Frame()
+	if v.Image().RGBAAt(48, 40) != (color.RGBA{214, 234, 240, 255}) {
+		t.Fatal("opaque fallback missing")
+	}
+}

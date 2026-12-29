@@ -82,6 +82,7 @@ type Chamfer struct {
 
 type WidgetStyle struct {
 	Program       *paint.Program `json:"-"`
+	LiquidGlass   bool           `json:"-"` // Use MyGo lensing for this surface instead of the generic blur.
 	BackdropBlur  float32
 	BorderWidths  *[4]float32
 	CornerRadii   *[4]float32

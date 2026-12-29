@@ -3,6 +3,7 @@ package controls
 import (
 	"slices"
 
+	"github.com/egoist/mygo/plugins/glass"
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/material"
@@ -316,6 +317,9 @@ func (k Kit) backdrop(component string) (tint, fallback style.Color, layer ui.Ma
 		saturation = *defaultPaint.BackdropSaturation
 	}
 	if !k.opaqueOverlays && blur > 0 && book.blurStrength > 0 && tint.A < 255 && defaultPaint.Gradient == nil {
+		if book.desktopID == "liquid-glass" {
+			return tint, fallback, glass.Glass{Tint: tint.Alpha(.38), Clarity: .45}
+		}
 		layer = material.Frosted{
 			Blur: blur, Strength: book.blurStrength, Saturation: saturation,
 			Tint: tint, OpaqueFallback: fallback, ContrastFallback: contrastPalette(k.appearance).Background,
@@ -326,9 +330,21 @@ func (k Kit) backdrop(component string) (tint, fallback style.Color, layer ui.Ma
 
 func (k Kit) surface(c *ui.Context, view ui.Element, component string, backdrop bool) ui.Element {
 	k = k.inherit(c)
-	if k.recipes != nil && backdrop {
+	if k.recipes != nil && (backdrop || component == "card") {
 		view.MaterialFunc(func() ui.Material {
-			_, _, m := k.resolved().backdrop(component)
+			current := k.resolved()
+			prefs := c.Preferences()
+			if prefs.ReduceTransparency || prefs.HighContrast || current.opaqueOverlays {
+				return nil
+			}
+			if !backdrop {
+				if current.recipes.desktopID != "liquid-glass" {
+					return nil
+				}
+				tint := current.recipes.paint(component, paint{fill: current.appearance.Surface}, controlState{}).fill
+				return glass.Glass{Tint: tint.Alpha(.38), Clarity: .45}
+			}
+			_, _, m := current.backdrop(component)
 			return m
 		})
 	}

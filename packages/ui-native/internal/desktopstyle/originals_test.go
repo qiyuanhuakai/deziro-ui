@@ -8,6 +8,8 @@ import (
 	"reflect"
 	"testing"
 
+	"github.com/egoist/mygo/plugins/glass"
+
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/controls"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/widgetpaint"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/theme"
@@ -225,6 +227,35 @@ func TestOriginalRecipeSkinOverridesAndOpacity(t *testing.T) {
 		}
 		if d.formAppearance().Switch.Width != 38 || d.cardsAppearance().Hover.CornerRadii != nil {
 			t.Fatal("skin leaked into direct consumer")
+		}
+	}
+}
+func TestPrismUsesMyGoGlass(t *testing.T) {
+	skin, err := CompileSkin(originalRecipe(t, "liquid-glass", nil), []byte(`{"material":"liquid-glass","controls":{"set":"prism"}}`), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, mode := range []string{"light", "dark"} {
+		a, err := skin.Appearance(mode)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for i, w := range []theme.WidgetStyle{a.Cards().Frame, a.Cards().Compact, a.Form().Frame, a.Toolbar().Frame, a.Dialog().Confirmation, a.ScrollDialog().Panel, a.Inputs().Menu, a.ContextMenu().Root.Panel} {
+			if _, ok := widgetpaint.Material(w).(glass.Glass); !ok || w.BackdropBlur != 0 {
+				t.Fatalf("%s surface %d not a MyGo lens", mode, i)
+			}
+		}
+		panel := a.styles.recipe.DesktopOverlay("menu", a.Inputs().Menu, true)
+		if widgetpaint.Material(panel) != nil || panel.Fill[3] != 255 {
+			t.Fatal("opaque popup retained glass")
+		}
+		w := a.Toolbar().Frame
+		opacity := 0
+		w = w.WithMaterialOpacity(func() int { return opacity })
+		clear := widgetpaint.Material(w).(glass.Glass)
+		opacity = 100
+		if clear.Tint.A >= widgetpaint.Material(w).(glass.Glass).Tint.A {
+			t.Fatal("live opacity did not update the glass tint")
 		}
 	}
 }

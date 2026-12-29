@@ -72,5 +72,6 @@ func (k Styles) toolbarAppearance() theme.ToolbarAppearance {
 	if k.skin != nil {
 		k.styleToolbar(&a)
 	}
+	k.glaze(&a.Frame)
 	return a
 }

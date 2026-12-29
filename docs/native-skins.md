@@ -32,7 +32,7 @@ The host remains responsible for window creation and system blur.
 ## Install and load
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.10.2
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.10.3
 ```
 
 This example uses an original palette. Pass your own compiled recipe
@@ -119,7 +119,7 @@ A parent never selects a material or substitutes its colors. Use
 All of these routes implement `desktop.Styles`. Check the
 [license boundaries](../LICENSE.md) before distributing preset data.
 
-## Built-in skins in v0.10.2
+## Built-in skins in v0.10.3
 
 `ui-presets/recipes` ships eight pairs of recipe and skin documents.
 Call `recipes.IDs()`, `recipes.Read(id)` and `recipes.ReadSkin(id)`.
@@ -161,6 +161,14 @@ draw. Store actions by stable ID in the host. Discard old anchors on
 remount and retain a reachable close action.
 
 ## Window composition
+
+Native Liquid Glass uses [MyGo Glass](https://github.com/egoist/mygo/blob/v1.0.0-beta.17/docs/plugins/glass.md)
+for cards, toolbars, groups, dialogs and menus. It samples previously drawn
+content in the same window. Over local artwork, the skin reports
+`mygo-glass` and delegates lensing, highlights and adaptive tone to MyGo.
+A zero window tint leaves the image clear. With no artwork, keep the OS
+compositor underneath the window. MyGo cannot refract another application's
+pixels. Reduced transparency and high contrast select the opaque backdrop.
 
 `material` is required. The host can use system effects for `mica` and
 `liquid-glass`. An `opaque` window requires no compositor. For `blur`,

@@ -137,6 +137,18 @@ function publishingIO(version, source, dir, files) {
     tag_name: version, target_commitish: source, name: "Deziro UI " + version,
     draft: true, prerelease, make_latest: "false",
     body: "Verified React archive and separately versioned Native and preset modules. See release-candidate.json for the exact source and verification run.\n\n" +
+      (version === "v0.10.3" ? [
+        "## Native 液态玻璃",
+        "",
+        "工具栏、卡片、设置分组、菜单与对话框改用 MyGo Glass。自定义背景支持边缘折射与明暗适配。窗口背后的桌面由系统合成器处理，不读取屏幕。",
+        "",
+        "## Native Liquid Glass",
+        "",
+        "MyGo Glass now renders Native panes and refracts local artwork. Desktop backdrops remain compositor-owned. Upgrade both Go modules to v0.10.3 with MyGo v1.0.0-beta.17. The React API is unchanged.",
+        "",
+        "[Window composition](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.3/docs/native-skins.md#window-composition)",
+        "", "",
+      ].join("\n") : "") +
       (version === "v0.10.2" ? [
         "## 跟随系统时保留中文输入",
         "",

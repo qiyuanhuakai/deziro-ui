@@ -192,7 +192,11 @@ func (k *Form) Section(c *ui.Context, title string, open *ui.Signal[bool], colum
 		surface := part(k.look.Frame, k.look.ExpandedFrame)
 		return s.Of(s.Margin(surface.MarginTop, 0, surface.MarginBottom, 0), widgetpaint.Attrs(surface))
 	}))
-	if k.look.Frame.Program != nil {
+	if k.look.Frame.LiquidGlass || k.look.ExpandedFrame.LiquidGlass {
+		card.MaterialFunc(func() ui.Material {
+			return widgetpaint.Material(part(k.look.Frame, k.look.ExpandedFrame))
+		})
+	} else if k.look.Frame.Program != nil {
 		paint.Bind(c, card, func(surface *paint.Surface) paint.Frame {
 			state := paint.State{Selected: expanded(), Focus: card.FocusVisible()}
 			return widgetpaint.Advanced(surface, part(k.look.Frame, k.look.ExpandedFrame), nil, nil, state, false)

@@ -59,6 +59,10 @@ func (s Skin) ResolveMaterial(mode string, env Environment) (MaterialReport, err
 		m.Effective, m.Status, m.Reason = "opaque", "fallback", "accessibility"
 		return m, nil
 	}
+	if s.material == "liquid-glass" && env.Image && env.ImageBlur {
+		m.Effective = "mygo-glass"
+		return m, nil
+	}
 	if env.Image && env.ImageBlur {
 		m.Effective = "image-blur"
 		if s.material != "blur" {

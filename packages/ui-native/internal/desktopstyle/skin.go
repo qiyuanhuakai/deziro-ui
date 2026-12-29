@@ -222,6 +222,7 @@ func (s Skin) bind(kit controls.Kit, mode string, base theme.Tokens, host Option
 	}
 	styles := recipeStyles(kit, base, host)
 	styles.skin = view
+	styles.liquid = s.material == "liquid-glass"
 	if view.set != nil {
 		styles.design = view.set
 	} else if view.original != "" {

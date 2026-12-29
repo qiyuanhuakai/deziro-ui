@@ -3,6 +3,7 @@
 package desktopstyle
 
 import (
+	"github.com/egoist/mygo/plugins/glass"
 	"github.com/egoist/mygo/style"
 	"github.com/egoist/mygo/ui"
 	"github.com/qiyuanhuakai/deziro-ui/packages/ui-native/internal/material"
@@ -33,7 +34,7 @@ type Backdrop struct {
 	Opacity              int
 	OverImage            bool
 	solid, system, dark  bool
-	diffuse              bool
+	diffuse, liquid      bool
 	accent               [4]uint8
 	normal, fallback     backdropPaint
 	strength, saturation float32
@@ -53,7 +54,7 @@ func (s Skin) Backdrop(mode string, systemAvailable bool) (Backdrop, error) {
 		normal.fill[3] = 255
 	}
 	return Backdrop{Opacity: 100, solid: s.material == "opaque", system: systemAvailable, dark: mode == "dark",
-		diffuse: s.material == "blur", accent: accent,
+		diffuse: s.material == "blur", liquid: s.material == "liquid-glass", accent: accent,
 		normal: normal, fallback: windowPaint(kit.DesktopWindow(false)),
 		strength: strength, saturation: saturation}, nil
 }
@@ -74,6 +75,13 @@ func (m Backdrop) PaintMaterial(p *ui.Painter, box ui.Rect, radii [4]float32) {
 	opaque := m.solid || prefs.ReduceTransparency || (!m.system && !m.OverImage)
 	if opaque {
 		w, opacity = m.fallback, 1
+	} else if m.liquid && m.OverImage && !w.hasGradient {
+		// The shader samples only this window. A transparent desktop window
+		// must leave the compositor visible rather than sample empty pixels.
+		if opacity > 0 {
+			glass.Glass{Tint: widgetpaint.Color(w.fill).Alpha(.40 * opacity), Clarity: 1 - .65*opacity}.PaintMaterial(p, box, radii)
+		}
+		return
 	} else if m.OverImage && w.blur > 0 && m.strength > 0 {
 		if m.diffuse {
 			material.PaintDiffusion(p, box, corner, w.blur, m.strength, m.saturation)

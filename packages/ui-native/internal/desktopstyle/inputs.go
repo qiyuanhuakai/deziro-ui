@@ -40,6 +40,7 @@ func (k Styles) inputsAppearance() theme.InputsAppearance {
 	}
 	if k.design != nil {
 		k.design.Inputs(&a)
+		k.glaze(&a.Menu)
 		a.Menu = k.recipe.DesktopOverlay("menu", a.Menu, false)
 	}
 	return a

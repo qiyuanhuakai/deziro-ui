@@ -119,6 +119,7 @@ func (k Kit) DesktopOverlay(component string, panel theme.WidgetStyle, reduceTra
 	if fill, ok := k.PaletteColor(k.recipes.components[component]["default"].OpaqueFill); ok {
 		panel.Fill = fill
 	}
+	panel.LiquidGlass = false
 	panel.BackdropBlur, panel.BackdropBlurOpacity = 0, nil
 	panel.Gradient, panel.FillRange = nil, nil
 	return panel

@@ -16,7 +16,9 @@ func (k Styles) ContextMenuAppearance() theme.ContextMenuAppearance {
 func (k Styles) contextMenu(reduceTransparency bool) theme.ContextMenuAppearance {
 	if k.design != nil {
 		look := k.design.Menu(k.tokens.TransitionMs)
+		k.glaze(&look.Root.Panel)
 		look.Root.Panel = k.recipe.DesktopOverlay("menu", look.Root.Panel, reduceTransparency)
+		k.glaze(&look.Submenu.Panel)
 		look.Submenu.Panel = k.recipe.DesktopOverlay("menu", look.Submenu.Panel, reduceTransparency)
 		return look
 	}
@@ -62,6 +64,7 @@ func (k Styles) tagSuggestionsAppearance() theme.TagSuggestionsAppearance {
 func (k Styles) suggestions(reduceTransparency bool) theme.TagSuggestionsAppearance {
 	if k.design != nil {
 		look := k.design.Suggestions(k.tokens.TransitionMs)
+		k.glaze(&look.Panel)
 		look.Panel = k.recipe.DesktopOverlay("menu", look.Panel, reduceTransparency)
 		return look
 	}

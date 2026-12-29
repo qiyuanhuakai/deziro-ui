@@ -19,9 +19,9 @@ requires no desktop session.
 
 Try `go run ./cmd/knob` from the same directory for a third-party volume
 control with keyboard input, a replaceable pointer and a custom part recipe.
-The [extension guide](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.2/docs/extensions.md) explains the contract.
+The [extension guide](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.3/docs/extensions.md) explains the contract.
 
-This standalone example uses `ui-native` v0.10.2 and MyGo v1.0.0-beta.17.
+This standalone example uses `ui-native` v0.10.3 and MyGo v1.0.0-beta.17.
 The UI stores signals outside the theme branch. It uses a compiled dual-licensed
 theme and requires no preset module or CSS. To change the theme, follow
 the [theme guide](https://github.com/qiyuanhuakai/deziro-ui/blob/main/docs/authoring.md),

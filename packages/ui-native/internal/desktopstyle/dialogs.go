@@ -77,6 +77,7 @@ func (k Styles) dialogsAppearance() (theme.DialogAppearance, theme.ScrollDialogA
 	if k.design != nil {
 		k.design.Dialogs(&look, &scroll)
 		for _, w := range []*theme.WidgetStyle{&look.Confirmation, &look.Editor, &scroll.Panel} {
+			k.glaze(w)
 			*w = k.recipe.DesktopOverlay("dialog", *w, false)
 		}
 		for _, w := range []*theme.WidgetStyle{&look.Primary, &look.PromptPrimary, &scroll.Submit} {

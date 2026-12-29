@@ -18,6 +18,9 @@ type Options struct {
 	InterfaceFont, MonospaceFont string
 	SurfaceOpacity               func() int
 	Opacity                      *int
+	// TransparentCanvas reports when the OS compositor, rather than opaque
+	// in-window artwork, supplies the background. Read at paint time.
+	TransparentCanvas func() bool
 }
 
 // Styles adapts a read-only catalog of saved CSS widget overrides. It has
@@ -33,6 +36,7 @@ type Styles struct {
 	interfaceFont, monospaceFont string
 	surfaceOpacityReader         func() int
 	surfaceOpacity               *int
+	transparentCanvas            func() bool
 	cardActionTheme              *controls.Kit
 	cardActionFocus              func() bool
 }
@@ -49,6 +53,7 @@ func New(tokens theme.Tokens, widgets map[string]theme.WidgetStyle, host Options
 		tokens: tokens, paint: widgetColors(tokens), widgets: widgets,
 		interfaceFont: font, monospaceFont: strings.TrimSpace(host.MonospaceFont),
 		surfaceOpacityReader: host.SurfaceOpacity, surfaceOpacity: host.Opacity,
+		transparentCanvas: host.TransparentCanvas,
 	}
 }
 
@@ -153,6 +158,7 @@ func (k Styles) glaze(w *theme.WidgetStyle) {
 		return
 	}
 	w.LiquidGlass = true
+	w.TransparentCanvas = k.transparentCanvas
 	w.BackdropBlur, w.BackdropBlurOpacity = 0, nil
 	var depth []theme.Shadow
 	for _, shadow := range w.Shadows {

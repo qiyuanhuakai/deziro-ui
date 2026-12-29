@@ -137,6 +137,18 @@ function publishingIO(version, source, dir, files) {
     tag_name: version, target_commitish: source, name: "Deziro UI " + version,
     draft: true, prerelease, make_latest: "false",
     body: "Verified React archive and separately versioned Native and preset modules. See release-candidate.json for the exact source and verification run.\n\n" +
+      (version === "v0.10.4" ? [
+        "## Native 液态玻璃透明度修复",
+        "",
+        "透明窗口可通过 desktop.Options.TransparentCanvas 保留系统背景模糊，避免顶部栏和卡片遮住桌面。半透明背景图片使用 Backdrop.TranslucentImage，完全不透明的图片继续使用 MyGo 折射。",
+        "",
+        "## Native Liquid Glass transparency",
+        "",
+        "Native hosts can preserve the compositor backdrop through glass controls. Set desktop.Options.TransparentCanvas for see-through windows and Backdrop.TranslucentImage for translucent artwork. The React API is unchanged.",
+        "",
+        "[Window composition](https://github.com/qiyuanhuakai/deziro-ui/blob/v0.10.4/docs/native-skins.md#window-composition)",
+        "", "",
+      ].join("\n") : "") +
       (version === "v0.10.3" ? [
         "## Native 液态玻璃",
         "",

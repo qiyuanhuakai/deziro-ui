@@ -67,11 +67,51 @@ func PaintFunc(element ui.Element, read func() theme.WidgetStyle) ui.Element {
 	return element
 }
 
+// MyGo Glass outputs alpha 1 even when its input is transparent. Never
+// tone-map the empty pixels above the host compositor. Retain a light rim
+// and the authored tint over the desktop blur.
+type hostGlass struct{ tint s.Color }
+
+func (m hostGlass) PaintMaterial(p *ui.Painter, box ui.Rect, radii [4]float32) {
+	if prefs := p.Preferences(); prefs.ReduceTransparency || prefs.HighContrast {
+		c := m.tint
+		c.A = 255
+		p.FillRadii(box, radii, c)
+		return
+	}
+	p.FillRadii(box, radii, m.tint)
+	if radii[0] > 0 && radii == [4]float32{radii[0], radii[0], radii[0], radii[0]} {
+		rim := float32(.24)
+		if p.Theme().Dark {
+			rim = .12
+		}
+		if p.Hovered() {
+			rim += .16
+		}
+		if p.Pressed() {
+			rim += .12
+		}
+		p.Border(box, s.RGBA(255, 255, 255, rim), 1, radii[0])
+	}
+}
+
 func Material(style theme.WidgetStyle) ui.Material {
 	if style.LiquidGlass {
 		tint := Color(style.Fill)
 		if live := MaterialColorReader(style.Fill, style.FillRange, style.MaterialOpacity()); live != nil {
 			tint = live()
+		}
+		if style.TransparentCanvas != nil && style.TransparentCanvas() {
+			// The window itself can be fully clear. Keep text on a light
+			// wash of its own pigment. Clear stops may have zero RGB.
+			if style.FillRange != nil {
+				base := Color(style.Fill)
+				minimum := base.Alpha(.68)
+				if tint.A < minimum.A {
+					tint = minimum
+				}
+			}
+			return hostGlass{tint: tint}
 		}
 		return plugin.Glass{Tint: tint.Alpha(.38), Clarity: .45}
 	}

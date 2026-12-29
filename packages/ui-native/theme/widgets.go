@@ -133,6 +133,7 @@ type WidgetStyle struct {
 	BackdropBlurOpacity *float32
 	Enter               *WidgetEntrance
 	materialOpacity     func() int
+	TransparentCanvas   func() bool `json:"-"` // Live, window-local glass sampling policy.
 }
 
 // WithMaterialOpacity associates a rendered style with the current window opacity.

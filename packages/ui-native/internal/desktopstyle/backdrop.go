@@ -33,6 +33,7 @@ func windowPaint(w theme.WidgetStyle) backdropPaint {
 type Backdrop struct {
 	Opacity              int
 	OverImage            bool
+	TranslucentImage     bool
 	solid, system, dark  bool
 	diffuse, liquid      bool
 	accent               [4]uint8
@@ -78,7 +79,9 @@ func (m Backdrop) PaintMaterial(p *ui.Painter, box ui.Rect, radii [4]float32) {
 	} else if m.liquid && m.OverImage && !w.hasGradient {
 		// The shader samples only this window. A transparent desktop window
 		// must leave the compositor visible rather than sample empty pixels.
-		if opacity > 0 {
+		if m.TranslucentImage {
+			p.FillRadii(box, radii, widgetpaint.Color(w.fill).Alpha(opacity))
+		} else if opacity > 0 {
 			glass.Glass{Tint: widgetpaint.Color(w.fill).Alpha(.40 * opacity), Clarity: 1 - .65*opacity}.PaintMaterial(p, box, radii)
 		}
 		return

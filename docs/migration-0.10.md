@@ -2,11 +2,19 @@
 
 The Go entry for a new window is [`dui`](../packages/ui-native/dui).
 Existing `controls`, `patterns`, `desktop`, `theme` and React imports remain
-available. The version is 0.10.3. MyGo is still a beta dependency.
+available. The version is 0.10.4. MyGo is still a beta dependency.
+
+## Moving from 0.10.3
+
+For transparent desktop windows, pass a live `desktop.Options.TransparentCanvas`
+callback. Return true when the compositor should show through. If you also
+paint an image with partial opacity, set `Backdrop.TranslucentImage` on the
+window material. Opaque images still use the MyGo lens.
+See [window composition](native-skins.md#window-composition).
 
 ## Moving from 0.10.2
 
-Upgrade both Go modules to v0.10.3. Liquid Glass uses MyGo's glass plugin
+Upgrade both Go modules to v0.10.4. Liquid Glass uses MyGo's glass plugin
 for Native surfaces. Draw artwork before the glass and mark the window
 backdrop with `OverImage`. Keep system window material behind the canvas
 when the desktop should show through. See [window composition](native-skins.md#window-composition).
@@ -32,9 +40,9 @@ update the mounted controls.
 Use Go 1.27.3 or later. In your application's Go module, update the modules you import together.
 
 ```sh
-go get github.com/egoist/mygo@v1.0.0-beta.17 github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.10.3
+go get github.com/egoist/mygo@v1.0.0-beta.17 github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.10.4
 # Only when using the presets module
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.10.3
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-presets@v0.10.4
 go mod tidy
 go test ./...
 ```
@@ -85,7 +93,7 @@ reported to the accessibility tree. For user-defined controls see
 ## React
 
 ```sh
-pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.10.3/deziro-ui-react-0.10.3.tgz
+pnpm add https://github.com/qiyuanhuakai/deziro-ui/releases/download/v0.10.4/deziro-ui-react-0.10.4.tgz
 ```
 
 Keep your existing named imports and core stylesheet. The React package

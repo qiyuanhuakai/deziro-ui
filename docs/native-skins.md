@@ -32,7 +32,7 @@ The host remains responsible for window creation and system blur.
 ## Install and load
 
 ```sh
-go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.10.3
+go get github.com/qiyuanhuakai/deziro-ui/packages/ui-native@v0.10.4
 ```
 
 This example uses an original palette. Pass your own compiled recipe
@@ -119,7 +119,7 @@ A parent never selects a material or substitutes its colors. Use
 All of these routes implement `desktop.Styles`. Check the
 [license boundaries](../LICENSE.md) before distributing preset data.
 
-## Built-in skins in v0.10.3
+## Built-in skins in v0.10.4
 
 `ui-presets/recipes` ships eight pairs of recipe and skin documents.
 Call `recipes.IDs()`, `recipes.Read(id)` and `recipes.ReadSkin(id)`.
@@ -166,7 +166,17 @@ Native Liquid Glass uses [MyGo Glass](https://github.com/egoist/mygo/blob/v1.0.0
 for cards, toolbars, groups, dialogs and menus. It samples previously drawn
 content in the same window. Over local artwork, the skin reports
 `mygo-glass` and delegates lensing, highlights and adaptive tone to MyGo.
-A zero window tint leaves the image clear. With no artwork, keep the OS
+A zero window tint leaves the image clear.
+
+In a transparent window, bind `desktop.Options.TransparentCanvas` to a live
+function returning true whenever the canvas has no opaque base. This keeps
+the system blur visible through cards, groups and toolbars. With a partially
+transparent background image, also set `Backdrop.OverImage` and
+`Backdrop.TranslucentImage` to true. Switch the callback and
+`TranslucentImage` back to false for opaque artwork. Omitting the callback
+preserves the default MyGo shader for opaque canvases.
+
+With no artwork, keep the OS
 compositor underneath the window. MyGo cannot refract another application's
 pixels. Reduced transparency and high contrast select the opaque backdrop.
 

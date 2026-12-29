@@ -257,5 +257,22 @@ func TestPrismUsesMyGoGlass(t *testing.T) {
 		if clear.Tint.A >= widgetpaint.Material(w).(glass.Glass).Tint.A {
 			t.Fatal("live opacity did not update the glass tint")
 		}
+		transparent := true
+		bound, err := FromSkin(skin, mode, theme.Select(mode), Options{TransparentCanvas: func() bool { return transparent }}, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		form, cards := bound.formAppearance(), bound.cardsAppearance()
+		for _, face := range []theme.WidgetStyle{form.Frame, form.ExpandedFrame, bound.toolbarAppearance().Frame, cards.Frame, cards.Compact, cards.Selected} {
+			for _, transparent = range []bool{true, false, true} {
+				material := widgetpaint.Material(face)
+				if _, lens := material.(glass.Glass); material == nil || lens == transparent {
+					t.Fatalf("%s: transparent=%t got %T", mode, transparent, material)
+				}
+			}
+		}
+		if _, ok := widgetpaint.Material(a.Form().Frame).(glass.Glass); !ok {
+			t.Fatal("sampling policy leaked to another window")
+		}
 	}
 }
